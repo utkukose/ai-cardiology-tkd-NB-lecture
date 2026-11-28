@@ -5,14 +5,14 @@ Turkish Society of Cardiology · First version: November 2026
 
 [Course home](README.md) · [Türkçe](SETUP.tr.md)
 
-Every Jupyter notebook of the course runs in two places, with the same data and the same results. Choose the one you prefer; switching from one week to the next is possible. At every practice stop of a notebook, an artificial intelligence (AI) assistant can write the code from ready prompts, the Python basics teach how to write it, and the ready application gives the complete program.
+Every Python notebook of the course runs in two places, with the same data and the same results. Choose the one you prefer; switching from one week to the next is possible. At every practice stop of a notebook, an artificial intelligence (AI) tool can write the code from ready prompts, the Python basics teach how to write it, and the ready application gives the complete program.
 
 | | Google Colab | Jupyter on your own computer (Anaconda) |
 |---|---|---|
 | What you need | A Google account and a web browser | A computer with Windows, macOS or Linux and about 5 GB of free space |
 | Installation | None | About 20 minutes, once, before Week 1 |
 | Opening a notebook | The **Open in Colab** button of a practice stop, of the week page or of the course site | **Download for Jupyter**, or the whole course folder |
-| AI assistant for the prompts | Gemini is built in | Any assistant in the browser; Anaconda Assistant or Jupyter AI inside Jupyter |
+| AI tool for the prompts | Gemini is built in | Any AI tool in the browser; Anaconda Assistant or Jupyter AI inside Jupyter |
 | Data of real patients | Never | Only on a computer of the institution, under its rules |
 
 ## Option A: Google Colab
@@ -20,7 +20,7 @@ Every Jupyter notebook of the course runs in two places, with the same data and 
 1. On the lecture page of the week, press **Open in Colab** at a practice stop. The week page and the course site have the same button.
 2. Sign in with a Google account and keep your own copy with **File → Save a copy in Drive**, so that your changes are not lost.
 3. Run **Section 0**. Its start cell downloads the course package `vclinic` from GitHub in a few seconds, and the data files of the week follow when a cell first needs them. Every later part of the notebook opens with a start cell of its own, so a part can also be started directly.
-4. Work through the three parts of each practice stop: **Python basics**, **Prompt and application** and **Ready application**. Gemini, the AI assistant of Colab, opens with its button at the top of the window.
+4. Work through the three parts of each practice stop: **Python basics**, **Prompt and application** and **Ready application**. Gemini, the AI tool of Colab, opens with its button at the top of the window.
 
 Colab sessions are temporary: Files created in a session disappear when it ends, while the notebook saved in Drive stays. Colab already includes most packages of the course, PyTorch among them. The two ECG packages `wfdb` and `neurokit2` are installed by Section 0 of the Week 1 notebook.
 
@@ -55,7 +55,7 @@ Open `en/start-here/NB00_start_here.ipynb` and run all its cells with **Run → 
 
 ### 5. Open the notebook of the week
 
-Open the Jupyter notebook in the folder of the week, for example `en/week-01/NB01_python_and_ecg_basics.ipynb`, and run Section 0 first. Its start cell finds the course folder, loads the course package `vclinic` and the packages of the week and prints the version of the package. **Kernel → Restart Kernel and Run All Cells** starts the notebook again from a clean state.
+Open the Python notebook in the folder of the week, for example `en/week-01/NB01_python_and_ecg_basics.ipynb`, and run Section 0 first. Its start cell finds the course folder, loads the course package `vclinic` and the packages of the week and prints the version of the package. **Kernel → Restart Kernel and Run All Cells** starts the notebook again from a clean state.
 
 ### 6. Packages of later weeks
 
@@ -107,15 +107,15 @@ jupyter lab
 
 New weeks are added to the repository during the course. With git, `git pull` in the course folder brings the new files. Without git, download the ZIP file again. Keep your own copies of the notebooks in a separate folder, so that an update does not overwrite your work.
 
-## An AI assistant for the prompts
+## An AI tool for the prompts
 
-An AI assistant is optional. It is needed only for the [prompts](PROMPT_PATH.md) of the practice stops, and any assistant that writes Python can be used. In Anaconda, Anaconda Assistant comes with Anaconda Toolbox. Install it from the Anaconda Toolbox tile in Navigator or with the command below. Then open a notebook in JupyterLab and sign in with an Anaconda account. A free account has a limited number of requests.
+An AI tool is optional. It is needed only for the [prompts](PROMPT_PATH.md) of the practice stops, and any AI tool that writes Python can be used. In Anaconda, Anaconda Assistant comes with Anaconda Toolbox. Install it from the Anaconda Toolbox tile in Navigator or with the command below. Then open a notebook in JupyterLab and sign in with an Anaconda account. A free account has a limited number of requests.
 
 ```bash
 conda install anaconda-toolbox
 ```
 
-Jupyter AI is an open-source extension for JupyterLab that works with the application programming interface (API) key of a model provider or with a local model. In Google Colab, Gemini is built in. The section [AI assistants](PROMPT_PATH.md#which-assistant) of the guide to the prompts compares the options. No patient data enter any of them.
+Jupyter AI is an open-source extension for JupyterLab that works with the application programming interface (API) key of a model provider or with a local model. In Google Colab, Gemini is built in. The section [AI tools](PROMPT_PATH.md#which-ai-tool) of the guide to the prompts compares the options. No patient data enter any of them.
 
 Real patient data never go into Colab or any other cloud service. All data of the course notebooks are synthetic or public.
 

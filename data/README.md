@@ -1,6 +1,6 @@
 # Data of the course
 
-This folder holds the public data files used by the Jupyter notebooks, so that the notebooks run without registration. [DATASETS.md](../DATASETS.md) gives the source, the license and the citation of every data set ([Türkçe](../DATASETS.tr.md)).
+This folder holds the public data files used by the Python notebooks, so that the notebooks run without registration. [DATASETS.md](../DATASETS.md) gives the source, the license and the citation of every data set ([Türkçe](../DATASETS.tr.md)).
 
 | Folder | Content | License |
 |---|---|---|
@@ -8,6 +8,7 @@ This folder holds the public data files used by the Jupyter notebooks, so that t
 | `physionet/mitdb/` | Record 100 of the MIT-BIH Arrhythmia Database | ODC-By 1.0 |
 | `physionet/ptbdb/patient001/` | Record s0010_re of the PTB Diagnostic ECG Database | ODC-By 1.0 |
 | `examples/` | Example caliper measurements created for the course | CC BY 4.0 |
-| `downloads/` | The three data sets above as zip files, each with its citation and license, for the source *computer* of the data cells: Download a zip file, extract it and put its files next to the Jupyter notebook | as above |
+| `acdc/acdc_files.csv` | The file list of the ACDC data set: every file of its 150 examinations with its number in the database of the Human Heart Project. The Python notebook of Week 3 downloads the files with this list; the images themselves are not stored here. | CC BY-NC-SA 4.0, as the data set |
+| `downloads/` | The three data sets above as zip files, each with its citation and license, for the source *computer* of the data cells: Download a zip file, extract it and put its files next to the Python notebook | as above |
 
 The files are unchanged copies of the published files. The synthetic patients of the virtual clinic are not stored here: The course package `vclinic` creates them when a notebook runs.

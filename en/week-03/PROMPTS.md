@@ -1,473 +1,262 @@
-# Prompt library, Week 3
+# Prompts of Week 3
 
 **Artificial Intelligence with Python: A Hands-on Training Program for Cardiologists**<br>
 Turkish Society of Cardiology · First version: November 2026
 
 [Week 3](README.md) · [Türkçe](../../tr/hafta-03/PROMPTLAR.md)
 
-This library holds every prompt of the practice stops of Week 3, from the parts *Prompt and application* of the Jupyter notebook, written on the prompt card of the course. Each prompt can be copied as it stands into an artificial intelligence (AI) assistant; GitHub shows a copy button in the corner of each box. The code that comes back goes into the Jupyter notebook, into the empty cell under the prompt of the same number, and runs there.
+This file holds every prompt of the Python notebook of Week 3: the prompts of the parts *Prompt and application* of the stops, the prompt of the weekly project and the fix prompt. Each prompt asks an AI tool for a whole application, from the download of the data to the result. On GitHub, every prompt has a copy button in its upper right corner.
 
-No prompt of the course contains patient data, and none should be added. Real patient data never enter a prompt, a cloud notebook or an AI chat.
+The prompts contain no patient data, and no patient data may be added to them. Real patient data are processed only on the computer of the institution; they never go into a prompt, into Google Colab or into an AI tool.
 
 1. [Working with a prompt](#working-with-a-prompt)
-2. [Stop 1: Cine MR as numbers](#stop-1-cine-mr-as-numbers)
-3. [Stop 2: A first convolutional network](#stop-2-a-first-convolutional-network)
-4. [Stop 3: Mini project: EchoNet-Dynamic, normal or abnormal (with your registration)](#stop-3-mini-project-echonet-dynamic-normal-or-abnormal-with-your-registration)
-5. [Prompts for repairing, explaining and reviewing code](#prompts-for-repairing-explaining-and-reviewing-code)
-6. [Prompts of the weekly project](#prompts-of-the-weekly-project)
+2. [Stop 1: From ACDC to measurements](#stop-1-from-acdc-to-measurements)
+3. [Stop 2: A neuron and a small network](#stop-2-a-neuron-and-a-small-network)
+4. [Stop 3: Images and the convolution operation](#stop-3-images-and-the-convolution-operation)
+5. [Stop 4: A convolutional neural network for cine MR](#stop-4-a-convolutional-neural-network-for-cine-mr)
+6. [Stop 5: Mini project: EchoNet-Dynamic (optional)](#stop-5-mini-project-echonet-dynamic-optional)
+7. [Weekly project: The imaging laboratory](#weekly-project-the-imaging-laboratory)
+8. [Fix prompt](#fix-prompt)
 
 ## Working with a prompt
 
 | Step | What to do |
 |---|---|
-| 1. Read | Read the goal of the prompt in the Jupyter notebook. |
-| 2. Prepare the data | Run the start cell of the part once, then the data cell under the prompt. The data cell prepares the table "data" that the prompt describes and shows it. |
-| 3. Copy and send | Copy the prompt and send it to an AI assistant: Gemini in Google Colab, or ChatGPT, Claude, Copilot or Gemini in another browser tab. |
-| 4. Run | Paste the code of the assistant into the cell below the data cell and run it. |
-| 5. Check | Run the check cell. It prints *correct* or *not yet* and the value of the result "answer". |
-| 6. Repair | If the check prints *not yet*, send the repair prompt with the code. If the result is still wrong, run the *Ready code* cell, which gives the correct result. |
-| 7. Explain and log | Ask the assistant to explain the code in plain language, and write the tool, the prompt and what was checked in the AI usage log. |
+| 1. Copy | Copy the prompt and send it to an AI tool: Gemini in Google Colab, or ChatGPT, Claude, Copilot or Gemini in another tab of the browser. |
+| 2. Paste and run | Paste the code of the AI tool into the empty cell below the prompt in the Python notebook and run it. The code downloads its data itself. |
+| 3. Check | Run the check cell. It prints whether the result is right. |
+| 4. Fix | If the code stops with an error or the check cell prints *not yet*, send the fix prompt. If the result is still not right, open and run the *Ready code* cell. |
+| 5. Explain and record | Ask the AI tool to explain the code in plain words, and write the tool, the prompt and what was checked in your AI use log. |
 
-## Stop 1: Cine MR as numbers
+## Stop 1: From ACDC to measurements
 
-*[Lecture page: practice stop 1](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-03/lecture.html#stop-1) · Jupyter notebook: «Stop 1 · Prompt and application», [open in Colab](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-03/NB03_deep_learning_and_cnns.ipynb#scrollTo=stop-1-prompt)*
+[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-03/NB03_deep_learning_and_cnns.ipynb#scrollTo=stop-1-prompt) · [Topic 1 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-03/lecture.html#topic-1)
 
-The expert contours of ACDC turn each examination into numbers: volumes, the ejection fraction (EF) and the thickness of the walls. In this stop the three groups are described with these numbers, the EF of patient 134 is computed from the voxels of the contours, and the rules of ACDC are applied to every patient.
-
-### Prompt 1.1: The ejection fraction of the three groups
-
-**Goal.** See how the EF separates the three groups of ACDC.
+### Prompt 1.1: The measurement table of 90 patients
 
 ```text
-Role: You are helping a cardiologist who does not write code. The code will be pasted into a Jupyter
-notebook and run there.
-Context: In the cardiac MR data set ACDC, the cardiologist wants to see how the left ventricular
-ejection fraction differs between normal hearts, dilated cardiomyopathy and hypertrophic
-cardiomyopathy.
-Data: The notebook holds a table named "data" with the 90 patients of ACDC in the groups NOR
-(normal), DCM (dilated cardiomyopathy) and HCM (hypertrophic cardiomyopathy). Each row is a patient:
-"patient" gives the name, "group" the group, "LVEF" the left ventricular ejection fraction in
-percent, "LVEDVI" the left ventricular end-diastolic volume indexed to the body surface area in
-mL/m², and "thickest wall" the thickest segment of the wall at end-diastole in mm. All were measured
-on the contours of the experts.
-Task: Compute the mean LVEF of each group and print the three means with one decimal.
-Constraints: Use only this table. The code must not read files, download anything from the internet
-or install programs.
-Output: Keep the mean LVEF of the group DCM, with one decimal, under the name "answer".
-Test: The mean of the group DCM must be below 40 percent, and that of the group HCM above 50
-percent.
+Write an application in Python that runs in a single code cell.
+1. Download the file list of the ACDC data set from
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/acdc/acdc_files.csv
+as acdc_files.csv, unless the file is already there. Each row of the list is one file, with the
+columns patient, group, split, ed_frame, es_frame, file and item_id.
+2. For the 90 patients whose group is NOR, DCM or HCM, download the files Info.cfg and the contour
+files whose names end in _gt.nii.gz. The address of a file is
+https://humanheart-project.creatis.insa-lyon.fr/database/api/v1/item/<item_id>/download. Save each
+file as acdc/<patient>/<file> and skip files that already exist.
+3. Each line of Info.cfg has the form "Key: value"; read ED, ES, Group, Height (cm) and Weight (kg).
+4. Read the contour files with nibabel: get_fdata() gives the label array and header.get_zooms() the
+size of a voxel in mm. Label 3 is the left ventricular cavity.
+5. For every patient, compute EDV and ESV in mL from the ED and ES frames (number of voxels × volume
+of a voxel / 1000), the EF in percent, the body surface area BSA with the formula of Mosteller,
+sqrt(height × weight / 3600), and the LVEDVI = EDV / BSA.
+6. Collect the results in a pandas table named measurements with the columns patient, group, split,
+edv, esv, ef, bsa and lvedvi; round bsa to three decimals and the other values to one.
+7. Print the mean LVEDVI and the mean EF of each group.
 ```
 
-**Expected result:** "answer" = 19.8
+**Expected result.** The table measurements has 90 rows; patient 101 has an EF of about 29.9 percent and an LVEDVI of about 115.6 mL/m².
 
-### Prompt 1.2: The ejection fraction of patient 134 from the voxels
+## Stop 2: A neuron and a small network
 
-**Goal.** Compute volumes and the EF from the expert contours slice by slice, as the software of a CMR laboratory does.
+[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-03/NB03_deep_learning_and_cnns.ipynb#scrollTo=stop-2-prompt) · [Topic 2 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-03/lecture.html#topic-2)
+
+### Prompt 2.1: A neuron and a small network for cardiomyopathy
 
 ```text
-Role: You are helping a cardiologist who does not write code. The code will be pasted into a Jupyter
-notebook and run there.
-Context: The cardiologist wants to compute the end-diastolic and end-systolic volumes and the
-ejection fraction of the left ventricle of patient 134 of ACDC by summing the contoured cavity slice
-by slice.
-Data: The notebook holds a table named "data". Each row is a short-axis slice of the examination,
-from the base to the apex: "slice" gives its number, and "end-diastole" and "end-systole" give the
-number of pixels inside the contour of the left ventricular cavity in that slice. One pixel measures
-1.445 × 1.445 mm, and the slices are 10 mm thick.
-Task: For each phase, add up the pixels of all slices and multiply the sum by the volume of one
-voxel, 1.445 × 1.445 × 10 mm³; divide by 1,000 to get mL. This gives the end-diastolic volume EDV
-and the end-systolic volume ESV. The EF is (EDV − ESV)/EDV × 100.
-Constraints: Use only this table. The code must not read files, download anything from the internet
-or install programs.
-Output: Print EDV and ESV in mL and the EF in percent with one decimal, and keep the EF under the
-name "answer".
-Test: EDV must be larger than ESV and lie between 50 and 300 mL.
+Write an application in Python that runs in a single code cell.
+1. Download the file list of the ACDC data set from
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/acdc/acdc_files.csv
+as acdc_files.csv, unless the file is already there. Each row is one file, with the columns patient,
+group, split, ed_frame, es_frame, file and item_id.
+2. For the 90 patients whose group is NOR, DCM or HCM, download Info.cfg and the contour files whose
+names end in _gt.nii.gz from
+https://humanheart-project.creatis.insa-lyon.fr/database/api/v1/item/<item_id>/download into
+acdc/<patient>/<file>; skip files that already exist. Info.cfg has lines "Key: value" with ED, ES,
+Group, Height and Weight.
+3. Read the contours with nibabel (get_fdata, header.get_zooms for the voxel size in mm). Label 3 is
+the left ventricular cavity, label 2 the myocardium. For every patient compute the end-diastolic
+volume in mL, the body surface area sqrt(height × weight / 3600) and LVEDVI = EDV / BSA.
+4. Compute the thickest wall at end-diastole in mm: on every slice with at least 20 pixels of
+myocardium, compute scipy.ndimage.distance_transform_edt of (cavity or myocardium) with sampling
+equal to the pixel size; the edge of the cavity is cavity & ~binary_erosion(cavity) &
+binary_dilation(myocardium); the wall of the slice is the largest distance on this edge minus one
+pixel size. The thickest wall is the largest value over the slices.
+5. Use the column split: training patients for learning, testing patients for the test. Standardise
+LVEDVI and the thickest wall with the mean and the standard deviation (numpy std) of the training
+patients. The label is 1 for DCM or HCM and 0 for NOR.
+6. Train one neuron with a sigmoid by gradient descent on the training patients: weights and bias
+start at 0, 200 steps, learning rate 0.5, gradients of the mean binary cross-entropy. Print its
+accuracy on the test patients with the threshold 0.5 and store it as neuron_accuracy.
+7. With PyTorch, after torch.manual_seed(2026), build nn.Sequential(nn.Linear(2, 8), nn.ReLU(),
+nn.Linear(8, 2)) and train it on all training patients at once for 300 epochs with Adam (learning
+rate 0.01) and nn.CrossEntropyLoss. Print its accuracy on the test patients and store it as
+network_accuracy.
 ```
 
-**Expected result:** "answer" = 62.2
+**Expected result.** The neuron and the network both recognise at least 27 of the 30 test patients: neuron_accuracy and network_accuracy are at least 0.9.
 
-### Prompt 1.3: The rules of ACDC on every patient
+## Stop 3: Images and the convolution operation
 
-**Goal.** Classify the 90 patients with the definitions of ACDC and see where the measurements alone go wrong.
+[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-03/NB03_deep_learning_and_cnns.ipynb#scrollTo=stop-3-prompt) · [Topic 3 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-03/lecture.html#topic-3)
+
+### Prompt 3.1: A filter for edges on a cine MR slice
 
 ```text
-Role: You are helping a cardiologist who does not write code. The code will be pasted into a Jupyter
-notebook and run there.
-Context: The cardiologist wants to know how often the measurement rules of the ACDC definitions
-place a patient in the group given by the experts.
-Data: The notebook holds a table named "data" with the 90 patients of ACDC in the groups NOR
-(normal), DCM (dilated cardiomyopathy) and HCM (hypertrophic cardiomyopathy). Each row is a patient:
-"patient" gives the name, "group" the group, "LVEF" the left ventricular ejection fraction in
-percent, "LVEDVI" the left ventricular end-diastolic volume indexed to the body surface area in
-mL/m², and "thickest wall" the thickest segment of the wall at end-diastole in mm. All were measured
-on the contours of the experts.
-Task: Apply the rules of ACDC to every patient: The patient is DCM if LVEF is below 40 and LVEDVI
-above 100; otherwise HCM if the thickest wall is above 15 and LVEF is 50 or more; otherwise NOR.
-Print a table that counts the patients by group and by rule, and compute the share of patients whose
-rule equals their group.
-Constraints: Use only this table. The code must not read files, download anything from the internet
-or install programs.
-Output: Print the share with three decimals and keep it under the name "answer".
-Test: The table must count 90 patients in total, and the share must lie between 0 and 1.
+Write an application in Python that runs in a single code cell.
+1. Download the file list of the ACDC data set from
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/acdc/acdc_files.csv
+as acdc_files.csv, unless the file is already there (columns patient, group, split, ed_frame,
+es_frame, file, item_id).
+2. Download all files of patient101 from
+https://humanheart-project.creatis.insa-lyon.fr/database/api/v1/item/<item_id>/download into
+acdc/patient101/<file>; skip files that already exist. Info.cfg has lines "Key: value"; ED is the
+number of the end-diastolic frame.
+3. Read the end-diastolic image patient101_frame<ED, two digits>.nii.gz and its contours
+..._gt.nii.gz with nibabel. Among the slices that contain label 3 (left ventricular cavity), take
+the middle one, and transpose it with .T.
+4. Cut a square of 128 mm around the centre of mass of labels 2 and 3 of that slice and resample it
+to 64 × 64 pixels with scipy.ndimage.map_coordinates (order 1); the pixel size comes from
+header.get_zooms(). Scale the values between their 1st and 99th percentile to 0 to 1.
+5. Apply the filter for vertical edges [[-1, 0, 1], [-2, 0, 2], [-1, 0, 1]] with
+torch.nn.functional.conv2d and padding 1, and store the result as a 64 × 64 NumPy array named
+feature_map. Apply max pooling of 2 × 2 with torch.nn.functional.max_pool2d and store the 32 × 32
+result as pooled.
+6. Show four panels with matplotlib: the square, the filter, feature_map with a red-blue colour map
+centred on 0, and pooled. Print the shapes of the three arrays.
 ```
 
-**Expected result:** "answer" = 0.967
+**Expected result.** feature_map is an array of 64 × 64 with positive and negative values, and pooled an array of 32 × 32.
 
-## Stop 2: A first convolutional network
+## Stop 4: A convolutional neural network for cine MR
 
-*[Lecture page: practice stop 2](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-03/lecture.html#stop-2) · Jupyter notebook: «Stop 2 · Prompt and application», [open in Colab](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-03/NB03_deep_learning_and_cnns.ipynb#scrollTo=stop-2-prompt)*
+[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-03/NB03_deep_learning_and_cnns.ipynb#scrollTo=stop-4-prompt) · [Topic 4 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-03/lecture.html#topic-4)
 
-The network of the course learns the three groups from the pixels of the middle slices, with the end-diastolic and the end-systolic frame of each slice as two channels. In this stop the slices are normalised, the network is built, trained with early stopping and judged patient by patient on the 30 test patients.
-
-### Prompt 2.1: Normalising with the training slices
-
-**Goal.** Prepare the inputs of the network with statistics that come from the training patients alone.
+### Prompt 4.1: A convolutional network for normal hearts, DCM and HCM
 
 ```text
-Role: You are helping a cardiologist who does not write code. The code will be pasted into a Jupyter
-notebook and run there.
-Context: Before a network learns the groups of ACDC from cine MR slices, the cardiologist wants to
-scale the pixels with numbers that come from the training patients alone.
-Data: The notebook holds a table named "data" with 270 short-axis slices of cine MR, the three
-middle slices of each of the 90 patients of ACDC. Each row is a slice: "patient" gives the patient,
-"group" the group of the patient ("NOR", "DCM" or "HCM") and "set" the set of the patient
-("training", 45 patients; "validation", 15 patients; "test", 30 patients). Each cell of the columns
-"end-diastole" and "end-systole" holds an image of 64 × 64 pixels with values from 0 to 1; one pixel
-is 2 mm.
-Task: Compute the mean and the standard deviation of all pixels of both frames of the training
-slices, those whose set is "training". Normalise the pixels of all slices with these two numbers:
-Subtract the mean and divide by the standard deviation.
-Constraints: Use only this table. The code must not read files, download anything from the internet
-or install programs.
-Output: Print the mean and the standard deviation with four decimals, and keep the mean under the
-name "answer".
-Test: After the normalisation, the training pixels must have a mean of about 0 and a standard
-deviation of about 1; the 135 training slices must keep their size of 64 × 64 pixels.
+Write an application in Python that runs in a single code cell.
+1. Download the file list of the ACDC data set from
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/acdc/acdc_files.csv
+as acdc_files.csv, unless the file is already there (columns patient, group, split, ed_frame,
+es_frame, file, item_id).
+2. For the 90 patients whose group is NOR, DCM or HCM, download all files from
+https://humanheart-project.creatis.insa-lyon.fr/database/api/v1/item/<item_id>/download into
+acdc/<patient>/<file>; skip files that already exist. Info.cfg has lines "Key: value" with ED and
+ES, the numbers of the end-diastolic and end-systolic frames. The images are <patient>_frame<two
+digits>.nii.gz and their contours <patient>_frame<two digits>_gt.nii.gz; read them with nibabel;
+label 3 is the left ventricular cavity and label 2 the myocardium.
+3. For every patient, take the three slices nearest to the middle of the slices that contain label 3
+at ED. For each slice, cut a square of 128 mm around the centre of mass of labels 2 and 3 at ED
+(after .T) from the ED and the ES image, resample it to 64 × 64 pixels with
+scipy.ndimage.map_coordinates (order 1), using the pixel size of header.get_zooms(), and scale it
+between its 1st and 99th percentile to 0 to 1. Stack the ED and the ES square as two channels.
+4. The test set is the patients with split testing. From the training patients, choose 5 patients of
+each group for validation with np.random.RandomState(2026).choice on the sorted names; the others
+are for training. Normalise all images with the mean and the standard deviation of the training
+images.
+5. After torch.manual_seed(2026), build the network: three blocks of Conv2d (3 × 3, padding 1) with
+8, 16 and 32 filters, each followed by BatchNorm2d, ReLU and MaxPool2d(2), then Flatten,
+Dropout(0.3) and Linear(2048, 3).
+6. Train for 40 epochs with Adam (learning rate 0.003), nn.CrossEntropyLoss and mini-batches of 16
+slices in a random order of a torch.Generator seeded with 2026. After each epoch, compute the loss
+on the validation slices in evaluation mode and keep the weights of the epoch with the lowest
+validation loss.
+7. In evaluation mode and with torch.no_grad(), compute the softmax probabilities of the test
+slices, average them over the three slices of each patient and take the group with the largest mean.
+Store the accuracy of the 30 test patients as patient_accuracy and print the confusion matrix (rows:
+true group, columns: decision of the network), the precision, the recall and the F1 score of each
+group and the macro F1.
 ```
 
-**Expected result:** "answer" = 0.2961
+**Expected result.** patient_accuracy, the accuracy on the 30 test patients, is at least 0.8.
 
-### Prompt 2.2: The network and its parameters
+## Stop 5: Mini project: EchoNet-Dynamic (optional)
 
-**Goal.** Build the network of the course and count its weights.
+[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-03/NB03_deep_learning_and_cnns.ipynb#scrollTo=stop-5-prompt) · [Topic 7 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-03/lecture.html#topic-7)
+
+This stop is optional: It needs a copy of EchoNet-Dynamic of your own, obtained through a personal registration.
+
+### Prompt 5.1: Normal or abnormal EF from two frames
 
 ```text
-Role: You are helping a cardiologist who does not write code. The code will be pasted into a Jupyter
-notebook and run there.
-Context: The cardiologist wants to build a small convolutional network for the groups of ACDC and to
-know how many weights it learns.
-Data: The notebook holds a table named "data" with 270 short-axis slices of cine MR, the three
-middle slices of each of the 90 patients of ACDC. Each row is a slice: "patient" gives the patient,
-"group" the group of the patient ("NOR", "DCM" or "HCM") and "set" the set of the patient
-("training", 45 patients; "validation", 15 patients; "test", 30 patients). Each cell of the columns
-"end-diastole" and "end-systole" holds an image of 64 × 64 pixels with values from 0 to 1; one pixel
-is 2 mm.
-Task: Build a small convolutional network that receives the two frames of a slice as two channels.
-It has three blocks; each block has a convolution with 3 × 3 kernels that keeps the size of the
-image, batch normalisation, ReLU and a 2 × 2 max pooling. The blocks have 8, 16 and 32 kernels.
-After the blocks come flattening, dropout with a rate of 0.3 and one linear layer that gives a score
-to each of the three groups. Count the weights that the network learns, its trainable parameters.
-Constraints: Use only this table. The code must not read files, download anything from the internet
-or install programs.
-Output: Print the number of trainable parameters and keep it under the name "answer".
-Test: For the first four training slices, the network must return four rows of three scores.
+Write an application in Python that runs in a single code cell.
+1. Open EchoNet-Dynamic.zip with zipfile without unpacking it. Find the file whose name ends in
+FileList.csv; the part of its name before FileList.csv is the folder of the data set. Read
+FileList.csv (FileName, EF, Split) and VolumeTracings.csv (FileName, Frame) with pandas. The videos
+are in the folder Videos; add .avi to FileName where it is missing.
+2. Keep the videos that have tracings. With random_state 2026, sample 1000 videos of the split TRAIN
+and 400 of the split TEST.
+3. For each video, read its frames with cv2.VideoCapture from a temporary file, turn them into grey
+with cv2.cvtColor, and take the two traced frames: the first frame of the video in
+VolumeTracings.csv is the end-systolic and the last the end-diastolic frame. Resize both to 64 × 64
+with cv2.INTER_AREA, divide by 255 and stack them as two channels, ED first.
+4. The label is 1 when the EF is below 50 and 0 otherwise. Normalise the images with the mean and
+the standard deviation of the training images.
+5. After torch.manual_seed(2026), build three blocks of Conv2d (3 × 3, padding 1) with 8, 16 and 32
+filters, each followed by BatchNorm2d, ReLU and MaxPool2d(2), then Flatten, Dropout(0.3) and
+Linear(2048, 2). Train it for 15 epochs with Adam (learning rate 0.003), nn.CrossEntropyLoss and
+mini-batches of 32.
+6. Compute the softmax probability of an abnormal EF for the test videos in evaluation mode, and
+print and store the AUC (sklearn roc_auc_score) as echo_auc.
 ```
 
-**Expected result:** "answer" = 12,219
+**Expected result.** echo_auc, the AUC for an EF below 50 percent, is at least 0.75.
 
-### Prompt 2.3: Training with early stopping and a decision per patient
+## Weekly project: The imaging laboratory
 
-**Goal.** Train the network and judge it as a clinic would: one decision for each patient.
+[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-03/NB03_deep_learning_and_cnns.ipynb#scrollTo=project)
 
 ```text
-Role: You are helping a cardiologist who does not write code. The code will be pasted into a Jupyter
-notebook and run there.
-Context: The cardiologist wants to train a small convolutional network on the cine MR slices of ACDC
-and to judge it on the test patients as a clinic would, with one decision for each patient.
-Data: The notebook holds a table named "data" with 270 short-axis slices of cine MR, the three
-middle slices of each of the 90 patients of ACDC. Each row is a slice: "patient" gives the patient,
-"group" the group of the patient ("NOR", "DCM" or "HCM") and "set" the set of the patient
-("training", 45 patients; "validation", 15 patients; "test", 30 patients). Each cell of the columns
-"end-diastole" and "end-systole" holds an image of 64 × 64 pixels with values from 0 to 1; one pixel
-is 2 mm.
-Task: Normalise the pixels with the mean and the standard deviation of the training slices. Build a
-small convolutional network that receives the two frames of a slice as two channels. It has three
-blocks; each block has a convolution with 3 × 3 kernels that keeps the size of the image, batch
-normalisation, ReLU and a 2 × 2 max pooling. The blocks have 8, 16 and 32 kernels. After the blocks
-come flattening, dropout with a rate of 0.3 and one linear layer that gives a score to each of the
-three groups. Train it on the training slices with the cross-entropy loss. After every epoch,
-measure the loss on the validation slices without learning from them, and keep the weights of the
-epoch with the lowest validation loss (early stopping). Make the random choices the same in every
-run by using the number 2026 as the starting value. Then compute the probabilities of the three
-groups for every test slice, average them over the three slices of each test patient, and take the
-group with the largest mean as the decision for the patient.
-Constraints: Use only this table. The code must not read files, download anything from the internet
-or install programs.
-Output: Print the epoch with the lowest validation loss and the share of the 30 test patients whose
-decision equals their group, with three decimals; keep the share under the name "answer".
-Test: There must be 30 test patients, and the three mean probabilities of each patient must add up
-to 1.
+Write an application in Python that runs in a single code cell.
+1. Download the file list of the ACDC data set from
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/acdc/acdc_files.csv
+as acdc_files.csv, unless the file is already there (columns patient, group, split, ed_frame,
+es_frame, file, item_id). For the 90 patients whose group is NOR, DCM or HCM, download all files
+from https://humanheart-project.creatis.insa-lyon.fr/database/api/v1/item/<item_id>/download into
+acdc/<patient>/<file>, skipping files that already exist. Info.cfg has lines "Key: value" with ED,
+ES, Group, Height and Weight; images are <patient>_frame<two digits>.nii.gz, contours
+<patient>_frame<two digits>_gt.nii.gz (label 3: left ventricular cavity, label 2: myocardium). Read
+them with nibabel.
+2. Measurements of every patient: EDV and ESV in mL, EF in percent, body surface area BSA =
+sqrt(height × weight / 3600), LVEDVI = EDV / BSA and the thickest wall at ED in mm. For the wall, on
+every slice with at least 20 pixels of myocardium, compute scipy.ndimage.distance_transform_edt of
+(cavity or myocardium) with the pixel size as sampling; the edge of the cavity is cavity &
+~binary_erosion(cavity) & binary_dilation(myocardium); the wall of the slice is the largest distance
+on this edge minus one pixel size; take the largest value over the slices.
+3. Rules of ACDC: DCM if LVEDVI > 100 and EF < 40; otherwise HCM if the thickest wall > 15 and EF >=
+50; otherwise NOR.
+4. Network: For every patient, take the three slices nearest to the middle of the slices that
+contain label 3 at ED. For each slice, cut a square of 128 mm around the centre of mass of labels 2
+and 3 at ED (after .T) from the ED and the ES image, resample it to 64 × 64 pixels with
+scipy.ndimage.map_coordinates (order 1), using the pixel size of header.get_zooms(), and scale it
+between its 1st and 99th percentile to 0 to 1; stack the ED and the ES square as two channels. The
+test set is the patients with split testing; from the sorted names of the training patients, choose
+5 patients of each group for validation with np.random.RandomState(2026).choice. Normalise all
+images with the mean and the standard deviation of the training images. After
+torch.manual_seed(2026), build three blocks of Conv2d (3 × 3, padding 1) with 8, 16 and 32 filters,
+each followed by BatchNorm2d, ReLU and MaxPool2d(2), then Flatten, Dropout(0.3) and Linear(2048, 3).
+Train for 40 epochs with Adam (learning rate 0.003), nn.CrossEntropyLoss and mini-batches of 16
+slices in a random order of a torch.Generator seeded with 2026, and keep the weights of the epoch
+with the lowest validation loss. In evaluation mode and with torch.no_grad(), average the softmax
+probabilities of the three slices of each test patient.
+5. Make a table named report with one row per test patient: group, edv, esv, ef, lvedvi, wall, the
+decision of the rules, the three probabilities of the network, its decision and a note that says
+whether the two decisions agree. Print how many patients the rules and the network place correctly.
+6. Make a small interface with ipywidgets: a Dropdown with the test patients (starting with
+patient134) and an Output area that shows the ED and the ES frame of the middle slice, a bar chart
+of the three probabilities and the preliminary report of the chosen patient as text.
 ```
 
-**Expected result:** "answer" = 0.933
+**Expected result.** The table report has one row for each of the 30 test patients, among them patient134, and the screen of the laboratory appears below the cell.
 
-### Prompt 2.4: The confusion matrix and the macro F1
+## Fix prompt
 
-**Goal.** Read the result class by class and find the patients that the network misses. The data cell trains the network of the course once, which takes about a minute.
-
-```text
-Role: You are helping a cardiologist who does not write code. The code will be pasted into a Jupyter
-notebook and run there.
-Context: For the 30 test patients of ACDC, the cardiologist wants to read the decisions of a network
-group by group and to find the patients that it misses.
-Data: The notebook holds a table named "data". Each row is a test patient: "patient" gives the name,
-"true group" the group given by the experts and "decision" the group chosen by the network; both are
-"NOR", "DCM" or "HCM".
-Task: Build the confusion matrix with the true groups in the rows and the decisions in the columns,
-both in the order NOR, DCM, HCM, and print it. Compute the F1 score of each group and their plain
-mean, the macro F1. Print the names of the patients whose decision differs from their true group.
-Constraints: Use only this table. The code must not read files, download anything from the internet
-or install programs.
-Output: Print the macro F1 with three decimals and keep it under the name "answer".
-Test: The confusion matrix must add up to 30 patients, and each of its rows to 10.
-```
-
-**Expected result:** "answer" = 0.933
-
-## Stop 3: Mini project: EchoNet-Dynamic, normal or abnormal (with your registration)
-
-*[Lecture page: practice stop 3](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-03/lecture.html#stop-3) · Jupyter notebook: «Stop 3 · Prompt and application», [open in Colab](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-03/NB03_deep_learning_and_cnns.ipynb#scrollTo=stop-3-prompt)*
-
-The mini project of the session uses EchoNet-Dynamic, the echocardiography videos that each participant obtains through a personal registration at Stanford AIMI. Without a registration, follow the run of the instructor on the shared screen. With one, paste your personal download link into the first cell of this stop in the notebook, or put the zip file into the folder data/echonet of the course folder. The data stay in your Colab session or on your computer and never enter a prompt: The prompts describe only the table that the notebook prepares.
-
-### Prompt 3.1: The videos and their sets
-
-**Goal.** Check that the copy is complete before any analysis.
+If the code of a prompt stops with an error, or if the check cell prints *not yet*, send the text below to the AI tool. Replace the square brackets with the whole error message, or with the text of the check cell.
 
 ```text
-Role: You are helping a cardiologist who does not write code. The code will be pasted into a Jupyter
-notebook and run there.
-Context: Before any analysis, the cardiologist wants to check that a copy of the echocardiography
-data set EchoNet-Dynamic, obtained through a personal registration, is complete.
-Data: The notebook holds a table named "data" with the videos of the cardiologist's own copy of
-EchoNet-Dynamic, a data set of echocardiography videos. Each row is a video: "video" gives its name,
-"EF" the ejection fraction in percent, and "set" the set chosen by the authors ("training",
-"validation" or "test").
-Task: Print the number of videos in each set and the total number of videos.
-Constraints: Use only this table. The code must not read files, download anything from the internet
-or install programs.
-Output: Keep the total number of videos under the name "answer".
-Test: The set "training" must hold 7,465 videos, the set "validation" 1,288 and the set "test"
-1,277.
-```
-
-**Expected result:** "answer": 10,030 for a complete copy
-
-### Prompt 3.2: The share of abnormal EF
-
-**Goal.** Know how common the abnormal class is before judging a model.
-
-```text
-Role: You are helping a cardiologist who does not write code. The code will be pasted into a Jupyter
-notebook and run there.
-Context: Before a model of EchoNet-Dynamic is judged, the cardiologist wants to know how common an
-abnormal ejection fraction, below 50 percent, is among the test videos.
-Data: The notebook holds a table named "data" with the videos of the cardiologist's own copy of
-EchoNet-Dynamic, a data set of echocardiography videos. Each row is a video: "video" gives its name,
-"EF" the ejection fraction in percent, and "set" the set chosen by the authors ("training",
-"validation" or "test").
-Task: Select the videos whose set is "test" and compute the share of them with an EF below 50
-percent.
-Constraints: Use only this table. The code must not read files, download anything from the internet
-or install programs.
-Output: Print the share with three decimals and keep it under the name "answer".
-Test: The share must lie between 0 and 1, and the number of test videos must be 1,277.
-```
-
-**Expected result:** "answer": the value of the ready code on your copy
-
-### Prompt 3.3: The network of the course on echocardiography
-
-**Goal.** Train the same network on the end-diastolic and end-systolic frames of the videos and measure how well it recognises an abnormal EF. The data cell reads 1,400 videos, which takes a few minutes.
-
-```text
-Role: You are helping a cardiologist who does not write code. The code will be pasted into a Jupyter
-notebook and run there.
-Context: The cardiologist wants to know how well a small convolutional network recognises an
-ejection fraction below 50 percent from two frames of an echocardiography video, the end-diastolic
-and the end-systolic one.
-Data: The notebook holds a table named "data" with 1,000 training videos and 400 test videos of
-EchoNet-Dynamic. Each row is a video: "set" says "training" or "test", and "abnormal" is 1 when the
-EF is below 50 percent and 0 otherwise. Each cell of the columns "end-diastole" and "end-systole"
-holds the traced frame of that phase as an image of 64 × 64 pixels with values from 0 to 1.
-Task: Normalise the pixels with the mean and the standard deviation of the training videos. Build a
-small convolutional network that receives the two frames of a video as two channels. It has three
-blocks; each block has a convolution with 3 × 3 kernels that keeps the size of the image, batch
-normalisation, ReLU and a 2 × 2 max pooling. The blocks have 8, 16 and 32 kernels. After the blocks
-come flattening, dropout with a rate of 0.3 and one linear layer that gives two scores, one for a
-normal and one for an abnormal EF. Train it on the training videos with the cross-entropy loss. Make
-the random choices the same in every run by using the number 2026 as the starting value. Then
-compute the probability of an abnormal EF for each test video and the area under the ROC curve
-(AUC).
-Constraints: Use only this table. The code must not read files, download anything from the internet
-or install programs.
-Output: Print the AUC with three decimals and keep it under the name "answer".
-Test: There must be 1,000 training videos with two frames of 64 × 64 pixels, and the AUC must lie
-between 0.5 and 1.
-```
-
-**Expected result:** "answer": a value between 0.6 and 1.0, which varies a little from computer to computer
-
-## Prompts for repairing, explaining and reviewing code
-
-These prompts work with the code of any step. The parts in square brackets are replaced before the prompt is sent.
-
-### Repair code that runs but does not pass the check
-
-```text
-The code below was written for this task: [paste the Task line of the prompt]. It runs, but the
-check of the course prints "not yet". Find the error, explain it in two sentences and return the
-corrected code. The result must still be kept under the name "answer".
-
-[paste the code here]
-```
-
-### Understand an error message
-
-```text
-Running the code below in a Jupyter notebook gives the error message that follows. Explain the cause
-in plain language and return the corrected code.
-
-[paste the code here]
-
-[paste the error message here]
-```
-
-### Explain the code
-
-```text
-Explain the code below line by line for a physician who does not write code. Then name two ways in
-which it could give a wrong result without an error message.
-
-[paste the code here]
-```
-
-### Ask for a review of a training loop
-
-```text
-Review the code below, which trains and evaluates a classifier of medical images. Check six points.
-Is the split into training, validation and test sets made by patient? Does the normalisation use
-statistics of the training images only? Is the network switched to training mode for learning and to
-evaluation mode for measuring? Is the evaluation done without recording gradients? Does the output
-layer fit the loss, with no extra softmax before a cross-entropy that applies its own? Does the
-reported measure suit the classes and give one decision per patient? Answer with a short list, then
-return the corrected code.
-
-[paste the code here]
-```
-
-## Prompts of the weekly project
-
-The [weekly project](README.md#weekly-project) can be built with four prompts, one for each step. The section *Weekly project* at the end of the Jupyter notebook prepares the table of each prompt and opens on its own. The project has no check and no ready code, because its results go into the report. The test of a step must hold before the next prompt is sent, and the report lists all four prompts in the AI usage log.
-
-### Project step 1: Train the network
-
-```text
-Role: You are helping a cardiologist who does not write code. The code will be pasted into a Jupyter
-notebook and run there.
-Context: The cardiologist wants to train a small convolutional network on the cine MR slices of ACDC
-with early stopping, and to see how the losses of the training and the validation slices develop.
-Data: The notebook holds a table named "data" with 270 short-axis slices of cine MR, the three
-middle slices of each of the 90 patients of ACDC. Each row is a slice: "patient" gives the patient,
-"group" the group of the patient ("NOR", "DCM" or "HCM") and "set" the set of the patient
-("training", 45 patients; "validation", 15 patients; "test", 30 patients). Each cell of the columns
-"end-diastole" and "end-systole" holds an image of 64 × 64 pixels with values from 0 to 1; one pixel
-is 2 mm.
-Task: Normalise the pixels with the mean and the standard deviation of the training slices. Build a
-small convolutional network that receives the two frames of a slice as two channels. It has three
-blocks; each block has a convolution with 3 × 3 kernels that keeps the size of the image, batch
-normalisation, ReLU and a 2 × 2 max pooling. The blocks have 8, 16 and 32 kernels. After the blocks
-come flattening, dropout with a rate of 0.3 and one linear layer that gives a score to each of the
-three groups. Train it on the training slices with the cross-entropy loss. Make the random choices
-the same in every run by using the number 2026 as the starting value. After every epoch, measure the
-loss on the validation slices without learning from them, and keep the weights of the epoch with the
-lowest validation loss. Draw the training and the validation loss against the epochs.
-Constraints: Use only this table. The code must not read files, download anything from the internet
-or install programs.
-Output: Show the figure of the two losses, and keep the epoch with the lowest validation loss under
-the name "answer".
-Test: After the kept weights are loaded, the validation loss must again have its lowest value.
-```
-
-### Project step 2: The confusion matrix of the network
-
-```text
-Role: You are helping a cardiologist who does not write code. The code will be pasted into a Jupyter
-notebook and run there.
-Context: For the 30 test patients of ACDC, the cardiologist wants to see the confusion matrix of a
-network with one decision for each patient, and the precision, the recall and the F1 score of each
-group.
-Data: The notebook holds a table named "data" with the 90 test slices, three for each of the 30 test
-patients. Each row is a slice: "patient" gives the patient, "true group" the group given by the
-experts, and "NOR", "DCM" and "HCM" the probabilities of the three groups, from 0 to 1, that the
-network of the course gives to the slice. The data cell trains this network once, which takes about
-a minute.
-Task: Average the probabilities over the slices of each patient and take the group with the largest
-mean as the decision. Build the confusion matrix of the 30 patients with the true groups in the rows
-and the decisions in the columns, both in the order NOR, DCM, HCM. Compute the precision, the recall
-and the F1 score of each group, and the macro F1.
-Constraints: Use only this table. The code must not read files, download anything from the internet
-or install programs.
-Output: Show the matrix and a table of the three measures by group, and keep the macro F1 under the
-name "answer".
-Test: The matrix must add up to 30, and each of its rows to 10.
-```
-
-### Project step 3: The rules on the same patients
-
-```text
-Role: You are helping a cardiologist who does not write code. The code will be pasted into a Jupyter
-notebook and run there.
-Context: The cardiologist wants to compare the network with the measurement rules of ACDC on the
-same 30 test patients.
-Data: The notebook holds a table named "data" with the 30 test patients of ACDC in the groups NOR
-(normal), DCM (dilated cardiomyopathy) and HCM (hypertrophic cardiomyopathy). Each row is a patient:
-"patient" gives the name, "group" the group, "LVEF" the left ventricular ejection fraction in
-percent, "LVEDVI" the left ventricular end-diastolic volume indexed to the body surface area in
-mL/m², and "thickest wall" the thickest segment of the wall at end-diastole in mm. All were measured
-on the contours of the experts.
-Task: Apply the rules of ACDC: The patient is DCM if LVEF is below 40 and LVEDVI above 100;
-otherwise HCM if the thickest wall is above 15 and LVEF is 50 or more; otherwise NOR. Build the
-confusion matrix of group against rule, in the order NOR, DCM, HCM, and compute the accuracy.
-Constraints: Use only this table. The code must not read files, download anything from the internet
-or install programs.
-Output: Show the matrix and print the accuracy with three decimals, and keep the accuracy under the
-name "answer".
-Test: The matrix must add up to 30.
-```
-
-### Project step 4: The errors
-
-```text
-Role: You are helping a cardiologist who does not write code. The code will be pasted into a Jupyter
-notebook and run there.
-Context: For the test patients that a network of ACDC misclassifies, the cardiologist wants to see
-where the thickest wall of the left ventricle lies, from the base to the apex.
-Data: The notebook holds a table named "data" with the misclassified test patients of the network of
-the course. Each row is one short-axis slice of one of these patients at end-diastole: "patient"
-gives the patient, "true group" and "decision" the group of the experts and the group of the
-network, "slice" the number of the slice from the base (0) to the apex, "thickest wall" the thickest
-segment of the wall in that slice in mm, and "seen by the network" says "yes" for the three middle
-slices, the only ones that the network saw.
-Task: For every patient, plot the thickest wall against the number of the slice and mark the slices
-that the network saw. Print the slice with the thickest wall of the examination and whether the
-network saw it.
-Constraints: Use only this table. The code must not read files, download anything from the internet
-or install programs.
-Output: Show one figure for each patient, and keep the number of misclassified patients under the
-name "answer".
-Test: Each patient must have exactly three slices with "yes" in "seen by the network", and the
-number of patients must equal the number of errors in the confusion matrix of project step 2.
+The code you wrote did not give the expected result: [error message or text of the check cell].
+Explain the cause of the problem in two sentences and write the whole code again, corrected.
 ```
 
 ---

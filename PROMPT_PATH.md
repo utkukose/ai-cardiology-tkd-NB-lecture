@@ -5,44 +5,44 @@ Turkish Society of Cardiology · First version: November 2026
 
 [Course home](README.md) · [Python basics](PYTHON_PATH.md) · [Your own data](OWN_DATA.md) · [Türkçe](PROMPT_PATH.tr.md)
 
-The course has one main route, the lecture page of each week. At its practice stops, the work continues in the Jupyter notebook of the week, where every stop has three parts: **Python basics**, **Prompt and application** and **Ready application**. This guide is about the prompts of the part «Prompt and application». They are meant for participants who do not write code and who may never have used an artificial intelligence (AI) assistant. An AI assistant writes the code from a ready prompt, a written instruction, and the participant runs the code and checks the result. The Python basics of the same stop teach how to write such code ([PYTHON_PATH.md](PYTHON_PATH.md)), and the ready application shows the complete program of the stop.
+The topics of each week are taught on the lecture page and applied at the stops of the Python notebook of the week, where every stop has three parts: **Python basics**, **Prompt and application** and **Ready application**. This guide is about the prompts of the part «Prompt and application». They are meant for participants who do not write code and who may never have used an artificial intelligence (AI) tool. An AI tool writes the code from a ready prompt, a written instruction, and the participant runs the code and checks the result. The Python basics of the same stop teach how to write such code ([PYTHON_PATH.md](PYTHON_PATH.md)), and the ready application shows the complete program of the stop.
 
 ## What happens at a practice stop
 
-The lecture page has two or three practice stops each week. At a stop, the button **2 · Prompt and application** opens the Jupyter notebook in Google Colab at the start of this part. In Jupyter on your own computer, the heading «Stop N · Prompt and application» is in the table of contents. A stop has three to five prompts, and every prompt is worked in the same way.
+The lecture page has two or three practice stops each week. At a stop, the button **2 · Prompt and application** opens the Python notebook in Google Colab at the start of this part. In Jupyter on your own computer, the heading «Stop N · Prompt and application» is in the table of contents. A stop has three to five prompts, and every prompt is worked in the same way.
 
 | Step | What to do |
 |---|---|
-| 1. Read | Read the goal of the prompt in the Jupyter notebook. |
+| 1. Read | Read the goal of the prompt in the Python notebook. |
 | 2. Prepare the data | Run the start cell of the part once, then the data cell under the prompt. The data cell prepares the table "data" that the prompt describes and shows it. |
-| 3. Copy and send | Copy the prompt and send it to an AI assistant: Gemini in Google Colab, or ChatGPT, Claude, Copilot or Gemini in another browser tab. |
-| 4. Run | Paste the code of the assistant into the cell below the data cell and run it. |
+| 3. Copy and send | Copy the prompt and send it to an AI tool: Gemini in Google Colab, or ChatGPT, Claude, Copilot or Gemini in another browser tab. |
+| 4. Run | Paste the code of the AI tool into the cell below the data cell and run it. |
 | 5. Check | Run the check cell. It prints *correct* or *not yet* and the value of the result "answer". |
 | 6. Repair | If the check prints *not yet*, send the repair prompt with the code. If the result is still wrong, run the *Ready code* cell, which gives the correct result. |
-| 7. Explain and log | Ask the assistant to explain the code in plain language, and write the tool, the prompt and what was checked in the AI usage log. |
+| 7. Explain and log | Ask the AI tool to explain the code in plain language, and write the tool, the prompt and what was checked in the AI usage log. |
 
 The part opens with a start cell that repeats the setup and the data calls that the part uses, so it can also be started on another day. Each prompt then has its own data cell, which prepares and shows the table "data" that the prompt describes. The *Ready code* cell of each prompt always gives the correct result: Nobody gets stuck, and the next prompt can always start. The part «Ready application» that follows holds the complete program of the stop.
 
-## Which assistant?
+## Which AI tool?
 
-Any assistant that writes Python can be used, and the prompts of the course work with all of them.
+Any AI tool that writes Python can be used, and the prompts of the course work with all of them.
 
-| Assistant | Where it runs | What to know |
+| AI tool | Where it runs | What to know |
 |---|---|---|
 | [Gemini in Colab](https://developers.googleblog.com/en/new-ai-first-google-colab-now-available-to-everyone/) | Google Colab | Built into Colab and opened with its button at the top of the window. It writes code from a description and explains errors. The features may differ by account and region. |
-| A chat assistant such as ChatGPT, Claude, Copilot or Gemini | A second tab of the web browser | The prompt is pasted into the chat, and the code is copied back into the notebook. |
+| A chat tool such as ChatGPT, Claude, Copilot or Gemini | A second tab of the web browser | The prompt is pasted into the chat, and the code is copied back into the notebook. |
 | [Anaconda Assistant](https://docs.anaconda.com/anaconda-notebooks/local-assistant) | JupyterLab in Anaconda, through Anaconda Toolbox (`conda install anaconda-toolbox`) | It needs an Anaconda account. A free account has a limited number of requests. |
 | [Jupyter AI](https://jupyter-ai.readthedocs.io/en/latest/) | JupyterLab in Anaconda | An open-source extension with a chat panel. It needs the application programming interface (API) key of a model provider or a local model. Providers may charge for their use. |
 
-The course does not depend on any one of these tools. Assistants change often, so the setup of each tool follows its own documentation.
+The course does not depend on any one of these tools. AI tools change often, so the setup of each tool follows its own documentation.
 
 ## The prompt card
 
-Every prompt of the course has the same seven fields, and reading them teaches how to write a good request to an assistant. A prompt is written in clinical language. Only two names from the code appear in it: "data", the table that the data cell of each prompt prepares and shows, and "answer", the name under which the result is kept for the check. No package, function or setting of the code is named.
+Every prompt of the course has the same seven fields, and reading them teaches how to write a good request to an AI tool. A prompt is written in clinical language. Only two names from the code appear in it: "data", the table that the data cell of each prompt prepares and shows, and "answer", the name under which the result is kept for the check. No package, function or setting of the code is named.
 
 | Field | What it states |
 |---|---|
-| Role | Who the assistant helps, and where its code will run: A cardiologist who does not write code, and a Jupyter notebook |
+| Role | Who the AI tool helps, and where its code will run: A cardiologist who does not write code, and a Python notebook |
 | Context | The clinical question of the prompt |
 | Data | The table "data": its rows, its columns and their units, and for signals the number of samples per second |
 | Task | One clear task, with its formula or its rule |
@@ -50,15 +50,15 @@ Every prompt of the course has the same seven fields, and reading them teaches h
 | Output | What is printed or drawn, and the result kept under the name "answer" |
 | Test | A case whose answer is known, or a plausible range, so that the result can be checked |
 
-An assistant can write code that runs without an error and still gives a wrong number. The check of every prompt is therefore the most important part of the work with the prompts.
+An AI tool can write code that runs without an error and still gives a wrong number. The check of every prompt is therefore the most important part of the work with the prompts.
 
 ## Where the prompts are
 
-| Week | Prompt library | Prompts in the Jupyter notebook | Interactive lab |
+| Week | Prompt library | Prompts in the Python notebook | Interactive lab |
 |---|---|---|---|
 | 1 | [PROMPTS.md](en/week-01/PROMPTS.md) | 10 prompts at 3 stops | Part F, prompt workshop |
 | 2 | [PROMPTS.md](en/week-02/PROMPTS.md) | 9 prompts at 3 stops | Part F, prompt workshop |
-| 3 | [PROMPTS.md](en/week-03/PROMPTS.md) | 10 prompts at 3 stops | Part F, prompt workshop |
+| 3 | [PROMPTS.md](en/week-03/PROMPTS.md) | 5 prompts at 5 stops and the project prompt | |
 | 4 | [PROMPTS.md](en/week-04/PROMPTS.md) | 9 prompts at 3 stops | Part F, prompt workshop |
 | 5 | [PROMPTS.md](en/week-05/PROMPTS.md) | 11 prompts at 3 stops | Part F, prompt workshop |
 | 6 | [PROMPTS.md](en/week-06/PROMPTS.md) | 11 prompts at 3 stops | Part F, prompt workshop |
@@ -68,7 +68,7 @@ An assistant can write code that runs without an error and still gives a wrong n
 | 10 | [PROMPTS.md](en/week-10/PROMPTS.md) | 10 prompts at 3 stops | Part F, prompt workshop |
 | 11 | [PROMPTS.md](en/week-11/PROMPTS.md) | 9 prompts at 3 stops | Part F, prompt workshop |
 
-The prompt library of the week holds every prompt of the practice stops with a copy button on GitHub, the prompts for repairing code and the prompts of the weekly project. Part F of the interactive lab trains the prompt card with a quality meter and a privacy check.
+The prompt file of the week holds every prompt of the stops with a copy button on GitHub, the fix prompt and the prompts of the weekly project. In the weeks with a Part F, the interactive lab trains the prompt card with a quality meter and a privacy check. The prompts of Week 3 ask for the whole application, from the download of the data to the result, and need no data cell.
 
 ## Privacy
 
@@ -76,7 +76,7 @@ No patient data enter a prompt. This includes names, dates of birth, national id
 
 ## The AI usage log and assessment
 
-Code written with the prompts counts like code typed by hand. A weekly project is scored on its results, its methods and their explanation, its discussion and its records, as the [syllabus](SYLLABUS.md#assessment-and-certificate) describes. Each weekly project adds an AI usage log with one row for each use of an assistant: the tool, the prompt, what was checked and what was changed.
+Code written with the prompts counts like code typed by hand. A weekly project is scored on its results, its methods and their explanation, its discussion and its records, as the [syllabus](SYLLABUS.md#assessment-and-certificate) describes. Each weekly project adds an AI usage log with one row for each use of an AI tool: the tool, the prompt, what was checked and what was changed.
 
 ## References
 

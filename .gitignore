@@ -10,12 +10,21 @@ __pycache__/
 # Files created by the notebooks when they are opened outside the course folder
 ai-cardiology-course/
 
-# Data sets that every participant downloads from their source (never part of the repository)
-data/acdc/
+# Data sets that every participant downloads from their source (never part of the repository);
+# only the file list of ACDC, with the numbers of the files in its database, is kept
+data/acdc/*
+!data/acdc/acdc_files.csv
+data/afdb/
 data/arcade/
 data/camus/
 data/echonet/
 data/ptbxl/
+
+# Files that the Python notebooks download next to themselves
+**/acdc/patient*/
+*/week-*/acdc_files.csv
+*/hafta-*/acdc_files.csv
+EchoNet-Dynamic.zip
 
 # Exports of the interactive labs and personal work
 my_caliper_measurements.csv
