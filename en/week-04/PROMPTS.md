@@ -1,499 +1,306 @@
-# Prompt library, Week 4
+# Prompts of Week 4
 
 **Artificial Intelligence with Python: A Hands-on Training Program for Cardiologists**<br>
 Turkish Society of Cardiology · First version: November 2026
 
 [Week 4](README.md) · [Türkçe](../../tr/hafta-04/PROMPTLAR.md)
 
-This library holds every prompt of the practice stops of Week 4, from the parts *Prompt and application* of the Jupyter notebook, written on the prompt card of the course. Each prompt can be copied as it stands into an artificial intelligence (AI) assistant; GitHub shows a copy button in the corner of each box. The code that comes back goes into the Jupyter notebook, into the empty cell under the prompt of the same number, and runs there.
+This file holds every prompt of the Python notebook of Week 4: the prompts of the parts *Prompt and application* of the stops, the prompt of the weekly project and the fix prompt. Each prompt asks an AI tool for a whole application, from the download of the data to the result. On GitHub, every prompt has a copy button in its upper right corner.
 
-No prompt of the course contains patient data, and none should be added. Real patient data never enter a prompt, a cloud notebook or an AI chat.
+The prompts contain no patient data, and no patient data may be added to them. Real patient data are processed only on the computer of the institution; they never go into a prompt, into Google Colab or into an AI tool.
 
 1. [Working with a prompt](#working-with-a-prompt)
-2. [Stop 1: Mini project: Cardiomyopathy from few labelled images with EfficientNet-B0](#stop-1-mini-project-cardiomyopathy-from-few-labelled-images-with-efficientnet-b0)
-3. [Stop 2: Pixel-wise segmentation training: a U-Net on CAMUS](#stop-2-pixel-wise-segmentation-training-a-u-net-on-camus)
-4. [Stop 3: Automatic EF with Simpson's method and the agreement with the expert](#stop-3-automatic-ef-with-simpsons-method-and-the-agreement-with-the-expert)
-5. [Prompts for repairing, explaining and reviewing code](#prompts-for-repairing-explaining-and-reviewing-code)
-6. [Prompts of the weekly project](#prompts-of-the-weekly-project)
+2. [Stop 1: EfficientNet-B0 and DenseNet-121 from ImageNet](#stop-1-efficientnet-b0-and-densenet-121-from-imagenet)
+3. [Stop 2: Frozen features and a new last layer for ACDC](#stop-2-frozen-features-and-a-new-last-layer-for-acdc)
+4. [Stop 3: Few patients: Frozen features against fine-tuning](#stop-3-few-patients-frozen-features-against-fine-tuning)
+5. [Stop 4: Mini project: Reduced EF on the echocardiograms of CAMUS](#stop-4-mini-project-reduced-ef-on-the-echocardiograms-of-camus)
+6. [Stop 5: A U-Net for the echocardiograms of CAMUS](#stop-5-a-u-net-for-the-echocardiograms-of-camus)
+7. [Stop 6: The EF by the biplane method of discs](#stop-6-the-ef-by-the-biplane-method-of-discs)
+8. [Stop 7: Agreement with the expert: Bland-Altman](#stop-7-agreement-with-the-expert-bland-altman)
+9. [Weekly project: Automatic ejection fraction](#weekly-project-automatic-ejection-fraction)
+10. [Fix prompt](#fix-prompt)
 
 ## Working with a prompt
 
 | Step | What to do |
 |---|---|
-| 1. Read | Read the goal of the prompt in the Jupyter notebook. |
-| 2. Prepare the data | Run the start cell of the part once, then the data cell under the prompt. The data cell prepares the table "data" that the prompt describes and shows it. |
-| 3. Copy and send | Copy the prompt and send it to an AI assistant: Gemini in Google Colab, or ChatGPT, Claude, Copilot or Gemini in another browser tab. |
-| 4. Run | Paste the code of the assistant into the cell below the data cell and run it. |
-| 5. Check | Run the check cell. It prints *correct* or *not yet* and the value of the result "answer". |
-| 6. Repair | If the check prints *not yet*, send the repair prompt with the code. If the result is still wrong, run the *Ready code* cell, which gives the correct result. |
-| 7. Explain and log | Ask the assistant to explain the code in plain language, and write the tool, the prompt and what was checked in the AI usage log. |
+| 1. Copy | Copy the prompt and send it to an AI tool: Gemini in Google Colab, or ChatGPT, Claude, Copilot or Gemini in another tab of the browser. |
+| 2. Paste and run | Paste the code of the AI tool into the empty cell below the prompt in the Python notebook and run it. The code downloads its data itself. |
+| 3. Check | Run the check cell. It prints whether the result is right. |
+| 4. Fix | If the code stops with an error or the check cell prints *not yet*, send the fix prompt. If the result is still not right, open and run the *Ready code* cell. |
+| 5. Explain and record | Ask the AI tool to explain the code in plain words, and write the tool, the prompt and what was checked in your AI usage log. |
 
-## Stop 1: Mini project: Cardiomyopathy from few labelled images with EfficientNet-B0
+## Stop 1: EfficientNet-B0 and DenseNet-121 from ImageNet
 
-*[Lecture page: practice stop 1](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-04/lecture.html#stop-1) · Jupyter notebook: «Stop 1 · Prompt and application», [open in Colab](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-04/NB04_transfer_learning.ipynb#scrollTo=stop-1-prompt)*
+[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-04/NB04_transfer_learning.ipynb#scrollTo=stop-1-prompt) · [Topic 1 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-04/lecture.html#topic-1)
 
-A network trained on more than a million photographs of ImageNet already knows edges, textures and shapes. In this stop EfficientNet-B0 is reused in two ways on the cardiomyopathy groups of ACDC: Its features feed a simple model, and the whole network is fine-tuned. Then only five patients per group are kept, to see how much the result depends on the patients that happen to be chosen.
-
-### Prompt 1.1: Features of a network trained on photographs
-
-**Goal.** Describe every slice with the 1280 features of EfficientNet-B0 and learn the three groups from them with a simple model.
+### Prompt 1.1: Two networks of ImageNet and what they see
 
 ```text
-Role: You are helping a cardiologist who does not write code. The code will be pasted into a Jupyter
-notebook and run there.
-Context: On the cine MR slices of the cardiomyopathy groups of ACDC, the cardiologist wants to know
-how well the features of a network trained only on photographs separate normal hearts, dilated
-cardiomyopathy and hypertrophic cardiomyopathy.
-Data: The notebook holds a table named "data" with 270 short-axis slices of cine MR, the three
-middle slices of each of the 90 patients of ACDC. Each row is a slice: "patient" gives the patient,
-"group" the group of the patient ("NOR", "DCM" or "HCM") and "set" the set of the patient
-("training", 45 patients, 15 of each group; "validation", 15 patients; "test", 30 patients). Each
-cell of the column "image" holds the slice prepared for a network trained on photographs: three
-colour channels (the end-diastolic frame, the end-systolic frame and their mean) of 128 × 128
-pixels, normalised with the means and standard deviations of ImageNet.
-Task: Use EfficientNet-B0 with its ImageNet weights, in evaluation mode. Pass the images of all
-slices through the network in groups of 32, without recording gradients, and take the output of the
-average pooling before its last layer: 1,280 numbers per slice, the features. Standardise the
-features with the training slices and fit a logistic regression on the training slices. Then compute
-the probabilities of the three groups for the test slices, average them over the three slices of
-each test patient, and take the group with the largest mean as the decision for the patient.
-Constraints: Use only this table. For the network, use only the ImageNet weights of EfficientNet-B0
-that are already on this computer; no download is needed. The code must not read files, download
-anything from the internet or install programs.
-Output: Print the share of the 30 test patients whose decision equals their group with three
-decimals, and keep it under the name "answer".
-Test: The features must form a table of 270 rows and 1,280 columns, and there must be 30 test
-patients.
+Write an application in Python that runs in a single code cell.
+1. Build EfficientNet-B0 of torchvision with the weights EfficientNet_B0_Weights.IMAGENET1K_V1 and
+set it to evaluation mode. Count all its parameters and store the number as effnet_params; count the
+parameters of its last layer (the attribute classifier) and store them as classifier_params.
+2. Build DenseNet-121 of torchvision with weights=None and store the number of its parameters as
+densenet_params.
+3. Download the file list of the ACDC data set from
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/acdc/acdc_files.csv
+as acdc_files.csv, unless the file is already there (columns patient, group, split, ed_frame,
+es_frame, file, item_id). Download the files of patient134 from
+https://humanheart-project.creatis.insa-lyon.fr/database/api/v1/item/<item_id>/download into
+acdc/patient134/<file>; skip files that already exist.
+4. Read patient134_frame01.nii.gz with nibabel, take the slice with index 6 of its third axis,
+transpose it with .T, scale it between its 1st and 99th percentile to 0 to 1, repeat it as three
+channels, resize it to 224 × 224 with torch.nn.functional.interpolate (bilinear) and normalise each
+channel with the mean (0.485, 0.456, 0.406) and the standard deviation (0.229, 0.224, 0.225) of
+ImageNet.
+5. Print the five most likely classes of ImageNet for this image with their softmax probabilities,
+using the names in EfficientNet_B0_Weights.IMAGENET1K_V1.meta["categories"].
+6. Print effnet_params, classifier_params and densenet_params with commas as thousands separators.
 ```
 
-**Expected result:** "answer" = 0.867
+**Expected result.** effnet_params is 5,288,548, classifier_params 1,281,000 and densenet_params 7,978,856.
 
-### Prompt 1.2: Fine-tuning the whole network
+## Stop 2: Frozen features and a new last layer for ACDC
 
-**Goal.** Let every layer of EfficientNet-B0 adapt to the slices, starting from the ImageNet weights. The training takes about a minute.
+[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-04/NB04_transfer_learning.ipynb#scrollTo=stop-2-prompt) · [Topic 3 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-04/lecture.html#topic-3)
+
+### Prompt 2.1: Frozen features of EfficientNet-B0 for normal hearts, DCM and HCM
 
 ```text
-Role: You are helping a cardiologist who does not write code. The code will be pasted into a Jupyter
-notebook and run there.
-Context: The cardiologist wants to know whether adapting every layer of a network trained on
-photographs to the cine MR slices of ACDC separates the three groups better than its features alone.
-Data: The notebook holds a table named "data" with 270 short-axis slices of cine MR, the three
-middle slices of each of the 90 patients of ACDC. Each row is a slice: "patient" gives the patient,
-"group" the group of the patient ("NOR", "DCM" or "HCM") and "set" the set of the patient
-("training", 45 patients, 15 of each group; "validation", 15 patients; "test", 30 patients). Each
-cell of the column "image" holds the slice prepared for a network trained on photographs: three
-colour channels (the end-diastolic frame, the end-systolic frame and their mean) of 128 × 128
-pixels, normalised with the means and standard deviations of ImageNet.
-Task: Start from EfficientNet-B0 with its ImageNet weights and replace its last layer with dropout
-at a rate of 0.3 followed by a new linear layer with three outputs, one for each group. Train the
-whole network on the training slices for 15 epochs, in shuffled groups of 16 slices, with a learning
-rate of 0.001 and the cross-entropy loss. As data augmentation, turn every group of slices by a
-random quarter turn. After every epoch, measure the loss on the validation slices without learning
-from them, and keep the weights of the epoch with the lowest validation loss. Make the random
-choices the same in every run by using the number 2026 as the starting value. Then decide for each
-test patient as a clinic would: Average the probabilities of the three groups over the three slices
-of the patient and take the group with the largest mean.
-Constraints: Use only this table. For the network, use only the ImageNet weights of EfficientNet-B0
-that are already on this computer; no download is needed. The code must not read files, download
-anything from the internet or install programs.
-Output: Print the epoch with the lowest validation loss and the share of the 30 test patients whose
-decision equals their group, with three decimals; keep the share under the name "answer".
-Test: After the kept weights are loaded, the validation loss must again have its lowest value.
+Write an application in Python that runs in a single code cell.
+1. Download the file list of the ACDC data set from
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/acdc/acdc_files.csv
+as acdc_files.csv, unless the file is already there (columns patient, group, split, ed_frame,
+es_frame, file, item_id).
+2. For the 90 patients whose group is NOR, DCM or HCM, download all files from
+https://humanheart-project.creatis.insa-lyon.fr/database/api/v1/item/<item_id>/download into
+acdc/<patient>/<file>; skip files that already exist. Info.cfg has lines "Key: value" with ED and
+ES, the numbers of the end-diastolic and end-systolic frames. The images are <patient>_frame<two
+digits>.nii.gz and their contours <patient>_frame<two digits>_gt.nii.gz (label 1 RV, 2 myocardium, 3
+LV).
+3. For every patient, take the three slices nearest to the middle of the slices that contain label 3
+at ED. For each slice, cut a square of 128 mm around the centre of mass of labels 2 and 3 at ED
+(after .T) from the ED and the ES image, resample it to 64 × 64 pixels with
+scipy.ndimage.map_coordinates (order 1), using the pixel size of header.get_zooms(), and scale it
+between its 1st and 99th percentile of the values above 0 to 0 to 1.
+4. The test set is the patients with split testing. From the training patients, choose 5 patients of
+each group for validation with np.random.RandomState(2026).choice on the sorted names; the others
+are for training.
+5. Turn each slice into three channels, ED, ES and their mean, resize it to 128 × 128 (bilinear) and
+normalise it with the mean (0.485, 0.456, 0.406) and the standard deviation (0.229, 0.224, 0.225) of
+ImageNet.
+6. Build EfficientNet-B0 of torchvision with the weights EfficientNet_B0_Weights.IMAGENET1K_V1 in
+evaluation mode and compute, without gradients, the 1280 numbers of avgpool(features(x)) for every
+slice.
+7. Fit a pipeline of StandardScaler and LogisticRegression(C=0.1, max_iter=5000) on the training
+slices. For each of the 30 test patients, average the probabilities of the three slices and take the
+group with the largest mean. Store the accuracy of the 30 test patients as frozen_accuracy.
+8. Store as head_weights the number of weights of a new last layer that would turn the 1280 features
+into the three groups (weights and biases), and print frozen_accuracy and head_weights.
 ```
 
-**Expected result:** "answer" = 0.967
+**Expected result.** frozen_accuracy, the accuracy of the frozen features on the 30 test patients, is at least 0.8, and head_weights is 3,843.
 
-### Prompt 1.3: Five patients per group
+## Stop 3: Few patients: Frozen features against fine-tuning
 
-**Goal.** See how much a result from few patients depends on which patients are chosen.
+[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-04/NB04_transfer_learning.ipynb#scrollTo=stop-3-prompt) · [Topic 4 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-04/lecture.html#topic-4)
+
+### Prompt 3.1: A learning curve of the frozen features
 
 ```text
-Role: You are helping a cardiologist who does not write code. The code will be pasted into a Jupyter
-notebook and run there.
-Context: The cardiologist wants to see how much a result from only five patients per group depends
-on which patients happen to be chosen.
-Data: The notebook holds a table named "data" with 270 short-axis slices of cine MR, the three
-middle slices of each of the 90 patients of ACDC. Each row is a slice: "patient" gives the patient,
-"group" the group of the patient ("NOR", "DCM" or "HCM") and "set" the set of the patient
-("training", 45 patients, 15 of each group; "validation", 15 patients; "test", 30 patients). The
-other 1,280 columns, "f1" to "f1280", hold the features of the slice, the output of the average
-pooling before the last layer of EfficientNet-B0, which was trained on the photographs of ImageNet.
-Task: Choose five patients at random from each group of the training set, and repeat this choice
-five times. Make the random choices the same in every run by using the number 2026 as the starting
-value. For each choice, standardise the features with the slices of the 15 chosen patients only and
-fit a logistic regression on these slices. Then compute the accuracy on the 30 test patients, with
-one decision per patient: the group with the largest mean probability over the three slices of the
-patient.
-Constraints: Use only this table. The code must not read files, download anything from the internet
-or install programs.
-Output: Print the five accuracies, and keep their mean, with three decimals, under the name
-"answer".
-Test: Every choice must hold 15 different patients, five of each group.
+Write an application in Python that runs in a single code cell.
+1. Download the file list of the ACDC data set from
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/acdc/acdc_files.csv
+as acdc_files.csv, unless the file is already there (columns patient, group, split, ed_frame,
+es_frame, file, item_id). For the 90 patients whose group is NOR, DCM or HCM, download all files
+from https://humanheart-project.creatis.insa-lyon.fr/database/api/v1/item/<item_id>/download into
+acdc/<patient>/<file>; skip files that already exist.
+2. Prepare three slices of every patient, the test set (split testing) and 5 validation patients per
+group exactly as in prompt 2.1, and compute the 1280 frozen features of EfficientNet-B0
+(IMAGENET1K_V1) of every slice from its three channels ED, ES and their mean at 128 × 128,
+normalised like ImageNet.
+3. With rng = np.random.default_rng(2026), for k in 1, 2, 5, 10 and 15 and for five draws (one draw
+for k = 15), choose k training patients of each group with rng.choice on the sorted names of the
+group, without repetition, in the order NOR, DCM, HCM.
+4. For each draw, fit a pipeline of StandardScaler and LogisticRegression(C=0.1, max_iter=5000) on
+the slices of the chosen patients and compute the accuracy on the 30 test patients, averaging the
+probabilities of the three slices of each patient.
+5. Store as few_table a table with one row per k (the index k) and the columns mean, min and max of
+the accuracies, print it and draw the mean against k with the range from min to max.
 ```
 
-**Expected result:** "answer" = 0.62
+**Expected result.** The table few_table has a mean accuracy of at least 0.8 for 15 patients per group and a lower mean for one patient per group.
 
-## Stop 2: Pixel-wise segmentation training: a U-Net on CAMUS
+## Stop 4: Mini project: Reduced EF on the echocardiograms of CAMUS
 
-*[Lecture page: practice stop 2](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-04/lecture.html#stop-2) · Jupyter notebook: «Stop 2 · Prompt and application», [open in Colab](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-04/NB04_transfer_learning.ipynb#scrollTo=stop-2-prompt)*
+[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-04/NB04_transfer_learning.ipynb#scrollTo=stop-4-prompt) · [Topic 5 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-04/lecture.html#topic-5)
 
-A segmentation network gives every pixel a label. In this stop the Dice coefficient is first computed by hand, on an outline shifted by a few pixels. Then a small U-Net learns the cavity of the left ventricle from 800 training frames of CAMUS and is measured on the 200 frames of the 50 test patients, by view and by phase.
-
-### Prompt 2.1: The Dice coefficient by hand
-
-**Goal.** See how much a small shift of an outline lowers the Dice coefficient.
+### Prompt 4.1: A reduced EF from the frozen features of the two apical views
 
 ```text
-Role: You are helping a cardiologist who does not write code. The code will be pasted into a Jupyter
-notebook and run there.
-Context: The cardiologist wants to see how much a small shift of an outline lowers the Dice
-coefficient, the usual measure of agreement between two outlines.
-Data: The notebook holds a table named "data" with 96 rows and 96 columns: the expert outline of the
-cavity of the left ventricle in the apical four-chamber frame at end-diastole of patient 201 of
-CAMUS, resized to 96 × 96 pixels. Each cell is a pixel: 1 inside the cavity and 0 outside.
-Task: Shift the cavity by 3 pixels to the right, that is, move every pixel 3 columns to the right.
-Count the pixels of the original and of the shifted cavity and the pixels that the two share.
-Compute the Dice coefficient: twice the shared pixels divided by the sum of the two counts.
-Constraints: Use only this table. The code must not read files, download anything from the internet
-or install programs.
-Output: Print the three counts, and keep the Dice coefficient, with three decimals, under the name
-"answer".
-Test: The Dice coefficient of the cavity with itself, without a shift, must be 1.
+Write an application in Python that runs in a single code cell.
+1. Download the file list of CAMUS from
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/camus/camus_files.csv
+as camus_files.csv, unless the file is already there (columns patient, split, file, item_id, bytes).
+The patients of the course are the first 200 patients of the split training in sorted order, all
+patients of the split validation and all of the split testing.
+2. Download all files of these 300 patients from
+https://humanheart-project.creatis.insa-lyon.fr/database/api/v1/item/<item_id>/download into
+camus/<patient>/<file>; skip files that already exist, and use a ThreadPoolExecutor with 8 workers.
+3. The image of a view and phase is camus/<patient>/<patient>_<2CH or 4CH>_<ED or ES>.nii.gz; read
+it with nibabel and transpose it with .T. Info_2CH.cfg has lines "Key: value"; its key EF gives the
+ejection fraction of the patient.
+4. For each patient and each of the two views, put ED/255, ES/255 and their mean into three
+channels, resize them to 128 × 128 (bilinear), normalise them with the mean (0.485, 0.456, 0.406)
+and the standard deviation (0.229, 0.224, 0.225) of ImageNet and compute, without gradients, the
+1280 numbers of avgpool(features(x)) of EfficientNet-B0 (IMAGENET1K_V1, evaluation mode).
+Concatenate the 2CH and the 4CH features of each patient into 2560 numbers.
+5. The label is 1 when the EF is below 50 percent. Fit a pipeline of StandardScaler and
+LogisticRegression(C=0.1, max_iter=5000) on the 200 training patients and store the AUC on the 50
+test patients as mini_auc.
+6. With rng = np.random.default_rng(2026), repeat the fit ten times with 20 training patients of
+each class drawn with rng.choice without repetition, and store the mean of the ten AUC values as
+mini_auc_20. Print mini_auc and mini_auc_20 and draw the ROC curve of the model of step 5.
 ```
 
-**Expected result:** "answer" = 0.877
+**Expected result.** mini_auc, the AUC of all 200 training patients for an EF below 50 percent, is at least 0.75, and mini_auc_20, the mean AUC with 20 patients per class, is lower.
 
-### Prompt 2.2: Training the U-Net
+## Stop 5: A U-Net for the echocardiograms of CAMUS
 
-**Goal.** Train a small U-Net to draw the cavity of the left ventricle and measure it on frames of patients it has never seen. The training takes about three minutes.
+[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-04/NB04_transfer_learning.ipynb#scrollTo=stop-5-prompt) · [Topic 7 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-04/lecture.html#topic-7)
+
+### Prompt 5.1: A U-Net for the LV cavity, the myocardium and the left atrium
 
 ```text
-Role: You are helping a cardiologist who does not write code. The code will be pasted into a Jupyter
-notebook and run there.
-Context: The cardiologist wants to train a small U-Net that outlines the cavity of the left
-ventricle on the apical echocardiograms of CAMUS, and to measure it on patients that the network has
-never seen.
-Data: The notebook holds a table named "data" with 1,200 frames of CAMUS: the end-diastolic and
-end-systolic frames of the apical two-chamber and four-chamber views of 300 patients. Each row is a
-frame: "patient" gives the patient, "view" the view ("2CH" or "4CH"), "phase" the phase ("ED" or
-"ES") and "set" the set of the patient ("training", 200 patients; "validation", 50 patients; "test",
-50 patients). Each cell of the column "frame" holds the frame as an image of 96 × 96 pixels with
-values from 0 to 1, and each cell of the column "cavity" the expert outline of the cavity of the
-left ventricle at the same size: 1 inside the cavity and 0 outside.
-Task: Build a small U-Net that gives two scores to every pixel, one for the cavity and one for the
-rest. It has three levels down, a bottleneck and three levels up with skip connections. Every level
-has two convolutions with 3 × 3 kernels that keep the size of the image, each followed by batch
-normalisation and ReLU. On the way down, a 2 × 2 max pooling halves the image; on the way up, a 2 ×
-2 transposed convolution doubles it, and the result is joined with the output of the same level on
-the way down. The first level has 8 channels, and the number of channels doubles at every level
-down, up to 64 in the bottleneck. A last 1 × 1 convolution gives the two scores. Train it on the
-training frames for 15 epochs, in shuffled groups of 16 frames. The loss is the sum of the
-cross-entropy and the soft Dice loss, which is one minus the Dice coefficient computed from the
-probabilities of the cavity. Use a one-cycle learning rate with a highest value of 0.003. After
-every epoch, compute the mean Dice coefficient of the validation frames, and keep the weights of the
-epoch where it is highest. Make the random choices the same in every run by using the number 2026 as
-the starting value. Then compute the probability of the cavity in every pixel of the test frames,
-threshold it at 0.5 and compute the Dice coefficient of each test frame against its expert outline.
-Constraints: Use only this table. The code must not read files, download anything from the internet
-or install programs.
-Output: Print the number of trainable parameters, and keep the mean Dice coefficient of the 200 test
-frames, with three decimals, under the name "answer".
-Test: There must be 800 training frames and 200 test frames, and the network must have 121,394
-trainable parameters.
+Write an application in Python that runs in a single code cell.
+1. Download the file list of CAMUS from
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/camus/camus_files.csv
+as camus_files.csv, unless the file is already there (columns patient, split, file, item_id, bytes).
+The patients of the course are the first 200 patients of the split training in sorted order
+(training), all patients of the split validation (validation) and all of the split testing (test).
+2. Download all files of these 300 patients from
+https://humanheart-project.creatis.insa-lyon.fr/database/api/v1/item/<item_id>/download into
+camus/<patient>/<file>; skip files that already exist, and use a ThreadPoolExecutor with 8 workers.
+3. For every patient, read the four frames camus/<patient>/<patient>_<2CH or 4CH>_<ED or ES>.nii.gz
+and their outlines <...>_gt.nii.gz with nibabel, transposed with .T. The outlines have the labels 0
+background, 1 LV cavity, 2 myocardium and 3 left atrium. Resize the images to 96 × 96 with PIL
+(bilinear) and divide them by 255; resize the outlines with the nearest neighbour.
+4. After torch.manual_seed(2026), build a U-Net with four classes: blocks of two Conv2d (3 × 3,
+padding 1), each followed by BatchNorm2d and ReLU; three steps down with 8, 16 and 32 channels and
+max pooling, a bottom of 64 channels, three steps up with ConvTranspose2d (2 × 2, stride 2),
+concatenation with the output of the same level and a block, and a last Conv2d of 1 × 1 to 4
+channels.
+5. Train it for 15 epochs on the training frames with Adam and OneCycleLR (max_lr 0.003 over all
+steps), mini-batches of 16 frames in a random order of a torch.Generator seeded with 2026, and the
+loss cross-entropy + soft Dice loss (1 minus the mean soft Dice of the classes 1 to 3, with 1 added
+to the numerator and to the denominator). After each epoch, compute the Dice coefficient of label 1
+on the validation frames in evaluation mode and keep the weights of the epoch with the highest mean.
+6. Store the mean Dice coefficient of label 1 on the 200 test frames as unet_test_dice, print it and
+save the weights of the network as unet_camus.pt.
 ```
 
-**Expected result:** "answer" = 0.924
+**Expected result.** unet_test_dice, the mean Dice coefficient of the LV cavity on the 200 test frames, is at least 0.88.
 
-### Prompt 2.3: The Dice coefficient by view and phase
+## Stop 6: The EF by the biplane method of discs
 
-**Goal.** Find where the network draws worst, as an echocardiography laboratory would ask. The data cell trains the U-Net of the course once, which takes about three minutes.
+[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-04/NB04_transfer_learning.ipynb#scrollTo=stop-6-prompt) · [Topic 8 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-04/lecture.html#topic-8)
+
+### Prompt 6.1: The EF of the test patients of CAMUS by the method of discs
 
 ```text
-Role: You are helping a cardiologist who does not write code. The code will be pasted into a Jupyter
-notebook and run there.
-Context: As an echocardiography laboratory would ask, the cardiologist wants to know in which view
-and phase a U-Net outlines the cavity of the left ventricle worst.
-Data: The notebook holds a table named "data" with the 200 test frames of CAMUS, the apical
-two-chamber and four-chamber views of 50 patients at end-diastole and end-systole. Each row is a
-frame: "patient" gives the patient, "view" the view ("2CH" or "4CH") and "phase" the phase ("ED" or
-"ES"). Each cell of the column "probability" holds, for every pixel of the frame at 96 × 96 pixels,
-the probability of the cavity of the left ventricle given by a U-Net, from 0 to 1. Each cell of the
-column "cavity" holds the expert outline of the cavity at the same size: 1 inside the cavity and 0
-outside.
-Task: Threshold the probability of every frame at 0.5 and compute the Dice coefficient of the frame
-against its expert cavity: twice the shared pixels divided by the sum of the pixels of the two.
-Group the frames by view and phase, and print a small table with the number of frames and the mean
-Dice coefficient of the four groups: 2CH ED, 2CH ES, 4CH ED and 4CH ES.
-Constraints: Use only this table. The code must not read files, download anything from the internet
-or install programs.
-Output: Keep the lowest of the four means, with three decimals, under the name "answer".
-Test: Each of the four groups must hold 50 frames, and the mean of the four means must equal the
-mean Dice coefficient of all 200 frames.
+Write an application in Python that runs in a single code cell.
+1. Download the file list of CAMUS from
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/camus/camus_files.csv
+as camus_files.csv, unless the file is already there (columns patient, split, file, item_id, bytes).
+Download all files of the patients of the split testing from
+https://humanheart-project.creatis.insa-lyon.fr/database/api/v1/item/<item_id>/download into
+camus/<patient>/<file>; skip files that already exist.
+2. Read the outlines camus/<patient>/<patient>_<2CH or 4CH>_<ED or ES>_gt.nii.gz with nibabel,
+transposed with .T; the size of a pixel in mm (row, column) is (zooms[1], zooms[0]) of
+header.get_zooms() of the image. Label 1 is the LV cavity and label 3 the left atrium. Info_2CH.cfg
+has lines "Key: value"; its key EF gives the EF of CAMUS.
+3. In each frame, keep the largest connected region of label 1 with its holes filled. Take as the
+annulus the cavity pixels within two dilations of label 3, as points in mm; its two ends are the
+pair of points farthest apart, and the base is their middle. The apex is the cavity point farthest
+from the base.
+4. Cut the cavity into 20 discs perpendicular to the axis from the base to the apex, at the middles
+of 20 equal parts. For each disc, walk from the axis along the perpendicular in steps of 0.25 mm to
+both sides until leaving the cavity; the two distances give the diameter.
+5. The volume is π/4 × the sum of a_i × b_i (2CH diameters a_i, 4CH diameters b_i) × the thickness,
+divided by 1000 for mL. As in CAMUS, both EDV and ESV use the thickness of the longest of the four
+long axes divided by 20. EF = 100 × (EDV − ESV)/EDV.
+6. Store as disc_mae the mean absolute difference between this EF and the EF of CAMUS over the 50
+test patients, and as case_ef the EF of patient0201; print both.
 ```
 
-**Expected result:** "answer" = 0.908
+**Expected result.** disc_mae, the mean absolute difference from the EF of CAMUS on the 50 test patients, is at most 2 points, and case_ef, the EF of patient 201, is about 42 percent.
 
-## Stop 3: Automatic EF with Simpson's method and the agreement with the expert
+## Stop 7: Agreement with the expert: Bland-Altman
 
-*[Lecture page: practice stop 3](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-04/lecture.html#stop-3) · Jupyter notebook: «Stop 3 · Prompt and application», [open in Colab](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-04/NB04_transfer_learning.ipynb#scrollTo=stop-3-prompt)*
+[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-04/NB04_transfer_learning.ipynb#scrollTo=stop-7-prompt) · [Topic 9 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-04/lecture.html#topic-9)
 
-The outlines become numbers with the biplane method of discs, as in an echocardiography laboratory. In this stop the volumes and the ejection fraction (EF) of patient 201 are computed from the expert outlines, the network is compared with the expert on the 50 test patients with a Bland-Altman analysis, and the case is measured again with another convention for the thickness of the discs.
-
-### Prompt 3.1: Patient 201 by the method of discs
-
-**Goal.** Measure the case of the week from the outlines of the expert, as the reference of CAMUS does.
+### Prompt 7.1: The automatic EF against the expert
 
 ```text
-Role: You are helping a cardiologist who does not write code. The code will be pasted into a Jupyter
-notebook and run there.
-Context: The cardiologist wants to compute the end-diastolic and end-systolic volumes and the
-ejection fraction of patient 201 of CAMUS from the expert outlines by the biplane method of discs,
-as in the reference of CAMUS.
-Data: The notebook holds a table named "data" with the discs of the method of discs on the four
-expert outlines of the cavity of the left ventricle of patient 201 of CAMUS: the apical two-chamber
-(2CH) and four-chamber (4CH) views at end-diastole (ED) and end-systole (ES). Each outline is
-divided into 20 discs perpendicular to its long axis, from the mitral annulus to the apex. Each row
-is a disc: "view" and "phase" name the outline, "disc" gives its number from 1 to 20, "diameter" its
-diameter in mm and "long axis" the length of the long axis of the outline in mm, the same for its 20
-discs. The diameters and the lengths were measured at the original size of the frames, with the real
-size of a pixel.
-Task: Compute each volume by the biplane method of discs, V = π/4 × Σ (a_i × b_i) × h, where a_i is
-the diameter of disc i in the 2CH outline, b_i that of the same disc in the 4CH outline of the same
-phase, and h the thickness of a disc. As in the reference of CAMUS, use one thickness for both
-phases, the longest of the four long axes divided by 20. Divide by 1,000 to turn mm³ into mL, round
-each volume to a whole number of mL, and compute the EF from the rounded volumes as (EDV − ESV)/EDV
-× 100.
-Constraints: Use only this table. The code must not read files, download anything from the internet
-or install programs.
-Output: Print EDV and ESV in mL, and keep the EF, in percent with one decimal, under the name
-"answer".
-Test: EDV must be larger than ESV and lie between 50 and 300 mL.
+Write an application in Python that runs in a single code cell.
+1. Download the 300 patients of CAMUS of the course and prepare their four frames at 96 × 96 exactly
+as in prompt 5.1 (steps 1 to 3). Keep the original outlines and the size of a pixel in mm (row,
+column) = (zooms[1], zooms[0]) of each frame.
+2. Build the U-Net of prompt 5.1 after torch.manual_seed(2026). If the file unet_camus.pt exists,
+load its weights; otherwise train the network as in prompt 5.1 and save the weights as
+unet_camus.pt.
+3. For the 50 test patients, compute the softmax probabilities of the network, resize each of the
+four probability maps of a frame to the original size of the frame with PIL (bilinear) and take the
+class with the largest probability as the outline of the network.
+4. Compute EDV, ESV and EF from the outlines of the expert and from those of the network with the
+biplane method of discs exactly as in prompt 6.1 (steps 3 to 5).
+5. For the EF, compute the differences network − expert, their mean (the bias) and the limits of
+agreement bias ± 1.96 × SD (SD with ddof=1). Store them as ef_bias, ef_low and ef_high, print them
+and draw a Bland-Altman plot of the EF.
+6. Print the cross table of the EF of the expert and of the network in the three ranges 40 percent
+or less, 41 to 49 percent and 50 percent or more.
 ```
 
-**Expected result:** "answer" = 42.1
+**Expected result.** ef_bias, the mean difference of the EF of the network from the expert, lies between −8 and 2 points, and the limits of agreement ef_low and ef_high are less than 50 points apart.
 
-### Prompt 3.2: Agreement of the network with the expert
+## Weekly project: Automatic ejection fraction
 
-**Goal.** Compare the automatic EF with the expert's on the 50 test patients, as a laboratory would before using it. If the U-Net of the course is not yet in memory, the data cell trains it first, which takes about three minutes.
+[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-04/NB04_transfer_learning.ipynb#scrollTo=project)
 
 ```text
-Role: You are helping a cardiologist who does not write code. The code will be pasted into a Jupyter
-notebook and run there.
-Context: Before an automatic ejection fraction is used, the cardiologist wants to compare it with
-the expert on the 50 test patients of CAMUS with a Bland-Altman analysis, as a laboratory would.
-Data: The notebook holds a table named "data" with the 50 test patients of CAMUS. Each row is a
-patient: "patient" gives the patient, "expert EF" the ejection fraction from the outlines of the
-expert and "network EF" the ejection fraction from the outlines drawn by a U-Net, both in percent
-and both by the biplane method of discs.
-Task: Compute the difference of the EF for every patient, network minus expert, then the mean and
-the standard deviation of the differences and the limits of agreement, the mean ± 1.96 standard
-deviations. Draw a Bland-Altman plot: the difference against the mean of the two EFs, with
-horizontal lines at the mean difference and at the two limits.
-Constraints: Use only this table. The code must not read files, download anything from the internet
-or install programs.
-Output: Print the standard deviation and the two limits of agreement, and keep the mean difference,
-in percentage points with two decimals, under the name "answer".
-Test: There must be 50 patients, and the expert EF of patient0201 must be 42.1 percent.
+Write an application in Python that runs in a single code cell.
+1. Download the 300 patients of CAMUS of the course, prepare their frames and build, load or train
+the U-Net exactly as in prompt 7.1 (steps 1 and 2). Read for each patient its sex, age and the image
+quality of both views from Info_2CH.cfg and Info_4CH.cfg.
+2. Compute the outlines of the network at the original size and EDV, ESV and EF from the outlines of
+the expert and of the network for the 50 test patients, exactly as in prompt 7.1 (steps 3 and 4),
+and the mean Dice coefficient of label 1 of the four frames of each patient.
+3. Store a table report with one row per test patient (index patient) and the columns sex, age,
+quality, dice, edv_expert, esv_expert, ef_expert, edv_network, esv_network, ef_network and the
+ranges of the two EF (40 percent or less, 41 to 49 percent, 50 percent or more) as range_expert and
+range_network.
+4. Print the mean Dice by image quality, the bias and the limits of agreement of EF, EDV and ESV,
+and the cross table of the two ranges.
+5. Show the four frames of the three patients with the largest absolute differences of the EF, with
+the outline of label 1 of the expert in green and of the network in orange, and the note "CAMUS, CC
+BY-NC-SA 4.0".
+6. Build a screen with ipywidgets: a Dropdown of the 50 test patients that starts with patient0201,
+an HTML widget with the values of the chosen patient from report, and an Image widget with its four
+frames and both outlines; update both widgets with observe when another patient is chosen. Do not
+use an Output widget.
+7. Store the range of the EF of the network for patient0201 as case_range (a text).
 ```
 
-**Expected result:** "answer" = −4.24
+**Expected result.** The table report has one row for each of the 50 test patients, the EF of the expert for patient0201 is about 42 percent, case_range is one of the three ranges of the EF, and the screen of the laboratory appears below the cell.
 
-### Prompt 3.3: Another convention for the thickness of the discs
+## Fix prompt
 
-**Goal.** See how much a convention of the software, not a border, changes the EF of the case.
-
-```text
-Role: You are helping a cardiologist who does not write code. The code will be pasted into a Jupyter
-notebook and run there.
-Context: The cardiologist wants to see how much the convention for the thickness of the discs, not a
-border, changes the ejection fraction of patient 201.
-Data: The notebook holds a table named "data" with the discs of the method of discs on the four
-expert outlines of the cavity of the left ventricle of patient 201 of CAMUS: the apical two-chamber
-(2CH) and four-chamber (4CH) views at end-diastole (ED) and end-systole (ES). Each outline is
-divided into 20 discs perpendicular to its long axis, from the mitral annulus to the apex. Each row
-is a disc: "view" and "phase" name the outline, "disc" gives its number from 1 to 20, "diameter" its
-diameter in mm and "long axis" the length of the long axis of the outline in mm, the same for its 20
-discs. The diameters and the lengths were measured at the original size of the frames, with the real
-size of a pixel.
-Task: Compute each volume by the biplane method of discs, V = π/4 × Σ (a_i × b_i) × h, where a_i is
-the diameter of disc i in the 2CH outline, b_i that of the same disc in the 4CH outline of the same
-phase, and h the thickness of a disc. This time, use a thickness for each phase, the longer of the
-two long axes of that phase divided by 20. Divide by 1,000 to turn mm³ into mL, round each volume to
-a whole number of mL, and compute the EF from the rounded volumes as (EDV − ESV)/EDV × 100. For
-comparison, also compute EDV with one thickness for both phases, from the longest of the four long
-axes.
-Constraints: Use only this table. The code must not read files, download anything from the internet
-or install programs.
-Output: Print EDV and ESV in mL, and keep the EF, in percent with one decimal, under the name
-"answer".
-Test: The two EDVs must be equal, because at end-diastole both conventions use the same long axis.
-```
-
-**Expected result:** "answer" = 50.3
-
-## Prompts for repairing, explaining and reviewing code
-
-These prompts work with the code of any step. The parts in square brackets are replaced before the prompt is sent.
-
-### Repair code that runs but does not pass the check
+If the code of a prompt stops with an error, or if the check cell prints *not yet*, send the text below to the AI tool. Replace the square brackets with the whole error message, or with the text of the check cell.
 
 ```text
-The code below was written for this task: [paste the Task line of the prompt]. It runs, but the
-check of the course prints "not yet". Find the error, explain it in two sentences and return the
-corrected code. The result must still be kept under the name "answer".
-
-[paste the code here]
-```
-
-### Understand an error message
-
-```text
-Running the code below in a Jupyter notebook gives the error message that follows. Explain the cause
-in plain language and return the corrected code.
-
-[paste the code here]
-
-[paste the error message here]
-```
-
-### Explain the code
-
-```text
-Explain the code below line by line for a physician who does not write code. Then name two ways in
-which it could give a wrong result without an error message.
-
-[paste the code here]
-```
-
-### Ask for a review of a measurement pipeline
-
-```text
-Review the code below, which measures volumes and an ejection fraction from echocardiograms. Check
-six points. Are the training, validation and test sets split by patient? Are the masks resized
-without creating new labels, with the nearest label or through probabilities? Do the volumes use the
-real size of a pixel in mm? Is the Dice coefficient also given by view and by phase? Which rule
-gives the volumes, and with which thickness of the discs? Is the agreement reported with the mean
-difference and the limits of agreement, not with a correlation alone? For every problem, show the
-line, explain the cause and give the corrected code.
-
-[paste the code here]
-```
-
-## Prompts of the weekly project
-
-The [weekly project](README.md#weekly-project) can be built with four prompts, one for each step. The section *Weekly project* at the end of the Jupyter notebook prepares the table of each prompt and opens on its own. The project has no check and no ready code, because its results go into the report. The test of a step must hold before the next prompt is sent, and the report lists all four prompts in the AI usage log.
-
-### Project step 1: Train the U-Net and measure its outlines
-
-```text
-Role: You are helping a cardiologist who does not write code. The code will be pasted into a Jupyter
-notebook and run there.
-Context: The cardiologist wants to train a U-Net that outlines the cavity of the left ventricle on
-the echocardiograms of CAMUS, and to see where it draws worse: by view, by phase and by image
-quality.
-Data: The notebook holds a table named "data" with 1,200 frames of CAMUS: the end-diastolic and
-end-systolic frames of the apical two-chamber and four-chamber views of 300 patients. Each row is a
-frame: "patient" gives the patient, "view" the view ("2CH" or "4CH"), "phase" the phase ("ED" or
-"ES"), "set" the set of the patient ("training", 200 patients; "validation", 50 patients; "test", 50
-patients) and "image quality" the quality of the view of the patient that the authors gave ("good",
-"medium" or "poor"). Each cell of the column "frame" holds the frame as an image of 96 × 96 pixels
-with values from 0 to 1, and each cell of the column "cavity" the expert outline of the cavity of
-the left ventricle at the same size: 1 inside the cavity and 0 outside.
-Task: Build a small U-Net that gives two scores to every pixel, one for the cavity and one for the
-rest. It has three levels down, a bottleneck and three levels up with skip connections. Every level
-has two convolutions with 3 × 3 kernels that keep the size of the image, each followed by batch
-normalisation and ReLU. On the way down, a 2 × 2 max pooling halves the image; on the way up, a 2 ×
-2 transposed convolution doubles it, and the result is joined with the output of the same level on
-the way down. The first level has 8 channels, and the number of channels doubles at every level
-down, up to 64 in the bottleneck. A last 1 × 1 convolution gives the two scores. Train it on the
-training frames for 15 epochs, in shuffled groups of 16 frames. The loss is the sum of the
-cross-entropy and the soft Dice loss, which is one minus the Dice coefficient computed from the
-probabilities of the cavity. Use a one-cycle learning rate with a highest value of 0.003. After
-every epoch, compute the mean Dice coefficient of the validation frames, and keep the weights of the
-epoch where it is highest. Make the random choices the same in every run by using the number 2026 as
-the starting value. Then threshold the probability of the cavity in the test frames at 0.5 and
-compute the Dice coefficient of every test frame against its expert outline. Report its mean by view
-and phase and by image quality.
-Constraints: Use only this table. The code must not read files, download anything from the internet
-or install programs.
-Output: Show a table of the mean Dice coefficient by view and phase and a second table by image
-quality, and keep the mean Dice coefficient of the 200 test frames, with three decimals, under the
-name "answer".
-Test: Each of the four groups of view and phase must hold 50 test frames, and the mean Dice
-coefficient of the 200 test frames must lie between 0.85 and 0.97.
-```
-
-### Project step 2: Volumes, EF and Bland-Altman
-
-```text
-Role: You are helping a cardiologist who does not write code. The code will be pasted into a Jupyter
-notebook and run there.
-Context: Before automatic volumes and an automatic ejection fraction are used, the cardiologist
-wants to compare all three with the expert on the 50 test patients of CAMUS.
-Data: The notebook holds a table named "data" with the 50 test patients of CAMUS. Each row is a
-patient: "patient" gives the patient; "expert EDV" and "network EDV" give the end-diastolic volume
-and "expert ESV" and "network ESV" the end-systolic volume in mL; "expert EF" and "network EF" give
-the ejection fraction in percent. The values of the expert come from the outlines of the expert,
-those of the network from the outlines drawn by a U-Net, all by the biplane method of discs.
-Task: For each of the three measurements, EDV, ESV and the EF, compute the difference for every
-patient, network minus expert, then the mean difference, the standard deviation of the differences
-and the limits of agreement, the mean ± 1.96 standard deviations. Draw a Bland-Altman plot for each
-measurement: the difference against the mean of the two values, with horizontal lines at the mean
-difference and at the two limits.
-Constraints: Use only this table. The code must not read files, download anything from the internet
-or install programs.
-Output: Show a table with one row per measurement and the columns mean difference, standard
-deviation, lower limit and upper limit, and the three Bland-Altman plots; keep the mean difference
-of the EF, with two decimals, under the name "answer".
-Test: There must be 50 patients, and the expert EF of patient0201 must be 42.1 percent.
-```
-
-### Project step 3: The ranges of EF
-
-```text
-Role: You are helping a cardiologist who does not write code. The code will be pasted into a Jupyter
-notebook and run there.
-Context: The cardiologist wants to know for how many of the 50 test patients the network and the
-expert place the ejection fraction in the same clinical range.
-Data: The notebook holds a table named "data" with the 50 test patients of CAMUS. Each row is a
-patient: "patient" gives the patient; "expert EDV" and "network EDV" give the end-diastolic volume
-and "expert ESV" and "network ESV" the end-systolic volume in mL; "expert EF" and "network EF" give
-the ejection fraction in percent. The values of the expert come from the outlines of the expert,
-those of the network from the outlines drawn by a U-Net, all by the biplane method of discs.
-Task: Sort each EF, that of the expert and that of the network, into three ranges: 40 percent or
-less, above 40 and below 50 percent, and 50 percent or more. Make a cross table with the range of
-the expert in the rows and the range of the network in the columns, in the order of the ranges, and
-count the patients on its diagonal.
-Constraints: Use only this table. The code must not read files, download anything from the internet
-or install programs.
-Output: Show the cross table, and keep the number of patients on its diagonal under the name
-"answer".
-Test: The cross table must add up to 50 patients.
-```
-
-### Project step 4: The largest errors
-
-```text
-Role: You are helping a cardiologist who does not write code. The code will be pasted into a Jupyter
-notebook and run there.
-Context: For the test patients whose automatic ejection fraction differs most from the expert, the
-cardiologist wants to see the frames and the two outlines, to judge where the network went wrong.
-Data: The notebook holds a table named "data" with the 200 test frames of CAMUS, four for each of
-the 50 test patients. Each row is a frame: "patient" gives the patient, "view" the view ("2CH" or
-"4CH"), "phase" the phase ("ED" or "ES") and "image quality" the quality of the view ("good",
-"medium" or "poor"). Each cell of the column "frame" holds the frame as an image of 96 × 96 pixels;
-"expert cavity" and "network cavity" hold the cavity of the left ventricle at the same size as drawn
-by the expert and by a U-Net, 1 inside the cavity and 0 outside. "expert EF" and "network EF" give
-the ejection fraction of the patient in percent, the same on the four rows of a patient.
-Task: Find the three patients with the largest absolute difference between the two EFs. For each of
-them, show its four frames with the outline of the expert cavity and that of the network cavity
-drawn on the frame in two colours, and write the two EFs and the image quality in the title.
-Constraints: Use only this table. The code must not read files, download anything from the internet
-or install programs.
-Output: Show one figure of four frames for each of the three patients, and keep the largest absolute
-difference of the EF, in percentage points with one decimal, under the name "answer".
-Test: The three patients shown must be those with the three largest absolute differences of the EF,
-and each figure must hold four frames.
+The code you wrote did not give the expected result: [error message or text of the check cell].
+Explain the cause of the problem in two sentences and write the whole code again, corrected.
 ```
 
 ---

@@ -1,498 +1,311 @@
-# Prompt kütüphanesi, 4. hafta
+# 4. haftanın promptları
 
 **Python ile Yapay Zekâ Eğitimi: Kardiyologlar için Uygulamalı Eğitim Programı**<br>
 Türk Kardiyoloji Derneği · İlk sürüm: Kasım 2026
 
 [4. hafta](README.md) · [English](../../en/week-04/PROMPTS.md)
 
-Bu kütüphanede, 4. haftanın uygulama duraklarındaki bütün prompt (istem) metinleri, yani Jupyter Notebook'un *Prompt ile uygulama* bölümlerindeki promptlar yer almaktadır. Her prompt, eğitimin prompt kartına göre yazılmıştır. Promptlar olduğu gibi bir yapay zekâ (YZ) asistanına kopyalanabilir; GitHub'da her kutunun köşesinde bir kopyalama düğmesi bulunmaktadır. Asistanın yazdığı kod, Jupyter Notebook'ta aynı numaralı promptun altındaki boş hücreye yapıştırılıp orada çalıştırılır.
+Bu dosyada, 4. haftanın Python Notebook'undaki bütün prompt (istem) metinleri yer almaktadır: Durakların *Prompt ile uygulama* bölümlerindeki promptlar, haftanın projesinin promptu ve düzeltme promptu. Her prompt, verinin indirilmesinden sonuca kadar uygulamanın tamamını bir YZ aracına yazdırmaktadır. GitHub'da her promptun sağ üst köşesinde bir kopyalama düğmesi bulunmaktadır.
 
-Eğitimin hiçbir promptunda hasta verisi bulunmamaktadır ve promptlara hasta verisi eklenmemelidir. Gerçek hasta verileri hiçbir koşulda bir prompta, bulut tabanlı bir Jupyter Notebook'a ya da bir YZ sohbetine konmamalıdır.
+Promptlarda hasta verisi bulunmamaktadır ve promptlara hasta verisi eklenmemelidir. Gerçek hasta verileri yalnızca kurumun bilgisayarında işlenmelidir; bu veriler hiçbir zaman bir prompta, Google Colab'a ya da bir YZ aracına konmamalıdır.
 
-1. [Bir promptun kullanımı](#bir-promptun-kullanımı)
-2. [Durak 1: Mini proje: EfficientNet-B0 ile az sayıda etiketli görüntüden KMP sınıflandırma](#durak-1-mini-proje-efficientnet-b0-ile-az-sayıda-etiketli-görüntüden-kmp-sınıflandırma)
-3. [Durak 2: Pixel-wise segmentasyon eğitimi: CAMUS'ta bir U-Net](#durak-2-pixel-wise-segmentasyon-eğitimi-camusta-bir-u-net)
-4. [Durak 3: Simpson yöntemiyle otomatik EF ve uzmanla uyum](#durak-3-simpson-yöntemiyle-otomatik-ef-ve-uzmanla-uyum)
-5. [Kodu onarmak, açıklatmak ve denetlemek için promptlar](#kodu-onarmak-açıklatmak-ve-denetlemek-için-promptlar)
-6. [Haftalık projenin promptları](#haftalık-projenin-promptları)
+1. [Bir promptun kullanımı](#bir-promptun-kullan%C4%B1m%C4%B1)
+2. [Durak 1: ImageNet'ten EfficientNet-B0 ve DenseNet-121](#durak-1-imagenetten-efficientnet-b0-ve-densenet-121)
+3. [Durak 2: ACDC için dondurulmuş öznitelikler ve yeni bir son katman](#durak-2-acdc-i%C3%A7in-dondurulmu%C5%9F-%C3%B6znitelikler-ve-yeni-bir-son-katman)
+4. [Durak 3: Az hasta: Dondurulmuş özniteliklere karşı ince ayar](#durak-3-az-hasta-dondurulmu%C5%9F-%C3%B6zniteliklere-kar%C5%9F%C4%B1-ince-ayar)
+5. [Durak 4: Mini proje: CAMUS ekokardiyogramlarında düşük EF](#durak-4-mini-proje-camus-ekokardiyogramlar%C4%B1nda-d%C3%BC%C5%9F%C3%BCk-ef)
+6. [Durak 5: CAMUS ekokardiyogramları için bir U-Net](#durak-5-camus-ekokardiyogramlar%C4%B1-i%C3%A7in-bir-u-net)
+7. [Durak 6: Biplan disk yöntemiyle EF](#durak-6-biplan-disk-y%C3%B6ntemiyle-ef)
+8. [Durak 7: Uzmanla uyum: Bland-Altman](#durak-7-uzmanla-uyum-bland-altman)
+9. [Haftanın projesi: Otomatik ejeksiyon fraksiyonu](#haftan%C4%B1n-projesi-otomatik-ejeksiyon-fraksiyonu)
+10. [Düzeltme promptu](#d%C3%BCzeltme-promptu)
 
 ## Bir promptun kullanımı
 
 | Adım | Ne yapılır? |
 |---|---|
-| 1. Okuyunuz | Jupyter Notebook'ta promptun amacını okuyunuz. |
-| 2. Veriyi hazırlayınız | Bölümün başlangıç hücresini bir kez, ardından promptun altındaki veri hücresini çalıştırınız. Veri hücresi, promptun tarif ettiği "veri" tablosunu hazırlayıp göstermektedir. |
-| 3. Kopyalayınız ve gönderiniz | Promptu kopyalayınız ve bir YZ asistanına gönderiniz: Google Colab'daki Gemini ya da başka bir tarayıcı sekmesindeki ChatGPT, Claude, Copilot veya Gemini. |
-| 4. Çalıştırınız | Asistanın verdiği kodu veri hücresinin altındaki hücreye yapıştırınız ve çalıştırınız. |
-| 5. Denetleyiniz | Kontrol hücresini çalıştırınız. Hücre sonucu *doğru* ya da *henüz değil* biçiminde bildirmekte ve "cevap" sonucunun değerini göstermektedir. |
-| 6. Onarınız | Kontrol hücresi *henüz değil* sonucunu verirse onarım promptunu kodla birlikte gönderiniz. Sonuç yine yanlışsa, doğru sonucu veren *Hazır kod* hücresini çalıştırınız. |
-| 7. Açıklatınız ve kaydediniz | Asistandan kodu sade bir dille açıklamasını isteyiniz; kullandığınız aracı, promptu ve neyin denetlendiğini YZ kullanım günlüğüne yazınız. |
+| 1. Kopyalayınız | Promptu kopyalayınız ve bir YZ aracına gönderiniz: Google Colab'daki Gemini ya da tarayıcının başka bir sekmesinde ChatGPT, Claude, Copilot veya Gemini. |
+| 2. Yapıştırınız ve çalıştırınız | YZ aracının verdiği kodu Python Notebook'ta promptun altındaki boş hücreye yapıştırınız ve çalıştırınız. Kod, verisini kendisi indirmektedir. |
+| 3. Denetleyiniz | Kontrol hücresini çalıştırınız. Hücre, sonucun doğru olup olmadığını yazmaktadır. |
+| 4. Düzeltiniz | Kod hata verirse ya da kontrol hücresi *henüz değil* yazarsa düzeltme promptunu gönderiniz. Sonuç yine doğru değilse *Hazır kod* hücresini açıp çalıştırınız. |
+| 5. Açıklatınız ve kaydediniz | YZ aracından kodu sade bir dille açıklamasını isteyiniz; kullandığınız aracı, promptu ve neyi denetlediğinizi YZ kullanım günlüğünüze yazınız. |
 
-## Durak 1: Mini proje: EfficientNet-B0 ile az sayıda etiketli görüntüden KMP sınıflandırma
+## Durak 1: ImageNet'ten EfficientNet-B0 ve DenseNet-121
 
-*[Ders sayfası, uygulama durağı 1](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-04/ders.html#stop-1) · Jupyter Notebook: «Durak 1 · Prompt ile uygulama», [Colab'da açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-04/NB04_transfer_ogrenme.ipynb#scrollTo=stop-1-prompt)*
+[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-04/NB04_transfer_ogrenme.ipynb#scrollTo=stop-1-prompt) · [Ders sayfasında Konu 1](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-04/ders.html#topic-1)
 
-ImageNet'in bir milyondan fazla fotoğrafıyla eğitilmiş bir ağ kenarları, dokuları ve biçimleri zaten tanır. Bu durakta EfficientNet-B0, ACDC'nin kardiyomiyopati grupları üzerinde iki yoldan yeniden kullanılır: Ağın öznitelikleri basit bir modele verilir ve ağın tamamına ince ayar yapılır. Ardından her gruptan yalnızca beş hasta tutulur ve sonucun, rastgele seçilen hastalara ne kadar bağlı olduğu görülür.
-
-### Prompt 1.1: Fotoğraflarla eğitilmiş bir ağın öznitelikleri
-
-**Amaç.** Bu promptla her kesit EfficientNet-B0'ın 1.280 özniteliğiyle tarif edilir ve üç grup bu özniteliklerden basit bir modelle öğrenilir.
+### Prompt 1.1: ImageNet'in iki ağı ve gördükleri
 
 ```text
-Rol: Kod yazmayan bir kardiyoloğa yardım ediyorsun. Yazacağın kodu Jupyter Notebook'uma yapıştırıp
-çalıştıracağım.
-Bağlam: ACDC'nin kardiyomiyopati gruplarındaki sine MR kesitlerinde, yalnızca fotoğraflarla
-eğitilmiş bir ağın özniteliklerinin normal kalpleri, dilate kardiyomiyopatiyi ve hipertrofik
-kardiyomiyopatiyi ne kadar iyi ayırdığını öğrenmek istiyorum.
-Veri: Jupyter Notebook'ta "veri" adında bir tablo var; ACDC'deki 90 hastanın her birinin ortadaki üç
-kısa eksen kesitinden oluşan 270 sine MR kesitini tutar. Her satır bir kesittir: "hasta" sütunu
-hastayı, "grup" hastanın grubunu ("NOR", "DCM" ya da "HCM"), "küme" ise hastanın kümesini verir
-("eğitim", her gruptan 15 olmak üzere 45 hasta; "doğrulama", 15 hasta; "test", 30 hasta). "görüntü"
-sütununun her hücresi, kesiti fotoğraflarla eğitilmiş bir ağa uygun biçimde tutar: 128 × 128
-piksellik üç renk kanalı (diyastol sonu karesi, sistol sonu karesi ve ikisinin ortalaması),
-ImageNet'in ortalamaları ve standart sapmalarıyla normalleştirilmiştir.
-Görev: EfficientNet-B0'ı ImageNet ağırlıklarıyla ve değerlendirme modunda kullan. Bütün kesitlerin
-görüntülerini gradyan kaydetmeden, 32'şerlik gruplar hâlinde ağdan geçir ve ağın son katmanından
-önceki ortalama havuzlamanın çıktısını, yani kesit başına 1.280 sayıdan oluşan öznitelikleri al.
-Öznitelikleri eğitim kesitleriyle standartlaştır ve eğitim kesitlerinde bir lojistik regresyon eğit.
-Ardından test kesitleri için üç grubun olasılıklarını hesapla, bu olasılıkların her test hastasının
-üç kesiti üzerinden ortalamasını al ve ortalaması en büyük grubu hastanın kararı olarak seç.
-Kısıtlar: Yalnızca bu tabloyu kullan. Ağ için yalnızca bu bilgisayarda hazır bulunan EfficientNet-B0
-ImageNet ağırlıklarını kullan; yeni bir indirme gerekmez. Kod dosya okumamalı, internetten bir şey
-indirmemeli ve program kurmamalıdır.
-Çıktı: 30 test hastasından kararı kendi grubuyla aynı olanların oranını üç ondalık basamakla yazdır
-ve "cevap" adıyla sakla.
-Test: Öznitelikler 270 satır ve 1.280 sütundan oluşan bir tablo olmalı ve 30 test hastası bulunmalı.
+Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
+1. torchvision'daki EfficientNet-B0 ağını EfficientNet_B0_Weights.IMAGENET1K_V1 ağırlıklarıyla kur
+ve değerlendirme moduna al. Bütün parametrelerini say ve sayıyı effnet_params adıyla sakla; son
+katmanının (classifier niteliği) parametrelerini say ve classifier_params adıyla sakla.
+2. torchvision'daki DenseNet-121 ağını weights=None ile kur ve parametrelerinin sayısını
+densenet_params adıyla sakla.
+3. ACDC veri setinin dosya listesini
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/acdc/acdc_files.csv
+adresinden acdc_files.csv adıyla indir; dosya zaten varsa yeniden indirme (sütunlar: patient, group,
+split, ed_frame, es_frame, file, item_id). patient134 hastasının dosyalarını
+https://humanheart-project.creatis.insa-lyon.fr/database/api/v1/item/<item_id>/download adresinden
+acdc/patient134/<file> yoluna indir; var olan dosyaları atla.
+4. patient134_frame01.nii.gz dosyasını nibabel ile oku, üçüncü ekseninin 6 indeksli kesitini al, .T
+ile devrik hâline getir, 1. ve 99. yüzdelikleri arasında 0-1 aralığına ölçekle, üç kanal olarak
+tekrarla, torch.nn.functional.interpolate (bilinear) ile 224 × 224 boyutuna getir ve her kanalı
+ImageNet'in ortalamasıyla (0.485, 0.456, 0.406) ve standart sapmasıyla (0.229, 0.224, 0.225)
+normalleştir.
+5. Bu görüntü için ImageNet'in en olası beş sınıfını softmax olasılıklarıyla birlikte,
+EfficientNet_B0_Weights.IMAGENET1K_V1.meta["categories"] içindeki adları kullanarak yazdır.
+6. effnet_params, classifier_params ve densenet_params değerlerini binlik basamakları virgülle
+ayırarak yazdır.
 ```
 
-**Beklenen sonuç:** "cevap" = 0,867
+**Beklenen sonuç.** effnet_params 5.288.548, classifier_params 1.281.000 ve densenet_params 7.978.856'dır.
 
-### Prompt 1.2: Ağın tamamına ince ayar
+## Durak 2: ACDC için dondurulmuş öznitelikler ve yeni bir son katman
 
-**Amaç.** Bu promptla EfficientNet-B0'ın bütün katmanları, ImageNet ağırlıklarından başlayarak kesitlere uyarlanır. Eğitim yaklaşık bir dakika sürer.
+[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-04/NB04_transfer_ogrenme.ipynb#scrollTo=stop-2-prompt) · [Ders sayfasında Konu 3](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-04/ders.html#topic-3)
+
+### Prompt 2.1: Normal kalp, DKMP ve HKMP için EfficientNet-B0'ın dondurulmuş öznitelikleri
 
 ```text
-Rol: Kod yazmayan bir kardiyoloğa yardım ediyorsun. Yazacağın kodu Jupyter Notebook'uma yapıştırıp
-çalıştıracağım.
-Bağlam: Fotoğraflarla eğitilmiş bir ağın bütün katmanlarını ACDC'nin sine MR kesitlerine
-uyarlamanın, üç grubu yalnızca ağın özniteliklerinden daha iyi ayırıp ayırmadığını öğrenmek
-istiyorum.
-Veri: Jupyter Notebook'ta "veri" adında bir tablo var; ACDC'deki 90 hastanın her birinin ortadaki üç
-kısa eksen kesitinden oluşan 270 sine MR kesitini tutar. Her satır bir kesittir: "hasta" sütunu
-hastayı, "grup" hastanın grubunu ("NOR", "DCM" ya da "HCM"), "küme" ise hastanın kümesini verir
-("eğitim", her gruptan 15 olmak üzere 45 hasta; "doğrulama", 15 hasta; "test", 30 hasta). "görüntü"
-sütununun her hücresi, kesiti fotoğraflarla eğitilmiş bir ağa uygun biçimde tutar: 128 × 128
-piksellik üç renk kanalı (diyastol sonu karesi, sistol sonu karesi ve ikisinin ortalaması),
-ImageNet'in ortalamaları ve standart sapmalarıyla normalleştirilmiştir.
-Görev: EfficientNet-B0'ı ImageNet ağırlıklarıyla kur ve son katmanını, 0,3 oranında dropout'un
-ardından gelen ve her grup için bir çıktı veren üç çıktılı yeni bir doğrusal katmanla değiştir. Ağın
-tamamını eğitim kesitlerinde 15 epoch boyunca, 16 kesitlik karıştırılmış gruplarla, 0,001 öğrenme
-hızıyla ve çapraz entropi kaybıyla eğit. Veri çoğaltma için her kesit grubunu rastgele bir çeyrek
-tur döndür. Her epoch'un sonunda, onlardan öğrenmeden doğrulama kesitlerindeki kaybı ölç ve bu
-kaybın en düşük olduğu epoch'un ağırlıklarını sakla. Rastgele seçimler her çalıştırmada aynı olsun;
-bunun için başlangıç değeri olarak 2026 sayısını kullan. Ardından her test hastası için bir kliniğin
-yapacağı gibi karar ver: Üç grubun olasılıklarının hastanın üç kesiti üzerinden ortalamasını al ve
-ortalaması en büyük grubu seç.
-Kısıtlar: Yalnızca bu tabloyu kullan. Ağ için yalnızca bu bilgisayarda hazır bulunan EfficientNet-B0
-ImageNet ağırlıklarını kullan; yeni bir indirme gerekmez. Kod dosya okumamalı, internetten bir şey
-indirmemeli ve program kurmamalıdır.
-Çıktı: Doğrulama kaybının en düşük olduğu epoch'u ve 30 test hastasından kararı kendi grubuyla aynı
-olanların oranını üç ondalık basamakla yazdır; oranı "cevap" adıyla sakla.
-Test: Saklanan ağırlıklar yüklendikten sonra doğrulama kaybı yine en düşük değerini vermeli.
+Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
+1. ACDC veri setinin dosya listesini
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/acdc/acdc_files.csv
+adresinden acdc_files.csv adıyla indir; dosya zaten varsa yeniden indirme (sütunlar: patient, group,
+split, ed_frame, es_frame, file, item_id).
+2. group değeri NOR, DCM ya da HCM olan 90 hastanın bütün dosyalarını
+https://humanheart-project.creatis.insa-lyon.fr/database/api/v1/item/<item_id>/download adresinden
+acdc/<patient>/<file> yoluna indir; var olan dosyaları atla. Info.cfg dosyasında, diyastol sonu ve
+sistol sonu karelerinin numaraları olan ED ve ES değerlerini taşıyan "Anahtar: değer" satırları
+bulunmaktadır. Görüntüler <patient>_frame<iki basamak>.nii.gz, konturları ise <patient>_frame<iki
+basamak>_gt.nii.gz dosyalarıdır (etiket 1 SağV, 2 miyokard, 3 SV).
+3. Her hasta için, ED anında etiket 3'ü içeren kesitlerin ortasına en yakın üç kesiti seç. Her
+kesitte, ED anındaki etiket 2 ve 3'ün ağırlık merkezi (.T uygulandıktan sonra) çevresinden ED ve ES
+görüntülerinden 128 mm'lik bir kare kes; kareyi header.get_zooms() ile alınan piksel boyutunu
+kullanarak scipy.ndimage.map_coordinates (order 1) ile 64 × 64 piksele yeniden örnekle ve 0'ın
+üzerindeki değerlerin 1. ve 99. yüzdelikleri arasında 0-1 aralığına ölçekle.
+4. split değeri testing olan hastalar test kümesidir. Eğitim hastalarının sıralanmış adları içinden
+her gruptan 5 hastayı np.random.RandomState(2026).choice ile doğrulama için seç; diğerleri eğitim
+içindir.
+5. Her kesiti ED, ES ve bunların ortalaması olmak üzere üç kanala dönüştür, 128 × 128 boyutuna getir
+(bilinear) ve ImageNet'in ortalamasıyla (0.485, 0.456, 0.406) ve standart sapmasıyla (0.229, 0.224,
+0.225) normalleştir.
+6. torchvision'daki EfficientNet-B0 ağını EfficientNet_B0_Weights.IMAGENET1K_V1 ağırlıklarıyla
+değerlendirme modunda kur ve her kesit için gradyan hesaplamadan avgpool(features(x)) ile 1280
+sayıyı hesapla.
+7. Eğitim kesitlerinde StandardScaler ve LogisticRegression(C=0.1, max_iter=5000) adımlarından
+oluşan bir pipeline eğit. 30 test hastasının her biri için üç kesitin olasılıklarının ortalamasını
+al ve ortalaması en büyük grubu seç. 30 test hastasındaki doğruluğu frozen_accuracy adıyla sakla.
+8. 1280 özniteliği üç gruba dönüştürecek yeni bir son katmanın ağırlık sayısını, ağırlıklar ve bias
+değerleri dâhil, head_weights adıyla sakla; frozen_accuracy ve head_weights değerlerini yazdır.
 ```
 
-**Beklenen sonuç:** "cevap" = 0,967
+**Beklenen sonuç.** Dondurulmuş özniteliklerin 30 test hastasındaki doğruluğu olan frozen_accuracy en az 0,8, head_weights ise 3.843'tür.
 
-### Prompt 1.3: Her gruptan beş hasta
+## Durak 3: Az hasta: Dondurulmuş özniteliklere karşı ince ayar
 
-**Amaç.** Bu promptla az sayıda hastadan elde edilen bir sonucun, seçilen hastalara ne kadar bağlı olduğu görülür.
+[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-04/NB04_transfer_ogrenme.ipynb#scrollTo=stop-3-prompt) · [Ders sayfasında Konu 4](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-04/ders.html#topic-4)
+
+### Prompt 3.1: Dondurulmuş özniteliklerin öğrenme eğrisi
 
 ```text
-Rol: Kod yazmayan bir kardiyoloğa yardım ediyorsun. Yazacağın kodu Jupyter Notebook'uma yapıştırıp
-çalıştıracağım.
-Bağlam: Her gruptan yalnızca beş hastayla elde edilen bir sonucun, rastgele seçilen hastalara ne
-kadar bağlı olduğunu görmek istiyorum.
-Veri: Jupyter Notebook'ta "veri" adında bir tablo var; ACDC'deki 90 hastanın her birinin ortadaki üç
-kısa eksen kesitinden oluşan 270 sine MR kesitini tutar. Her satır bir kesittir: "hasta" sütunu
-hastayı, "grup" hastanın grubunu ("NOR", "DCM" ya da "HCM"), "küme" ise hastanın kümesini verir
-("eğitim", her gruptan 15 olmak üzere 45 hasta; "doğrulama", 15 hasta; "test", 30 hasta). "ö1"den
-"ö1280"e kadar olan öteki 1.280 sütun, kesitin özniteliklerini, yani ImageNet fotoğraflarıyla
-eğitilmiş EfficientNet-B0'ın son katmanından önceki ortalama havuzlamanın çıktısını tutar.
-Görev: Eğitim kümesinin her grubundan rastgele beşer hasta seç ve bu seçimi beş kez tekrarla.
-Rastgele seçimler her çalıştırmada aynı olsun; bunun için başlangıç değeri olarak 2026 sayısını
-kullan. Her seçimde öznitelikleri yalnızca seçilen 15 hastanın kesitleriyle standartlaştır ve bu
-kesitlerde bir lojistik regresyon eğit. Ardından 30 test hastasındaki doğruluğu, her hasta için tek
-bir kararla hesapla: Kararı, hastanın üç kesiti üzerinden ortalama olasılığı en büyük olan grup
-belirler.
-Kısıtlar: Yalnızca bu tabloyu kullan. Kod dosya okumamalı, internetten bir şey indirmemeli ve
-program kurmamalıdır.
-Çıktı: Beş doğruluğu yazdır; ortalamalarını üç ondalık basamakla "cevap" adıyla sakla.
-Test: Her seçimde, her gruptan beşer olmak üzere 15 farklı hasta bulunmalı.
+Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
+1. ACDC veri setinin dosya listesini
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/acdc/acdc_files.csv
+adresinden acdc_files.csv adıyla indir; dosya zaten varsa yeniden indirme (sütunlar: patient, group,
+split, ed_frame, es_frame, file, item_id). group değeri NOR, DCM ya da HCM olan 90 hastanın bütün
+dosyalarını https://humanheart-project.creatis.insa-lyon.fr/database/api/v1/item/<item_id>/download
+adresinden acdc/<patient>/<file> yoluna indir; var olan dosyaları atla.
+2. Her hastanın üç kesitini, test kümesini (split değeri testing) ve grup başına 5 doğrulama
+hastasını prompt 2.1'deki gibi hazırla; her kesitin ED, ES ve bunların ortalamasından oluşan, 128 ×
+128 boyutundaki ve ImageNet gibi normalleştirilmiş üç kanalından EfficientNet-B0'ın (IMAGENET1K_V1)
+1280 dondurulmuş özniteliğini hesapla.
+3. rng = np.random.default_rng(2026) ile, k değerleri 1, 2, 5, 10 ve 15 için beşer çekilişte (k = 15
+için tek çekilişte), her gruptan k eğitim hastasını grubun sıralanmış adları üzerinde rng.choice ile
+tekrarsız olarak NOR, DCM, HCM sırasıyla seç.
+4. Her çekilişte seçilen hastaların kesitleri üzerinde StandardScaler ve LogisticRegression(C=0.1,
+max_iter=5000) adımlarından oluşan bir pipeline eğit ve her hastanın üç kesitinin olasılıklarının
+ortalamasını alarak 30 test hastasındaki doğruluğu hesapla.
+5. Her k için bir satırı (indeksi k) ve doğrulukların mean, min ve max sütunlarını içeren bir
+tabloyu few_table adıyla sakla, tabloyu yazdır ve ortalamayı k'ye karşı min ile max arasındaki
+aralıkla birlikte çiz.
 ```
 
-**Beklenen sonuç:** "cevap" = 0,62
+**Beklenen sonuç.** few_table tablosunda grup başına 15 hasta için ortalama doğruluk en az 0,8, grup başına tek hasta için ise daha düşüktür.
 
-## Durak 2: Pixel-wise segmentasyon eğitimi: CAMUS'ta bir U-Net
+## Durak 4: Mini proje: CAMUS ekokardiyogramlarında düşük EF
 
-*[Ders sayfası, uygulama durağı 2](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-04/ders.html#stop-2) · Jupyter Notebook: «Durak 2 · Prompt ile uygulama», [Colab'da açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-04/NB04_transfer_ogrenme.ipynb#scrollTo=stop-2-prompt)*
+[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-04/NB04_transfer_ogrenme.ipynb#scrollTo=stop-4-prompt) · [Ders sayfasında Konu 5](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-04/ders.html#topic-5)
 
-Bir segmentasyon ağı her piksele bir etiket verir. Bu durakta önce Dice katsayısı, birkaç piksel kaydırılmış bir sınır üzerinde elle hesaplanır. Ardından küçük bir U-Net, sol ventrikül kavitesini CAMUS'un 800 eğitim karesinden öğrenir ve 50 test hastasının 200 karesinde görüntüye ve faza göre değerlendirilir.
-
-### Prompt 2.1: Elle Dice katsayısı
-
-**Amaç.** Bu promptla bir sınırın küçük bir kaymasının Dice katsayısını ne kadar düşürdüğü görülür.
+### Prompt 4.1: İki apikal görüntünün dondurulmuş özniteliklerinden düşük EF
 
 ```text
-Rol: Kod yazmayan bir kardiyoloğa yardım ediyorsun. Yazacağın kodu Jupyter Notebook'uma yapıştırıp
-çalıştıracağım.
-Bağlam: Bir sınırın küçük bir kaymasının, iki sınır arasındaki uyumun olağan ölçütü olan Dice
-katsayısını ne kadar düşürdüğünü görmek istiyorum.
-Veri: Jupyter Notebook'ta "veri" adında 96 satır ve 96 sütunluk bir tablo var: CAMUS'taki 201
-numaralı hastanın apikal dört boşluk görüntüsünün diyastol sonu karesinde uzmanın çizdiği sol
-ventrikül kavitesidir; kare 96 × 96 piksele küçültülmüştür. Her hücre bir pikseldir: Kavitenin
-içindeki pikseller 1, dışındakiler 0'dır.
-Görev: Kaviteyi 3 piksel sağa kaydır, yani her pikseli 3 sütun sağa taşı. Özgün ve kaydırılmış
-kavitenin piksellerini ve ikisinin ortak piksellerini say. Dice katsayısını hesapla: Ortak
-piksellerin iki katı, iki sayının toplamına bölünür.
-Kısıtlar: Yalnızca bu tabloyu kullan. Kod dosya okumamalı, internetten bir şey indirmemeli ve
-program kurmamalıdır.
-Çıktı: Üç sayıyı yazdır; Dice katsayısını üç ondalık basamakla "cevap" adıyla sakla.
-Test: Kavitenin kaydırılmamış kendisiyle Dice katsayısı 1 olmalı.
+Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
+1. CAMUS dosya listesini
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/camus/camus_files.csv
+adresinden camus_files.csv adıyla indir; dosya zaten varsa yeniden indirme (sütunlar: patient,
+split, file, item_id, bytes). Eğitimin hastaları, sıralanmış adlarıyla split değeri training olan
+ilk 200 hasta, split değeri validation olan bütün hastalar ve split değeri testing olan bütün
+hastalardır.
+2. Bu 300 hastanın bütün dosyalarını
+https://humanheart-project.creatis.insa-lyon.fr/database/api/v1/item/<item_id>/download adresinden
+camus/<patient>/<file> yoluna indir; var olan dosyaları atla ve 8 işçili bir ThreadPoolExecutor
+kullan.
+3. Bir görüntü ve fazın görüntüsü camus/<patient>/<patient>_<2CH ya da 4CH>_<ED ya da ES>.nii.gz
+dosyasıdır; dosyayı nibabel ile oku ve .T ile devrik hâline getir. Info_2CH.cfg dosyasında "Anahtar:
+değer" satırları bulunmaktadır; EF anahtarı hastanın ejeksiyon fraksiyonunu vermektedir.
+4. Her hasta ve iki görüntünün her biri için ED/255, ES/255 ve bunların ortalamasını üç kanala
+yerleştir, 128 × 128 boyutuna getir (bilinear), ImageNet'in ortalaması (0.485, 0.456, 0.406) ve
+standart sapmasıyla (0.229, 0.224, 0.225) normalleştir ve gradyan hesaplamadan EfficientNet-B0
+ağının (IMAGENET1K_V1, değerlendirme modu) avgpool(features(x)) ile verdiği 1280 sayıyı hesapla. Her
+hastanın 2CH ve 4CH özniteliklerini 2560 sayı olarak art arda ekle.
+5. EF yüzde 50'nin altındaysa etiket 1'dir. 200 eğitim hastasında StandardScaler ve
+LogisticRegression(C=0.1, max_iter=5000) adımlarından oluşan bir pipeline eğit ve 50 test
+hastasındaki AUC değerini mini_auc adıyla sakla.
+6. rng = np.random.default_rng(2026) ile, her sınıftan rng.choice kullanılarak tekrarsız çekilen 20
+eğitim hastasıyla eğitimi on kez tekrarla ve on AUC değerinin ortalamasını mini_auc_20 adıyla sakla.
+mini_auc ve mini_auc_20 değerlerini yazdır ve 5. adımdaki modelin ROC eğrisini çiz.
 ```
 
-**Beklenen sonuç:** "cevap" = 0,877
+**Beklenen sonuç.** 200 eğitim hastasının hepsiyle yüzde 50'nin altındaki EF için hesaplanan mini_auc en az 0,75, sınıf başına 20 hastayla elde edilen ortalama AUC olan mini_auc_20 ise daha düşüktür.
 
-### Prompt 2.2: U-Net'i eğitmek
+## Durak 5: CAMUS ekokardiyogramları için bir U-Net
 
-**Amaç.** Bu promptla sol ventrikül kavitesini çizen küçük bir U-Net eğitilir ve ağ, hiç görmediği hastaların karelerinde ölçülür. Eğitim yaklaşık üç dakika sürer.
+[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-04/NB04_transfer_ogrenme.ipynb#scrollTo=stop-5-prompt) · [Ders sayfasında Konu 7](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-04/ders.html#topic-7)
+
+### Prompt 5.1: SV boşluğu, miyokard ve sol atriyum için bir U-Net
 
 ```text
-Rol: Kod yazmayan bir kardiyoloğa yardım ediyorsun. Yazacağın kodu Jupyter Notebook'uma yapıştırıp
-çalıştıracağım.
-Bağlam: CAMUS'un apikal ekokardiyogramlarında sol ventrikül kavitesinin sınırını çizen küçük bir
-U-Net eğitmek ve bu ağı hiç görmediği hastalarda ölçmek istiyorum.
-Veri: Jupyter Notebook'ta "veri" adında bir tablo var; CAMUS'un 1.200 karesini, yani 300 hastanın
-apikal iki boşluk ve dört boşluk görüntülerinin diyastol sonu ve sistol sonu karelerini tutar. Her
-satır bir karedir: "hasta" sütunu hastayı, "görüntü" görüntüyü ("2CH" ya da "4CH"), "faz" fazı ("ED"
-ya da "ES"), "küme" ise hastanın kümesini verir ("eğitim", 200 hasta; "doğrulama", 50 hasta; "test",
-50 hasta). "kare" sütununun her hücresi kareyi değerleri 0 ile 1 arasında olan 96 × 96 piksellik bir
-görüntü olarak, "kavite" sütununun her hücresi ise uzmanın çizdiği sol ventrikül kavitesini aynı
-boyutta tutar: Kavitenin içindeki pikseller 1, dışındakiler 0'dır.
-Görev: Her piksele, biri kavite, biri kavite dışı için olmak üzere iki skor veren küçük bir U-Net
-kur. Ağda atlama bağlantılarıyla üç düzey aşağı, bir dar boğaz ve üç düzey yukarı bulunur. Her
-düzeyde görüntünün boyutunu koruyan 3 × 3 çekirdekli iki evrişim vardır ve her evrişimin ardından
-batch normalizasyonu ile ReLU gelir. Aşağı inerken 2 × 2 maksimum havuzlama görüntüyü yarıya
-indirir; yukarı çıkarken 2 × 2'lik ters evrişim görüntüyü iki kat büyütür ve sonuç, aşağı inerken
-aynı düzeyde elde edilen çıktıyla birleştirilir. İlk düzeyde 8 kanal vardır ve kanal sayısı aşağı
-inilen her düzeyde iki katına çıkarak dar boğazda 64'e ulaşır. Son bir 1 × 1 evrişim iki skoru
-verir. Ağı eğitim karelerinde 15 epoch boyunca, 16 karelik karıştırılmış gruplarla eğit. Kayıp,
-çapraz entropi ile yumuşak Dice kaybının toplamıdır; yumuşak Dice kaybı, kavite olasılıklarından
-hesaplanan Dice katsayısının 1'den çıkarılmasıyla bulunur. En yüksek değeri 0,003 olan tek döngülü
-bir öğrenme hızı kullan. Her epoch'un sonunda doğrulama karelerinin ortalama Dice katsayısını
-hesapla ve bu değerin en yüksek olduğu epoch'un ağırlıklarını sakla. Rastgele seçimler her
-çalıştırmada aynı olsun; bunun için başlangıç değeri olarak 2026 sayısını kullan. Ardından test
-karelerinin her pikselinde kavite olasılığını hesapla, olasılığı 0,5'te eşikle ve her test karesinin
-Dice katsayısını uzmanın çizdiği kaviteye göre hesapla.
-Kısıtlar: Yalnızca bu tabloyu kullan. Kod dosya okumamalı, internetten bir şey indirmemeli ve
-program kurmamalıdır.
-Çıktı: Eğitilebilir parametre sayısını yazdır; 200 test karesinin ortalama Dice katsayısını üç
-ondalık basamakla "cevap" adıyla sakla.
-Test: 800 eğitim karesi ve 200 test karesi bulunmalı ve ağın 121.394 eğitilebilir parametresi
-olmalı.
+Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
+1. CAMUS dosya listesini
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/camus/camus_files.csv
+adresinden camus_files.csv adıyla indir; dosya zaten varsa yeniden indirme (sütunlar: patient,
+split, file, item_id, bytes). Eğitimin hastaları, sıralanmış adlarıyla split değeri training olan
+ilk 200 hasta (eğitim), split değeri validation olan bütün hastalar (doğrulama) ve split değeri
+testing olan bütün hastalardır (test).
+2. Bu 300 hastanın bütün dosyalarını
+https://humanheart-project.creatis.insa-lyon.fr/database/api/v1/item/<item_id>/download adresinden
+camus/<patient>/<file> yoluna indir; var olan dosyaları atla ve 8 işçili bir ThreadPoolExecutor
+kullan.
+3. Her hasta için camus/<patient>/<patient>_<2CH ya da 4CH>_<ED ya da ES>.nii.gz dört karesini ve
+<...>_gt.nii.gz sınırlarını nibabel ile oku ve .T ile devrik hâline getir. Sınırlardaki etiketler 0
+arka plan, 1 SV boşluğu, 2 miyokard ve 3 sol atriyumdur. Görüntüleri PIL ile 96 × 96 boyutuna getir
+(bilinear) ve 255'e böl; sınırları en yakın komşuyla yeniden boyutlandır.
+4. torch.manual_seed(2026) satırından sonra dört sınıflı bir U-Net kur: Her biri BatchNorm2d ve ReLU
+ile devam eden iki Conv2d'den (3 × 3, padding 1) oluşan bloklar; 8, 16 ve 32 kanallı ve max pooling
+içeren aşağı doğru üç adım, 64 kanallı bir dip, ConvTranspose2d (2 × 2, stride 2), aynı düzeyin
+çıktısıyla birleştirme ve bir bloktan oluşan yukarı doğru üç adım ve 4 kanala giden 1 × 1'lik son
+bir Conv2d.
+5. Ağı eğitim karelerinde 15 epoch boyunca Adam ve OneCycleLR (bütün adımlar boyunca max_lr 0.003),
+seed değeri 2026 olan bir torch.Generator ile karıştırılan 16 karelik mini-batch'ler ve çapraz
+entropi + yumuşak Dice kaybı (1 eksi 1-3 sınıflarının ortalama yumuşak Dice değeri; pay ve paydaya 1
+eklenmiş) ile eğit. Her epoch'tan sonra değerlendirme modunda doğrulama karelerinde etiket 1'in Dice
+katsayısını hesapla ve ortalamanın en yüksek olduğu epoch'un ağırlıklarını sakla.
+6. 200 test karesinde etiket 1'in ortalama Dice katsayısını unet_test_dice adıyla sakla, yazdır ve
+ağın ağırlıklarını unet_camus.pt adıyla kaydet.
 ```
 
-**Beklenen sonuç:** "cevap" = 0,924
+**Beklenen sonuç.** SV boşluğunun 200 test karesindeki ortalama Dice katsayısı olan unet_test_dice en az 0,88'dir.
 
-### Prompt 2.3: Görüntü ve faza göre Dice katsayısı
+## Durak 6: Biplan disk yöntemiyle EF
 
-**Amaç.** Bu adımda, bir ekokardiyografi laboratuvarının soracağı gibi, ağın sınırları en kötü nerede çizdiği bulunur. Veri hücresi dersin U-Net'ini bir kez eğitir; bu yaklaşık üç dakika sürer.
+[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-04/NB04_transfer_ogrenme.ipynb#scrollTo=stop-6-prompt) · [Ders sayfasında Konu 8](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-04/ders.html#topic-8)
+
+### Prompt 6.1: CAMUS test hastalarında disk yöntemiyle EF
 
 ```text
-Rol: Kod yazmayan bir kardiyoloğa yardım ediyorsun. Yazacağın kodu Jupyter Notebook'uma yapıştırıp
-çalıştıracağım.
-Bağlam: Bir ekokardiyografi laboratuvarının soracağı gibi, bir U-Net'in sol ventrikül kavitesini
-hangi görüntüde ve hangi fazda en kötü çizdiğini öğrenmek istiyorum.
-Veri: Jupyter Notebook'ta "veri" adında bir tablo var; CAMUS'un 200 test karesini, yani 50 hastanın
-apikal iki boşluk ve dört boşluk görüntülerinin diyastol sonu ve sistol sonu karelerini tutar. Her
-satır bir karedir: "hasta" sütunu hastayı, "görüntü" görüntüyü ("2CH" ya da "4CH"), "faz" ise fazı
-("ED" ya da "ES") verir. "olasılık" sütununun her hücresi, 96 × 96 piksellik karenin her pikseli
-için bir U-Net'in verdiği sol ventrikül kavitesi olasılığını 0 ile 1 arasında bir sayı olarak tutar.
-"kavite" sütununun her hücresi ise uzmanın çizdiği kaviteyi aynı boyutta tutar: Kavitenin içindeki
-pikseller 1, dışındakiler 0'dır.
-Görev: Her karenin olasılığını 0,5'te eşikle ve karenin Dice katsayısını uzmanın çizdiği kaviteye
-göre hesapla: Ortak piksellerin iki katı, iki kavitenin piksellerinin toplamına bölünür. Kareleri
-görüntüye ve faza göre grupla ve dört grubun, yani 2CH ED, 2CH ES, 4CH ED ve 4CH ES gruplarının kare
-sayısını ve ortalama Dice katsayısını gösteren küçük bir tablo yazdır.
-Kısıtlar: Yalnızca bu tabloyu kullan. Kod dosya okumamalı, internetten bir şey indirmemeli ve
-program kurmamalıdır.
-Çıktı: Dört ortalamanın en düşüğünü üç ondalık basamakla "cevap" adıyla sakla.
-Test: Dört grubun her birinde 50 kare bulunmalı ve dört ortalamanın ortalaması 200 karenin ortalama
-Dice katsayısına eşit olmalı.
+Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
+1. CAMUS dosya listesini
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/camus/camus_files.csv
+adresinden camus_files.csv adıyla indir; dosya zaten varsa yeniden indirme (sütunlar: patient,
+split, file, item_id, bytes). split değeri testing olan hastaların bütün dosyalarını
+https://humanheart-project.creatis.insa-lyon.fr/database/api/v1/item/<item_id>/download adresinden
+camus/<patient>/<file> yoluna indir; var olan dosyaları atla.
+2. camus/<patient>/<patient>_<2CH ya da 4CH>_<ED ya da ES>_gt.nii.gz sınırlarını nibabel ile oku ve
+.T ile devrik hâline getir; bir pikselin mm cinsinden boyutu (satır, sütun), görüntünün
+header.get_zooms() değerinin (zooms[1], zooms[0]) elemanlarıdır. Etiket 1 SV boşluğu, etiket 3 ise
+sol atriyumdur. Info_2CH.cfg dosyasında "Anahtar: değer" satırları bulunmaktadır; EF anahtarı
+CAMUS'un EF değerini vermektedir.
+3. Her karede etiket 1'in en büyük bağlantılı bölgesini delikleri doldurulmuş olarak tut. Halka
+olarak, etiket 3'ün iki kez genişletilmesiyle oluşan alanın içinde kalan boşluk piksellerini mm
+cinsinden noktalar olarak al; halkanın iki ucu birbirinden en uzak nokta çiftidir, taban noktası da
+bu iki ucun ortasıdır. Apeks, boşluğun tabana en uzak noktasıdır.
+4. Boşluğu tabandan apekse uzanan eksene dik, 20 eşit parçanın ortalarında 20 diske böl. Her disk
+için eksenden dik doğrultu boyunca iki yana 0,25 mm'lik adımlarla boşluktan çıkana kadar ilerle; iki
+uzaklığın toplamı çapı verir.
+5. Hacim, π/4 × a_i × b_i toplamı (a_i 2CH çapları, b_i 4CH çapları) × kalınlık değerinin mL için
+1000'e bölünmesiyle elde edilir. CAMUS'ta olduğu gibi EDV ve ESV'de dört uzun eksenin en uzununun
+20'ye bölümü kalınlık olarak kullanılır. EF = 100 × (EDV − ESV)/EDV.
+6. Bu EF ile CAMUS'un EF'si arasındaki farkın 50 test hastasındaki ortalama mutlak değerini
+disc_mae, patient0201 hastasının EF'sini case_ef adıyla sakla ve ikisini de yazdır.
 ```
 
-**Beklenen sonuç:** "cevap" = 0,908
+**Beklenen sonuç.** 50 test hastasında CAMUS'un EF'sinden ortalama mutlak fark olan disc_mae en çok 2 puan, 201 numaralı hastanın EF'si olan case_ef ise yaklaşık yüzde 42'dir.
 
-## Durak 3: Simpson yöntemiyle otomatik EF ve uzmanla uyum
+## Durak 7: Uzmanla uyum: Bland-Altman
 
-*[Ders sayfası, uygulama durağı 3](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-04/ders.html#stop-3) · Jupyter Notebook: «Durak 3 · Prompt ile uygulama», [Colab'da açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-04/NB04_transfer_ogrenme.ipynb#scrollTo=stop-3-prompt)*
+[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-04/NB04_transfer_ogrenme.ipynb#scrollTo=stop-7-prompt) · [Ders sayfasında Konu 9](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-04/ders.html#topic-9)
 
-Sınırlar, bir ekokardiyografi laboratuvarında olduğu gibi biplan disk yöntemiyle sayılara dönüşür. Bu durakta 201 numaralı hastanın hacimleri ve ejeksiyon fraksiyonu (EF) uzman sınırlarından hesaplanır, ağ 50 test hastasında bir Bland-Altman analiziyle uzmanla karşılaştırılır ve vaka, disklerin kalınlığı için başka bir kuralla yeniden ölçülür.
-
-### Prompt 3.1: Disk yöntemiyle 201 numaralı hasta
-
-**Amaç.** Bu promptla haftanın vakası, CAMUS'un referansında olduğu gibi uzmanın sınırlarından ölçülür.
+### Prompt 7.1: Uzmana karşı otomatik EF
 
 ```text
-Rol: Kod yazmayan bir kardiyoloğa yardım ediyorsun. Yazacağın kodu Jupyter Notebook'uma yapıştırıp
-çalıştıracağım.
-Bağlam: CAMUS'taki 201 numaralı hastanın diyastol sonu ve sistol sonu hacimlerini ve ejeksiyon
-fraksiyonunu, CAMUS'un referansındaki gibi uzman sınırlarından biplan disk yöntemiyle hesaplamak
-istiyorum.
-Veri: Jupyter Notebook'ta "veri" adında bir tablo var; CAMUS'taki 201 numaralı hastada sol ventrikül
-kavitesinin dört uzman sınırına uygulanan disk yönteminin disklerini tutar. Bu sınırlar apikal iki
-boşluk (2CH) ve dört boşluk (4CH) görüntülerinin diyastol sonu (ED) ve sistol sonu (ES)
-karelerindedir. Her sınır, mitral halkadan apekse uzanan uzun eksenine dik 20 diske bölünmüştür. Her
-satır bir disktir: "görüntü" ve "faz" sütunları sınırı, "disk" diskin 1'den 20'ye kadar numarasını,
-"çap" diskin çapını mm olarak, "uzun eksen" ise sınırın uzun ekseninin uzunluğunu mm olarak verir;
-uzun eksen, sınırın 20 diskinde de aynıdır. Çaplar ve uzunluklar, karelerin özgün boyutunda ve
-pikselin gerçek büyüklüğüyle ölçülmüştür.
-Görev: Her hacmi biplan disk yöntemiyle, V = π/4 × Σ (a_i × b_i) × h formülüyle hesapla; burada a_i,
-2CH sınırındaki i. diskin çapı, b_i aynı fazın 4CH sınırındaki aynı diskin çapı, h ise bir diskin
-kalınlığıdır. CAMUS'un referansındaki gibi iki faz için de tek bir kalınlık kullan; bu kalınlık,
-dört sınırın uzun eksenlerinden en uzununun 20'ye bölümüdür. mm³'ü mL'ye çevirmek için 1.000'e böl,
-her hacmi tam sayı mL'ye yuvarla ve EF'yi yuvarlanmış hacimlerden (EDV − ESV)/EDV × 100 formülüyle
-hesapla.
-Kısıtlar: Yalnızca bu tabloyu kullan. Kod dosya okumamalı, internetten bir şey indirmemeli ve
-program kurmamalıdır.
-Çıktı: EDV ve ESV değerlerini mL olarak yazdır; EF'yi yüzde olarak bir ondalık basamakla "cevap"
-adıyla sakla.
-Test: EDV, ESV'den büyük olmalı ve 50 ile 300 mL arasında bulunmalı.
+Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
+1. CAMUS'un eğitimde kullanılan 300 hastasını indir ve dört karelerini prompt 5.1'deki gibi (1-3.
+adımlar) 96 × 96 boyutunda hazırla. Her karenin özgün sınırlarını ve bir pikselin mm cinsinden
+boyutunu (satır, sütun) = (zooms[1], zooms[0]) sakla.
+2. torch.manual_seed(2026) satırından sonra prompt 5.1'deki U-Net'i kur. unet_camus.pt dosyası varsa
+ağırlıklarını yükle; yoksa ağı prompt 5.1'deki gibi eğit ve ağırlıkları unet_camus.pt adıyla kaydet.
+3. 50 test hastası için ağın softmax olasılıklarını hesapla, bir karenin dört olasılık haritasının
+her birini PIL ile karenin özgün boyutuna getir (bilinear) ve olasılığı en büyük sınıfı ağın sınırı
+olarak al.
+4. Uzmanın ve ağın sınırlarından EDV, ESV ve EF değerlerini prompt 6.1'deki gibi (3-5. adımlar)
+biplan disk yöntemiyle hesapla.
+5. EF için ağ − uzman farklarını, bunların ortalamasını (bias) ve bias ± 1,96 × SS (SS, ddof=1 ile)
+uyum sınırlarını hesapla. Bunları ef_bias, ef_low ve ef_high adlarıyla sakla, yazdır ve EF için bir
+Bland-Altman grafiği çiz.
+6. Uzmanın ve ağın EF değerlerinin yüzde 40 ve altı, yüzde 41-49 ve yüzde 50 ve üzeri olmak üzere üç
+aralıktaki çapraz tablosunu yazdır.
 ```
 
-**Beklenen sonuç:** "cevap" = 42,1
+**Beklenen sonuç.** Ağın EF'sinin uzmandan ortalama farkı olan ef_bias −8 ile 2 puan arasında, ef_low ve ef_high uyum sınırlarının arası ise 50 puandan azdır.
 
-### Prompt 3.2: Ağın uzmanla uyumu
+## Haftanın projesi: Otomatik ejeksiyon fraksiyonu
 
-**Amaç.** Bu promptla otomatik EF, bir laboratuvarın kullanmadan önce yapacağı gibi 50 test hastasında uzmanınkiyle karşılaştırılır. Dersin U-Net'i henüz bellekte değilse veri hücresi önce onu eğitir; bu yaklaşık üç dakika sürer.
+[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-04/NB04_transfer_ogrenme.ipynb#scrollTo=project)
 
 ```text
-Rol: Kod yazmayan bir kardiyoloğa yardım ediyorsun. Yazacağın kodu Jupyter Notebook'uma yapıştırıp
-çalıştıracağım.
-Bağlam: Otomatik bir ejeksiyon fraksiyonu kullanılmadan önce, bir laboratuvarın yapacağı gibi, onu
-CAMUS'un 50 test hastasında bir Bland-Altman analiziyle uzmanınkiyle karşılaştırmak istiyorum.
-Veri: Jupyter Notebook'ta "veri" adında bir tablo var; CAMUS'un 50 test hastasını tutar. Her satır
-bir hastadır: "hasta" sütunu hastayı, "uzman EF" uzmanın çizdiği sınırlardan, "ağ EF" ise bir
-U-Net'in çizdiği sınırlardan elde edilen ejeksiyon fraksiyonunu verir; ikisi de yüzde olarak ve
-biplan disk yöntemiyle ölçülmüştür.
-Görev: Her hasta için EF farkını (ağ eksi uzman) hesapla; ardından farkların ortalamasını, standart
-sapmasını ve uyum sınırlarını, yani ortalama ± 1,96 standart sapmayı bul. Bir Bland-Altman grafiği
-çiz: Farkı iki EF'nin ortalamasına karşı göster; ortalama fark ve iki uyum sınırı için yatay
-çizgiler ekle.
-Kısıtlar: Yalnızca bu tabloyu kullan. Kod dosya okumamalı, internetten bir şey indirmemeli ve
-program kurmamalıdır.
-Çıktı: Standart sapmayı ve iki uyum sınırını yazdır; ortalama farkı puan cinsinden iki ondalık
-basamakla "cevap" adıyla sakla.
-Test: 50 hasta bulunmalı ve patient0201 hastasının uzman EF'si yüzde 42,1 olmalı.
+Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
+1. CAMUS'un eğitimde kullanılan 300 hastasını indir, karelerini hazırla ve U-Net'i prompt 7.1'deki
+gibi (1. ve 2. adımlar) kur, yükle ya da eğit. Her hastanın cinsiyetini, yaşını ve iki görüntünün
+kalitesini Info_2CH.cfg ve Info_4CH.cfg dosyalarından oku.
+2. 50 test hastası için ağın sınırlarını özgün boyutta, uzmanın ve ağın sınırlarından EDV, ESV ve EF
+değerlerini prompt 7.1'deki gibi (3. ve 4. adımlar) ve her hastanın dört karesinde etiket 1'in
+ortalama Dice katsayısını hesapla.
+3. Her test hastası için bir satır (indeksi patient) ve sex, age, quality, dice, edv_expert,
+esv_expert, ef_expert, edv_network, esv_network, ef_network sütunları ile iki EF'nin aralıklarını
+(yüzde 40 ve altı, yüzde 41-49, yüzde 50 ve üzeri) range_expert ve range_network adıyla içeren
+report tablosunu sakla.
+4. Görüntü kalitesine göre ortalama Dice değerini, EF, EDV ve ESV için ortalama farkı ve uyum
+sınırlarını ve iki aralığın çapraz tablosunu yazdır.
+5. EF'deki mutlak farkı en büyük üç hastanın dört karesini, uzmanın etiket 1 sınırı yeşil, ağınki
+turuncu olarak ve "CAMUS, CC BY-NC-SA 4.0" notuyla göster.
+6. ipywidgets ile bir ekran kur: patient0201 ile başlayan 50 test hastalık bir Dropdown, seçilen
+hastanın report tablosundaki değerlerini gösteren bir HTML bileşeni ve hastanın dört karesini iki
+sınırla gösteren bir Image bileşeni; başka bir hasta seçildiğinde iki bileşeni observe ile güncelle.
+Output bileşenini kullanma.
+7. patient0201 hastası için ağın EF aralığını case_range adıyla (metin olarak) sakla.
 ```
 
-**Beklenen sonuç:** "cevap" = −4,24
+**Beklenen sonuç.** report tablosunda 50 test hastasının her biri için bir satır bulunmaktadır; uzmana göre patient0201'in EF'si yaklaşık yüzde 42'dir, case_range EF'nin üç aralığından biridir ve laboratuvarın ekranı hücrenin altında görüntülenmektedir.
 
-### Prompt 3.3: Disklerin kalınlığı için başka bir kural
+## Düzeltme promptu
 
-**Amaç.** Bu promptla bir sınırın değil, yazılımın bir kuralının vakanın EF'sini ne kadar değiştirdiği görülür.
-
-```text
-Rol: Kod yazmayan bir kardiyoloğa yardım ediyorsun. Yazacağın kodu Jupyter Notebook'uma yapıştırıp
-çalıştıracağım.
-Bağlam: Bir sınırın değil, disklerin kalınlığı için seçilen kuralın 201 numaralı hastanın ejeksiyon
-fraksiyonunu ne kadar değiştirdiğini görmek istiyorum.
-Veri: Jupyter Notebook'ta "veri" adında bir tablo var; CAMUS'taki 201 numaralı hastada sol ventrikül
-kavitesinin dört uzman sınırına uygulanan disk yönteminin disklerini tutar. Bu sınırlar apikal iki
-boşluk (2CH) ve dört boşluk (4CH) görüntülerinin diyastol sonu (ED) ve sistol sonu (ES)
-karelerindedir. Her sınır, mitral halkadan apekse uzanan uzun eksenine dik 20 diske bölünmüştür. Her
-satır bir disktir: "görüntü" ve "faz" sütunları sınırı, "disk" diskin 1'den 20'ye kadar numarasını,
-"çap" diskin çapını mm olarak, "uzun eksen" ise sınırın uzun ekseninin uzunluğunu mm olarak verir;
-uzun eksen, sınırın 20 diskinde de aynıdır. Çaplar ve uzunluklar, karelerin özgün boyutunda ve
-pikselin gerçek büyüklüğüyle ölçülmüştür.
-Görev: Her hacmi biplan disk yöntemiyle, V = π/4 × Σ (a_i × b_i) × h formülüyle hesapla; burada a_i,
-2CH sınırındaki i. diskin çapı, b_i aynı fazın 4CH sınırındaki aynı diskin çapı, h ise bir diskin
-kalınlığıdır. Bu kez her faz için ayrı bir kalınlık kullan; bu kalınlık, o fazın iki sınırının uzun
-eksenlerinden daha uzun olanının 20'ye bölümüdür. mm³'ü mL'ye çevirmek için 1.000'e böl, her hacmi
-tam sayı mL'ye yuvarla ve EF'yi yuvarlanmış hacimlerden (EDV − ESV)/EDV × 100 formülüyle hesapla.
-Karşılaştırma için EDV'yi, dört sınırın uzun eksenlerinden en uzunundan gelen tek bir kalınlıkla da
-hesapla.
-Kısıtlar: Yalnızca bu tabloyu kullan. Kod dosya okumamalı, internetten bir şey indirmemeli ve
-program kurmamalıdır.
-Çıktı: EDV ve ESV değerlerini mL olarak yazdır; EF'yi yüzde olarak bir ondalık basamakla "cevap"
-adıyla sakla.
-Test: İki EDV eşit olmalı; çünkü diyastol sonunda iki kural da aynı uzun ekseni kullanır.
-```
-
-**Beklenen sonuç:** "cevap" = 50,3
-
-## Kodu onarmak, açıklatmak ve denetlemek için promptlar
-
-Bu promptlar her adımın koduyla kullanılabilir. Köşeli parantez içindeki yerler, prompt gönderilmeden önce doldurulmalıdır.
-
-### Çalışan ama kontrolden geçmeyen kodu onarmak
+Bir promptun kodu hata verirse ya da kontrol hücresi *henüz değil* yazarsa aşağıdaki metni YZ aracına gönderiniz. Köşeli parantezin yerine hata mesajının tamamını ya da kontrol hücresinin yazdığı metni yapıştırınız.
 
 ```text
-Aşağıdaki kod şu görev için yazıldı: [promptun Görev satırını yapıştırınız]. Kod çalışıyor, ancak
-dersin kontrolü "henüz değil" yazıyor. Hatayı bul, iki cümleyle açıkla ve düzeltilmiş kodu ver.
-Sonuç yine "cevap" adıyla saklanmalı.
-
-[kodu buraya yapıştırınız]
-```
-
-### Bir hata mesajını anlamak
-
-```text
-Aşağıdaki kod bir Jupyter Notebook'ta çalıştırıldığında altta verilen hata mesajını veriyor. Hatanın
-nedenini sade bir dille açıkla ve düzeltilmiş kodu ver.
-
-[kodu buraya yapıştırınız]
-
-[hata mesajını buraya yapıştırınız]
-```
-
-### Kodu açıklatmak
-
-```text
-Aşağıdaki kodu, kod yazmayan bir hekim için satır satır açıkla. Ardından kodun hata mesajı vermeden
-yanlış sonuç verebileceği iki durumu belirt.
-
-[kodu buraya yapıştırınız]
-```
-
-### Bir ölçüm hattını denetletmek
-
-```text
-Aşağıdaki kod ekokardiyogramlardan hacimleri ve bir ejeksiyon fraksiyonunu ölçmektedir. Altı noktayı
-denetle. Eğitim, doğrulama ve test kümeleri hastaya göre mi ayrılmış? Maskeler yeni etiketler
-oluşturmadan, en yakın etiketle ya da olasılıklar üzerinden mi yeniden boyutlandırılmış? Hacimlerde
-bir pikselin mm cinsinden gerçek büyüklüğü kullanılmış mı? Dice katsayısı görüntüye ve faza göre de
-verilmiş mi? Hacimler hangi kuralla ve disklerin hangi kalınlığıyla hesaplanmış? Uyum yalnızca
-korelasyonla değil, ortalama fark ve uyum sınırlarıyla mı bildirilmiş? Her sorun için ilgili satırı
-göster, nedenini açıkla ve düzeltilmiş kodu ver.
-
-[kodu buraya yapıştırınız]
-```
-
-## Haftalık projenin promptları
-
-[Haftalık proje](README.md#haftal%C4%B1k-proje), her adım için bir prompt olmak üzere dört promptla yapılabilir. Her promptun tablosu, Jupyter Notebook'un sonundaki *Haftalık proje* bölümünde hazırlanmaktadır ve bu bölüm tek başına da açılabilir. Sonuçlar rapora gireceği için projede kontrol hücresi ve hazır kod bulunmamaktadır. Bir adımın testi sağlanmadan sonraki prompt gönderilmemeli ve raporun YZ kullanım günlüğünde dört promptun hepsine yer verilmelidir.
-
-### Proje adımı 1: U-Net'i eğitmek ve sınırlarını ölçmek
-
-```text
-Rol: Kod yazmayan bir kardiyoloğa yardım ediyorsun. Yazacağın kodu Jupyter Notebook'uma yapıştırıp
-çalıştıracağım.
-Bağlam: CAMUS ekokardiyogramlarında sol ventrikül kavitesinin sınırını çizen bir U-Net eğitmek ve
-ağın sınırları nerede daha kötü çizdiğini görüntüye, faza ve görüntü kalitesine göre görmek
-istiyorum.
-Veri: Jupyter Notebook'ta "veri" adında bir tablo var; CAMUS'un 1.200 karesini, yani 300 hastanın
-apikal iki boşluk ve dört boşluk görüntülerinin diyastol sonu ve sistol sonu karelerini tutar. Her
-satır bir karedir: "hasta" sütunu hastayı, "görüntü" görüntüyü ("2CH" ya da "4CH"), "faz" fazı ("ED"
-ya da "ES"), "küme" hastanın kümesini ("eğitim", 200 hasta; "doğrulama", 50 hasta; "test", 50
-hasta), "görüntü kalitesi" ise yazarların hastanın bu görüntüsüne verdiği kaliteyi ("iyi", "orta" ya
-da "kötü") verir. "kare" sütununun her hücresi kareyi değerleri 0 ile 1 arasında olan 96 × 96
-piksellik bir görüntü olarak, "kavite" sütununun her hücresi ise uzmanın çizdiği sol ventrikül
-kavitesini aynı boyutta tutar: Kavitenin içindeki pikseller 1, dışındakiler 0'dır.
-Görev: Her piksele, biri kavite, biri kavite dışı için olmak üzere iki skor veren küçük bir U-Net
-kur. Ağda atlama bağlantılarıyla üç düzey aşağı, bir dar boğaz ve üç düzey yukarı bulunur. Her
-düzeyde görüntünün boyutunu koruyan 3 × 3 çekirdekli iki evrişim vardır ve her evrişimin ardından
-batch normalizasyonu ile ReLU gelir. Aşağı inerken 2 × 2 maksimum havuzlama görüntüyü yarıya
-indirir; yukarı çıkarken 2 × 2'lik ters evrişim görüntüyü iki kat büyütür ve sonuç, aşağı inerken
-aynı düzeyde elde edilen çıktıyla birleştirilir. İlk düzeyde 8 kanal vardır ve kanal sayısı aşağı
-inilen her düzeyde iki katına çıkarak dar boğazda 64'e ulaşır. Son bir 1 × 1 evrişim iki skoru
-verir. Ağı eğitim karelerinde 15 epoch boyunca, 16 karelik karıştırılmış gruplarla eğit. Kayıp,
-çapraz entropi ile yumuşak Dice kaybının toplamıdır; yumuşak Dice kaybı, kavite olasılıklarından
-hesaplanan Dice katsayısının 1'den çıkarılmasıyla bulunur. En yüksek değeri 0,003 olan tek döngülü
-bir öğrenme hızı kullan. Her epoch'un sonunda doğrulama karelerinin ortalama Dice katsayısını
-hesapla ve bu değerin en yüksek olduğu epoch'un ağırlıklarını sakla. Rastgele seçimler her
-çalıştırmada aynı olsun; bunun için başlangıç değeri olarak 2026 sayısını kullan. Ardından test
-karelerindeki kavite olasılığını 0,5'te eşikle ve her test karesinin Dice katsayısını uzmanın
-çizdiği kaviteye göre hesapla. Ortalama Dice katsayısını görüntüye ve faza göre ve görüntü
-kalitesine göre bildir.
-Kısıtlar: Yalnızca bu tabloyu kullan. Kod dosya okumamalı, internetten bir şey indirmemeli ve
-program kurmamalıdır.
-Çıktı: Görüntü ve faza göre ortalama Dice katsayısını gösteren bir tablo ile görüntü kalitesine göre
-ikinci bir tablo göster; 200 test karesinin ortalama Dice katsayısını üç ondalık basamakla "cevap"
-adıyla sakla.
-Test: Görüntü ve fazın dört grubunun her birinde 50 test karesi bulunmalı ve 200 test karesinin
-ortalama Dice katsayısı 0,85 ile 0,97 arasında olmalı.
-```
-
-### Proje adımı 2: Hacimler, EF ve Bland-Altman
-
-```text
-Rol: Kod yazmayan bir kardiyoloğa yardım ediyorsun. Yazacağın kodu Jupyter Notebook'uma yapıştırıp
-çalıştıracağım.
-Bağlam: Otomatik hacimler ve otomatik bir ejeksiyon fraksiyonu kullanılmadan önce üçünü de CAMUS'un
-50 test hastasında uzmanınkilerle karşılaştırmak istiyorum.
-Veri: Jupyter Notebook'ta "veri" adında bir tablo var; CAMUS'un 50 test hastasını tutar. Her satır
-bir hastadır: "hasta" sütunu hastayı verir; "uzman EDV" ve "ağ EDV" diyastol sonu hacmini, "uzman
-ESV" ve "ağ ESV" sistol sonu hacmini mL olarak, "uzman EF" ve "ağ EF" ise ejeksiyon fraksiyonunu
-yüzde olarak verir. Uzmanın değerleri uzmanın çizdiği sınırlardan, ağın değerleri ise bir U-Net'in
-çizdiği sınırlardan gelir ve hepsi biplan disk yöntemiyle ölçülmüştür.
-Görev: Üç ölçümün, yani EDV, ESV ve EF'nin her biri için her hastadaki farkı (ağ eksi uzman)
-hesapla; ardından ortalama farkı, farkların standart sapmasını ve uyum sınırlarını, yani ortalama ±
-1,96 standart sapmayı bul. Her ölçüm için bir Bland-Altman grafiği çiz: Farkı iki değerin
-ortalamasına karşı göster; ortalama fark ve iki uyum sınırı için yatay çizgiler ekle.
-Kısıtlar: Yalnızca bu tabloyu kullan. Kod dosya okumamalı, internetten bir şey indirmemeli ve
-program kurmamalıdır.
-Çıktı: Her ölçüm için bir satır ve ortalama fark, standart sapma, alt sınır ve üst sınır sütunları
-bulunan bir tablo ile üç Bland-Altman grafiğini göster; EF'nin ortalama farkını iki ondalık
-basamakla "cevap" adıyla sakla.
-Test: 50 hasta bulunmalı ve patient0201 hastasının uzman EF'si yüzde 42,1 olmalı.
-```
-
-### Proje adımı 3: EF aralıkları
-
-```text
-Rol: Kod yazmayan bir kardiyoloğa yardım ediyorsun. Yazacağın kodu Jupyter Notebook'uma yapıştırıp
-çalıştıracağım.
-Bağlam: 50 test hastasının kaçında ağın ve uzmanın ejeksiyon fraksiyonunu aynı klinik aralığa
-yerleştirdiğini öğrenmek istiyorum.
-Veri: Jupyter Notebook'ta "veri" adında bir tablo var; CAMUS'un 50 test hastasını tutar. Her satır
-bir hastadır: "hasta" sütunu hastayı verir; "uzman EDV" ve "ağ EDV" diyastol sonu hacmini, "uzman
-ESV" ve "ağ ESV" sistol sonu hacmini mL olarak, "uzman EF" ve "ağ EF" ise ejeksiyon fraksiyonunu
-yüzde olarak verir. Uzmanın değerleri uzmanın çizdiği sınırlardan, ağın değerleri ise bir U-Net'in
-çizdiği sınırlardan gelir ve hepsi biplan disk yöntemiyle ölçülmüştür.
-Görev: Uzmanın ve ağın her EF değerini üç aralıktan birine yerleştir. Birinci aralık yüzde 40 ve
-altını, ikinci aralık yüzde 40'ın üzerini ve yüzde 50'nin altını, üçüncü aralık ise yüzde 50 ve
-üzerini kapsar. Satırlarda uzmanın, sütunlarda ağın aralığı aralıkların sırasıyla yer alacak biçimde
-bir çapraz tablo oluştur ve tablonun köşegenindeki hastaları say.
-Kısıtlar: Yalnızca bu tabloyu kullan. Kod dosya okumamalı, internetten bir şey indirmemeli ve
-program kurmamalıdır.
-Çıktı: Çapraz tabloyu göster ve köşegenindeki hasta sayısını "cevap" adıyla sakla.
-Test: Çapraz tablonun toplamı 50 hasta olmalı.
-```
-
-### Proje adımı 4: En büyük hatalar
-
-```text
-Rol: Kod yazmayan bir kardiyoloğa yardım ediyorsun. Yazacağın kodu Jupyter Notebook'uma yapıştırıp
-çalıştıracağım.
-Bağlam: Otomatik ejeksiyon fraksiyonu uzmanınkinden en çok ayrılan test hastalarında, ağın nerede
-yanıldığını değerlendirmek için kareleri ve iki sınırı görmek istiyorum.
-Veri: Jupyter Notebook'ta "veri" adında bir tablo var; CAMUS'un 50 test hastasının her birinden dört
-kare olmak üzere 200 test karesini tutar. Her satır bir karedir: "hasta" sütunu hastayı, "görüntü"
-görüntüyü ("2CH" ya da "4CH"), "faz" fazı ("ED" ya da "ES"), "görüntü kalitesi" ise görüntünün
-kalitesini ("iyi", "orta" ya da "kötü") verir. "kare" sütununun her hücresi kareyi 96 × 96 piksellik
-bir görüntü olarak tutar; "uzman kavitesi" ve "ağ kavitesi" sütunları ise uzmanın ve bir U-Net'in
-çizdiği sol ventrikül kavitesini aynı boyutta tutar: Kavitenin içindeki pikseller 1, dışındakiler
-0'dır. "uzman EF" ve "ağ EF" sütunları hastanın ejeksiyon fraksiyonunu yüzde olarak verir; bu
-değerler hastanın dört satırında da aynıdır.
-Görev: İki EF arasındaki mutlak farkı en büyük olan üç hastayı bul. Her biri için dört kareyi, uzman
-kavitesinin ve ağ kavitesinin sınırları kare üzerinde iki ayrı renkle çizilmiş olarak göster;
-başlığa iki EF'yi ve görüntü kalitesini yaz.
-Kısıtlar: Yalnızca bu tabloyu kullan. Kod dosya okumamalı, internetten bir şey indirmemeli ve
-program kurmamalıdır.
-Çıktı: Üç hastanın her biri için dört kareden oluşan birer şekil göster; EF'deki en büyük mutlak
-farkı puan cinsinden bir ondalık basamakla "cevap" adıyla sakla.
-Test: Gösterilen üç hasta, EF'deki mutlak farkı en büyük olan üç hasta olmalı ve her şekilde dört
-kare bulunmalı.
+Yazdığın kod beklenen sonucu vermedi: [hata mesajı ya da kontrol hücresinin metni]. Sorunun nedenini
+iki cümleyle açıkla ve kodun tamamını düzeltilmiş hâliyle yeniden yaz.
 ```
 
 ---

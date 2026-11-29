@@ -75,7 +75,7 @@ Başka sistemler için uygun komut, [pytorch.org/get-started/locally](https://py
 
 3. haftada ilk model, derin öğrenme için üst düzey bir arayüz olan Keras ile de kurulmaktadır. Keras Colab'da hazır olarak bulunur; başka ortamlarda ise `pip install keras` komutuyla kurulabilir. Python Notebook Keras'ı PyTorch üzerinde çalıştırdığı için TensorFlow gerekmez. Keras kurulu değilse Python Notebook yalnızca bu hücreyi atlar.
 
-4. haftadan itibaren ekokardiyogramlardaki sınırlar için scikit-image paketi de kullanılmaktadır. Bu paket Anaconda'da ve Colab'da hazır olarak bulunur; başka bir Python ortamında `pip install scikit-image` komutuyla kurulabilir.
+7. haftadan itibaren görüntülerin işlenmesi için scikit-image paketi de kullanılmaktadır. Bu paket Anaconda'da ve Colab'da hazır olarak bulunmaktadır; başka bir Python ortamında `pip install scikit-image` komutuyla kurulabilmektedir.
 
 6. haftadan itibaren önceden eğitilmiş dil modelleri için Hugging Face'in transformers paketi de kullanılmaktadır. Paket, ilk kullanımda eğitimin küçük Türkçe modelinin tokenizer'ını ve ağırlıklarını (yaklaşık 19 MB) Hugging Face Hub'dan indirir. Bu paket Colab'da hazır olarak bulunur; başka ortamlarda `pip install transformers` komutuyla kurulabilir.
 

@@ -14,7 +14,7 @@ imbalanced-learn>=0.12
 umap-learn>=0.5
 wfdb>=4.1
 neurokit2>=0.2
-# Week 3 and later: deep learning; Week 4 and later: torchvision and scikit-image
+# Week 3 and later: deep learning; Week 4 and later: torchvision; Week 7 and later: scikit-image
 torch>=2.2
 torchvision>=0.17
 scikit-image>=0.22

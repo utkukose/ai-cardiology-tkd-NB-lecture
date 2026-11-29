@@ -59,7 +59,7 @@ An AI tool can write code that runs without an error and still gives a wrong num
 | 1 | [PROMPTS.md](en/week-01/PROMPTS.md) | 6 prompts at 6 stops and the project prompt | |
 | 2 | [PROMPTS.md](en/week-02/PROMPTS.md) | 8 prompts at 8 stops and the project prompt | |
 | 3 | [PROMPTS.md](en/week-03/PROMPTS.md) | 5 prompts at 5 stops and the project prompt | |
-| 4 | [PROMPTS.md](en/week-04/PROMPTS.md) | 9 prompts at 3 stops | Part F, prompt workshop |
+| 4 | [PROMPTS.md](en/week-04/PROMPTS.md) | 0 prompts at 0 stops and the project prompt | |
 | 5 | [PROMPTS.md](en/week-05/PROMPTS.md) | 11 prompts at 3 stops | Part F, prompt workshop |
 | 6 | [PROMPTS.md](en/week-06/PROMPTS.md) | 11 prompts at 3 stops | Part F, prompt workshop |
 | 7 | [PROMPTS.md](en/week-07/PROMPTS.md) | 11 prompts at 3 stops | Part F, prompt workshop |
