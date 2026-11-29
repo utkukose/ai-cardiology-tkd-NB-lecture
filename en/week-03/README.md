@@ -61,9 +61,9 @@ At stage 3 of the virtual clinic, the imaging laboratory opens, and every cine M
 
 **The case of the week.** Patient 134 of the ACDC test set is 185 cm tall, weighs 104 kg and belongs to the group HCM. What does the laboratory report for this patient, and why?
 
-**What is to be done?** Build the application of the imaging laboratory with the project prompt of the Python notebook, or step by step with the code of the stops, and run it. Then answer four questions in a report of one or two pages written with the [report template](../templates/Report_Template.docx): How many of the 30 patients do the rules and the network place correctly, and which patients do they miss? For which patients do the two decisions differ? What does the laboratory report for patient 134, and why does the network miss this patient? Which error of the laboratory would matter most in a clinic, and why?
+**What is to be done?** Build the application of the imaging laboratory with the project prompt of the Python notebook, or step by step with the code of the stops, and run it. Then answer four questions in a report of one or two pages written with the [report template](../templates/Report_Template.docx): How many of the 30 patients do the rules and the network place correctly, and which patients do they miss? For which patients do the two decisions differ? What does the laboratory report for patient 134, and why does the network miss this patient? Which error of the laboratory would matter most in a clinic, and why? Add the AI usage log of the week.
 
-**What is to be submitted?** The Python notebook with the code and the outputs of the project and the report are submitted.
+**What is to be submitted?** The Python notebook with the code and the outputs of the project, the report and the AI usage log are submitted.
 
 **Prompt and code.** The prompt of the project is in [PROMPTS.md](PROMPTS.md#weekly-project-the-imaging-laboratory), and the complete code of the project is in a collapsed cell at the end of the Python notebook. [Open the project in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-03/NB03_deep_learning_and_cnns.ipynb#scrollTo=project).
 

@@ -59,9 +59,9 @@ Sanal kliniğin 3. aşamasında görüntüleme laboratuvarı açılmaktadır ve 
 
 **Haftanın vakası.** ACDC test kümesindeki 134 numaralı hasta 185 cm boyunda, 104 kg ağırlığındadır ve HKMP grubunda yer almaktadır. Laboratuvar bu hasta için nasıl bir rapor yazmaktadır ve neden?
 
-**Ne yapılacak?** Görüntüleme laboratuvarının uygulamasını Python Notebook'taki proje promptuyla ya da durakların kodlarıyla adım adım kurunuz ve çalıştırınız. Ardından [rapor şablonuyla](../sablonlar/Rapor_Sablonu.docx) yazacağınız bir ya da iki sayfalık bir raporda dört soruyu cevaplayınız: Kurallar ve ağ 30 hastanın kaçını doğru gruba yerleştirmektedir ve hangi hastalarda yanılmaktadır? İki kararın farklı olduğu hastalar hangileridir? Laboratuvar 134 numaralı hasta için ne rapor etmektedir ve ağ bu hastada neden yanılmaktadır? Laboratuvarın hangi hatası klinikte en çok önem taşırdı ve neden?
+**Ne yapılacak?** Görüntüleme laboratuvarının uygulamasını Python Notebook'taki proje promptuyla ya da durakların kodlarıyla adım adım kurunuz ve çalıştırınız. Ardından [rapor şablonuyla](../sablonlar/Rapor_Sablonu.docx) yazacağınız bir ya da iki sayfalık bir raporda dört soruyu cevaplayınız: Kurallar ve ağ 30 hastanın kaçını doğru gruba yerleştirmektedir ve hangi hastalarda yanılmaktadır? İki kararın farklı olduğu hastalar hangileridir? Laboratuvar 134 numaralı hasta için ne rapor etmektedir ve ağ bu hastada neden yanılmaktadır? Laboratuvarın hangi hatası klinikte en çok önem taşırdı ve neden? Haftanın YZ kullanım günlüğünü de rapora ekleyiniz.
 
-**Ne teslim edilecek?** Projenin kodunu ve çıktılarını içeren Python Notebook ile rapor teslim edilecektir.
+**Ne teslim edilecek?** Projenin kodunu ve çıktılarını içeren Python Notebook, rapor ve YZ kullanım günlüğü teslim edilecektir.
 
 **Prompt ve kod.** Projenin promptu [PROMPTLAR.md](PROMPTLAR.md#haftan%C4%B1n-projesi-g%C3%B6r%C3%BCnt%C3%BCleme-laboratuvar%C4%B1) dosyasında, projenin tam kodu ise Python Notebook'un sonunda, açılıp görülebilen bir hücrede yer almaktadır. [Projeyi Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-03/NB03_derin_ogrenme_ve_evrisimli_aglar.ipynb#scrollTo=project).
 
