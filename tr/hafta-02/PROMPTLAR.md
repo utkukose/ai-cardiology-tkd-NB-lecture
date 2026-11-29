@@ -9,14 +9,14 @@ Bu kütüphanede, 2. haftanın uygulama duraklarındaki bütün prompt (istem) m
 
 Eğitimin hiçbir promptunda hasta verisi bulunmamaktadır ve promptlara hasta verisi eklenmemelidir. Gerçek hasta verileri hiçbir koşulda bir prompta, bulut tabanlı bir Jupyter Notebook'a ya da bir YZ sohbetine konmamalıdır.
 
-1. [Bir promptla çalışmak](#bir-promptla-çalışmak)
+1. [Bir promptun kullanımı](#bir-promptun-kullanımı)
 2. [Durak 1: Mini proje: KAH tahmin modeli, ROC eğrisi ve AUC](#durak-1-mini-proje-kah-tahmin-modeli-roc-eğrisi-ve-auc)
 3. [Durak 2: Bir modeli dürüstçe sınamak](#durak-2-bir-modeli-dürüstçe-sınamak)
 4. [Durak 3: Alt gruplar, sağkalım ve denetlenecek bir model](#durak-3-alt-gruplar-sağkalım-ve-denetlenecek-bir-model)
 5. [Kodu onarmak, açıklatmak ve denetlemek için promptlar](#kodu-onarmak-açıklatmak-ve-denetlemek-için-promptlar)
 6. [Haftalık projenin promptları](#haftalık-projenin-promptları)
 
-## Bir promptla çalışmak
+## Bir promptun kullanımı
 
 | Adım | Ne yapılır? |
 |---|---|

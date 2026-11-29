@@ -9,7 +9,7 @@ Bu dosyada, 3. haftanın Python Notebook'undaki bütün prompt (istem) metinleri
 
 Promptlarda hasta verisi bulunmamaktadır ve promptlara hasta verisi eklenmemelidir. Gerçek hasta verileri yalnızca kurumun bilgisayarında işlenmelidir; bu veriler hiçbir zaman bir prompta, Google Colab'a ya da bir YZ aracına konmamalıdır.
 
-1. [Bir promptla çalışmak](#bir-promptla-%C3%A7al%C4%B1%C5%9Fmak)
+1. [Bir promptun kullanımı](#bir-promptun-kullan%C4%B1m%C4%B1)
 2. [Durak 1: ACDC'den ölçümlere](#durak-1-acdcden-%C3%B6l%C3%A7%C3%BCmlere)
 3. [Durak 2: Bir nöron ve küçük bir ağ](#durak-2-bir-n%C3%B6ron-ve-k%C3%BC%C3%A7%C3%BCk-bir-a%C4%9F)
 4. [Durak 3: Görüntüler ve konvolüsyon işlemi](#durak-3-g%C3%B6r%C3%BCnt%C3%BCler-ve-konvol%C3%BCsyon-i%C5%9Flemi)
@@ -18,7 +18,7 @@ Promptlarda hasta verisi bulunmamaktadır ve promptlara hasta verisi eklenmemeli
 7. [Haftanın projesi: Görüntüleme laboratuvarı](#haftan%C4%B1n-projesi-g%C3%B6r%C3%BCnt%C3%BCleme-laboratuvar%C4%B1)
 8. [Düzeltme promptu](#d%C3%BCzeltme-promptu)
 
-## Bir promptla çalışmak
+## Bir promptun kullanımı
 
 | Adım | Ne yapılır? |
 |---|---|
@@ -176,7 +176,7 @@ makro F1 değerini yazdır.
 
 [Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-03/NB03_derin_ogrenme_ve_evrisimli_aglar.ipynb#scrollTo=stop-5-prompt) · [Ders sayfasında Konu 7](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-03/ders.html#topic-7)
 
-Bu durak isteğe bağlıdır: Durak için, kişisel kayıtla edinilmiş bir EchoNet-Dynamic kopyası gerekmektedir.
+Bu durak isteğe bağlıdır, çünkü kişisel kayıtla indirilmiş bir EchoNet-Dynamic kopyası gerektirmektedir.
 
 ### Prompt 5.1: İki kareden normal ya da anormal EF
 
@@ -186,12 +186,12 @@ Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
 dosyayı bul; adın FileList.csv'den önceki bölümü veri setinin klasörüdür. FileList.csv (FileName,
 EF, Split) ve VolumeTracings.csv (FileName, Frame) dosyalarını pandas ile oku. Videolar Videos
 klasöründedir; FileName değerinde yoksa sonuna .avi ekle.
-2. İzleme çizimi olan videoları tut. random_state 2026 ile TRAIN kümesinden 1000, TEST kümesinden
+2. Uzman çizimi bulunan videoları tut. random_state 2026 ile TRAIN kümesinden 1000, TEST kümesinden
 400 video seç.
 3. Her videonun karelerini geçici bir dosyadan cv2.VideoCapture ile oku, cv2.cvtColor ile gri tona
-çevir ve izlenmiş iki kareyi al: Bir videonun VolumeTracings.csv dosyasındaki ilk karesi sistol
-sonu, son karesi diyastol sonu karesidir. İki kareyi cv2.INTER_AREA ile 64 × 64 boyutuna getir,
-255'e böl ve önce ED olmak üzere iki kanal olarak üst üste koy.
+çevir ve uzman çizimleri bulunan iki kareyi al: Bir videonun VolumeTracings.csv dosyasındaki ilk
+karesi sistol sonu, son karesi diyastol sonu karesidir. İki kareyi cv2.INTER_AREA ile 64 × 64
+boyutuna getir, 255'e böl ve önce ED olmak üzere iki kanal olarak üst üste koy.
 4. EF 50'nin altındaysa etiket 1, değilse 0 olsun. Görüntüleri eğitim görüntülerinin ortalaması ve
 standart sapmasıyla normalleştir.
 5. torch.manual_seed(2026) satırından sonra 8, 16 ve 32 filtreli, 3 × 3 ve padding 1 olan Conv2d
@@ -219,29 +219,29 @@ adresinden acdc/<patient>/<file> yoluna indir; var olan dosyaları atla. Info.cf
 Group, Height ve Weight değerlerini taşıyan "Anahtar: değer" satırları bulunmaktadır; görüntüler
 <patient>_frame<iki basamak>.nii.gz, konturlar <patient>_frame<iki basamak>_gt.nii.gz adını
 taşımaktadır (etiket 3: sol ventrikül boşluğu, etiket 2: miyokard). Dosyaları nibabel ile oku.
-2. Her hastanın ölçümleri: mL cinsinden EDV ve ESV, yüzde olarak EF, vücut yüzey alanı VYA =
-sqrt(boy × kilo / 3600), LVEDVI = EDV / VYA ve ED anındaki en kalın duvar (mm). Duvar için, en az 20
-piksel miyokard içeren her kesitte (boşluk veya miyokard) maskesine sampling değeri piksel boyutu
+2. Her hastanın ölçümlerini hesapla: mL cinsinden EDV ve ESV, yüzde olarak EF, vücut yüzey alanı VYA
+= sqrt(boy × kilo / 3600), LVEDVI = EDV / VYA ve ED anındaki en kalın duvar (mm). Duvar için, en az
+20 piksel miyokard içeren her kesitte (boşluk veya miyokard) maskesine sampling değeri piksel boyutu
 olacak biçimde scipy.ndimage.distance_transform_edt uygula; boşluğun kenarı cavity &
 ~binary_erosion(cavity) & binary_dilation(myocardium) ifadesidir; kesitin duvarı, bu kenardaki en
 büyük uzaklıktan bir piksel boyutu çıkarılarak bulunur; kesitlerdeki en büyük değeri al.
-3. ACDC kuralları: LVEDVI > 100 ve EF < 40 ise DCM; değilse en kalın duvar > 15 ve EF >= 50 ise HCM;
-bunların dışında NOR.
-4. Ağ: Her hasta için, ED anında etiket 3'ü içeren kesitlerin ortasına en yakın üç kesiti seç. Her
-kesitte, ED anındaki etiket 2 ve 3'ün ağırlık merkezi (.T uygulandıktan sonra) çevresinden ED ve ES
-görüntülerinden 128 mm'lik bir kare kes; kareyi header.get_zooms() ile alınan piksel boyutunu
-kullanarak scipy.ndimage.map_coordinates (order 1) ile 64 × 64 piksele yeniden örnekle ve 1. ile 99.
-yüzdelikleri arasında 0 ile 1 aralığına ölçekle; ED ve ES karelerini iki kanal olarak üst üste koy.
-split değeri testing olan hastalar test kümesidir; eğitim hastalarının sıralanmış adları içinden her
-gruptan 5 hastayı np.random.RandomState(2026).choice ile doğrulama için seç. Bütün görüntüleri
-eğitim görüntülerinin ortalaması ve standart sapmasıyla normalleştir. torch.manual_seed(2026)
-satırından sonra 8, 16 ve 32 filtreli, 3 × 3 ve padding 1 olan Conv2d katmanlarından oluşan üç blok
-kur; her konvolüsyondan sonra BatchNorm2d, ReLU ve MaxPool2d(2) gelsin; ardından Flatten,
-Dropout(0.3) ve Linear(2048, 3) ekle. Ağı 40 epoch boyunca Adam (öğrenme hızı 0,003),
-nn.CrossEntropyLoss ve sırası seed değeri 2026 olan bir torch.Generator ile karıştırılan 16 kesitlik
-mini-batch'lerle eğit ve doğrulama kaybının en düşük olduğu epoch'un ağırlıklarını sakla.
-Değerlendirme modunda ve torch.no_grad() içinde her test hastasının üç kesitinin softmax
-olasılıklarının ortalamasını al.
+3. ACDC kurallarını uygula: LVEDVI > 100 ve EF < 40 ise DCM; değilse en kalın duvar > 15 ve EF >= 50
+ise HCM; bunların dışında NOR.
+4. Evrişimli ağı şu adımlarla eğit: Her hasta için, ED anında etiket 3'ü içeren kesitlerin ortasına
+en yakın üç kesiti seç. Her kesitte, ED anındaki etiket 2 ve 3'ün ağırlık merkezi (.T uygulandıktan
+sonra) çevresinden ED ve ES görüntülerinden 128 mm'lik bir kare kes; kareyi header.get_zooms() ile
+alınan piksel boyutunu kullanarak scipy.ndimage.map_coordinates (order 1) ile 64 × 64 piksele
+yeniden örnekle ve 1. ile 99. yüzdelikleri arasında 0 ile 1 aralığına ölçekle; ED ve ES karelerini
+iki kanal olarak üst üste koy. split değeri testing olan hastalar test kümesidir; eğitim
+hastalarının sıralanmış adları içinden her gruptan 5 hastayı np.random.RandomState(2026).choice ile
+doğrulama için seç. Bütün görüntüleri eğitim görüntülerinin ortalaması ve standart sapmasıyla
+normalleştir. torch.manual_seed(2026) satırından sonra 8, 16 ve 32 filtreli, 3 × 3 ve padding 1 olan
+Conv2d katmanlarından oluşan üç blok kur; her konvolüsyondan sonra BatchNorm2d, ReLU ve MaxPool2d(2)
+gelsin; ardından Flatten, Dropout(0.3) ve Linear(2048, 3) ekle. Ağı 40 epoch boyunca Adam (öğrenme
+hızı 0,003), nn.CrossEntropyLoss ve sırası seed değeri 2026 olan bir torch.Generator ile
+karıştırılan 16 kesitlik mini-batch'lerle eğit ve doğrulama kaybının en düşük olduğu epoch'un
+ağırlıklarını sakla. Değerlendirme modunda ve torch.no_grad() içinde her test hastasının üç
+kesitinin softmax olasılıklarının ortalamasını al.
 5. Her satırı bir test hastası olan report adlı bir tablo hazırla: group, edv, esv, ef, lvedvi,
 wall, kuralların kararı, ağın üç olasılığı, ağın kararı ve iki kararın aynı olup olmadığını belirten
 bir not. Kuralların ve ağın kaç hastayı doğru gruba yerleştirdiğini yazdır.

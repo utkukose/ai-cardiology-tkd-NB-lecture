@@ -9,14 +9,14 @@ Bu kütüphanede, 11. haftanın uygulama duraklarındaki bütün prompt (istem) 
 
 Eğitimin hiçbir promptunda hasta verisi bulunmamaktadır ve promptlara hasta verisi eklenmemelidir. Gerçek hasta verileri hiçbir koşulda bir prompta, bulut tabanlı bir Jupyter Notebook'a ya da bir YZ sohbetine konmamalıdır.
 
-1. [Bir promptla çalışmak](#bir-promptla-çalışmak)
+1. [Bir promptun kullanımı](#bir-promptun-kullanımı)
 2. [Durak 1: Soru, veriler ve bir referans](#durak-1-soru-veriler-ve-bir-referans)
 3. [Durak 2: Belirsizlik ve kalibrasyon](#durak-2-belirsizlik-ve-kalibrasyon)
 4. [Durak 3: Dışlama ve sınırları](#durak-3-dışlama-ve-sınırları)
 5. [Kodu onarmak, açıklatmak ve denetlemek için promptlar](#kodu-onarmak-açıklatmak-ve-denetlemek-için-promptlar)
 6. [Haftalık projenin promptları](#haftalık-projenin-promptları)
 
-## Bir promptla çalışmak
+## Bir promptun kullanımı
 
 | Adım | Ne yapılır? |
 |---|---|

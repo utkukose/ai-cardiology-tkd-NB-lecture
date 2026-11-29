@@ -9,14 +9,14 @@ Bu kütüphanede, 4. haftanın uygulama duraklarındaki bütün prompt (istem) m
 
 Eğitimin hiçbir promptunda hasta verisi bulunmamaktadır ve promptlara hasta verisi eklenmemelidir. Gerçek hasta verileri hiçbir koşulda bir prompta, bulut tabanlı bir Jupyter Notebook'a ya da bir YZ sohbetine konmamalıdır.
 
-1. [Bir promptla çalışmak](#bir-promptla-çalışmak)
+1. [Bir promptun kullanımı](#bir-promptun-kullanımı)
 2. [Durak 1: Mini proje: EfficientNet-B0 ile az sayıda etiketli görüntüden KMP sınıflandırma](#durak-1-mini-proje-efficientnet-b0-ile-az-sayıda-etiketli-görüntüden-kmp-sınıflandırma)
 3. [Durak 2: Pixel-wise segmentasyon eğitimi: CAMUS'ta bir U-Net](#durak-2-pixel-wise-segmentasyon-eğitimi-camusta-bir-u-net)
 4. [Durak 3: Simpson yöntemiyle otomatik EF ve uzmanla uyum](#durak-3-simpson-yöntemiyle-otomatik-ef-ve-uzmanla-uyum)
 5. [Kodu onarmak, açıklatmak ve denetlemek için promptlar](#kodu-onarmak-açıklatmak-ve-denetlemek-için-promptlar)
 6. [Haftalık projenin promptları](#haftalık-projenin-promptları)
 
-## Bir promptla çalışmak
+## Bir promptun kullanımı
 
 | Adım | Ne yapılır? |
 |---|---|

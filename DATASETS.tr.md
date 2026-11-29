@@ -51,7 +51,7 @@ PTB-XL'in hiçbir kaydı depoda saklanmaz. Her katılımcı kayıtları PhysioNe
 
 ## 6. haftanın veri setleri
 
-6. haftanın hiçbir verisi depoda saklanmaz. Rapor arşivi, ders paketi tarafından katılımcının bilgisayarında üretilmektedir; önceden eğitilmiş modelin tokenizer'ı ve ağırlıkları ise Hugging Face Hub'dan indirilir.
+6. haftanın hiçbir verisi depoda saklanmaz. Rapor arşivi, ders paketindeki kodla katılımcının bilgisayarında üretilmektedir; önceden eğitilmiş modelin tokenizer'ı ve ağırlıkları ise Hugging Face Hub'dan indirilir.
 
 | Veri seti | Erişim | Kaynak ve lisans | Kullanıldığı yer |
 |---|---|---|---|
@@ -60,7 +60,7 @@ PTB-XL'in hiçbir kaydı depoda saklanmaz. Her katılımcı kayıtları PhysioNe
 
 ## 7. haftanın veri setleri
 
-7. haftanın hiçbir verisi depoda saklanmaz. Sanal kliniğin anjiyogramları, ders paketi tarafından katılımcının bilgisayarında çizilmektedir. ARCADE Zenodo'dan, ViT-B/16'nın ağırlıkları ise torchvision aracılığıyla indirilir. CAMUS ekokardiyogramları ve EfficientNet-B0'ın ağırlıkları 4. haftadakilerle aynıdır.
+7. haftanın hiçbir verisi depoda saklanmaz. Sanal kliniğin anjiyogramları, ders paketindeki kodla katılımcının bilgisayarında çizilmektedir. ARCADE Zenodo'dan, ViT-B/16'nın ağırlıkları ise torchvision aracılığıyla indirilir. CAMUS ekokardiyogramları ve EfficientNet-B0'ın ağırlıkları 4. haftadakilerle aynıdır.
 
 | Veri seti | Erişim | Kaynak ve lisans | Kullanıldığı yer |
 |---|---|---|---|
@@ -70,7 +70,7 @@ PTB-XL'in hiçbir kaydı depoda saklanmaz. Her katılımcı kayıtları PhysioNe
 
 ## 8. haftanın veri setleri
 
-8. haftanın hiçbir verisi depoda saklanmaz. Sanal kliniğin hasta kaydı ve göğüs ağrısı ünitesi, ders paketi tarafından katılımcının bilgisayarında oluşturulmaktadır; bu hafta hiçbir şey indirilmez.
+8. haftanın hiçbir verisi depoda saklanmaz. Sanal kliniğin hasta kaydı ve göğüs ağrısı ünitesi, ders paketindeki kodla katılımcının bilgisayarında oluşturulmaktadır; bu hafta hiçbir şey indirilmez.
 
 | Veri seti | Erişim | Kaynak ve lisans | Kullanıldığı yer |
 |---|---|---|---|
@@ -89,7 +89,7 @@ PTB-XL'in hiçbir kaydı depoda saklanmaz. Her katılımcı kayıtları PhysioNe
 
 ## 10. haftanın veri setleri
 
-10. haftanın hiçbir kaydı depoda saklanmaz. Her katılımcı MIT-BIH Atriyal Fibrilasyon Veri Tabanı'nın dosyalarını PhysioNet'ten kendisi indirir; sanal kliniğin telemetri servisi ise ders paketi tarafından bilgisayarda oluşturulmaktadır.
+10. haftanın hiçbir kaydı depoda saklanmaz. Her katılımcı MIT-BIH Atriyal Fibrilasyon Veri Tabanı'nın dosyalarını PhysioNet'ten kendisi indirir; sanal kliniğin telemetri servisi ise ders paketindeki kodla bilgisayarda oluşturulmaktadır.
 
 | Veri seti | Erişim | Kaynak ve lisans | Kullanıldığı yer |
 |---|---|---|---|

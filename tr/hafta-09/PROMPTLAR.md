@@ -9,14 +9,14 @@ Bu kütüphanede, 9. haftanın uygulama duraklarındaki bütün prompt (istem) m
 
 Eğitimin hiçbir promptunda hasta verisi bulunmamaktadır ve promptlara hasta verisi eklenmemelidir. Gerçek hasta verileri hiçbir koşulda bir prompta, bulut tabanlı bir Jupyter Notebook'a ya da bir YZ sohbetine konmamalıdır.
 
-1. [Bir promptla çalışmak](#bir-promptla-çalışmak)
+1. [Bir promptun kullanımı](#bir-promptun-kullanımı)
 2. [Durak 1: Koroner arter hastalığı modelinin ardındaki klinik etkenler](#durak-1-koroner-arter-hastalığı-modelinin-ardındaki-klinik-etkenler)
 3. [Durak 2: Tek bir hasta için LIME ve eko ağının baktığı yer](#durak-2-tek-bir-hasta-için-lime-ve-eko-ağının-baktığı-yer)
 4. [Durak 3: Kayma, izlem ve alt gruplar](#durak-3-kayma-izlem-ve-alt-gruplar)
 5. [Kodu onarmak, açıklatmak ve denetlemek için promptlar](#kodu-onarmak-açıklatmak-ve-denetlemek-için-promptlar)
 6. [Haftalık projenin promptları](#haftalık-projenin-promptları)
 
-## Bir promptla çalışmak
+## Bir promptun kullanımı
 
 | Adım | Ne yapılır? |
 |---|---|

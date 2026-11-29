@@ -218,28 +218,29 @@ acdc/<patient>/<file>, skipping files that already exist. Info.cfg has lines "Ke
 ES, Group, Height and Weight; images are <patient>_frame<two digits>.nii.gz, contours
 <patient>_frame<two digits>_gt.nii.gz (label 3: left ventricular cavity, label 2: myocardium). Read
 them with nibabel.
-2. Measurements of every patient: EDV and ESV in mL, EF in percent, body surface area BSA =
-sqrt(height × weight / 3600), LVEDVI = EDV / BSA and the thickest wall at ED in mm. For the wall, on
-every slice with at least 20 pixels of myocardium, compute scipy.ndimage.distance_transform_edt of
-(cavity or myocardium) with the pixel size as sampling; the edge of the cavity is cavity &
-~binary_erosion(cavity) & binary_dilation(myocardium); the wall of the slice is the largest distance
-on this edge minus one pixel size; take the largest value over the slices.
-3. Rules of ACDC: DCM if LVEDVI > 100 and EF < 40; otherwise HCM if the thickest wall > 15 and EF >=
-50; otherwise NOR.
-4. Network: For every patient, take the three slices nearest to the middle of the slices that
-contain label 3 at ED. For each slice, cut a square of 128 mm around the centre of mass of labels 2
-and 3 at ED (after .T) from the ED and the ES image, resample it to 64 × 64 pixels with
-scipy.ndimage.map_coordinates (order 1), using the pixel size of header.get_zooms(), and scale it
-between its 1st and 99th percentile to 0 to 1; stack the ED and the ES square as two channels. The
-test set is the patients with split testing; from the sorted names of the training patients, choose
-5 patients of each group for validation with np.random.RandomState(2026).choice. Normalise all
-images with the mean and the standard deviation of the training images. After
-torch.manual_seed(2026), build three blocks of Conv2d (3 × 3, padding 1) with 8, 16 and 32 filters,
-each followed by BatchNorm2d, ReLU and MaxPool2d(2), then Flatten, Dropout(0.3) and Linear(2048, 3).
-Train for 40 epochs with Adam (learning rate 0.003), nn.CrossEntropyLoss and mini-batches of 16
-slices in a random order of a torch.Generator seeded with 2026, and keep the weights of the epoch
-with the lowest validation loss. In evaluation mode and with torch.no_grad(), average the softmax
-probabilities of the three slices of each test patient.
+2. Compute the measurements of every patient: EDV and ESV in mL, EF in percent, body surface area
+BSA = sqrt(height × weight / 3600), LVEDVI = EDV / BSA and the thickest wall at ED in mm. For the
+wall, on every slice with at least 20 pixels of myocardium, compute
+scipy.ndimage.distance_transform_edt of (cavity or myocardium) with the pixel size as sampling; the
+edge of the cavity is cavity & ~binary_erosion(cavity) & binary_dilation(myocardium); the wall of
+the slice is the largest distance on this edge minus one pixel size; take the largest value over the
+slices.
+3. Apply the rules of ACDC: DCM if LVEDVI > 100 and EF < 40; otherwise HCM if the thickest wall > 15
+and EF >= 50; otherwise NOR.
+4. Train the convolutional network in these steps: For every patient, take the three slices nearest
+to the middle of the slices that contain label 3 at ED. For each slice, cut a square of 128 mm
+around the centre of mass of labels 2 and 3 at ED (after .T) from the ED and the ES image, resample
+it to 64 × 64 pixels with scipy.ndimage.map_coordinates (order 1), using the pixel size of
+header.get_zooms(), and scale it between its 1st and 99th percentile to 0 to 1; stack the ED and the
+ES square as two channels. The test set is the patients with split testing; from the sorted names of
+the training patients, choose 5 patients of each group for validation with
+np.random.RandomState(2026).choice. Normalise all images with the mean and the standard deviation of
+the training images. After torch.manual_seed(2026), build three blocks of Conv2d (3 × 3, padding 1)
+with 8, 16 and 32 filters, each followed by BatchNorm2d, ReLU and MaxPool2d(2), then Flatten,
+Dropout(0.3) and Linear(2048, 3). Train for 40 epochs with Adam (learning rate 0.003),
+nn.CrossEntropyLoss and mini-batches of 16 slices in a random order of a torch.Generator seeded with
+2026, and keep the weights of the epoch with the lowest validation loss. In evaluation mode and with
+torch.no_grad(), average the softmax probabilities of the three slices of each test patient.
 5. Make a table named report with one row per test patient: group, edv, esv, ef, lvedvi, wall, the
 decision of the rules, the three probabilities of the network, its decision and a note that says
 whether the two decisions agree. Print how many patients the rules and the network place correctly.

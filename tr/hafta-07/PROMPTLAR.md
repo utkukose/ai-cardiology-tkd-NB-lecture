@@ -9,14 +9,14 @@ Bu kütüphanede, 7. haftanın uygulama duraklarındaki bütün prompt (istem) m
 
 Eğitimin hiçbir promptunda hasta verisi bulunmamaktadır ve promptlara hasta verisi eklenmemelidir. Gerçek hasta verileri hiçbir koşulda bir prompta, bulut tabanlı bir Jupyter Notebook'a ya da bir YZ sohbetine konmamalıdır.
 
-1. [Bir promptla çalışmak](#bir-promptla-çalışmak)
+1. [Bir promptun kullanımı](#bir-promptun-kullanımı)
 2. [Durak 1: Ekokardiyografiye aktarım: Kalite kapısı ve mini proje](#durak-1-ekokardiyografiye-aktarım-kalite-kapısı-ve-mini-proje)
 3. [Durak 2: Sentetik ve gerçek anjiyogramlarda darlıklar](#durak-2-sentetik-ve-gerçek-anjiyogramlarda-darlıklar)
 4. [Durak 3: Evrişimli ağ, Vision Transformer ve hibrit model](#durak-3-evrişimli-ağ-vision-transformer-ve-hibrit-model)
 5. [Kodu onarmak, açıklatmak ve denetlemek için promptlar](#kodu-onarmak-açıklatmak-ve-denetlemek-için-promptlar)
 6. [Haftalık projenin promptları](#haftalık-projenin-promptları)
 
-## Bir promptla çalışmak
+## Bir promptun kullanımı
 
 | Adım | Ne yapılır? |
 |---|---|

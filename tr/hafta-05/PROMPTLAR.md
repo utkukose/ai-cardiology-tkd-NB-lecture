@@ -9,14 +9,14 @@ Bu kütüphanede, 5. haftanın uygulama duraklarındaki bütün prompt (istem) m
 
 Eğitimin hiçbir promptunda hasta verisi bulunmamaktadır ve promptlara hasta verisi eklenmemelidir. Gerçek hasta verileri hiçbir koşulda bir prompta, bulut tabanlı bir Jupyter Notebook'a ya da bir YZ sohbetine konmamalıdır.
 
-1. [Bir promptla çalışmak](#bir-promptla-çalışmak)
+1. [Bir promptun kullanımı](#bir-promptun-kullanımı)
 2. [Durak 1: Mini proje: Ritim, bir kuraldan PhysioNet 2020 Challenge'ın dokuz sınıfına](#durak-1-mini-proje-ritim-bir-kuraldan-physionet-2020-challengeın-dokuz-sınıfına)
 3. [Durak 2: ST yükselmesi: Medyan atım, J noktası ve alarm](#durak-2-st-yükselmesi-medyan-atım-j-noktası-ve-alarm)
 4. [Durak 3: Uzun süreli izlem: Pencereler, AF yükü ve yanlış alarmlar](#durak-3-uzun-süreli-izlem-pencereler-af-yükü-ve-yanlış-alarmlar)
 5. [Kodu onarmak, açıklatmak ve denetlemek için promptlar](#kodu-onarmak-açıklatmak-ve-denetlemek-için-promptlar)
 6. [Haftalık projenin promptları](#haftalık-projenin-promptları)
 
-## Bir promptla çalışmak
+## Bir promptun kullanımı
 
 | Adım | Ne yapılır? |
 |---|---|

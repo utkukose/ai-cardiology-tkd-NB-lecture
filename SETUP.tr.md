@@ -81,7 +81,7 @@ Başka sistemler için uygun komut, [pytorch.org/get-started/locally](https://py
 
 7. hafta yeni bir paket gerektirmemektedir. Haftanın Python Notebook'u ilk kullanımda Vision Transformer ViT-B/16'nın ImageNet ağırlıklarını (yaklaşık 330 MB) torchvision aracılığıyla, ARCADE anjiyogramlarının darlık kümesini (yaklaşık 452 MB) ise Zenodo'dan indirir. Bu dosyaların ikisi de sonraki çalıştırmalar için bilgisayarda saklanır.
 
-8. hafta yeni bir paket gerektirmez ve bu haftada hiçbir dosya indirilmez: Haftanın bütün verileri ders paketi tarafından bilgisayarda oluşturulmaktadır.
+8. hafta yeni bir paket gerektirmez ve bu haftada hiçbir dosya indirilmez: Haftanın bütün verileri, ders paketindeki kodla bilgisayarda oluşturulmaktadır.
 
 9. hafta yeni bir paket gerektirmemektedir. Haftanın Python Notebook'unda 4. haftanın 300 CAMUS hastası kullanılır; yaklaşık 250 MB tutan bu veriler yalnızca bilgisayarda bulunmadıklarında yeniden indirilir. İsteğe bağlı shap paketi (`pip install shap` komutuyla kurulur), lojistik regresyonun Shapley değerlerini ikinci bir yolla hesaplamaktadır. Paket kurulu değilse Python Notebook kapalı formu kullanır.
 

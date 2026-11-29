@@ -9,14 +9,14 @@ Bu kütüphanede, 8. haftanın uygulama duraklarındaki bütün prompt (istem) m
 
 Eğitimin hiçbir promptunda hasta verisi bulunmamaktadır ve promptlara hasta verisi eklenmemelidir. Gerçek hasta verileri hiçbir koşulda bir prompta, bulut tabanlı bir Jupyter Notebook'a ya da bir YZ sohbetine konmamalıdır.
 
-1. [Bir promptla çalışmak](#bir-promptla-çalışmak)
+1. [Bir promptun kullanımı](#bir-promptun-kullanımı)
 2. [Durak 1: EKG, ekokardiyogram ve laboratuvarla kalp yetersizliği olayları](#durak-1-ekg-ekokardiyogram-ve-laboratuvarla-kalp-yetersizliği-olayları)
 3. [Durak 2: Göğüs ağrısı ünitesinde majör olumsuz kardiyak olaylar: HEART, tek modaliteler ve füzyon](#durak-2-göğüs-ağrısı-ünitesinde-majör-olumsuz-kardiyak-olaylar-heart-tek-modaliteler-ve-füzyon)
 4. [Durak 3: Triyaj: Başka bir hastane, bir taburculuk eşiği ve net yarar](#durak-3-triyaj-başka-bir-hastane-bir-taburculuk-eşiği-ve-net-yarar)
 5. [Kodu onarmak, açıklatmak ve denetlemek için promptlar](#kodu-onarmak-açıklatmak-ve-denetlemek-için-promptlar)
 6. [Haftalık projenin promptları](#haftalık-projenin-promptları)
 
-## Bir promptla çalışmak
+## Bir promptun kullanımı
 
 | Adım | Ne yapılır? |
 |---|---|

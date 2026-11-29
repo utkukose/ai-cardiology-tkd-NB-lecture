@@ -1966,27 +1966,6 @@
     ]
   },
   {
-    "key": "esc2026digital",
-    "type": "web",
-    "authors": [
-      {
-        "literal": "European Society of Cardiology"
-      }
-    ],
-    "year": "2026",
-    "title": "Digital health & AI: Essential resources in digital health and artificial intelligence",
-    "container": "ESC topics",
-    "volume": "",
-    "issue": "",
-    "pages": "",
-    "doi": "",
-    "url": "https://www.escardio.org/topics/digital-health-ai/",
-    "apa": "European Society of Cardiology. (2026). Digital health & AI: Essential resources in digital health and artificial intelligence. In *ESC topics*. European Society of Cardiology. https://www.escardio.org/topics/digital-health-ai/",
-    "used_in": [
-      "Week 11: lecture page and Jupyter notebook"
-    ]
-  },
-  {
     "key": "esc2026summit",
     "type": "web",
     "authors": [
@@ -2003,6 +1982,27 @@
     "doi": "",
     "url": "https://www.escardio.org/news/press/press-releases/esc-digital--ai-summit-2026-where-human-insight-and-intelligent-technology-shape-the-future-of-cardiovascular-care/",
     "apa": "European Society of Cardiology. (2026). ESC Digital & AI Summit 2026: Where human insight and intelligent technology shape the future of cardiovascular care (press release, 3 November 2026). In *ESC press releases*. European Society of Cardiology. https://www.escardio.org/news/press/press-releases/esc-digital--ai-summit-2026-where-human-insight-and-intelligent-technology-shape-the-future-of-cardiovascular-care/",
+    "used_in": [
+      "Week 11: lecture page and Jupyter notebook"
+    ]
+  },
+  {
+    "key": "esc2026digital",
+    "type": "web",
+    "authors": [
+      {
+        "literal": "European Society of Cardiology"
+      }
+    ],
+    "year": "2026",
+    "title": "Digital health & AI: Essential resources in digital health and artificial intelligence",
+    "container": "ESC topics",
+    "volume": "",
+    "issue": "",
+    "pages": "",
+    "doi": "",
+    "url": "https://www.escardio.org/topics/digital-health-ai/",
+    "apa": "European Society of Cardiology. (2026). Digital health & AI: Essential resources in digital health and artificial intelligence. In *ESC topics*. European Society of Cardiology. https://www.escardio.org/topics/digital-health-ai/",
     "used_in": [
       "Week 11: lecture page and Jupyter notebook"
     ]
@@ -4560,6 +4560,32 @@
     ]
   },
   {
+    "key": "mcculloch1943",
+    "type": "article",
+    "authors": [
+      {
+        "family": "McCulloch",
+        "given": "W. S."
+      },
+      {
+        "family": "Pitts",
+        "given": "W."
+      }
+    ],
+    "year": "1943",
+    "title": "A logical calculus of the ideas immanent in nervous activity",
+    "container": "The Bulletin of Mathematical Biophysics",
+    "volume": "5",
+    "issue": "4",
+    "pages": "115–133",
+    "doi": "10.1007/BF02478259",
+    "url": "https://doi.org/10.1007/BF02478259",
+    "apa": "McCulloch, W. S., & Pitts, W. (1943). A logical calculus of the ideas immanent in nervous activity. *The Bulletin of Mathematical Biophysics, 5*(4), 115–133. https://doi.org/10.1007/BF02478259",
+    "used_in": [
+      "Week 3: lecture page and Jupyter notebook"
+    ]
+  },
+  {
     "key": "mcdonagh2021",
     "type": "article",
     "authors": [
@@ -6188,6 +6214,28 @@
     "apa": "Ronneberger, O., Fischer, P., & Brox, T. (2015). U-Net: Convolutional networks for biomedical image segmentation. In N. Navab, J. Hornegger, W. M. Wells, & A. F. Frangi (Eds.), *Medical Image Computing and Computer-Assisted Intervention – MICCAI 2015* (pp. 234–241). Springer. https://doi.org/10.1007/978-3-319-24574-4_28",
     "used_in": [
       "Week 4: lecture page and Jupyter notebook"
+    ]
+  },
+  {
+    "key": "rosenblatt1958",
+    "type": "article",
+    "authors": [
+      {
+        "family": "Rosenblatt",
+        "given": "F."
+      }
+    ],
+    "year": "1958",
+    "title": "The perceptron: A probabilistic model for information storage and organization in the brain",
+    "container": "Psychological Review",
+    "volume": "65",
+    "issue": "6",
+    "pages": "386–408",
+    "doi": "10.1037/h0042519",
+    "url": "https://doi.org/10.1037/h0042519",
+    "apa": "Rosenblatt, F. (1958). The perceptron: A probabilistic model for information storage and organization in the brain. *Psychological Review, 65*(6), 386–408. https://doi.org/10.1037/h0042519",
+    "used_in": [
+      "Week 3: lecture page and Jupyter notebook"
     ]
   },
   {

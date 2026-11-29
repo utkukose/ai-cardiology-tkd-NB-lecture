@@ -88,12 +88,12 @@ Bütün haftalar aynı düzeni izlemektedir. **Ders sayfası** haftanın konular
 
 | Malzeme | Görevi |
 |---|---|
-| Hafta sayfası (README) | Haftaya genel bakış: Malzemeler, konuların sırası, öğrenme çıktıları, haftanın projesi ve teslim |
-| Ders sayfası | Haftanın konuları: Çözümlü örnekleriyle formüller, 3B sahneler, animasyonlar, bilgi kontrolleri ve tekrar kartları; kod içermez |
-| Etkileşimli lab | A, B, C ve devamı bölümlerinde simülasyonlar ve hesaplar, öz değerlendirme ve dışa aktarılan öğrenme günlüğü |
-| Python Notebook | Her durakta üç bölüm: Cevabı hemen kontrol edilen alıştırmalarla Python temelleri, kontrol hücresi ve hazır koduyla birlikte bir prompt ve durağın hazır uygulaması; ardından haftanın projesi. Python Notebook, Google Colab'da ya da kendi bilgisayarınızda çalıştırılabilmektedir. |
-| Promptlar | Python Notebook'taki bütün promptlar; GitHub'da her birinin yanında bir kopyalama düğmesi bulunmaktadır |
-| PDF ders notu | Ders sayfasının okunmak ve yazdırılmak için hazırlanmış biçimi |
+| Hafta sayfası (README) | Haftaya genel bir bakış sunmaktadır: Malzemeler, konuların sırası, öğrenme çıktıları, haftanın projesi ve projenin teslimi bu sayfada yer almaktadır. |
+| Ders sayfası | Haftanın konularını formüller ve çözümlü örneklerle, 3B sahneler, animasyonlar, bilgi kontrolleri ve tekrar kartlarıyla anlatmaktadır. Sayfada kod bulunmamaktadır. |
+| Etkileşimli lab | A, B, C ve sonraki bölümlerinde simülasyonlar ve hesaplar bulunmaktadır. Lab, bir öz değerlendirme ve dışa aktarılabilen bir öğrenme günlüğüyle sona ermektedir. |
+| Python Notebook | Her durak üç bölümden oluşmaktadır: Python temelleri bölümünde cevabı hemen kontrol edilen alıştırmalar, Prompt ile uygulama bölümünde kontrol hücresi ve hazır koduyla birlikte bir prompt, Hazır uygulama bölümünde ise durağın tam kodu yer almaktadır. Durakların ardından haftanın projesi gelmektedir. Python Notebook, Google Colab'da ya da kendi bilgisayarınızda çalıştırılabilmektedir. |
+| Promptlar | Python Notebook'taki bütün promptlar bu dosyada bir arada verilmektedir; GitHub'da her promptun yanında bir kopyalama düğmesi bulunmaktadır. |
+| PDF ders notu | Ders sayfasının yazdırılabilir biçimidir. |
 
 Malzemeler konuların sırasını izlemektedir. Ders sayfasında bir konunun sonundaki mavi kutu, etkileşimli labın o konuya ait bölümünü, turuncu kutu ise Python Notebook'taki durağı açmaktadır. Labın her bölümünün ve her durağın sonunda, ders sayfasında bir sonraki konuya götüren bir bağlantı bulunmaktadır.
 
@@ -195,7 +195,7 @@ Her haftalık proje, bir sonraki haftanın oturumundan önce e-postayla gönderi
 
 ## Malzemeleri çalıştırmak
 
-Her Python Notebook, aynı veriler ve aynı sonuçlarla iki ortamda çalışabilmektedir: Kurulum gerektirmeyen Google Colab'da ve katılımcının kendi bilgisayarındaki Jupyter'de (Anaconda). Katılımcı bunlardan tercih ettiğini kullanabilir. İki ortamın kurulumu [SETUP.tr.md](SETUP.tr.md) belgesinde adım adım anlatılmıştır. Gereken veriler, Python Notebook'taki hücreler tarafından indirilmektedir. Gerçek hastaların verileriyle çalışma ise yalnızca kurumun bir bilgisayarındaki Jupyter'de yapılır. Ders sayfaları ve etkileşimli lablar, bilgisayarda ya da telefonda, herhangi bir güncel tarayıcıda kurulum gerektirmeden çalışır.
+Her Python Notebook, aynı veriler ve aynı sonuçlarla iki ortamda çalışabilmektedir: Kurulum gerektirmeyen Google Colab'da ve katılımcının kendi bilgisayarındaki Jupyter'de (Anaconda). Katılımcı bunlardan tercih ettiğini kullanabilir. İki ortamın kurulumu [SETUP.tr.md](SETUP.tr.md) belgesinde adım adım anlatılmıştır. Gereken veriler, Python Notebook'taki hücrelerle indirilmektedir. Gerçek hastaların verileriyle çalışma ise yalnızca kurumun bir bilgisayarındaki Jupyter'de yapılır. Ders sayfaları ve etkileşimli lablar, bilgisayarda ya da telefonda, herhangi bir güncel tarayıcıda kurulum gerektirmeden çalışır.
 
 ## Veriler
 

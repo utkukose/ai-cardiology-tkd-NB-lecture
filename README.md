@@ -90,12 +90,12 @@ Every week follows the same order. The **lecture page** teaches the topics of th
 
 | Material | Role |
 |---|---|
-| Week page (README) | Overview of the week: materials, the order of the topics, learning outcomes, weekly project and submission |
-| Lecture page | The topics of the week: formulas with worked examples, 3D scenes, animations, knowledge checks and review cards; no code |
-| Interactive lab | Simulations and calculations in Parts A, B, C and so on, a self-assessment and a learning log to export |
-| Python notebook | Three parts at every stop: Python basics with exercises that check themselves, a prompt with a check cell and ready code, and the ready application of the stop; then the weekly project. It runs in Google Colab or on your own computer. |
-| Prompts | Every prompt of the Python notebook, with a copy button on GitHub |
-| PDF notes | The lecture page for reading and printing |
+| Week page (README) | It gives an overview of the week: the materials, the order of the topics, the learning outcomes, the weekly project and its submission. |
+| Lecture page | It teaches the topics of the week with formulas and worked examples, 3D scenes, animations, knowledge checks and review cards. It contains no code. |
+| Interactive lab | Its Parts A, B, C and so on hold simulations and calculations. It ends with a self-assessment and a learning log to export. |
+| Python notebook | Every stop has three parts: Python basics with exercises that check themselves, a prompt with a check cell and ready code, and the ready application of the stop. The weekly project follows the stops. The Python notebook runs in Google Colab or on your own computer. |
+| Prompts | The file gathers every prompt of the Python notebook; on GitHub, each prompt has a copy button. |
+| PDF notes | It is the printable version of the lecture page. |
 
 The materials follow the order of the topics. At the end of a topic on the lecture page, a blue box opens its part of the interactive lab and an orange box its stop in the Python notebook. Every part of the lab and every stop ends with a link back to the lecture page, to the next topic.
 
