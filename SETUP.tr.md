@@ -19,10 +19,10 @@ Eğitimin her Python Notebook'u, aynı verilerle ve aynı sonuçlarla iki ortamd
 
 1. Haftanın ders sayfasında bir uygulama durağındaki **Colab'da aç** düğmesine basınız. Hafta sayfasında ve eğitim sitesinde de aynı düğme bulunur.
 2. Bir Google hesabıyla giriş yapınız ve değişikliklerinizin kaybolmaması için **Dosya → Drive'a kopya kaydet** (**File → Save a copy in Drive**) komutuyla kendi kopyanızı kaydediniz.
-3. Kurulum hücresini, yani **0. bölümü** çalıştırınız. 1. ve 3. haftalarda Python Notebook'un her bölümü kendi verisini ilk hücresinde indirip okumaktadır. Diğer haftalarda ise başlangıç hücresi `vclinic` ders paketini birkaç saniye içinde GitHub'dan indirmekte, haftanın veri dosyaları da bir hücre bu dosyalara ilk kez ihtiyaç duyduğunda indirilmektedir. Python Notebook'un her bölümü verisini hazırlayan kendi hücresiyle açıldığı için bir bölüme doğrudan da başlanabilmektedir.
+3. Kurulum hücresini, yani **0. bölümü** çalıştırınız. 1-3. haftalarda Python Notebook'un her bölümü kendi verisini ilk hücresinde indirip okumaktadır. Diğer haftalarda ise başlangıç hücresi `vclinic` ders paketini birkaç saniye içinde GitHub'dan indirmekte, haftanın veri dosyaları da bir hücre bu dosyalara ilk kez ihtiyaç duyduğunda indirilmektedir. Python Notebook'un her bölümü verisini hazırlayan kendi hücresiyle açıldığı için bir bölüme doğrudan da başlanabilmektedir.
 4. Her uygulama durağının üç bölümünü sırayla çalışınız: **Python temelleri**, **Prompt ile uygulama** ve **Hazır uygulama**. Colab'ın YZ aracı Gemini, pencerenin üstündeki düğmesiyle açılır.
 
-Colab oturumları geçicidir: Bir oturumda oluşturulan dosyalar oturum sona erdiğinde silinir, Drive'a kaydedilen Python Notebook ise korunur. Colab'da PyTorch dâhil eğitimin paketlerinin çoğu hazır olarak bulunmaktadır. İki EKG paketi, `wfdb` ve `neurokit2`, 1. haftanın Python Notebook'unun 0. bölümünde kurulur.
+Colab oturumları geçicidir: Bir oturumda oluşturulan dosyalar oturum sona erdiğinde silinir, Drive'a kaydedilen Python Notebook ise korunur. Colab'da PyTorch dâhil eğitimin paketlerinin çoğu hazır olarak bulunmaktadır. İki EKG paketi, `wfdb` ve `neurokit2`, 1. haftanın Python Notebook'unun 0. bölümünde kurulmaktadır. 2. haftanın Python Notebook'unun 0. bölümü ise lifelines, imbalanced-learn ve umap-learn paketlerinden Colab'da bulunmayanları kurmaktadır.
 
 ## B seçeneği: Kendi bilgisayarınızda Jupyter
 
@@ -55,7 +55,7 @@ jupyter lab
 
 ### 5. Haftanın Python Notebook'unu açınız
 
-Haftanın klasöründeki Python Notebook'u, örneğin `tr/hafta-01/NB01_python_ve_ekg_temelleri.ipynb` dosyasını açınız ve önce 0. bölümü çalıştırınız. 1. ve 3. haftalarda bu bölüm haftanın paketlerini denetlemektedir. Diğer haftalarda ise bölümün başlangıç hücresi ders klasörünü de bulmakta, `vclinic` ders paketini yüklemekte ve paketin sürümünü göstermektedir. **Kernel → Restart Kernel and Run All Cells** komutu ise Python Notebook'u temiz bir durumdan başlayarak yeniden çalıştırır.
+Haftanın klasöründeki Python Notebook'u, örneğin `tr/hafta-01/NB01_python_ve_ekg_temelleri.ipynb` dosyasını açınız ve önce 0. bölümü çalıştırınız. 1-3. haftalarda bu bölüm haftanın paketlerini denetlemektedir. Diğer haftalarda ise bölümün başlangıç hücresi ders klasörünü de bulmakta, `vclinic` ders paketini yüklemekte ve paketin sürümünü göstermektedir. **Kernel → Restart Kernel and Run All Cells** komutu ise Python Notebook'u temiz bir durumdan başlayarak yeniden çalıştırır.
 
 ### 6. Sonraki haftaların paketleri
 
@@ -93,6 +93,12 @@ Başka sistemler için uygun komut, [pytorch.org/get-started/locally](https://py
 
 ```bash
 pip install wfdb neurokit2
+```
+
+2. haftada üç paket daha kullanılmaktadır: Sağkalım analizi için lifelines, SMOTE için imbalanced-learn ve UMAP haritaları için umap-learn. 2. haftanın Python Notebook'unun 0. bölümü bunlardan eksik olanı kuran komutu yazmaktadır. Paketler önceden de kurulabilmektedir:
+
+```bash
+pip install lifelines imbalanced-learn umap-learn
 ```
 
 PyTorch dâhil eğitimin bütün paketlerini içeren ayrı bir ortam, ders klasöründeki `environment.yml` dosyasından oluşturulabilir:

@@ -5,13 +5,13 @@ Turkish Society of Cardiology · First version: November 2026
 
 [Course home](README.md) · [Türkçe](DATASETS.tr.md)
 
-Every data set of the course is either synthetic or public. The files of Week 1 are included in the [data](data) folder, so that the Python notebooks run without registration. Each data set keeps its own license, and its citation is given below.
+Every data set of the course is either synthetic or public. The files of Weeks 1 and 2 are included in the [data](data) folder, so that their Python notebooks run without registration. Each data set keeps its own license, and its citation is given below.
 
 ## Data sets of Week 1
 
 | Data set | Files in the repository | Source and license | Used in |
 |---|---|---|---|
-| UCI Heart Disease, Cleveland data [1, 2] | `data/uci-heart-disease/processed.cleveland.data`: 303 patients, 14 variables. The Heart Disease data set shared on Kaggle comes from these data | UCI Machine Learning Repository, [doi:10.24432/C52P4X](https://doi.org/10.24432/C52P4X); Creative Commons Attribution 4.0 International (CC BY 4.0) | Week 1, Stop 3; Week 2, practice stops 1 and 2; Week 9, practice stops 1 to 3 |
+| UCI Heart Disease, Cleveland data [1, 2] | `data/uci-heart-disease/processed.cleveland.data`: 303 patients, 14 variables. The Heart Disease data set shared on Kaggle comes from these data | UCI Machine Learning Repository, [doi:10.24432/C52P4X](https://doi.org/10.24432/C52P4X); Creative Commons Attribution 4.0 International (CC BY 4.0) | Week 1, Stop 3; Week 2, Stops 1 and 5; Week 9, practice stops 1 to 3 |
 | MIT-BIH Arrhythmia Database, record 100 [3, 4, 5] | `data/physionet/mitdb/100.hea`, `100.dat`, `100.atr`: 30 minutes of two leads (MLII and V5) at 360 Hz with beat annotations | PhysioNet, [doi:10.13026/C2F305](https://doi.org/10.13026/C2F305); Open Data Commons Attribution License v1.0 (ODC-By 1.0) | Week 1, Stop 5 |
 | PTB Diagnostic ECG Database, patient 001, record s0010_re [5, 6, 7] | `data/physionet/ptbdb/patient001/s0010_re.hea`, `.dat`, `.xyz`: 38.4 seconds of the 12 standard leads and the 3 Frank leads at 1000 Hz | PhysioNet, [doi:10.13026/C28C71](https://doi.org/10.13026/C28C71); ODC-By 1.0 | Week 1, Stop 6 |
 | Patient registry of the virtual clinic | `data/virtual-clinic/registry.csv`: 500 synthetic patients, 33 columns, from age, sex and risk factors to the laboratory values, the ejection fraction, the main diagnosis and the reference values of the ECG; the data dictionary is in `data/virtual-clinic/README.md` | Synthetic, created for the course; CC BY 4.0 | Week 1, Stops 2, 4 and 6 and the weekly project |
@@ -19,9 +19,19 @@ Every data set of the course is either synthetic or public. The files of Week 1 
 
 The record of the PTB database comes from an 81-year-old woman admitted with an acute inferolateral myocardial infarction, as stated in its header file. The files are unchanged copies of the files published on PhysioNet and in the UCI repository.
 
+## Data sets of Week 2
+
+Week 2 returns to the Cleveland data of Week 1 and adds three files of the virtual clinic to the folder `data/virtual-clinic`.
+
+| Data set | Files in the repository | Source and license | Used in |
+|---|---|---|---|
+| Registry of the risk outpatient clinic | `data/virtual-clinic/registry_2000.csv`: 2,000 synthetic patients and 39 columns, the 33 columns of the registry of Week 1 and six echocardiographic columns. The first 500 patients are those of Week 1 | Synthetic, created for the course; CC BY 4.0 | Week 2, Stops 2, 3, 4, 6, 7 and 8 and the weekly project |
+| Follow-up of the registry | `data/virtual-clinic/followup.csv`: for each of the 2,000 patients, the time to the first event, death or hospitalisation for heart failure, or to the last contact, at most 60 months, and the event | Synthetic, created for the course; CC BY 4.0 | Week 2, Stops 7 and 8 and the weekly project |
+| Phenogroups of heart failure | `data/virtual-clinic/phenogroups.csv`: the phenogroup of each of the 407 patients with heart failure, HFrEF, HFpEF-metabolic or HFpEF-cardiorenal, which the course keeps out of the registry | Synthetic, created for the course; CC BY 4.0 | Week 2, the weekly project |
+
 ## The virtual clinic
 
-In Week 1, the patient registry and the ECGs of the day list are files of the repository in the folder `data/virtual-clinic`. They were created once with the course package, with `vclinic.make_cohort(500, seed=2026)` and `vclinic.patient_ecg`, and `data/virtual-clinic/README.md` describes every column. In the other weeks, the course package `vclinic` creates the patients of the virtual clinic at run time. `vclinic.make_cohort(500)` returns a registry of 500 synthetic patients with demographic data, risk factors, laboratory values, the ejection fraction, the main diagnosis and the parameters of the electrocardiogram (ECG). `vclinic.patient_ecg` returns the 12-lead ECG of a patient together with the true values of its intervals and beat times. The same seed always gives the same patients, so every participant sees the same clinic. The relations between the variables follow broad clinical patterns, and their effect sizes are documented in `vclinic.TRUE_EFFECTS`. From Week 2, `vclinic.add_followup` adds echocardiographic variables, the phenogroup of heart failure and up to five years of follow-up, with death or hospitalisation for heart failure as the event. The data are teaching material and are not for clinical use. From Week 3, the package also reads real images from public archives with the modules `vclinic.acdc` and `vclinic.echonet`, described below.
+In Weeks 1 and 2, the data of the virtual clinic are files of the repository in the folder `data/virtual-clinic`. They were created once with the course package: the registry and the ECGs of the day list of Week 1 with `vclinic.make_cohort(500, seed=2026)` and `vclinic.patient_ecg`, and the files of Week 2 with `vclinic.make_cohort(2000, seed=2026)` and `vclinic.add_followup(seed=2026)`. `data/virtual-clinic/README.md` describes every column and the rules by which the values were generated. In the other weeks, the course package `vclinic` creates the patients of the virtual clinic at run time. `vclinic.make_cohort(500)` returns a registry of 500 synthetic patients with demographic data, risk factors, laboratory values, the ejection fraction, the main diagnosis and the parameters of the electrocardiogram (ECG). `vclinic.patient_ecg` returns the 12-lead ECG of a patient together with the true values of its intervals and beat times. The same seed always gives the same patients, so every participant sees the same clinic. The relations between the variables follow broad clinical patterns, and their effect sizes are documented in `vclinic.TRUE_EFFECTS`. From Week 2, `vclinic.add_followup` adds echocardiographic variables, the phenogroup of heart failure and up to five years of follow-up, with death or hospitalisation for heart failure as the event. The data are teaching material and are not for clinical use. From Week 3, the package also reads real images from public archives with the modules `vclinic.acdc` and `vclinic.echonet`, described below.
 
 ## Data sets of Week 3
 

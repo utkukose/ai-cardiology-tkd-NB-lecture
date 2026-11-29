@@ -1,443 +1,322 @@
-# Prompt kütüphanesi, 2. hafta
+# 2. haftanın promptları
 
 **Python ile Yapay Zekâ Eğitimi: Kardiyologlar için Uygulamalı Eğitim Programı**<br>
 Türk Kardiyoloji Derneği · İlk sürüm: Kasım 2026
 
 [2. hafta](README.md) · [English](../../en/week-02/PROMPTS.md)
 
-Bu kütüphanede, 2. haftanın uygulama duraklarındaki bütün prompt (istem) metinleri, yani Jupyter Notebook'un *Prompt ile uygulama* bölümlerindeki promptlar yer almaktadır. Her prompt, eğitimin prompt kartına göre yazılmıştır. Promptlar olduğu gibi bir yapay zekâ (YZ) asistanına kopyalanabilir; GitHub'da her kutunun köşesinde bir kopyalama düğmesi bulunmaktadır. Asistanın yazdığı kod, Jupyter Notebook'ta aynı numaralı promptun altındaki boş hücreye yapıştırılıp orada çalıştırılır.
+Bu dosyada, 2. haftanın Python Notebook'undaki bütün prompt (istem) metinleri yer almaktadır: Durakların *Prompt ile uygulama* bölümlerindeki promptlar, haftanın projesinin promptu ve düzeltme promptu. Her prompt, verinin indirilmesinden sonuca kadar uygulamanın tamamını bir YZ aracına yazdırmaktadır. GitHub'da her promptun sağ üst köşesinde bir kopyalama düğmesi bulunmaktadır.
 
-Eğitimin hiçbir promptunda hasta verisi bulunmamaktadır ve promptlara hasta verisi eklenmemelidir. Gerçek hasta verileri hiçbir koşulda bir prompta, bulut tabanlı bir Jupyter Notebook'a ya da bir YZ sohbetine konmamalıdır.
+Promptlarda hasta verisi bulunmamaktadır ve promptlara hasta verisi eklenmemelidir. Gerçek hasta verileri yalnızca kurumun bilgisayarında işlenmelidir; bu veriler hiçbir zaman bir prompta, Google Colab'a ya da bir YZ aracına konmamalıdır.
 
-1. [Bir promptun kullanımı](#bir-promptun-kullanımı)
-2. [Durak 1: Mini proje: KAH tahmin modeli, ROC eğrisi ve AUC](#durak-1-mini-proje-kah-tahmin-modeli-roc-eğrisi-ve-auc)
-3. [Durak 2: Bir modeli dürüstçe sınamak](#durak-2-bir-modeli-dürüstçe-sınamak)
-4. [Durak 3: Alt gruplar, sağkalım ve denetlenecek bir model](#durak-3-alt-gruplar-sağkalım-ve-denetlenecek-bir-model)
-5. [Kodu onarmak, açıklatmak ve denetlemek için promptlar](#kodu-onarmak-açıklatmak-ve-denetlemek-için-promptlar)
-6. [Haftalık projenin promptları](#haftalık-projenin-promptları)
+1. [Bir promptun kullanımı](#bir-promptun-kullan%C4%B1m%C4%B1)
+2. [Durak 1: Modele hazır Cleveland verisi](#durak-1-modele-haz%C4%B1r-cleveland-verisi)
+3. [Durak 2: Risk polikliniğinin KAH modeli](#durak-2-risk-poliklini%C4%9Finin-kah-modeli)
+4. [Durak 3: KAH modelinin ölçülmesi](#durak-3-kah-modelinin-%C3%B6l%C3%A7%C3%BClmesi)
+5. [Durak 4: Bir karar ağacı ve bir random forest](#durak-4-bir-karar-a%C4%9Fac%C4%B1-ve-bir-random-forest)
+6. [Durak 5: Mini proje: Cleveland verisiyle KAH modeli](#durak-5-mini-proje-cleveland-verisiyle-kah-modeli)
+7. [Durak 6: Kalp yetersizliğinin alt grupları ve haritaları](#durak-6-kalp-yetersizli%C4%9Finin-alt-gruplar%C4%B1-ve-haritalar%C4%B1)
+8. [Durak 7: Kalp yetersizliğinin Kaplan-Meier eğrileri](#durak-7-kalp-yetersizli%C4%9Finin-kaplan-meier-e%C4%9Frileri)
+9. [Durak 8: Nadir bir sonuç: 12 ay içindeki olay](#durak-8-nadir-bir-sonu%C3%A7-12-ay-i%C3%A7indeki-olay)
+10. [Haftanın projesi: Risk polikliniği](#haftan%C4%B1n-projesi-risk-poliklini%C4%9Fi)
+11. [Düzeltme promptu](#d%C3%BCzeltme-promptu)
 
 ## Bir promptun kullanımı
 
 | Adım | Ne yapılır? |
 |---|---|
-| 1. Okuyunuz | Jupyter Notebook'ta promptun amacını okuyunuz. |
-| 2. Veriyi hazırlayınız | Bölümün başlangıç hücresini bir kez, ardından promptun altındaki veri hücresini çalıştırınız. Veri hücresi, promptun tarif ettiği "veri" tablosunu hazırlayıp göstermektedir. |
-| 3. Kopyalayınız ve gönderiniz | Promptu kopyalayınız ve bir YZ asistanına gönderiniz: Google Colab'daki Gemini ya da başka bir tarayıcı sekmesindeki ChatGPT, Claude, Copilot veya Gemini. |
-| 4. Çalıştırınız | Asistanın verdiği kodu veri hücresinin altındaki hücreye yapıştırınız ve çalıştırınız. |
-| 5. Denetleyiniz | Kontrol hücresini çalıştırınız. Hücre sonucu *doğru* ya da *henüz değil* biçiminde bildirmekte ve "cevap" sonucunun değerini göstermektedir. |
-| 6. Onarınız | Kontrol hücresi *henüz değil* sonucunu verirse onarım promptunu kodla birlikte gönderiniz. Sonuç yine yanlışsa, doğru sonucu veren *Hazır kod* hücresini çalıştırınız. |
-| 7. Açıklatınız ve kaydediniz | Asistandan kodu sade bir dille açıklamasını isteyiniz; kullandığınız aracı, promptu ve neyin denetlendiğini YZ kullanım günlüğüne yazınız. |
+| 1. Kopyalayınız | Promptu kopyalayınız ve bir YZ aracına gönderiniz: Google Colab'daki Gemini ya da tarayıcının başka bir sekmesinde ChatGPT, Claude, Copilot veya Gemini. |
+| 2. Yapıştırınız ve çalıştırınız | YZ aracının verdiği kodu Python Notebook'ta promptun altındaki boş hücreye yapıştırınız ve çalıştırınız. Kod, verisini kendisi indirmektedir. |
+| 3. Denetleyiniz | Kontrol hücresini çalıştırınız. Hücre, sonucun doğru olup olmadığını yazmaktadır. |
+| 4. Düzeltiniz | Kod hata verirse ya da kontrol hücresi *henüz değil* yazarsa düzeltme promptunu gönderiniz. Sonuç yine doğru değilse *Hazır kod* hücresini açıp çalıştırınız. |
+| 5. Açıklatınız ve kaydediniz | YZ aracından kodu sade bir dille açıklamasını isteyiniz; kullandığınız aracı, promptu ve neyi denetlediğinizi YZ kullanım günlüğünüze yazınız. |
 
-## Durak 1: Mini proje: KAH tahmin modeli, ROC eğrisi ve AUC
+## Durak 1: Modele hazır Cleveland verisi
 
-*[Ders sayfası, uygulama durağı 1](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-02/ders.html#stop-1) · Jupyter Notebook: «Durak 1 · Prompt ile uygulama», [Colab'da açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-02/NB02_makine_ogrenmesi_temelleri.ipynb#scrollTo=stop-1-prompt)*
+[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-02/NB02_makine_ogrenmesi_temelleri.ipynb#scrollTo=stop-1-prompt) · [Ders sayfasında Konu 1](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-02/ders.html#topic-1)
 
-UCI Heart Disease veri setindeki Cleveland hastalarına efor testi ve koroner anjiyografi yapılmıştır. Bu durakta öykü ve efor testinden alınan sekiz değişkenle bir lojistik regresyon kurulur; modelin daha önce görmediği hastalarda koroner arter hastalığını ne kadar iyi tanıdığı denetlenir.
-
-### Prompt 1.1: Model ve test AUC değeri
-
-**Amaç.** Bu promptla eğitim kümesinde bir lojistik regresyon eğitilir ve model test kümesinde ROC eğrisinin altındaki alanla (AUC) ölçülür.
+### Prompt 1.1: Cleveland verisi, bir regresyon doğrusu ve bir pipeline
 
 ```text
-Rol: Kod yazmayan bir kardiyoloğa yardım ediyorsun. Yazacağın kodu Jupyter Notebook'uma yapıştırıp
-çalıştıracağım.
-Bağlam: Cleveland Clinic'te efor testi ve koroner anjiyografi yapılmış 303 hastada, öykü ve efor
-testindeki sekiz değişkenden koroner arter hastalığını öngören bir model kurmak ve modeli görmediği
-hastalarda sınamak istiyorum.
-Veri: Jupyter Notebook'ta "veri" adında bir tablo var. Her satır bir hastadır: "yaş" sütunu yaşı yıl
-olarak verir; "cinsiyet" erkekler için 1, kadınlar için 0'dır. "göğüs ağrısı" sütununda "tipik
-anjina", "atipik anjina", "anjina dışı ağrı" ya da "asemptomatik" yazar. "istirahat kan basıncı"
-istirahatteki sistolik kan basıncını mmHg, "kolesterol" serum kolesterolünü mg/dL, "en yüksek kalp
-hızı" da efor testinde ulaşılan en yüksek kalp hızını atım/dk olarak verir. "efor anjinası", eforla
-anjina ortaya çıkmışsa 1, çıkmamışsa 0'dır; "ST çökmesi" ise eforda istirahate göre ST çökmesini mm
-olarak verir. "KAH" sütunu, anjiyografide en az bir büyük koroner arterinin çapı yüzde 50'den fazla
-daralmış hastalar için 1, diğer hastalar için 0'dır. "küme" sütununda "eğitim" ya da "test" yazar;
-test kümesinde 76 hasta vardır.
-Görev: Göğüs ağrısı tipini, tipik anjina referans olmak üzere üç evet/hayır sütununa çevir. "KAH" ve
-"küme" dışındaki sekiz değişkeni modelin girdisi olarak kullan. Bu değişkenleri yalnızca eğitim
-kümesindeki hastaların ortalama ve standart sapmalarıyla standartlaştır. Eğitim kümesinde bir
-lojistik regresyon modeli eğit ve modelin test hastalarına verdiği olasılıklardan ROC eğrisinin
-altındaki alanı (AUC) hesapla.
-Kısıtlar: Yalnızca bu tabloyu kullan. Kod dosya okumamalı, internetten bir şey indirmemeli ve
-program kurmamalıdır.
-Çıktı: Test kümesinin AUC değerini üç ondalık basamakla yazdır ve "cevap" adıyla sakla.
-Test: Test kümesinde 76 hasta bulunmalı ve AUC 0,5 ile 1 arasında olmalı.
+Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
+1. UCI Heart Disease koleksiyonunun Cleveland verisini
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/uci-heart-disease/processed.cleveland.data
+adresinden uci-heart-disease klasörüne indir; dosya zaten varsa yeniden indirme. Dosyada başlık
+satırı yoktur; 14 sütunu sırasıyla age, sex, cp, trestbps, chol, fbs, restecg, thalach, exang,
+oldpeak, slope, ca, thal ve num'dır ve eksik değerler "?" olarak yazılmıştır. disease adlı bir sütun
+ekle: num 0'dan büyükse 1, değilse 0.
+2. Eksik değeri olan her sütundaki eksik değer sayısını yazdır.
+3. Hastaları train_test_split ile yüzde 75'lik bir eğitim kümesine ve yüzde 25'lik bir test kümesine
+ayır; ayırma disease sütununa göre tabakalı olsun ve random_state=2026 kullanılsın.
+4. En yüksek kalp hızı thalach için yaşa göre bir LinearRegression modelini eğitim kümesine uyarla.
+Eğimi, sabit terimi ve test kümesindeki R² değerini yazdır. Eğimi line_slope, R² değerini ise
+line_r2 adıyla sakla.
+5. Test kümesinde doğrunun ortalama mutlak hatasını 220 eksi yaş kuralının ve 208 - 0,7 × yaş
+denkleminin ortalama mutlak hatasıyla karşılaştır.
+6. thalach için age, sex, trestbps, chol, ca, exang ve oldpeak değişkenleriyle ortancalı
+SimpleImputer, StandardScaler ve LinearRegression adımlarından oluşan bir pipeline kur. Pipeline'ı
+eğitim kümesine uyarla ve test kümesindeki R² değerini pipeline_r2 adıyla sakla.
+7. Test hastalarını x ekseninde yaş, y ekseninde thalach olacak biçimde doğru ve iki kuralla
+birlikte çiz.
 ```
 
-**Beklenen sonuç:** "cevap" = 0,931
+**Beklenen sonuç.** line_slope yıl başına -0,964 atım/dk, line_r2 0,164 ve pipeline_r2 0,314'tür.
 
-### Prompt 1.2: 0,5 eşiğinde duyarlılık
+## Durak 2: Risk polikliniğinin KAH modeli
 
-**Amaç.** Bu promptla modelin olasılıkları 0,5 eşiğinde karara dönüştürülür ve modelin hastalığı olanların ne kadarını tanıdığı bulunur.
+[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-02/NB02_makine_ogrenmesi_temelleri.ipynb#scrollTo=stop-2-prompt) · [Ders sayfasında Konu 2](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-02/ders.html#topic-2)
+
+### Prompt 2.1: Risk polikliniğinin KAH modeli
 
 ```text
-Rol: Kod yazmayan bir kardiyoloğa yardım ediyorsun. Yazacağın kodu Jupyter Notebook'uma yapıştırıp
-çalıştıracağım.
-Bağlam: Bir modelin, olasılığı 0,5 ya da daha yüksek olan hastayı pozitif saydığında koroner arter
-hastalığı olanların ne kadarını tanıdığını öğrenmek istiyorum.
-Veri: Jupyter Notebook'ta "veri" adında bir tablo var. Her satır test kümesindeki bir hastadır:
-"olasılık" sütunu modelin bu hastaya verdiği koroner arter hastalığı olasılığını, "KAH" sütunu da
-gerçek durumu verir (hastalık varsa 1, yoksa 0).
-Görev: Olasılığı 0,5 ya da daha yüksek olan hastayı pozitif say. Doğru pozitifleri (TP; hastalığı
-olup pozitif sayılanlar) ve yanlış negatifleri (FN; hastalığı olup negatif sayılanlar) say.
-Duyarlılık, TP / (TP + FN) oranıdır.
-Kısıtlar: Yalnızca bu tabloyu kullan. Kod dosya okumamalı, internetten bir şey indirmemeli ve
-program kurmamalıdır.
-Çıktı: TP ve FN sayılarını ve duyarlılığı üç ondalık basamakla yazdır; duyarlılığı "cevap" adıyla
-sakla.
-Test: TP + FN, tablodaki hastalığı olanların sayısına, yani 35'e eşit olmalı.
+Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
+1. Sanal bir kardiyoloji kliniğinin hasta kaydını
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/registry_2000.csv
+adresinden virtual-clinic klasörüne indir; dosya zaten varsa yeniden indirme. Kayıtta her hasta için
+bir satır vardır; burada kullanılan sütunlar patient_id, age (yıl), sex (F ya da M), smoker,
+diabetes, hypertension ve family_history (1 evet, 0 hayır), ldl ve hdl (mg/dL) ile cad'dir
+(anjiyografide koroner arter hastalığı, 1 evet, 0 hayır).
+2. Sekiz risk faktöründen bu adlarla ve bu kodlamayla bir tablo oluştur: age_per_10y = (age - 60) /
+10, sex M ise male = 1, smoker, diabetes, hypertension, ldl_per_40 = (ldl - 130) / 40, hdl_per_15 =
+(hdl - 50) / 15 ve family_history.
+3. Hastaları train_test_split ile yüzde 70'lik bir eğitim kümesine ve yüzde 30'luk bir test kümesine
+ayır; ayırma cad sütununa göre tabakalı olsun ve random_state=2026 kullanılsın.
+4. Cezasız bir LogisticRegression modelini (C=np.inf, max_iter=1000) eğitim kümesine uyarla ve model
+adıyla sakla.
+5. Verinin üretildiği gerçek etkiler şunlardır: intercept -1,15, age_per_10y 0,55, male 0,90, smoker
+0,60, diabetes 0,50, hypertension 0,40, ldl_per_40 0,45, hdl_per_15 -0,35, family_history 0,40.
+Öğrenilen ve gerçek katsayıları odds oranlarıyla birlikte bir tabloda yazdır ve yatay bir çubuk
+grafikte yan yana çiz.
+6. VC-0246 hastasının KAH olasılığını modelle hesapla, p_case adıyla sakla ve gerçek etkilerle
+hesaplanan olasılık ve bu hastanın cad değeriyle birlikte yazdır.
 ```
 
-**Beklenen sonuç:** "cevap" = 0,8
+**Beklenen sonuç.** Modelin VC-0246 için verdiği olasılık olan p_case 0,779, model'in sabit terimi ise -1,153'tür.
 
-### Prompt 1.3: En yüksek kalp hızının odds oranı
+## Durak 3: KAH modelinin ölçülmesi
 
-**Amaç.** Bu promptla efor testinde ulaşılan en yüksek kalp hızı bir standart sapma arttığında koroner arter hastalığının odds değerinin nasıl değiştiği modelden okunur.
+[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-02/NB02_makine_ogrenmesi_temelleri.ipynb#scrollTo=stop-3-prompt) · [Ders sayfasında Konu 3](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-02/ders.html#topic-3)
+
+### Prompt 3.1: Karışıklık matrisi, ROC eğrisi ve çapraz doğrulama
 
 ```text
-Rol: Kod yazmayan bir kardiyoloğa yardım ediyorsun. Yazacağın kodu Jupyter Notebook'uma yapıştırıp
-çalıştıracağım.
-Bağlam: Bir koroner arter hastalığı modelindeki değişkenlerin, özellikle de efor testinde ulaşılan
-en yüksek kalp hızının, hastalığın odds değeriyle ilişkisini odds oranı olarak görmek istiyorum.
-Veri: Jupyter Notebook'ta "veri" adında bir tablo var. Her satır, standartlaştırılmış değişkenlerle
-eğitilmiş bir lojistik regresyon modelinin bir değişkenidir: "değişken" sütunu değişkenin adını,
-"katsayı" sütunu da modelin katsayısını, yani bir standart sapmalık artışa karşılık gelen log-odds
-değişimini verir. Göğüs ağrısı tiplerinin katsayıları her tipi tipik anjinayla karşılaştırır.
-Görev: Her katsayıyı standart sapma başına bir odds oranına çevir: e sayısının katsayı kadar
-kuvvetini al. Bütün odds oranlarını değişkenlerin adlarıyla birlikte yazdır.
-Kısıtlar: Yalnızca bu tabloyu kullan. Kod dosya okumamalı, internetten bir şey indirmemeli ve
-program kurmamalıdır.
-Çıktı: En yüksek kalp hızının odds oranını iki ondalık basamakla yazdır ve "cevap" adıyla sakla.
-Test: Katsayısı 0 olan bir değişkenin odds oranı tam 1 olmalı; ST çökmesinin odds oranı da 1'in
-üzerinde çıkmalı.
+Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
+1. Sanal bir kardiyoloji kliniğinin hasta kaydını
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/registry_2000.csv
+adresinden virtual-clinic klasörüne indir; dosya zaten varsa yeniden indirme. Kayıtta her hasta için
+bir satır vardır; burada kullanılan sütunlar age (yıl), sex (F ya da M), smoker, diabetes,
+hypertension ve family_history (1 evet, 0 hayır), ldl ve hdl (mg/dL) ile cad'dir (koroner arter
+hastalığı, 1 evet, 0 hayır).
+2. Sekiz risk faktöründen bir tablo oluştur: age_per_10y = (age - 60) / 10, sex M ise male = 1,
+smoker, diabetes, hypertension, ldl_per_40 = (ldl - 130) / 40, hdl_per_15 = (hdl - 50) / 15 ve
+family_history. Hastaları train_test_split ile yüzde 70 eğitim ve yüzde 30 test olarak, cad sütununa
+göre tabakalı biçimde ve random_state=2026 ile ayır; cezasız bir LogisticRegression modelini
+(C=np.inf, max_iter=1000) eğitim kümesine uyarla.
+3. Test kümesinde 0,5 eşiğindeki karışıklık matrisini ve duyarlılığı, özgüllüğü, PPV ve NPV
+değerlerini yazdır.
+4. ROC eğrisini 0,5 eşiğinin noktası ve en büyük Youden indeksinin noktasıyla birlikte çiz, AUC
+değerini yazdır ve cad_test_auc adıyla sakla.
+5. Aynı modeli bütün hastalarda StratifiedKFold (5 kat, shuffle=True, random_state=2026) ve ölçü
+olarak AUC ile çapraz doğrula. Beş değeri, ortalamalarını ve standart sapmalarını yazdır; ortalamayı
+cad_cv_auc adıyla sakla.
 ```
 
-**Beklenen sonuç:** "cevap" = 0,58
+**Beklenen sonuç.** cad_test_auc 0,733 ve cad_cv_auc 0,753'tür.
 
-## Durak 2: Bir modeli dürüstçe sınamak
+## Durak 4: Bir karar ağacı ve bir random forest
 
-*[Ders sayfası, uygulama durağı 2](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-02/ders.html#stop-2) · Jupyter Notebook: «Durak 2 · Prompt ile uygulama», [Colab'da açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-02/NB02_makine_ogrenmesi_temelleri.ipynb#scrollTo=stop-2-prompt)*
+[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-02/NB02_makine_ogrenmesi_temelleri.ipynb#scrollTo=stop-4-prompt) · [Ders sayfasında Konu 4](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-02/ders.html#topic-4)
 
-76 hastalık tek bir test kümesi belirsiz bir kestirim verir ve bazı modeller olduklarından daha iyi görünür. Bu durakta test çapraz doğrulamayla tekrarlanır ve bir rastgele orman denenir. Ardından sanal kliniğin nadir bir sonucuna geçilir: 12 ay içinde ölüm ya da kalp yetersizliği nedeniyle hastaneye yatış.
-
-### Prompt 2.1: Beş katlı çapraz doğrulama
-
-**Amaç.** Bu promptla 1. duraktaki lojistik regresyon, her seferinde hastaların başka bir beşte birinde olmak üzere beş kez sınanır ve ortalama AUC alınır.
+### Prompt 4.1: KAH için bir ağaç, bir orman ve lojistik regresyon
 
 ```text
-Rol: Kod yazmayan bir kardiyoloğa yardım ediyorsun. Yazacağın kodu Jupyter Notebook'uma yapıştırıp
-çalıştıracağım.
-Bağlam: Cleveland Clinic'teki 303 hastada, bir koroner arter hastalığı modelinin AUC değeri için 76
-hastalık tek bir test kümesinin verebileceğinden daha güvenilir bir kestirim istiyorum.
-Veri: Jupyter Notebook'ta "veri" adında bir tablo var. Her satır bir hastadır: "yaş" sütunu yaşı yıl
-olarak verir; "cinsiyet" erkekler için 1, kadınlar için 0'dır. "göğüs ağrısı" sütununda "tipik
-anjina", "atipik anjina", "anjina dışı ağrı" ya da "asemptomatik" yazar. "istirahat kan basıncı"
-istirahatteki sistolik kan basıncını mmHg, "kolesterol" serum kolesterolünü mg/dL, "en yüksek kalp
-hızı" da efor testinde ulaşılan en yüksek kalp hızını atım/dk olarak verir. "efor anjinası", eforla
-anjina ortaya çıkmışsa 1, çıkmamışsa 0'dır; "ST çökmesi" ise eforda istirahate göre ST çökmesini mm
-olarak verir. "KAH" sütunu, anjiyografide en az bir büyük koroner arterinin çapı yüzde 50'den fazla
-daralmış hastalar için 1, diğer hastalar için 0'dır. "kat" sütunu hastanın beş kattan hangisinde
-olduğunu (1-5) gösterir; KAH oranı her katta aşağı yukarı aynıdır.
-Görev: Göğüs ağrısı tipini, tipik anjina referans olmak üzere üç evet/hayır sütununa çevir. "KAH" ve
-"kat" dışındaki sekiz değişkeni girdi olarak kullan. Her katı sırayla test kümesi, diğer dört katı
-eğitim kümesi olarak kullan: Değişkenleri eğitim hastalarıyla standartlaştır, bir lojistik regresyon
-modeli eğit ve test katında AUC değerini hesapla. Beş AUC değerini ve ortalamalarını yazdır.
-Kısıtlar: Yalnızca bu tabloyu kullan. Kod dosya okumamalı, internetten bir şey indirmemeli ve
-program kurmamalıdır.
-Çıktı: Beş katın ortalama AUC değerini üç ondalık basamakla yazdır ve "cevap" adıyla sakla.
-Test: Her biri 0,5 ile 1 arasında olan beş değer yazdırılmalı.
+Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
+1. Sanal bir kardiyoloji kliniğinin hasta kaydını
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/registry_2000.csv
+adresinden virtual-clinic klasörüne indir; dosya zaten varsa yeniden indirme. Kayıtta her hasta için
+bir satır vardır; burada kullanılan sütunlar age (yıl), sex (F ya da M), smoker, diabetes,
+hypertension ve family_history (1 evet, 0 hayır), ldl ve hdl (mg/dL) ile cad'dir (koroner arter
+hastalığı, 1 evet, 0 hayır).
+2. age, male (sex M ise 1), smoker, diabetes, hypertension, ldl, hdl ve family_history sütunlarından
+oluşan bir X tablosu oluştur ve sonuç olarak cad sütununu al. Hastaları train_test_split ile yüzde
+70 eğitim ve yüzde 30 test olarak, cad sütununa göre tabakalı biçimde ve random_state=2026 ile ayır.
+3. max_depth=3 ve random_state=2026 ile bir DecisionTreeClassifier kur, plot_tree ile çiz ve test
+AUC değerini tree_test_auc adıyla sakla.
+4. Derinliği 1, 2, 3, 4, 5, 6, 8, 10 olan ve sınırı olmayan ağaçların eğitim ve test AUC değerlerini
+yazdır.
+5. 300 ağaç, min_samples_leaf=20 ve random_state=2026 ile bir RandomForestClassifier kur, test AUC
+değerini forest_test_auc adıyla sakla ve test kümesinde AUC ölçüsüyle permütasyon önemini çiz.
+6. Üç modeli tek bir tabloda karşılaştır: StandardScaler ile cezasız LogisticRegression (C=np.inf,
+max_iter=1000) adımlarından oluşan bir pipeline, ağaç ve orman. Her biri için test AUC değerini, 0,5
+eşiğindeki duyarlılığı ve özgüllüğü ve bütün hastalarda beş katlı çapraz doğrulamadaki
+(StratifiedKFold, shuffle=True, random_state=2026) AUC'nin ortalamasını ve standart sapmasını ver.
 ```
 
-**Beklenen sonuç:** "cevap" = 0,871
+**Beklenen sonuç.** tree_test_auc 0,695 ve forest_test_auc 0,720'dir.
 
-### Prompt 2.2: Bir rastgele orman
+## Durak 5: Mini proje: Cleveland verisiyle KAH modeli
 
-**Amaç.** Bu promptla aynı hastalarda daha esnek bir model eğitilir ve test AUC değeri lojistik regresyonunkiyle karşılaştırılır.
+[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-02/NB02_makine_ogrenmesi_temelleri.ipynb#scrollTo=stop-5-prompt) · [Ders sayfasında Konu 5](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-02/ders.html#topic-5)
+
+### Prompt 5.1: Cleveland verisiyle KAH tahmin modeli, ROC eğrisi ve AUC analizi
 
 ```text
-Rol: Kod yazmayan bir kardiyoloğa yardım ediyorsun. Yazacağın kodu Jupyter Notebook'uma yapıştırıp
-çalıştıracağım.
-Bağlam: Cleveland Clinic'teki 303 hastada, daha esnek bir model olan rastgele ormanın koroner arter
-hastalığını lojistik regresyondan daha iyi öngörüp öngörmediğini öğrenmek istiyorum.
-Veri: Jupyter Notebook'ta "veri" adında bir tablo var. Her satır bir hastadır: "yaş" sütunu yaşı yıl
-olarak verir; "cinsiyet" erkekler için 1, kadınlar için 0'dır. "göğüs ağrısı" sütununda "tipik
-anjina", "atipik anjina", "anjina dışı ağrı" ya da "asemptomatik" yazar. "istirahat kan basıncı"
-istirahatteki sistolik kan basıncını mmHg, "kolesterol" serum kolesterolünü mg/dL, "en yüksek kalp
-hızı" da efor testinde ulaşılan en yüksek kalp hızını atım/dk olarak verir. "efor anjinası", eforla
-anjina ortaya çıkmışsa 1, çıkmamışsa 0'dır; "ST çökmesi" ise eforda istirahate göre ST çökmesini mm
-olarak verir. "KAH" sütunu, anjiyografide en az bir büyük koroner arterinin çapı yüzde 50'den fazla
-daralmış hastalar için 1, diğer hastalar için 0'dır. "küme" sütununda "eğitim" ya da "test" yazar;
-test kümesinde 76 hasta vardır.
-Görev: Göğüs ağrısı tipini, tipik anjina referans olmak üzere üç evet/hayır sütununa çevir. "KAH" ve
-"küme" dışındaki sekiz değişkeni girdi olarak kullan. Eğitim kümesinde bir rastgele orman modeli
-eğit. Rastgele seçimler her çalıştırmada aynı olsun; bunun için başlangıç değeri olarak 2026
-sayısını kullan. Ormanın test hastalarına verdiği olasılıklardan AUC değerini hesapla.
-Kısıtlar: Yalnızca bu tabloyu kullan. Kod dosya okumamalı, internetten bir şey indirmemeli ve
-program kurmamalıdır.
-Çıktı: Ormanın test AUC değerini üç ondalık basamakla yazdır ve "cevap" adıyla sakla.
-Test: AUC 0,5 ile 1 arasında olmalı. Karşılaştırma için aynı kümelerde bir lojistik regresyonun test
-AUC değerini de hesapla ve iki değeri yan yana yazdır.
+Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
+1. UCI Heart Disease koleksiyonunun Cleveland verisini
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/uci-heart-disease/processed.cleveland.data
+adresinden uci-heart-disease klasörüne indir; dosya zaten varsa yeniden indirme. Dosyada başlık
+satırı yoktur; 14 sütunu sırasıyla age, sex, cp, trestbps, chol, fbs, restecg, thalach, exang,
+oldpeak, slope, ca, thal ve num'dır ve eksik değerler "?" olarak yazılmıştır. Sonuç olan disease,
+num 0'dan büyükse 1, değilse 0'dır.
+2. Model tablosunu age, sex, trestbps, chol, thalach, exang ve oldpeak değişkenleriyle ve
+pd.get_dummies(drop_first=True) ile kukla değişkenlere dönüştürülen göğüs ağrısı cp ile oluştur.
+Hastaları train_test_split ile yüzde 75 eğitim ve yüzde 25 test olarak, disease sütununa göre
+tabakalı biçimde ve random_state=2026 ile ayır.
+3. StandardScaler ve LogisticRegression(max_iter=1000) adımlarından oluşan bir pipeline'ı eğitim
+kümesine uyarla. Test kümesinde AUC değerini hesapla ve mini_test_auc adıyla sakla; 0,5 eşiğindeki
+karışıklık matrisini duyarlılık, özgüllük, PPV ve NPV değerleriyle birlikte yazdır.
+4. ROC eğrisini 0,5 eşiğinin ve en büyük Youden indeksinin noktalarıyla birlikte çiz ve
+cleveland_roc.png adıyla kaydet.
+5. Değişkenlerin standart sapma başına odds oranlarını büyükten küçüğe sıralayarak yazdır ve çiz.
+6. Pipeline'ı bütün hastalarda StratifiedKFold (5 kat, shuffle=True, random_state=2026) ve ölçü
+olarak AUC ile çapraz doğrula; ortalamayı mini_cv_auc adıyla sakla. Pipeline'ın, max_depth=3 ile
+kurulan bir DecisionTreeClassifier modelinin ve 300 ağaçlı bir RandomForestClassifier modelinin test
+AUC ve çapraz doğrulanmış AUC değerlerini bir tabloda karşılaştır; iki modelde de random_state=2026
+kullanılsın.
 ```
 
-**Beklenen sonuç:** "cevap" = 0,911
+**Beklenen sonuç.** mini_test_auc 0,931 ve mini_cv_auc 0,871'dir.
 
-### Prompt 2.3: Nadir bir sonuç
+## Durak 6: Kalp yetersizliğinin alt grupları ve haritaları
 
-**Amaç.** Bu promptla hastaların yalnızca 100'de 3 kadarında görülen 12 aylık olay için bir model eğitilir ve sınıf ağırlıklarının modelin bulduklarını nasıl değiştirdiği görülür.
+[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-02/NB02_makine_ogrenmesi_temelleri.ipynb#scrollTo=stop-6-prompt) · [Ders sayfasında Konu 7](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-02/ders.html#topic-7)
+
+### Prompt 6.1: k-means, PCA, t-SNE ve UMAP ile kalp yetersizliğinin alt grupları
 
 ```text
-Rol: Kod yazmayan bir kardiyoloğa yardım ediyorsun. Yazacağın kodu Jupyter Notebook'uma yapıştırıp
-çalıştıracağım.
-Bağlam: Sanal kliniğin 2.000 hastasında, nadir bir olayı, yani ilk 12 ay içinde ölüm ya da kalp
-yetersizliği nedeniyle hastaneye yatışı öngören bir model kurmak istiyorum.
-Veri: Jupyter Notebook'ta "veri" adında bir tablo var. Her satır bir hastadır: "yaş" (yıl), "eGFR"
-(tahmini glomerüler filtrasyon hızı, mL/dk/1,73 m²), "LVEF" (sol ventrikül ejeksiyon fraksiyonu, %),
-"NT-proBNP" (pg/mL), "AF" (atriyal fibrilasyon; varsa 1) ve "diyabet" (varsa 1). "olay" sütunu, ilk
-12 ay içinde ölüm ya da kalp yetersizliği nedeniyle yatış için 1, diğer hastalar için 0'dır. "küme"
-sütununda "eğitim" ya da "test" yazar; test kümesinde 600 hasta vardır.
-Görev: NT-proBNP yerine onun doğal logaritmasını kullan. Altı değişkeni eğitim hastalarıyla
-standartlaştır ve eğitim kümesinde bir lojistik regresyon modeli eğit. Eğitimde sınıfları dengele:
-Olay yaşayan az sayıdaki hasta, toplamda olay yaşamayan bütün hastalar kadar ağırlık taşısın.
-Olasılığı 0,5 ya da daha yüksek olan test hastasını pozitif say ve duyarlılığı, yani TP / (TP + FN)
-oranını hesapla.
-Kısıtlar: Yalnızca bu tabloyu kullan. Kod dosya okumamalı, internetten bir şey indirmemeli ve
-program kurmamalıdır.
-Çıktı: Duyarlılığı üç ondalık basamakla yazdır ve "cevap" adıyla sakla.
-Test: Test kümesinde 600 hasta bulunmalı ve bunların 20'sinde olay olmalı. Sınıflar dengelenmeden
-eğitilen aynı model, 0,5 eşiğinde bu olayların hiçbirini bulamamalı.
+Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
+1. Sanal bir kardiyoloji kliniğinin hasta kaydını
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/registry_2000.csv
+adresinden virtual-clinic klasörüne indir; dosya zaten varsa yeniden indirme. main_diagnosis değeri
+HFrEF ya da HFpEF olan hastaları hf adlı bir tabloda tut.
+2. age (yıl), bmi (kg/m²), egfr (mL/dk/1,73 m²), lvef (%), ntprobnp (pg/mL; doğal logaritmasını
+kullan), lavi (mL/m²), e_e_prime, lv_mass_index (g/m²) ve tapse_mm (mm) olmak üzere dokuz değişkeni
+StandardScaler ile standartlaştır.
+3. 2 ile 6 arasındaki k değerleri için n_init=10 ve random_state=2026 ile KMeans kur; WCSS ve
+ortalama siluet değerini içeren bir tablo yazdır ve ikisini k'ye karşı çiz.
+4. k=3 ile KMeans kur ve her hastanın kümesini hf tablosunun cluster sütununda sakla. Kümeleri
+ortalamalarına göre adlandır: Ortalama lvef değeri en düşük küme "düşük ejeksiyon fraksiyonu", diğer
+ikisinden daha yaşlı olanı "daha yaşlı, kardiyorenal", daha genç olanı ise "daha genç, metabolik"
+olsun; adları cluster_name sütununda sakla. Üç kümenin hasta sayılarını küçükten büyüğe sıralanmış
+olarak cluster_sizes adlı bir listede sakla.
+5. Her küme için hasta sayısını, HFpEF olan hasta sayısını, age, bmi, egfr, lvef ve lavi
+ortalamalarını, af görülen hastaların yüzde olarak oranını ve ntprobnp ortancasını yazdır.
+6. Hastaları cluster_name sütununa göre renklendirilmiş üç haritada yan yana çiz: İki bileşenli PCA,
+perplexity=30, init="pca" ve random_state=2026 ile TSNE ve n_neighbors=15, min_dist=0.1 ve
+random_state=2026 ile umap-learn kütüphanesinin UMAP yöntemi. Her haritanın siluet değerini
+başlığına yaz.
 ```
 
-**Beklenen sonuç:** "cevap" = 0,65
+**Beklenen sonuç.** cluster_sizes [104, 127, 176] listesidir.
 
-## Durak 3: Alt gruplar, sağkalım ve denetlenecek bir model
+## Durak 7: Kalp yetersizliğinin Kaplan-Meier eğrileri
 
-*[Ders sayfası, uygulama durağı 3](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-02/ders.html#stop-3) · Jupyter Notebook: «Durak 3 · Prompt ile uygulama», [Colab'da açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-02/NB02_makine_ogrenmesi_temelleri.ipynb#scrollTo=stop-3-prompt)*
+[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-02/NB02_makine_ogrenmesi_temelleri.ipynb#scrollTo=stop-7-prompt) · [Ders sayfasında Konu 8](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-02/ders.html#topic-8)
 
-Kalp yetersizliği olan hastalar yalnızca ejeksiyon fraksiyonuyla değil, başka özellikleriyle de birbirinden ayrılır. Bu durakta önce, yönteme sonuç bilgisi verilmeden alt gruplar aranır; ardından izlem boyunca sağkalım kestirilir. Son olarak bir YZ asistanının kusursuz bir sonuç bildirdiği bir model denetlenir.
-
-### Prompt 3.1: Üç küme
-
-**Amaç.** Bu promptla k-ortalamalar yöntemi kalp yetersizliği olan hastalar arasında üç grup arar; ardından bu gruplar gizli fenogruplarla karşılaştırılır.
+### Prompt 7.1: HFrEF ve HFpEF'in Kaplan-Meier eğrileri
 
 ```text
-Rol: Kod yazmayan bir kardiyoloğa yardım ediyorsun. Yazacağın kodu Jupyter Notebook'uma yapıştırıp
-çalıştıracağım.
-Bağlam: Sanal klinikte kalp yetersizliği olan 407 hastada, yönteme hiçbir cevap vermeden alt gruplar
-bulmak ve bu grupların kliniğin kurulurken kullandığı fenogruplarla ne kadar örtüştüğünü görmek
-istiyorum.
-Veri: Jupyter Notebook'ta "veri" adında bir tablo var. Her satır kalp yetersizliği olan bir
-hastadır: "yaş" (yıl), "BKİ" (beden kitle indeksi, kg/m²), "eGFR" (tahmini glomerüler filtrasyon
-hızı, mL/dk/1,73 m²), "LVEF" (sol ventrikül ejeksiyon fraksiyonu, %), "NT-proBNP" (pg/mL), "LAVI"
-(sol atriyum hacim indeksi, mL/m²), "E/e'" (bir oran), "LV kütle indeksi" (sol ventrikül kütle
-indeksi, g/m²) ve "TAPSE" (triküspit anüler düzlem sistolik hareketi, mm). "fenogrup" sütunu,
-kliniğin hastayı üretirken kullandığı gizli grubu verir: "HFrEF", "HFpEF-metabolik" ya da
-"HFpEF-kardiyorenal".
-Görev: NT-proBNP yerine onun doğal logaritmasını kullan ve dokuz değişkeni standartlaştır;
-"fenogrup" sütununu kümelemede kullanma. Hastaları k-ortalamalar yöntemiyle üç kümeye ayır. Yöntemi
-farklı rastgele başlangıç noktalarından on kez çalıştır ve en iyi çözümü al; rastgele seçimler için
-başlangıç değeri olarak 2026 sayısını kullan. Ardından kümeleri fenogruplarla düzeltilmiş Rand
-indeksiyle karşılaştır.
-Kısıtlar: Yalnızca bu tabloyu kullan. Kod dosya okumamalı, internetten bir şey indirmemeli ve
-program kurmamalıdır.
-Çıktı: Her kümedeki hasta sayısını ve düzeltilmiş Rand indeksini üç ondalık basamakla yazdır;
-indeksi "cevap" adıyla sakla.
-Test: Üç kümedeki hastaların toplamı 407 olmalı. İndeksin 1 olması tam uyumu, 0 olması rastlantısal
-uyumu gösterir.
+Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
+1. Sanal bir kardiyoloji kliniğinin registry_2000.csv ve followup.csv dosyalarını
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/
+adresinden virtual-clinic klasörüne indir; var olan dosyaları yeniden indirme. İki dosyayı
+patient_id sütunu üzerinden birleştir. İzlem dosyasında followup_months (ay), event (ölüm ya da kalp
+yetersizliği nedeniyle yatış için 1, sansürlü hasta için 0) ve event_type sütunları bulunmaktadır.
+2. main_diagnosis değeri HFrEF ya da HFpEF olan hastaları al.
+3. lifelines kütüphanesinin KaplanMeierFitter sınıfıyla HFrEF ve HFpEF'in Kaplan-Meier eğrilerini
+güven bantlarıyla birlikte tek bir şekilde çiz ve 12., 24. ve 36. aylardaki kestirimleri yazdır. 24.
+aydaki kestirimleri km24_hfref ve km24_hfpef adlarıyla sakla.
+4. İki grubu lifelines'ın logrank_test fonksiyonuyla karşılaştır, istatistiği ve p değerini yazdır
+ve p değerini logrank_p adıyla sakla.
 ```
 
-**Beklenen sonuç:** "cevap" = 0,706
+**Beklenen sonuç.** km24_hfref 0,733, km24_hfpef 0,788 ve logrank_p 0,19'dur.
 
-### Prompt 3.2: 24. ayda Kaplan-Meier
+## Durak 8: Nadir bir sonuç: 12 ay içindeki olay
 
-**Amaç.** Bu promptla HFrEF hastalarının izlemin başlamasından iki yıl sonra hangi oranda hayatta olduğu ve kalp yetersizliği nedeniyle hastaneye yatmadığı kestirilir.
+[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-02/NB02_makine_ogrenmesi_temelleri.ipynb#scrollTo=stop-8-prompt) · [Ders sayfasında Konu 9](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-02/ders.html#topic-9)
+
+### Prompt 8.1: Nadir bir olay, sınıf ağırlıkları ve SMOTE
 
 ```text
-Rol: Kod yazmayan bir kardiyoloğa yardım ediyorsun. Yazacağın kodu Jupyter Notebook'uma yapıştırıp
-çalıştıracağım.
-Bağlam: Sanal klinikteki HFrEF hastalarının, izlemin başlamasından 24 ay sonra hangi oranda hayatta
-olduğunu ve kalp yetersizliği nedeniyle hastaneye yatmadığını kestirmek istiyorum.
-Veri: Jupyter Notebook'ta "veri" adında bir tablo var. Her satır kalp yetersizliği olan bir
-hastadır: "ana tanı" sütununda "HFrEF" ya da "HFpEF" yazar. "izlem süresi", izlemin başlangıcından
-ilk olaya ya da izlemin sonuna kadar geçen süreyi ay olarak verir. "olay" sütunu ölüm ya da kalp
-yetersizliği nedeniyle yatış için 1, izlemden olaysız ayrılan (sansürlenen) hasta için 0'dır.
-Görev: Ana tanısı HFrEF olan hastalar için olaysız sağkalımın Kaplan-Meier kestirimini adım adım
-hesapla. 1'den başla. En az bir olayın görüldüğü her zamanda kestirimi 1 − d/n ile çarp; burada d o
-zamandaki olay sayısı, n ise o zamanda hâlâ izlenen, yani izlem süresi en az o kadar olan hasta
-sayısıdır. 24. aydaki kestirim, 24 ay ya da daha kısa olan son olay zamanından sonraki değerdir.
-Kısıtlar: Yalnızca bu tabloyu kullan. Kod dosya okumamalı, internetten bir şey indirmemeli ve
-program kurmamalıdır.
-Çıktı: 24. aydaki kestirimi üç ondalık basamakla yazdır ve "cevap" adıyla sakla.
-Test: Aynı hesap, HFpEF hastalarında 24. ayda daha yüksek bir değer vermeli.
+Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
+1. Sanal bir kardiyoloji kliniğinin registry_2000.csv ve followup.csv dosyalarını
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/
+adresinden virtual-clinic klasörüne indir; var olan dosyaları yeniden indirme. İki dosyayı
+patient_id sütunu üzerinden birleştir. İzlem dosyasında followup_months (ay) ve event (ölüm ya da
+kalp yetersizliği nedeniyle yatış için 1, sansürlü hasta için 0) sütunları bulunmaktadır.
+2. event_12m sonucunu tanımla: event 1 ve followup_months en çok 12 ise 1, değilse 0. Bu sonucun kaç
+hastada görüldüğünü yazdır.
+3. age, egfr, lvef, ntprobnp (doğal logaritması), af ve diabetes olmak üzere altı değişkeni kullan.
+Hastaları train_test_split ile yüzde 70 eğitim ve yüzde 30 test olarak, event_12m sütununa göre
+tabakalı biçimde ve random_state=2026 ile ayır.
+4. Eğitim kümesine uyarlanan üç modeli karşılaştır: StandardScaler ve
+LogisticRegression(max_iter=1000) adımlarından oluşan bir pipeline; aynı pipeline'ın
+class_weight="balanced" ile kurulmuş hâli; ve StandardScaler, SMOTE(k_neighbors=5,
+random_state=2026) ve LogisticRegression(max_iter=1000) adımlarından oluşan bir imbalanced-learn
+pipeline'ı. Test kümesinde her model için AUC değerini, ortalama kesinliği, doğruluğu, 0,5
+eşiğindeki duyarlılık ve PPV değerlerini ve ortalama tahmini riski ver; sonucun gözlenen oranını da
+yazdır.
+5. SMOTE'lu modelin duyarlılığını smote_sensitivity, ortalama tahmini riskini ise smote_mean_risk
+adıyla sakla.
+6. Üç modelin kesinlik-duyarlılık eğrilerini, prevalans kesikli bir çizgiyle gösterilecek biçimde
+çiz.
 ```
 
-**Beklenen sonuç:** "cevap" = 0,733
+**Beklenen sonuç.** smote_sensitivity 0,65 ve smote_mean_risk 0,267'dir.
 
-### Prompt 3.3: Bir asistanın modelini denetlemek
+## Haftanın projesi: Risk polikliniği
 
-**Amaç.** Bir YZ asistanı, 12 ay içindeki olay için 1,000'lik bir AUC bildirmiştir. Asistanın modeli izlem süresini de kullanmış ve eğitildiği hastaların kendisinde ölçülmüştür. Bu promptla aynı türden bir modelin dürüst bir değerlendirmede ne verdiği bulunur.
+[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-02/NB02_makine_ogrenmesi_temelleri.ipynb#scrollTo=project)
 
 ```text
-Rol: Kod yazmayan bir kardiyoloğa yardım ediyorsun. Yazacağın kodu Jupyter Notebook'uma yapıştırıp
-çalıştıracağım.
-Bağlam: Sanal kliniğin 2.000 hastasında, bir asistan kusursuz bir sonuç bildirdikten sonra, bir
-rastgele ormanın 12 ay içindeki ölümü ya da kalp yetersizliği nedeniyle yatışı ne kadar iyi
-öngördüğüne dair dürüst bir kestirim istiyorum.
-Veri: Jupyter Notebook'ta "veri" adında bir tablo var. Her satır sanal klinikteki bir hastadır:
-"yaş" (yıl), "eGFR" (tahmini glomerüler filtrasyon hızı, mL/dk/1,73 m²), "LVEF" (sol ventrikül
-ejeksiyon fraksiyonu, %), "NT-proBNP" (pg/mL), "AF" (atriyal fibrilasyon; varsa 1), "diyabet" (varsa
-1), "BKİ" (beden kitle indeksi, kg/m²) ve "sistolik kan basıncı" (mmHg). "izlem süresi" izlemin ay
-olarak süresidir ve ancak izlem bittikten sonra bilinir. "olay" sütunu, ilk 12 ay içinde ölüm ya da
-kalp yetersizliği nedeniyle yatış için 1, diğer hastalar için 0'dır. "kat" sütunu hastanın beş
-kattan hangisinde olduğunu (1-5) gösterir; olay oranı her katta aşağı yukarı aynıdır.
-Görev: Karar anında bilinmediği için "izlem süresi" sütununu girdilerden çıkar. "olay" sütununu
-diğer sekiz değişkenle bir rastgele orman modeli kullanarak öngör. Rastgele seçimler her
-çalıştırmada aynı olsun; bunun için başlangıç değeri olarak 2026 sayısını kullan. Modeli beş katlı
-çapraz doğrulamayla ölç: Her katı bir kez test kümesi, diğer dört katı eğitim kümesi olarak kullan
-ve beş katın ortalama AUC değerini al.
-Kısıtlar: Yalnızca bu tabloyu kullan. Kod dosya okumamalı, internetten bir şey indirmemeli ve
-program kurmamalıdır.
-Çıktı: Ortalama AUC değerini üç ondalık basamakla yazdır ve "cevap" adıyla sakla.
-Test: Çapraz doğrulanmış AUC, 1,000'in belirgin biçimde altında olmalı. Aynı orman bütün hastalarda
-eğitilip yine bütün hastalarda ölçüldüğünde bulunan AUC değerini de yazdır; bu değer belirgin
-biçimde daha yüksek çıkmalı.
+Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
+1. Sanal bir kardiyoloji kliniğinin registry_2000.csv, followup.csv ve phenogroups.csv dosyalarını
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/
+adresinden virtual-clinic klasörüne indir; var olan dosyaları yeniden indirme. Kaydı ve izlem
+verisini patient_id üzerinden birleştir; izlem verisinde followup_months (ay) ve event (ölüm ya da
+kalp yetersizliği nedeniyle yatış için 1, sansürlü hasta için 0) sütunları bulunmaktadır.
+main_diagnosis değeri HFrEF ya da HFpEF olan hastaları hf adlı bir tabloda tut.
+2. age, bmi, egfr, lvef, ntprobnp (doğal logaritması), lavi, e_e_prime, lv_mass_index ve tapse_mm
+olmak üzere dokuz değişkeni StandardScaler ile standartlaştır. 2 ile 6 arasındaki k değerleri için
+n_init=10 ve random_state=2026 ile KMeans kur ve her k için WCSS ve ortalama siluet değerini yazdır.
+3. k=3 ile KMeans kur. Kümeleri ortalamalarına göre hf tablosunun cluster_name sütununda adlandır:
+Ortalama lvef değeri en düşük küme "düşük ejeksiyon fraksiyonu", diğer ikisinden daha yaşlı olanı
+"daha yaşlı, kardiyorenal", daha genç olanı ise "daha genç, metabolik" olsun.
+4. lifelines'ın KaplanMeierFitter sınıfıyla her kümenin eğrisini kestir. Her küme için hasta
+sayısını, HFpEF olan hasta sayısını, age, lvef, egfr ve lavi ortalamalarını, af görülen hastaların
+yüzde olarak oranını, olay sayısını ve 12. ve 24. aylardaki kestirimleri içeren bir tablo yazdır. Üç
+kümeyi multivariate_logrank_test ile, HFrEF ile HFpEF'i de logrank_test ile karşılaştır.
+5. phenogroups.csv dosyasını (patient_id ve phenogroup sütunları) hf tablosuna bağla, cluster_name
+ve phenogroup sütunlarının çapraz tablosunu ve düzeltilmiş Rand indeksini yazdır ve kümelerin
+Kaplan-Meier eğrilerini çapraz tablonun yanında çiz.
+6. ipywidgets ile küçük bir arayüz hazırla: 407 hastayı içeren ve VC-0303 ile başlayan bir Dropdown;
+seçilen hastanın age, sex, tanı, lvef, egfr, ntprobnp, lavi, e_e_prime, af ve diabetes değerlerini,
+kümesini ve kümesinin 12. ve 24. aylardaki kestirimlerini gösteren bir HTML öğesi; ve üç kümenin
+Kaplan-Meier eğrilerini, hastanın kümesi kalın çizgiyle ve güven bandıyla gösterilecek biçimde
+içeren bir Image öğesi.
+7. VC-0303'ün kümesinin adını case_cluster_name adıyla sakla.
 ```
 
-**Beklenen sonuç:** "cevap" = 0,849
+**Beklenen sonuç.** hf tablosunda kalp yetersizliği olan 407 hasta bulunmaktadır, case_cluster_name daha yaşlı, kardiyorenal kümedir ve kalp yetersizliği biriminin ekranı hücrenin altında görüntülenmektedir.
 
-## Kodu onarmak, açıklatmak ve denetlemek için promptlar
+## Düzeltme promptu
 
-Bu promptlar her adımın koduyla kullanılabilir. Köşeli parantez içindeki yerler, prompt gönderilmeden önce doldurulmalıdır.
-
-### Çalışan ama kontrolden geçmeyen kodu onarmak
+Bir promptun kodu hata verirse ya da kontrol hücresi *henüz değil* yazarsa aşağıdaki metni YZ aracına gönderiniz. Köşeli parantezin yerine hata mesajının tamamını ya da kontrol hücresinin yazdığı metni yapıştırınız.
 
 ```text
-Aşağıdaki kod şu görev için yazıldı: [promptun Görev satırını yapıştırınız]. Kod çalışıyor, ancak
-dersin kontrolü "henüz değil" yazıyor. Hatayı bul, iki cümleyle açıkla ve düzeltilmiş kodu ver.
-Sonuç yine "cevap" adıyla saklanmalı.
-
-[kodu buraya yapıştırınız]
-```
-
-### Bir hata mesajını anlamak
-
-```text
-Aşağıdaki kod bir Jupyter Notebook'ta çalıştırıldığında altta verilen hata mesajını veriyor. Hatanın
-nedenini sade bir dille açıkla ve düzeltilmiş kodu ver.
-
-[kodu buraya yapıştırınız]
-
-[hata mesajını buraya yapıştırınız]
-```
-
-### Kodu açıklatmak
-
-```text
-Aşağıdaki kodu, kod yazmayan bir hekim için satır satır açıkla. Ardından kodun hata mesajı vermeden
-yanlış sonuç verebileceği iki durumu belirt.
-
-[kodu buraya yapıştırınız]
-```
-
-### Model denetimi istemek
-
-```text
-Aşağıdaki kod bir öngörü modeli kurup değerlendirmektedir. Dört noktayı denetle. Model, karar anında
-bilinemeyecek bir değişken kullanıyor mu? Ayırmadan önce bütün hastalardan öğrenen bir adım var mı?
-Başarım hangi hastalarda ölçülüyor? Sonuç nadir mi? Kısa bir listeyle cevap ver, ardından
-düzeltilmiş kodu ver.
-
-[kodu buraya yapıştırınız]
-```
-
-## Haftalık projenin promptları
-
-[Haftalık proje](README.md#haftal%C4%B1k-proje), her adım için bir prompt olmak üzere dört promptla yapılabilir. Her promptun tablosu, Jupyter Notebook'un sonundaki *Haftalık proje* bölümünde hazırlanmaktadır ve bu bölüm tek başına da açılabilir. Sonuçlar rapora gireceği için projede kontrol hücresi ve hazır kod bulunmamaktadır. Bir adımın testi sağlanmadan sonraki prompt gönderilmemeli ve raporun YZ kullanım günlüğünde dört promptun hepsine yer verilmelidir.
-
-### Proje adımı 1: Fenogrup sayısını seçmek
-
-```text
-Rol: Kod yazmayan bir kardiyoloğa yardım ediyorsun. Yazacağın kodu Jupyter Notebook'uma yapıştırıp
-çalıştıracağım.
-Bağlam: Sanal klinikte kalp yetersizliği olan 407 hastada fenogrupları bulmak ve sayılarını seçmek
-istiyorum.
-Veri: Jupyter Notebook'ta "veri" adında bir tablo var. Her satır kalp yetersizliği olan bir
-hastadır: "yaş" (yıl), "BKİ" (beden kitle indeksi, kg/m²), "eGFR" (tahmini glomerüler filtrasyon
-hızı, mL/dk/1,73 m²), "LVEF" (sol ventrikül ejeksiyon fraksiyonu, %), "NT-proBNP" (pg/mL), "LAVI"
-(sol atriyum hacim indeksi, mL/m²), "E/e'" (bir oran), "LV kütle indeksi" (sol ventrikül kütle
-indeksi, g/m²) ve "TAPSE" (triküspit anüler düzlem sistolik hareketi, mm).
-Görev: NT-proBNP yerine onun doğal logaritmasını kullan ve dokuz değişkeni standartlaştır. 2'den
-6'ya kadar her küme sayısı için hastaları k-ortalamalar yöntemiyle kümelere ayır; yöntemi farklı
-rastgele başlangıç noktalarından on kez çalıştır, en iyi çözümü al ve başlangıç değeri olarak 2026
-sayısını kullan. Her küme sayısı için küme içi kareler toplamını (WCSS) ve ortalama siluet değerini
-hesapla. Küme sayısını seç ve seçimin klinik gerekçesini bir iki cümleyle yaz.
-Kısıtlar: Yalnızca bu tabloyu kullan. Kod dosya okumamalı, internetten bir şey indirmemeli ve
-program kurmamalıdır.
-Çıktı: Küme sayısını, WCSS değerini ve siluet değerini gösteren bir tablo yazdır; seçtiğin küme
-sayısını tam sayı olarak "cevap" adıyla sakla.
-Test: Küme sayısı arttıkça WCSS azalmalı ve her siluet değeri −1 ile 1 arasında bulunmalı.
-```
-
-### Proje adımı 2: Fenogrupları tanımlamak ve adlandırmak
-
-```text
-Rol: Kod yazmayan bir kardiyoloğa yardım ediyorsun. Yazacağın kodu Jupyter Notebook'uma yapıştırıp
-çalıştıracağım.
-Bağlam: Kalp yetersizliği olan hastaların fenogruplarını tanımlamak ve her birine kısa bir klinik ad
-vermek istiyorum.
-Veri: Jupyter Notebook'ta "veri" adında bir tablo var. Her satır kalp yetersizliği olan bir
-hastadır: "küme" sütunu, proje adımı 1'de seçilen küme sayısıyla bulunan fenogrubu verir. Diğer
-sütunlar "yaş" (yıl), "BKİ" (kg/m²), "eGFR" (mL/dk/1,73 m²), "LVEF" (%), "NT-proBNP" (pg/mL), "LAVI"
-(mL/m²), "E/e'", "LV kütle indeksi" (g/m²), "TAPSE" (mm), "kadın" (kadınlarda 1), "diyabet" ve "AF"
-(varsa 1) ile "ana tanı" ("HFrEF" ya da "HFpEF") değerlerini tutar.
-Görev: Her küme için bir sütun içeren bir tablo kur: hasta sayısı; yaş, BKİ, eGFR, LVEF, LAVI, E/e',
-LV kütle indeksi ve TAPSE ortalamaları; NT-proBNP medyanı; kadınların, diyabetin, AF'nin ve
-HFrEF'nin yüzdesi. Ardından her küme için kısa bir klinik ad öner.
-Kısıtlar: Yalnızca bu tabloyu kullan. Kod dosya okumamalı, internetten bir şey indirmemeli ve
-program kurmamalıdır.
-Çıktı: Tabloyu ve adları yazdır; tabloyu "cevap" adıyla sakla.
-Test: Tablodaki hasta sayılarının toplamı 407 olmalı.
-```
-
-### Proje adımı 3: Fenogruba göre prognoz
-
-```text
-Rol: Kod yazmayan bir kardiyoloğa yardım ediyorsun. Yazacağın kodu Jupyter Notebook'uma yapıştırıp
-çalıştıracağım.
-Bağlam: Fenogrupların prognozunu iki klasik grubun, yani HFrEF ve HFpEF gruplarının prognozuyla
-karşılaştırmak istiyorum.
-Veri: Jupyter Notebook'ta "veri" adında bir tablo var. Her satır kalp yetersizliği olan bir
-hastadır: "küme" sütunu proje adımı 1'deki fenogrubu verir; "ana tanı" sütununda "HFrEF" ya da
-"HFpEF" yazar. "izlem süresi" ilk olaya ya da izlemin sonuna kadar geçen süreyi ay olarak verir;
-"olay" ise ölüm ya da kalp yetersizliği nedeniyle yatış için 1, izlemden olaysız ayrılan
-(sansürlenen) hasta için 0'dır.
-Görev: Olaysız sağkalımın Kaplan-Meier eğrilerini bir panelde kümeler için, ikinci bir panelde HFrEF
-ve HFpEF için çiz. Her grubun 24. aydaki sağkalımını hesapla ve her paneldeki grupları log-rank
-testiyle karşılaştır.
-Kısıtlar: Yalnızca bu tabloyu kullan. Kod dosya okumamalı, internetten bir şey indirmemeli ve
-program kurmamalıdır.
-Çıktı: Şekli, 24. aydaki sağkalım tablosunu ve iki log-rank testinin p değerlerini göster; kümelerin
-p değerini "cevap" adıyla sakla.
-Test: Her eğri 1'den başlamalı ve hiç yükselmemeli.
-```
-
-### Proje adımı 4: Gizli gerçekle karşılaştırmak
-
-```text
-Rol: Kod yazmayan bir kardiyoloğa yardım ediyorsun. Yazacağın kodu Jupyter Notebook'uma yapıştırıp
-çalıştıracağım.
-Bağlam: Sanal klinik, kalp yetersizliği olan her hastaya gizli bir fenogrup atamıştır. Proje adımı
-1'de bulunan kümelerin bu fenogrupları ne kadar yakaladığını öğrenmek istiyorum.
-Veri: Jupyter Notebook'ta "veri" adında bir tablo var. Her satır kalp yetersizliği olan bir
-hastadır: "küme" sütunu proje adımı 1'deki kümeyi, "fenogrup" sütunu da gizli fenogrubu verir:
-"HFrEF", "HFpEF-metabolik" ya da "HFpEF-kardiyorenal".
-Görev: Kümeleri fenogruplarla çapraz tabloya dök ve düzeltilmiş Rand indeksini hesapla. Ardından
-kümelemenin, yalnızca ejeksiyon fraksiyonuna bakıldığında gözden kaçan neyi bulduğunu üç cümleyle
-yaz.
-Kısıtlar: Yalnızca bu tabloyu kullan. Kod dosya okumamalı, internetten bir şey indirmemeli ve
-program kurmamalıdır.
-Çıktı: Çapraz tabloyu, üç ondalık basamaklı indeksi ve üç cümleyi yazdır; indeksi "cevap" adıyla
-sakla.
-Test: İndeks −1 ile 1 arasında olmalı; üç kümeyle 0,5'in belirgin biçimde üzerinde bulunmalı.
+Yazdığın kod beklenen sonucu vermedi: [hata mesajı ya da kontrol hücresinin metni]. Sorunun nedenini
+iki cümleyle açıkla ve kodun tamamını düzeltilmiş hâliyle yeniden yaz.
 ```
 
 ---

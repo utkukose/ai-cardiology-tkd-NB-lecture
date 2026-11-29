@@ -1,446 +1,322 @@
-# Prompt library, Week 2
+# Prompts of Week 2
 
 **Artificial Intelligence with Python: A Hands-on Training Program for Cardiologists**<br>
 Turkish Society of Cardiology · First version: November 2026
 
 [Week 2](README.md) · [Türkçe](../../tr/hafta-02/PROMPTLAR.md)
 
-This library holds every prompt of the practice stops of Week 2, from the parts *Prompt and application* of the Jupyter notebook, written on the prompt card of the course. Each prompt can be copied as it stands into an artificial intelligence (AI) assistant; GitHub shows a copy button in the corner of each box. The code that comes back goes into the Jupyter notebook, into the empty cell under the prompt of the same number, and runs there.
+This file holds every prompt of the Python notebook of Week 2: the prompts of the parts *Prompt and application* of the stops, the prompt of the weekly project and the fix prompt. Each prompt asks an AI tool for a whole application, from the download of the data to the result. On GitHub, every prompt has a copy button in its upper right corner.
 
-No prompt of the course contains patient data, and none should be added. Real patient data never enter a prompt, a cloud notebook or an AI chat.
+The prompts contain no patient data, and no patient data may be added to them. Real patient data are processed only on the computer of the institution; they never go into a prompt, into Google Colab or into an AI tool.
 
 1. [Working with a prompt](#working-with-a-prompt)
-2. [Stop 1: Mini project: A CAD prediction model, ROC curve and AUC](#stop-1-mini-project-a-cad-prediction-model-roc-curve-and-auc)
-3. [Stop 2: Testing a model honestly](#stop-2-testing-a-model-honestly)
-4. [Stop 3: Subgroups, survival and a model to review](#stop-3-subgroups-survival-and-a-model-to-review)
-5. [Prompts for repairing, explaining and reviewing code](#prompts-for-repairing-explaining-and-reviewing-code)
-6. [Prompts of the weekly project](#prompts-of-the-weekly-project)
+2. [Stop 1: The Cleveland data ready for a model](#stop-1-the-cleveland-data-ready-for-a-model)
+3. [Stop 2: The CAD model of the risk outpatient clinic](#stop-2-the-cad-model-of-the-risk-outpatient-clinic)
+4. [Stop 3: Measuring the CAD model](#stop-3-measuring-the-cad-model)
+5. [Stop 4: A decision tree and a random forest](#stop-4-a-decision-tree-and-a-random-forest)
+6. [Stop 5: Mini project: The CAD model of the Cleveland data](#stop-5-mini-project-the-cad-model-of-the-cleveland-data)
+7. [Stop 6: Subgroups of heart failure and their maps](#stop-6-subgroups-of-heart-failure-and-their-maps)
+8. [Stop 7: Kaplan-Meier curves of heart failure](#stop-7-kaplan-meier-curves-of-heart-failure)
+9. [Stop 8: A rare outcome: The event within 12 months](#stop-8-a-rare-outcome-the-event-within-12-months)
+10. [Weekly project: The risk outpatient clinic](#weekly-project-the-risk-outpatient-clinic)
+11. [Fix prompt](#fix-prompt)
 
 ## Working with a prompt
 
 | Step | What to do |
 |---|---|
-| 1. Read | Read the goal of the prompt in the Jupyter notebook. |
-| 2. Prepare the data | Run the start cell of the part once, then the data cell under the prompt. The data cell prepares the table "data" that the prompt describes and shows it. |
-| 3. Copy and send | Copy the prompt and send it to an AI assistant: Gemini in Google Colab, or ChatGPT, Claude, Copilot or Gemini in another browser tab. |
-| 4. Run | Paste the code of the assistant into the cell below the data cell and run it. |
-| 5. Check | Run the check cell. It prints *correct* or *not yet* and the value of the result "answer". |
-| 6. Repair | If the check prints *not yet*, send the repair prompt with the code. If the result is still wrong, run the *Ready code* cell, which gives the correct result. |
-| 7. Explain and log | Ask the assistant to explain the code in plain language, and write the tool, the prompt and what was checked in the AI usage log. |
+| 1. Copy | Copy the prompt and send it to an AI tool: Gemini in Google Colab, or ChatGPT, Claude, Copilot or Gemini in another tab of the browser. |
+| 2. Paste and run | Paste the code of the AI tool into the empty cell below the prompt in the Python notebook and run it. The code downloads its data itself. |
+| 3. Check | Run the check cell. It prints whether the result is right. |
+| 4. Fix | If the code stops with an error or the check cell prints *not yet*, send the fix prompt. If the result is still not right, open and run the *Ready code* cell. |
+| 5. Explain and record | Ask the AI tool to explain the code in plain words, and write the tool, the prompt and what was checked in your AI usage log. |
 
-## Stop 1: Mini project: A CAD prediction model, ROC curve and AUC
+## Stop 1: The Cleveland data ready for a model
 
-*[Lecture page: practice stop 1](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-02/lecture.html#stop-1) · Jupyter notebook: «Stop 1 · Prompt and application», [open in Colab](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-02/NB02_machine_learning_fundamentals.ipynb#scrollTo=stop-1-prompt)*
+[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-02/NB02_machine_learning_fundamentals.ipynb#scrollTo=stop-1-prompt) · [Topic 1 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-02/lecture.html#topic-1)
 
-The Cleveland patients of the UCI Heart Disease data set had an exercise test and a coronary angiography. In this stop a logistic regression is built from eight variables of the history and the exercise test, and its ability to recognise coronary artery disease is checked in patients that the model has not seen.
-
-### Prompt 1.1: The model and its test AUC
-
-**Goal.** Fit a logistic regression on the training set and measure it on the test set with the area under the ROC curve (AUC).
+### Prompt 1.1: The Cleveland data, a regression line and a pipeline
 
 ```text
-Role: You are helping a cardiologist who does not write code. The code will be pasted into a Jupyter
-notebook and run there.
-Context: Among 303 patients who had an exercise test and a coronary angiography at the Cleveland
-Clinic, the cardiologist wants a model that predicts coronary artery disease from eight variables of
-the history and the exercise test, tested on patients that the model has not seen.
-Data: The notebook holds a table named "data". Each row is a patient: "age" gives the age in years,
-and "sex" is 1 for men and 0 for women. The column "chest pain" says "typical angina", "atypical
-angina", "non-anginal pain" or "asymptomatic". "resting blood pressure" gives the resting systolic
-blood pressure in mm Hg, "cholesterol" the serum cholesterol in mg/dL and "highest heart rate" the
-highest heart rate of the exercise test in beats per minute. "exercise angina" is 1 when angina
-occurred during exercise and 0 otherwise, and "ST depression" gives the ST depression during
-exercise compared with rest in mm. "CAD" is 1 when at least one major coronary artery was narrowed
-by more than 50 percent of its diameter at angiography, and 0 otherwise. The column "set" says
-"training" or "test"; the test set holds 76 patients.
-Task: Turn the type of chest pain into three yes/no columns, with typical angina as the reference.
-Use the eight variables other than "CAD" and "set" as the inputs of the model. Standardise them with
-the means and the standard deviations of the training patients only. Fit a logistic regression on
-the training set and compute the area under the ROC curve (AUC) of the probabilities that it gives
-to the test patients.
-Constraints: Use only this table. The code must not read files, download anything from the internet
-or install programs.
-Output: Print the AUC of the test set with three decimals and keep it under the name "answer".
-Test: The test set must hold 76 patients, and the AUC must lie between 0.5 and 1.
+Write an application in Python that runs in a single code cell.
+1. Download the Cleveland data of the UCI Heart Disease collection from
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/uci-heart-disease/processed.cleveland.data
+into the folder uci-heart-disease, unless the file already exists. The file has no header row; its
+14 columns are age, sex, cp, trestbps, chol, fbs, restecg, thalach, exang, oldpeak, slope, ca, thal
+and num, and missing values are written as "?". Add the column disease: 1 when num is above 0,
+otherwise 0.
+2. Print the number of missing values of each column that has any.
+3. Split the patients with train_test_split into a training set of 75 percent and a test set of 25
+percent, stratified by disease, with random_state=2026.
+4. Fit a LinearRegression of the highest heart rate thalach on age to the training set. Print its
+slope and intercept and its R² on the test set. Keep the slope under the name line_slope and the R²
+under the name line_r2.
+5. Compare on the test set the mean absolute error of the line with that of the rule 220 minus age
+and of the equation 208 - 0.7 × age.
+6. Build a pipeline of SimpleImputer with the median, StandardScaler and LinearRegression for
+thalach with the variables age, sex, trestbps, chol, ca, exang and oldpeak. Fit it to the training
+set and keep its R² on the test set under the name pipeline_r2.
+7. Draw the test patients with age on the x axis and thalach on the y axis, together with the line
+and the two rules.
 ```
 
-**Expected result:** "answer" = 0.931
+**Expected result.** line_slope is -0.964 bpm per year, line_r2 is 0.164 and pipeline_r2 is 0.314.
 
-### Prompt 1.2: Sensitivity at the threshold 0.5
+## Stop 2: The CAD model of the risk outpatient clinic
 
-**Goal.** Turn the probabilities of the model into decisions at the threshold 0.5 and find out how many of the patients with disease the model recognises.
+[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-02/NB02_machine_learning_fundamentals.ipynb#scrollTo=stop-2-prompt) · [Topic 2 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-02/lecture.html#topic-2)
+
+### Prompt 2.1: The model of CAD of the risk outpatient clinic
 
 ```text
-Role: You are helping a cardiologist who does not write code. The code will be pasted into a Jupyter
-notebook and run there.
-Context: The cardiologist wants to know which share of the patients with coronary artery disease a
-model recognises when it calls a patient positive at a probability of 0.5 or more.
-Data: The notebook holds a table named "data". Each row is a patient of the test set: The column
-"probability" gives the probability of coronary artery disease that the model gives to the patient,
-and "CAD" the true state, 1 for disease and 0 for none.
-Task: Call a patient positive when the probability is 0.5 or more. Count the true positives (TP),
-the patients with disease who are called positive, and the false negatives (FN), the patients with
-disease who are called negative. The sensitivity is TP / (TP + FN).
-Constraints: Use only this table. The code must not read files, download anything from the internet
-or install programs.
-Output: Print TP, FN and the sensitivity with three decimals, and keep the sensitivity under the
-name "answer".
-Test: TP + FN must equal the number of patients with disease in the table, which is 35.
+Write an application in Python that runs in a single code cell.
+1. Download the registry of a virtual cardiology clinic from
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/registry_2000.csv
+into the folder virtual-clinic, unless the file already exists. It has one row per patient; the
+columns used here are patient_id, age (years), sex (F or M), smoker, diabetes, hypertension and
+family_history (1 yes, 0 no), ldl and hdl (mg/dL) and cad (coronary artery disease at angiography, 1
+yes, 0 no).
+2. Make a table of eight risk factors with these names and this coding: age_per_10y = (age - 60) /
+10, male = 1 for sex M, smoker, diabetes, hypertension, ldl_per_40 = (ldl - 130) / 40, hdl_per_15 =
+(hdl - 50) / 15 and family_history.
+3. Split the patients with train_test_split into a training set of 70 percent and a test set of 30
+percent, stratified by cad, with random_state=2026.
+4. Fit a LogisticRegression without a penalty (C=np.inf, max_iter=1000) to the training set and keep
+it under the name model.
+5. The true effects with which the data were generated are: intercept -1.15, age_per_10y 0.55, male
+0.90, smoker 0.60, diabetes 0.50, hypertension 0.40, ldl_per_40 0.45, hdl_per_15 -0.35,
+family_history 0.40. Print a table with the learned and the true coefficients and their odds ratios,
+and draw them side by side in a horizontal bar chart.
+6. Compute the probability of CAD of patient VC-0246 with the model, keep it under the name p_case,
+and print it together with the probability from the true effects and the value of cad of this
+patient.
 ```
 
-**Expected result:** "answer" = 0.8
+**Expected result.** p_case, the probability of VC-0246 from the model, is 0.779, and the intercept of model is -1.153.
 
-### Prompt 1.3: The odds ratio of the highest heart rate
+## Stop 3: Measuring the CAD model
 
-**Goal.** Read from the model how the odds of coronary artery disease change when the highest heart rate of the exercise test is one standard deviation higher.
+[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-02/NB02_machine_learning_fundamentals.ipynb#scrollTo=stop-3-prompt) · [Topic 3 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-02/lecture.html#topic-3)
+
+### Prompt 3.1: The confusion matrix, the ROC curve and cross-validation
 
 ```text
-Role: You are helping a cardiologist who does not write code. The code will be pasted into a Jupyter
-notebook and run there.
-Context: The cardiologist wants to see, as odds ratios, how the variables of a model of coronary
-artery disease go with the odds of disease, above all the highest heart rate of the exercise test.
-Data: The notebook holds a table named "data". Each row is a variable of a logistic regression that
-was fitted on standardised variables: The column "variable" gives its name, and "coefficient" the
-coefficient of the model, the change in the log odds for an increase of one standard deviation. The
-coefficients of the types of chest pain compare each type with typical angina.
-Task: Turn every coefficient into an odds ratio per standard deviation: e raised to the power of the
-coefficient. Print all odds ratios with the names of their variables.
-Constraints: Use only this table. The code must not read files, download anything from the internet
-or install programs.
-Output: Print the odds ratio of the highest heart rate with two decimals and keep it under the name
-"answer".
-Test: A coefficient of 0 must give an odds ratio of exactly 1, and the odds ratio of the ST
-depression must be above 1.
+Write an application in Python that runs in a single code cell.
+1. Download the registry of a virtual cardiology clinic from
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/registry_2000.csv
+into the folder virtual-clinic, unless the file already exists. It has one row per patient; the
+columns used here are age (years), sex (F or M), smoker, diabetes, hypertension and family_history
+(1 yes, 0 no), ldl and hdl (mg/dL) and cad (coronary artery disease, 1 yes, 0 no).
+2. Make a table of eight risk factors: age_per_10y = (age - 60) / 10, male = 1 for sex M, smoker,
+diabetes, hypertension, ldl_per_40 = (ldl - 130) / 40, hdl_per_15 = (hdl - 50) / 15 and
+family_history. Split the patients with train_test_split into 70 percent for training and 30 percent
+for testing, stratified by cad, with random_state=2026, and fit a LogisticRegression without a
+penalty (C=np.inf, max_iter=1000) to the training set.
+3. On the test set, print the confusion matrix at the threshold 0.5 and the sensitivity,
+specificity, PPV and NPV.
+4. Draw the ROC curve with the point of the threshold 0.5 and the point of the largest Youden index,
+print the AUC and keep it under the name cad_test_auc.
+5. Cross-validate the same model on all patients with StratifiedKFold (5 folds, shuffle=True,
+random_state=2026) and the AUC as the measure. Print the five values, their mean and their standard
+deviation, and keep the mean under the name cad_cv_auc.
 ```
 
-**Expected result:** "answer" = 0.58
+**Expected result.** cad_test_auc is 0.733 and cad_cv_auc is 0.753.
 
-## Stop 2: Testing a model honestly
+## Stop 4: A decision tree and a random forest
 
-*[Lecture page: practice stop 2](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-02/lecture.html#stop-2) · Jupyter notebook: «Stop 2 · Prompt and application», [open in Colab](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-02/NB02_machine_learning_fundamentals.ipynb#scrollTo=stop-2-prompt)*
+[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-02/NB02_machine_learning_fundamentals.ipynb#scrollTo=stop-4-prompt) · [Topic 4 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-02/lecture.html#topic-4)
 
-A single test set of 76 patients gives an uncertain estimate, and some models look better than they are. In this stop the test is repeated with cross-validation and a random forest is tried. Then the work turns to a rare outcome of the virtual clinic: death or a hospitalisation for heart failure within 12 months.
-
-### Prompt 2.1: Five-fold cross-validation
-
-**Goal.** Test the logistic regression of Stop 1 five times, each time on another fifth of the patients, and take the mean AUC.
+### Prompt 4.1: A tree, a forest and logistic regression for CAD
 
 ```text
-Role: You are helping a cardiologist who does not write code. The code will be pasted into a Jupyter
-notebook and run there.
-Context: The cardiologist wants a more reliable estimate of the AUC of a model of coronary artery
-disease than one test set of 76 patients can give, from 303 patients of the Cleveland Clinic.
-Data: The notebook holds a table named "data". Each row is a patient: "age" gives the age in years,
-and "sex" is 1 for men and 0 for women. The column "chest pain" says "typical angina", "atypical
-angina", "non-anginal pain" or "asymptomatic". "resting blood pressure" gives the resting systolic
-blood pressure in mm Hg, "cholesterol" the serum cholesterol in mg/dL and "highest heart rate" the
-highest heart rate of the exercise test in beats per minute. "exercise angina" is 1 when angina
-occurred during exercise and 0 otherwise, and "ST depression" gives the ST depression during
-exercise compared with rest in mm. "CAD" is 1 when at least one major coronary artery was narrowed
-by more than 50 percent of its diameter at angiography, and 0 otherwise. The column "fold" gives the
-fold of the patient, 1 to 5; the share of patients with CAD is about the same in every fold.
-Task: Turn the type of chest pain into three yes/no columns, with typical angina as the reference.
-Use the eight variables other than "CAD" and "fold" as the inputs. For each fold in turn, use this
-fold as the test set and the other four folds as the training set: Standardise the variables with
-the training patients, fit a logistic regression and compute the AUC on the test fold. Print the
-five AUC values and their mean.
-Constraints: Use only this table. The code must not read files, download anything from the internet
-or install programs.
-Output: Print the mean AUC of the five folds with three decimals and keep it under the name
-"answer".
-Test: Five values must be printed, each between 0.5 and 1.
+Write an application in Python that runs in a single code cell.
+1. Download the registry of a virtual cardiology clinic from
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/registry_2000.csv
+into the folder virtual-clinic, unless the file already exists. It has one row per patient; the
+columns used here are age (years), sex (F or M), smoker, diabetes, hypertension and family_history
+(1 yes, 0 no), ldl and hdl (mg/dL) and cad (coronary artery disease, 1 yes, 0 no).
+2. Make a table X with the columns age, male (1 for sex M), smoker, diabetes, hypertension, ldl, hdl
+and family_history, and take cad as the outcome. Split the patients with train_test_split into 70
+percent for training and 30 percent for testing, stratified by cad, with random_state=2026.
+3. Fit a DecisionTreeClassifier with max_depth=3 and random_state=2026, draw it with plot_tree and
+keep its test AUC under the name tree_test_auc.
+4. Print the training and the test AUC of trees with the depths 1, 2, 3, 4, 5, 6, 8, 10 and without
+a limit.
+5. Fit a RandomForestClassifier with 300 trees, min_samples_leaf=20 and random_state=2026, keep its
+test AUC under the name forest_test_auc and draw its permutation importance on the test set with the
+AUC as the measure.
+6. Compare three models in one table: a pipeline of StandardScaler and LogisticRegression without a
+penalty (C=np.inf, max_iter=1000), the tree and the forest. For each, give the test AUC, the
+sensitivity and the specificity at the threshold 0.5 and the mean and the standard deviation of the
+AUC in five-fold cross-validation on all patients (StratifiedKFold, shuffle=True,
+random_state=2026).
 ```
 
-**Expected result:** "answer" = 0.871
+**Expected result.** tree_test_auc is 0.695 and forest_test_auc is 0.720.
 
-### Prompt 2.2: A random forest
+## Stop 5: Mini project: The CAD model of the Cleveland data
 
-**Goal.** Train a more flexible model on the same patients and compare its test AUC with the logistic regression.
+[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-02/NB02_machine_learning_fundamentals.ipynb#scrollTo=stop-5-prompt) · [Topic 5 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-02/lecture.html#topic-5)
+
+### Prompt 5.1: A CAD prediction model with the Cleveland data, ROC curve and AUC analysis
 
 ```text
-Role: You are helping a cardiologist who does not write code. The code will be pasted into a Jupyter
-notebook and run there.
-Context: For 303 patients of the Cleveland Clinic, the cardiologist wants to know whether a random
-forest, a more flexible model, predicts coronary artery disease better than a logistic regression.
-Data: The notebook holds a table named "data". Each row is a patient: "age" gives the age in years,
-and "sex" is 1 for men and 0 for women. The column "chest pain" says "typical angina", "atypical
-angina", "non-anginal pain" or "asymptomatic". "resting blood pressure" gives the resting systolic
-blood pressure in mm Hg, "cholesterol" the serum cholesterol in mg/dL and "highest heart rate" the
-highest heart rate of the exercise test in beats per minute. "exercise angina" is 1 when angina
-occurred during exercise and 0 otherwise, and "ST depression" gives the ST depression during
-exercise compared with rest in mm. "CAD" is 1 when at least one major coronary artery was narrowed
-by more than 50 percent of its diameter at angiography, and 0 otherwise. The column "set" says
-"training" or "test"; the test set holds 76 patients.
-Task: Turn the type of chest pain into three yes/no columns, with typical angina as the reference.
-Use the eight variables other than "CAD" and "set" as the inputs. Train a random forest on the
-training set. Make the random choices the same in every run by using the number 2026 as the starting
-value. Compute the AUC of the probabilities that the forest gives to the test patients.
-Constraints: Use only this table. The code must not read files, download anything from the internet
-or install programs.
-Output: Print the test AUC of the forest with three decimals and keep it under the name "answer".
-Test: The AUC must lie between 0.5 and 1. For comparison, also compute the test AUC of a logistic
-regression on the same sets and print the two values side by side.
+Write an application in Python that runs in a single code cell.
+1. Download the Cleveland data of the UCI Heart Disease collection from
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/uci-heart-disease/processed.cleveland.data
+into the folder uci-heart-disease, unless the file already exists. The file has no header row; its
+14 columns are age, sex, cp, trestbps, chol, fbs, restecg, thalach, exang, oldpeak, slope, ca, thal
+and num, and missing values are written as "?". The outcome disease is 1 when num is above 0,
+otherwise 0.
+2. Make the table of the model with the variables age, sex, trestbps, chol, thalach, exang and
+oldpeak and the chest pain cp as dummy variables with pd.get_dummies(drop_first=True). Split the
+patients with train_test_split into 75 percent for training and 25 percent for testing, stratified
+by disease, with random_state=2026.
+3. Fit a pipeline of StandardScaler and LogisticRegression(max_iter=1000) to the training set. On
+the test set, compute the AUC and keep it under the name mini_test_auc; print the confusion matrix
+at the threshold 0.5 with the sensitivity, specificity, PPV and NPV.
+4. Draw the ROC curve with the points of the threshold 0.5 and of the largest Youden index, and save
+it as cleveland_roc.png.
+5. Print and draw the odds ratios per standard deviation of the variables, sorted from the largest
+to the smallest.
+6. Cross-validate the pipeline on all patients with StratifiedKFold (5 folds, shuffle=True,
+random_state=2026) and the AUC as the measure; keep the mean under the name mini_cv_auc. Compare in
+a table the test AUC and the cross-validated AUC of the pipeline, of a DecisionTreeClassifier with
+max_depth=3 and of a RandomForestClassifier with 300 trees, both with random_state=2026.
 ```
 
-**Expected result:** "answer" = 0.911
+**Expected result.** mini_test_auc is 0.931 and mini_cv_auc is 0.871.
 
-### Prompt 2.3: A rare outcome
+## Stop 6: Subgroups of heart failure and their maps
 
-**Goal.** Train a model of an event within 12 months, which only about 3 of 100 patients have, and see how class weights change what the model finds.
+[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-02/NB02_machine_learning_fundamentals.ipynb#scrollTo=stop-6-prompt) · [Topic 7 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-02/lecture.html#topic-7)
+
+### Prompt 6.1: Subgroups of heart failure with k-means, PCA, t-SNE and UMAP
 
 ```text
-Role: You are helping a cardiologist who does not write code. The code will be pasted into a Jupyter
-notebook and run there.
-Context: Among the 2000 patients of the virtual clinic, the cardiologist wants a model that predicts
-a rare event: death or a hospitalisation for heart failure within the first 12 months.
-Data: The notebook holds a table named "data". Each row is a patient: "age" (years), "eGFR"
-(estimated glomerular filtration rate, mL/min/1.73 m²), "LVEF" (left ventricular ejection fraction,
-%), "NT-proBNP" (pg/mL), "AF" (atrial fibrillation, 1 for yes) and "diabetes" (1 for yes). "event"
-is 1 for death or a hospitalisation for heart failure within the first 12 months, and 0 otherwise.
-The column "set" says "training" or "test"; the test set holds 600 patients.
-Task: Use the natural logarithm of NT-proBNP in place of NT-proBNP. Standardise the six variables
-with the training patients and fit a logistic regression on the training set. Balance the classes in
-training: The few patients with an event must carry as much weight in total as all the patients
-without one. Call a test patient positive when the probability is 0.5 or more, and compute the
-sensitivity, TP / (TP + FN).
-Constraints: Use only this table. The code must not read files, download anything from the internet
-or install programs.
-Output: Print the sensitivity with three decimals and keep it under the name "answer".
-Test: The test set must hold 600 patients, 20 of them with an event. The same model trained without
-balancing the classes must find none of these events at the threshold 0.5.
+Write an application in Python that runs in a single code cell.
+1. Download the registry of a virtual cardiology clinic from
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/registry_2000.csv
+into the folder virtual-clinic, unless the file already exists. Keep the patients whose
+main_diagnosis is HFrEF or HFpEF in a table named hf.
+2. Standardise with StandardScaler the nine variables age (years), bmi (kg/m²), egfr (mL/min/1.73
+m²), lvef (%), ntprobnp (pg/mL, use its natural logarithm), lavi (mL/m²), e_e_prime, lv_mass_index
+(g/m²) and tapse_mm (mm).
+3. Fit KMeans with n_init=10 and random_state=2026 for k from 2 to 6; print a table with the WCSS
+and the mean silhouette and plot both against k.
+4. Fit KMeans with k=3 and store the cluster of every patient in the column cluster of hf. Name the
+clusters from their means: the cluster with the lowest mean lvef is "low ejection fraction", the
+older of the other two "older, cardiorenal" and the younger "younger, metabolic"; store the names in
+the column cluster_name. Keep the numbers of patients of the three clusters, sorted from the
+smallest, in a list named cluster_sizes.
+5. Print for each cluster the number of patients, the number with HFpEF, the means of age, bmi,
+egfr, lvef and lavi, the share of patients with af in percent and the median of ntprobnp.
+6. Draw the patients on three maps side by side, coloured by cluster_name: PCA with two components,
+TSNE with perplexity=30, init="pca" and random_state=2026, and UMAP of umap-learn with
+n_neighbors=15, min_dist=0.1 and random_state=2026. Give each map its silhouette in the title.
 ```
 
-**Expected result:** "answer" = 0.65
+**Expected result.** cluster_sizes is [104, 127, 176].
 
-## Stop 3: Subgroups, survival and a model to review
+## Stop 7: Kaplan-Meier curves of heart failure
 
-*[Lecture page: practice stop 3](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-02/lecture.html#stop-3) · Jupyter notebook: «Stop 3 · Prompt and application», [open in Colab](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-02/NB02_machine_learning_fundamentals.ipynb#scrollTo=stop-3-prompt)*
+[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-02/NB02_machine_learning_fundamentals.ipynb#scrollTo=stop-7-prompt) · [Topic 8 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-02/lecture.html#topic-8)
 
-Patients with heart failure differ in more than their ejection fraction. In this stop subgroups are searched for without telling the method the answer, and survival over the follow-up is estimated. Then a model for which an AI assistant reported a perfect result is reviewed.
-
-### Prompt 3.1: Three clusters
-
-**Goal.** Let k-means find three groups among the patients with heart failure, then compare them with the hidden phenogroups.
+### Prompt 7.1: Kaplan-Meier curves of HFrEF and HFpEF
 
 ```text
-Role: You are helping a cardiologist who does not write code. The code will be pasted into a Jupyter
-notebook and run there.
-Context: Among the 407 patients with heart failure of the virtual clinic, the cardiologist wants to
-find subgroups without telling the method any answer, and then to see how well they match the
-phenogroups with which the clinic was built.
-Data: The notebook holds a table named "data". Each row is a patient with heart failure: "age"
-(years), "BMI" (body mass index, kg/m²), "eGFR" (estimated glomerular filtration rate, mL/min/1.73
-m²), "LVEF" (left ventricular ejection fraction, %), "NT-proBNP" (pg/mL), "LAVI" (left atrial volume
-index, mL/m²), "E/e'" (a ratio), "LV mass index" (left ventricular mass index, g/m²) and "TAPSE"
-(tricuspid annular plane systolic excursion, mm). The column "phenogroup" holds the hidden group
-with which the clinic generated the patient: "HFrEF", "HFpEF-metabolic" or "HFpEF-cardiorenal".
-Task: Use the natural logarithm of NT-proBNP in place of NT-proBNP and standardise the nine
-variables; do not use "phenogroup" for the clustering. Divide the patients into three clusters with
-k-means. Run the method ten times from different random starting points and keep the best solution;
-use the number 2026 as the starting value of the random choices. Then compare the clusters with the
-phenogroups by the adjusted Rand index.
-Constraints: Use only this table. The code must not read files, download anything from the internet
-or install programs.
-Output: Print the number of patients in each cluster and the adjusted Rand index with three
-decimals, and keep the index under the name "answer".
-Test: The three clusters must hold the 407 patients together. An index of 1 means perfect agreement,
-and 0 agreement by chance.
+Write an application in Python that runs in a single code cell.
+1. Download the files registry_2000.csv and followup.csv of a virtual cardiology clinic from
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/
+into the folder virtual-clinic, skipping files that already exist. Join them by the column
+patient_id. The follow-up has the columns followup_months (months), event (1 for death or
+hospitalisation for heart failure, 0 for a censored patient) and event_type.
+2. Keep the patients whose main_diagnosis is HFrEF or HFpEF.
+3. With KaplanMeierFitter of the library lifelines, draw the Kaplan-Meier curves of HFrEF and HFpEF
+in one figure with their confidence bands, and print the estimates at 12, 24 and 36 months. Keep the
+estimates at 24 months under the names km24_hfref and km24_hfpef.
+4. Compare the two groups with logrank_test of lifelines, print the statistic and the p value and
+keep the p value under the name logrank_p.
 ```
 
-**Expected result:** "answer" = 0.706
+**Expected result.** km24_hfref is 0.733, km24_hfpef is 0.788 and logrank_p is 0.19.
 
-### Prompt 3.2: Kaplan-Meier at 24 months
+## Stop 8: A rare outcome: The event within 12 months
 
-**Goal.** Estimate which share of the patients with HFrEF are alive and free of a hospitalisation for heart failure two years after the start of follow-up.
+[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-02/NB02_machine_learning_fundamentals.ipynb#scrollTo=stop-8-prompt) · [Topic 9 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-02/lecture.html#topic-9)
+
+### Prompt 8.1: A rare event, class weights and SMOTE
 
 ```text
-Role: You are helping a cardiologist who does not write code. The code will be pasted into a Jupyter
-notebook and run there.
-Context: The cardiologist wants to estimate which share of the patients with HFrEF of the virtual
-clinic are alive and free of a hospitalisation for heart failure 24 months after the start of
-follow-up.
-Data: The notebook holds a table named "data". Each row is a patient with heart failure: The column
-"main diagnosis" says "HFrEF" or "HFpEF". "follow-up" gives the time from the start of follow-up to
-the first event or to the end of follow-up in months. "event" is 1 for death or a hospitalisation
-for heart failure, and 0 for a patient who left follow-up without an event (censored).
-Task: For the patients whose main diagnosis is HFrEF, compute the Kaplan-Meier estimate of
-event-free survival step by step. Start at 1. At every time at which at least one event occurs,
-multiply the estimate by 1 − d/n, where d is the number of events at that time and n is the number
-of patients still followed at that time, those whose follow-up is at least that long. The estimate
-at 24 months is the value after the last event time of 24 months or less.
-Constraints: Use only this table. The code must not read files, download anything from the internet
-or install programs.
-Output: Print the estimate at 24 months with three decimals and keep it under the name "answer".
-Test: The same calculation for the patients with HFpEF must give a higher value at 24 months.
+Write an application in Python that runs in a single code cell.
+1. Download the files registry_2000.csv and followup.csv of a virtual cardiology clinic from
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/
+into the folder virtual-clinic, skipping files that already exist, and join them by the column
+patient_id. The follow-up has the columns followup_months (months) and event (1 for death or
+hospitalisation for heart failure, 0 for a censored patient).
+2. Define the outcome event_12m: 1 when event is 1 and followup_months is at most 12, otherwise 0.
+Print how many patients have this outcome.
+3. Use the six variables age, egfr, lvef, ntprobnp (its natural logarithm), af and diabetes. Split
+the patients with train_test_split into 70 percent for training and 30 percent for testing,
+stratified by event_12m, with random_state=2026.
+4. Compare three models fitted to the training set: a pipeline of StandardScaler and
+LogisticRegression(max_iter=1000); the same with class_weight="balanced"; and a pipeline of
+imbalanced-learn with StandardScaler, SMOTE(k_neighbors=5, random_state=2026) and
+LogisticRegression(max_iter=1000). On the test set, give for each the AUC, the average precision,
+the accuracy, the sensitivity and the PPV at the threshold 0.5 and the mean predicted risk, and
+print the observed rate of the outcome.
+5. Keep the sensitivity of the model with SMOTE under the name smote_sensitivity and its mean
+predicted risk under the name smote_mean_risk.
+6. Draw the precision-recall curves of the three models with the prevalence as a dashed line.
 ```
 
-**Expected result:** "answer" = 0.733
+**Expected result.** smote_sensitivity is 0.65 and smote_mean_risk is 0.267.
 
-### Prompt 3.3: Reviewing the model of an assistant
+## Weekly project: The risk outpatient clinic
 
-**Goal.** An assistant reported an AUC of 1.000 for the event within 12 months. Its model used the length of follow-up and was measured on the patients on which it was trained. Find out what an honest evaluation of the same kind of model gives.
+[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-02/NB02_machine_learning_fundamentals.ipynb#scrollTo=project)
 
 ```text
-Role: You are helping a cardiologist who does not write code. The code will be pasted into a Jupyter
-notebook and run there.
-Context: For the 2000 patients of the virtual clinic, the cardiologist wants an honest estimate of
-how well a random forest predicts death or a hospitalisation for heart failure within 12 months,
-after an assistant reported a perfect result.
-Data: The notebook holds a table named "data". Each row is a patient of the virtual clinic: "age"
-(years), "eGFR" (estimated glomerular filtration rate, mL/min/1.73 m²), "LVEF" (left ventricular
-ejection fraction, %), "NT-proBNP" (pg/mL), "AF" (atrial fibrillation, 1 for yes), "diabetes" (1 for
-yes), "BMI" (body mass index, kg/m²) and "systolic blood pressure" (mm Hg). "follow-up" is the
-length of follow-up in months, which is known only after the follow-up. "event" is 1 for death or a
-hospitalisation for heart failure within the first 12 months, and 0 otherwise. "fold" gives the fold
-of the patient, 1 to 5; the share of events is about the same in every fold.
-Task: Leave "follow-up" out of the inputs, because it is not known at the time of the decision.
-Predict "event" from the other eight variables with a random forest. Make the random choices the
-same in every run by using the number 2026 as the starting value. Measure the model with a five-fold
-cross-validation: Use each fold once as the test set and the other four folds as the training set,
-and take the mean AUC of the five folds.
-Constraints: Use only this table. The code must not read files, download anything from the internet
-or install programs.
-Output: Print the mean AUC with three decimals and keep it under the name "answer".
-Test: The cross-validated AUC must be clearly below 1.000. Also print the AUC of the same forest
-when it is trained and measured on all patients; this value must be clearly higher.
+Write an application in Python that runs in a single code cell.
+1. Download the files registry_2000.csv, followup.csv and phenogroups.csv of a virtual cardiology
+clinic from
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/
+into the folder virtual-clinic, skipping files that already exist. Join the registry and the
+follow-up by patient_id; the follow-up has followup_months (months) and event (1 for death or
+hospitalisation for heart failure, 0 for a censored patient). Keep the patients whose main_diagnosis
+is HFrEF or HFpEF in a table named hf.
+2. Standardise with StandardScaler the nine variables age, bmi, egfr, lvef, ntprobnp (its natural
+logarithm), lavi, e_e_prime, lv_mass_index and tapse_mm. Fit KMeans with n_init=10 and
+random_state=2026 for k from 2 to 6 and print the WCSS and the mean silhouette of each k.
+3. Fit KMeans with k=3. Name the clusters from their means in the column cluster_name of hf: the
+cluster with the lowest mean lvef is "low ejection fraction", the older of the other two "older,
+cardiorenal" and the younger "younger, metabolic".
+4. With KaplanMeierFitter of lifelines, estimate the curve of each cluster. Print a table with, for
+each cluster, the number of patients, the number with HFpEF, the means of age, lvef, egfr and lavi,
+the share of patients with af in percent, the number of events and the estimates at 12 and 24
+months. Compare the three clusters with multivariate_logrank_test and HFrEF with HFpEF with
+logrank_test.
+5. Join phenogroups.csv (columns patient_id and phenogroup) to hf, print the cross table of
+cluster_name and phenogroup and the adjusted Rand index, and draw the Kaplan-Meier curves of the
+clusters next to the cross table.
+6. Make a small interface with ipywidgets: a Dropdown with the 407 patients, starting with VC-0303,
+an HTML widget with the age, sex, diagnosis, lvef, egfr, ntprobnp, lavi, e_e_prime, af and diabetes
+of the chosen patient, its cluster and the estimates of its cluster at 12 and 24 months, and an
+Image widget with the Kaplan-Meier curves of the three clusters, in which the cluster of the patient
+is drawn thick with its confidence band.
+7. Keep the name of the cluster of VC-0303 under the name case_cluster_name.
 ```
 
-**Expected result:** "answer" = 0.849
+**Expected result.** The table hf holds the 407 patients with heart failure, case_cluster_name is the older, cardiorenal cluster, and the screen of the heart failure service appears below the cell.
 
-## Prompts for repairing, explaining and reviewing code
+## Fix prompt
 
-These prompts work with the code of any step. The parts in square brackets are replaced before the prompt is sent.
-
-### Repair code that runs but does not pass the check
+If the code of a prompt stops with an error, or if the check cell prints *not yet*, send the text below to the AI tool. Replace the square brackets with the whole error message, or with the text of the check cell.
 
 ```text
-The code below was written for this task: [paste the Task line of the prompt]. It runs, but the
-check of the course prints "not yet". Find the error, explain it in two sentences and return the
-corrected code. The result must still be kept under the name "answer".
-
-[paste the code here]
-```
-
-### Understand an error message
-
-```text
-Running the code below in a Jupyter notebook gives the error message that follows. Explain the cause
-in plain language and return the corrected code.
-
-[paste the code here]
-
-[paste the error message here]
-```
-
-### Explain the code
-
-```text
-Explain the code below line by line for a physician who does not write code. Then name two ways in
-which it could give a wrong result without an error message.
-
-[paste the code here]
-```
-
-### Ask for a model review
-
-```text
-Review the code below, which builds and evaluates a prediction model. Check four points. Does the
-model use a variable that would not be known at the time of the decision? Does any step learn from
-all patients before the split? On which patients is the performance measured? Is the outcome rare?
-Answer with a short list, then return the corrected code.
-
-[paste the code here]
-```
-
-## Prompts of the weekly project
-
-The [weekly project](README.md#weekly-project) can be built with four prompts, one for each step. The section *Weekly project* at the end of the Jupyter notebook prepares the table of each prompt and opens on its own. The project has no check and no ready code, because its results go into the report. The test of a step must hold before the next prompt is sent, and the report lists all four prompts in the AI usage log.
-
-### Project step 1: Choose the number of phenogroups
-
-```text
-Role: You are helping a cardiologist who does not write code. The code will be pasted into a Jupyter
-notebook and run there.
-Context: Among the 407 patients with heart failure of the virtual clinic, the cardiologist wants to
-find phenogroups and to choose their number.
-Data: The notebook holds a table named "data". Each row is a patient with heart failure: "age"
-(years), "BMI" (body mass index, kg/m²), "eGFR" (estimated glomerular filtration rate, mL/min/1.73
-m²), "LVEF" (left ventricular ejection fraction, %), "NT-proBNP" (pg/mL), "LAVI" (left atrial volume
-index, mL/m²), "E/e'" (a ratio), "LV mass index" (left ventricular mass index, g/m²) and "TAPSE"
-(tricuspid annular plane systolic excursion, mm).
-Task: Use the natural logarithm of NT-proBNP and standardise the nine variables. For each number of
-clusters from 2 to 6, divide the patients with k-means; run the method ten times from different
-random starting points, keep the best solution and use the number 2026 as the starting value. For
-each number of clusters, compute the within-cluster sum of squares (WCSS) and the mean silhouette.
-Choose the number of clusters and give the clinical reason for the choice in one or two sentences.
-Constraints: Use only this table. The code must not read files, download anything from the internet
-or install programs.
-Output: Print a table of the number of clusters, the WCSS and the silhouette, and keep the chosen
-number of clusters, a whole number, under the name "answer".
-Test: The WCSS must fall as the number of clusters rises, and every silhouette must lie between −1
-and 1.
-```
-
-### Project step 2: Describe and name the phenogroups
-
-```text
-Role: You are helping a cardiologist who does not write code. The code will be pasted into a Jupyter
-notebook and run there.
-Context: The cardiologist wants to describe the phenogroups of the patients with heart failure and
-to give each a short clinical name.
-Data: The notebook holds a table named "data". Each row is a patient with heart failure: "cluster"
-gives the phenogroup found with the number of clusters chosen in project step 1. The other columns
-hold "age" (years), "BMI" (kg/m²), "eGFR" (mL/min/1.73 m²), "LVEF" (%), "NT-proBNP" (pg/mL), "LAVI"
-(mL/m²), "E/e'", "LV mass index" (g/m²), "TAPSE" (mm), "female" (1 for women), "diabetes" and "AF"
-(1 for yes) and "main diagnosis" ("HFrEF" or "HFpEF").
-Task: Build a table with one column per cluster: the number of patients; the mean of age, BMI, eGFR,
-LVEF, LAVI, E/e', LV mass index and TAPSE; the median of NT-proBNP; and the percentage of women, of
-diabetes, of AF and of HFrEF. Then propose a short clinical name for each cluster.
-Constraints: Use only this table. The code must not read files, download anything from the internet
-or install programs.
-Output: Print the table and the names, and keep the table under the name "answer".
-Test: The numbers of patients in the table must add up to 407.
-```
-
-### Project step 3: Prognosis by phenogroup
-
-```text
-Role: You are helping a cardiologist who does not write code. The code will be pasted into a Jupyter
-notebook and run there.
-Context: The cardiologist wants to compare the prognosis of the phenogroups with that of the two
-classical groups, HFrEF and HFpEF.
-Data: The notebook holds a table named "data". Each row is a patient with heart failure: "cluster"
-gives the phenogroup of project step 1, and "main diagnosis" says "HFrEF" or "HFpEF". "follow-up"
-gives the time to the first event or to the end of follow-up in months, and "event" is 1 for death
-or a hospitalisation for heart failure and 0 for a patient who left follow-up without an event
-(censored).
-Task: Draw the Kaplan-Meier curves of event-free survival of the clusters in one panel, and of HFrEF
-and HFpEF in a second panel. Compute the survival at 24 months of every group, and compare the
-groups of each panel with a log-rank test.
-Constraints: Use only this table. The code must not read files, download anything from the internet
-or install programs.
-Output: Show the figure, the table of the survival at 24 months and the p values of the two log-rank
-tests, and keep the p value of the clusters under the name "answer".
-Test: Every curve must start at 1 and never rise.
-```
-
-### Project step 4: Compare with the hidden truth
-
-```text
-Role: You are helping a cardiologist who does not write code. The code will be pasted into a Jupyter
-notebook and run there.
-Context: The virtual clinic hid a phenogroup in every patient with heart failure. The cardiologist
-wants to know how well the clusters found in project step 1 recover them.
-Data: The notebook holds a table named "data". Each row is a patient with heart failure: "cluster"
-gives the cluster of project step 1, and "phenogroup" the hidden phenogroup, "HFrEF",
-"HFpEF-metabolic" or "HFpEF-cardiorenal".
-Task: Cross-tabulate the clusters with the phenogroups and compute the adjusted Rand index. Then
-write three sentences on what the clustering found that the ejection fraction alone misses.
-Constraints: Use only this table. The code must not read files, download anything from the internet
-or install programs.
-Output: Print the cross-table, the index with three decimals and the three sentences, and keep the
-index under the name "answer".
-Test: The index must lie between −1 and 1; with three clusters it should be clearly above 0.5.
+The code you wrote did not give the expected result: [error message or text of the check cell].
+Explain the cause of the problem in two sentences and write the whole code again, corrected.
 ```
 
 ---

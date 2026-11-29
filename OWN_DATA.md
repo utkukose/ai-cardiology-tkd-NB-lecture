@@ -35,8 +35,8 @@ A key that links the study numbers to the patients, if one is needed at all, sta
 
 | Data | Question | Methods of the course | Week |
 |---|---|---|---|
-| Table | Does a patient have a condition, or will an event occur? | Logistic regression, decision trees and random forests, cross-validation | 2 |
-| Table | How long until an event? | Kaplan-Meier curves, the log-rank test and Cox regression | 2 |
+| Table | Does a patient have a condition, or will an event occur? | Logistic regression, decision trees and random forests, cross-validation, class weights and SMOTE for a rare outcome | 2 |
+| Table | How long until an event? | Kaplan-Meier curves and the log-rank test | 2 |
 | Table | Are there subgroups among the patients? | k-means on standardised variables | 2 |
 | ECG signal | Intervals, heart rate and its variability | Signal processing, R-peak detection | 1 |
 | ECG signal | Rhythm and diagnosis, ST deviation | One-dimensional convolutional and recurrent networks, labels with several classes at once | 5 |

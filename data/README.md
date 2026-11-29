@@ -7,7 +7,7 @@ This folder holds the public data files used by the Python notebooks, so that th
 | `uci-heart-disease/` | Cleveland data of the UCI Heart Disease data set | CC BY 4.0 |
 | `physionet/mitdb/` | Record 100 of the MIT-BIH Arrhythmia Database | ODC-By 1.0 |
 | `physionet/ptbdb/patient001/` | Record s0010_re of the PTB Diagnostic ECG Database | ODC-By 1.0 |
-| `virtual-clinic/` | The patient registry of the virtual clinic (500 synthetic patients) and the 12-lead ECGs of the 24 patients of the day list of Week 1, with a data dictionary in its README | CC BY 4.0 |
+| `virtual-clinic/` | The patient registry of the virtual clinic (500 synthetic patients) and the 12-lead ECGs of the 24 patients of the day list of Week 1; the registry of 2,000 patients, its follow-up and the phenogroups of heart failure of Week 2. Its README is the data dictionary | CC BY 4.0 |
 | `acdc/acdc_files.csv` | The file list of the ACDC data set: every file of its 150 examinations with its number in the database of the Human Heart Project. The Python notebook of Week 3 downloads the files with this list; the images themselves are not stored here. | CC BY-NC-SA 4.0, as the data set |
 | `downloads/` | The three data sets above as zip files, each with its citation and license, for the source *computer* of the data cells: Download a zip file, extract it and put its files next to the Python notebook | as above |
 

@@ -8,6 +8,10 @@ matplotlib>=3.7
 seaborn>=0.13
 scikit-learn>=1.3
 ipywidgets>=8.0
+# Week 2: survival analysis, SMOTE and UMAP maps
+lifelines>=0.27
+imbalanced-learn>=0.12
+umap-learn>=0.5
 wfdb>=4.1
 neurokit2>=0.2
 # Week 3 and later: deep learning; Week 4 and later: torchvision and scikit-image

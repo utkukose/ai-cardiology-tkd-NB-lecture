@@ -1513,6 +1513,28 @@
     ]
   },
   {
+    "key": "davidsonpilon2019",
+    "type": "article",
+    "authors": [
+      {
+        "family": "Davidson-Pilon",
+        "given": "C."
+      }
+    ],
+    "year": "2019",
+    "title": "lifelines: Survival analysis in Python",
+    "container": "Journal of Open Source Software",
+    "volume": "4",
+    "issue": "40",
+    "pages": "1317",
+    "doi": "10.21105/joss.01317",
+    "url": "https://doi.org/10.21105/joss.01317",
+    "apa": "Davidson-Pilon, C. (2019). lifelines: Survival analysis in Python. *Journal of Open Source Software, 4*(40), 1317. https://doi.org/10.21105/joss.01317",
+    "used_in": [
+      "Week 2: lecture page and Jupyter notebook"
+    ]
+  },
+  {
     "key": "deng2009",
     "type": "proceedings",
     "authors": [
@@ -1966,27 +1988,6 @@
     ]
   },
   {
-    "key": "esc2026summit",
-    "type": "web",
-    "authors": [
-      {
-        "literal": "European Society of Cardiology"
-      }
-    ],
-    "year": "2026",
-    "title": "ESC Digital & AI Summit 2026: Where human insight and intelligent technology shape the future of cardiovascular care (press release, 3 November 2026)",
-    "container": "ESC press releases",
-    "volume": "",
-    "issue": "",
-    "pages": "",
-    "doi": "",
-    "url": "https://www.escardio.org/news/press/press-releases/esc-digital--ai-summit-2026-where-human-insight-and-intelligent-technology-shape-the-future-of-cardiovascular-care/",
-    "apa": "European Society of Cardiology. (2026). ESC Digital & AI Summit 2026: Where human insight and intelligent technology shape the future of cardiovascular care (press release, 3 November 2026). In *ESC press releases*. European Society of Cardiology. https://www.escardio.org/news/press/press-releases/esc-digital--ai-summit-2026-where-human-insight-and-intelligent-technology-shape-the-future-of-cardiovascular-care/",
-    "used_in": [
-      "Week 11: lecture page and Jupyter notebook"
-    ]
-  },
-  {
     "key": "esc2026digital",
     "type": "web",
     "authors": [
@@ -2003,6 +2004,27 @@
     "doi": "",
     "url": "https://www.escardio.org/topics/digital-health-ai/",
     "apa": "European Society of Cardiology. (2026). Digital health & AI: Essential resources in digital health and artificial intelligence. In *ESC topics*. European Society of Cardiology. https://www.escardio.org/topics/digital-health-ai/",
+    "used_in": [
+      "Week 11: lecture page and Jupyter notebook"
+    ]
+  },
+  {
+    "key": "esc2026summit",
+    "type": "web",
+    "authors": [
+      {
+        "literal": "European Society of Cardiology"
+      }
+    ],
+    "year": "2026",
+    "title": "ESC Digital & AI Summit 2026: Where human insight and intelligent technology shape the future of cardiovascular care (press release, 3 November 2026)",
+    "container": "ESC press releases",
+    "volume": "",
+    "issue": "",
+    "pages": "",
+    "doi": "",
+    "url": "https://www.escardio.org/news/press/press-releases/esc-digital--ai-summit-2026-where-human-insight-and-intelligent-technology-shape-the-future-of-cardiovascular-care/",
+    "apa": "European Society of Cardiology. (2026). ESC Digital & AI Summit 2026: Where human insight and intelligent technology shape the future of cardiovascular care (press release, 3 November 2026). In *ESC press releases*. European Society of Cardiology. https://www.escardio.org/news/press/press-releases/esc-digital--ai-summit-2026-where-human-insight-and-intelligent-technology-shape-the-future-of-cardiovascular-care/",
     "used_in": [
       "Week 11: lecture page and Jupyter notebook"
     ]
@@ -4168,6 +4190,36 @@
     "apa": "Lee, J., Yoon, W., Kim, S., Kim, D., Kim, S., So, C. H., & Kang, J. (2020). BioBERT: A pre-trained biomedical language representation model for biomedical text mining. *Bioinformatics, 36*(4), 1234–1240. https://doi.org/10.1093/bioinformatics/btz682",
     "used_in": [
       "Week 5: lecture page and Jupyter notebook"
+    ]
+  },
+  {
+    "key": "lemaitre2017",
+    "type": "article",
+    "authors": [
+      {
+        "family": "Lemaître",
+        "given": "G."
+      },
+      {
+        "family": "Nogueira",
+        "given": "F."
+      },
+      {
+        "family": "Aridas",
+        "given": "C. K."
+      }
+    ],
+    "year": "2017",
+    "title": "Imbalanced-learn: A Python toolbox to tackle the curse of imbalanced datasets in machine learning",
+    "container": "Journal of Machine Learning Research",
+    "volume": "18",
+    "issue": "17",
+    "pages": "1–5",
+    "doi": "",
+    "url": "https://jmlr.org/papers/v18/16-365.html",
+    "apa": "Lemaître, G., Nogueira, F., & Aridas, C. K. (2017). Imbalanced-learn: A Python toolbox to tackle the curse of imbalanced datasets in machine learning. *Journal of Machine Learning Research, 18*(17), 1–5. https://jmlr.org/papers/v18/16-365.html",
+    "used_in": [
+      "Week 2: lecture page and Jupyter notebook"
     ]
   },
   {

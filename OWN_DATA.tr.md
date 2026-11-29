@@ -35,9 +35,9 @@ Bu rehber yol göstermek amacıyla hazırlanmıştır ve hukuki görüş niteli�
 
 | Veri | Soru | Eğitimin yöntemleri | Hafta |
 |---|---|---|---|
-| Tablo | Hastada bir durum var mı ya da bir olay gelişecek mi? | Lojistik regresyon, karar ağaçları ve rastgele ormanlar, çapraz doğrulama | 2 |
-| Tablo | Olaya kadar ne kadar zaman geçer? | Kaplan-Meier eğrileri, log-rank testi ve Cox regresyonu | 2 |
-| Tablo | Hastalar arasında alt gruplar var mı? | Standartlaştırılmış değişkenlerle k-ortalamalar | 2 |
+| Tablo | Hastada bir durum var mı ya da bir olay gelişecek mi? | Lojistik regresyon, karar ağaçları ve random forest modelleri, çapraz doğrulama, nadir bir sonuç için sınıf ağırlıkları ve SMOTE | 2 |
+| Tablo | Olaya kadar ne kadar zaman geçer? | Kaplan-Meier eğrileri ve log-rank testi | 2 |
+| Tablo | Hastalar arasında alt gruplar var mı? | Standartlaştırılmış değişkenlerle k-means | 2 |
 | EKG sinyali | Aralıklar, kalp hızı ve değişkenliği | Sinyal işleme, R tepesi tespiti | 1 |
 | EKG sinyali | Ritim ve tanı, ST sapması | Tek boyutlu evrişimli ağlar ve tekrarlayan ağlar, aynı anda birden çok sınıf taşıyan etiketler | 5 |
 | Ekokardiyografi, kardiyak manyetik rezonans | Görüntülerin sınıflandırılması | Evrişimli ağlar, önceden eğitilmiş ağlardan transfer öğrenme | 3, 4 |
