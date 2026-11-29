@@ -15,7 +15,7 @@ Haftaya doğrudan başlamak için **[haftanın ders sayfasını açınız](https
 
 ## Hafta hakkında
 
-Bu haftada Python'a ilk adımlardan başlanarak bir elektrokardiyogramı (EKG) otomatik olarak ölçen bir program yazılmaktadır. İlk konularda 500 sentetik hastadan oluşan sanal kardiyoloji kliniğinin hasta kaydı ve UCI Heart Disease koleksiyonunun Cleveland verisi olmak üzere iki tabloyla çalışılmaktadır. Sonraki konularda EKG bir veri olarak ele alınmaktadır: PhysioNet'teki gerçek kayıtlar okunmakta, R tepeleri bulunmakta, kalp hızı değişkenliği hesaplanmakta, 12 derivasyon çizilmekte ve aralıklar NeuroKit2 ile ölçülmektedir. Her konu, Python Notebook'taki bir durakta Python ile adım adım ya da hazır bir prompt (istem) ile bir yapay zekâ (YZ) aracına yazdırılarak uygulanmaktadır. Haftanın projesinde sanal kliniğin hasta kaydı ve EKG laboratuvarı açılmaktadır.
+Bu haftada eğitim sürecine ve Python'a ilk adımlar atılarak bir elektrokardiyogramı (EKG) otomatik olarak ölçen bir program yazılmaktadır. İlk konularda 500 sentetik hastadan oluşan sanal kardiyoloji kliniğinin hasta kaydı ve UCI Heart Disease koleksiyonunun Cleveland verisi olmak üzere iki tabloyla çalışılmaktadır. Sonraki konularda EKG bir veri olarak ele alınmaktadır: PhysioNet'teki gerçek kayıtlar okunmakta, R tepeleri bulunmakta, kalp hızı değişkenliği hesaplanmakta, 12 derivasyon çizilmekte ve aralıklar NeuroKit2 ile ölçülmektedir. Her konu, Python Notebook'taki bir durakta Python ile adım adım ya da hazır bir prompt (istem) ile bir yapay zekâ (YZ) aracına yazdırılarak uygulanmaktadır. Haftanın projesinde sanal kliniğin hasta kaydı ve EKG laboratuvarı açılmaktadır.
 
 Oturum 4 saat sürmektedir. Haftanın projesi için yaklaşık 3 saat ayrılmalıdır.
 
