@@ -64,6 +64,10 @@ At stage 4 of the virtual clinic, the echocardiography laboratory measures the e
 
 **The case of the week.** Patient 201 of the CAMUS test set is a woman of 56 years, and both of her views have good image quality. From the outlines of the expert, her EF is 42.1 percent. Which range of the EF does the laboratory report for her, and how far can the automatic measurement be trusted?
 
+<p align="center"><img src="figures/w04_story.png" alt="The case of the week in the echocardiography laboratory" width="100%"></p>
+
+*The 3D animation in the [weekly project of the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-04/lecture.html#weekly-project) follows the case step by step.*
+
 **What is to be done?** Build the application of the echocardiography laboratory with the project prompt of the Python notebook, or step by step with the code of Stops 5 to 7, and run it. Then answer four questions in a report of one or two pages written with the [report template](../templates/Report_Template.docx): How well does the U-Net outline the LV cavity, by view, phase and image quality? How well do the EF, the EDV and the ESV of the network agree with the expert, and would you accept these limits of agreement in your laboratory? How many patients change their range of the EF, and what should the laboratory report for patient 201? What do the outlines of the three patients with the largest differences show, and how would you plan the external validation of the measurement before its use? Add the AI usage log of the week.
 
 **What is to be submitted?** The Python notebook with the code and the outputs of the project, the report and the AI usage log are submitted. Figures with images of CAMUS carry the credit "CAMUS, CC BY-NC-SA 4.0" and serve non-commercial purposes only, as its terms require.

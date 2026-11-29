@@ -15,7 +15,7 @@ Türk Kardiyoloji Derneği · İlk sürüm: Kasım 2026
 | Biçim | 11 hafta, haftada bir 4 saatlik oturum, toplam 44 saat; sürenin yaklaşık yüzde 80'i uygulamaya ayrılır |
 | Malzemelerin dili | İngilizce ve Türkçe |
 | Ortam | Katılımcının tercihine göre kurulum gerektirmeyen Google Colab ya da katılımcının kendi bilgisayarında Anaconda içinde çalışan Jupyter |
-| Python Notebook'ta uygulama | Her uygulama durağının üç bölümü vardır: Kodu yazmayı öğreten Python temelleri, kodu hazır prompt (istem) metinleriyle bir yapay zekâ (YZ) aracının yazdığı Prompt ile uygulama ve eksiksiz hazır uygulama |
+| Python Notebook'ta uygulama | Her uygulama durağı, kodu yazmayı öğreten Python temelleri, kodu hazır prompt (istem) metinleriyle bir yapay zekâ (YZ) aracının yazdığı Prompt ile uygulama ve eksiksiz Hazır uygulama olmak üzere üç bölümden oluşmaktadır |
 | Ön koşullar | Programlama deneyimi ve YZ konusunda ön bilgi gerekmez. Colab için bir Google hesabı ya da 1. haftadan önce kurulmuş bir Anaconda yeterlidir ([SETUP.tr.md](SETUP.tr.md)) |
 | İletişim | utkukose@sdu.edu.tr, utkukose@gmail.com |
 
@@ -123,7 +123,7 @@ Sertifika için oturumların en az yüzde 80'ine, yani 11 oturumun en az 9'una k
 
 ## Malzemeler ve ortam
 
-Her hafta için ders sayfasına, etkileşimli laba, Python Notebook'a, prompt kütüphanesine ve PDF ders notuna bağlantı veren bir hafta sayfası bulunmaktadır. Python Notebook'ların çalıştığı iki ortam, yani Google Colab ve kişinin kendi bilgisayarındaki Jupyter, [SETUP.tr.md](SETUP.tr.md) belgesinde anlatılmıştır. [Başlangıç Python Notebook'u](tr/baslangic/NB00_baslangic.ipynb) ise katılımcıyı 1. haftadan önce ilk promptla ve ilk Python satırlarıyla tanıştırır. Veri setleri lisanslarıyla birlikte [DATASETS.tr.md](DATASETS.tr.md) belgesinde, haftaların Python temelleri de [PYTHON_PATH.tr.md](PYTHON_PATH.tr.md) belgesinde listelenmiştir. Promptlarla nasıl çalışılacağı ve kullanılabilecek YZ araçları [PROMPT_PATH.tr.md](PROMPT_PATH.tr.md) belgesinde, eğitimin yöntemlerinin kişinin kendi kliniğinin verilerine nasıl uygulanabileceği ise [OWN_DATA.tr.md](OWN_DATA.tr.md) belgesinde anlatılmaktadır.
+Her hafta için ders sayfasına, etkileşimli laba, Python Notebook'a, prompt kütüphanesine ve PDF ders notuna bağlantı veren bir hafta sayfası bulunmaktadır. Python Notebook'ların çalıştığı iki ortam, yani Google Colab ve kişinin kendi bilgisayarındaki Jupyter, [SETUP.tr.md](SETUP.tr.md) belgesinde anlatılmıştır. [Başlangıç Python Notebook'unda](tr/baslangic/NB00_baslangic.ipynb) ise 1. haftadan önce ilk prompt tanıtılmakta ve Python'a ilk adımlar atılmaktadır. Veri setleri lisanslarıyla birlikte [DATASETS.tr.md](DATASETS.tr.md) belgesinde, haftaların Python temelleri de [PYTHON_PATH.tr.md](PYTHON_PATH.tr.md) belgesinde listelenmiştir. Promptlarla nasıl çalışılacağı ve kullanılabilecek YZ araçları [PROMPT_PATH.tr.md](PROMPT_PATH.tr.md) belgesinde, eğitimin yöntemlerinin kişinin kendi kliniğinin verilerine nasıl uygulanabileceği ise [OWN_DATA.tr.md](OWN_DATA.tr.md) belgesinde anlatılmaktadır.
 
 ## İletişim
 

@@ -5,7 +5,7 @@ Türk Kardiyoloji Derneği · İlk sürüm: Kasım 2026
 
 [3. hafta](README.md) · [English](../../en/week-03/PROMPTS.md)
 
-Bu dosyada, 3. haftanın Python Notebook'undaki bütün prompt (istem) metinleri yer almaktadır: Durakların *Prompt ile uygulama* bölümlerindeki promptlar, haftanın projesinin promptu ve düzeltme promptu. Her prompt, verinin indirilmesinden sonuca kadar uygulamanın tamamını bir YZ aracına yazdırmaktadır. GitHub'da her promptun sağ üst köşesinde bir kopyalama düğmesi bulunmaktadır.
+Bu dosyada 3. haftanın bütün prompt (istem) metinleri bir arada verilmektedir. Bu metinler, Python Notebook'taki durakların *Prompt ile uygulama* bölümlerinde yer alan promptlar, haftanın projesinin promptu ve düzeltme promptudur. Her prompt, verinin indirilmesinden sonuca kadar uygulamanın tamamını bir YZ aracına yazdırmaktadır. GitHub'da her promptun sağ üst köşesinde bir kopyalama düğmesi bulunmaktadır.
 
 Promptlarda hasta verisi bulunmamaktadır ve promptlara hasta verisi eklenmemelidir. Gerçek hasta verileri yalnızca kurumun bilgisayarında işlenmelidir; bu veriler hiçbir zaman bir prompta, Google Colab'a ya da bir YZ aracına konmamalıdır.
 
@@ -22,7 +22,7 @@ Promptlarda hasta verisi bulunmamaktadır ve promptlara hasta verisi eklenmemeli
 
 | Adım | Ne yapılır? |
 |---|---|
-| 1. Kopyalayınız | Promptu kopyalayınız ve bir YZ aracına gönderiniz: Google Colab'daki Gemini ya da tarayıcının başka bir sekmesinde ChatGPT, Claude, Copilot veya Gemini. |
+| 1. Kopyalayınız | Promptu kopyalayınız ve Google Colab'daki Gemini'ye ya da tarayıcının başka bir sekmesinde açacağınız ChatGPT, Claude, Copilot veya Gemini gibi bir YZ aracına gönderiniz. |
 | 2. Yapıştırınız ve çalıştırınız | YZ aracının verdiği kodu Python Notebook'ta promptun altındaki boş hücreye yapıştırınız ve çalıştırınız. Kod, verisini kendisi indirmektedir. |
 | 3. Denetleyiniz | Kontrol hücresini çalıştırınız. Hücre, sonucun doğru olup olmadığını yazmaktadır. |
 | 4. Düzeltiniz | Kod hata verirse ya da kontrol hücresi *henüz değil* yazarsa düzeltme promptunu gönderiniz. Sonuç yine doğru değilse *Hazır kod* hücresini açıp çalıştırınız. |
@@ -47,7 +47,7 @@ biçimindedir. Her dosyayı acdc/<patient>/<file> yoluna kaydet ve var olan dosy
 3. Info.cfg dosyasındaki her satır "Anahtar: değer" biçimindedir; ED, ES, Group, Height (cm) ve
 Weight (kg) değerlerini oku.
 4. Kontur dosyalarını nibabel ile oku: get_fdata() etiket dizisini, header.get_zooms() bir vokselin
-mm cinsinden boyutlarını verir. Etiket 3 sol ventrikül boşluğudur.
+mm cinsinden boyutlarını vermektedir. Etiket 3 sol ventrikül boşluğudur.
 5. Her hasta için ED ve ES karelerinden EDV ve ESV değerlerini mL cinsinden (voksel sayısı × voksel
 hacmi / 1000), EF'yi yüzde olarak, vücut yüzey alanını (VYA) Mosteller formülüyle, sqrt(boy × kilo /
 3600), ve LVEDVI = EDV / VYA değerini hesapla.
@@ -82,7 +82,7 @@ yüzey alanını (VYA) sqrt(boy × kilo / 3600) formülüyle ve LVEDVI = EDV / V
 kesitte, (boşluk veya miyokard) maskesine sampling değeri piksel boyutu olacak biçimde
 scipy.ndimage.distance_transform_edt uygula; boşluğun kenarı cavity & ~binary_erosion(cavity) &
 binary_dilation(myocardium) ifadesidir; kesitin duvarı, bu kenardaki en büyük uzaklıktan bir piksel
-boyutu çıkarılarak bulunur. En kalın duvar, kesitlerdeki en büyük değerdir.
+boyutu çıkarılarak bulunmaktadır. En kalın duvar, kesitlerdeki en büyük değerdir.
 5. split sütununu kullan: training hastaları öğrenme, testing hastaları test içindir. LVEDVI ve en
 kalın duvarı eğitim hastalarının ortalaması ve standart sapmasıyla (numpy std) standartlaştır.
 Etiket DCM ya da HCM için 1, NOR için 0 olsun.
@@ -95,7 +95,7 @@ nn.Linear(8, 2)) ağını kur ve bütün eğitim hastalarını birlikte kullanar
 network_accuracy adıyla sakla.
 ```
 
-**Beklenen sonuç.** Nöron da ağ da 30 test hastasının en az 27'sini doğru sınıflandırmaktadır: neuron_accuracy ve network_accuracy en az 0,9'dur.
+**Beklenen sonuç.** Nöron da ağ da 30 test hastasının en az 27'sini doğru sınıflandırmakta, yani neuron_accuracy ve network_accuracy en az 0,9 olmaktadır.
 
 ## Durak 3: Görüntüler ve konvolüsyon işlemi
 
@@ -118,7 +118,8 @@ satırları bulunmaktadır; ED, diyastol sonu karesinin numarasıdır.
 ortadakini al ve .T ile çevir.
 4. Bu kesitte etiket 2 ve 3'ün ağırlık merkezi çevresinden 128 mm'lik bir kare kes ve
 scipy.ndimage.map_coordinates (order 1) ile 64 × 64 piksele yeniden örnekle; piksel boyutu
-header.get_zooms() ile alınır. Değerleri 1. ve 99. yüzdelikleri arasında 0 ile 1 aralığına ölçekle.
+header.get_zooms() ile alınmaktadır. Değerleri 1. ve 99. yüzdelikleri arasında 0 ile 1 aralığına
+ölçekle.
 5. Dikey kenar filtresini, [[-1, 0, 1], [-2, 0, 2], [-1, 0, 1]], torch.nn.functional.conv2d ile ve
 padding 1 kullanarak uygula; sonucu feature_map adlı 64 × 64 boyutlu bir NumPy dizisi olarak sakla.
 2 × 2'lik max pooling'i torch.nn.functional.max_pool2d ile uygula ve 32 × 32 boyutlu sonucu pooled

@@ -64,6 +64,10 @@ At stage 2 of the virtual clinic, the risk outpatient clinic opens. Its registry
 
 **The case of the week.** VC-0303, a woman of 79 years with HFpEF, comes to the heart failure service. Her LVEF is 60 percent, her eGFR 52 mL/min/1.73 m², her NT-proBNP 3,515 pg/mL and her left atrial volume index 45 mL/m². Of all patients with HFpEF, 78.8 percent are free of death and of hospitalisation for heart failure at 24 months. Is this the prognosis that applies to her?
 
+<p align="center"><img src="figures/w02_story.png" alt="The case of the week in the heart failure unit" width="100%"></p>
+
+*The 3D animation in the [weekly project of the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-02/lecture.html#weekly-project) follows the case step by step.*
+
 **What is to be done?** Build the application of the heart failure service with the project prompt of the Python notebook, or step by step with the code of the stops, and run it. Then answer four questions in a report of one or two pages written with the [report template](../templates/Report_Template.docx): How many clusters did you choose, and on what grounds? How would you describe each cluster in clinical terms? How do the Kaplan-Meier curves of the clusters compare with those of HFrEF and HFpEF, and what do the log-rank tests show? How well do the clusters agree with the hidden phenogroups, and which prognosis applies to VC-0303? Add the AI usage log of the week.
 
 **What is to be submitted?** The Python notebook with the code and the outputs of the project, the report and the AI usage log are submitted.

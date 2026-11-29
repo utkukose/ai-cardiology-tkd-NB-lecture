@@ -61,6 +61,10 @@ At stage 3 of the virtual clinic, the imaging laboratory opens, and every cine M
 
 **The case of the week.** Patient 134 of the ACDC test set is 185 cm tall, weighs 104 kg and belongs to the group HCM. What does the laboratory report for this patient, and why?
 
+<p align="center"><img src="figures/w03_story.png" alt="The case of the week in the imaging laboratory" width="100%"></p>
+
+*The 3D animation in the [weekly project of the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-03/lecture.html#weekly-project) follows the case step by step.*
+
 **What is to be done?** Build the application of the imaging laboratory with the project prompt of the Python notebook, or step by step with the code of the stops, and run it. Then answer four questions in a report of one or two pages written with the [report template](../templates/Report_Template.docx): How many of the 30 patients do the rules and the network place correctly, and which patients do they miss? For which patients do the two decisions differ? What does the laboratory report for patient 134, and why does the network miss this patient? Which error of the laboratory would matter most in a clinic, and why? Add the AI usage log of the week.
 
 **What is to be submitted?** The Python notebook with the code and the outputs of the project, the report and the AI usage log are submitted.

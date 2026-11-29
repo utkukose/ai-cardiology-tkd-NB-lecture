@@ -5,7 +5,7 @@ Turkish Society of Cardiology · First version: November 2026
 
 [Course home](README.md) · [Türkçe](OWN_DATA.tr.md)
 
-The course works with synthetic patients and public research data, so that every notebook runs for everyone and the true answers are known. Its aim, however, is the data of the participant's own clinic. This guide brings together what the sections *With your own data* of the lecture pages say week by week: which question fits which method, how the data leave the hospital systems, what the law and the ethics committee require, and where the analysis is run.
+The course works with synthetic patients and public research data, so that every Python notebook runs for everyone and the true answers are known. Its aim, however, is the data of the participant's own clinic. This guide brings together what the sections *With your own data* of the lecture pages say week by week: which question fits which method, how the data leave the hospital systems, what the law and the ethics committee require, and where the analysis is run.
 
 The guide gives orientation, not legal advice. For every study, the ethics committee, the data protection officer and the legal department of the institution have the final word.
 
@@ -54,11 +54,11 @@ For prediction models from tables, the number of events counts more than the num
 
 In every case, a part of the data is set aside as a test set before the first model and is used only once, at the end. A model meant for patient care is tested again on data from another hospital or another device, an external validation.
 
-## 5. Where to compute, and the AI assistants
+## 5. Where to compute, and the AI tools
 
-The data of real patients are analysed on a computer of the institution, in Jupyter (Anaconda), and never in a cloud notebook such as Google Colab or in an AI chat. The disk of a laptop that holds such data should be encrypted.
+The data of real patients are analysed on a computer of the institution, in Jupyter (Anaconda), and never in a cloud service such as Google Colab or in an AI chat. The disk of a laptop that holds such data should be encrypted.
 
-The prompts of the course work with one's own data as well, with one rule: The prompt describes the structure of the data, such as the names of the columns, their units, their codes and the sampling frequency, and never contains a row of a patient. A good habit is to test the code first on a synthetic table with the same columns, which the course package `vclinic` can produce, and to run it on the real data only after it passes. Pretrained language models that run on one's own computer, which Week 6 uses, keep the text of reports on that computer.
+The prompts of the course work with one's own data as well, with one rule: The prompt describes the structure of the data, such as the names of the columns, their units, their codes and the sampling frequency, and never contains a row of a patient. A good habit is to test the code first on a synthetic table with the same columns, a few rows of random values under the column names of the real data, and to run it on the real data only after it passes. Pretrained language models that run on one's own computer, which Week 6 uses, keep the text of reports on that computer.
 
 ## 6. Reporting, and the step towards the clinic
 

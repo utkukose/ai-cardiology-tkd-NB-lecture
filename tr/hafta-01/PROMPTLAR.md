@@ -5,12 +5,12 @@ Türk Kardiyoloji Derneği · İlk sürüm: Kasım 2026
 
 [1. hafta](README.md) · [English](../../en/week-01/PROMPTS.md)
 
-Bu dosyada, 1. haftanın Python Notebook'undaki bütün prompt (istem) metinleri yer almaktadır: Durakların *Prompt ile uygulama* bölümlerindeki promptlar, haftanın projesinin promptu ve düzeltme promptu. Her prompt, verinin indirilmesinden sonuca kadar uygulamanın tamamını bir YZ aracına yazdırmaktadır. GitHub'da her promptun sağ üst köşesinde bir kopyalama düğmesi bulunmaktadır.
+Bu dosyada 1. haftanın bütün prompt (istem) metinleri bir arada verilmektedir. Bu metinler, Python Notebook'taki durakların *Prompt ile uygulama* bölümlerinde yer alan promptlar, haftanın projesinin promptu ve düzeltme promptudur. Her prompt, verinin indirilmesinden sonuca kadar uygulamanın tamamını bir YZ aracına yazdırmaktadır. GitHub'da her promptun sağ üst köşesinde bir kopyalama düğmesi bulunmaktadır.
 
 Promptlarda hasta verisi bulunmamaktadır ve promptlara hasta verisi eklenmemelidir. Gerçek hasta verileri yalnızca kurumun bilgisayarında işlenmelidir; bu veriler hiçbir zaman bir prompta, Google Colab'a ya da bir YZ aracına konmamalıdır.
 
 1. [Bir promptun kullanımı](#bir-promptun-kullan%C4%B1m%C4%B1)
-2. [Durak 1: Python'ın ilk satırları](#durak-1-python%C4%B1n-ilk-sat%C4%B1rlar%C4%B1)
+2. [Durak 1: Python'a ilk adımlar](#durak-1-pythona-ilk-ad%C4%B1mlar)
 3. [Durak 2: Sanal kliniğin hasta kaydı](#durak-2-sanal-klini%C4%9Fin-hasta-kayd%C4%B1)
 4. [Durak 3: Cleveland verisiyle mini proje](#durak-3-cleveland-verisiyle-mini-proje)
 5. [Durak 4: Veri olarak vakanın EKG'si](#durak-4-veri-olarak-vakan%C4%B1n-ekgsi)
@@ -23,13 +23,13 @@ Promptlarda hasta verisi bulunmamaktadır ve promptlara hasta verisi eklenmemeli
 
 | Adım | Ne yapılır? |
 |---|---|
-| 1. Kopyalayınız | Promptu kopyalayınız ve bir YZ aracına gönderiniz: Google Colab'daki Gemini ya da tarayıcının başka bir sekmesinde ChatGPT, Claude, Copilot veya Gemini. |
+| 1. Kopyalayınız | Promptu kopyalayınız ve Google Colab'daki Gemini'ye ya da tarayıcının başka bir sekmesinde açacağınız ChatGPT, Claude, Copilot veya Gemini gibi bir YZ aracına gönderiniz. |
 | 2. Yapıştırınız ve çalıştırınız | YZ aracının verdiği kodu Python Notebook'ta promptun altındaki boş hücreye yapıştırınız ve çalıştırınız. Kod, verisini kendisi indirmektedir. |
 | 3. Denetleyiniz | Kontrol hücresini çalıştırınız. Hücre, sonucun doğru olup olmadığını yazmaktadır. |
 | 4. Düzeltiniz | Kod hata verirse ya da kontrol hücresi *henüz değil* yazarsa düzeltme promptunu gönderiniz. Sonuç yine doğru değilse *Hazır kod* hücresini açıp çalıştırınız. |
 | 5. Açıklatınız ve kaydediniz | YZ aracından kodu sade bir dille açıklamasını isteyiniz; kullandığınız aracı, promptu ve neyi denetlediğinizi YZ kullanım günlüğünüze yazınız. |
 
-## Durak 1: Python'ın ilk satırları
+## Durak 1: Python'a ilk adımlar
 
 [Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-01/NB01_python_ve_ekg_temelleri.ipynb#scrollTo=stop-1-prompt) · [Ders sayfasında Konu 1](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-01/ders.html#topic-1)
 
@@ -37,17 +37,17 @@ Promptlarda hasta verisi bulunmamaktadır ve promptlara hasta verisi eklenmemeli
 
 ```text
 Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
-1. VC-0317 hastasının ardışık 13 vurusunun milisaniye cinsinden RR aralıkları [686, 676, 694, 714,
-712, 702, 684, 702, 722, 744, 732, 712, 708] değerleridir. VC-0316 hastasının ardışık 13 vurusunun
-RR aralıkları ise [652, 802, 622, 732, 826, 910, 608, 938, 656, 450, 586, 448, 406] değerleridir.
+1. VC-0317 hastasının ardışık 13 atımının milisaniye cinsinden RR aralıkları [686, 676, 694, 714,
+712, 702, 684, 702, 722, 744, 732, 712, 708] değerleridir. VC-0316 hastasının ardışık 13 atımının RR
+aralıkları ise [652, 802, 622, 732, 826, 910, 608, 938, 656, 450, 586, 448, 406] değerleridir.
 2. Bir RR aralığının kalp hızını dakikadaki atım sayısı olarak veren bir fonksiyon yaz: 60000'i
 milisaniye cinsinden aralığa böl.
 3. 60 atım/dk'nın altında "bradikardi", 100 atım/dk'nın üzerinde "taşikardi", diğer durumlarda
 "normal" sonucunu veren ikinci bir fonksiyon yaz.
-4. Her hasta için her vurunun bir ondalık basamağa yuvarlanmış kalp hızını ve sınıfını, ayrıca her
-sınıftaki vuru sayısını yazdır.
+4. Her hasta için her atımın bir ondalık basamağa yuvarlanmış kalp hızını ve sınıfını, ayrıca her
+sınıftaki atım sayısını yazdır.
 5. Her hasta için ortalama kalp hızını 60000'in ortalama RR aralığına bölünmesiyle hesapla ve bir
-ondalık basamakla yazdır. VC-0317'nin değerini mean_hr_case adıyla, VC-0316'nın taşikardik vuru
+ondalık basamakla yazdır. VC-0317'nin değerini mean_hr_case adıyla, VC-0316'nın taşikardik atım
 sayısını ise tachycardia_af adıyla sakla.
 6. VC-0317 149 cm boyunda ve 70,7 kg ağırlığındadır. Hastanın beden kitle indeksini (kg cinsinden
 ağırlığın m cinsinden boyun karesine bölümü) ve Mosteller formülüyle vücut yüzey alanını (cm
@@ -145,23 +145,23 @@ sakla ve bir ondalık basamakla yazdır.
 
 [Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-01/NB01_python_ve_ekg_temelleri.ipynb#scrollTo=stop-5-prompt) · [Ders sayfasında Konu 6](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-01/ders.html#topic-6)
 
-### Prompt 5.1: MIT-BIH'nin 100 numaralı kaydında vuru tespiti ve kalp hızı değişkenliği
+### Prompt 5.1: MIT-BIH'nin 100 numaralı kaydında atım tespiti ve kalp hızı değişkenliği
 
 ```text
 Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
 1. MIT-BIH Aritmi Veri Tabanı'nın 100 numaralı kaydına ait 100.hea, 100.dat ve 100.atr dosyalarını
 https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/physionet/mitdb/
 adresinden physionet/mitdb klasörüne indir; var olan dosyaları yeniden indirme. Kaydı wfdb.rdrecord
-ile, kardiyologların vuru etiketlerini de wfdb.rdann ile (uzantı: atr) oku. İlk sinyal (MLII)
+ile, kardiyologların atım etiketlerini de wfdb.rdann ile (uzantı: atr) oku. İlk sinyal (MLII)
 kullanılacaktır; örnekleme frekansı record.fs içindedir.
 2. Kayıtta her sembolden kaç etiket bulunduğunu yazdır ve MLII'nin ilk 10 saniyesini, her etiket
-kendi vurusunun üzerine yazılmış olarak EKG kâğıdının ızgarası üzerine çiz.
+kendi atımının üzerine yazılmış olarak EKG kâğıdının ızgarası üzerine çiz.
 3. MLII'nin R tepelerini NeuroKit2 ile bul (önce nk.ecg_clean, sonra nk.ecg_peaks). Tepeleri,
-sembolü N L R B A a J S V r F e j n E / f Q ? vuru sembollerinden biri olan etiketlerle karşılaştır:
-150 ms içinde bir tespit bulunan etiketli vuru bulunmuş, 150 ms içinde etiketli vuru bulunmayan
+sembolü N L R B A a J S V r F e j n E / f Q ? atım sembollerinden biri olan etiketlerle karşılaştır:
+150 ms içinde bir tespit bulunan etiketli atım bulunmuş, 150 ms içinde etiketli atım bulunmayan
 tespit ise yanlış sayılsın. TP, FN ve FP değerlerini yazdır; yüzde olarak duyarlılığı se_pct,
 pozitif öngörü değerini ppv_pct adıyla sakla.
-4. İlk 300 saniyedeki ardışık vurular arasından, iki vurusu da N olarak etiketlenmiş aralıkları ms
+4. İlk 300 saniyedeki ardışık atımlar arasından, iki atımı da N olarak etiketlenmiş aralıkları ms
 cinsinden al. SDNN (N - 1 ile standart sapma) ve RMSSD değerlerini hesapla, sdnn_ms ve rmssd_ms
 adlarıyla sakla ve bir ondalık basamakla yazdır. Bu aralıkların takogramını ve Poincaré grafiğini
 çiz.
@@ -196,8 +196,8 @@ derivasyon için saniyede 500 örnekle kaydedilmiş, mV cinsinden bir sütun bul
 ms cinsinden ecg_pr, ecg_qrs ve ecg_qt referans değerleri yer almaktadır (hasta numarası patient_id
 sütunundadır).
 4. VC-0317'nin D2 derivasyonunu NeuroKit2 ile ölç: nk.ecg_clean, nk.ecg_peaks ve method "dwt" ile
-nk.ecg_delineate. Her vuruda PR, ECG_R_Onsets ile ECG_P_Onsets'in; QRS, ECG_R_Offsets ile
-ECG_R_Onsets'in; QT ise ECG_T_Offsets ile ECG_R_Onsets'in farkıdır. Vuruların ortancasını eksik
+nk.ecg_delineate. Her atımda PR, ECG_R_Onsets ile ECG_P_Onsets'in; QRS, ECG_R_Offsets ile
+ECG_R_Onsets'in; QT ise ECG_T_Offsets ile ECG_R_Onsets'in farkıdır. Atımların ortancasını eksik
 değerleri dışarıda bırakarak al ve ms'ye çevir. Sonuçları pr_auto, qrs_auto ve qt_auto adlarıyla
 sakla.
 5. qt_auto değerini saniye cinsinden ortalama RR aralığıyla Bazett ve Fridericia formülleriyle

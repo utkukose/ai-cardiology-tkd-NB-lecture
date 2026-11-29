@@ -62,6 +62,10 @@ At stage 1 of the virtual clinic, the patient registry and the ECG laboratory op
 
 **The case of the week.** VC-0317, a 67-year-old woman, comes to the outpatient clinic with palpitations that began after a change in her medication. The automatic report of her ECG reads a QT of 391 ms at 85 bpm and a QTc of 465 ms, marked as prolonged. Is the QTc prolonged?
 
+<p align="center"><img src="figures/w01_story.png" alt="The case of the week in the ECG laboratory" width="100%"></p>
+
+*The 3D animation in the [weekly project of the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-01/lecture.html#weekly-project) follows the case step by step.*
+
 **What is to be done?** Build the application of the ECG laboratory with the project prompt of the Python notebook, or step by step with the code of the stops, and run it. Then answer four questions in a report of one or two pages written with the [report template](../templates/Report_Template.docx): What are the bias and the limits of agreement of PR, QRS and QT against the reference? For which patients do the flags of the automatic values differ from those of the reference, and why? Is the QTc of VC-0317 prolonged? Which ECGs could the program not measure, and how should the laboratory report them? Add the AI usage log of the week.
 
 **What is to be submitted?** The Python notebook with the code and the outputs of the project, the report and the AI usage log are submitted.

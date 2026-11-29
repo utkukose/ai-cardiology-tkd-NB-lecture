@@ -5,15 +5,15 @@ Türk Kardiyoloji Derneği · İlk sürüm: Kasım 2026
 
 [Eğitimin ana sayfası](README.tr.md) · [English](PYTHON_PATH.md)
 
-Python Notebook'taki her uygulama durağı, kodu kendisi yazmayı öğrenmek isteyen katılımcılar için Python temelleri bölümüyle açılır. Eğitim programlama deneyimi gerektirmemektedir. Bir durağın Python temelleri bölümünde, durağın hazır uygulamasının gerektirdiği dil bilgisi klinikten örneklerle ve cevabı hemen kontrol edilen alıştırmalarla öğretilir; *Python notu* hücrelerinde de her yeni yapı ilk geçtiği yerde açıklanır. Aşağıdaki tabloda, bütün haftaların uygulama duraklarındaki Python temelleri, konuları ve ait oldukları ders sayfası bölümüyle birlikte gösterilmektedir.
+Python Notebook'taki her uygulama durağı, kodu kendisi yazmayı öğrenmek isteyen katılımcılar için Python temelleri bölümüyle açılmaktadır. Eğitim programlama deneyimi gerektirmemektedir. Bir durağın Python temelleri bölümünde, durağın hazır uygulamasının gerektirdiği dil bilgisi klinikten örneklerle ve örnek çözümleriyle birlikte verilen alıştırmalarla öğretilmektedir; *Python notu* hücrelerinde de her yeni yapı ilk geçtiği yerde açıklanmaktadır. Aşağıdaki tabloda, bütün haftaların uygulama duraklarındaki Python temelleri, konuları ve ait oldukları ders sayfası bölümüyle birlikte gösterilmektedir.
 
-1. haftadan önce çalışılan [başlangıç Python Notebook'unda](tr/baslangic/NB00_baslangic.ipynb) bilgisayar denetlenir; ardından hücreler, değerler, yazdırma ve ilk grafik tanıtılır.
+1. haftadan önce çalışılan [başlangıç Python Notebook'unda](tr/baslangic/NB00_baslangic.ipynb) bilgisayar denetlenmekte, ilk EKG çizilmekte, ilk prompt (istem) tanıtılmakta ve Python'a ilk adımlar atılmaktadır.
 
-Aynı durakta kodu, hazır bir [prompt (istem)](PROMPT_PATH.tr.md) yardımıyla bir yapay zekâ (YZ) aracı da yazabilir: Bu çalışma durağın «Prompt ile uygulama» bölümünde yapılmaktadır. «Hazır uygulama» bölümünde ise durağın eksiksiz programı yer alır. Her bölüm bir başlangıç hücresiyle açıldığı için tek başına da çalışabilir.
+Aynı durağın «Prompt ile uygulama» bölümünde kod, hazır bir [prompt](PROMPT_PATH.tr.md) yardımıyla bir yapay zekâ (YZ) aracına yazdırılmaktadır. «Hazır uygulama» bölümünde ise durağın eksiksiz programı yer almaktadır. Her bölüm kendi verisini indirip okuyan bir hücreyle açıldığı için tek başına da çalışabilmektedir.
 
 | Hafta | Python Notebook | Uygulama durağı ve Python temelleri | Konular |
 |---|---|---|---|
-| 1 | [NB01_python_ve_ekg_temelleri.ipynb](tr/hafta-01/NB01_python_ve_ekg_temelleri.ipynb) | Durak 1: [Python'ın ilk satırları](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-01/ders.html#topic-1) | Değişkenler ve türleri, aritmetik işlemler, listeler ve dilimler, döngüler, koşullar ve fonksiyonlar |
+| 1 | [NB01_python_ve_ekg_temelleri.ipynb](tr/hafta-01/NB01_python_ve_ekg_temelleri.ipynb) | Durak 1: [Python'a ilk adımlar](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-01/ders.html#topic-1) | Değişkenler ve türleri, aritmetik işlemler, listeler ve dilimler, döngüler, koşullar ve fonksiyonlar |
 |  |  | Durak 2: [Sanal kliniğin hasta kaydı](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-01/ders.html#topic-2) | Bir dosyanın indirilmesi, pandas ile tablo okunması, sütunların ve satırların seçilmesi, sayma, eksik değerler, gruplama ve Matplotlib ile ilk grafik |
 |  |  | Durak 3: [Cleveland verisiyle mini proje](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-01/ders.html#topic-3) | Başlık satırı olmayan bir dosyanın okunması, bir koşuldan yeni bir sütun oluşturulması, çapraz tablolar ve iki grubun grafiği |
 |  |  | Durak 4: [Veri olarak vakanın EKG'si](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-01/ders.html#topic-4) | NumPy dizileri, zaman ekseni, bir koşulla seçim, EKG kâğıdı üzerinde grafik ve SciPy ile tepelerin aranması |

@@ -11,7 +11,7 @@ The final project applies the methods of the course to a question from the parti
 
 ## Options
 
-Seven options are open. Options A to F use synthetic or public data, and Option G uses data of the participant's institution. The last column names the weeks whose Jupyter notebooks give the starting code.
+Seven options are open. Options A to F use synthetic or public data, and Option G uses data of the participant's institution. The last column names the weeks whose Python notebooks give the starting code.
 
 | Option | Question | Data | Starting point |
 |---|---|---|---|
@@ -23,7 +23,7 @@ Seven options are open. Options A to F use synthetic or public data, and Option 
 | F. Decision support | A prototype of a clinical decision support system with explanations and a user test | Any of the above | Weeks 9 and 10 |
 | G. Own question | A question from the participant's clinic | Institutional data, with the permission of the institution and, where required, ethics committee approval | Any week |
 
-Institutional data are processed only on a computer of the institution, in line with the Turkish Law on the Protection of Personal Data (KVKK). They never enter a cloud notebook or an AI chat, and the report shows only aggregated results.
+Institutional data are processed only on a computer of the institution, in line with the Turkish Law on the Protection of Personal Data (KVKK). They never enter a cloud service such as Google Colab or an AI chat, and the report shows only aggregated results.
 
 ## What to submit
 
@@ -49,11 +49,11 @@ The jury scores the project out of 100 points with the rubric below. The partici
 | Methods: Correct use of the methods of the course and a sound validation | 25 |
 | Results: Correct, with a measure of uncertainty and compared with a reference | 15 |
 | Explanation and limitations: What the model uses, where it fails and what a clinical evaluation would need | 15 |
-| Presentation and reproducibility: Clear presentation, a notebook that reproduces the results and a complete AI usage log | 15 |
+| Presentation and reproducibility: Clear presentation, a Python notebook that reproduces the results and a complete AI usage log | 15 |
 
 ## Starting code
 
-Each option builds on the Jupyter notebooks of the weeks named in the table of options. The [Jupyter notebook of Week 11](../week-11/NB11_final_project_workshop.ipynb) takes one final project of Option B from the audit of its data to the table of its report, on the Cleveland data. Its last section writes the toolbox of the final project, `final_project/code/project_tools.py`, with the checks of Week 11 for the model of any option: the bootstrap interval of the gain over a reference, the calibration, a rule-out threshold chosen on the training data and the Wilson intervals, overall and in groups. The table of that section names, for each option, the notebooks to start from, the outcome, the reference and the model. The [lecture page of Week 11](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-11/lecture.html) follows the same project step by step, and its interactive lab holds the canvas of the question, the planner of the clinical evaluation and the rubric with a timer for the presentation.
+Each option builds on the Python notebooks of the weeks named in the table of options. The [Python notebook of Week 11](../week-11/NB11_final_project_workshop.ipynb) takes one final project of Option B from the audit of its data to the table of its report, on the Cleveland data. Its last section writes the toolbox of the final project, `final_project/code/project_tools.py`, with the checks of Week 11 for the model of any option: the bootstrap interval of the gain over a reference, the calibration, a rule-out threshold chosen on the training data and the Wilson intervals, overall and in groups. The table of that section names, for each option, the notebooks to start from, the outcome, the reference and the model. The [lecture page of Week 11](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-11/lecture.html) follows the same project step by step, and its interactive lab holds the canvas of the question, the planner of the clinical evaluation and the rubric with a timer for the presentation.
 
 ---
 

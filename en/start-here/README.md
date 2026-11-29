@@ -7,16 +7,16 @@ Turkish Society of Cardiology
 
 [Course home](../../README.md) · [Setup](../../SETUP.md) · [Türkçe](../../tr/baslangic/README.md)
 
-The notebook [NB00_start_here.ipynb](NB00_start_here.ipynb) prepares you for the course in about 30 minutes, before Week 1. It runs in the same way in Google Colab, with nothing to install, and in Jupyter on your own computer. It introduces the two ways in which code is produced in the course: An artificial intelligence (AI) assistant writes it from a ready prompt, a written instruction, or you write it yourself in Python.
+The Python notebook [NB00_start_here.ipynb](NB00_start_here.ipynb) prepares you for the course in about 30 minutes, before Week 1. It runs in the same way in Google Colab, with nothing to install, and in Jupyter on your own computer. In the course, the code of an application is written in one of two ways: An artificial intelligence (AI) tool writes it from a ready prompt, a written instruction, or it is written directly in Python. The Python notebook introduces both.
 
-| | For whom? | What you do | Time |
+| | For whom? | What is done | Time |
 |---|---|---|---|
-| Section 0: Preparation | Everyone | Run the cells: The packages and the course folder are checked, and a first electrocardiogram (ECG) of the virtual clinic is drawn. | 10 min |
-| Part 1: A first prompt | Everyone; no code is written | Send a first prompt to an AI assistant, run the code it returns and check the result. | 10 min |
-| Part 2: First steps in Python | Everyone who wants to learn Python | Write the first lines of Python with clinical numbers. | 10 min |
+| Section 0: Preparation | Everyone | The cells are run, the packages are checked and a first electrocardiogram (ECG) of the virtual clinic is drawn. | 10 min |
+| Part 1: A first prompt | Everyone; no code is typed | A first prompt is sent to an AI tool, the code it returns is run and the result is checked. | 10 min |
+| Part 2: First steps in Python | Everyone who wants to learn Python | The first lines of Python are written with clinical numbers. | 10 min |
 
-The two parts prepare you for the practice stops of the weeks, each of which has three parts in the Jupyter notebook: Python basics, Prompt and application, and Ready application. The last cell prints **Ready for Week 1** when everything works.
+The two parts prepare you for the practice stops of the weeks, each of which has three parts in the Python notebook: Python basics, Prompt and application, and Ready application. When everything works, the last cell prints **Ready for Week 1**.
 
 | Google Colab | Jupyter (Anaconda) |
 |---|---|
-| [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/start-here/NB00_start_here.ipynb) Nothing to install. Save your own copy with *File → Save a copy in Drive*. | Install Anaconda and download the course folder as described in [SETUP.md](../../SETUP.md), then open the notebook in JupyterLab. |
+| [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/start-here/NB00_start_here.ipynb) Nothing to install. Save your own copy with *File → Save a copy in Drive*. | Install Anaconda as described in [SETUP.md](../../SETUP.md), [download the Python notebook (zip)](NB00_start_here.zip), unpack it and open it in JupyterLab. |
