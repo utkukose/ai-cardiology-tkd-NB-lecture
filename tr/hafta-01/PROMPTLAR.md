@@ -13,7 +13,7 @@ Promptlarda hasta verisi bulunmamaktadır ve promptlara hasta verisi eklenmemeli
 2. [Durak 1: Python'a ilk adımlar](#durak-1-pythona-ilk-ad%C4%B1mlar)
 3. [Durak 2: Sanal kliniğin hasta kaydı](#durak-2-sanal-klini%C4%9Fin-hasta-kayd%C4%B1)
 4. [Durak 3: Cleveland verisiyle mini proje](#durak-3-cleveland-verisiyle-mini-proje)
-5. [Durak 4: Veri olarak vakanın EKG'si](#durak-4-veri-olarak-vakan%C4%B1n-ekgsi)
+5. [Durak 4: VC-0317 numaralı hastanın EKG'si](#durak-4-vc-0317-numaral%C4%B1-hastan%C4%B1n-ekgsi)
 6. [Durak 5: MIT-BIH'nin 100 numaralı kaydı](#durak-5-mit-bihnin-100-numaral%C4%B1-kayd%C4%B1)
 7. [Durak 6: 12 derivasyon ve otomatik ölçüm](#durak-6-12-derivasyon-ve-otomatik-%C3%B6l%C3%A7%C3%BCm)
 8. [Haftanın projesi: EKG laboratuvarı](#haftan%C4%B1n-projesi-ekg-laboratuvar%C4%B1)
@@ -110,11 +110,11 @@ thalach kutu grafikleri yer alsın. Eksenleri birimleriyle adlandır.
 
 **Beklenen sonuç.** disease_count 139, asymptomatic_share ise yüzde 72,9'dur.
 
-## Durak 4: Veri olarak vakanın EKG'si
+## Durak 4: VC-0317 numaralı hastanın EKG'si
 
 [Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-01/NB01_python_ve_ekg_temelleri.ipynb#scrollTo=stop-4-prompt) · [Ders sayfasında Konu 4](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-01/ders.html#topic-4)
 
-### Prompt 4.1: Veri olarak vakanın EKG'si
+### Prompt 4.1: Veri olarak VC-0317'nin EKG'si
 
 ```text
 Python ile tek bir kod hücresinde çalışan bir uygulama yaz.

@@ -13,7 +13,7 @@ The prompts contain no patient data, and no patient data may be added to them. R
 2. [Stop 1: The first lines of Python](#stop-1-the-first-lines-of-python)
 3. [Stop 2: The patient registry of the virtual clinic](#stop-2-the-patient-registry-of-the-virtual-clinic)
 4. [Stop 3: Mini project with the Cleveland data](#stop-3-mini-project-with-the-cleveland-data)
-5. [Stop 4: The ECG of the case as data](#stop-4-the-ecg-of-the-case-as-data)
+5. [Stop 4: The ECG of patient VC-0317](#stop-4-the-ecg-of-patient-vc-0317)
 6. [Stop 5: Record 100 of MIT-BIH](#stop-5-record-100-of-mit-bih)
 7. [Stop 6: The 12 leads and the automatic measurement](#stop-6-the-12-leads-and-the-automatic-measurement)
 8. [Weekly project: The ECG laboratory](#weekly-project-the-ecg-laboratory)
@@ -111,11 +111,11 @@ panel, on the right box plots of thalach for the two groups. Label the axes with
 
 **Expected result.** disease_count is 139, and asymptomatic_share is 72.9 percent.
 
-## Stop 4: The ECG of the case as data
+## Stop 4: The ECG of patient VC-0317
 
 [Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-01/NB01_python_and_ecg_basics.ipynb#scrollTo=stop-4-prompt) · [Topic 4 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-01/lecture.html#topic-4)
 
-### Prompt 4.1: The ECG of the case as data
+### Prompt 4.1: The ECG of VC-0317 as data
 
 ```text
 Write an application in Python that runs in a single code cell.
