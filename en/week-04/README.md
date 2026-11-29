@@ -51,6 +51,15 @@ Each topic is read on the lecture page. Then the part of the interactive lab tha
 | | **Total without the weekly project** | | | **7 hours** |
 | 12 | [Weekly project](#weekly-project-automatic-ejection-fraction) | | [Project in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-04/NB04_transfer_learning.ipynb#scrollTo=project) · [Project prompt](PROMPTS.md#weekly-project-automatic-ejection-fraction) | about 3 hours |
 
+## Data sets of the week
+
+The week uses two data sets. The lecture page presents each of them, with tables that show its contents, in a data box at the place where it is first used; the names in the first column lead to these boxes. The files of both data sets are not kept in the repository: The Python notebook downloads them with the file lists of the repository.
+
+| Data set | Type and size | Where it is used | Files | License |
+|---|---|---|---|---|
+| [ACDC (Automated Cardiac Diagnosis Challenge)](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-04/lecture.html#data-acdc) | Real patients; cine MR of 90 patients in three groups, from Week 3 | Topics 1 to 4 (Stops 1 to 3) | [data/acdc/acdc_files.csv](../../data/acdc/acdc_files.csv) | CC BY-NC-SA 4.0 |
+| [CAMUS (Cardiac Acquisitions for Multi-structure Ultrasound Segmentation)](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-04/lecture.html#data-camus) | Real patients; apical 2CH and 4CH echocardiograms of 300 of the 500 patients | Topics 5 to 10 (Stops 4 to 7) and the weekly project | [data/camus/camus_files.csv](../../data/camus/camus_files.csv) | CC BY-NC-SA 4.0 |
+
 <table>
 <tr><td width="50%"><img src="screenshots/lab_part_c_discs.png" alt="Interactive lab, Part C: The table lists the 20 discs of patient 201 of CAMUS at end-diastole. The steps below it add the discs up to the EDV, the ESV and the EF, and the computation of disc 8 is shown." width="100%"></td><td width="50%"><img src="screenshots/notebook_bland_altman.png" alt="Python notebook, Stop 7, Ready application: The Bland-Altman plots compare the EF, the EDV and the ESV of the U-Net with those of the expert on the 50 test patients of CAMUS." width="100%"></td></tr>
 <tr><td>Interactive lab, Part C: The table lists the 20 discs of patient 201 of CAMUS at end-diastole. The steps below it add the discs up to the EDV, the ESV and the EF, and the computation of disc 8 is shown.</td><td>Python notebook, Stop 7, Ready application: The Bland-Altman plots compare the EF, the EDV and the ESV of the U-Net with those of the expert on the 50 test patients of CAMUS.</td></tr>
@@ -62,7 +71,7 @@ Each topic is read on the lecture page. Then the part of the interactive lab tha
 
 At stage 4 of the virtual clinic, the echocardiography laboratory measures the ejection fraction automatically. The project builds the measurement as one application that brings together the topics of the second part of the week: the U-Net that outlines the LV cavity, the myocardium and the left atrium on the four frames of each patient, the biplane method of discs that turns the outlines into the EDV, the ESV and the EF, and the Bland-Altman analysis that compares the result with the outlines of the expert on the 50 test patients of CAMUS. The screen of the laboratory is a small interface in the Python notebook: A test patient is chosen from a list, and the screen shows the four frames with both outlines, the volumes, the EF and its range.
 
-**The case of the week.** Patient 201 of the CAMUS test set is a woman of 56 years, and both of her views have good image quality. From the outlines of the expert, her EF is 42.1 percent. Which range of the EF does the laboratory report for her, and how far can the automatic measurement be trusted?
+> **The case of the week.** Patient 201 of the CAMUS test set is a woman of 56 years, and both of her views have good image quality. From the outlines of the expert, her EF is 42.1 percent. Which range of the EF does the laboratory report for her, and how far can the automatic measurement be trusted?
 
 <p align="center"><img src="figures/w04_story.png" alt="The case of the week in the echocardiography laboratory" width="100%"></p>
 
@@ -95,7 +104,7 @@ The four hours of the session follow the plan below, in the order of the topics.
 | 2:05-2:15 | A break is given. |
 | 2:15-2:30 | Topic 6 presents the U-Net architecture for cardiac segmentation. |
 | 2:30-2:55 | Topic 7 presents the pixel-wise training of a segmentation network with the cross-entropy and the Dice loss. Part B of the interactive lab and Stop 5 follow. |
-| 2:55-3:20 | Topic 8 presents the automatic measurement of the EF by the biplane method of discs, with the 3D scene of the case. Part C of the interactive lab and Stop 6 follow. |
+| 2:55-3:20 | Topic 8 presents the automatic measurement of the EF by the biplane method of discs, with the 3D scene of the left ventricle of patient 201. Part C of the interactive lab and Stop 6 follow. |
 | 3:20-3:40 | Topic 9 presents the Bland-Altman analysis and the planning of a clinical validation. Part D of the interactive lab and Stop 7 follow. |
 | 3:40-3:50 | Topic 10 presents the review of measurement code written by an AI tool and the paper of the week. Part E of the interactive lab follows. |
 | 3:50-4:00 | The weekly project, the automatic ejection fraction of the echocardiography laboratory, is introduced. |

@@ -4,7 +4,7 @@
 <style>:root{
   --ink:#231A1A; --paper:#FBF7F6; --panel:#FFFFFF; --steel:#5E5454; --line:#E7D9D7; --grid:#F3E8E6;
   --accent:#9B1B1B; --accent2:#C0392B; --ok:#2E7D4F; --bad:#B0302A; --band:rgba(155,27,27,.07);
-  --blue:#1F5F8B; --orange:#C76A12; --orangebg:#FFF4E8; --bluebg:#EEF4FA; --casebg:#FCEFEF;
+  --blue:#1F5F8B; --orange:#C76A12; --orangebg:#FFF4E8; --bluebg:#EEF4FA; --casebg:#FCEFEF; --teal:#0E7A78; --tealbg:#EAF5F4;
   --sans:'Atkinson Hyperlegible',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
   --head:'Barlow Semi Condensed','Arial Narrow','Segoe UI',sans-serif;
   --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
@@ -12,7 +12,7 @@
 @media (prefers-color-scheme:dark){:root{
   --ink:#EEE6E6; --paper:#141012; --panel:#1D1719; --steel:#B5A9A9; --line:#3A2E30; --grid:#2A2124;
   --accent:#E5797B; --accent2:#F09A8E; --ok:#6CC08F; --bad:#EF8A80; --band:rgba(229,121,123,.12);
-  --blue:#7DB4DD; --orange:#F0A35A; --orangebg:#2B2016; --bluebg:#16222E; --casebg:#2A1A1C;
+  --blue:#7DB4DD; --orange:#F0A35A; --orangebg:#2B2016; --bluebg:#16222E; --casebg:#2A1A1C; --teal:#5FC4BE; --tealbg:#122322;
 }}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -57,6 +57,19 @@ figcaption{font-size:.88rem;color:var(--steel);margin-top:.4rem;text-align:left}
 .nbbox .btn{color:var(--orange)} .labbox .btn{color:var(--blue)}
 .casebox{background:var(--casebg);border:1px solid var(--accent);border-left:6px solid var(--accent)}
 .casebox .t{color:var(--accent)}
+.databox{background:var(--tealbg);border:1px solid var(--teal);border-left:6px solid var(--teal)}
+.databox .t{color:var(--teal)}
+.databox .dtag{display:inline-block;background:var(--teal);color:var(--paper);font-size:.78rem;font-weight:600;letter-spacing:.02em;border-radius:4px;padding:1px 8px;margin-right:6px;vertical-align:2px;text-transform:uppercase}
+.databox.switch,.databox.project{border-style:dashed;border-left-style:solid}
+.databox .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:6px 14px;margin:.6rem 0}
+.databox .facts div{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:5px 9px}
+.databox .facts dt{font-size:.78rem;color:var(--steel);margin:0}
+.databox .facts dd{margin:0;font-size:.93rem;overflow-wrap:anywhere}
+.databox .tcap{font-family:var(--head);font-weight:600;margin:.8rem 0 .1rem}
+.databox table{font-size:.86rem;margin:.3rem 0 .6rem}
+.databox table.wide td,.databox table.wide th{white-space:nowrap;padding:4px 6px}
+.databox .dlinks{font-size:.92rem;margin-top:.5rem}
+.databox td code{white-space:nowrap;overflow-wrap:normal}
 .everyday{background:var(--panel);border-left:5px solid var(--steel)}
 .privacy{background:var(--panel);border-left:5px solid var(--accent)}
 .pyinfo{background:var(--panel);border:1px dashed var(--orange)}
@@ -4059,6 +4072,7 @@ three/build/three.module.js:
 <div class="box everyday"><p class="t">In everyday life: A resident and the board exam</p><p>A resident who memorises the answers of last year's exam scores perfectly on those questions and poorly on new ones. The training set is last year's exam, and the test set is this year's. Only the second score shows how well the resident has learned cardiology.</p></div>
 <div class="kc" data-answer="1"><p class="q">A model labels 99 percent of its training patients correctly and 71 percent of its test patients. What is the most likely explanation?</p><label><input type="radio" name="kc1" value="0"> The test set is too large</label><label><input type="radio" name="kc1" value="1"> The model has overfitted its training patients</label><label><input type="radio" name="kc1" value="2"> The variables have no units</label><label><input type="radio" name="kc1" value="3"> The outcome is too common</label><button class="btn" type="button">Check</button><div class="fb"></div><div class="ex" hidden>The large gap between the two sets is the sign of overfitting: The model has learned details of its own patients that do not carry over. Only the result on the test set estimates what it would do in the clinic.</div></div>
 <h3 id="linear-regression">Regression: A straight line through the patients</h3>
+<div class="box databox data" id="data-cleveland"><p class="t"><span class="dtag">Data set</span> The Cleveland data of Week 1</p><p>The examples of the first topics use the Cleveland data of the UCI Heart Disease collection, which Week 1 presented: 303 patients referred for coronary angiography, with 14 variables each. The regression below predicts the highest heart rate in the exercise test, the column <code>thalach</code>, from age, the column <code>age</code>. The pipeline that follows uses the same data.</p><dl class="facts"><div><dt>File</dt><dd><code>data/uci-heart-disease/processed.cleveland.data</code></dd></div><div><dt>Size</dt><dd>303 rows, one per patient, and 14 columns</dd></div><div><dt>License</dt><dd>CC BY 4.0</dd></div></dl><p class="dlinks"><a href="https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-01/lecture.html#data-cleveland">Columns and first rows in Week 1 ↗</a> · <a href="https://github.com/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/data/uci-heart-disease/processed.cleveland.data">View the file on GitHub ↗</a></p></div>
 <p>The simplest regression model draws a straight line through the patients. With one variable $x$, it predicts the outcome $y$ with a slope $b_1$ and an intercept $b_0$. The method of <i>least squares</i> chooses the line with the smallest sum of squared errors, and the coefficient of determination $R^2$ gives the share of the variance of $y$ that the line explains:</p>
 <div class="eq">$$\hat{y} = b_0 + b_1 x, \qquad b_0 = \bar{y} - b_1 \bar{x}$$</div>
 <div class="eq">$$b_1 = \frac{\sum_i (x_i - \bar{x})(y_i - \bar{y})}{\sum_i (x_i - \bar{x})^2}$$</div>
@@ -4074,12 +4088,13 @@ three/build/three.module.js:
 <div class="kc" data-answer="1"><p class="q">Why is the standardisation of the variables a step of the pipeline rather than a preparation done once on all 303 patients?</p><label><input type="radio" name="kc2" value="0"> Because scikit-learn cannot standardise a table outside a pipeline</label><label><input type="radio" name="kc2" value="1"> Because the mean and the standard deviation would otherwise be learned partly from the test patients</label><label><input type="radio" name="kc2" value="2"> Because standardisation changes the outcome</label><label><input type="radio" name="kc2" value="3"> Because a pipeline makes the model more accurate on the training set</label><button class="btn" type="button">Check</button><div class="fb"></div><div class="ex" hidden>The test patients stand for the new patients of the clinic, whose values are not known when the model is built. A pipeline learns the mean and the standard deviation from the training patients only and applies them unchanged to the test patients.</div></div>
 <div class="box stop" id="stop-1"><p class="t">Python notebook, Stop 1: The Cleveland data ready for a model</p><p>This stop prepares the Cleveland data for a model. The columns and the rows of the table are selected, the missing values are counted and filled, the chest pain is turned into dummy variables, and the patients are split into a training and a test set. A straight line then predicts the highest heart rate from age, and a pipeline does the same with seven variables.</p><p class="how-t"><b>The stop has three parts. Each part opens with the button of its own colour below.</b></p><div class="parts3"><div class="pcard basics"><a class="pbtn" href="https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-02/NB02_machine_learning_fundamentals.ipynb#scrollTo=stop-1-basics">1 · Python basics ↗</a><p>The Python constructs of the stop are taught with small examples.</p></div><div class="pcard prompt"><a class="pbtn" href="https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-02/NB02_machine_learning_fundamentals.ipynb#scrollTo=stop-1-prompt">2 · Prompt and application ↗</a><p>An AI tool writes the code of the application from a ready prompt.</p></div><div class="pcard app"><a class="pbtn" href="https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-02/NB02_machine_learning_fundamentals.ipynb#scrollTo=stop-1-app">3 · Ready application ↗</a><p>The complete code of the application is given step by step.</p></div></div><p class="small">Working in Jupyter on your own computer: <a href="NB02_machine_learning_fundamentals.ipynb" download>download the Python notebook</a>, open it and go to the heading «Stop 1».</p></div>
 <h2 id="topic-2">Topic 2: Logistic regression: Predicting the risk of CAD</h2>
-<h3 id="the-registry-grows">The risk outpatient clinic and the registry of 2,000 patients</h3>
-<p>With this week, the virtual clinic opens its risk outpatient clinic, and its registry grows from 500 to 2,000 synthetic patients. The first 500 patients keep all their values, so the patients of Week 1 are still the same people. The registry of the risk outpatient clinic adds six echocardiographic measurements of every patient: the left ventricular end-diastolic diameter, the thickness of the interventricular septum, the left ventricular mass index, the left atrial volume index, the ratio E/e' and the tricuspid annular plane systolic excursion (TAPSE).</p>
-<p><b>Obtaining the data.</b> The registry of the risk outpatient clinic is the file <code>registry_2000.csv</code> in the folder <code>data/virtual-clinic</code> of the course repository, with 2,000 rows and 39 columns. The file <code>README.md</code> of the same folder explains every column with its unit. It also gives the effects with which the course generated the CAD of every patient, so a model fitted to the registry can be checked against the truth, which no study on real data can do. The Python notebook downloads the file from the address of the repository on GitHub, as in Week 1.</p>
+<h3 id="the-registry-grows">The registry of 2,000 patients</h3>
+<p>This topic leaves the Cleveland data and turns to the registry of the virtual clinic, which grows with this week from 500 to 2,000 synthetic patients. The first 500 patients keep all their values, so the patients of Week 1 are still the same people. The registry adds six echocardiographic measurements of every patient: the left ventricular end-diastolic diameter, the thickness of the interventricular septum, the left ventricular mass index, the left atrial volume index, the ratio E/e' and the tricuspid annular plane systolic excursion (TAPSE).</p>
+<div class="box databox data" id="data-registry2000"><p class="t"><span class="dtag">Data set</span> The registry of 2,000 patients</p><p>The registry is the file <code>registry_2000.csv</code> in the folder <code>data/virtual-clinic</code> of the course repository. The file <code>README.md</code> of the same folder explains every column with its unit. It also gives the effects with which the course generated the CAD of every patient, so a model fitted to the registry can be checked against the truth, which no study on real data can do. The Python notebook downloads the file from GitHub, as in Week 1.</p><dl class="facts"><div><dt>File</dt><dd><code>data/virtual-clinic/registry_2000.csv</code></dd></div><div><dt>Size</dt><dd>2,000 rows and 39 columns (the 33 columns of Week 1 and six echocardiographic columns)</dd></div><div><dt>Patients</dt><dd>852 women and 1,148 men; CAD at angiography in 1,065</dd></div><div><dt>Main diagnosis</dt><dd><code>none</code> 814, <code>CCS</code> 662, <code>HFrEF</code> 206, <code>HFpEF</code> 201, <code>ACS</code> 117</dd></div><div><dt>License</dt><dd>CC BY 4.0</dd></div></dl><p class="tcap">The six echocardiographic columns added to the registry</p><div class="tablewrap"><table><tr><th>Column</th><th>Meaning</th><th>Unit</th></tr><tr><td><code>lvedd_mm</code></td><td>Left ventricular end-diastolic diameter</td><td>mm</td></tr><tr><td><code>ivs_mm</code></td><td>Thickness of the interventricular septum</td><td>mm</td></tr><tr><td><code>lv_mass_index</code></td><td>Left ventricular mass index</td><td>g/m²</td></tr><tr><td><code>lavi</code></td><td>Left atrial volume index</td><td>mL/m²</td></tr><tr><td><code>e_e_prime</code></td><td>E/e', the ratio of the early mitral inflow velocity to the early diastolic velocity of the mitral annulus</td><td>none</td></tr><tr><td><code>tapse_mm</code></td><td>Tricuspid annular plane systolic excursion (TAPSE)</td><td>mm</td></tr></table></div><p class="tcap">The first five patients of the registry, with 12 of its 39 columns</p><div class="tablewrap"><table class="wide"><tr><th><code>patient_id</code></th><th><code>age</code></th><th><code>sex</code></th><th><code>cad</code></th><th><code>main_diagnosis</code></th><th><code>lvef</code></th><th><code>lvedd_mm</code></th><th><code>ivs_mm</code></th><th><code>lv_mass_index</code></th><th><code>lavi</code></th><th><code>e_e_prime</code></th><th><code>tapse_mm</code></th></tr><tr><td>VC-0001</td><td>56</td><td>F</td><td>0</td><td>none</td><td>61</td><td>44</td><td>8.4</td><td>57</td><td>35</td><td>6.9</td><td>21</td></tr><tr><td>VC-0002</td><td>44</td><td>F</td><td>0</td><td>none</td><td>65</td><td>45</td><td>9.7</td><td>88</td><td>16</td><td>8.6</td><td>24</td></tr><tr><td>VC-0003</td><td>73</td><td>F</td><td>0</td><td>none</td><td>59</td><td>41</td><td>10.6</td><td>77</td><td>30</td><td>8.0</td><td>17</td></tr><tr><td>VC-0004</td><td>77</td><td>F</td><td>0</td><td>none</td><td>66</td><td>45</td><td>8.8</td><td>80</td><td>31</td><td>12.7</td><td>24</td></tr><tr><td>VC-0005</td><td>74</td><td>F</td><td>0</td><td>none</td><td>54</td><td>44</td><td>10.6</td><td>92</td><td>24</td><td>7.8</td><td>25</td></tr></table></div><p class="dlinks"><a href="https://github.com/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/data/virtual-clinic/registry_2000.csv">View the whole file on GitHub ↗</a> · <a href="https://github.com/utkukose/ai-cardiology-tkd-NB-lecture/tree/main/data/virtual-clinic">Read the explanation of every column (README) ↗</a> · <a href="https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-01/lecture.html#data-registry">The 33 columns of Week 1 ↗</a></p></div>
 <h3 id="logistic-regression">From risk factors to a probability</h3>
 <p>Logistic regression is the most common model for an outcome of yes or no in clinical research. It adds the risk factors of a patient, each with its own weight, into one number $z$, the <i>linear predictor</i>, and turns $z$ into a probability with the logistic function:</p>
 <div class="eq">$$z = \beta_0 + \beta_1 x_1 + \beta_2 x_2 + \dots + \beta_k x_k, \qquad p = \frac{1}{1 + e^{-z}}$$</div>
+<p><b>Odds and odds ratio.</b> The coefficients of the model are read on the scale of the odds. The odds of the outcome are the exponential of the linear predictor, and every coefficient gives an odds ratio:</p>
 <div class="eq">$$\frac{p}{1 - p} = e^{z}, \qquad OR_j = e^{\beta_j}$$</div>
 <div class="tablewrap"><table class="sym"><tr><th>Symbol</th><th>Meaning</th><th>Unit</th></tr><tr><td>$x_j$</td><td>value of risk factor $j$ (0 or 1, or a number)</td><td>unit of the factor</td></tr><tr><td>$\beta_0$</td><td>intercept: the log-odds when every $x_j$ is 0</td><td>none</td></tr><tr><td>$\beta_j$</td><td>coefficient: change of the log-odds for one unit of $x_j$</td><td>per unit of $x_j$</td></tr><tr><td>$z$</td><td>linear predictor, the log-odds of the patient</td><td>none</td></tr><tr><td>$p$</td><td>probability of the outcome</td><td>0 to 1</td></tr><tr><td>$OR_j$</td><td>odds ratio of risk factor $j$</td><td>none</td></tr></table></div>
 <p>The <i>odds</i> $p/(1 - p)$ compare the chance of the outcome with the chance of its absence: A probability of 0.8 gives odds of 4, four to one. Each coefficient is the logarithm of an odds ratio, so $e^{\beta_j}$ tells how many times the odds change for one unit of $x_j$ when the other factors stay the same. The model is fitted by <i>maximum likelihood</i>: It chooses the coefficients that make the observed outcomes of the training patients most probable.</p>
@@ -4092,7 +4107,7 @@ three/build/three.module.js:
 <figure><img src="figures/w02_coefs.png" alt="The figure shows the coefficients of the model of CAD fitted to the 1,400 training patients of the registry (red) against the true coefficients with which the course generated the disease (grey). The black lines give the range of the middle 95 percent of 200 bootstrap refits." width="1094" height="591" loading="lazy"><figcaption>The figure shows the coefficients of the model of CAD fitted to the 1,400 training patients of the registry (red) against the true coefficients with which the course generated the disease (grey). The black lines give the range of the middle 95 percent of 200 bootstrap refits.</figcaption></figure>
 <p>The model gives VC-0246 a probability of 0.779, close to his true probability of 0.796. His angiogram in the registry is nevertheless normal. The model is not wrong: Of 100 men like him, about 80 have CAD, and he is one of the other 20. A probability guides the choice of the next test, such as stress imaging or angiography, and it never replaces the diagnosis.</p>
 <div class="kc" data-answer="1"><p class="q">In a logistic regression, smoking has the coefficient $\beta = 0.60$. What does this mean?</p><label><input type="radio" name="kc3" value="0"> Smoking adds 0.60 to the probability of disease</label><label><input type="radio" name="kc3" value="1"> Smoking multiplies the odds of disease by $e^{0.60} = 1.82$ when the other factors stay the same</label><label><input type="radio" name="kc3" value="2"> 60 percent of smokers have the disease</label><label><input type="radio" name="kc3" value="3"> Smoking multiplies the probability of disease by 1.82</label><button class="btn" type="button">Check</button><div class="fb"></div><div class="ex" hidden>A coefficient acts on the log-odds, so its exponential is an odds ratio. The odds are multiplied by 1.82; the probability changes by an amount that depends on where the patient lies on the logistic curve.</div></div>
-<div class="box stop" id="stop-2"><p class="t">Python notebook, Stop 2: The CAD model of the risk outpatient clinic</p><p>This stop fits the model of CAD of the risk outpatient clinic. The registry of 2,000 patients is downloaded, the eight risk factors are coded as in the generation of the data, and logistic regression learns from 1,400 training patients. The learned coefficients and odds ratios are compared with the true ones, and the probability of VC-0246 is computed by hand and with the model.</p><p class="how-t"><b>The stop has three parts. Each part opens with the button of its own colour below.</b></p><div class="parts3"><div class="pcard basics"><a class="pbtn" href="https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-02/NB02_machine_learning_fundamentals.ipynb#scrollTo=stop-2-basics">1 · Python basics ↗</a><p>The Python constructs of the stop are taught with small examples.</p></div><div class="pcard prompt"><a class="pbtn" href="https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-02/NB02_machine_learning_fundamentals.ipynb#scrollTo=stop-2-prompt">2 · Prompt and application ↗</a><p>An AI tool writes the code of the application from a ready prompt.</p></div><div class="pcard app"><a class="pbtn" href="https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-02/NB02_machine_learning_fundamentals.ipynb#scrollTo=stop-2-app">3 · Ready application ↗</a><p>The complete code of the application is given step by step.</p></div></div><p class="small">Working in Jupyter on your own computer: <a href="NB02_machine_learning_fundamentals.ipynb" download>download the Python notebook</a>, open it and go to the heading «Stop 2».</p></div>
+<div class="box stop" id="stop-2"><p class="t">Python notebook, Stop 2: The CAD model of the registry</p><p>This stop fits the model of CAD to the registry. The registry of 2,000 patients is downloaded, the eight risk factors are coded as in the generation of the data, and logistic regression learns from 1,400 training patients. The learned coefficients and odds ratios are compared with the true ones, and the probability of VC-0246 is computed by hand and with the model.</p><p class="how-t"><b>The stop has three parts. Each part opens with the button of its own colour below.</b></p><div class="parts3"><div class="pcard basics"><a class="pbtn" href="https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-02/NB02_machine_learning_fundamentals.ipynb#scrollTo=stop-2-basics">1 · Python basics ↗</a><p>The Python constructs of the stop are taught with small examples.</p></div><div class="pcard prompt"><a class="pbtn" href="https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-02/NB02_machine_learning_fundamentals.ipynb#scrollTo=stop-2-prompt">2 · Prompt and application ↗</a><p>An AI tool writes the code of the application from a ready prompt.</p></div><div class="pcard app"><a class="pbtn" href="https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-02/NB02_machine_learning_fundamentals.ipynb#scrollTo=stop-2-app">3 · Ready application ↗</a><p>The complete code of the application is given step by step.</p></div></div><p class="small">Working in Jupyter on your own computer: <a href="NB02_machine_learning_fundamentals.ipynb" download>download the Python notebook</a>, open it and go to the heading «Stop 2».</p></div>
 <h2 id="topic-3">Topic 3: Cross-validation, ROC-AUC; interpreting sensitivity and specificity</h2>
 <h3 id="confusion-matrix">A threshold and the confusion matrix</h3>
 <p>A probability becomes a decision only with a <i>threshold</i>: Patients at or above it are called positive. Counting the decisions against the truth gives the <i>confusion matrix</i> with the true positives (TP), the false positives (FP), the true negatives (TN) and the false negatives (FN). Four measures follow from it:</p>
@@ -4135,13 +4150,15 @@ three/build/three.module.js:
 <div class="kc" data-answer="1"><p class="q">A random forest reaches an AUC of 1.000 on its training patients and of 0.68 on its test patients. What should be done first?</p><label><input type="radio" name="kc6" value="0"> Report the training AUC, because it shows what the model can do</label><label><input type="radio" name="kc6" value="1"> Limit the growth of the trees, for example with a minimum number of patients per leaf, and compare again on the test set</label><label><input type="radio" name="kc6" value="2"> Add more trees until the test AUC reaches 1.000</label><label><input type="radio" name="kc6" value="3"> Use the test set for training as well</label><button class="btn" type="button">Check</button><div class="fb"></div><div class="ex" hidden>The gap shows that the trees have memorised their training patients. A setting that keeps the leaves large reduces the memorising, and only the test set or a cross-validation shows whether this helps.</div></div>
 <div class="box stop" id="stop-4"><p class="t">Python notebook, Stop 4: A decision tree and a random forest</p><p>This stop compares three models of CAD on the same patients. A decision tree with three levels is fitted and drawn, the Gini impurity of its root is computed by hand, and trees of growing depth show overfitting. A random forest of 300 trees is fitted with and without a minimum size of the leaves, its permutation importance is plotted, and the three models are compared on the test set and in five-fold cross-validation.</p><p class="how-t"><b>The stop has three parts. Each part opens with the button of its own colour below.</b></p><div class="parts3"><div class="pcard basics"><a class="pbtn" href="https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-02/NB02_machine_learning_fundamentals.ipynb#scrollTo=stop-4-basics">1 · Python basics ↗</a><p>The Python constructs of the stop are taught with small examples.</p></div><div class="pcard prompt"><a class="pbtn" href="https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-02/NB02_machine_learning_fundamentals.ipynb#scrollTo=stop-4-prompt">2 · Prompt and application ↗</a><p>An AI tool writes the code of the application from a ready prompt.</p></div><div class="pcard app"><a class="pbtn" href="https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-02/NB02_machine_learning_fundamentals.ipynb#scrollTo=stop-4-app">3 · Ready application ↗</a><p>The complete code of the application is given step by step.</p></div></div><p class="small">Working in Jupyter on your own computer: <a href="NB02_machine_learning_fundamentals.ipynb" download>download the Python notebook</a>, open it and go to the heading «Stop 4».</p></div>
 <h2 id="topic-5">Topic 5: Mini project: A CAD prediction model with the Cleveland Heart Disease data set, ROC curve and AUC analysis</h2>
+<div class="box databox switch" id="data-back-to-cleveland"><p class="t"><span class="dtag">Change of data set</span> Back to the Cleveland data</p><p>The mini project leaves the registry of the virtual clinic and returns to the Cleveland data of Topic 1. Its outcome is the presence of CAD at angiography, a grade of 1 or more in the column <code>num</code>.</p></div>
 <p>The mini project applies the steps of the first part of the week to a real data set. The Cleveland data of the UCI Heart Disease collection, which Week 1 summarised, describe 303 patients who were referred for coronary angiography at the Cleveland Clinic [<a href="#ref-8">8</a>]. Of them, 139 had a narrowing of more than 50 percent in at least one major vessel. The model uses seven variables, age, sex, resting blood pressure, cholesterol, the highest heart rate, exercise angina and ST depression, and the type of chest pain as three dummy variables.</p>
 <p>A pipeline of standardisation and logistic regression learns from 227 training patients, and the 76 test patients give the ROC curve. The model reaches an AUC of 0.931 on the test set. At the threshold 0.5, it finds 28 of the 35 patients with CAD, $Se = 0.800$, and leaves 37 of the 41 patients without CAD negative, $Sp = 0.902$. Five-fold cross-validation gives 0.871 ± 0.021. This lower value is the more honest estimate, because a test set of 76 patients is small, and the AUC of a single split can be lucky.</p>
 <figure><img src="figures/w02_mini.png" alt="The figure shows the mini project. Left: the ROC curve of the model of the Cleveland data on its 76 test patients (AUC 0.931), with the threshold 0.5 and the point of the largest Youden index at 0.445. Right: the odds ratio of each variable for one standard deviation, or for the dummy variables of the chest pain against typical angina." width="1574" height="614" loading="lazy"><figcaption>The figure shows the mini project. Left: the ROC curve of the model of the Cleveland data on its 76 test patients (AUC 0.931), with the threshold 0.5 and the point of the largest Youden index at 0.445. Right: the odds ratio of each variable for one standard deviation, or for the dummy variables of the chest pain against typical angina.</figcaption></figure>
 <p>After the standardisation, each odds ratio refers to one standard deviation (SD) of its variable, so the ratios can be compared with each other: 2.07 per SD of ST depression, 2.23 for male sex and 0.58 per SD of the highest heart rate. The highest odds of the chest pain belong to the patients without chest pain, 2.25 against typical angina. A likely explanation is the selection of the patients: A patient without chest pain usually reaches angiography only when other findings, such as an abnormal exercise test, point to CAD. A tree with three levels reaches an AUC of 0.812 on the same test set and a random forest of 300 trees 0.904; in five-fold cross-validation, they reach 0.787 and 0.865. On the real data, the forest comes close to logistic regression, and the single tree stays behind both.</p>
 <div class="box stop" id="stop-5"><p class="t">Python notebook, Stop 5: Mini project: The CAD model of the Cleveland data</p><p>This stop builds the mini project as one application: the download of the Cleveland data, the table of the model, the pipeline of standardisation and logistic regression, the ROC curve with the AUC, the confusion matrix at 0.5, the odds ratios per standard deviation, five-fold cross-validation and the comparison with a tree and a forest.</p><p class="how-t"><b>The stop has three parts. Each part opens with the button of its own colour below.</b></p><div class="parts3"><div class="pcard basics"><a class="pbtn" href="https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-02/NB02_machine_learning_fundamentals.ipynb#scrollTo=stop-5-basics">1 · Python basics ↗</a><p>The Python constructs of the stop are taught with small examples.</p></div><div class="pcard prompt"><a class="pbtn" href="https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-02/NB02_machine_learning_fundamentals.ipynb#scrollTo=stop-5-prompt">2 · Prompt and application ↗</a><p>An AI tool writes the code of the application from a ready prompt.</p></div><div class="pcard app"><a class="pbtn" href="https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-02/NB02_machine_learning_fundamentals.ipynb#scrollTo=stop-5-app">3 · Ready application ↗</a><p>The complete code of the application is given step by step.</p></div></div><p class="small">Working in Jupyter on your own computer: <a href="NB02_machine_learning_fundamentals.ipynb" download>download the Python notebook</a>, open it and go to the heading «Stop 5».</p></div>
 <h2 id="topic-6">Topic 6: Finding subgroups of patients with k-means</h2>
-<p>The second part of the week turns to unsupervised learning. The European guideline divides heart failure by the left ventricular ejection fraction (LVEF): reduced (HFrEF) at 40 percent or below, mildly reduced between 41 and 49 percent, and preserved (HFpEF) at 50 percent or above, with structural or functional changes of the heart and raised natriuretic peptides [<a href="#ref-9">9</a>]. Patients with HFpEF form a mixed group, and <i>phenomapping</i> looks for subgroups with a shared biology and prognosis without being told what to look for [<a href="#ref-10">10</a>]. The registry of the risk outpatient clinic holds 407 patients with heart failure: 206 with HFrEF and 201 with HFpEF.</p>
+<p>The second part of the week turns to unsupervised learning. The European guideline divides heart failure by the left ventricular ejection fraction (LVEF): reduced (HFrEF) at 40 percent or below, mildly reduced between 41 and 49 percent, and preserved (HFpEF) at 50 percent or above, with structural or functional changes of the heart and raised natriuretic peptides [<a href="#ref-9">9</a>]. Patients with HFpEF form a mixed group, and <i>phenomapping</i> looks for subgroups with a shared biology and prognosis without being told what to look for [<a href="#ref-10">10</a>].</p>
+<div class="box databox switch" id="data-hf407"><p class="t"><span class="dtag">Change of data set</span> The patients with heart failure in the registry</p><p>The second part of the week leaves the Cleveland data of the mini project and returns to the registry of the virtual clinic. This part works with the 407 patients with heart failure, the rows of <code>registry_2000.csv</code> whose main diagnosis is HFrEF or HFpEF. The clustering uses nine clinical, laboratory and echocardiographic variables of these patients.</p><dl class="facts"><div><dt>Patients</dt><dd>407 (206 with HFrEF and 201 with HFpEF)</dd></div><div><dt>File</dt><dd><code>data/virtual-clinic/registry_2000.csv</code>, the rows with <code>main_diagnosis</code> HFrEF or HFpEF</dd></div></dl></div>
 <p><i>k-means</i> is the simplest method of clustering [<a href="#ref-11">11</a>]. It places $k$ centres, assigns every patient to the nearest centre, moves each centre to the mean of its patients and repeats the two steps until no patient changes cluster. Each round lowers the <i>within-cluster sum of squares (WCSS)</i>. The <i>silhouette</i> asks whether a patient lies closer to its own cluster than to the nearest other cluster [<a href="#ref-12">12</a>]:</p>
 <div class="eq">$$WCSS = \sum_{k=1}^{K} \sum_{i \in C_k} \lVert \mathbf{x}_i - \mu_k \rVert^2, \qquad s(i) = \frac{b(i) - a(i)}{\max\{a(i),\, b(i)\}}$$</div>
 <div class="tablewrap"><table class="sym"><tr><th>Symbol</th><th>Meaning</th><th>Unit</th></tr><tr><td>$\mathbf{x}_i$</td><td>standardised values of patient $i$</td><td>z-scores</td></tr><tr><td>$\mu_k$</td><td>centre of cluster $k$, the mean of its patients</td><td>z-scores</td></tr><tr><td>$C_k$</td><td>patients of cluster $k$</td><td>none</td></tr><tr><td>$a(i)$</td><td>mean distance of patient $i$ to the other patients of its own cluster</td><td>z-scores</td></tr><tr><td>$b(i)$</td><td>mean distance of patient $i$ to the patients of the nearest other cluster</td><td>z-scores</td></tr><tr><td>$s(i)$</td><td>silhouette of patient $i$, from −1 to 1</td><td>none</td></tr></table></div>
@@ -4162,14 +4179,15 @@ three/build/three.module.js:
 <div class="kc" data-answer="1"><p class="q">On a t-SNE map, cluster A lies twice as far from cluster B as from cluster C. What can be concluded?</p><label><input type="radio" name="kc8" value="0"> A is twice as different from B as from C</label><label><input type="radio" name="kc8" value="1"> Very little: Distances between clusters on a t-SNE map are not reliable</label><label><input type="radio" name="kc8" value="2"> B and C are the same phenogroup</label><label><input type="radio" name="kc8" value="3"> The perplexity was too low</label><button class="btn" type="button">Check</button><div class="fb"></div><div class="ex" hidden>t-SNE keeps the neighbours of each patient and gives up the large distances. The positions of whole clusters change with the perplexity and the random start.</div></div>
 <div class="box stop" id="stop-6"><p class="t">Python notebook, Stop 6: Subgroups of heart failure and their maps</p><p>This stop clusters the 407 patients with heart failure of the registry. Nine variables are standardised, k-means is fitted for $k$ from 2 to 6, and the WCSS and the silhouette are plotted. Three clusters are described in a table and drawn on the first two principal components, on a t-SNE map and on a UMAP map.</p><p class="how-t"><b>The stop has three parts. Each part opens with the button of its own colour below.</b></p><div class="parts3"><div class="pcard basics"><a class="pbtn" href="https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-02/NB02_machine_learning_fundamentals.ipynb#scrollTo=stop-6-basics">1 · Python basics ↗</a><p>The Python constructs of the stop are taught with small examples.</p></div><div class="pcard prompt"><a class="pbtn" href="https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-02/NB02_machine_learning_fundamentals.ipynb#scrollTo=stop-6-prompt">2 · Prompt and application ↗</a><p>An AI tool writes the code of the application from a ready prompt.</p></div><div class="pcard app"><a class="pbtn" href="https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-02/NB02_machine_learning_fundamentals.ipynb#scrollTo=stop-6-app">3 · Ready application ↗</a><p>The complete code of the application is given step by step.</p></div></div><p class="small">Working in Jupyter on your own computer: <a href="NB02_machine_learning_fundamentals.ipynb" download>download the Python notebook</a>, open it and go to the heading «Stop 6».</p></div>
 <h2 id="topic-8">Topic 8: Survival analysis: The Kaplan-Meier curve</h2>
-<p>Prognosis is a question of time: not only <i>whether</i> an event happens, but <i>when</i>. The registry of the risk outpatient clinic follows every patient for up to five years, until death or a first hospitalisation for heart failure. Follow-up ends at different times for different patients, at the end of the study or when a patient moves away. A patient free of events at the last contact is <i>censored</i>: The event may come later, but it was not seen. Dropping such patients or counting them as free of events both bias the result. The Kaplan-Meier estimator uses every patient for as long as the patient was followed [<a href="#ref-16">16</a>]:</p>
+<p>Prognosis is a question of time: not only <i>whether</i> an event happens, but <i>when</i>. The registry of the virtual clinic follows every patient for up to five years, until death or a first hospitalisation for heart failure. Follow-up ends at different times for different patients, at the end of the study or when a patient moves away. A patient free of events at the last contact is <i>censored</i>: The event may come later, but it was not seen. Dropping such patients or counting them as free of events both bias the result.</p>
+<p><b>The Kaplan-Meier estimator.</b> To estimate the probability of staying free of events without dropping the censored patients, the Kaplan-Meier estimator uses every patient for as long as the patient was followed. At every time of an event, it multiplies the probability so far by the share of the patients at risk who stay free of events [<a href="#ref-16">16</a>]:</p>
 <div class="eq">$$S(t) = \prod_{t_i \le t} \left(1 - \frac{d_i}{n_i}\right)$$</div>
 <div class="tablewrap"><table class="sym"><tr><th>Symbol</th><th>Meaning</th><th>Unit</th></tr><tr><td>$t_i$</td><td>a time at which at least one event happens</td><td>months</td></tr><tr><td>$n_i$</td><td>patients at risk just before $t_i$: still followed and free of events</td><td>patients</td></tr><tr><td>$d_i$</td><td>events at $t_i$</td><td>patients</td></tr><tr><td>$S(t)$</td><td>estimated probability of being free of events after time $t$</td><td>0 to 1</td></tr></table></div>
-<p><b>Obtaining the data.</b> The follow-up of the registry is the file <code>followup.csv</code> in the folder <code>data/virtual-clinic</code> of the course repository. It holds one row for each of the 2,000 patients: the number of the patient, the months of follow-up, the event (1 for an event, 0 for a censored patient) and the type of the first event, death or hospitalisation for heart failure. The follow-up is joined to the registry by the number of the patient.</p>
+<div class="box databox data" id="data-followup"><p class="t"><span class="dtag">Data set</span> The follow-up of the registry</p><p>The follow-up of the registry is the file <code>followup.csv</code> in the folder <code>data/virtual-clinic</code> of the course repository. It holds one row for each of the 2,000 patients: the number of the patient, the months of follow-up, the event (1 for an event, 0 for a censored patient) and the type of the first event, death or hospitalisation for heart failure. The follow-up is joined to the registry by the number of the patient.</p><dl class="facts"><div><dt>File</dt><dd><code>data/virtual-clinic/followup.csv</code></dd></div><div><dt>Size</dt><dd>2,000 rows, one per patient, and 4 columns</dd></div><div><dt>Events</dt><dd>205 events, 100 deaths and 105 hospitalisations for heart failure; 1,795 censored patients</dd></div><div><dt>Follow-up</dt><dd>median 43.9 months, at most 60 months</dd></div><div><dt>License</dt><dd>CC BY 4.0</dd></div></dl><p class="tcap">Five rows of the file (the first three, the first death and the first hospitalisation)</p><div class="tablewrap"><table><tr><th><code>patient_id</code></th><th><code>followup_months</code></th><th><code>event</code></th><th><code>event_type</code></th></tr><tr><td>VC-0001</td><td>59.6</td><td>0</td><td>none</td></tr><tr><td>VC-0002</td><td>55.8</td><td>0</td><td>none</td></tr><tr><td>VC-0003</td><td>58.3</td><td>0</td><td>none</td></tr><tr><td>VC-0039</td><td>12.4</td><td>1</td><td>death</td></tr><tr><td>VC-0027</td><td>40.4</td><td>1</td><td>hf_hospitalisation</td></tr></table></div><p class="dlinks"><a href="https://github.com/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/data/virtual-clinic/followup.csv">View the whole file on GitHub ↗</a> · <a href="https://github.com/utkukose/ai-cardiology-tkd-NB-lecture/tree/main/data/virtual-clinic">Read the explanation of the columns (README) ↗</a></p></div>
 <div class="box example" id="worked-example-ten-patients-by-hand"><p class="t">Worked example: Ten patients by hand</p><ol><li>Ten patients are followed for 2, 3, 3, 5, 6, 8, 9, 11, 12 and 12 months. Events happen at months 2, 3, 5, 8 and 11; one patient of month 3 and the patients of months 6, 9 and 12 are censored.</li><li>Month 2: $n = 10$, $d = 1$, so $S = 1 \times (1 - 1/10) = 0.900$.</li><li>Month 3: $n = 9$, $d = 1$, so $S = 0.900 \times (1 - 1/9) = 0.800$. The patient censored at month 3 leaves the risk set afterwards.</li><li>Month 5: $n = 7$, $d = 1$, so $S = 0.800 \times (6/7) = 0.686$. Month 8: $n = 5$, $S = 0.686 \times (4/5) = 0.549$.</li><li>Month 11: $n = 3$, $S = 0.549 \times (2/3) = 0.366$. The curve steps down only at events; the censored patients only shrink $n$.</li></ol></div>
 <div class="anim" id="anim-km"><p class="t">The Kaplan-Meier curve, one month at a time</p><canvas></canvas><div class="sl"><label>Time (months)</label><input type="range" min="0" max="26" step="1" value="26" aria-label="Time (months)"></div><div class="readout"></div><p class="small">Move the time and follow the curve of the ten patients of the worked example. A dot marks each event and a tick each censored patient; the readout gives the patients at risk and the estimate at the chosen month.</p></div>
 <div class="box labbox" id="lab-d"><p class="t">Interactive lab, Part D.</p><p>Edit the follow-up times and the events of ten patients, or load a preset, and follow the table of $n_i$, $d_i$, $1 - d_i/n_i$ and $S(t)$ while the curve is drawn.</p><a class="btn" href="lab.html#part-d">Open Part D</a><p class="small">When you have finished the part, the link «Back to the lecture page» at its end brings you back to this box.</p></div>
-<p>The <i>log-rank test</i> compares two or more curves. At every time of an event, it splits the events of all patients among the groups in proportion to their patients at risk. This gives the expected number of events $E_g$ of each group, which the test compares with the observed number $O_g$ [<a href="#ref-17">17</a>]:</p>
+<p><b>Comparing curves: the log-rank test.</b> The <i>log-rank test</i> compares two or more curves. At every time of an event, it splits the events of all patients among the groups in proportion to their patients at risk. This gives the expected number of events $E_g$ of each group, which the test compares with the observed number $O_g$ [<a href="#ref-17">17</a>]:</p>
 <div class="eq">$$E_g = \sum_i d_i \frac{n_{gi}}{n_i}, \qquad X^2 = \sum_{g=1}^{G} \frac{(O_g - E_g)^2}{E_g}, \quad df = G - 1$$</div>
 <div class="tablewrap"><table class="sym"><tr><th>Symbol</th><th>Meaning</th><th>Unit</th></tr><tr><td>$n_{gi}$</td><td>patients of group $g$ at risk just before $t_i$</td><td>patients</td></tr><tr><td>$O_g, E_g$</td><td>observed and expected events of group $g$</td><td>events</td></tr><tr><td>$X^2, df$</td><td>test statistic and its degrees of freedom, with $G$ groups</td><td>none</td></tr></table></div>
 <div class="box example" id="worked-example-hfref-against-hfpef-in-the-registry"><p class="t">Worked example: HFrEF against HFpEF in the registry</p><ol><li>Of the 206 patients with HFrEF, 83 have an event during follow-up; of the 201 patients with HFpEF, 70.</li><li>At 24 months, the Kaplan-Meier estimate is 0.733 for HFrEF and 0.788 for HFpEF.</li><li>The expected numbers of events are 74.91 for HFrEF and 78.09 for HFpEF.</li><li>$X^2$ $= (83$​${}- 74.91)^2/74.91$​${}+ (70$​${}- 78.09)^2/78.09$ $= 0.874 + 0.839$ $= 1.71$ with $df = 1$, so $p = 0.19$.</li><li>The classification by ejection fraction alone does not separate the prognosis of the patients with heart failure in the registry.</li></ol></div>
@@ -4179,13 +4197,13 @@ three/build/three.module.js:
 <div class="box stop" id="stop-7"><p class="t">Python notebook, Stop 7: Kaplan-Meier curves of heart failure</p><p>This stop joins the follow-up to the registry and draws Kaplan-Meier curves. The estimator is first written by hand on the ten patients of the worked example. lifelines then draws the curves of HFrEF and HFpEF with their confidence bands, reads the estimates at 12, 24 and 36 months and compares the groups with the log-rank test, by hand and with the library.</p><p class="how-t"><b>The stop has three parts. Each part opens with the button of its own colour below.</b></p><div class="parts3"><div class="pcard basics"><a class="pbtn" href="https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-02/NB02_machine_learning_fundamentals.ipynb#scrollTo=stop-7-basics">1 · Python basics ↗</a><p>The Python constructs of the stop are taught with small examples.</p></div><div class="pcard prompt"><a class="pbtn" href="https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-02/NB02_machine_learning_fundamentals.ipynb#scrollTo=stop-7-prompt">2 · Prompt and application ↗</a><p>An AI tool writes the code of the application from a ready prompt.</p></div><div class="pcard app"><a class="pbtn" href="https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-02/NB02_machine_learning_fundamentals.ipynb#scrollTo=stop-7-app">3 · Ready application ↗</a><p>The complete code of the application is given step by step.</p></div></div><p class="small">Working in Jupyter on your own computer: <a href="NB02_machine_learning_fundamentals.ipynb" download>download the Python notebook</a>, open it and go to the heading «Stop 7».</p></div>
 <h2 id="topic-9">Topic 9: Dealing with imbalanced data (SMOTE)</h2>
 <p>Many outcomes of cardiology are rare: death within a year, a malignant arrhythmia, a missed myocardial infarction. In the registry, 68 of the 2,000 patients, 3.4 percent, die or are hospitalised for heart failure within 12 months. A model that always answers <i>no event</i> is right in 96.6 percent of the patients and finds nobody. Accuracy rewards the common class, so rare outcomes need other measures and, often, other training.</p>
-<p>Sensitivity and specificity do not depend on how common the condition is, but the predictive values do. Bayes' theorem links them:</p>
+<p><b>Prevalence and the predictive values.</b> A rare outcome changes what a positive result means. Sensitivity and specificity do not depend on how common the condition is, but the predictive values do. Bayes' theorem links them:</p>
 <div class="eq">$$PPV = \frac{Se \cdot \pi}{Se \cdot \pi + (1 - Sp)(1 - \pi)}, \qquad NPV = \frac{Sp\,(1 - \pi)}{Sp\,(1 - \pi) + (1 - Se)\,\pi}$$</div>
 <div class="tablewrap"><table class="sym"><tr><th>Symbol</th><th>Meaning</th><th>Unit</th></tr><tr><td>$\pi$</td><td>prevalence: share of the population with the condition</td><td>0 to 1</td></tr><tr><td>$Se, Sp$</td><td>sensitivity and specificity of the test or of the model</td><td>0 to 1</td></tr></table></div>
 <div class="box example" id="worked-example-the-same-model-in-two-populations"><p class="t">Worked example: The same model in two populations</p><ol><li>A model has $Se = 0.85$ and $Sp = 0.90$.</li><li>In a population with a prevalence of 5 percent: $PPV$ $= (0.85 \times 0.05)/(0.85 \times 0.05$​${}+ 0.10 \times 0.95)$ $= 0.0425/0.1375$ $= 0.309$.</li><li>In a population with a prevalence of 30 percent: $PPV = 0.255/0.325 = 0.785$.</li><li>The same model is right in fewer than one in three of its alarms in the first population and in almost four of five in the second. The NPV moves the other way, from 0.991 to 0.933.</li></ol></div>
 <figure><img src="figures/w02_ppv.png" alt="The figure shows the positive and negative predictive values of a model with $Se = 0.85$ and $Sp = 0.90$ against the prevalence. At 5 percent, the PPV is 0.309; at 30 percent, 0.785." width="850" height="538" loading="lazy"><figcaption>The figure shows the positive and negative predictive values of a model with $Se = 0.85$ and $Sp = 0.90$ against the prevalence. At 5 percent, the PPV is 0.309; at 30 percent, 0.785.</figcaption></figure>
 <p>Two tools help with a rare outcome during training. <i>Class weights</i> make each patient of the rare class count more, with the weight $n/(2 n_k)$ for class $k$: In the 1,400 training patients with 48 events, an event counts $1400/(2 \times 48) = 14.6$ times and a patient without an event 0.52 times. The weights move the model toward the rare class and change where the threshold falls, not the ranking: The sensitivity at 0.5 rises from 0 to 0.65, while the AUC stays at about 0.82. The <i>precision-recall curve</i> draws the PPV, also called precision, against the sensitivity, also called recall, and shows the price of each alarm, which the ROC curve hides when negatives are plentiful [<a href="#ref-19">19</a>]. Its baseline is the prevalence, not 0.5.</p>
-<p>A third tool changes the data instead of the model. The <i>synthetic minority over-sampling technique (SMOTE)</i> creates synthetic patients of the rare class [<a href="#ref-20">20</a>]. For a patient of the rare class, it picks one of the $k$ nearest patients of the same class, usually among five, and places a new patient at a random point of the line between the two:</p>
+<p><b>A tool that changes the data: SMOTE.</b> A third tool changes the data instead of the model. The <i>synthetic minority over-sampling technique (SMOTE)</i> creates synthetic patients of the rare class [<a href="#ref-20">20</a>]. For a patient of the rare class, it picks one of the $k$ nearest patients of the same class, usually among five, and places a new patient at a random point of the line between the two:</p>
 <div class="eq">$$\mathbf{x}_{new} = \mathbf{x}_i + \lambda \, (\mathbf{x}_{nn} - \mathbf{x}_i), \qquad 0 \le \lambda \le 1$$</div>
 <div class="tablewrap"><table class="sym"><tr><th>Symbol</th><th>Meaning</th><th>Unit</th></tr><tr><td>$\mathbf{x}_i$</td><td>standardised values of a patient of the rare class</td><td>z-scores</td></tr><tr><td>$\mathbf{x}_{nn}$</td><td>one of its $k$ nearest neighbours in the same class</td><td>z-scores</td></tr><tr><td>$\lambda$</td><td>random number between 0 and 1</td><td>none</td></tr></table></div>
 <div class="box example" id="worked-example-one-synthetic-patient"><p class="t">Worked example: One synthetic patient</p><ol><li>A patient with an event has the z-scores $(1.2, -0.5)$ for LVEF and log NT-proBNP, and its chosen neighbour has $(1.8, 0.1)$.</li><li>With $\lambda = 0.4$, the new patient lies at $(1.2$​${}+ 0.4 \times 0.6,\;$​${}- 0.5$​${}+ 0.4 \times 0.6)$ $= (1.44, -0.26)$.</li><li>Repeated for random patients and neighbours, the step turns the 48 events of the 1,400 training patients into 1,352 events among 2,704 patients, half of them with an event.</li></ol></div>
@@ -4207,8 +4225,10 @@ three/build/three.module.js:
 <h2 id="weekly-project">Weekly project: The risk outpatient clinic</h2>
 <p>At stage 2 of the virtual clinic, the risk outpatient clinic opens. Stage 1 opened the registry of the clinic and its ECG laboratory. Now the registry has grown to 2,000 patients with echocardiographic details and up to five years of follow-up, and the heart failure service of the outpatient clinic asks a question of prognosis: Do its 407 patients with heart failure form subgroups with a different course, beyond the categories of the ejection fraction?</p>
 <figure><img src="figures/w02_roadmap.png" alt="The figure shows the eleven stages of the virtual clinic. Stage 2, the risk outpatient clinic, adds follow-up to the registry and the first models of machine learning." width="1425" height="515" loading="lazy"><figcaption>The figure shows the eleven stages of the virtual clinic. Stage 2, the risk outpatient clinic, adds follow-up to the registry and the first models of machine learning.</figcaption></figure>
-<p><b>Why this stage, and with which topics?</b> The answer needs the topics of the second part together. The registry is a table of patients (Topic 1), whose nine variables are standardised and clustered with k-means (Topic 6). The clusters are drawn on maps (Topic 7) and followed over time with Kaplan-Meier curves and the log-rank test (Topic 8). Because the course generated the patients, it also hid a phenogroup in every patient with heart failure, in the file <code>phenogroups.csv</code> of the folder <code>data/virtual-clinic</code>: HFrEF, a metabolic HFpEF or a cardiorenal HFpEF. The clustering does not see these phenogroups, and the project compares the clusters with them at the end. The screen of the heart failure service is a small interface in the Python notebook: A patient is chosen from a list, and the screen shows the values of the patient, the cluster and the Kaplan-Meier curve of the cluster.</p>
-<p><b>The case of the week.</b> VC-0303, a woman of 79 years with HFpEF, comes to the heart failure service; her ECG was read in the ECG laboratory in Week 1. Her LVEF is 60 percent, her eGFR 52 mL/min/1.73 m², her NT-proBNP 3,515 pg/mL, her left atrial volume index 45 mL/m² and her E/e' 19. She has hypertension and diabetes. Her diagnosis places her among the patients with HFpEF, of whom 78.8 percent are free of death and of hospitalisation for heart failure at 24 months. Is this the prognosis that applies to her? The 3D animation below follows her visit to the heart failure unit step by step, and the 3D scene after it shows her among the patients with heart failure of the registry.</p>
+<div class="box databox project" id="data-project"><p class="t"><span class="dtag">Data of the project</span> The data of the heart failure service</p><p>The project works with the 407 patients with heart failure of the registry (Topic 6) and with their follow-up (Topic 8). It adds one file that only the project uses: the hidden phenogroups of these patients, with which the clusters are compared at the end.</p><dl class="facts"><div><dt>Registry and follow-up</dt><dd><code>data/virtual-clinic/registry_2000.csv</code>, <code>followup.csv</code></dd></div><div><dt>Phenogroups</dt><dd><code>data/virtual-clinic/phenogroups.csv</code> (407 rows and 2 columns); HFrEF 206, HFpEF-metabolic 106, HFpEF-cardiorenal 95</dd></div></dl><p class="tcap">The first five rows of <code>phenogroups.csv</code></p><div class="tablewrap"><table><tr><th><code>patient_id</code></th><th><code>phenogroup</code></th></tr><tr><td>VC-0009</td><td>HFrEF</td></tr><tr><td>VC-0018</td><td>HFrEF</td></tr><tr><td>VC-0026</td><td>HFrEF</td></tr><tr><td>VC-0027</td><td>HFpEF-cardiorenal</td></tr><tr><td>VC-0028</td><td>HFrEF</td></tr></table></div><p class="dlinks"><a href="https://github.com/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/data/virtual-clinic/phenogroups.csv">View the phenogroups on GitHub ↗</a></p></div>
+<p><b>Why this stage, and with which topics?</b> The answer needs the topics of the second part together. The registry is a table of patients (Topic 1), whose nine variables are standardised and clustered with k-means (Topic 6). The clusters are drawn on maps (Topic 7) and followed over time with Kaplan-Meier curves and the log-rank test (Topic 8). Because the course generated the patients, it also hid a phenogroup in every patient with heart failure: HFrEF, a metabolic HFpEF or a cardiorenal HFpEF. The clustering does not see these phenogroups, and the project compares the clusters with them at the end. The screen of the heart failure service is a small interface in the Python notebook: A patient is chosen from a list, and the screen shows the values of the patient, the cluster and the Kaplan-Meier curve of the cluster.</p>
+<div class="box casebox"><p class="t">The case of the week</p><p>VC-0303, a woman of 79 years with HFpEF, comes to the heart failure service; her ECG was read in the ECG laboratory in Week 1. Her LVEF is 60 percent, her eGFR 52 mL/min/1.73 m², her NT-proBNP 3,515 pg/mL, her left atrial volume index 45 mL/m² and her E/e' 19. She has hypertension and diabetes. Her diagnosis places her among the patients with HFpEF, of whom 78.8 percent are free of death and of hospitalisation for heart failure at 24 months. Is this the prognosis that applies to her?</p></div>
+<p>The 3D animation below follows her visit to the heart failure unit step by step, and the 3D scene after it shows her among the patients with heart failure of the registry.</p>
 <div class="scene story" id="story-w02" data-story="w02"><p class="t">The case of the week in the heart failure unit</p><div class="view"></div><div class="cap" aria-live="polite"></div><div class="ctl steps"><button class="st" type="button">1. Arrival</button><button class="st" type="button">2. Her values</button><button class="st" type="button">3. The average prognosis</button><button class="st" type="button">4. The question of the cardiologist</button></div><div class="ctl"><button class="prev" type="button" aria-label="Previous step">◀</button><button class="play" type="button">Play</button><button class="next" type="button" aria-label="Next step">▶</button></div><p class="small">The animation plays the steps one after the other when it comes into view. The numbered buttons open a step directly, and the arrows go back or forward. Drag the scene to turn it.</p><script type="application/json" class="story-data">{"steps": [{"title": "Arrival", "text": "VC-0303, a 79-year-old woman with HFpEF, comes to the heart failure unit with a relative. She has hypertension and diabetes."}, {"title": "Her values", "text": "Her LVEF is 60 percent, her left atrial volume index 45 mL/m², her E/e' ratio 19, her eGFR 52 mL/min/1.73 m² and her NT-proBNP 3,515 pg/mL."}, {"title": "The average prognosis", "text": "Her diagnosis places her among the patients with HFpEF, of whom 78.8 percent are free of death and of hospitalisation for heart failure at 24 months."}, {"title": "The question of the cardiologist", "text": "Does this average prognosis fit VC-0303? In the weekly project, the 407 patients with heart failure are clustered on nine variables, and the course of every cluster is followed with Kaplan-Meier curves."}], "labels": {"patient": "VC-0303", "rel": "Relative", "nurse": "Nurse", "doc": "Cardiologist"}, "stepWord": "Step", "play": "Play", "pause": "Pause"}</script></div>
 <div class="scene" id="scene-kmeans"><p class="t">VC-0303 among the patients with heart failure</p><div class="grid"><div class="view"></div><div><div class="ctl"><button class="km-assign">Assign</button><button class="km-update">Move the centres</button><button class="km-run">Run to the end</button><button class="km-new">New start</button><button class="km-truth">Hidden phenogroups</button></div><div class="readout"></div></div></div><p class="small">Each dot is one of the 407 patients with heart failure, placed by three standardised variables: LVEF, E/e' and TAPSE. VC-0303 is the dot inside the ring. Press the buttons to run k-means step by step: Assign every patient to the nearest centre, move the centres and repeat until no patient changes cluster. The button «Hidden phenogroups» colours the patients by the groups that the course hid in the registry. Drag the scene to turn it.</p></div>
 <p><b>The results of the clinic.</b> With three clusters, k-means finds a group with a low ejection fraction, an older group with large atria, atrial fibrillation and lower kidney function, and a younger group with a higher body mass index and better kidney function. The clusters receive these names from their means:</p>
@@ -4581,6 +4601,11 @@ IEEE Senior Member, ACM Professional Member</p>
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const ease = u => u < 0.5 ? 2*u*u : 1 - Math.pow(-2*u + 2, 2)/2;
   const lerp = (a, b, u) => a + (b - a)*u;
+  // the shortest turn from heading a to heading b
+  const angLerp = (a, b, u) => { const d = ((b - a + Math.PI) % (2*Math.PI) + 2*Math.PI) % (2*Math.PI) - Math.PI; return a + d*u; };
+  // footprints of the furniture on the floor: the check of a story uses them to find people walking through things
+  let OBS = null;
+  function block(kind, x, z, w, d, ry, seat){ if(OBS) OBS.push({name:kind + '@' + x.toFixed(2) + ',' + z.toFixed(2), x, z, hw:w/2, hd:d/2, ry:ry || 0, seat:!!seat}); }
 
   /* ------------------------------------------------------------ materials and shapes */
   const M = {};
@@ -4969,6 +4994,7 @@ IEEE Senior Member, ACM Professional Member</p>
     return {W, D};
   }
   function bed(scene, x, z, ry, c){
+    block('bed', x, z, 1.95, 0.82, ry, true);
     const g = new T3.Group(); g.position.set(x, 0, z); g.rotation.y = ry || 0; scene.add(g);
     g.add(at(box(1.95, 0.08, 0.82, 0x8c98a2, {metalness:0.4, roughness:0.4}), 0, 0.6, 0));
     [[-0.9, -0.36], [0.9, -0.36], [-0.9, 0.36], [0.9, 0.36]].forEach(p => g.add(at(cyl(0.025, 0.025, 0.6, 0x8c98a2, 10, {metalness:0.5}), p[0], 0.3, p[1])));
@@ -4977,6 +5003,7 @@ IEEE Senior Member, ACM Professional Member</p>
     return g;
   }
   function chair(scene, x, z, ry, c){
+    block('chair', x, z, 0.46, 0.46, ry, true);
     const g = new T3.Group(); g.position.set(x, 0, z); g.rotation.y = ry || 0; scene.add(g);
     g.add(at(box(0.46, 0.06, 0.46, c || 0x455a64), 0, 0.44, 0));
     g.add(at(box(0.46, 0.5, 0.05, c || 0x455a64), 0, 0.72, -0.21));
@@ -4985,6 +5012,7 @@ IEEE Senior Member, ACM Professional Member</p>
     return g;
   }
   function desk(scene, x, z, ry){
+    block('desk', x, z, 1.4, 0.7, ry);
     const g = new T3.Group(); g.position.set(x, 0, z); g.rotation.y = ry || 0; scene.add(g);
     g.add(at(box(1.4, 0.05, 0.7, 0xc8b08a), 0, 0.74, 0));
     [[-0.65, -0.3], [0.65, -0.3], [-0.65, 0.3], [0.65, 0.3]].forEach(p => g.add(at(box(0.05, 0.74, 0.05, 0x8d8d8d), p[0], 0.37, p[1])));
@@ -5005,11 +5033,13 @@ IEEE Senior Member, ACM Professional Member</p>
     return S;
   }
   function plant(scene, x, z){
+    block('plant', x, z, 0.4, 0.4, 0);
     scene.add(at(cyl(0.16, 0.12, 0.32, 0xb35a3c, 16), x, 0.16, z));
     const leaves = mat(0x4f8a4b);
     [[0, 0.55, 0, 0.22], [0.1, 0.72, 0.05, 0.16], [-0.09, 0.68, -0.05, 0.15]].forEach(p => { const s = new T3.Mesh(new T3.IcosahedronGeometry(p[3], 1), leaves); s.position.set(x + p[0], p[1], z + p[2]); s.castShadow = true; scene.add(s); });
   }
   function shelf(scene, x, z){
+    block('shelf', x, z, 0.36, 1.24, 0);
     const g = new T3.Group(); g.position.set(x, 0, z); scene.add(g);
     const wood = 0xa47c55;
     g.add(at(box(0.36, 1.7, 0.04, wood), 0, 0.85, -0.6)); g.add(at(box(0.36, 1.7, 0.04, wood), 0, 0.85, 0.6));
@@ -5021,6 +5051,7 @@ IEEE Senior Member, ACM Professional Member</p>
     return g;
   }
   function sink(scene, x, z){
+    block('sink', x, z, 0.84, 0.54, 0);
     const g = new T3.Group(); g.position.set(x, 0, z); scene.add(g);
     g.add(at(box(0.8, 0.85, 0.5, 0xe6e9ec), 0, 0.425, 0));
     g.add(at(box(0.84, 0.04, 0.54, 0xf7f8f9), 0, 0.87, 0));
@@ -5032,6 +5063,7 @@ IEEE Senior Member, ACM Professional Member</p>
     return g;
   }
   function cart(scene, x, z, ry, sw, sh){
+    block('cart', x, z, 0.55, 0.45, ry);
     const g = new T3.Group(); g.position.set(x, 0, z); g.rotation.y = ry || 0; scene.add(g);
     g.add(at(box(0.55, 0.06, 0.45, 0xdfe3e6), 0, 0.82, 0));
     g.add(at(box(0.5, 0.06, 0.4, 0xdfe3e6), 0, 0.3, 0));
@@ -5051,6 +5083,14 @@ IEEE Senior Member, ACM Professional Member</p>
     return l;
   }
 
+  // a swivel chair turns with the person who sits on it; an empty chair stands in the direction rest
+  function swivel(S, name, g, rest){
+    const st = S.state[name];
+    if(Math.hypot(st.p[0] - g.position.x, st.p[2] - g.position.z) < 0.4 && st.p[1] < S.P[name].hipH - 0.1){
+      const f = new T3.Vector3(0, 0, 1).applyQuaternion(st.q); g.rotation.y = Math.atan2(f.x, f.z);
+    } else g.rotation.y = rest;
+  }
+
   /* ------------------------------------------------------------ the stories */
   // keyframes of a person: {u, p:[x, y, z], m:'stand'|'sit'|'lie'|'lieL', ry, pose, walk}
   const W1 = {
@@ -5060,8 +5100,8 @@ IEEE Senior Member, ACM Professional Member</p>
       S.bed = bed(S.scene, 0.5, -1.9, 0);
       S.desk = desk(S.scene, -2.6, -1.9, 0);
       S.deskScreen = monitor(S.scene, -2.6, 0.765, -2.12, 0, 0.62, 0.38);
-      chair(S.scene, -2.6, -1.3, Math.PI, 0x37474f);
-      chair(S.scene, -1.55, -1.25, -Math.PI/2, 0x546e7a);
+      S.docChair = chair(S.scene, -2.6, -1.3, Math.PI, 0x37474f);
+      chair(S.scene, -1.35, -1.25, -Math.PI/2, 0x546e7a);
       const c = cart(S.scene, 1.95, -1.25, -0.6); S.cartScreen = c.S;
       S.wall = wallScreen(S.scene, -0.4, 1.8, -3.46, 0, 2.3, 1.3);
       plant(S.scene, -4.0, -3.0); plant(S.scene, 4.0, 0.6); sink(S.scene, 3.75, -3.25);
@@ -5080,56 +5120,76 @@ IEEE Senior Member, ACM Professional Member</p>
       S.plug = new T3.Vector3(1.75, 0.92, -1.12);
     },
     init(S){
-      S.put('patient', {p:[2.6, null, -3.2], m:'stand', ry:Math.PI, pose:'stand'});
-      S.put('nurse', {p:[3.0, null, -0.6], m:'stand', ry:-1.6, pose:'stand'});
+      S.put('patient', {p:[2.6, null, -3.15], m:'stand', ry:0, pose:'stand'});
+      S.put('nurse', {p:[3.4, null, -1.0], m:'stand', ry:-Math.PI/2, pose:'stand'});
       S.put('doc', {p:[-2.6, 0.52, -1.3], m:'sit', ry:Math.PI, pose:'type'});
       S.deskScreen.set('code', {title:'Python Notebook', rows:['# ' + (TR ? 'EKG laboratuvarı' : 'ECG laboratory'), 'ecg = pd.read_csv(file)', 'qt = qt_interval(ecg)']}, 0);
       S.cartScreen.set('blank', {}, 0); S.wall.set('logo', {text:TR ? 'Sanal kardiyoloji kliniği' : 'Virtual cardiology clinic'}, 0);
+      S.docChair.rotation.y = Math.PI;
     },
+    after(S){ swivel(S, 'doc', S.docChair, Math.PI/2); },
     steps: [
       {cam:[3.8, 3.3, 5.4, -0.4, 0.9, -1.5], run(S, u){
-        S.key('patient', u, [{u:0, p:[2.6, null, -3.2], ry:Math.PI, walk:true}, {u:0.18, p:[2.35, null, -2.35], walk:true}, {u:0.42, p:[2.0, null, -0.5], walk:true}, {u:0.82, p:[-0.95, null, -0.6], walk:true}, {u:1, p:[-1.0, null, -0.7], ry:-2.2}]);
-        S.key('doc', u, [{u:0, p:[-2.6, 0.52, -1.3], m:'sit', pose:'type', ry:Math.PI}, {u:0.55, p:[-2.6, 0.52, -1.3], m:'sit', pose:'type', ry:Math.PI}, {u:0.78, p:[-2.35, null, -1.05], m:'stand', pose:'stand', ry:1.4}, {u:1, p:[-2.3, null, -1.0], pose:'greet', ry:1.35}]);
+        // the patient comes in at the door, passes the nurse and the cart and stops in front of the desk
+        S.key('patient', u, [{u:0, p:[2.6, null, -3.15], ry:0}, {u:0.04, p:[2.6, null, -3.15], ry:0}, {u:0.2, p:[2.75, null, -1.9], walk:true}, {u:0.32, p:[2.75, null, -0.6], walk:true},
+                             {u:0.62, p:[0.4, null, -0.55], walk:true}, {u:0.8, p:[-0.85, null, -0.75], walk:true, ry:-1.75}, {u:1, p:[-0.85, null, -0.75], ry:-1.75}]);
+        S.key('nurse', u, [{u:0, p:[3.4, null, -1.0], ry:-Math.PI/2}, {u:0.12, p:[3.4, null, -1.0], ry:-2.6, pose:'greet'}, {u:0.32, p:[3.4, null, -1.0], ry:-1.9, pose:'greet'}, {u:0.42, p:[3.4, null, -1.0], ry:-1.6, pose:'stand'}, {u:1, p:[3.4, null, -1.0], ry:-1.6}]);
+        // the doctor turns on the chair, stands up beside it and steps toward the patient
+        S.key('doc', u, [{u:0, p:[-2.6, 0.52, -1.3], m:'sit', pose:'type', ry:Math.PI}, {u:0.5, p:[-2.6, 0.52, -1.3], m:'sit', pose:'type', ry:Math.PI}, {u:0.58, p:[-2.6, 0.52, -1.3], m:'sit', pose:'sit', ry:Math.PI/2},
+                         {u:0.7, p:[-2.25, null, -1.3], m:'stand', pose:'stand', ry:Math.PI/2}, {u:0.84, p:[-1.95, null, -0.95], walk:true, ry:1.39}, {u:0.92, p:[-1.95, null, -0.95], pose:'greet', ry:1.39}, {u:1, p:[-1.95, null, -0.95], pose:'greet', ry:1.39}]);
         S.label(['patient', 'doc', 'nurse']);
       }},
       {cam:[-0.35, 2.0, 1.55, -2.1, 0.95, -1.55], run(S, u){
-        S.key('patient', u, [{u:0, p:[-1.0, null, -0.7], ry:-2.2}, {u:0.18, p:[-1.25, null, -1.0], walk:true}, {u:0.3, p:[-1.55, 0.52, -1.25], m:'sit', pose:'sit', ry:-Math.PI/2}, {u:1, p:[-1.55, 0.52, -1.25], m:'sit', pose:'sit', ry:-Math.PI/2}]);
-        S.key('doc', u, [{u:0, p:[-2.3, null, -1.0], pose:'greet', ry:1.35}, {u:0.3, p:[-2.6, 0.52, -1.3], m:'sit', pose:'hands', ry:Math.PI/2}, {u:1, p:[-2.6, 0.52, -1.3], m:'sit', pose:'hands', ry:Math.PI/2}]);
+        // the doctor goes back to his chair and sits facing the patient; then the patient sits on her chair
+        S.key('doc', u, [{u:0, p:[-1.95, null, -0.95], pose:'greet', ry:1.39}, {u:0.06, p:[-1.95, null, -0.95], pose:'stand', ry:1.39}, {u:0.2, p:[-2.25, null, -1.3], walk:true, ry:Math.PI/2},
+                         {u:0.32, p:[-2.6, 0.52, -1.3], m:'sit', pose:'sit', ry:Math.PI/2}, {u:0.42, p:[-2.6, 0.52, -1.3], m:'sit', pose:'hands', ry:Math.PI/2}, {u:1, p:[-2.6, 0.52, -1.3], m:'sit', pose:'hands', ry:Math.PI/2}]);
+        S.key('patient', u, [{u:0, p:[-0.85, null, -0.75], ry:-1.75}, {u:0.3, p:[-0.85, null, -0.75], ry:-1.75}, {u:0.45, p:[-1.85, null, -0.8], walk:true}, {u:0.55, p:[-1.6, null, -1.25], walk:true, ry:-Math.PI/2},
+                             {u:0.68, p:[-1.35, 0.52, -1.25], m:'sit', pose:'sit', ry:-Math.PI/2}, {u:1, p:[-1.35, 0.52, -1.25], m:'sit', pose:'sit', ry:-Math.PI/2}]);
         S.deskScreen.set('values', {title:'VC-0317', color:'#1f5f8b', rows:[[TR ? 'Yaş, cinsiyet' : 'Age, sex', TR ? '67, kadın' : '67, female'], [TR ? 'Kan basıncı' : 'Blood pressure', '121/71 mmHg'], ['LVEF', TR ? 'yüzde 63' : '63 percent'], [TR ? 'Şikâyet' : 'Complaint', TR ? 'çarpıntı' : 'palpitations']]}, S.now);
         S.wall.set('values', {title:TR ? 'VC-0317 · Poliklinik' : 'VC-0317 · Outpatient clinic', color:'#1f5f8b', rows:[[TR ? 'Kan basıncı' : 'Blood pressure', '121/71 mmHg'], [TR ? 'Sol ventrikül EF' : 'Left ventricular EF', TR ? 'yüzde 63' : '63 percent'], [TR ? 'İstenen tetkik' : 'Requested test', TR ? '12 derivasyonlu EKG' : '12-lead ECG', '#b97813']]}, S.now);
         S.label(['patient', 'doc']);
       }},
       {cam:[2.3, 2.35, 1.35, 0.45, 0.85, -2.0], run(S, u){
-        S.key('patient', u, [{u:0, p:[-1.55, 0.52, -1.25], m:'sit', pose:'sit', ry:-Math.PI/2}, {u:0.1, p:[-1.3, null, -1.0], m:'stand', pose:'stand', ry:1.4}, {u:0.3, p:[0.4, null, -1.05], ry:1.6, walk:true},
-                               {u:0.37, p:[0.45, 0.84, -1.58], m:'sit', pose:'sit', ry:0}, {u:0.47, p:[0.45, 0.9, -1.9], m:'lie', pose:'lie', ry:Math.PI/2}, {u:1, p:[0.45, 0.9, -1.9], m:'lie', pose:'lie', ry:Math.PI/2}]);
-        S.key('nurse', u, [{u:0, p:[3.0, null, -0.6], ry:-1.6}, {u:0.2, p:[3.0, null, -0.6], ry:-1.6}, {u:0.32, p:[2.7, null, -2.65], walk:true}, {u:0.45, p:[0.35, null, -2.62], walk:true}, {u:0.5, p:[0.35, null, -2.6], ry:0, pose:'reach'}, {u:1, p:[0.35, null, -2.6], ry:0, pose:'reach'}]);
-        S.key('doc', u, [{u:0, p:[-2.6, 0.52, -1.3], m:'sit', pose:'hands', ry:Math.PI/2}, {u:0.4, p:[-2.6, 0.52, -1.3], m:'sit', pose:'type', ry:Math.PI}, {u:1, p:[-2.6, 0.52, -1.3], m:'sit', pose:'type', ry:Math.PI}]);
-        S.electrodes(clamp((u - 0.5)/0.38, 0, 1));
-        S.cartScreen.set(u > 0.9 ? 'ecg' : 'blank', {hr:85}, S.now);
-        if(u > 0.9) S.wall.set('ecg', {hr:85, title:TR ? '12 derivasyonlu EKG kaydı · D2' : 'Recording the 12-lead ECG · lead II'}, S.now);
+        // the patient stands up, walks round her chair to the bed, sits on its edge and lies down
+        S.key('patient', u, [{u:0, p:[-1.35, 0.52, -1.25], m:'sit', pose:'sit', ry:-Math.PI/2}, {u:0.04, p:[-1.35, 0.52, -1.25], m:'sit', pose:'sit', ry:-Math.PI/2}, {u:0.14, p:[-1.6, null, -1.25], m:'stand', pose:'stand', ry:-Math.PI/2},
+                             {u:0.22, p:[-1.85, null, -0.8], walk:true}, {u:0.42, p:[0.05, null, -0.8], walk:true}, {u:0.52, p:[0.45, null, -1.2], walk:true, ry:0},
+                             {u:0.6, p:[0.45, 0.84, -1.6], m:'sit', pose:'sit', ry:0}, {u:0.72, p:[0.5, 0.9, -1.9], m:'lie', pose:'lie', ry:Math.PI/2}, {u:1, p:[0.5, 0.9, -1.9], m:'lie', pose:'lie', ry:Math.PI/2}]);
+        // the nurse walks behind the bed and puts on the electrodes
+        S.key('nurse', u, [{u:0, p:[3.4, null, -1.0], ry:-1.6}, {u:0.18, p:[3.4, null, -1.0], ry:-1.6}, {u:0.38, p:[3.0, null, -2.65], walk:true}, {u:0.64, p:[0.75, null, -2.72], walk:true},
+                           {u:0.7, p:[0.6, null, -2.62], walk:true, ry:0}, {u:0.75, p:[0.6, null, -2.62], ry:0, pose:'reach'}, {u:1, p:[0.6, null, -2.62], ry:0, pose:'reach'}]);
+        S.key('doc', u, [{u:0, p:[-2.6, 0.52, -1.3], m:'sit', pose:'hands', ry:Math.PI/2}, {u:0.3, p:[-2.6, 0.52, -1.3], m:'sit', pose:'hands', ry:Math.PI/2}, {u:0.42, p:[-2.6, 0.52, -1.3], m:'sit', pose:'type', ry:Math.PI}, {u:1, p:[-2.6, 0.52, -1.3], m:'sit', pose:'type', ry:Math.PI}]);
+        S.electrodes(clamp((u - 0.74)/0.2, 0, 1));
+        S.cartScreen.set(u > 0.95 ? 'ecg' : 'blank', {hr:85}, S.now);
+        if(u > 0.95) S.wall.set('ecg', {hr:85, title:TR ? '12 derivasyonlu EKG kaydı · D2' : 'Recording the 12-lead ECG · lead II'}, S.now);
         S.label(['patient', 'nurse']);
       }},
       {cam:[1.55, 1.75, 0.85, -0.1, 1.45, -3.2], run(S, u){
         S.electrodes(1);
-        S.key('nurse', u, [{u:0, p:[0.35, null, -2.6], ry:0, pose:'reach'}, {u:0.12, p:[0.35, null, -2.6], ry:0, pose:'stand'}, {u:0.4, p:[1.45, null, -2.75], walk:true}, {u:1, p:[1.45, null, -2.75], ry:-0.35, pose:'hands'}]);
+        S.key('nurse', u, [{u:0, p:[0.6, null, -2.62], ry:0, pose:'reach'}, {u:0.12, p:[0.6, null, -2.62], ry:0, pose:'stand'}, {u:0.3, p:[1.5, null, -2.8], walk:true, ry:-0.35}, {u:0.38, p:[1.5, null, -2.8], ry:-0.35, pose:'hands'}, {u:1, p:[1.5, null, -2.8], ry:-0.35, pose:'hands'}]);
         const rep = [[TR ? 'Kalp hızı 85 atım/dk · QT 391 ms' : 'Heart rate 85 bpm · QT 391 ms', '#1d2327'], [TR ? 'QTc 465 ms · UZAMIŞ' : 'QTc 465 ms · PROLONGED', '#b3261e']];
         S.cartScreen.set('ecg', {hr:85, report:rep}, S.now);
         S.wall.set('report', {title:TR ? 'Otomatik rapor · VC-0317' : 'Automatic report · VC-0317', color:'#5a6770', rows:[[TR ? 'Kalp hızı: 85 atım/dk' : 'Heart rate: 85 bpm'], ['QT: 391 ms'], ['QTc: 465 ms', '#b3261e']], flag:TR ? 'QTc uzamış olarak işaretlenmiştir' : 'QTc marked as prolonged'}, S.now);
-        S.label(['nurse', 'patient']);
+        S.label(['nurse']);
       }},
       {cam:[0.75, 1.95, 1.25, -0.9, 1.5, -3.1], run(S, u){
         S.electrodes(1);
-        S.put('nurse', {p:[1.45, null, -2.75], m:'stand', ry:-0.35, pose:'hands'});
-        S.key('doc', u, [{u:0, p:[-2.6, 0.52, -1.3], m:'sit', pose:'type', ry:Math.PI}, {u:0.15, p:[-2.3, null, -1.0], m:'stand', pose:'stand', ry:1.2}, {u:0.32, p:[-1.75, null, -1.05], walk:true}, {u:0.6, p:[-1.75, null, -2.85], walk:true}, {u:0.72, p:[-1.75, null, -2.85], ry:0.35, pose:'pointL'}, {u:1, p:[-1.75, null, -2.85], ry:0.35, pose:'pointL'}]);
+        S.put('nurse', {p:[1.5, null, -2.8], m:'stand', ry:-0.35, pose:'hands'});
+        // the doctor stands up beside his chair and walks round the empty chair of the patient and the head of the bed to the wall screen
+        S.key('doc', u, [{u:0, p:[-2.6, 0.52, -1.3], m:'sit', pose:'type', ry:Math.PI}, {u:0.06, p:[-2.6, 0.52, -1.3], m:'sit', pose:'sit', ry:Math.PI/2}, {u:0.15, p:[-2.25, null, -1.3], m:'stand', pose:'stand', ry:Math.PI/2},
+                         {u:0.25, p:[-2.05, null, -0.75], walk:true}, {u:0.38, p:[-0.85, null, -0.75], walk:true}, {u:0.5, p:[-0.85, null, -1.95], walk:true}, {u:0.6, p:[-1.1, null, -2.75], walk:true},
+                         {u:0.67, p:[-1.7, null, -2.85], walk:true, ry:0.35}, {u:0.75, p:[-1.7, null, -2.85], ry:0.35, pose:'pointL'}, {u:1, p:[-1.7, null, -2.85], ry:0.35, pose:'pointL'}]);
         S.wall.set('calipers', {title:TR ? 'Laboratuvarın kendi ölçümü · D2' : 'The measurement of the laboratory · lead II', q:'QT', ask:'QTc = ?'}, S.now);
-        S.bubble('doc', u > 0.62 ? (TR ? 'QTc gerçekten uzamış mı?' : 'Is the QTc really prolonged?') : '');
+        S.bubble('doc', u > 0.72 ? (TR ? 'QTc gerçekten uzamış mı?' : 'Is the QTc really prolonged?') : '');
         S.label(['doc']);
       }},
-      {cam:[1.1, 2.25, 1.75, -0.4, 1.7, -3.3], run(S, u){
+      {cam:[0.8, 2.4, 2.4, -1.25, 1.45, -3.0], run(S, u){
         S.electrodes(1);
-        S.put('nurse', {p:[1.45, null, -2.75], m:'stand', ry:-0.35, pose:'hands'});
+        S.put('nurse', {p:[1.5, null, -2.8], m:'stand', ry:-0.35, pose:'hands'});
         S.bubble('doc', '');
-        S.key('doc', u, [{u:0, p:[-1.75, null, -2.85], ry:0.35, pose:'pointL'}, {u:0.25, p:[-1.75, null, -1.1], walk:true}, {u:0.4, p:[-2.6, 0.52, -1.3], m:'sit', pose:'type', ry:Math.PI}, {u:1, p:[-2.6, 0.52, -1.3], m:'sit', pose:'type', ry:Math.PI}]);
+        // the same way back, and the doctor sits down beside the desk and turns to the screen
+        S.key('doc', u, [{u:0, p:[-1.7, null, -2.85], ry:0.35, pose:'pointL'}, {u:0.08, p:[-1.7, null, -2.85], ry:0.35, pose:'stand'}, {u:0.15, p:[-1.1, null, -2.75], walk:true}, {u:0.28, p:[-0.85, null, -1.95], walk:true},
+                         {u:0.4, p:[-0.85, null, -0.75], walk:true}, {u:0.52, p:[-2.05, null, -0.75], walk:true}, {u:0.6, p:[-2.25, null, -1.3], walk:true, ry:Math.PI/2},
+                         {u:0.7, p:[-2.6, 0.52, -1.3], m:'sit', pose:'sit', ry:Math.PI/2}, {u:0.8, p:[-2.6, 0.52, -1.3], m:'sit', pose:'type', ry:Math.PI}, {u:1, p:[-2.6, 0.52, -1.3], m:'sit', pose:'type', ry:Math.PI}]);
         const ids = []; for(let k = 301; k <= 324; k++) ids.push('VC-0' + k);
         S.wall.set('list', {title:TR ? 'Günlük liste · 24 EKG' : 'Daily list · 24 ECGs', color:'#1f5f8b', items:ids, mark:'VC-0317', cols:4, check:true, speed:0.18}, S.now);
         S.deskScreen.set('code', {title:'Python Notebook', rows:['# ' + (TR ? 'günlük listenin bütün EKG\'leri' : 'every ECG of the daily list'), 'for pid in day:', '    ecg = read_ecg(pid)', '    pr, qrs, qt = measure(ecg)', '    qtc = qt / sqrt(rr)', 'bland_altman(auto, ref)']}, S.now);
@@ -5144,8 +5204,8 @@ IEEE Senior Member, ACM Professional Member</p>
       room(S.scene, {w:9, d:7, door:2.7, sign:S.sign, signX:0.3, stripe:0xf1c27d, windowZ:1.1, wall:0xf6f4f0, clock:[-2.2, 2.45], poster:{z:-2.45, kind:'heart'}});
       S.desk = desk(S.scene, -2.55, -1.75, Math.PI/2);
       S.deskScreen = monitor(S.scene, -2.65, 0.765, -2.2, -Math.PI/2 + 0.5, 0.5, 0.32);
-      chair(S.scene, -3.25, -1.75, Math.PI/2, 0x37474f);
-      chair(S.scene, -1.75, -2.1, -Math.PI/2, 0x6d4c41); chair(S.scene, -1.75, -1.35, -Math.PI/2, 0x6d4c41);
+      S.docChair = chair(S.scene, -3.25, -1.75, Math.PI/2, 0x37474f);
+      chair(S.scene, -1.5, -2.1, -Math.PI/2, 0x6d4c41); chair(S.scene, -1.5, -1.35, -Math.PI/2, 0x6d4c41);
       S.wall = wallScreen(S.scene, 0.65, 1.8, -3.46, 0, 2.6, 1.45);
       plant(S.scene, -4.0, -3.0); plant(S.scene, 3.9, 0.8); shelf(S.scene, -4.25, -0.4);
       S.addPerson('patient', person({female:true, skin:1, hair:0xd6d6d6, hairStyle:'bun', top:0x8d6e63, bottom:0x4e5b6a, skirt:true, scale:0.9}));
@@ -5155,9 +5215,9 @@ IEEE Senior Member, ACM Professional Member</p>
       S.cane = new T3.Mesh(new T3.CylinderGeometry(0.014, 0.014, 0.86, 8), mat(0x5d4037)); S.cane.castShadow = true; S.scene.add(S.cane);
     },
     init(S){
-      S.put('patient', {p:[2.7, null, -3.1], m:'stand', ry:Math.PI, pose:'cane'});
-      S.put('rel', {p:[3.05, null, -3.3], m:'stand', ry:Math.PI, pose:'stand'});
-      S.put('nurse', {p:[2.2, null, -0.6], m:'stand', ry:-2.4, pose:'stand'});
+      S.put('patient', {p:[2.55, null, -3.05], m:'stand', ry:-0.12, pose:'cane'});
+      S.put('rel', {p:[2.05, null, -3.15], m:'stand', ry:0, pose:'stand'});
+      S.put('nurse', {p:[1.1, null, -2.5], m:'stand', ry:1.95, pose:'stand'});
       S.put('doc', {p:[-3.25, 0.52, -1.75], m:'sit', ry:Math.PI/2, pose:'type'});
       S.deskScreen.set('code', {title:'Python Notebook', rows:['# ' + (TR ? 'kalp yetersizliği birimi' : 'heart failure unit'), 'hf = registry[registry.hf == 1]']}, 0);
       S.wall.set('logo', {text:TR ? 'Sanal kardiyoloji kliniği' : 'Virtual cardiology clinic'}, 0);
@@ -5168,18 +5228,24 @@ IEEE Senior Member, ACM Professional Member</p>
       const sitting = S.state.patient.m !== 'stand';
       S.cane.position.set(h.x, sitting ? 0.43 : h.y - 0.43, h.z + (sitting ? 0.12 : 0));
       S.cane.rotation.set(sitting ? 0.22 : 0, 0, 0);
+      swivel(S, 'doc', S.docChair, Math.PI/2);
     },
     steps: [
       {cam:[3.5, 3.1, 5.5, 0.2, 0.9, -1.6], run(S, u){
-        S.key('patient', u, [{u:0, p:[2.7, null, -3.1], ry:Math.PI, pose:'cane', walk:true}, {u:0.25, p:[2.5, null, -2.3], pose:'cane', walk:true, slow:true}, {u:1, p:[1.0, null, -0.6], ry:-1.9, pose:'cane', walk:true, slow:true}]);
-        S.key('rel', u, [{u:0, p:[3.05, null, -3.3], ry:Math.PI, walk:true}, {u:0.3, p:[2.95, null, -2.4], walk:true}, {u:1, p:[1.55, null, -0.2], ry:-2.0, walk:true}]);
-        S.key('nurse', u, [{u:0, p:[2.2, null, -0.6], ry:-2.4}, {u:0.35, p:[2.2, null, -0.6], ry:-2.6, pose:'greet'}, {u:0.6, p:[2.2, null, -0.6], ry:-2.6, pose:'stand'}, {u:1, p:[-0.6, null, -0.3], walk:true, ry:-1.6}]);
+        // the patient and her daughter come in through the door, and the nurse greets them and shows them the desk of the doctor
+        S.key('patient', u, [{u:0, p:[2.55, null, -3.05], ry:-0.12, pose:'cane'}, {u:0.25, p:[2.45, null, -2.25], pose:'cane', walk:true, slow:true}, {u:1, p:[1.0, null, -0.6], ry:-1.9, pose:'cane', walk:true, slow:true}]);
+        S.key('rel', u, [{u:0, p:[2.05, null, -3.15], ry:0}, {u:0.25, p:[2.04, null, -2.61], walk:true}, {u:1, p:[0.59, null, -0.96], ry:-1.9, walk:true}]);
+        S.key('nurse', u, [{u:0, p:[1.1, null, -2.5], ry:1.95}, {u:0.3, p:[1.1, null, -2.5], ry:1.95, pose:'greet'}, {u:0.38, p:[1.1, null, -2.5], ry:0.25, pose:'pointR'}, {u:0.55, p:[1.1, null, -2.5], ry:0.25, pose:'pointR'},
+                           {u:0.65, p:[1.1, null, -2.5], ry:0.9, pose:'stand'}, {u:1, p:[1.1, null, -2.5], ry:1.2, pose:'stand'}]);
         S.label(['patient', 'rel', 'nurse']);
       }},
       {cam:[1.7, 2.35, 2.5, -1.0, 1.3, -2.5], run(S, u){
-        S.key('patient', u, [{u:0, p:[1.0, null, -0.6], ry:-1.9, pose:'cane'}, {u:0.35, p:[-1.75, 0.5, -2.1], m:'sit', pose:'sit', ry:-Math.PI/2, walk:true}, {u:1, p:[-1.75, 0.5, -2.1], m:'sit', pose:'sit', ry:-Math.PI/2}]);
-        S.key('rel', u, [{u:0, p:[1.55, null, -0.2], ry:-2.0}, {u:0.4, p:[-1.75, 0.52, -1.35], m:'sit', pose:'sit', ry:-Math.PI/2, walk:true}, {u:1, p:[-1.75, 0.52, -1.35], m:'sit', pose:'sit', ry:-Math.PI/2}]);
-        S.key('nurse', u, [{u:0, p:[-0.6, null, -0.3], ry:-1.6}, {u:0.5, p:[3.7, null, -1.4], walk:true}, {u:1, p:[3.7, null, -1.4], ry:-1.9}]);
+        // the patient takes the near chair and her daughter goes round to the far one; both sit facing the doctor, and the nurse goes back to her place
+        S.key('patient', u, [{u:0, p:[1.0, null, -0.6], ry:-1.9, pose:'cane'}, {u:0.35, p:[-1.92, null, -0.75], pose:'cane', walk:true, slow:true}, {u:0.45, p:[-1.92, null, -1.35], pose:'cane', walk:true, slow:true, ry:-Math.PI/2},
+                             {u:0.57, p:[-1.5, 0.5, -1.35], m:'sit', pose:'sit', ry:-Math.PI/2}, {u:1, p:[-1.5, 0.5, -1.35], m:'sit', pose:'sit', ry:-Math.PI/2}]);
+        S.key('rel', u, [{u:0, p:[0.59, null, -0.96], ry:-1.9}, {u:0.25, p:[-0.9, null, -2.7], walk:true}, {u:0.35, p:[-1.92, null, -2.72], walk:true}, {u:0.43, p:[-1.92, null, -2.1], walk:true, ry:-Math.PI/2},
+                         {u:0.53, p:[-1.5, 0.52, -2.1], m:'sit', pose:'sit', ry:-Math.PI/2}, {u:1, p:[-1.5, 0.52, -2.1], m:'sit', pose:'sit', ry:-Math.PI/2}]);
+        S.key('nurse', u, [{u:0, p:[1.1, null, -2.5], ry:1.2}, {u:0.25, p:[1.1, null, -2.5], ry:-1.2}, {u:0.45, p:[1.1, null, -2.5], ry:-1.2}, {u:0.72, p:[3.7, null, -1.4], walk:true}, {u:1, p:[3.7, null, -1.4], ry:-1.9}]);
         S.key('doc', u, [{u:0, p:[-3.25, 0.52, -1.75], m:'sit', ry:Math.PI/2, pose:'type'}, {u:0.45, p:[-3.25, 0.52, -1.75], m:'sit', ry:Math.PI/2, pose:'hands'}, {u:1, p:[-3.25, 0.52, -1.75], m:'sit', ry:Math.PI/2, pose:'hands'}]);
         const rows = [['LVEF', TR ? 'yüzde 60' : '60 percent'], [TR ? 'Sol atriyum hacim indeksi' : 'Left atrial volume index', '45 mL/m²'], ["E/e'", '19'], ['eGFR', TR ? '52 mL/dk/1,73 m²' : '52 mL/min/1.73 m²'], ['NT-proBNP', TR ? '3.515 pg/mL' : '3,515 pg/mL', '#b3261e']];
         S.wall.set('values', {title:TR ? 'VC-0303 · 79 yaşında kadın · HFpEF' : 'VC-0303 · 79-year-old woman · HFpEF', color:'#8d5a1b', rows}, S.now);
@@ -5187,13 +5253,16 @@ IEEE Senior Member, ACM Professional Member</p>
         S.label(['patient', 'rel', 'doc']);
       }},
       {cam:[1.95, 1.9, 1.35, 0.4, 1.55, -3.2], run(S, u){
-        S.key('doc', u, [{u:0, p:[-3.25, 0.52, -1.75], m:'sit', ry:Math.PI/2, pose:'hands'}, {u:0.2, p:[-3.0, null, -1.15], m:'stand', pose:'stand', ry:0.6}, {u:0.35, p:[-2.6, null, -0.85], walk:true}, {u:0.6, p:[-0.95, null, -2.75], walk:true}, {u:0.72, p:[-0.95, null, -2.75], ry:0.35, pose:'pointL'}, {u:1, p:[-0.95, null, -2.75], ry:0.35, pose:'pointL'}]);
+        // the doctor turns on her chair, stands up and walks round the far end of the desk to the wall screen
+        S.key('doc', u, [{u:0, p:[-3.25, 0.52, -1.75], m:'sit', ry:Math.PI/2, pose:'hands'}, {u:0.1, p:[-3.25, 0.52, -1.75], m:'sit', ry:Math.PI, pose:'sit'}, {u:0.2, p:[-3.25, null, -2.22], m:'stand', pose:'stand', ry:Math.PI},
+                         {u:0.28, p:[-3.05, null, -2.95], walk:true}, {u:0.5, p:[-1.25, null, -2.95], walk:true}, {u:0.58, p:[-0.95, null, -2.75], walk:true, ry:0.35},
+                         {u:0.66, p:[-0.95, null, -2.75], ry:0.35, pose:'pointL'}, {u:1, p:[-0.95, null, -2.75], ry:0.35, pose:'pointL'}]);
         S.wall.set('km', {title:TR ? 'Kayıttaki HFpEF hastaları' : 'Patients with HFpEF in the registry', color:'#8d5a1b', xlab:TR ? 'izlem süresi (ay)' : 'follow-up (months)',
           curves:[{s24:0.788, c:'#2e7d32', lab:TR ? 'HFpEF: 0,788' : 'HFpEF: 0.788', dy:-6}]}, S.now);
         S.label(['doc', 'patient', 'rel']);
       }},
       {cam:[2.6, 2.3, 2.6, 0.2, 1.5, -2.8], run(S, u){
-        S.key('doc', u, [{u:0, p:[-0.95, null, -2.75], ry:0.35, pose:'pointL'}, {u:0.45, p:[-0.95, null, -2.75], ry:-0.6, pose:'hands'}, {u:1, p:[-0.95, null, -2.75], ry:-0.75, pose:'hands'}]);
+        S.key('doc', u, [{u:0, p:[-0.95, null, -2.75], ry:0.35, pose:'pointL'}, {u:0.45, p:[-0.95, null, -2.75], ry:-0.35, pose:'hands'}, {u:1, p:[-0.95, null, -2.75], ry:-0.45, pose:'hands'}]);
         S.wall.set('clusters', {title:TR ? '407 hasta · dokuz değişken · k-means' : '407 patients · nine variables · k-means', color:'#8d5a1b', mark:'VC-0303'}, S.now);
         S.bubble('doc', u > 0.35 ? (TR ? 'Bu prognoz VC-0303\'e uyuyor mu?' : 'Does this prognosis fit VC-0303?') : '');
         S.label(['doc', 'patient', 'rel']);
@@ -5218,7 +5287,7 @@ IEEE Senior Member, ACM Professional Member</p>
       S.desk = desk(S.scene, 2.6, -3.1, 0);
       S.ws = monitor(S.scene, 2.25, 0.765, -3.32, 0.12, 0.62, 0.38);
       S.ws2 = monitor(S.scene, 2.95, 0.765, -3.32, -0.12, 0.62, 0.38);
-      chair(S.scene, 2.25, -2.45, Math.PI, 0x37474f); chair(S.scene, 3.25, -2.45, Math.PI, 0x37474f);
+      S.docChair = chair(S.scene, 2.25, -2.45, Math.PI, 0x37474f); S.techChair = chair(S.scene, 3.25, -2.45, Math.PI, 0x37474f);
       S.wall = wallScreen(S.scene, 1.35, 1.8, -3.96, 0, 2.2, 1.25);
       plant(S.scene, 4.4, -3.6);
       S.addPerson('patient', person({skin:1, hair:0x3d2b1f, top:0x6b8f71, bottom:0x34495e, scale:1.07, wide:1.18}));
@@ -5233,6 +5302,10 @@ IEEE Senior Member, ACM Professional Member</p>
       S.ws.set('blank', {}, 0); S.ws2.set('blank', {}, 0);
       S.wall.set('logo', {text:TR ? 'Sanal kardiyoloji kliniği' : 'Virtual cardiology clinic'}, 0);
     },
+    after(S){
+      // the two chairs of the control desk turn with the person who sits on them
+      swivel(S, 'doc', S.docChair, Math.PI); swivel(S, 'tech', S.techChair, Math.PI);
+    },
     steps: [
       {cam:[3.3, 3.2, 4.6, -1.3, 0.9, -1.5], run(S, u){
         S.tableZ(-0.75);
@@ -5245,14 +5318,16 @@ IEEE Senior Member, ACM Professional Member</p>
         const z = lerp(-0.75, -2.25, ease(clamp(u/0.6, 0, 1)));
         S.tableZ(z);
         S.key('patient', u, [{u:0, p:[-2.6, 0.9, 0.0], m:'lie', pose:'lie', ry:0}, {u:0.6, p:[-2.6, 0.9, -1.5], m:'lie', pose:'lie', ry:0}, {u:1, p:[-2.6, 0.9, -1.5], m:'lie', pose:'lie', ry:0}]);
-        S.key('tech', u, [{u:0, p:[-1.95, null, -0.6], ry:-1.6, pose:'reach'}, {u:0.25, p:[-1.6, null, -0.2], ry:1.2, pose:'stand', walk:true}, {u:0.75, p:[3.25, 0.52, -2.45], m:'sit', pose:'type', ry:Math.PI, walk:true}, {u:1, p:[3.25, 0.52, -2.45], m:'sit', pose:'type', ry:Math.PI}]);
+        // the technician walks to the control desk, turns her chair towards her, sits and turns back to the screens
+        S.key('tech', u, [{u:0, p:[-1.95, null, -0.6], ry:-1.6, pose:'reach'}, {u:0.2, p:[-1.6, null, -0.2], ry:1.2, pose:'stand', walk:true}, {u:0.55, p:[2.0, null, -1.4], walk:true}, {u:0.66, p:[3.25, null, -1.95], walk:true},
+                          {u:0.72, p:[3.25, null, -1.95], ry:0, pose:'stand'}, {u:0.8, p:[3.25, 0.52, -2.45], m:'sit', pose:'sit', ry:0}, {u:0.9, p:[3.25, 0.52, -2.45], m:'sit', pose:'sit', ry:Math.PI}, {u:1, p:[3.25, 0.52, -2.45], m:'sit', pose:'type', ry:Math.PI}]);
         if(u > 0.55){ S.ws.set('mri', {title:TR ? 'Kısa eksen · tabandan apekse' : 'Short axis · base to apex', n:9, thick:true}, S.now); S.wall.set('mri', {title:TR ? 'Sine MR · 134 numaralı hasta' : 'Cine MRI · patient 134', n:9, thick:true}, S.now); }
         S.label(['patient', 'tech']);
       }},
       {cam:[2.75, 2.45, -1.2, 2.6, 1.0, -3.35], run(S, u){
         S.tableZ(-2.25);
         S.put('patient', {p:[-2.6, 0.9, -1.5], m:'lie', ry:0, pose:'lie'});
-        S.put('tech', {p:[3.25, 0.52, -2.45], m:'sit', pose:'hands', ry:Math.PI - 0.5});
+        S.put('tech', {p:[3.25, 0.52, -2.45], m:'sit', pose:'hands', ry:Math.PI + 0.45});
         S.key('doc', u, [{u:0, p:[2.25, 0.52, -2.45], m:'sit', pose:'type', ry:Math.PI}, {u:1, p:[2.25, 0.52, -2.45], m:'sit', pose:'type', ry:Math.PI}]);
         const rows = [TR ? 'EDV 111,1 mL · 48,1 mL/m²' : 'EDV 111.1 mL · 48.1 mL/m²', TR ? 'EF yüzde 62,2' : 'EF 62.2 percent', TR ? 'En kalın duvar 16,4 mm' : 'Thickest wall 16.4 mm'];
         S.ws.set('mri', {title:TR ? 'Uzman konturları' : 'Expert contours', n:3, thick:true, contour:true, rows:u > 0.3 ? rows : null}, S.now);
@@ -5263,8 +5338,10 @@ IEEE Senior Member, ACM Professional Member</p>
       {cam:[2.6, 2.3, 1.2, 0.7, 1.6, -3.6], run(S, u){
         S.tableZ(-2.25);
         S.put('patient', {p:[-2.6, 0.9, -1.5], m:'lie', ry:0, pose:'lie'});
-        S.put('tech', {p:[3.25, 0.52, -2.45], m:'sit', pose:'hands', ry:Math.PI - 0.5});
-        S.key('doc', u, [{u:0, p:[2.25, 0.52, -2.45], m:'sit', pose:'type', ry:Math.PI}, {u:0.18, p:[2.0, null, -2.05], m:'stand', pose:'stand', ry:-2.0}, {u:0.3, p:[1.2, null, -1.9], walk:true}, {u:0.6, p:[-0.15, null, -3.5], walk:true}, {u:0.72, p:[-0.15, null, -3.5], ry:0.35, pose:'pointL'}, {u:1, p:[-0.15, null, -3.5], ry:0.35, pose:'pointL'}]);
+        S.put('tech', {p:[3.25, 0.52, -2.45], m:'sit', pose:'hands', ry:Math.PI + 0.45});
+        // the cardiologist turns his chair towards the room, stands up and walks to the wall screen
+        S.key('doc', u, [{u:0, p:[2.25, 0.52, -2.45], m:'sit', pose:'type', ry:Math.PI}, {u:0.1, p:[2.25, 0.52, -2.45], m:'sit', pose:'sit', ry:0}, {u:0.2, p:[2.25, null, -1.98], m:'stand', pose:'stand', ry:0},
+                         {u:0.32, p:[1.2, null, -1.9], walk:true}, {u:0.6, p:[-0.15, null, -3.5], walk:true}, {u:0.72, p:[-0.15, null, -3.5], ry:0.35, pose:'pointL'}, {u:1, p:[-0.15, null, -3.5], ry:0.35, pose:'pointL'}]);
         S.wall.set('decision', {title:TR ? 'Ön rapor · hasta 134' : 'Preliminary report · patient 134', color:'#1f5f8b', boxes:[TR ? 'ACDC kuralları' : 'ACDC rules', TR ? 'Evrişimli ağ' : 'Convolutional network'], foot:TR ? 'İki karar farklıysa: uzman değerlendirmesi' : 'If the two disagree: expert review'}, S.now);
         S.bubble('doc', u > 0.6 ? (TR ? 'Bu inceleme için nasıl bir rapor?' : 'Which report for this study?') : '');
         S.label(['doc', 'tech']);
@@ -5278,11 +5355,11 @@ IEEE Senior Member, ACM Professional Member</p>
       room(S.scene, {w:9, d:7, door:3.1, sign:S.sign, signX:1.4, stripe:0x9ad1c6, windowZ:1.0, wall:0xe9eef0, floor:'#d5dadd', clock:[3.1, 2.55], poster:{z:-0.6, kind:'heart'}});
       S.bed = bed(S.scene, 0.0, -1.8, Math.PI, 0xdde9ee);
       const c = cart(S.scene, 1.35, -1.15, -0.75, 0.56, 0.38); S.echo = c.S;
-      chair(S.scene, -0.15, -0.95, Math.PI - 0.35, 0x37474f);
+      S.examChair = chair(S.scene, -0.15, -0.95, Math.PI - 0.35, 0x37474f);
       S.desk = desk(S.scene, -2.6, -3.1, 0);
       S.ws = monitor(S.scene, -2.95, 0.765, -3.32, 0.12, 0.62, 0.38);
       S.ws2 = monitor(S.scene, -2.25, 0.765, -3.32, -0.12, 0.62, 0.38);
-      chair(S.scene, -2.6, -2.45, Math.PI, 0x37474f);
+      S.docChair = chair(S.scene, -2.6, -2.45, Math.PI, 0x37474f);
       S.wall = wallScreen(S.scene, 0.75, 1.8, -3.46, 0, 2.2, 1.25);
       plant(S.scene, 3.9, 0.2); sink(S.scene, 2.1, -3.25);
       S.addPerson('patient', person({female:true, skin:0, hair:0x6d4c41, hairStyle:'long', top:0xb5838d, bottom:0x2f3e46}));
@@ -5291,7 +5368,7 @@ IEEE Senior Member, ACM Professional Member</p>
       S.probe = cap(0.025, 0.08, 0x30363a); S.scene.add(S.probe); S.probeCable = cable(S.scene, 0x222222);
     },
     init(S){
-      S.put('patient', {p:[3.1, null, -3.2], m:'stand', ry:Math.PI, pose:'stand'});
+      S.put('patient', {p:[3.1, null, -3.2], m:'stand', ry:-0.36, pose:'stand'});
       S.put('doc', {p:[-2.6, 0.52, -2.45], m:'sit', ry:Math.PI, pose:'type'});
       S.put('nurse', {p:[2.4, null, -0.3], m:'stand', ry:-2.3, pose:'stand'});
       S.echo.set('blank', {}, 0); S.ws.set('blank', {}, 0); S.ws2.set('blank', {}, 0); S.probeHeld = false;
@@ -5302,13 +5379,19 @@ IEEE Senior Member, ACM Professional Member</p>
       if(!S.probeHeld) h.set(1.18, 0.98, -1.02);
       S.probe.position.copy(h); S.probe.rotation.set(0.2, 0, S.probeHeld ? 0.6 : 0);
       S.probeCable.setEnds(h, new T3.Vector3(1.2, 0.92, -1.05), 0.22);
+      // the stool of the examination and the chair of the desk turn with the cardiologist
+      swivel(S, 'doc', S.examChair, Math.PI - 0.35); swivel(S, 'doc', S.docChair, Math.PI);
     },
     steps: [
       {cam:[3.4, 3.0, 4.6, 0.0, 0.9, -1.6], run(S, u){
-        S.key('patient', u, [{u:0, p:[3.1, null, -3.2], ry:Math.PI, walk:true}, {u:0.18, p:[2.8, null, -2.4], walk:true}, {u:0.32, p:[2.2, null, -0.6], walk:true}, {u:0.45, p:[0.35, null, -0.75], walk:true}, {u:0.53, p:[0.0, 0.84, -1.4], m:'sit', pose:'sit', ry:0},
-                                {u:0.66, p:[0.1, 0.93, -1.8], m:'lieL', pose:'lieL', ry:Math.PI/2}, {u:1, p:[0.1, 0.93, -1.8], m:'lieL', pose:'lieL', ry:Math.PI/2}]);
-        S.key('nurse', u, [{u:0, p:[2.4, null, -0.3], ry:-2.3}, {u:0.35, p:[2.4, null, -0.3], ry:-2.3, pose:'greet'}, {u:0.55, p:[2.4, null, -0.3], pose:'stand'}, {u:0.75, p:[2.3, null, -2.85], walk:true}, {u:1, p:[2.3, null, -2.85], ry:-0.4, pose:'hands'}]);
-        S.key('doc', u, [{u:0, p:[-2.6, 0.52, -2.45], m:'sit', ry:Math.PI, pose:'type'}, {u:0.45, p:[-2.35, null, -2.05], m:'stand', ry:0.5, pose:'stand'}, {u:0.58, p:[-1.3, null, -0.7], walk:true}, {u:0.7, p:[-0.15, null, -0.45], walk:true}, {u:0.82, p:[-0.15, 0.52, -0.95], m:'sit', ry:Math.PI - 0.35, pose:'sit'}, {u:1, p:[-0.15, 0.52, -0.95], m:'sit', ry:Math.PI - 0.35, pose:'probe'}]);
+        // the patient comes in, passes the nurse and the echo cart, sits on the edge of the bed and lies on her left side
+        S.key('patient', u, [{u:0, p:[3.1, null, -3.2], ry:-0.36}, {u:0.18, p:[2.8, null, -2.4], walk:true}, {u:0.32, p:[1.95, null, -0.65], walk:true}, {u:0.38, p:[1.2, null, -0.4], walk:true}, {u:0.45, p:[0.4, null, -0.95], walk:true, ry:0},
+                             {u:0.53, p:[0.4, 0.84, -1.4], m:'sit', pose:'sit', ry:0}, {u:0.66, p:[0.1, 0.93, -1.8], m:'lieL', pose:'lieL', ry:Math.PI/2}, {u:1, p:[0.1, 0.93, -1.8], m:'lieL', pose:'lieL', ry:Math.PI/2}]);
+        S.key('nurse', u, [{u:0, p:[2.4, null, -0.3], ry:-2.3}, {u:0.35, p:[2.4, null, -0.3], ry:-2.3, pose:'greet'}, {u:0.55, p:[2.4, null, -0.3], pose:'stand'}, {u:0.75, p:[2.3, null, -2.78], walk:true}, {u:1, p:[2.3, null, -2.78], ry:-0.4, pose:'hands'}]);
+        // the cardiologist turns her chair, stands up, sits down on the stool with her back to the bed and turns it to the patient
+        S.key('doc', u, [{u:0, p:[-2.6, 0.52, -2.45], m:'sit', ry:Math.PI, pose:'type'}, {u:0.36, p:[-2.6, 0.52, -2.45], m:'sit', ry:Math.PI, pose:'type'}, {u:0.42, p:[-2.6, 0.52, -2.45], m:'sit', ry:1.33, pose:'sit'},
+                         {u:0.48, p:[-2.19, null, -2.35], m:'stand', ry:1.33, pose:'stand'}, {u:0.58, p:[-1.3, null, -0.55], walk:true}, {u:0.68, p:[-0.15, null, -0.45], walk:true}, {u:0.72, p:[-0.15, null, -0.45], ry:0, pose:'stand'},
+                         {u:0.8, p:[-0.15, 0.52, -0.95], m:'sit', ry:0, pose:'sit'}, {u:0.9, p:[-0.15, 0.52, -0.95], m:'sit', ry:Math.PI - 0.35, pose:'sit'}, {u:1, p:[-0.15, 0.52, -0.95], m:'sit', ry:Math.PI - 0.35, pose:'probe'}]);
         if(u > 0.9) S.echo.set('echo', {title:TR ? 'Apikal dört boşluk' : 'Apical four-chamber'}, S.now);
         S.probeHeld = u > 0.85;
         S.label(u < 0.5 ? ['patient', 'nurse'] : ['patient', 'doc']);
@@ -5316,7 +5399,7 @@ IEEE Senior Member, ACM Professional Member</p>
       {cam:[0.9, 1.75, 0.6, 0.2, 1.05, -1.7], run(S, u){
         S.put('patient', {p:[0.1, 0.93, -1.8], m:'lieL', ry:Math.PI/2, pose:'lieL'});
         S.put('doc', {p:[-0.15, 0.52, -0.95], m:'sit', ry:Math.PI - 0.35, pose:'probe'});
-        S.key('nurse', u, [{u:0, p:[2.3, null, -2.85], ry:-0.4, pose:'hands'}, {u:0.15, p:[2.3, null, -2.85], ry:-0.4, pose:'stand'}, {u:0.5, p:[3.9, null, -1.5], walk:true}, {u:1, p:[3.9, null, -1.5], ry:-2.2, pose:'stand'}]);
+        S.key('nurse', u, [{u:0, p:[2.3, null, -2.78], ry:-0.4, pose:'hands'}, {u:0.15, p:[2.3, null, -2.78], ry:-0.4, pose:'stand'}, {u:0.5, p:[3.9, null, -1.5], walk:true}, {u:1, p:[3.9, null, -1.5], ry:-2.2, pose:'stand'}]);
         S.probeHeld = true;
         const rows = [[TR ? 'Uzman: EDV 157,4 mL · ESV 91,1 mL' : 'Expert: EDV 157.4 mL · ESV 91.1 mL', '#a5d6a7'], [TR ? 'EF yüzde 42,1' : 'EF 42.1 percent', '#a5d6a7']];
         S.echo.set('echo', {title:TR ? 'Uzmanın sınırları · disk yöntemi' : 'Expert borders · method of discs', expert:true, discs:u > 0.3, rows:u > 0.5 ? rows : null}, S.now);
@@ -5329,7 +5412,10 @@ IEEE Senior Member, ACM Professional Member</p>
         S.hide('patient', u > 0.62);
         S.put('nurse', {p:[3.9, null, -1.5], m:'stand', ry:-2.2, pose:'stand'});
         S.probeHeld = u < 0.1;
-        S.key('doc', u, [{u:0, p:[-0.15, 0.52, -0.95], m:'sit', ry:Math.PI - 0.35, pose:'probe'}, {u:0.12, p:[-0.5, null, -0.6], m:'stand', ry:-1.2, pose:'stand'}, {u:0.32, p:[-1.75, null, -1.6], walk:true}, {u:0.5, p:[-2.6, 0.52, -2.45], m:'sit', ry:Math.PI, walk:true, pose:'type'}, {u:1, p:[-2.6, 0.52, -2.45], m:'sit', ry:Math.PI, pose:'type'}]);
+        // the cardiologist turns the stool, stands up, walks back and sits down at the desk with her back to it before she turns to the screens
+        S.key('doc', u, [{u:0, p:[-0.15, 0.52, -0.95], m:'sit', ry:Math.PI - 0.35, pose:'probe'}, {u:0.08, p:[-0.15, 0.52, -0.95], m:'sit', ry:0, pose:'sit'}, {u:0.14, p:[-0.15, null, -0.5], m:'stand', ry:0, pose:'stand'}, {u:0.2, p:[-0.7, null, -0.45], walk:true},
+                         {u:0.29, p:[-1.4, null, -1.3], walk:true}, {u:0.37, p:[-2.19, null, -2.35], walk:true}, {u:0.43, p:[-2.19, null, -2.35], ry:1.33, pose:'stand'}, {u:0.5, p:[-2.6, 0.52, -2.45], m:'sit', ry:1.33, pose:'sit'},
+                         {u:0.58, p:[-2.6, 0.52, -2.45], m:'sit', ry:Math.PI, pose:'sit'}, {u:0.66, p:[-2.6, 0.52, -2.45], m:'sit', ry:Math.PI, pose:'type'}, {u:1, p:[-2.6, 0.52, -2.45], m:'sit', ry:Math.PI, pose:'type'}]);
         S.echo.set('echo', {title:TR ? 'Apikal dört boşluk' : 'Apical four-chamber'}, S.now);
         S.ws.set('echo', {title:TR ? 'Uzman (yeşil), ağ (kırmızı)' : 'Expert (green), network (red)', expert:true, net:true}, S.now);
         S.ws2.set('efbar', {title:TR ? 'EF\'nin aralığı · hasta 201' : 'Range of the EF · patient 201', color:'#1f5f8b', ranges:[TR ? '40 ve altı' : '40 or less', '41-49', TR ? '50 ve üzeri' : '50 or more'], expert:42.1, expertLab:TR ? 'uzman 42,1' : 'expert 42.1', ask:TR ? 'ağ: ?' : 'network: ?'}, S.now);
@@ -5341,7 +5427,8 @@ IEEE Senior Member, ACM Professional Member</p>
         S.put('nurse', {p:[3.9, null, -1.5], m:'stand', ry:-2.2, pose:'stand'});
         S.probeHeld = false;
         S.bubble('doc', '');
-        S.key('doc', u, [{u:0, p:[-2.6, 0.52, -2.45], m:'sit', ry:Math.PI, pose:'type'}, {u:0.2, p:[-2.35, null, -2.05], m:'stand', ry:1.0, pose:'stand'}, {u:0.32, p:[-1.3, null, -2.75], walk:true}, {u:0.6, p:[2.2, null, -2.75], walk:true}, {u:0.72, p:[2.2, null, -2.65], ry:-0.55, pose:'pointR'}, {u:1, p:[2.2, null, -2.65], ry:-0.55, pose:'pointR'}]);
+        S.key('doc', u, [{u:0, p:[-2.6, 0.52, -2.45], m:'sit', ry:Math.PI, pose:'type'}, {u:0.1, p:[-2.6, 0.52, -2.45], m:'sit', ry:1.33, pose:'sit'}, {u:0.2, p:[-2.19, null, -2.35], m:'stand', ry:1.33, pose:'stand'},
+                         {u:0.32, p:[-1.3, null, -2.75], walk:true}, {u:0.6, p:[2.2, null, -2.75], walk:true}, {u:0.72, p:[2.2, null, -2.65], ry:-0.55, pose:'pointR'}, {u:1, p:[2.2, null, -2.65], ry:-0.55, pose:'pointR'}]);
         S.wall.set('ba', {title:TR ? '50 test hastası · ağ ve uzman' : '50 test patients · network and expert', color:'#1f5f8b', xlab:TR ? 'iki EF\'nin ortalaması' : 'mean of the two EFs', ylab:TR ? 'fark' : 'difference'}, S.now);
         S.label(['doc']);
       }}
@@ -5392,22 +5479,36 @@ IEEE Senior Member, ACM Professional Member</p>
     };
     S.key = (name, u, keys) => {
       const P = S.P[name];
-      // fill in the values that a key leaves out from the key before it
+      const defPose = m => m === 'sit' ? 'sit' : m === 'lie' ? 'lie' : m === 'lieL' ? 'lieL' : 'stand';
+      // fill in the values that a key leaves out from the key before it; a walk that ends at a key without a
+      // heading leaves the person facing the direction of the walk
       const K = []; let prev = null;
-      keys.forEach(k => { const m = k.m || (prev ? prev.m : 'stand'); const pose = k.pose || (k.m ? (m === 'sit' ? 'sit' : m === 'lie' ? 'lie' : m === 'lieL' ? 'lieL' : 'stand') : (prev ? prev.pose : 'stand'));
+      keys.forEach(k => {
+        const m = k.m || (prev ? prev.m : 'stand');
+        const pose = k.pose || (k.m ? defPose(m) : (prev ? prev.pose : 'stand'));
         const p = [k.p[0], (k.p[1] === null || k.p[1] === undefined) ? (m === 'stand' ? P.hipH : (prev ? prev.p[1] : P.hipH)) : k.p[1], k.p[2]];
-        const ry = k.ry !== undefined ? k.ry : (prev ? prev.ry : 0);
-        prev = {u:k.u, p, m, pose, ry, walk:k.walk, slow:k.slow}; K.push(prev); });
+        const walk = !!k.walk && !!prev && Math.hypot(p[0] - prev.p[0], p[2] - prev.p[2]) > 0.05;
+        const dir = walk ? Math.atan2(p[0] - prev.p[0], p[2] - prev.p[2]) : null;
+        const given = k.ry !== undefined;
+        const ry = given ? k.ry : (walk ? dir : (prev ? prev.ry : 0));
+        prev = {u:k.u, p, m, pose, ry, walk, dir, given, slow:k.slow}; K.push(prev);
+      });
       let i = 0; while(i < K.length - 2 && u > K[i + 1].u) i++;
       const a = K[i], b = K[Math.min(i + 1, K.length - 1)];
       const v = b.u > a.u ? clamp((u - a.u)/(b.u - a.u), 0, 1) : 1;
       const st = S.state[name];
       st.p = [lerp(a.p[0], b.p[0], v), lerp(a.p[1], b.p[1], v), lerp(a.p[2], b.p[2], v)];
-      let ryA = a.ry, ryB = b.ry;
-      const moving = b.walk && (Math.abs(b.p[0] - a.p[0]) + Math.abs(b.p[2] - a.p[2]) > 0.05);
-      if(moving){ const dir = Math.atan2(b.p[0] - a.p[0], b.p[2] - a.p[2]); ryA = dir; ryB = v > 0.85 ? lerp(dir, b.ry, (v - 0.85)/0.15) : dir; }
-      const qa = orient(a.m, ryA), qb = orient(b.m, moving ? ryB : b.ry);
-      st.q = qa.clone().slerp(qb, moving ? 1 : ease(v));
+      const moving = b.walk && b !== a;
+      st.walking = moving && v > 0 && v < 1;
+      if(moving){
+        // about 0.4 s to turn into the walk, and as long to turn to the heading given at its end
+        const span = Math.max(1e-6, b.u - a.u), turn = Math.min(0.06, span/2), tu = v*span;
+        let h = angLerp(a.ry, b.dir, ease(clamp(tu/turn, 0, 1)));
+        if(b.given) h = angLerp(h, b.ry, ease(clamp((tu - (span - turn))/turn, 0, 1)));
+        st.q = orient(b.m, h);
+      } else {
+        st.q = orient(a.m, a.ry).slerp(orient(b.m, b.ry), ease(v));
+      }
       st.m = v < 0.5 ? a.m : b.m;
       let pose = mixPose(poseOf(a.pose), poseOf(b.pose), ease(v));
       if(moving){
@@ -5430,7 +5531,7 @@ IEEE Senior Member, ACM Professional Member</p>
     S.label = names => { labelSet = names; };
     let bubbles = {};
     S.bubble = (name, text) => { bubbles[name] = text; };
-    D.build(S);
+    S.obs = []; OBS = S.obs; D.build(S); OBS = null;
 
     function applyAll(){
       Object.keys(S.P).forEach(name => {
@@ -5519,10 +5620,69 @@ IEEE Senior Member, ACM Professional Member</p>
       }
       if(now - lastDraw > 66){ lastDraw = now; screens().forEach(sc => sc.draw(S.now)); }
       controls.update();
-      renderer.render(scene, camera); labels.render(scene, camera);
+      renderer.render(scene, camera); labels.render(scene, camera); spread();
+    }
+    // name labels that would cover each other on the screen: the higher one moves up until both can be read
+    function spread(){
+      const els = Object.keys(S.lbl).map(n => S.lbl[n]).filter(o => o.visible).map(o => o.element);
+      if(els.length < 2) return;
+      els.forEach(e => { e.style.marginTop = '0px'; });
+      const r = els.map(e => ({e, b:e.getBoundingClientRect()})).sort((x, y) => y.b.top - x.b.top);
+      const placed = [];
+      r.forEach(x => {
+        let top = x.b.top, shift = 0;
+        for(let pass = 0; pass < 4; pass++){
+          const hit = placed.find(p => x.b.left < p.right + 2 && x.b.right > p.left - 2 && top < p.bottom + 1 && top + x.b.height > p.top - 1);
+          if(!hit) break;
+          shift += top + x.b.height - (hit.top - 2); top = hit.top - 2 - x.b.height;
+        }
+        if(shift > 0) x.e.style.marginTop = (-shift) + 'px';
+        placed.push({left:x.b.left, right:x.b.right, top, bottom:top + x.b.height});
+      });
     }
     screens().forEach(sc => sc.draw(0));
     requestAnimationFrame(frame);
+    host.storyCheck = (n) => {
+      const out = [], N = n || 200, fwd = new T3.Vector3();
+      const rectDist = (x, z, o) => {
+        const dx = x - o.x, dz = z - o.z, c = Math.cos(o.ry), s = Math.sin(o.ry);
+        const lx = dx*c - dz*s, lz = dx*s + dz*c;
+        return Math.hypot(Math.max(Math.abs(lx) - o.hw, 0), Math.max(Math.abs(lz) - o.hd, 0));
+      };
+      // the points of a person on the floor: standing, the hips; sitting, the hips and the knees
+      const pts = name => {
+        const st = S.state[name], P = S.P[name];
+        if(st.hidden || st.m === 'lie' || st.m === 'lieL') return [];
+        const q = [[st.p[0], st.p[2]]];
+        const f = clamp((P.hipH - st.p[1])/(P.hipH - 0.52), 0, 1);
+        if(f > 0.1){ fwd.set(0, 0, 1).applyQuaternion(st.q); q.push([st.p[0] + 0.42*P.scale*f*fwd.x, st.p[2] + 0.42*P.scale*f*fwd.z]); }
+        return q;
+      };
+      for(let k = 0; k < D.steps.length; k++){
+        for(let j = 0; j <= N; j++){
+          const u = j/N; setState(k, u);
+          const names = Object.keys(S.P);
+          names.forEach(nm => {
+            const st = S.state[nm];
+            if(st.hidden || st.m !== 'stand' || st.p[1] < S.P[nm].hipH - 0.05) return;
+            S.obs.forEach(o => {
+              const d = rectDist(st.p[0], st.p[2], o);
+              // a chair or a bed may be touched by the person who is about to sit on it
+              if(o.seat && (!st.walking || Math.hypot(st.p[0] - o.x, st.p[2] - o.z) < 0.45)) return;
+              if(d < 0.17) out.push({step:k + 1, u:+u.toFixed(3), who:nm, what:o.name, d:+d.toFixed(2)});
+            });
+          });
+          for(let a = 0; a < names.length; a++) for(let b = a + 1; b < names.length; b++){
+            let dmin = 9;
+            pts(names[a]).forEach(p => pts(names[b]).forEach(q => { dmin = Math.min(dmin, Math.hypot(p[0] - q[0], p[1] - q[1])); }));
+            if(dmin < 0.42) out.push({step:k + 1, u:+u.toFixed(3), who:names[a], what:names[b], d:+dmin.toFixed(2)});
+          }
+        }
+      }
+      setState(step, clamp(t/(DUR*0.92), 0, 1));
+      return out;
+    };
+    host.storyCam = c => { camFrom = null; camera.position.set(c[0], c[1], c[2]); controls.target.set(c[3], c[4], c[5]); controls.update(); };
     host.storyGo = (k, u) => { auto = false; playing = false; step = k; t = (u === undefined ? 1 : u)*DUR*0.92; camFrom = null; const c = camTarget(k); camera.position.copy(c.p); controls.target.copy(c.t); caption(); };
   }
   if(!T3){ hosts.forEach(h => { const d = JSON.parse(h.querySelector('script.story-data').textContent); h.querySelector('.view').innerHTML = '<ol class="small" style="padding:1rem 1.5rem">' + d.steps.map(s => '<li>' + s.text + '</li>').join('') + '</ol>'; }); return; }

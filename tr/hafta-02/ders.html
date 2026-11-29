@@ -4,7 +4,7 @@
 <style>:root{
   --ink:#231A1A; --paper:#FBF7F6; --panel:#FFFFFF; --steel:#5E5454; --line:#E7D9D7; --grid:#F3E8E6;
   --accent:#9B1B1B; --accent2:#C0392B; --ok:#2E7D4F; --bad:#B0302A; --band:rgba(155,27,27,.07);
-  --blue:#1F5F8B; --orange:#C76A12; --orangebg:#FFF4E8; --bluebg:#EEF4FA; --casebg:#FCEFEF;
+  --blue:#1F5F8B; --orange:#C76A12; --orangebg:#FFF4E8; --bluebg:#EEF4FA; --casebg:#FCEFEF; --teal:#0E7A78; --tealbg:#EAF5F4;
   --sans:'Atkinson Hyperlegible',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
   --head:'Barlow Semi Condensed','Arial Narrow','Segoe UI',sans-serif;
   --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
@@ -12,7 +12,7 @@
 @media (prefers-color-scheme:dark){:root{
   --ink:#EEE6E6; --paper:#141012; --panel:#1D1719; --steel:#B5A9A9; --line:#3A2E30; --grid:#2A2124;
   --accent:#E5797B; --accent2:#F09A8E; --ok:#6CC08F; --bad:#EF8A80; --band:rgba(229,121,123,.12);
-  --blue:#7DB4DD; --orange:#F0A35A; --orangebg:#2B2016; --bluebg:#16222E; --casebg:#2A1A1C;
+  --blue:#7DB4DD; --orange:#F0A35A; --orangebg:#2B2016; --bluebg:#16222E; --casebg:#2A1A1C; --teal:#5FC4BE; --tealbg:#122322;
 }}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -57,6 +57,19 @@ figcaption{font-size:.88rem;color:var(--steel);margin-top:.4rem;text-align:left}
 .nbbox .btn{color:var(--orange)} .labbox .btn{color:var(--blue)}
 .casebox{background:var(--casebg);border:1px solid var(--accent);border-left:6px solid var(--accent)}
 .casebox .t{color:var(--accent)}
+.databox{background:var(--tealbg);border:1px solid var(--teal);border-left:6px solid var(--teal)}
+.databox .t{color:var(--teal)}
+.databox .dtag{display:inline-block;background:var(--teal);color:var(--paper);font-size:.78rem;font-weight:600;letter-spacing:.02em;border-radius:4px;padding:1px 8px;margin-right:6px;vertical-align:2px;text-transform:uppercase}
+.databox.switch,.databox.project{border-style:dashed;border-left-style:solid}
+.databox .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:6px 14px;margin:.6rem 0}
+.databox .facts div{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:5px 9px}
+.databox .facts dt{font-size:.78rem;color:var(--steel);margin:0}
+.databox .facts dd{margin:0;font-size:.93rem;overflow-wrap:anywhere}
+.databox .tcap{font-family:var(--head);font-weight:600;margin:.8rem 0 .1rem}
+.databox table{font-size:.86rem;margin:.3rem 0 .6rem}
+.databox table.wide td,.databox table.wide th{white-space:nowrap;padding:4px 6px}
+.databox .dlinks{font-size:.92rem;margin-top:.5rem}
+.databox td code{white-space:nowrap;overflow-wrap:normal}
 .everyday{background:var(--panel);border-left:5px solid var(--steel)}
 .privacy{background:var(--panel);border-left:5px solid var(--accent)}
 .pyinfo{background:var(--panel);border:1px dashed var(--orange)}
@@ -4059,6 +4072,7 @@ three/build/three.module.js:
 <div class="box everyday"><p class="t">Gündelik hayatta: Bir asistan hekim ve uzmanlık sınavı</p><p>Geçen yılın sınav cevaplarını ezberleyen bir asistan hekim o sorularda tam puan almakta, yeni sorularda ise başarısız olmaktadır. Eğitim kümesi geçen yılın sınavı, test kümesi ise bu yılın sınavıdır. Asistan hekimin kardiyolojiyi ne kadar öğrendiğini yalnızca ikinci puan göstermektedir.</p></div>
 <div class="kc" data-answer="1"><p class="q">Bir model eğitim hastalarının yüzde 99'unu, test hastalarının ise yüzde 71'ini doğru etiketlemektedir. En olası açıklama nedir?</p><label><input type="radio" name="kc1" value="0"> Test kümesi çok büyüktür</label><label><input type="radio" name="kc1" value="1"> Model eğitim hastalarını aşırı öğrenmiştir</label><label><input type="radio" name="kc1" value="2"> Değişkenlerin birimi yoktur</label><label><input type="radio" name="kc1" value="3"> Sonuç çok sık görülmektedir</label><button class="btn" type="button">Kontrol ediniz</button><div class="fb"></div><div class="ex" hidden>İki küme arasındaki büyük fark aşırı öğrenmenin işaretidir: Model, kendi hastalarının başka hastalara taşınmayan ayrıntılarını öğrenmiştir. Modelin klinikte nasıl çalışacağını yalnızca test kümesindeki sonuç kestirmektedir.</div></div>
 <h3 id="linear-regression">Regresyon: Hastaların arasından geçen bir doğru</h3>
+<div class="box databox data" id="data-cleveland"><p class="t"><span class="dtag">Veri seti</span> 1. haftadaki Cleveland verisi</p><p>Haftanın ilk konularındaki örneklerde, 1. haftada tanıtılan UCI Heart Disease koleksiyonunun Cleveland verisi kullanılmaktadır. Veri setinde koroner anjiyografiye yönlendirilmiş 303 hastanın her biri için 14 değişken bulunmaktadır. Aşağıdaki regresyon örneğinde efor testindeki en yüksek kalp hızı (<code>thalach</code> sütunu) yaştan (<code>age</code> sütunu) tahmin edilmektedir. Ardından gelen pipeline örneğinde de aynı veri kullanılmaktadır.</p><dl class="facts"><div><dt>Dosya</dt><dd><code>data/uci-heart-disease/processed.cleveland.data</code></dd></div><div><dt>Boyut</dt><dd>Her biri bir hastaya ait 303 satır ve 14 sütun</dd></div><div><dt>Lisans</dt><dd>CC BY 4.0</dd></div></dl><p class="dlinks"><a href="https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-01/ders.html#data-cleveland">Sütunlar ve ilk satırlar 1. haftada ↗</a> · <a href="https://github.com/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/data/uci-heart-disease/processed.cleveland.data">Dosyayı GitHub&#x27;da görüntüleyiniz ↗</a></p></div>
 <p>En basit regresyon modeli, hastaların arasından düz bir doğru geçirmektedir. Tek bir $x$ değişkeniyle $y$ sonucunu bir $b_1$ eğimi ve bir $b_0$ sabit terimiyle tahmin etmektedir. <i>En küçük kareler</i> yöntemi, hataların karelerinin toplamını en küçük yapan doğruyu seçmektedir. Belirlilik katsayısı $R^2$ ise $y$'nin varyansının doğru tarafından açıklanan oranını vermektedir:</p>
 <div class="eq">$$\hat{y} = b_0 + b_1 x, \qquad b_0 = \bar{y} - b_1 \bar{x}$$</div>
 <div class="eq">$$b_1 = \frac{\sum_i (x_i - \bar{x})(y_i - \bar{y})}{\sum_i (x_i - \bar{x})^2}$$</div>
@@ -4074,12 +4088,13 @@ three/build/three.module.js:
 <div class="kc" data-answer="1"><p class="q">Değişkenlerin standartlaştırılması neden 303 hastanın tamamında bir kez yapılan bir hazırlık değil de pipeline'ın bir adımıdır?</p><label><input type="radio" name="kc2" value="0"> scikit-learn bir tabloyu pipeline dışında standartlaştıramadığı için</label><label><input type="radio" name="kc2" value="1"> Aksi hâlde ortalama ve standart sapma kısmen test hastalarından öğrenileceği için</label><label><input type="radio" name="kc2" value="2"> Standartlaştırma sonucu değiştirdiği için</label><label><input type="radio" name="kc2" value="3"> Pipeline modeli eğitim kümesinde daha doğru yaptığı için</label><button class="btn" type="button">Kontrol ediniz</button><div class="fb"></div><div class="ex" hidden>Test hastaları, model kurulurken değerleri henüz bilinmeyen yeni klinik hastalarını temsil etmektedir. Pipeline ortalamayı ve standart sapmayı yalnızca eğitim hastalarından öğrenmekte ve test hastalarına aynen uygulamaktadır.</div></div>
 <div class="box stop" id="stop-1"><p class="t">Python Notebook, Durak 1: Modele hazır Cleveland verisi</p><p>Bu durakta Cleveland verisi bir model için hazırlanmaktadır. Tablonun sütunları ve satırları seçilmekte, eksik değerler sayılıp doldurulmakta, göğüs ağrısı kukla değişkenlere dönüştürülmekte ve hastalar eğitim ve test kümelerine ayrılmaktadır. Ardından en yüksek kalp hızı yaştan bir doğruyla, yedi değişkenden de bir pipeline ile tahmin edilmektedir.</p><p class="how-t"><b>Durak üç bölümden oluşmaktadır. Her bölüm, aşağıda kendi rengiyle gösterilen düğmeyle açılmaktadır.</b></p><div class="parts3"><div class="pcard basics"><a class="pbtn" href="https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-02/NB02_makine_ogrenmesi_temelleri.ipynb#scrollTo=stop-1-basics">1 · Python temelleri ↗</a><p>Durağın kullandığı Python yapıları küçük örneklerle öğretilmektedir.</p></div><div class="pcard prompt"><a class="pbtn" href="https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-02/NB02_makine_ogrenmesi_temelleri.ipynb#scrollTo=stop-1-prompt">2 · Prompt ile uygulama ↗</a><p>Uygulamanın kodu, hazır bir promptla bir YZ aracına yazdırılmaktadır.</p></div><div class="pcard app"><a class="pbtn" href="https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-02/NB02_makine_ogrenmesi_temelleri.ipynb#scrollTo=stop-1-app">3 · Hazır uygulama ↗</a><p>Uygulamanın tam kodu adım adım verilmektedir.</p></div></div><p class="small">Kendi bilgisayarınızda Jupyter ile çalışıyorsanız <a href="NB02_makine_ogrenmesi_temelleri.ipynb" download>Python Notebook'u indiriniz</a>, açınız ve «Durak 1» başlığına gidiniz.</p></div>
 <h2 id="topic-2">Konu 2: Lojistik regresyon: KAH riskinin tahmini</h2>
-<h3 id="the-registry-grows">Risk polikliniği ve 2.000 hastalık kayıt</h3>
-<p>Bu haftayla birlikte sanal klinik risk polikliniğini açmakta ve hasta kaydı 500'den 2.000 sentetik hastaya ulaşmaktadır. İlk 500 hastanın bütün değerleri aynı kaldığı için 1. haftadaki hastalar hâlâ aynı kişilerdir. Risk polikliniğinin kaydına her hasta için sol ventrikül diyastol sonu çapı, interventriküler septum kalınlığı, sol ventrikül kitle indeksi, sol atriyum hacim indeksi, E/e' oranı ve triküspit anüler düzlem sistolik hareketi (TAPSE) olmak üzere altı ekokardiyografik ölçüm eklenmiştir.</p>
-<p><b>Verinin elde edilmesi.</b> Risk polikliniğinin kaydı, eğitimin deposundaki <code>data/virtual-clinic</code> klasöründe bulunan, 2.000 satır ve 39 sütundan oluşan <code>registry_2000.csv</code> dosyasıdır. Aynı klasördeki <code>README.md</code> dosyası her sütunu birimiyle birlikte açıklamaktadır. Bu dosyada ayrıca eğitimin her hastanın KAH durumunu ürettiği etkiler de verilmektedir; böylece kayda uyarlanan bir model, gerçek verilerle yapılan hiçbir çalışmada mümkün olmayan bir biçimde gerçeğe göre denetlenebilmektedir. Python Notebook, 1. haftada olduğu gibi dosyayı deponun GitHub'daki adresinden indirmektedir.</p>
+<h3 id="the-registry-grows">2.000 hastalık kayıt</h3>
+<p>Bu konuda Cleveland verisinden ayrılıp sanal kliniğin hasta kaydına geçilmektedir. Kayıt bu hafta 500'den 2.000 sentetik hastaya genişlemektedir. İlk 500 hastanın bütün değerleri aynı kaldığı için 1. haftadaki hastalar hâlâ aynı kişilerdir. Kayda her hasta için sol ventrikül diyastol sonu çapı, interventriküler septum kalınlığı, sol ventrikül kitle indeksi, sol atriyum hacim indeksi, E/e' oranı ve triküspit anüler düzlem sistolik hareketi (TAPSE) olmak üzere altı ekokardiyografik ölçüm eklenmiştir.</p>
+<div class="box databox data" id="data-registry2000"><p class="t"><span class="dtag">Veri seti</span> 2.000 hastalık kayıt</p><p>Kayıt, eğitimin deposundaki <code>data/virtual-clinic</code> klasöründe bulunan <code>registry_2000.csv</code> dosyasıdır. Aynı klasördeki <code>README.md</code> dosyası her sütunu birimiyle birlikte açıklamaktadır. Bu dosyada ayrıca eğitimin her hastanın KAH durumunu ürettiği etkiler de verilmektedir; böylece kayda uyarlanan bir model, gerçek verilerle yapılan hiçbir çalışmada mümkün olmayan bir biçimde gerçeğe göre denetlenebilmektedir. Python Notebook, 1. haftada olduğu gibi dosyayı GitHub'dan indirmektedir.</p><dl class="facts"><div><dt>Dosya</dt><dd><code>data/virtual-clinic/registry_2000.csv</code></dd></div><div><dt>Boyut</dt><dd>2.000 satır ve 39 sütun (1. haftadaki 33 sütun ve altı ekokardiyografik sütun)</dd></div><div><dt>Hastalar</dt><dd>852 kadın ve 1.148 erkek; anjiyografide KAH saptanan 1.065 hasta</dd></div><div><dt>Ana tanı</dt><dd><code>none</code> 814, <code>CCS</code> 662, <code>HFrEF</code> 206, <code>HFpEF</code> 201, <code>ACS</code> 117</dd></div><div><dt>Lisans</dt><dd>CC BY 4.0</dd></div></dl><p class="tcap">Kayda eklenen altı ekokardiyografik sütun</p><div class="tablewrap"><table><tr><th>Sütun</th><th>Anlamı</th><th>Birim</th></tr><tr><td><code>lvedd_mm</code></td><td>Sol ventrikül diyastol sonu çapı</td><td>mm</td></tr><tr><td><code>ivs_mm</code></td><td>İnterventriküler septum kalınlığı</td><td>mm</td></tr><tr><td><code>lv_mass_index</code></td><td>Sol ventrikül kitle indeksi</td><td>g/m²</td></tr><tr><td><code>lavi</code></td><td>Sol atriyum hacim indeksi</td><td>mL/m²</td></tr><tr><td><code>e_e_prime</code></td><td>Erken mitral akım hızının mitral halkanın erken diyastolik hızına oranı (E/e')</td><td>Birimsiz</td></tr><tr><td><code>tapse_mm</code></td><td>Triküspit anüler düzlem sistolik hareketi (TAPSE)</td><td>mm</td></tr></table></div><p class="tcap">Kaydın ilk beş hastası (39 sütundan 12'si)</p><div class="tablewrap"><table class="wide"><tr><th><code>patient_id</code></th><th><code>age</code></th><th><code>sex</code></th><th><code>cad</code></th><th><code>main_diagnosis</code></th><th><code>lvef</code></th><th><code>lvedd_mm</code></th><th><code>ivs_mm</code></th><th><code>lv_mass_index</code></th><th><code>lavi</code></th><th><code>e_e_prime</code></th><th><code>tapse_mm</code></th></tr><tr><td>VC-0001</td><td>56</td><td>F</td><td>0</td><td>none</td><td>61</td><td>44</td><td>8,4</td><td>57</td><td>35</td><td>6,9</td><td>21</td></tr><tr><td>VC-0002</td><td>44</td><td>F</td><td>0</td><td>none</td><td>65</td><td>45</td><td>9,7</td><td>88</td><td>16</td><td>8,6</td><td>24</td></tr><tr><td>VC-0003</td><td>73</td><td>F</td><td>0</td><td>none</td><td>59</td><td>41</td><td>10,6</td><td>77</td><td>30</td><td>8,0</td><td>17</td></tr><tr><td>VC-0004</td><td>77</td><td>F</td><td>0</td><td>none</td><td>66</td><td>45</td><td>8,8</td><td>80</td><td>31</td><td>12,7</td><td>24</td></tr><tr><td>VC-0005</td><td>74</td><td>F</td><td>0</td><td>none</td><td>54</td><td>44</td><td>10,6</td><td>92</td><td>24</td><td>7,8</td><td>25</td></tr></table></div><p class="dlinks"><a href="https://github.com/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/data/virtual-clinic/registry_2000.csv">Dosyanın tamamını GitHub&#x27;da görüntüleyiniz ↗</a> · <a href="https://github.com/utkukose/ai-cardiology-tkd-NB-lecture/tree/main/data/virtual-clinic">Her sütunun açıklamasını okuyunuz (README) ↗</a> · <a href="https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-01/ders.html#data-registry">1. haftadaki 33 sütun ↗</a></p></div>
 <h3 id="logistic-regression">Risk faktörlerinden olasılığa</h3>
 <p>Lojistik regresyon, klinik araştırmada evet-hayır türündeki bir sonuç için en sık kullanılan modeldir. Model, bir hastanın risk faktörlerini her birini kendi ağırlığıyla çarparak toplamakta ve <i>doğrusal öngörücü</i> adı verilen tek bir $z$ sayısı elde etmektedir. Ardından $z$'yi lojistik fonksiyonla bir olasılığa dönüştürmektedir:</p>
 <div class="eq">$$z = \beta_0 + \beta_1 x_1 + \beta_2 x_2 + \dots + \beta_k x_k, \qquad p = \frac{1}{1 + e^{-z}}$$</div>
+<p><b>Odds ve odds oranı.</b> Modelin katsayıları odds ölçeğinde yorumlanmaktadır. Sonucun odds'u doğrusal öngörücünün üstel fonksiyonudur ve her katsayı bir odds oranı vermektedir:</p>
 <div class="eq">$$\frac{p}{1 - p} = e^{z}, \qquad OR_j = e^{\beta_j}$$</div>
 <div class="tablewrap"><table class="sym"><tr><th>Sembol</th><th>Anlamı</th><th>Birim</th></tr><tr><td>$x_j$</td><td>$j$. risk faktörünün değeri (0 ya da 1 ya da bir sayı)</td><td>faktörün birimi</td></tr><tr><td>$\beta_0$</td><td>sabit terim: Bütün $x_j$ değerleri 0 iken log-odds</td><td>birimsiz</td></tr><tr><td>$\beta_j$</td><td>katsayı: $x_j$'deki bir birimlik artışın log-odds'ta yarattığı değişim</td><td>$x_j$'nin birimi başına</td></tr><tr><td>$z$</td><td>doğrusal öngörücü, yani hastanın log-odds değeri</td><td>birimsiz</td></tr><tr><td>$p$</td><td>sonucun olasılığı</td><td>0-1</td></tr><tr><td>$OR_j$</td><td>$j$. risk faktörünün odds oranı</td><td>birimsiz</td></tr></table></div>
 <p><i>Odds</i> $p/(1 - p)$, sonucun görülme şansını görülmeme şansıyla karşılaştırmaktadır: 0,8'lik bir olasılık 4'lük, yani dörde bir odds vermektedir. Her katsayı bir odds oranının logaritmasıdır; bu nedenle $e^{\beta_j}$, diğer faktörler aynı kalırken $x_j$'deki bir birimlik artışın odds'u kaç kat değiştirdiğini göstermektedir. Model <i>en çok olabilirlik</i> (maximum likelihood) yöntemiyle eğitilmektedir: Eğitim hastalarında gözlenen sonuçları en olası kılan katsayılar seçilmektedir.</p>
@@ -4092,7 +4107,7 @@ three/build/three.module.js:
 <figure><img src="sekiller/w02_coefs.png" alt="Şekilde kaydın 1.400 eğitim hastasına uyarlanan KAH modelinin katsayıları (kırmızı) ile eğitimin hastalığı ürettiği gerçek katsayılar (gri) karşılaştırılmaktadır. Siyah çizgiler, 200 bootstrap yeniden eğitiminin ortadaki yüzde 95&#x27;lik aralığını göstermektedir." width="1128" height="591" loading="lazy"><figcaption>Şekilde kaydın 1.400 eğitim hastasına uyarlanan KAH modelinin katsayıları (kırmızı) ile eğitimin hastalığı ürettiği gerçek katsayılar (gri) karşılaştırılmaktadır. Siyah çizgiler, 200 bootstrap yeniden eğitiminin ortadaki yüzde 95'lik aralığını göstermektedir.</figcaption></figure>
 <p>Model VC-0246'ya 0,779'luk bir olasılık vermektedir; bu değer hastanın 0,796'lık gerçek olasılığına yakındır. Buna karşın hastanın kayıttaki anjiyogramı normaldir. Model yanlış değildir: Onun gibi 100 erkekten yaklaşık 80'inde KAH bulunmaktadır ve o, geri kalan 20 kişiden biridir. Bir olasılık stres görüntüleme ya da anjiyografi gibi bir sonraki testin seçimine yol göstermekte, ancak hiçbir zaman tanının yerini almamaktadır.</p>
 <div class="kc" data-answer="1"><p class="q">Bir lojistik regresyonda sigaranın katsayısı $\beta = 0{,}60$'tır. Bu ne anlama gelir?</p><label><input type="radio" name="kc3" value="0"> Sigara hastalık olasılığına 0,60 ekler</label><label><input type="radio" name="kc3" value="1"> Diğer faktörler aynı kaldığında sigara hastalığın odds'unu $e^{0{,}60} = 1{,}82$ kat artırır</label><label><input type="radio" name="kc3" value="2"> Sigara içenlerin yüzde 60'ında hastalık vardır</label><label><input type="radio" name="kc3" value="3"> Sigara hastalık olasılığını 1,82 kat artırır</label><button class="btn" type="button">Kontrol ediniz</button><div class="fb"></div><div class="ex" hidden>Katsayı log-odds üzerinde etkili olduğu için üstel değeri bir odds oranıdır. Odds 1,82 ile çarpılmaktadır; olasılıktaki değişim ise hastanın lojistik eğrinin neresinde bulunduğuna bağlıdır.</div></div>
-<div class="box stop" id="stop-2"><p class="t">Python Notebook, Durak 2: Risk polikliniğinin KAH modeli</p><p>Bu durakta risk polikliniğinin KAH modeli kurulmaktadır. 2.000 hastalık kayıt indirilmekte, sekiz risk faktörü verinin üretildiği biçimde kodlanmakta ve lojistik regresyon 1.400 eğitim hastasından öğrenmektedir. Öğrenilen katsayılar ve odds oranları gerçek değerlerle karşılaştırılmakta, VC-0246'nın olasılığı da hem elle hem de modelle hesaplanmaktadır.</p><p class="how-t"><b>Durak üç bölümden oluşmaktadır. Her bölüm, aşağıda kendi rengiyle gösterilen düğmeyle açılmaktadır.</b></p><div class="parts3"><div class="pcard basics"><a class="pbtn" href="https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-02/NB02_makine_ogrenmesi_temelleri.ipynb#scrollTo=stop-2-basics">1 · Python temelleri ↗</a><p>Durağın kullandığı Python yapıları küçük örneklerle öğretilmektedir.</p></div><div class="pcard prompt"><a class="pbtn" href="https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-02/NB02_makine_ogrenmesi_temelleri.ipynb#scrollTo=stop-2-prompt">2 · Prompt ile uygulama ↗</a><p>Uygulamanın kodu, hazır bir promptla bir YZ aracına yazdırılmaktadır.</p></div><div class="pcard app"><a class="pbtn" href="https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-02/NB02_makine_ogrenmesi_temelleri.ipynb#scrollTo=stop-2-app">3 · Hazır uygulama ↗</a><p>Uygulamanın tam kodu adım adım verilmektedir.</p></div></div><p class="small">Kendi bilgisayarınızda Jupyter ile çalışıyorsanız <a href="NB02_makine_ogrenmesi_temelleri.ipynb" download>Python Notebook'u indiriniz</a>, açınız ve «Durak 2» başlığına gidiniz.</p></div>
+<div class="box stop" id="stop-2"><p class="t">Python Notebook, Durak 2: Kayıt verisiyle KAH modeli</p><p>Bu durakta kayıt verisiyle KAH modeli kurulmaktadır. 2.000 hastalık kayıt indirilmekte, sekiz risk faktörü verinin üretildiği biçimde kodlanmakta ve lojistik regresyon 1.400 eğitim hastasından öğrenmektedir. Öğrenilen katsayılar ve odds oranları gerçek değerlerle karşılaştırılmakta, VC-0246'nın olasılığı da hem elle hem de modelle hesaplanmaktadır.</p><p class="how-t"><b>Durak üç bölümden oluşmaktadır. Her bölüm, aşağıda kendi rengiyle gösterilen düğmeyle açılmaktadır.</b></p><div class="parts3"><div class="pcard basics"><a class="pbtn" href="https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-02/NB02_makine_ogrenmesi_temelleri.ipynb#scrollTo=stop-2-basics">1 · Python temelleri ↗</a><p>Durağın kullandığı Python yapıları küçük örneklerle öğretilmektedir.</p></div><div class="pcard prompt"><a class="pbtn" href="https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-02/NB02_makine_ogrenmesi_temelleri.ipynb#scrollTo=stop-2-prompt">2 · Prompt ile uygulama ↗</a><p>Uygulamanın kodu, hazır bir promptla bir YZ aracına yazdırılmaktadır.</p></div><div class="pcard app"><a class="pbtn" href="https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-02/NB02_makine_ogrenmesi_temelleri.ipynb#scrollTo=stop-2-app">3 · Hazır uygulama ↗</a><p>Uygulamanın tam kodu adım adım verilmektedir.</p></div></div><p class="small">Kendi bilgisayarınızda Jupyter ile çalışıyorsanız <a href="NB02_makine_ogrenmesi_temelleri.ipynb" download>Python Notebook'u indiriniz</a>, açınız ve «Durak 2» başlığına gidiniz.</p></div>
 <h2 id="topic-3">Konu 3: Çapraz doğrulama, ROC-AUC; duyarlılık ve özgüllüğün yorumu</h2>
 <h3 id="confusion-matrix">Eşik ve karışıklık matrisi</h3>
 <p>Bir olasılık ancak bir <i>eşikle</i> karara dönüşmektedir: Eşiğin üzerinde ya da eşikte bulunan hastalar pozitif kabul edilmektedir. Kararların gerçekle karşılaştırılarak sayılması, doğru pozitifleri (TP), yanlış pozitifleri (FP), doğru negatifleri (TN) ve yanlış negatifleri (FN) içeren <i>karışıklık matrisini</i> vermektedir. Bu matristen dört ölçü elde edilmektedir:</p>
@@ -4135,13 +4150,15 @@ three/build/three.module.js:
 <div class="kc" data-answer="1"><p class="q">Bir random forest eğitim hastalarında 1,000, test hastalarında ise 0,68'lik bir AUC'ye ulaşmaktadır. İlk olarak ne yapılmalıdır?</p><label><input type="radio" name="kc6" value="0"> Modelin neler yapabileceğini gösterdiği için eğitim AUC'sini raporlamak</label><label><input type="radio" name="kc6" value="1"> Ağaçların büyümesini, örneğin yaprak başına en az hasta sayısıyla sınırlamak ve test kümesinde yeniden karşılaştırmak</label><label><input type="radio" name="kc6" value="2"> Test AUC'si 1,000'e ulaşana kadar ağaç eklemek</label><label><input type="radio" name="kc6" value="3"> Test kümesini de eğitimde kullanmak</label><button class="btn" type="button">Kontrol ediniz</button><div class="fb"></div><div class="ex" hidden>Aradaki fark, ağaçların eğitim hastalarını ezberlediğini göstermektedir. Yaprakları büyük tutan bir ayar ezberlemeyi azaltmaktadır; bunun işe yarayıp yaramadığını ise yalnızca test kümesi ya da çapraz doğrulama göstermektedir.</div></div>
 <div class="box stop" id="stop-4"><p class="t">Python Notebook, Durak 4: Bir karar ağacı ve bir random forest</p><p>Bu durakta KAH için üç model aynı hastalarda karşılaştırılmaktadır. Üç düzeyli bir karar ağacı kurulup çizilmekte, kökünün Gini safsızlığı elle hesaplanmakta ve derinliği giderek artan ağaçlar aşırı öğrenmeyi göstermektedir. Ardından 300 ağaçlı bir random forest, yaprakların en küçük büyüklüğü sınırlanarak ve sınırlanmadan kurulmakta, permütasyon önemi çizilmekte ve üç model test kümesinde ve beş katlı çapraz doğrulamada karşılaştırılmaktadır.</p><p class="how-t"><b>Durak üç bölümden oluşmaktadır. Her bölüm, aşağıda kendi rengiyle gösterilen düğmeyle açılmaktadır.</b></p><div class="parts3"><div class="pcard basics"><a class="pbtn" href="https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-02/NB02_makine_ogrenmesi_temelleri.ipynb#scrollTo=stop-4-basics">1 · Python temelleri ↗</a><p>Durağın kullandığı Python yapıları küçük örneklerle öğretilmektedir.</p></div><div class="pcard prompt"><a class="pbtn" href="https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-02/NB02_makine_ogrenmesi_temelleri.ipynb#scrollTo=stop-4-prompt">2 · Prompt ile uygulama ↗</a><p>Uygulamanın kodu, hazır bir promptla bir YZ aracına yazdırılmaktadır.</p></div><div class="pcard app"><a class="pbtn" href="https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-02/NB02_makine_ogrenmesi_temelleri.ipynb#scrollTo=stop-4-app">3 · Hazır uygulama ↗</a><p>Uygulamanın tam kodu adım adım verilmektedir.</p></div></div><p class="small">Kendi bilgisayarınızda Jupyter ile çalışıyorsanız <a href="NB02_makine_ogrenmesi_temelleri.ipynb" download>Python Notebook'u indiriniz</a>, açınız ve «Durak 4» başlığına gidiniz.</p></div>
 <h2 id="topic-5">Konu 5: Mini proje: Cleveland Heart Disease veri setiyle KAH tahmin modeli, ROC eğrisi ve AUC analizi</h2>
+<div class="box databox switch" id="data-back-to-cleveland"><p class="t"><span class="dtag">Veri seti değişikliği</span> Yeniden Cleveland verisi</p><p>Mini projede sanal kliniğin kaydından ayrılıp 1. konudaki Cleveland verisine dönülmektedir. Sonuç, anjiyografide KAH'ın varlığıdır; bu durum <code>num</code> sütununda 1 ya da daha yüksek bir dereceyle gösterilmektedir.</p></div>
 <p>Mini projede haftanın ilk bölümündeki adımlar gerçek bir veri setine uygulanmaktadır. 1. haftada özetlenen UCI Heart Disease koleksiyonunun Cleveland verisi, Cleveland Clinic'te koroner anjiyografiye yönlendirilmiş 303 hastayı tanımlamaktadır [<a href="#ref-8">8</a>]. Bu hastaların 139'unda en az bir büyük damarda yüzde 50'den fazla daralma bulunmuştur. Modelde yedi değişken, yani yaş, cinsiyet, istirahat kan basıncı, kolesterol, en yüksek kalp hızı, efor anjinası ve ST çökmesi ile üç kukla değişken olarak göğüs ağrısı tipi kullanılmaktadır.</p>
 <p>Standartlaştırma ve lojistik regresyon adımlarından oluşan bir pipeline 227 eğitim hastasından öğrenmekte, 76 test hastası ise ROC eğrisini vermektedir. Model test kümesinde 0,931'lik bir AUC'ye ulaşmaktadır. 0,5 eşiğinde KAH olan 35 hastanın 28'ini bulmakta ($Se = 0{,}800$), KAH olmayan 41 hastanın 37'sini negatif bulmaktadır ($Sp = 0{,}902$). Beş katlı çapraz doğrulama ise 0,871 ± 0,021 vermektedir. 76 hastalık bir test kümesi küçük olduğu ve tek bir ayırmanın AUC'si şanslı olabileceği için bu daha düşük değer daha dürüst bir kestirimdir.</p>
 <figure><img src="sekiller/w02_mini.png" alt="Şekilde mini proje görülmektedir. Solda Cleveland verisi modelinin 76 test hastasındaki ROC eğrisi (AUC 0,931) yer almaktadır; 0,5 eşiği ve en büyük Youden indeksinin bulunduğu 0,445 noktası işaretlenmiştir. Sağda her değişkenin bir standart sapmalık artışa, göğüs ağrısının kukla değişkenleri için ise tipik anjinaya göre odds oranı görülmektedir." width="1574" height="614" loading="lazy"><figcaption>Şekilde mini proje görülmektedir. Solda Cleveland verisi modelinin 76 test hastasındaki ROC eğrisi (AUC 0,931) yer almaktadır; 0,5 eşiği ve en büyük Youden indeksinin bulunduğu 0,445 noktası işaretlenmiştir. Sağda her değişkenin bir standart sapmalık artışa, göğüs ağrısının kukla değişkenleri için ise tipik anjinaya göre odds oranı görülmektedir.</figcaption></figure>
 <p>Standartlaştırmadan sonra her odds oranı ilgili değişkenin bir standart sapmalık (SS) artışına karşılık geldiği için oranlar birbiriyle karşılaştırılabilmektedir. Odds oranı ST çökmesinin her SS'si için 2,07, erkek cinsiyet için 2,23, en yüksek kalp hızının her SS'si için ise 0,58'dir. Göğüs ağrısı tipleri arasında en yüksek odds, tipik anjinaya göre 2,25 ile göğüs ağrısı olmayan hastalara aittir. Bunun olası açıklaması hastaların seçilme biçimidir: Göğüs ağrısı olmayan bir hasta, genellikle ancak anormal bir efor testi gibi başka bulgular KAH'ı düşündürdüğünde anjiyografiye ulaşmaktadır. Üç düzeyli bir ağaç aynı test kümesinde 0,812, 300 ağaçlı bir random forest ise 0,904'lük bir AUC'ye ulaşmaktadır; beş katlı çapraz doğrulamada bu değerler 0,787 ve 0,865'tir. Gerçek veride orman lojistik regresyona yaklaşmakta, tek ağaç ise ikisinin de gerisinde kalmaktadır.</p>
 <div class="box stop" id="stop-5"><p class="t">Python Notebook, Durak 5: Mini proje: Cleveland verisiyle KAH modeli</p><p>Bu durakta mini proje tek bir uygulama olarak kurulmaktadır. Uygulama Cleveland verisinin indirilmesiyle başlamakta; model tablosunun hazırlanması, standartlaştırma ve lojistik regresyondan oluşan pipeline, AUC ile birlikte ROC eğrisi, 0,5 eşiğindeki karışıklık matrisi, standart sapma başına odds oranları, beş katlı çapraz doğrulama ve bir ağaç ile bir ormanla karşılaştırma adımlarıyla sürmektedir.</p><p class="how-t"><b>Durak üç bölümden oluşmaktadır. Her bölüm, aşağıda kendi rengiyle gösterilen düğmeyle açılmaktadır.</b></p><div class="parts3"><div class="pcard basics"><a class="pbtn" href="https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-02/NB02_makine_ogrenmesi_temelleri.ipynb#scrollTo=stop-5-basics">1 · Python temelleri ↗</a><p>Durağın kullandığı Python yapıları küçük örneklerle öğretilmektedir.</p></div><div class="pcard prompt"><a class="pbtn" href="https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-02/NB02_makine_ogrenmesi_temelleri.ipynb#scrollTo=stop-5-prompt">2 · Prompt ile uygulama ↗</a><p>Uygulamanın kodu, hazır bir promptla bir YZ aracına yazdırılmaktadır.</p></div><div class="pcard app"><a class="pbtn" href="https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-02/NB02_makine_ogrenmesi_temelleri.ipynb#scrollTo=stop-5-app">3 · Hazır uygulama ↗</a><p>Uygulamanın tam kodu adım adım verilmektedir.</p></div></div><p class="small">Kendi bilgisayarınızda Jupyter ile çalışıyorsanız <a href="NB02_makine_ogrenmesi_temelleri.ipynb" download>Python Notebook'u indiriniz</a>, açınız ve «Durak 5» başlığına gidiniz.</p></div>
 <h2 id="topic-6">Konu 6: k-means ile hasta alt gruplarının bulunması</h2>
-<p>Haftanın ikinci bölümünde denetimsiz öğrenmeye geçilmektedir. Avrupa kılavuzu kalp yetersizliğini sol ventrikül ejeksiyon fraksiyonuna (LVEF) göre ayırmaktadır. Buna göre LVEF yüzde 40 ya da altındaysa ejeksiyon fraksiyonu azalmış (HFrEF), yüzde 41 ile 49 arasındaysa ejeksiyon fraksiyonu hafif azalmış kalp yetersizliği söz konusudur. LVEF yüzde 50 ya da üzerindeyse ve kalpteki yapısal ya da işlevsel değişikliklere yüksek natriüretik peptitler eşlik ediyorsa ejeksiyon fraksiyonu korunmuş (HFpEF) kalp yetersizliğinden söz edilmektedir [<a href="#ref-9">9</a>]. HFpEF hastaları karma bir grup oluşturmaktadır. <i>Fenotip haritalaması</i> (phenomapping), ne aranacağı önceden söylenmeden ortak bir biyolojiye ve prognoza sahip alt grupları aramaktadır [<a href="#ref-10">10</a>]. Risk polikliniğinin kaydında 206'sı HFrEF, 201'i HFpEF olmak üzere kalp yetersizliği olan 407 hasta bulunmaktadır.</p>
+<p>Haftanın ikinci bölümünde denetimsiz öğrenmeye geçilmektedir. Avrupa kılavuzu kalp yetersizliğini sol ventrikül ejeksiyon fraksiyonuna (LVEF) göre ayırmaktadır. Buna göre LVEF yüzde 40 ya da altındaysa ejeksiyon fraksiyonu azalmış (HFrEF), yüzde 41 ile 49 arasındaysa ejeksiyon fraksiyonu hafif azalmış kalp yetersizliği söz konusudur. LVEF yüzde 50 ya da üzerindeyse ve kalpteki yapısal ya da işlevsel değişikliklere yüksek natriüretik peptitler eşlik ediyorsa ejeksiyon fraksiyonu korunmuş (HFpEF) kalp yetersizliğinden söz edilmektedir [<a href="#ref-9">9</a>]. HFpEF hastaları karma bir grup oluşturmaktadır. <i>Fenotip haritalaması</i> (phenomapping), ne aranacağı önceden söylenmeden ortak bir biyolojiye ve prognoza sahip alt grupları aramaktadır [<a href="#ref-10">10</a>].</p>
+<div class="box databox switch" id="data-hf407"><p class="t"><span class="dtag">Veri seti değişikliği</span> Kayıttaki kalp yetersizliği hastaları</p><p>Haftanın ikinci bölümünde mini projedeki Cleveland verisinden ayrılıp yeniden sanal kliniğin kaydına dönülmektedir. Bu bölümde, <code>registry_2000.csv</code> dosyasında ana tanısı HFrEF ya da HFpEF olan 407 kalp yetersizliği hastasıyla çalışılmaktadır. Kümelemede bu hastaların dokuz klinik, laboratuvar ve ekokardiyografik değişkeni kullanılmaktadır.</p><dl class="facts"><div><dt>Hastalar</dt><dd>407 hasta (206'sı HFrEF, 201'i HFpEF)</dd></div><div><dt>Dosya</dt><dd><code>data/virtual-clinic/registry_2000.csv</code>; <code>main_diagnosis</code> değeri HFrEF ya da HFpEF olan satırlar</dd></div></dl></div>
 <p><i>k-means</i> (k-ortalamalar), kümelemenin en basit yöntemidir [<a href="#ref-11">11</a>]. Yöntem $k$ merkez yerleştirmekte, her hastayı en yakın merkeze atamakta, her merkezi kendi hastalarının ortalamasına taşımakta ve hiçbir hasta küme değiştirmeyene kadar bu iki adımı tekrarlamaktadır. Her tur <i>küme içi kareler toplamını (WCSS)</i> azaltmaktadır. <i>Siluet değeri</i> ise bir hastanın kendi kümesine en yakın diğer kümeden daha yakın olup olmadığını sormaktadır [<a href="#ref-12">12</a>]:</p>
 <div class="eq">$$WCSS = \sum_{k=1}^{K} \sum_{i \in C_k} \lVert \mathbf{x}_i - \mu_k \rVert^2, \qquad s(i) = \frac{b(i) - a(i)}{\max\{a(i),\, b(i)\}}$$</div>
 <div class="tablewrap"><table class="sym"><tr><th>Sembol</th><th>Anlamı</th><th>Birim</th></tr><tr><td>$\mathbf{x}_i$</td><td>$i$. hastanın standartlaştırılmış değerleri</td><td>z skoru</td></tr><tr><td>$\mu_k$</td><td>$k$. kümenin merkezi, yani küme hastalarının ortalaması</td><td>z skoru</td></tr><tr><td>$C_k$</td><td>$k$. kümenin hastaları</td><td>birimsiz</td></tr><tr><td>$a(i)$</td><td>$i$. hastanın kendi kümesindeki diğer hastalara ortalama uzaklığı</td><td>z skoru</td></tr><tr><td>$b(i)$</td><td>$i$. hastanın en yakın diğer kümedeki hastalara ortalama uzaklığı</td><td>z skoru</td></tr><tr><td>$s(i)$</td><td>$i$. hastanın siluet değeri, −1 ile 1 arasında</td><td>birimsiz</td></tr></table></div>
@@ -4162,14 +4179,15 @@ three/build/three.module.js:
 <div class="kc" data-answer="1"><p class="q">Bir t-SNE haritasında A kümesi B kümesine, C kümesine olduğundan iki kat daha uzaktır. Buradan hangi sonuç çıkarılabilir?</p><label><input type="radio" name="kc8" value="0"> A, B'den C'den olduğunun iki katı kadar farklıdır</label><label><input type="radio" name="kc8" value="1"> Çok az şey: t-SNE haritasında kümeler arasındaki uzaklıklar güvenilir değildir</label><label><input type="radio" name="kc8" value="2"> B ve C aynı fenogruptur</label><label><input type="radio" name="kc8" value="3"> Perplexity değeri çok düşük seçilmiştir</label><button class="btn" type="button">Kontrol ediniz</button><div class="fb"></div><div class="ex" hidden>t-SNE her hastanın komşularını korumakta, büyük uzaklıklardan ise vazgeçmektedir. Kümelerin bütün olarak konumları perplexity değerine ve rastgele başlangıca göre değişmektedir.</div></div>
 <div class="box stop" id="stop-6"><p class="t">Python Notebook, Durak 6: Kalp yetersizliğinin alt grupları ve haritaları</p><p>Bu durakta kayıttaki kalp yetersizliği olan 407 hasta kümelenmektedir. Dokuz değişken standartlaştırılmakta, k-means 2 ile 6 arasındaki $k$ değerleri için kurulmakta, WCSS ve siluet değeri çizilmektedir. Üç küme bir tabloda tanımlanmakta ve ilk iki temel bileşen üzerinde, bir t-SNE haritasında ve bir UMAP haritasında gösterilmektedir.</p><p class="how-t"><b>Durak üç bölümden oluşmaktadır. Her bölüm, aşağıda kendi rengiyle gösterilen düğmeyle açılmaktadır.</b></p><div class="parts3"><div class="pcard basics"><a class="pbtn" href="https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-02/NB02_makine_ogrenmesi_temelleri.ipynb#scrollTo=stop-6-basics">1 · Python temelleri ↗</a><p>Durağın kullandığı Python yapıları küçük örneklerle öğretilmektedir.</p></div><div class="pcard prompt"><a class="pbtn" href="https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-02/NB02_makine_ogrenmesi_temelleri.ipynb#scrollTo=stop-6-prompt">2 · Prompt ile uygulama ↗</a><p>Uygulamanın kodu, hazır bir promptla bir YZ aracına yazdırılmaktadır.</p></div><div class="pcard app"><a class="pbtn" href="https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-02/NB02_makine_ogrenmesi_temelleri.ipynb#scrollTo=stop-6-app">3 · Hazır uygulama ↗</a><p>Uygulamanın tam kodu adım adım verilmektedir.</p></div></div><p class="small">Kendi bilgisayarınızda Jupyter ile çalışıyorsanız <a href="NB02_makine_ogrenmesi_temelleri.ipynb" download>Python Notebook'u indiriniz</a>, açınız ve «Durak 6» başlığına gidiniz.</p></div>
 <h2 id="topic-8">Konu 8: Sağkalım analizi (survival analysis): Kaplan-Meier eğrisi</h2>
-<p>Prognoz bir zaman sorusudur: Yalnızca bir olayın görülüp görülmediği değil, <i>ne zaman</i> görüldüğü de önemlidir. Risk polikliniğinin kaydı her hastayı ölüme ya da kalp yetersizliği nedeniyle ilk hastaneye yatışa kadar en çok beş yıl izlemektedir. İzlem farklı hastalarda farklı zamanlarda, çalışmanın sonunda ya da hasta başka bir yere taşındığında sona ermektedir. Son temasta olaysız olan bir hasta <i>sansürlenmiştir</i> (censored): Olay daha sonra görülebilir, ancak gözlenmemiştir. Bu hastaların dışarıda bırakılması da olaysız sayılması da sonucu yanlı kılmaktadır. Kaplan-Meier kestiricisi ise her hastayı izlendiği süre boyunca kullanmaktadır [<a href="#ref-16">16</a>]:</p>
+<p>Prognoz bir zaman sorusudur: Yalnızca bir olayın görülüp görülmediği değil, <i>ne zaman</i> görüldüğü de önemlidir. Sanal kliniğin kaydı her hastayı ölüme ya da kalp yetersizliği nedeniyle ilk hastaneye yatışa kadar en çok beş yıl izlemektedir. İzlem farklı hastalarda farklı zamanlarda, çalışmanın sonunda ya da hasta başka bir yere taşındığında sona ermektedir. Son temasta olaysız olan bir hasta <i>sansürlenmiştir</i> (censored): Olay daha sonra görülebilir, ancak gözlenmemiştir. Bu hastaların dışarıda bırakılması da olaysız sayılması da sonucu yanlı kılmaktadır.</p>
+<p><b>Kaplan-Meier kestiricisi.</b> Sansürlenmiş hastalar dışarıda bırakılmadan olaysız kalma olasılığının kestirilmesi için Kaplan-Meier kestiricisi kullanılmaktadır. Kestirici her hastayı izlendiği süre boyunca hesaba katmakta ve her olay zamanında o ana kadarki olasılığı, risk altındaki hastalardan olaysız kalanların oranıyla çarpmaktadır [<a href="#ref-16">16</a>]:</p>
 <div class="eq">$$S(t) = \prod_{t_i \le t} \left(1 - \frac{d_i}{n_i}\right)$$</div>
 <div class="tablewrap"><table class="sym"><tr><th>Sembol</th><th>Anlamı</th><th>Birim</th></tr><tr><td>$t_i$</td><td>en az bir olayın görüldüğü bir zaman</td><td>ay</td></tr><tr><td>$n_i$</td><td>$t_i$'den hemen önce risk altındaki hastalar: Hâlâ izlenen ve olaysız olanlar</td><td>hasta</td></tr><tr><td>$d_i$</td><td>$t_i$ anındaki olay sayısı</td><td>hasta</td></tr><tr><td>$S(t)$</td><td>$t$ zamanından sonra olaysız kalma olasılığının kestirimi</td><td>0-1</td></tr></table></div>
-<p><b>Verinin elde edilmesi.</b> Kaydın izlem verisi, eğitimin deposundaki <code>data/virtual-clinic</code> klasöründe bulunan <code>followup.csv</code> dosyasıdır. Dosyada 2.000 hastanın her biri için hasta numarasını, ay cinsinden izlem süresini, olayı (olay için 1, sansürlenmiş hasta için 0) ve ölüm ya da kalp yetersizliği nedeniyle hastaneye yatış olarak ilk olayın türünü içeren bir satır yer almaktadır. İzlem verisi kayda hasta numarası üzerinden bağlanmaktadır.</p>
+<div class="box databox data" id="data-followup"><p class="t"><span class="dtag">Veri seti</span> Kaydın izlem verisi</p><p>Kaydın izlem verisi, eğitimin deposundaki <code>data/virtual-clinic</code> klasöründe bulunan <code>followup.csv</code> dosyasıdır. Dosyada 2.000 hastanın her biri için hasta numarasını, ay cinsinden izlem süresini, olayı (olay için 1, sansürlenmiş hasta için 0) ve ölüm ya da kalp yetersizliği nedeniyle hastaneye yatış olarak ilk olayın türünü içeren bir satır yer almaktadır. İzlem verisi kayda hasta numarası üzerinden bağlanmaktadır.</p><dl class="facts"><div><dt>Dosya</dt><dd><code>data/virtual-clinic/followup.csv</code></dd></div><div><dt>Boyut</dt><dd>Her biri bir hastaya ait 2.000 satır ve 4 sütun</dd></div><div><dt>Olaylar</dt><dd>205 olay (100 ölüm ve 105 kalp yetersizliği nedeniyle yatış); 1.795 sansürlenmiş hasta</dd></div><div><dt>İzlem</dt><dd>Ortanca 43,9 ay, en çok 60 ay</dd></div><div><dt>Lisans</dt><dd>CC BY 4.0</dd></div></dl><p class="tcap">Dosyadan beş satır (ilk üç satır, ilk ölüm ve ilk yatış)</p><div class="tablewrap"><table><tr><th><code>patient_id</code></th><th><code>followup_months</code></th><th><code>event</code></th><th><code>event_type</code></th></tr><tr><td>VC-0001</td><td>59,6</td><td>0</td><td>none</td></tr><tr><td>VC-0002</td><td>55,8</td><td>0</td><td>none</td></tr><tr><td>VC-0003</td><td>58,3</td><td>0</td><td>none</td></tr><tr><td>VC-0039</td><td>12,4</td><td>1</td><td>death</td></tr><tr><td>VC-0027</td><td>40,4</td><td>1</td><td>hf_hospitalisation</td></tr></table></div><p class="dlinks"><a href="https://github.com/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/data/virtual-clinic/followup.csv">Dosyanın tamamını GitHub&#x27;da görüntüleyiniz ↗</a> · <a href="https://github.com/utkukose/ai-cardiology-tkd-NB-lecture/tree/main/data/virtual-clinic">Sütunların açıklamasını okuyunuz (README) ↗</a></p></div>
 <div class="box example" id="worked-example-ten-patients-by-hand"><p class="t">Çözümlü örnek: On hastanın elle hesaplanan eğrisi</p><ol><li>On hasta 2, 3, 3, 5, 6, 8, 9, 11, 12 ve 12 ay izlenmektedir. Olaylar 2., 3., 5., 8. ve 11. aylarda görülmektedir; 3. aydaki hastalardan biri ile 6., 9. ve 12. aylardaki hastalar sansürlenmiştir.</li><li>2. ay: $n = 10$, $d = 1$; dolayısıyla $S = 1 \times (1 - 1/10) = 0{,}900$'dür.</li><li>3. ay: $n = 9$, $d = 1$; dolayısıyla $S = 0{,}900 \times (1 - 1/9) = 0{,}800$'dür. 3. ayda sansürlenen hasta bu aydan sonra risk kümesinden çıkmaktadır.</li><li>5. ay: $n = 7$, $d = 1$; dolayısıyla $S = 0{,}800 \times (6/7) = 0{,}686$'dır. 8. ay: $n = 5$, $S = 0{,}686 \times (4/5) = 0{,}549$.</li><li>11. ay: $n = 3$, $S = 0{,}549 \times (2/3) = 0{,}366$. Eğri yalnızca olaylarda aşağı inmektedir; sansürlenen hastalar ise yalnızca $n$'yi küçültmektedir.</li></ol></div>
 <div class="anim" id="anim-km"><p class="t">Ay ay Kaplan-Meier eğrisi</p><canvas></canvas><div class="sl"><label>Zaman (ay)</label><input type="range" min="0" max="26" step="1" value="26" aria-label="Zaman (ay)"></div><div class="readout"></div><p class="small">Zamanı değiştiriniz ve çözümlü örnekteki on hastanın eğrisini izleyiniz. Her olay bir noktayla, her sansürlenmiş hasta ise küçük bir çizgiyle işaretlenmektedir; gösterge, seçilen aydaki risk altındaki hasta sayısını ve kestirimi vermektedir.</p></div>
 <div class="box labbox" id="lab-d"><p class="t">Etkileşimli lab, D bölümü.</p><p>On hastanın izlem sürelerini ve olaylarını değiştiriniz ya da hazır bir örneği yükleyiniz; eğri çizilirken $n_i$, $d_i$, $1 - d_i/n_i$ ve $S(t)$ tablosunu izleyiniz.</p><a class="btn" href="lab.html#part-d">D bölümünü açınız</a><p class="small">Bölümü bitirdiğinizde, bölümün sonundaki «Ders sayfasına dönünüz» bağlantısı sizi yeniden bu kutuya getirmektedir.</p></div>
-<p><i>Log-rank testi</i> iki ya da daha fazla eğriyi karşılaştırmaktadır. Test, her olay zamanında bütün hastalardaki olayları grupların risk altındaki hasta sayılarıyla orantılı olarak gruplara paylaştırmaktadır. Böylece her grubun beklenen olay sayısı $E_g$ elde edilmekte ve test bu sayıyı gözlenen olay sayısı $O_g$ ile karşılaştırmaktadır [<a href="#ref-17">17</a>]:</p>
+<p><b>Eğrilerin karşılaştırılması: Log-rank testi.</b> <i>Log-rank testi</i> iki ya da daha fazla eğriyi karşılaştırmaktadır. Test, her olay zamanında bütün hastalardaki olayları grupların risk altındaki hasta sayılarıyla orantılı olarak gruplara paylaştırmaktadır. Böylece her grubun beklenen olay sayısı $E_g$ elde edilmekte ve test bu sayıyı gözlenen olay sayısı $O_g$ ile karşılaştırmaktadır [<a href="#ref-17">17</a>]:</p>
 <div class="eq">$$E_g = \sum_i d_i \frac{n_{gi}}{n_i}, \qquad X^2 = \sum_{g=1}^{G} \frac{(O_g - E_g)^2}{E_g}, \quad df = G - 1$$</div>
 <div class="tablewrap"><table class="sym"><tr><th>Sembol</th><th>Anlamı</th><th>Birim</th></tr><tr><td>$n_{gi}$</td><td>$t_i$'den hemen önce $g$ grubunda risk altındaki hastalar</td><td>hasta</td></tr><tr><td>$O_g, E_g$</td><td>$g$ grubunda gözlenen ve beklenen olay sayısı</td><td>olay</td></tr><tr><td>$X^2, df$</td><td>$G$ grupla test istatistiği ve serbestlik derecesi</td><td>birimsiz</td></tr></table></div>
 <div class="box example" id="worked-example-hfref-against-hfpef-in-the-registry"><p class="t">Çözümlü örnek: Kayıtta HFrEF ve HFpEF</p><ol><li>HFrEF olan 206 hastanın 83'ünde, HFpEF olan 201 hastanın ise 70'inde izlem sırasında bir olay görülmektedir.</li><li>24. ayda Kaplan-Meier kestirimi HFrEF için 0,733, HFpEF için 0,788'dir.</li><li>Beklenen olay sayıları HFrEF için 74,91, HFpEF için 78,09'dur.</li><li>$X^2$ $= (83$​${}- 74{,}91)^2/74{,}91$​${}+ (70$​${}- 78{,}09)^2/78{,}09$ $= 0{,}874 + 0{,}839$ $= 1{,}71$ ve $df = 1$'dir; dolayısıyla $p = 0{,}19$'dur.</li><li>Tek başına ejeksiyon fraksiyonuna dayanan sınıflandırma, kayıttaki kalp yetersizliği hastalarının prognozunu birbirinden ayıramamaktadır.</li></ol></div>
@@ -4179,13 +4197,13 @@ three/build/three.module.js:
 <div class="box stop" id="stop-7"><p class="t">Python Notebook, Durak 7: Kalp yetersizliğinin Kaplan-Meier eğrileri</p><p>Bu durakta izlem verisi kayda bağlanmakta ve Kaplan-Meier eğrileri çizilmektedir. Kestirici önce çözümlü örnekteki on hasta üzerinde elle yazılmaktadır. Ardından lifelines HFrEF ve HFpEF eğrilerini güven bantlarıyla birlikte çizmekte, 12., 24. ve 36. aylardaki kestirimleri okumakta ve grupları hem elle hem de kütüphaneyle log-rank testiyle karşılaştırmaktadır.</p><p class="how-t"><b>Durak üç bölümden oluşmaktadır. Her bölüm, aşağıda kendi rengiyle gösterilen düğmeyle açılmaktadır.</b></p><div class="parts3"><div class="pcard basics"><a class="pbtn" href="https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-02/NB02_makine_ogrenmesi_temelleri.ipynb#scrollTo=stop-7-basics">1 · Python temelleri ↗</a><p>Durağın kullandığı Python yapıları küçük örneklerle öğretilmektedir.</p></div><div class="pcard prompt"><a class="pbtn" href="https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-02/NB02_makine_ogrenmesi_temelleri.ipynb#scrollTo=stop-7-prompt">2 · Prompt ile uygulama ↗</a><p>Uygulamanın kodu, hazır bir promptla bir YZ aracına yazdırılmaktadır.</p></div><div class="pcard app"><a class="pbtn" href="https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-02/NB02_makine_ogrenmesi_temelleri.ipynb#scrollTo=stop-7-app">3 · Hazır uygulama ↗</a><p>Uygulamanın tam kodu adım adım verilmektedir.</p></div></div><p class="small">Kendi bilgisayarınızda Jupyter ile çalışıyorsanız <a href="NB02_makine_ogrenmesi_temelleri.ipynb" download>Python Notebook'u indiriniz</a>, açınız ve «Durak 7» başlığına gidiniz.</p></div>
 <h2 id="topic-9">Konu 9: Dengesiz veriyle başa çıkma (SMOTE)</h2>
 <p>Bir yıl içinde ölüm, malign bir aritmi ya da gözden kaçmış bir miyokard enfarktüsü gibi kardiyolojideki birçok sonuç nadirdir. Kayıttaki 2.000 hastanın 68'i, yani yüzde 3,4'ü 12 ay içinde ölmekte ya da kalp yetersizliği nedeniyle hastaneye yatırılmaktadır. Her zaman <i>olay yok</i> cevabını veren bir model hastaların yüzde 96,6'sında doğru karar vermekte, ancak hiç kimseyi bulamamaktadır. Doğruluk sık görülen sınıfı ödüllendirdiği için nadir sonuçlar başka ölçüler ve çoğu zaman başka bir eğitim gerektirmektedir.</p>
-<p>Duyarlılık ve özgüllük, durumun ne kadar sık görüldüğüne bağlı değildir; öngörü değerleri ise buna bağlıdır. Bayes teoremi bu değerleri birbirine bağlamaktadır:</p>
+<p><b>Sıklık ve öngörü değerleri.</b> Nadir bir sonuç, pozitif bir sonucun ne anlama geldiğini değiştirmektedir. Duyarlılık ve özgüllük, durumun ne kadar sık görüldüğüne bağlı değildir; öngörü değerleri ise buna bağlıdır. Bayes teoremi bu değerleri birbirine bağlamaktadır:</p>
 <div class="eq">$$PPV = \frac{Se \cdot \pi}{Se \cdot \pi + (1 - Sp)(1 - \pi)}, \qquad NPV = \frac{Sp\,(1 - \pi)}{Sp\,(1 - \pi) + (1 - Se)\,\pi}$$</div>
 <div class="tablewrap"><table class="sym"><tr><th>Sembol</th><th>Anlamı</th><th>Birim</th></tr><tr><td>$\pi$</td><td>prevalans: Toplulukta durumu taşıyanların oranı</td><td>0-1</td></tr><tr><td>$Se, Sp$</td><td>testin ya da modelin duyarlılığı ve özgüllüğü</td><td>0-1</td></tr></table></div>
 <div class="box example" id="worked-example-the-same-model-in-two-populations"><p class="t">Çözümlü örnek: Aynı model iki toplulukta</p><ol><li>Bir modelin duyarlılığı $Se = 0{,}85$, özgüllüğü $Sp = 0{,}90$'dır.</li><li>Prevalansı yüzde 5 olan bir toplulukta $PPV$ $= (0{,}85 \times 0{,}05)/(0{,}85 \times 0{,}05$​${}+ 0{,}10 \times 0{,}95)$ $= 0{,}0425/0{,}1375$ $= 0{,}309$ olmaktadır.</li><li>Prevalansı yüzde 30 olan bir toplulukta ise $PPV = 0{,}255/0{,}325 = 0{,}785$ olmaktadır.</li><li>Aynı model birinci toplulukta alarmlarının üçte birinden azında, ikincisinde ise neredeyse beşte dördünde haklıdır. NPV ise ters yönde, 0,991'den 0,933'e değişmektedir.</li></ol></div>
 <figure><img src="sekiller/w02_ppv.png" alt="Şekilde $Se = 0{,}85$ ve $Sp = 0{,}90$ olan bir modelin pozitif ve negatif öngörü değerleri prevalansa karşı çizilmiştir. Prevalans yüzde 5 olduğunda PPV 0,309, yüzde 30 olduğunda ise 0,785&#x27;tir." width="854" height="538" loading="lazy"><figcaption>Şekilde $Se = 0{,}85$ ve $Sp = 0{,}90$ olan bir modelin pozitif ve negatif öngörü değerleri prevalansa karşı çizilmiştir. Prevalans yüzde 5 olduğunda PPV 0,309, yüzde 30 olduğunda ise 0,785'tir.</figcaption></figure>
 <p>Eğitim sırasında nadir bir sonuçla başa çıkmak için iki araç bulunmaktadır. <i>Sınıf ağırlıkları</i>, $k$ sınıfı için $n/(2 n_k)$ ağırlığıyla nadir sınıftaki her hastanın daha fazla sayılmasını sağlamaktadır: 48 olayın bulunduğu 1.400 eğitim hastasında bir olay $1400/(2 \times 48) = 14{,}6$ kez, olay görülmeyen bir hasta ise 0,52 kez sayılmaktadır. Ağırlıklar modeli nadir sınıfa doğru kaydırmakta ve sıralamayı değil, eşiğin düştüğü yeri değiştirmektedir: 0,5 eşiğindeki duyarlılık 0'dan 0,65'e yükselirken AUC yaklaşık 0,82'de kalmaktadır. <i>Kesinlik-duyarlılık (precision-recall) eğrisi</i>, kesinlik (precision) olarak da adlandırılan PPV'yi, duyarlılığa (recall) karşı çizmektedir. Bu eğri, negatiflerin çok olduğu durumlarda ROC eğrisinin gizlediği her alarmın bedelini göstermektedir [<a href="#ref-19">19</a>]. Eğrinin taban çizgisi 0,5 değil, prevalanstır.</p>
-<p>Üçüncü bir araç modeli değil, veriyi değiştirmektedir. <i>Sentetik azınlık aşırı örnekleme tekniği (SMOTE)</i>, nadir sınıftan sentetik hastalar üretmektedir [<a href="#ref-20">20</a>]. Teknik, nadir sınıftaki bir hasta için aynı sınıftaki $k$ en yakın hastadan birini, genellikle beş hasta arasından seçmekte ve iki hastayı birleştiren doğru üzerindeki rastgele bir noktaya yeni bir hasta yerleştirmektedir:</p>
+<p><b>Veriyi değiştiren bir araç: SMOTE.</b> Üçüncü bir araç modeli değil, veriyi değiştirmektedir. <i>Sentetik azınlık aşırı örnekleme tekniği (SMOTE)</i>, nadir sınıftan sentetik hastalar üretmektedir [<a href="#ref-20">20</a>]. Teknik, nadir sınıftaki bir hasta için aynı sınıftaki $k$ en yakın hastadan birini, genellikle beş hasta arasından seçmekte ve iki hastayı birleştiren doğru üzerindeki rastgele bir noktaya yeni bir hasta yerleştirmektedir:</p>
 <div class="eq">$$\mathbf{x}_{new} = \mathbf{x}_i + \lambda \, (\mathbf{x}_{nn} - \mathbf{x}_i), \qquad 0 \le \lambda \le 1$$</div>
 <div class="tablewrap"><table class="sym"><tr><th>Sembol</th><th>Anlamı</th><th>Birim</th></tr><tr><td>$\mathbf{x}_i$</td><td>nadir sınıftan bir hastanın standartlaştırılmış değerleri</td><td>z skoru</td></tr><tr><td>$\mathbf{x}_{nn}$</td><td>aynı sınıftaki $k$ en yakın komşusundan biri</td><td>z skoru</td></tr><tr><td>$\lambda$</td><td>0 ile 1 arasında rastgele bir sayı</td><td>birimsiz</td></tr></table></div>
 <div class="box example" id="worked-example-one-synthetic-patient"><p class="t">Çözümlü örnek: Tek bir sentetik hasta</p><ol><li>Olay görülen bir hastanın LVEF ve log NT-proBNP için z skorları $(1{,}2;\ -0{,}5)$, seçilen komşusununkiler ise $(1{,}8;\ 0{,}1)$'dir.</li><li>$\lambda = 0{,}4$ ile yeni hasta $(1{,}2$​${}+ 0{,}4 \times 0{,}6;\$​${}- 0{,}5$​${}+ 0{,}4 \times 0{,}6)$ $= (1{,}44;\ -0{,}26)$ noktasında yer almaktadır.</li><li>Rastgele hastalar ve komşular için tekrarlandığında bu adım, 1.400 eğitim hastasındaki 48 olayı, yarısında olay bulunan 2.704 hasta arasında 1.352 olaya dönüştürmektedir.</li></ol></div>
@@ -4207,8 +4225,10 @@ three/build/three.module.js:
 <h2 id="weekly-project">Haftanın projesi: Risk polikliniği</h2>
 <p>Sanal kliniğin 2. aşamasında risk polikliniği açılmaktadır. 1. aşamada kliniğin hasta kaydı ve EKG laboratuvarı açılmıştı. Artık kayıt ekokardiyografik ayrıntılar ve en çok beş yıllık izlemle birlikte 2.000 hastaya ulaşmıştır. Polikliniğin kalp yetersizliği birimi prognozla ilgili bir soru sormaktadır: Kalp yetersizliği olan 407 hasta, ejeksiyon fraksiyonu kategorilerinin ötesinde, seyri farklı alt gruplar oluşturmakta mıdır?</p>
 <figure><img src="sekiller/w02_roadmap.png" alt="Şekilde sanal kliniğin on bir aşaması görülmektedir. 2. aşamada açılan risk polikliniği, kayda izlem verisini ve makine öğrenmesinin ilk modellerini eklemektedir." width="1425" height="515" loading="lazy"><figcaption>Şekilde sanal kliniğin on bir aşaması görülmektedir. 2. aşamada açılan risk polikliniği, kayda izlem verisini ve makine öğrenmesinin ilk modellerini eklemektedir.</figcaption></figure>
-<p><b>Bu aşamada kullanılan konular.</b> Sorunun cevabı haftanın ikinci bölümündeki konuların birlikte kullanılmasını gerektirmektedir. Kayıt bir hasta tablosudur (Konu 1); bu tablodaki dokuz değişken standartlaştırılmakta ve k-means ile kümelenmektedir (Konu 6). Kümeler haritalarda gösterilmekte (Konu 7), Kaplan-Meier eğrileri ve log-rank testiyle de zaman içinde izlenmektedir (Konu 8). Hastalar eğitim için üretildiğinden kalp yetersizliği olan her hastanın HFrEF, metabolik HFpEF ya da kardiyorenal HFpEF olmak üzere gizli bir fenogrubu da bulunmaktadır. Bu fenogruplar <code>data/virtual-clinic</code> klasöründeki <code>phenogroups.csv</code> dosyasında yer almaktadır. Kümeleme bu fenogrupları görmemektedir; proje, kümeleri sonunda bu fenogruplarla karşılaştırmaktadır. Kalp yetersizliği biriminin ekranı Python Notebook'taki küçük bir arayüzdür: Listeden bir hasta seçildiğinde ekranda hastanın değerleri, kümesi ve kümesinin Kaplan-Meier eğrisi görüntülenmektedir.</p>
-<p><b>Haftanın vakası.</b> HFpEF tanısı olan 79 yaşındaki kadın hasta VC-0303, kalp yetersizliği birimine başvurmuştur; hastanın EKG'si 1. haftada EKG laboratuvarında okunmuştu. LVEF değeri yüzde 60, eGFR'si 52 mL/dk/1,73 m², NT-proBNP'si 3.515 pg/mL, sol atriyum hacim indeksi 45 mL/m², E/e' oranı ise 19'dur. Hastada hipertansiyon ve diyabet bulunmaktadır. Tanısı hastayı, 24. ayda yüzde 78,8'inin ölüm ve kalp yetersizliği nedeniyle yatış olmadan yaşadığı HFpEF hastaları arasına yerleştirmektedir. Hastaya uyan prognoz bu mudur? Aşağıdaki 3B animasyonda hastanın kalp yetersizliği birimine başvurusu adım adım izlenmekte, ardından gelen 3B sahne ise hastayı kayıttaki kalp yetersizliği hastaları arasında göstermektedir.</p>
+<div class="box databox project" id="data-project"><p class="t"><span class="dtag">Projenin verileri</span> Kalp yetersizliği biriminin verileri</p><p>Projede kayıttaki kalp yetersizliği olan 407 hasta (6. konu) ve bu hastaların izlem verisi (8. konu) kullanılmaktadır. Projeye ayrıca yalnızca projede kullanılan bir dosya eklenmektedir: Bu dosya hastaların gizli fenogruplarını içermekte ve kümeler sonunda bu fenogruplarla karşılaştırılmaktadır.</p><dl class="facts"><div><dt>Kayıt ve izlem</dt><dd><code>data/virtual-clinic/registry_2000.csv</code>, <code>followup.csv</code></dd></div><div><dt>Fenogruplar</dt><dd><code>data/virtual-clinic/phenogroups.csv</code> (407 satır ve 2 sütun); HFrEF 206, HFpEF-metabolic 106, HFpEF-cardiorenal 95</dd></div></dl><p class="tcap"><code>phenogroups.csv</code> dosyasının ilk beş satırı</p><div class="tablewrap"><table><tr><th><code>patient_id</code></th><th><code>phenogroup</code></th></tr><tr><td>VC-0009</td><td>HFrEF</td></tr><tr><td>VC-0018</td><td>HFrEF</td></tr><tr><td>VC-0026</td><td>HFrEF</td></tr><tr><td>VC-0027</td><td>HFpEF-cardiorenal</td></tr><tr><td>VC-0028</td><td>HFrEF</td></tr></table></div><p class="dlinks"><a href="https://github.com/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/data/virtual-clinic/phenogroups.csv">Fenogrupları GitHub&#x27;da görüntüleyiniz ↗</a></p></div>
+<p><b>Bu aşamada kullanılan konular.</b> Sorunun cevabı haftanın ikinci bölümündeki konuların birlikte kullanılmasını gerektirmektedir. Kayıt bir hasta tablosudur (Konu 1); bu tablodaki dokuz değişken standartlaştırılmakta ve k-means ile kümelenmektedir (Konu 6). Kümeler haritalarda gösterilmekte (Konu 7), Kaplan-Meier eğrileri ve log-rank testiyle de zaman içinde izlenmektedir (Konu 8). Hastalar eğitim için üretildiğinden kalp yetersizliği olan her hastanın HFrEF, metabolik HFpEF ya da kardiyorenal HFpEF olmak üzere gizli bir fenogrubu da bulunmaktadır. Kümeleme bu fenogrupları görmemektedir; proje, kümeleri sonunda bu fenogruplarla karşılaştırmaktadır. Kalp yetersizliği biriminin ekranı Python Notebook'taki küçük bir arayüzdür: Listeden bir hasta seçildiğinde ekranda hastanın değerleri, kümesi ve kümesinin Kaplan-Meier eğrisi görüntülenmektedir.</p>
+<div class="box casebox"><p class="t">Haftanın vakası</p><p>HFpEF tanısı olan 79 yaşındaki kadın hasta VC-0303, kalp yetersizliği birimine başvurmuştur; hastanın EKG'si 1. haftada EKG laboratuvarında okunmuştu. LVEF değeri yüzde 60, eGFR'si 52 mL/dk/1,73 m², NT-proBNP'si 3.515 pg/mL, sol atriyum hacim indeksi 45 mL/m², E/e' oranı ise 19'dur. Hastada hipertansiyon ve diyabet bulunmaktadır. Tanısı hastayı, 24. ayda yüzde 78,8'inin ölüm ve kalp yetersizliği nedeniyle yatış olmadan yaşadığı HFpEF hastaları arasına yerleştirmektedir. Hastaya uyan prognoz bu mudur?</p></div>
+<p>Aşağıdaki 3B animasyonda hastanın kalp yetersizliği birimine başvurusu adım adım izlenmekte, ardından gelen 3B sahne ise hastayı kayıttaki kalp yetersizliği hastaları arasında göstermektedir.</p>
 <div class="scene story" id="story-w02" data-story="w02"><p class="t">Haftanın vakası kalp yetersizliği biriminde</p><div class="view"></div><div class="cap" aria-live="polite"></div><div class="ctl steps"><button class="st" type="button">1. Başvuru</button><button class="st" type="button">2. Değerler</button><button class="st" type="button">3. Ortalama prognoz</button><button class="st" type="button">4. Kardiyoloğun sorusu</button></div><div class="ctl"><button class="prev" type="button" aria-label="Önceki adım">◀</button><button class="play" type="button">Oynat</button><button class="next" type="button" aria-label="Sonraki adım">▶</button></div><p class="small">Animasyon, ekrana geldiğinde adımları sırayla oynatmaktadır. Numaralı düğmeler bir adımı doğrudan açmakta, oklar ise bir adım geri ya da ileri gitmektedir. Sahneyi döndürmek için fareyle sürükleyiniz.</p><script type="application/json" class="story-data">{"steps": [{"title": "Başvuru", "text": "HFpEF tanısı olan 79 yaşındaki VC-0303, bir yakınıyla birlikte kalp yetersizliği birimine başvurmaktadır. Hastada hipertansiyon ve diyabet bulunmaktadır."}, {"title": "Değerler", "text": "Hastanın LVEF değeri yüzde 60, sol atriyum hacim indeksi 45 mL/m², E/e' oranı 19, eGFR'si 52 mL/dk/1,73 m², NT-proBNP'si ise 3.515 pg/mL'dir."}, {"title": "Ortalama prognoz", "text": "Tanısı hastayı, 24. ayda yüzde 78,8'i ölüm ve kalp yetersizliği nedeniyle yatış olmadan yaşayan HFpEF hastaları arasına yerleştirmektedir."}, {"title": "Kardiyoloğun sorusu", "text": "Bu ortalama prognoz VC-0303'e uymakta mıdır? Haftanın projesinde kalp yetersizliği olan 407 hasta dokuz değişkenle kümelenmekte ve her kümenin seyri Kaplan-Meier eğrileriyle izlenmektedir."}], "labels": {"patient": "VC-0303", "rel": "Hasta yakını", "nurse": "Hemşire", "doc": "Kardiyolog"}, "stepWord": "Adım", "play": "Oynat", "pause": "Duraklat"}</script></div>
 <div class="scene" id="scene-kmeans"><p class="t">Kalp yetersizliği hastaları arasında VC-0303</p><div class="grid"><div class="view"></div><div><div class="ctl"><button class="km-assign">Hastaları atayınız</button><button class="km-update">Merkezleri taşıyınız</button><button class="km-run">Sonuna kadar çalıştırınız</button><button class="km-new">Yeni başlangıç</button><button class="km-truth">Gizli fenogruplar</button></div><div class="readout"></div></div></div><p class="small">Her nokta, kalp yetersizliği olan 407 hastadan biridir ve üç standartlaştırılmış değişkene, yani LVEF, E/e' ve TAPSE değerlerine göre yerleştirilmiştir. Halkanın içindeki nokta VC-0303'tür. k-means'i adım adım çalıştırmak için düğmelere basınız: Her hastayı en yakın merkeze atayınız, merkezleri taşıyınız ve hiçbir hasta küme değiştirmeyene kadar tekrarlayınız. «Gizli fenogruplar» düğmesi, hastaları eğitimin kayda gizlediği gruplara göre renklendirmektedir. Sahneyi döndürmek için fareyle sürükleyiniz.</p></div>
 <p><b>Kliniğin sonuçları.</b> k-means üç kümeyle düşük ejeksiyon fraksiyonlu bir grup, büyük atriyumları, atriyal fibrilasyonu ve daha düşük böbrek işlevi olan daha yaşlı bir grup ve beden kitle indeksi daha yüksek, böbrek işlevi daha iyi olan daha genç bir grup bulmaktadır. Kümeler bu adlarını ortalamalarından almaktadır:</p>
@@ -4581,6 +4601,11 @@ IEEE Kıdemli Üyesi, ACM Profesyonel Üyesi</p>
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const ease = u => u < 0.5 ? 2*u*u : 1 - Math.pow(-2*u + 2, 2)/2;
   const lerp = (a, b, u) => a + (b - a)*u;
+  // the shortest turn from heading a to heading b
+  const angLerp = (a, b, u) => { const d = ((b - a + Math.PI) % (2*Math.PI) + 2*Math.PI) % (2*Math.PI) - Math.PI; return a + d*u; };
+  // footprints of the furniture on the floor: the check of a story uses them to find people walking through things
+  let OBS = null;
+  function block(kind, x, z, w, d, ry, seat){ if(OBS) OBS.push({name:kind + '@' + x.toFixed(2) + ',' + z.toFixed(2), x, z, hw:w/2, hd:d/2, ry:ry || 0, seat:!!seat}); }
 
   /* ------------------------------------------------------------ materials and shapes */
   const M = {};
@@ -4969,6 +4994,7 @@ IEEE Kıdemli Üyesi, ACM Profesyonel Üyesi</p>
     return {W, D};
   }
   function bed(scene, x, z, ry, c){
+    block('bed', x, z, 1.95, 0.82, ry, true);
     const g = new T3.Group(); g.position.set(x, 0, z); g.rotation.y = ry || 0; scene.add(g);
     g.add(at(box(1.95, 0.08, 0.82, 0x8c98a2, {metalness:0.4, roughness:0.4}), 0, 0.6, 0));
     [[-0.9, -0.36], [0.9, -0.36], [-0.9, 0.36], [0.9, 0.36]].forEach(p => g.add(at(cyl(0.025, 0.025, 0.6, 0x8c98a2, 10, {metalness:0.5}), p[0], 0.3, p[1])));
@@ -4977,6 +5003,7 @@ IEEE Kıdemli Üyesi, ACM Profesyonel Üyesi</p>
     return g;
   }
   function chair(scene, x, z, ry, c){
+    block('chair', x, z, 0.46, 0.46, ry, true);
     const g = new T3.Group(); g.position.set(x, 0, z); g.rotation.y = ry || 0; scene.add(g);
     g.add(at(box(0.46, 0.06, 0.46, c || 0x455a64), 0, 0.44, 0));
     g.add(at(box(0.46, 0.5, 0.05, c || 0x455a64), 0, 0.72, -0.21));
@@ -4985,6 +5012,7 @@ IEEE Kıdemli Üyesi, ACM Profesyonel Üyesi</p>
     return g;
   }
   function desk(scene, x, z, ry){
+    block('desk', x, z, 1.4, 0.7, ry);
     const g = new T3.Group(); g.position.set(x, 0, z); g.rotation.y = ry || 0; scene.add(g);
     g.add(at(box(1.4, 0.05, 0.7, 0xc8b08a), 0, 0.74, 0));
     [[-0.65, -0.3], [0.65, -0.3], [-0.65, 0.3], [0.65, 0.3]].forEach(p => g.add(at(box(0.05, 0.74, 0.05, 0x8d8d8d), p[0], 0.37, p[1])));
@@ -5005,11 +5033,13 @@ IEEE Kıdemli Üyesi, ACM Profesyonel Üyesi</p>
     return S;
   }
   function plant(scene, x, z){
+    block('plant', x, z, 0.4, 0.4, 0);
     scene.add(at(cyl(0.16, 0.12, 0.32, 0xb35a3c, 16), x, 0.16, z));
     const leaves = mat(0x4f8a4b);
     [[0, 0.55, 0, 0.22], [0.1, 0.72, 0.05, 0.16], [-0.09, 0.68, -0.05, 0.15]].forEach(p => { const s = new T3.Mesh(new T3.IcosahedronGeometry(p[3], 1), leaves); s.position.set(x + p[0], p[1], z + p[2]); s.castShadow = true; scene.add(s); });
   }
   function shelf(scene, x, z){
+    block('shelf', x, z, 0.36, 1.24, 0);
     const g = new T3.Group(); g.position.set(x, 0, z); scene.add(g);
     const wood = 0xa47c55;
     g.add(at(box(0.36, 1.7, 0.04, wood), 0, 0.85, -0.6)); g.add(at(box(0.36, 1.7, 0.04, wood), 0, 0.85, 0.6));
@@ -5021,6 +5051,7 @@ IEEE Kıdemli Üyesi, ACM Profesyonel Üyesi</p>
     return g;
   }
   function sink(scene, x, z){
+    block('sink', x, z, 0.84, 0.54, 0);
     const g = new T3.Group(); g.position.set(x, 0, z); scene.add(g);
     g.add(at(box(0.8, 0.85, 0.5, 0xe6e9ec), 0, 0.425, 0));
     g.add(at(box(0.84, 0.04, 0.54, 0xf7f8f9), 0, 0.87, 0));
@@ -5032,6 +5063,7 @@ IEEE Kıdemli Üyesi, ACM Profesyonel Üyesi</p>
     return g;
   }
   function cart(scene, x, z, ry, sw, sh){
+    block('cart', x, z, 0.55, 0.45, ry);
     const g = new T3.Group(); g.position.set(x, 0, z); g.rotation.y = ry || 0; scene.add(g);
     g.add(at(box(0.55, 0.06, 0.45, 0xdfe3e6), 0, 0.82, 0));
     g.add(at(box(0.5, 0.06, 0.4, 0xdfe3e6), 0, 0.3, 0));
@@ -5051,6 +5083,14 @@ IEEE Kıdemli Üyesi, ACM Profesyonel Üyesi</p>
     return l;
   }
 
+  // a swivel chair turns with the person who sits on it; an empty chair stands in the direction rest
+  function swivel(S, name, g, rest){
+    const st = S.state[name];
+    if(Math.hypot(st.p[0] - g.position.x, st.p[2] - g.position.z) < 0.4 && st.p[1] < S.P[name].hipH - 0.1){
+      const f = new T3.Vector3(0, 0, 1).applyQuaternion(st.q); g.rotation.y = Math.atan2(f.x, f.z);
+    } else g.rotation.y = rest;
+  }
+
   /* ------------------------------------------------------------ the stories */
   // keyframes of a person: {u, p:[x, y, z], m:'stand'|'sit'|'lie'|'lieL', ry, pose, walk}
   const W1 = {
@@ -5060,8 +5100,8 @@ IEEE Kıdemli Üyesi, ACM Profesyonel Üyesi</p>
       S.bed = bed(S.scene, 0.5, -1.9, 0);
       S.desk = desk(S.scene, -2.6, -1.9, 0);
       S.deskScreen = monitor(S.scene, -2.6, 0.765, -2.12, 0, 0.62, 0.38);
-      chair(S.scene, -2.6, -1.3, Math.PI, 0x37474f);
-      chair(S.scene, -1.55, -1.25, -Math.PI/2, 0x546e7a);
+      S.docChair = chair(S.scene, -2.6, -1.3, Math.PI, 0x37474f);
+      chair(S.scene, -1.35, -1.25, -Math.PI/2, 0x546e7a);
       const c = cart(S.scene, 1.95, -1.25, -0.6); S.cartScreen = c.S;
       S.wall = wallScreen(S.scene, -0.4, 1.8, -3.46, 0, 2.3, 1.3);
       plant(S.scene, -4.0, -3.0); plant(S.scene, 4.0, 0.6); sink(S.scene, 3.75, -3.25);
@@ -5080,56 +5120,76 @@ IEEE Kıdemli Üyesi, ACM Profesyonel Üyesi</p>
       S.plug = new T3.Vector3(1.75, 0.92, -1.12);
     },
     init(S){
-      S.put('patient', {p:[2.6, null, -3.2], m:'stand', ry:Math.PI, pose:'stand'});
-      S.put('nurse', {p:[3.0, null, -0.6], m:'stand', ry:-1.6, pose:'stand'});
+      S.put('patient', {p:[2.6, null, -3.15], m:'stand', ry:0, pose:'stand'});
+      S.put('nurse', {p:[3.4, null, -1.0], m:'stand', ry:-Math.PI/2, pose:'stand'});
       S.put('doc', {p:[-2.6, 0.52, -1.3], m:'sit', ry:Math.PI, pose:'type'});
       S.deskScreen.set('code', {title:'Python Notebook', rows:['# ' + (TR ? 'EKG laboratuvarı' : 'ECG laboratory'), 'ecg = pd.read_csv(file)', 'qt = qt_interval(ecg)']}, 0);
       S.cartScreen.set('blank', {}, 0); S.wall.set('logo', {text:TR ? 'Sanal kardiyoloji kliniği' : 'Virtual cardiology clinic'}, 0);
+      S.docChair.rotation.y = Math.PI;
     },
+    after(S){ swivel(S, 'doc', S.docChair, Math.PI/2); },
     steps: [
       {cam:[3.8, 3.3, 5.4, -0.4, 0.9, -1.5], run(S, u){
-        S.key('patient', u, [{u:0, p:[2.6, null, -3.2], ry:Math.PI, walk:true}, {u:0.18, p:[2.35, null, -2.35], walk:true}, {u:0.42, p:[2.0, null, -0.5], walk:true}, {u:0.82, p:[-0.95, null, -0.6], walk:true}, {u:1, p:[-1.0, null, -0.7], ry:-2.2}]);
-        S.key('doc', u, [{u:0, p:[-2.6, 0.52, -1.3], m:'sit', pose:'type', ry:Math.PI}, {u:0.55, p:[-2.6, 0.52, -1.3], m:'sit', pose:'type', ry:Math.PI}, {u:0.78, p:[-2.35, null, -1.05], m:'stand', pose:'stand', ry:1.4}, {u:1, p:[-2.3, null, -1.0], pose:'greet', ry:1.35}]);
+        // the patient comes in at the door, passes the nurse and the cart and stops in front of the desk
+        S.key('patient', u, [{u:0, p:[2.6, null, -3.15], ry:0}, {u:0.04, p:[2.6, null, -3.15], ry:0}, {u:0.2, p:[2.75, null, -1.9], walk:true}, {u:0.32, p:[2.75, null, -0.6], walk:true},
+                             {u:0.62, p:[0.4, null, -0.55], walk:true}, {u:0.8, p:[-0.85, null, -0.75], walk:true, ry:-1.75}, {u:1, p:[-0.85, null, -0.75], ry:-1.75}]);
+        S.key('nurse', u, [{u:0, p:[3.4, null, -1.0], ry:-Math.PI/2}, {u:0.12, p:[3.4, null, -1.0], ry:-2.6, pose:'greet'}, {u:0.32, p:[3.4, null, -1.0], ry:-1.9, pose:'greet'}, {u:0.42, p:[3.4, null, -1.0], ry:-1.6, pose:'stand'}, {u:1, p:[3.4, null, -1.0], ry:-1.6}]);
+        // the doctor turns on the chair, stands up beside it and steps toward the patient
+        S.key('doc', u, [{u:0, p:[-2.6, 0.52, -1.3], m:'sit', pose:'type', ry:Math.PI}, {u:0.5, p:[-2.6, 0.52, -1.3], m:'sit', pose:'type', ry:Math.PI}, {u:0.58, p:[-2.6, 0.52, -1.3], m:'sit', pose:'sit', ry:Math.PI/2},
+                         {u:0.7, p:[-2.25, null, -1.3], m:'stand', pose:'stand', ry:Math.PI/2}, {u:0.84, p:[-1.95, null, -0.95], walk:true, ry:1.39}, {u:0.92, p:[-1.95, null, -0.95], pose:'greet', ry:1.39}, {u:1, p:[-1.95, null, -0.95], pose:'greet', ry:1.39}]);
         S.label(['patient', 'doc', 'nurse']);
       }},
       {cam:[-0.35, 2.0, 1.55, -2.1, 0.95, -1.55], run(S, u){
-        S.key('patient', u, [{u:0, p:[-1.0, null, -0.7], ry:-2.2}, {u:0.18, p:[-1.25, null, -1.0], walk:true}, {u:0.3, p:[-1.55, 0.52, -1.25], m:'sit', pose:'sit', ry:-Math.PI/2}, {u:1, p:[-1.55, 0.52, -1.25], m:'sit', pose:'sit', ry:-Math.PI/2}]);
-        S.key('doc', u, [{u:0, p:[-2.3, null, -1.0], pose:'greet', ry:1.35}, {u:0.3, p:[-2.6, 0.52, -1.3], m:'sit', pose:'hands', ry:Math.PI/2}, {u:1, p:[-2.6, 0.52, -1.3], m:'sit', pose:'hands', ry:Math.PI/2}]);
+        // the doctor goes back to his chair and sits facing the patient; then the patient sits on her chair
+        S.key('doc', u, [{u:0, p:[-1.95, null, -0.95], pose:'greet', ry:1.39}, {u:0.06, p:[-1.95, null, -0.95], pose:'stand', ry:1.39}, {u:0.2, p:[-2.25, null, -1.3], walk:true, ry:Math.PI/2},
+                         {u:0.32, p:[-2.6, 0.52, -1.3], m:'sit', pose:'sit', ry:Math.PI/2}, {u:0.42, p:[-2.6, 0.52, -1.3], m:'sit', pose:'hands', ry:Math.PI/2}, {u:1, p:[-2.6, 0.52, -1.3], m:'sit', pose:'hands', ry:Math.PI/2}]);
+        S.key('patient', u, [{u:0, p:[-0.85, null, -0.75], ry:-1.75}, {u:0.3, p:[-0.85, null, -0.75], ry:-1.75}, {u:0.45, p:[-1.85, null, -0.8], walk:true}, {u:0.55, p:[-1.6, null, -1.25], walk:true, ry:-Math.PI/2},
+                             {u:0.68, p:[-1.35, 0.52, -1.25], m:'sit', pose:'sit', ry:-Math.PI/2}, {u:1, p:[-1.35, 0.52, -1.25], m:'sit', pose:'sit', ry:-Math.PI/2}]);
         S.deskScreen.set('values', {title:'VC-0317', color:'#1f5f8b', rows:[[TR ? 'Yaş, cinsiyet' : 'Age, sex', TR ? '67, kadın' : '67, female'], [TR ? 'Kan basıncı' : 'Blood pressure', '121/71 mmHg'], ['LVEF', TR ? 'yüzde 63' : '63 percent'], [TR ? 'Şikâyet' : 'Complaint', TR ? 'çarpıntı' : 'palpitations']]}, S.now);
         S.wall.set('values', {title:TR ? 'VC-0317 · Poliklinik' : 'VC-0317 · Outpatient clinic', color:'#1f5f8b', rows:[[TR ? 'Kan basıncı' : 'Blood pressure', '121/71 mmHg'], [TR ? 'Sol ventrikül EF' : 'Left ventricular EF', TR ? 'yüzde 63' : '63 percent'], [TR ? 'İstenen tetkik' : 'Requested test', TR ? '12 derivasyonlu EKG' : '12-lead ECG', '#b97813']]}, S.now);
         S.label(['patient', 'doc']);
       }},
       {cam:[2.3, 2.35, 1.35, 0.45, 0.85, -2.0], run(S, u){
-        S.key('patient', u, [{u:0, p:[-1.55, 0.52, -1.25], m:'sit', pose:'sit', ry:-Math.PI/2}, {u:0.1, p:[-1.3, null, -1.0], m:'stand', pose:'stand', ry:1.4}, {u:0.3, p:[0.4, null, -1.05], ry:1.6, walk:true},
-                               {u:0.37, p:[0.45, 0.84, -1.58], m:'sit', pose:'sit', ry:0}, {u:0.47, p:[0.45, 0.9, -1.9], m:'lie', pose:'lie', ry:Math.PI/2}, {u:1, p:[0.45, 0.9, -1.9], m:'lie', pose:'lie', ry:Math.PI/2}]);
-        S.key('nurse', u, [{u:0, p:[3.0, null, -0.6], ry:-1.6}, {u:0.2, p:[3.0, null, -0.6], ry:-1.6}, {u:0.32, p:[2.7, null, -2.65], walk:true}, {u:0.45, p:[0.35, null, -2.62], walk:true}, {u:0.5, p:[0.35, null, -2.6], ry:0, pose:'reach'}, {u:1, p:[0.35, null, -2.6], ry:0, pose:'reach'}]);
-        S.key('doc', u, [{u:0, p:[-2.6, 0.52, -1.3], m:'sit', pose:'hands', ry:Math.PI/2}, {u:0.4, p:[-2.6, 0.52, -1.3], m:'sit', pose:'type', ry:Math.PI}, {u:1, p:[-2.6, 0.52, -1.3], m:'sit', pose:'type', ry:Math.PI}]);
-        S.electrodes(clamp((u - 0.5)/0.38, 0, 1));
-        S.cartScreen.set(u > 0.9 ? 'ecg' : 'blank', {hr:85}, S.now);
-        if(u > 0.9) S.wall.set('ecg', {hr:85, title:TR ? '12 derivasyonlu EKG kaydı · D2' : 'Recording the 12-lead ECG · lead II'}, S.now);
+        // the patient stands up, walks round her chair to the bed, sits on its edge and lies down
+        S.key('patient', u, [{u:0, p:[-1.35, 0.52, -1.25], m:'sit', pose:'sit', ry:-Math.PI/2}, {u:0.04, p:[-1.35, 0.52, -1.25], m:'sit', pose:'sit', ry:-Math.PI/2}, {u:0.14, p:[-1.6, null, -1.25], m:'stand', pose:'stand', ry:-Math.PI/2},
+                             {u:0.22, p:[-1.85, null, -0.8], walk:true}, {u:0.42, p:[0.05, null, -0.8], walk:true}, {u:0.52, p:[0.45, null, -1.2], walk:true, ry:0},
+                             {u:0.6, p:[0.45, 0.84, -1.6], m:'sit', pose:'sit', ry:0}, {u:0.72, p:[0.5, 0.9, -1.9], m:'lie', pose:'lie', ry:Math.PI/2}, {u:1, p:[0.5, 0.9, -1.9], m:'lie', pose:'lie', ry:Math.PI/2}]);
+        // the nurse walks behind the bed and puts on the electrodes
+        S.key('nurse', u, [{u:0, p:[3.4, null, -1.0], ry:-1.6}, {u:0.18, p:[3.4, null, -1.0], ry:-1.6}, {u:0.38, p:[3.0, null, -2.65], walk:true}, {u:0.64, p:[0.75, null, -2.72], walk:true},
+                           {u:0.7, p:[0.6, null, -2.62], walk:true, ry:0}, {u:0.75, p:[0.6, null, -2.62], ry:0, pose:'reach'}, {u:1, p:[0.6, null, -2.62], ry:0, pose:'reach'}]);
+        S.key('doc', u, [{u:0, p:[-2.6, 0.52, -1.3], m:'sit', pose:'hands', ry:Math.PI/2}, {u:0.3, p:[-2.6, 0.52, -1.3], m:'sit', pose:'hands', ry:Math.PI/2}, {u:0.42, p:[-2.6, 0.52, -1.3], m:'sit', pose:'type', ry:Math.PI}, {u:1, p:[-2.6, 0.52, -1.3], m:'sit', pose:'type', ry:Math.PI}]);
+        S.electrodes(clamp((u - 0.74)/0.2, 0, 1));
+        S.cartScreen.set(u > 0.95 ? 'ecg' : 'blank', {hr:85}, S.now);
+        if(u > 0.95) S.wall.set('ecg', {hr:85, title:TR ? '12 derivasyonlu EKG kaydı · D2' : 'Recording the 12-lead ECG · lead II'}, S.now);
         S.label(['patient', 'nurse']);
       }},
       {cam:[1.55, 1.75, 0.85, -0.1, 1.45, -3.2], run(S, u){
         S.electrodes(1);
-        S.key('nurse', u, [{u:0, p:[0.35, null, -2.6], ry:0, pose:'reach'}, {u:0.12, p:[0.35, null, -2.6], ry:0, pose:'stand'}, {u:0.4, p:[1.45, null, -2.75], walk:true}, {u:1, p:[1.45, null, -2.75], ry:-0.35, pose:'hands'}]);
+        S.key('nurse', u, [{u:0, p:[0.6, null, -2.62], ry:0, pose:'reach'}, {u:0.12, p:[0.6, null, -2.62], ry:0, pose:'stand'}, {u:0.3, p:[1.5, null, -2.8], walk:true, ry:-0.35}, {u:0.38, p:[1.5, null, -2.8], ry:-0.35, pose:'hands'}, {u:1, p:[1.5, null, -2.8], ry:-0.35, pose:'hands'}]);
         const rep = [[TR ? 'Kalp hızı 85 atım/dk · QT 391 ms' : 'Heart rate 85 bpm · QT 391 ms', '#1d2327'], [TR ? 'QTc 465 ms · UZAMIŞ' : 'QTc 465 ms · PROLONGED', '#b3261e']];
         S.cartScreen.set('ecg', {hr:85, report:rep}, S.now);
         S.wall.set('report', {title:TR ? 'Otomatik rapor · VC-0317' : 'Automatic report · VC-0317', color:'#5a6770', rows:[[TR ? 'Kalp hızı: 85 atım/dk' : 'Heart rate: 85 bpm'], ['QT: 391 ms'], ['QTc: 465 ms', '#b3261e']], flag:TR ? 'QTc uzamış olarak işaretlenmiştir' : 'QTc marked as prolonged'}, S.now);
-        S.label(['nurse', 'patient']);
+        S.label(['nurse']);
       }},
       {cam:[0.75, 1.95, 1.25, -0.9, 1.5, -3.1], run(S, u){
         S.electrodes(1);
-        S.put('nurse', {p:[1.45, null, -2.75], m:'stand', ry:-0.35, pose:'hands'});
-        S.key('doc', u, [{u:0, p:[-2.6, 0.52, -1.3], m:'sit', pose:'type', ry:Math.PI}, {u:0.15, p:[-2.3, null, -1.0], m:'stand', pose:'stand', ry:1.2}, {u:0.32, p:[-1.75, null, -1.05], walk:true}, {u:0.6, p:[-1.75, null, -2.85], walk:true}, {u:0.72, p:[-1.75, null, -2.85], ry:0.35, pose:'pointL'}, {u:1, p:[-1.75, null, -2.85], ry:0.35, pose:'pointL'}]);
+        S.put('nurse', {p:[1.5, null, -2.8], m:'stand', ry:-0.35, pose:'hands'});
+        // the doctor stands up beside his chair and walks round the empty chair of the patient and the head of the bed to the wall screen
+        S.key('doc', u, [{u:0, p:[-2.6, 0.52, -1.3], m:'sit', pose:'type', ry:Math.PI}, {u:0.06, p:[-2.6, 0.52, -1.3], m:'sit', pose:'sit', ry:Math.PI/2}, {u:0.15, p:[-2.25, null, -1.3], m:'stand', pose:'stand', ry:Math.PI/2},
+                         {u:0.25, p:[-2.05, null, -0.75], walk:true}, {u:0.38, p:[-0.85, null, -0.75], walk:true}, {u:0.5, p:[-0.85, null, -1.95], walk:true}, {u:0.6, p:[-1.1, null, -2.75], walk:true},
+                         {u:0.67, p:[-1.7, null, -2.85], walk:true, ry:0.35}, {u:0.75, p:[-1.7, null, -2.85], ry:0.35, pose:'pointL'}, {u:1, p:[-1.7, null, -2.85], ry:0.35, pose:'pointL'}]);
         S.wall.set('calipers', {title:TR ? 'Laboratuvarın kendi ölçümü · D2' : 'The measurement of the laboratory · lead II', q:'QT', ask:'QTc = ?'}, S.now);
-        S.bubble('doc', u > 0.62 ? (TR ? 'QTc gerçekten uzamış mı?' : 'Is the QTc really prolonged?') : '');
+        S.bubble('doc', u > 0.72 ? (TR ? 'QTc gerçekten uzamış mı?' : 'Is the QTc really prolonged?') : '');
         S.label(['doc']);
       }},
-      {cam:[1.1, 2.25, 1.75, -0.4, 1.7, -3.3], run(S, u){
+      {cam:[0.8, 2.4, 2.4, -1.25, 1.45, -3.0], run(S, u){
         S.electrodes(1);
-        S.put('nurse', {p:[1.45, null, -2.75], m:'stand', ry:-0.35, pose:'hands'});
+        S.put('nurse', {p:[1.5, null, -2.8], m:'stand', ry:-0.35, pose:'hands'});
         S.bubble('doc', '');
-        S.key('doc', u, [{u:0, p:[-1.75, null, -2.85], ry:0.35, pose:'pointL'}, {u:0.25, p:[-1.75, null, -1.1], walk:true}, {u:0.4, p:[-2.6, 0.52, -1.3], m:'sit', pose:'type', ry:Math.PI}, {u:1, p:[-2.6, 0.52, -1.3], m:'sit', pose:'type', ry:Math.PI}]);
+        // the same way back, and the doctor sits down beside the desk and turns to the screen
+        S.key('doc', u, [{u:0, p:[-1.7, null, -2.85], ry:0.35, pose:'pointL'}, {u:0.08, p:[-1.7, null, -2.85], ry:0.35, pose:'stand'}, {u:0.15, p:[-1.1, null, -2.75], walk:true}, {u:0.28, p:[-0.85, null, -1.95], walk:true},
+                         {u:0.4, p:[-0.85, null, -0.75], walk:true}, {u:0.52, p:[-2.05, null, -0.75], walk:true}, {u:0.6, p:[-2.25, null, -1.3], walk:true, ry:Math.PI/2},
+                         {u:0.7, p:[-2.6, 0.52, -1.3], m:'sit', pose:'sit', ry:Math.PI/2}, {u:0.8, p:[-2.6, 0.52, -1.3], m:'sit', pose:'type', ry:Math.PI}, {u:1, p:[-2.6, 0.52, -1.3], m:'sit', pose:'type', ry:Math.PI}]);
         const ids = []; for(let k = 301; k <= 324; k++) ids.push('VC-0' + k);
         S.wall.set('list', {title:TR ? 'Günlük liste · 24 EKG' : 'Daily list · 24 ECGs', color:'#1f5f8b', items:ids, mark:'VC-0317', cols:4, check:true, speed:0.18}, S.now);
         S.deskScreen.set('code', {title:'Python Notebook', rows:['# ' + (TR ? 'günlük listenin bütün EKG\'leri' : 'every ECG of the daily list'), 'for pid in day:', '    ecg = read_ecg(pid)', '    pr, qrs, qt = measure(ecg)', '    qtc = qt / sqrt(rr)', 'bland_altman(auto, ref)']}, S.now);
@@ -5144,8 +5204,8 @@ IEEE Kıdemli Üyesi, ACM Profesyonel Üyesi</p>
       room(S.scene, {w:9, d:7, door:2.7, sign:S.sign, signX:0.3, stripe:0xf1c27d, windowZ:1.1, wall:0xf6f4f0, clock:[-2.2, 2.45], poster:{z:-2.45, kind:'heart'}});
       S.desk = desk(S.scene, -2.55, -1.75, Math.PI/2);
       S.deskScreen = monitor(S.scene, -2.65, 0.765, -2.2, -Math.PI/2 + 0.5, 0.5, 0.32);
-      chair(S.scene, -3.25, -1.75, Math.PI/2, 0x37474f);
-      chair(S.scene, -1.75, -2.1, -Math.PI/2, 0x6d4c41); chair(S.scene, -1.75, -1.35, -Math.PI/2, 0x6d4c41);
+      S.docChair = chair(S.scene, -3.25, -1.75, Math.PI/2, 0x37474f);
+      chair(S.scene, -1.5, -2.1, -Math.PI/2, 0x6d4c41); chair(S.scene, -1.5, -1.35, -Math.PI/2, 0x6d4c41);
       S.wall = wallScreen(S.scene, 0.65, 1.8, -3.46, 0, 2.6, 1.45);
       plant(S.scene, -4.0, -3.0); plant(S.scene, 3.9, 0.8); shelf(S.scene, -4.25, -0.4);
       S.addPerson('patient', person({female:true, skin:1, hair:0xd6d6d6, hairStyle:'bun', top:0x8d6e63, bottom:0x4e5b6a, skirt:true, scale:0.9}));
@@ -5155,9 +5215,9 @@ IEEE Kıdemli Üyesi, ACM Profesyonel Üyesi</p>
       S.cane = new T3.Mesh(new T3.CylinderGeometry(0.014, 0.014, 0.86, 8), mat(0x5d4037)); S.cane.castShadow = true; S.scene.add(S.cane);
     },
     init(S){
-      S.put('patient', {p:[2.7, null, -3.1], m:'stand', ry:Math.PI, pose:'cane'});
-      S.put('rel', {p:[3.05, null, -3.3], m:'stand', ry:Math.PI, pose:'stand'});
-      S.put('nurse', {p:[2.2, null, -0.6], m:'stand', ry:-2.4, pose:'stand'});
+      S.put('patient', {p:[2.55, null, -3.05], m:'stand', ry:-0.12, pose:'cane'});
+      S.put('rel', {p:[2.05, null, -3.15], m:'stand', ry:0, pose:'stand'});
+      S.put('nurse', {p:[1.1, null, -2.5], m:'stand', ry:1.95, pose:'stand'});
       S.put('doc', {p:[-3.25, 0.52, -1.75], m:'sit', ry:Math.PI/2, pose:'type'});
       S.deskScreen.set('code', {title:'Python Notebook', rows:['# ' + (TR ? 'kalp yetersizliği birimi' : 'heart failure unit'), 'hf = registry[registry.hf == 1]']}, 0);
       S.wall.set('logo', {text:TR ? 'Sanal kardiyoloji kliniği' : 'Virtual cardiology clinic'}, 0);
@@ -5168,18 +5228,24 @@ IEEE Kıdemli Üyesi, ACM Profesyonel Üyesi</p>
       const sitting = S.state.patient.m !== 'stand';
       S.cane.position.set(h.x, sitting ? 0.43 : h.y - 0.43, h.z + (sitting ? 0.12 : 0));
       S.cane.rotation.set(sitting ? 0.22 : 0, 0, 0);
+      swivel(S, 'doc', S.docChair, Math.PI/2);
     },
     steps: [
       {cam:[3.5, 3.1, 5.5, 0.2, 0.9, -1.6], run(S, u){
-        S.key('patient', u, [{u:0, p:[2.7, null, -3.1], ry:Math.PI, pose:'cane', walk:true}, {u:0.25, p:[2.5, null, -2.3], pose:'cane', walk:true, slow:true}, {u:1, p:[1.0, null, -0.6], ry:-1.9, pose:'cane', walk:true, slow:true}]);
-        S.key('rel', u, [{u:0, p:[3.05, null, -3.3], ry:Math.PI, walk:true}, {u:0.3, p:[2.95, null, -2.4], walk:true}, {u:1, p:[1.55, null, -0.2], ry:-2.0, walk:true}]);
-        S.key('nurse', u, [{u:0, p:[2.2, null, -0.6], ry:-2.4}, {u:0.35, p:[2.2, null, -0.6], ry:-2.6, pose:'greet'}, {u:0.6, p:[2.2, null, -0.6], ry:-2.6, pose:'stand'}, {u:1, p:[-0.6, null, -0.3], walk:true, ry:-1.6}]);
+        // the patient and her daughter come in through the door, and the nurse greets them and shows them the desk of the doctor
+        S.key('patient', u, [{u:0, p:[2.55, null, -3.05], ry:-0.12, pose:'cane'}, {u:0.25, p:[2.45, null, -2.25], pose:'cane', walk:true, slow:true}, {u:1, p:[1.0, null, -0.6], ry:-1.9, pose:'cane', walk:true, slow:true}]);
+        S.key('rel', u, [{u:0, p:[2.05, null, -3.15], ry:0}, {u:0.25, p:[2.04, null, -2.61], walk:true}, {u:1, p:[0.59, null, -0.96], ry:-1.9, walk:true}]);
+        S.key('nurse', u, [{u:0, p:[1.1, null, -2.5], ry:1.95}, {u:0.3, p:[1.1, null, -2.5], ry:1.95, pose:'greet'}, {u:0.38, p:[1.1, null, -2.5], ry:0.25, pose:'pointR'}, {u:0.55, p:[1.1, null, -2.5], ry:0.25, pose:'pointR'},
+                           {u:0.65, p:[1.1, null, -2.5], ry:0.9, pose:'stand'}, {u:1, p:[1.1, null, -2.5], ry:1.2, pose:'stand'}]);
         S.label(['patient', 'rel', 'nurse']);
       }},
       {cam:[1.7, 2.35, 2.5, -1.0, 1.3, -2.5], run(S, u){
-        S.key('patient', u, [{u:0, p:[1.0, null, -0.6], ry:-1.9, pose:'cane'}, {u:0.35, p:[-1.75, 0.5, -2.1], m:'sit', pose:'sit', ry:-Math.PI/2, walk:true}, {u:1, p:[-1.75, 0.5, -2.1], m:'sit', pose:'sit', ry:-Math.PI/2}]);
-        S.key('rel', u, [{u:0, p:[1.55, null, -0.2], ry:-2.0}, {u:0.4, p:[-1.75, 0.52, -1.35], m:'sit', pose:'sit', ry:-Math.PI/2, walk:true}, {u:1, p:[-1.75, 0.52, -1.35], m:'sit', pose:'sit', ry:-Math.PI/2}]);
-        S.key('nurse', u, [{u:0, p:[-0.6, null, -0.3], ry:-1.6}, {u:0.5, p:[3.7, null, -1.4], walk:true}, {u:1, p:[3.7, null, -1.4], ry:-1.9}]);
+        // the patient takes the near chair and her daughter goes round to the far one; both sit facing the doctor, and the nurse goes back to her place
+        S.key('patient', u, [{u:0, p:[1.0, null, -0.6], ry:-1.9, pose:'cane'}, {u:0.35, p:[-1.92, null, -0.75], pose:'cane', walk:true, slow:true}, {u:0.45, p:[-1.92, null, -1.35], pose:'cane', walk:true, slow:true, ry:-Math.PI/2},
+                             {u:0.57, p:[-1.5, 0.5, -1.35], m:'sit', pose:'sit', ry:-Math.PI/2}, {u:1, p:[-1.5, 0.5, -1.35], m:'sit', pose:'sit', ry:-Math.PI/2}]);
+        S.key('rel', u, [{u:0, p:[0.59, null, -0.96], ry:-1.9}, {u:0.25, p:[-0.9, null, -2.7], walk:true}, {u:0.35, p:[-1.92, null, -2.72], walk:true}, {u:0.43, p:[-1.92, null, -2.1], walk:true, ry:-Math.PI/2},
+                         {u:0.53, p:[-1.5, 0.52, -2.1], m:'sit', pose:'sit', ry:-Math.PI/2}, {u:1, p:[-1.5, 0.52, -2.1], m:'sit', pose:'sit', ry:-Math.PI/2}]);
+        S.key('nurse', u, [{u:0, p:[1.1, null, -2.5], ry:1.2}, {u:0.25, p:[1.1, null, -2.5], ry:-1.2}, {u:0.45, p:[1.1, null, -2.5], ry:-1.2}, {u:0.72, p:[3.7, null, -1.4], walk:true}, {u:1, p:[3.7, null, -1.4], ry:-1.9}]);
         S.key('doc', u, [{u:0, p:[-3.25, 0.52, -1.75], m:'sit', ry:Math.PI/2, pose:'type'}, {u:0.45, p:[-3.25, 0.52, -1.75], m:'sit', ry:Math.PI/2, pose:'hands'}, {u:1, p:[-3.25, 0.52, -1.75], m:'sit', ry:Math.PI/2, pose:'hands'}]);
         const rows = [['LVEF', TR ? 'yüzde 60' : '60 percent'], [TR ? 'Sol atriyum hacim indeksi' : 'Left atrial volume index', '45 mL/m²'], ["E/e'", '19'], ['eGFR', TR ? '52 mL/dk/1,73 m²' : '52 mL/min/1.73 m²'], ['NT-proBNP', TR ? '3.515 pg/mL' : '3,515 pg/mL', '#b3261e']];
         S.wall.set('values', {title:TR ? 'VC-0303 · 79 yaşında kadın · HFpEF' : 'VC-0303 · 79-year-old woman · HFpEF', color:'#8d5a1b', rows}, S.now);
@@ -5187,13 +5253,16 @@ IEEE Kıdemli Üyesi, ACM Profesyonel Üyesi</p>
         S.label(['patient', 'rel', 'doc']);
       }},
       {cam:[1.95, 1.9, 1.35, 0.4, 1.55, -3.2], run(S, u){
-        S.key('doc', u, [{u:0, p:[-3.25, 0.52, -1.75], m:'sit', ry:Math.PI/2, pose:'hands'}, {u:0.2, p:[-3.0, null, -1.15], m:'stand', pose:'stand', ry:0.6}, {u:0.35, p:[-2.6, null, -0.85], walk:true}, {u:0.6, p:[-0.95, null, -2.75], walk:true}, {u:0.72, p:[-0.95, null, -2.75], ry:0.35, pose:'pointL'}, {u:1, p:[-0.95, null, -2.75], ry:0.35, pose:'pointL'}]);
+        // the doctor turns on her chair, stands up and walks round the far end of the desk to the wall screen
+        S.key('doc', u, [{u:0, p:[-3.25, 0.52, -1.75], m:'sit', ry:Math.PI/2, pose:'hands'}, {u:0.1, p:[-3.25, 0.52, -1.75], m:'sit', ry:Math.PI, pose:'sit'}, {u:0.2, p:[-3.25, null, -2.22], m:'stand', pose:'stand', ry:Math.PI},
+                         {u:0.28, p:[-3.05, null, -2.95], walk:true}, {u:0.5, p:[-1.25, null, -2.95], walk:true}, {u:0.58, p:[-0.95, null, -2.75], walk:true, ry:0.35},
+                         {u:0.66, p:[-0.95, null, -2.75], ry:0.35, pose:'pointL'}, {u:1, p:[-0.95, null, -2.75], ry:0.35, pose:'pointL'}]);
         S.wall.set('km', {title:TR ? 'Kayıttaki HFpEF hastaları' : 'Patients with HFpEF in the registry', color:'#8d5a1b', xlab:TR ? 'izlem süresi (ay)' : 'follow-up (months)',
           curves:[{s24:0.788, c:'#2e7d32', lab:TR ? 'HFpEF: 0,788' : 'HFpEF: 0.788', dy:-6}]}, S.now);
         S.label(['doc', 'patient', 'rel']);
       }},
       {cam:[2.6, 2.3, 2.6, 0.2, 1.5, -2.8], run(S, u){
-        S.key('doc', u, [{u:0, p:[-0.95, null, -2.75], ry:0.35, pose:'pointL'}, {u:0.45, p:[-0.95, null, -2.75], ry:-0.6, pose:'hands'}, {u:1, p:[-0.95, null, -2.75], ry:-0.75, pose:'hands'}]);
+        S.key('doc', u, [{u:0, p:[-0.95, null, -2.75], ry:0.35, pose:'pointL'}, {u:0.45, p:[-0.95, null, -2.75], ry:-0.35, pose:'hands'}, {u:1, p:[-0.95, null, -2.75], ry:-0.45, pose:'hands'}]);
         S.wall.set('clusters', {title:TR ? '407 hasta · dokuz değişken · k-means' : '407 patients · nine variables · k-means', color:'#8d5a1b', mark:'VC-0303'}, S.now);
         S.bubble('doc', u > 0.35 ? (TR ? 'Bu prognoz VC-0303\'e uyuyor mu?' : 'Does this prognosis fit VC-0303?') : '');
         S.label(['doc', 'patient', 'rel']);
@@ -5218,7 +5287,7 @@ IEEE Kıdemli Üyesi, ACM Profesyonel Üyesi</p>
       S.desk = desk(S.scene, 2.6, -3.1, 0);
       S.ws = monitor(S.scene, 2.25, 0.765, -3.32, 0.12, 0.62, 0.38);
       S.ws2 = monitor(S.scene, 2.95, 0.765, -3.32, -0.12, 0.62, 0.38);
-      chair(S.scene, 2.25, -2.45, Math.PI, 0x37474f); chair(S.scene, 3.25, -2.45, Math.PI, 0x37474f);
+      S.docChair = chair(S.scene, 2.25, -2.45, Math.PI, 0x37474f); S.techChair = chair(S.scene, 3.25, -2.45, Math.PI, 0x37474f);
       S.wall = wallScreen(S.scene, 1.35, 1.8, -3.96, 0, 2.2, 1.25);
       plant(S.scene, 4.4, -3.6);
       S.addPerson('patient', person({skin:1, hair:0x3d2b1f, top:0x6b8f71, bottom:0x34495e, scale:1.07, wide:1.18}));
@@ -5233,6 +5302,10 @@ IEEE Kıdemli Üyesi, ACM Profesyonel Üyesi</p>
       S.ws.set('blank', {}, 0); S.ws2.set('blank', {}, 0);
       S.wall.set('logo', {text:TR ? 'Sanal kardiyoloji kliniği' : 'Virtual cardiology clinic'}, 0);
     },
+    after(S){
+      // the two chairs of the control desk turn with the person who sits on them
+      swivel(S, 'doc', S.docChair, Math.PI); swivel(S, 'tech', S.techChair, Math.PI);
+    },
     steps: [
       {cam:[3.3, 3.2, 4.6, -1.3, 0.9, -1.5], run(S, u){
         S.tableZ(-0.75);
@@ -5245,14 +5318,16 @@ IEEE Kıdemli Üyesi, ACM Profesyonel Üyesi</p>
         const z = lerp(-0.75, -2.25, ease(clamp(u/0.6, 0, 1)));
         S.tableZ(z);
         S.key('patient', u, [{u:0, p:[-2.6, 0.9, 0.0], m:'lie', pose:'lie', ry:0}, {u:0.6, p:[-2.6, 0.9, -1.5], m:'lie', pose:'lie', ry:0}, {u:1, p:[-2.6, 0.9, -1.5], m:'lie', pose:'lie', ry:0}]);
-        S.key('tech', u, [{u:0, p:[-1.95, null, -0.6], ry:-1.6, pose:'reach'}, {u:0.25, p:[-1.6, null, -0.2], ry:1.2, pose:'stand', walk:true}, {u:0.75, p:[3.25, 0.52, -2.45], m:'sit', pose:'type', ry:Math.PI, walk:true}, {u:1, p:[3.25, 0.52, -2.45], m:'sit', pose:'type', ry:Math.PI}]);
+        // the technician walks to the control desk, turns her chair towards her, sits and turns back to the screens
+        S.key('tech', u, [{u:0, p:[-1.95, null, -0.6], ry:-1.6, pose:'reach'}, {u:0.2, p:[-1.6, null, -0.2], ry:1.2, pose:'stand', walk:true}, {u:0.55, p:[2.0, null, -1.4], walk:true}, {u:0.66, p:[3.25, null, -1.95], walk:true},
+                          {u:0.72, p:[3.25, null, -1.95], ry:0, pose:'stand'}, {u:0.8, p:[3.25, 0.52, -2.45], m:'sit', pose:'sit', ry:0}, {u:0.9, p:[3.25, 0.52, -2.45], m:'sit', pose:'sit', ry:Math.PI}, {u:1, p:[3.25, 0.52, -2.45], m:'sit', pose:'type', ry:Math.PI}]);
         if(u > 0.55){ S.ws.set('mri', {title:TR ? 'Kısa eksen · tabandan apekse' : 'Short axis · base to apex', n:9, thick:true}, S.now); S.wall.set('mri', {title:TR ? 'Sine MR · 134 numaralı hasta' : 'Cine MRI · patient 134', n:9, thick:true}, S.now); }
         S.label(['patient', 'tech']);
       }},
       {cam:[2.75, 2.45, -1.2, 2.6, 1.0, -3.35], run(S, u){
         S.tableZ(-2.25);
         S.put('patient', {p:[-2.6, 0.9, -1.5], m:'lie', ry:0, pose:'lie'});
-        S.put('tech', {p:[3.25, 0.52, -2.45], m:'sit', pose:'hands', ry:Math.PI - 0.5});
+        S.put('tech', {p:[3.25, 0.52, -2.45], m:'sit', pose:'hands', ry:Math.PI + 0.45});
         S.key('doc', u, [{u:0, p:[2.25, 0.52, -2.45], m:'sit', pose:'type', ry:Math.PI}, {u:1, p:[2.25, 0.52, -2.45], m:'sit', pose:'type', ry:Math.PI}]);
         const rows = [TR ? 'EDV 111,1 mL · 48,1 mL/m²' : 'EDV 111.1 mL · 48.1 mL/m²', TR ? 'EF yüzde 62,2' : 'EF 62.2 percent', TR ? 'En kalın duvar 16,4 mm' : 'Thickest wall 16.4 mm'];
         S.ws.set('mri', {title:TR ? 'Uzman konturları' : 'Expert contours', n:3, thick:true, contour:true, rows:u > 0.3 ? rows : null}, S.now);
@@ -5263,8 +5338,10 @@ IEEE Kıdemli Üyesi, ACM Profesyonel Üyesi</p>
       {cam:[2.6, 2.3, 1.2, 0.7, 1.6, -3.6], run(S, u){
         S.tableZ(-2.25);
         S.put('patient', {p:[-2.6, 0.9, -1.5], m:'lie', ry:0, pose:'lie'});
-        S.put('tech', {p:[3.25, 0.52, -2.45], m:'sit', pose:'hands', ry:Math.PI - 0.5});
-        S.key('doc', u, [{u:0, p:[2.25, 0.52, -2.45], m:'sit', pose:'type', ry:Math.PI}, {u:0.18, p:[2.0, null, -2.05], m:'stand', pose:'stand', ry:-2.0}, {u:0.3, p:[1.2, null, -1.9], walk:true}, {u:0.6, p:[-0.15, null, -3.5], walk:true}, {u:0.72, p:[-0.15, null, -3.5], ry:0.35, pose:'pointL'}, {u:1, p:[-0.15, null, -3.5], ry:0.35, pose:'pointL'}]);
+        S.put('tech', {p:[3.25, 0.52, -2.45], m:'sit', pose:'hands', ry:Math.PI + 0.45});
+        // the cardiologist turns his chair towards the room, stands up and walks to the wall screen
+        S.key('doc', u, [{u:0, p:[2.25, 0.52, -2.45], m:'sit', pose:'type', ry:Math.PI}, {u:0.1, p:[2.25, 0.52, -2.45], m:'sit', pose:'sit', ry:0}, {u:0.2, p:[2.25, null, -1.98], m:'stand', pose:'stand', ry:0},
+                         {u:0.32, p:[1.2, null, -1.9], walk:true}, {u:0.6, p:[-0.15, null, -3.5], walk:true}, {u:0.72, p:[-0.15, null, -3.5], ry:0.35, pose:'pointL'}, {u:1, p:[-0.15, null, -3.5], ry:0.35, pose:'pointL'}]);
         S.wall.set('decision', {title:TR ? 'Ön rapor · hasta 134' : 'Preliminary report · patient 134', color:'#1f5f8b', boxes:[TR ? 'ACDC kuralları' : 'ACDC rules', TR ? 'Evrişimli ağ' : 'Convolutional network'], foot:TR ? 'İki karar farklıysa: uzman değerlendirmesi' : 'If the two disagree: expert review'}, S.now);
         S.bubble('doc', u > 0.6 ? (TR ? 'Bu inceleme için nasıl bir rapor?' : 'Which report for this study?') : '');
         S.label(['doc', 'tech']);
@@ -5278,11 +5355,11 @@ IEEE Kıdemli Üyesi, ACM Profesyonel Üyesi</p>
       room(S.scene, {w:9, d:7, door:3.1, sign:S.sign, signX:1.4, stripe:0x9ad1c6, windowZ:1.0, wall:0xe9eef0, floor:'#d5dadd', clock:[3.1, 2.55], poster:{z:-0.6, kind:'heart'}});
       S.bed = bed(S.scene, 0.0, -1.8, Math.PI, 0xdde9ee);
       const c = cart(S.scene, 1.35, -1.15, -0.75, 0.56, 0.38); S.echo = c.S;
-      chair(S.scene, -0.15, -0.95, Math.PI - 0.35, 0x37474f);
+      S.examChair = chair(S.scene, -0.15, -0.95, Math.PI - 0.35, 0x37474f);
       S.desk = desk(S.scene, -2.6, -3.1, 0);
       S.ws = monitor(S.scene, -2.95, 0.765, -3.32, 0.12, 0.62, 0.38);
       S.ws2 = monitor(S.scene, -2.25, 0.765, -3.32, -0.12, 0.62, 0.38);
-      chair(S.scene, -2.6, -2.45, Math.PI, 0x37474f);
+      S.docChair = chair(S.scene, -2.6, -2.45, Math.PI, 0x37474f);
       S.wall = wallScreen(S.scene, 0.75, 1.8, -3.46, 0, 2.2, 1.25);
       plant(S.scene, 3.9, 0.2); sink(S.scene, 2.1, -3.25);
       S.addPerson('patient', person({female:true, skin:0, hair:0x6d4c41, hairStyle:'long', top:0xb5838d, bottom:0x2f3e46}));
@@ -5291,7 +5368,7 @@ IEEE Kıdemli Üyesi, ACM Profesyonel Üyesi</p>
       S.probe = cap(0.025, 0.08, 0x30363a); S.scene.add(S.probe); S.probeCable = cable(S.scene, 0x222222);
     },
     init(S){
-      S.put('patient', {p:[3.1, null, -3.2], m:'stand', ry:Math.PI, pose:'stand'});
+      S.put('patient', {p:[3.1, null, -3.2], m:'stand', ry:-0.36, pose:'stand'});
       S.put('doc', {p:[-2.6, 0.52, -2.45], m:'sit', ry:Math.PI, pose:'type'});
       S.put('nurse', {p:[2.4, null, -0.3], m:'stand', ry:-2.3, pose:'stand'});
       S.echo.set('blank', {}, 0); S.ws.set('blank', {}, 0); S.ws2.set('blank', {}, 0); S.probeHeld = false;
@@ -5302,13 +5379,19 @@ IEEE Kıdemli Üyesi, ACM Profesyonel Üyesi</p>
       if(!S.probeHeld) h.set(1.18, 0.98, -1.02);
       S.probe.position.copy(h); S.probe.rotation.set(0.2, 0, S.probeHeld ? 0.6 : 0);
       S.probeCable.setEnds(h, new T3.Vector3(1.2, 0.92, -1.05), 0.22);
+      // the stool of the examination and the chair of the desk turn with the cardiologist
+      swivel(S, 'doc', S.examChair, Math.PI - 0.35); swivel(S, 'doc', S.docChair, Math.PI);
     },
     steps: [
       {cam:[3.4, 3.0, 4.6, 0.0, 0.9, -1.6], run(S, u){
-        S.key('patient', u, [{u:0, p:[3.1, null, -3.2], ry:Math.PI, walk:true}, {u:0.18, p:[2.8, null, -2.4], walk:true}, {u:0.32, p:[2.2, null, -0.6], walk:true}, {u:0.45, p:[0.35, null, -0.75], walk:true}, {u:0.53, p:[0.0, 0.84, -1.4], m:'sit', pose:'sit', ry:0},
-                                {u:0.66, p:[0.1, 0.93, -1.8], m:'lieL', pose:'lieL', ry:Math.PI/2}, {u:1, p:[0.1, 0.93, -1.8], m:'lieL', pose:'lieL', ry:Math.PI/2}]);
-        S.key('nurse', u, [{u:0, p:[2.4, null, -0.3], ry:-2.3}, {u:0.35, p:[2.4, null, -0.3], ry:-2.3, pose:'greet'}, {u:0.55, p:[2.4, null, -0.3], pose:'stand'}, {u:0.75, p:[2.3, null, -2.85], walk:true}, {u:1, p:[2.3, null, -2.85], ry:-0.4, pose:'hands'}]);
-        S.key('doc', u, [{u:0, p:[-2.6, 0.52, -2.45], m:'sit', ry:Math.PI, pose:'type'}, {u:0.45, p:[-2.35, null, -2.05], m:'stand', ry:0.5, pose:'stand'}, {u:0.58, p:[-1.3, null, -0.7], walk:true}, {u:0.7, p:[-0.15, null, -0.45], walk:true}, {u:0.82, p:[-0.15, 0.52, -0.95], m:'sit', ry:Math.PI - 0.35, pose:'sit'}, {u:1, p:[-0.15, 0.52, -0.95], m:'sit', ry:Math.PI - 0.35, pose:'probe'}]);
+        // the patient comes in, passes the nurse and the echo cart, sits on the edge of the bed and lies on her left side
+        S.key('patient', u, [{u:0, p:[3.1, null, -3.2], ry:-0.36}, {u:0.18, p:[2.8, null, -2.4], walk:true}, {u:0.32, p:[1.95, null, -0.65], walk:true}, {u:0.38, p:[1.2, null, -0.4], walk:true}, {u:0.45, p:[0.4, null, -0.95], walk:true, ry:0},
+                             {u:0.53, p:[0.4, 0.84, -1.4], m:'sit', pose:'sit', ry:0}, {u:0.66, p:[0.1, 0.93, -1.8], m:'lieL', pose:'lieL', ry:Math.PI/2}, {u:1, p:[0.1, 0.93, -1.8], m:'lieL', pose:'lieL', ry:Math.PI/2}]);
+        S.key('nurse', u, [{u:0, p:[2.4, null, -0.3], ry:-2.3}, {u:0.35, p:[2.4, null, -0.3], ry:-2.3, pose:'greet'}, {u:0.55, p:[2.4, null, -0.3], pose:'stand'}, {u:0.75, p:[2.3, null, -2.78], walk:true}, {u:1, p:[2.3, null, -2.78], ry:-0.4, pose:'hands'}]);
+        // the cardiologist turns her chair, stands up, sits down on the stool with her back to the bed and turns it to the patient
+        S.key('doc', u, [{u:0, p:[-2.6, 0.52, -2.45], m:'sit', ry:Math.PI, pose:'type'}, {u:0.36, p:[-2.6, 0.52, -2.45], m:'sit', ry:Math.PI, pose:'type'}, {u:0.42, p:[-2.6, 0.52, -2.45], m:'sit', ry:1.33, pose:'sit'},
+                         {u:0.48, p:[-2.19, null, -2.35], m:'stand', ry:1.33, pose:'stand'}, {u:0.58, p:[-1.3, null, -0.55], walk:true}, {u:0.68, p:[-0.15, null, -0.45], walk:true}, {u:0.72, p:[-0.15, null, -0.45], ry:0, pose:'stand'},
+                         {u:0.8, p:[-0.15, 0.52, -0.95], m:'sit', ry:0, pose:'sit'}, {u:0.9, p:[-0.15, 0.52, -0.95], m:'sit', ry:Math.PI - 0.35, pose:'sit'}, {u:1, p:[-0.15, 0.52, -0.95], m:'sit', ry:Math.PI - 0.35, pose:'probe'}]);
         if(u > 0.9) S.echo.set('echo', {title:TR ? 'Apikal dört boşluk' : 'Apical four-chamber'}, S.now);
         S.probeHeld = u > 0.85;
         S.label(u < 0.5 ? ['patient', 'nurse'] : ['patient', 'doc']);
@@ -5316,7 +5399,7 @@ IEEE Kıdemli Üyesi, ACM Profesyonel Üyesi</p>
       {cam:[0.9, 1.75, 0.6, 0.2, 1.05, -1.7], run(S, u){
         S.put('patient', {p:[0.1, 0.93, -1.8], m:'lieL', ry:Math.PI/2, pose:'lieL'});
         S.put('doc', {p:[-0.15, 0.52, -0.95], m:'sit', ry:Math.PI - 0.35, pose:'probe'});
-        S.key('nurse', u, [{u:0, p:[2.3, null, -2.85], ry:-0.4, pose:'hands'}, {u:0.15, p:[2.3, null, -2.85], ry:-0.4, pose:'stand'}, {u:0.5, p:[3.9, null, -1.5], walk:true}, {u:1, p:[3.9, null, -1.5], ry:-2.2, pose:'stand'}]);
+        S.key('nurse', u, [{u:0, p:[2.3, null, -2.78], ry:-0.4, pose:'hands'}, {u:0.15, p:[2.3, null, -2.78], ry:-0.4, pose:'stand'}, {u:0.5, p:[3.9, null, -1.5], walk:true}, {u:1, p:[3.9, null, -1.5], ry:-2.2, pose:'stand'}]);
         S.probeHeld = true;
         const rows = [[TR ? 'Uzman: EDV 157,4 mL · ESV 91,1 mL' : 'Expert: EDV 157.4 mL · ESV 91.1 mL', '#a5d6a7'], [TR ? 'EF yüzde 42,1' : 'EF 42.1 percent', '#a5d6a7']];
         S.echo.set('echo', {title:TR ? 'Uzmanın sınırları · disk yöntemi' : 'Expert borders · method of discs', expert:true, discs:u > 0.3, rows:u > 0.5 ? rows : null}, S.now);
@@ -5329,7 +5412,10 @@ IEEE Kıdemli Üyesi, ACM Profesyonel Üyesi</p>
         S.hide('patient', u > 0.62);
         S.put('nurse', {p:[3.9, null, -1.5], m:'stand', ry:-2.2, pose:'stand'});
         S.probeHeld = u < 0.1;
-        S.key('doc', u, [{u:0, p:[-0.15, 0.52, -0.95], m:'sit', ry:Math.PI - 0.35, pose:'probe'}, {u:0.12, p:[-0.5, null, -0.6], m:'stand', ry:-1.2, pose:'stand'}, {u:0.32, p:[-1.75, null, -1.6], walk:true}, {u:0.5, p:[-2.6, 0.52, -2.45], m:'sit', ry:Math.PI, walk:true, pose:'type'}, {u:1, p:[-2.6, 0.52, -2.45], m:'sit', ry:Math.PI, pose:'type'}]);
+        // the cardiologist turns the stool, stands up, walks back and sits down at the desk with her back to it before she turns to the screens
+        S.key('doc', u, [{u:0, p:[-0.15, 0.52, -0.95], m:'sit', ry:Math.PI - 0.35, pose:'probe'}, {u:0.08, p:[-0.15, 0.52, -0.95], m:'sit', ry:0, pose:'sit'}, {u:0.14, p:[-0.15, null, -0.5], m:'stand', ry:0, pose:'stand'}, {u:0.2, p:[-0.7, null, -0.45], walk:true},
+                         {u:0.29, p:[-1.4, null, -1.3], walk:true}, {u:0.37, p:[-2.19, null, -2.35], walk:true}, {u:0.43, p:[-2.19, null, -2.35], ry:1.33, pose:'stand'}, {u:0.5, p:[-2.6, 0.52, -2.45], m:'sit', ry:1.33, pose:'sit'},
+                         {u:0.58, p:[-2.6, 0.52, -2.45], m:'sit', ry:Math.PI, pose:'sit'}, {u:0.66, p:[-2.6, 0.52, -2.45], m:'sit', ry:Math.PI, pose:'type'}, {u:1, p:[-2.6, 0.52, -2.45], m:'sit', ry:Math.PI, pose:'type'}]);
         S.echo.set('echo', {title:TR ? 'Apikal dört boşluk' : 'Apical four-chamber'}, S.now);
         S.ws.set('echo', {title:TR ? 'Uzman (yeşil), ağ (kırmızı)' : 'Expert (green), network (red)', expert:true, net:true}, S.now);
         S.ws2.set('efbar', {title:TR ? 'EF\'nin aralığı · hasta 201' : 'Range of the EF · patient 201', color:'#1f5f8b', ranges:[TR ? '40 ve altı' : '40 or less', '41-49', TR ? '50 ve üzeri' : '50 or more'], expert:42.1, expertLab:TR ? 'uzman 42,1' : 'expert 42.1', ask:TR ? 'ağ: ?' : 'network: ?'}, S.now);
@@ -5341,7 +5427,8 @@ IEEE Kıdemli Üyesi, ACM Profesyonel Üyesi</p>
         S.put('nurse', {p:[3.9, null, -1.5], m:'stand', ry:-2.2, pose:'stand'});
         S.probeHeld = false;
         S.bubble('doc', '');
-        S.key('doc', u, [{u:0, p:[-2.6, 0.52, -2.45], m:'sit', ry:Math.PI, pose:'type'}, {u:0.2, p:[-2.35, null, -2.05], m:'stand', ry:1.0, pose:'stand'}, {u:0.32, p:[-1.3, null, -2.75], walk:true}, {u:0.6, p:[2.2, null, -2.75], walk:true}, {u:0.72, p:[2.2, null, -2.65], ry:-0.55, pose:'pointR'}, {u:1, p:[2.2, null, -2.65], ry:-0.55, pose:'pointR'}]);
+        S.key('doc', u, [{u:0, p:[-2.6, 0.52, -2.45], m:'sit', ry:Math.PI, pose:'type'}, {u:0.1, p:[-2.6, 0.52, -2.45], m:'sit', ry:1.33, pose:'sit'}, {u:0.2, p:[-2.19, null, -2.35], m:'stand', ry:1.33, pose:'stand'},
+                         {u:0.32, p:[-1.3, null, -2.75], walk:true}, {u:0.6, p:[2.2, null, -2.75], walk:true}, {u:0.72, p:[2.2, null, -2.65], ry:-0.55, pose:'pointR'}, {u:1, p:[2.2, null, -2.65], ry:-0.55, pose:'pointR'}]);
         S.wall.set('ba', {title:TR ? '50 test hastası · ağ ve uzman' : '50 test patients · network and expert', color:'#1f5f8b', xlab:TR ? 'iki EF\'nin ortalaması' : 'mean of the two EFs', ylab:TR ? 'fark' : 'difference'}, S.now);
         S.label(['doc']);
       }}
@@ -5392,22 +5479,36 @@ IEEE Kıdemli Üyesi, ACM Profesyonel Üyesi</p>
     };
     S.key = (name, u, keys) => {
       const P = S.P[name];
-      // fill in the values that a key leaves out from the key before it
+      const defPose = m => m === 'sit' ? 'sit' : m === 'lie' ? 'lie' : m === 'lieL' ? 'lieL' : 'stand';
+      // fill in the values that a key leaves out from the key before it; a walk that ends at a key without a
+      // heading leaves the person facing the direction of the walk
       const K = []; let prev = null;
-      keys.forEach(k => { const m = k.m || (prev ? prev.m : 'stand'); const pose = k.pose || (k.m ? (m === 'sit' ? 'sit' : m === 'lie' ? 'lie' : m === 'lieL' ? 'lieL' : 'stand') : (prev ? prev.pose : 'stand'));
+      keys.forEach(k => {
+        const m = k.m || (prev ? prev.m : 'stand');
+        const pose = k.pose || (k.m ? defPose(m) : (prev ? prev.pose : 'stand'));
         const p = [k.p[0], (k.p[1] === null || k.p[1] === undefined) ? (m === 'stand' ? P.hipH : (prev ? prev.p[1] : P.hipH)) : k.p[1], k.p[2]];
-        const ry = k.ry !== undefined ? k.ry : (prev ? prev.ry : 0);
-        prev = {u:k.u, p, m, pose, ry, walk:k.walk, slow:k.slow}; K.push(prev); });
+        const walk = !!k.walk && !!prev && Math.hypot(p[0] - prev.p[0], p[2] - prev.p[2]) > 0.05;
+        const dir = walk ? Math.atan2(p[0] - prev.p[0], p[2] - prev.p[2]) : null;
+        const given = k.ry !== undefined;
+        const ry = given ? k.ry : (walk ? dir : (prev ? prev.ry : 0));
+        prev = {u:k.u, p, m, pose, ry, walk, dir, given, slow:k.slow}; K.push(prev);
+      });
       let i = 0; while(i < K.length - 2 && u > K[i + 1].u) i++;
       const a = K[i], b = K[Math.min(i + 1, K.length - 1)];
       const v = b.u > a.u ? clamp((u - a.u)/(b.u - a.u), 0, 1) : 1;
       const st = S.state[name];
       st.p = [lerp(a.p[0], b.p[0], v), lerp(a.p[1], b.p[1], v), lerp(a.p[2], b.p[2], v)];
-      let ryA = a.ry, ryB = b.ry;
-      const moving = b.walk && (Math.abs(b.p[0] - a.p[0]) + Math.abs(b.p[2] - a.p[2]) > 0.05);
-      if(moving){ const dir = Math.atan2(b.p[0] - a.p[0], b.p[2] - a.p[2]); ryA = dir; ryB = v > 0.85 ? lerp(dir, b.ry, (v - 0.85)/0.15) : dir; }
-      const qa = orient(a.m, ryA), qb = orient(b.m, moving ? ryB : b.ry);
-      st.q = qa.clone().slerp(qb, moving ? 1 : ease(v));
+      const moving = b.walk && b !== a;
+      st.walking = moving && v > 0 && v < 1;
+      if(moving){
+        // about 0.4 s to turn into the walk, and as long to turn to the heading given at its end
+        const span = Math.max(1e-6, b.u - a.u), turn = Math.min(0.06, span/2), tu = v*span;
+        let h = angLerp(a.ry, b.dir, ease(clamp(tu/turn, 0, 1)));
+        if(b.given) h = angLerp(h, b.ry, ease(clamp((tu - (span - turn))/turn, 0, 1)));
+        st.q = orient(b.m, h);
+      } else {
+        st.q = orient(a.m, a.ry).slerp(orient(b.m, b.ry), ease(v));
+      }
       st.m = v < 0.5 ? a.m : b.m;
       let pose = mixPose(poseOf(a.pose), poseOf(b.pose), ease(v));
       if(moving){
@@ -5430,7 +5531,7 @@ IEEE Kıdemli Üyesi, ACM Profesyonel Üyesi</p>
     S.label = names => { labelSet = names; };
     let bubbles = {};
     S.bubble = (name, text) => { bubbles[name] = text; };
-    D.build(S);
+    S.obs = []; OBS = S.obs; D.build(S); OBS = null;
 
     function applyAll(){
       Object.keys(S.P).forEach(name => {
@@ -5519,10 +5620,69 @@ IEEE Kıdemli Üyesi, ACM Profesyonel Üyesi</p>
       }
       if(now - lastDraw > 66){ lastDraw = now; screens().forEach(sc => sc.draw(S.now)); }
       controls.update();
-      renderer.render(scene, camera); labels.render(scene, camera);
+      renderer.render(scene, camera); labels.render(scene, camera); spread();
+    }
+    // name labels that would cover each other on the screen: the higher one moves up until both can be read
+    function spread(){
+      const els = Object.keys(S.lbl).map(n => S.lbl[n]).filter(o => o.visible).map(o => o.element);
+      if(els.length < 2) return;
+      els.forEach(e => { e.style.marginTop = '0px'; });
+      const r = els.map(e => ({e, b:e.getBoundingClientRect()})).sort((x, y) => y.b.top - x.b.top);
+      const placed = [];
+      r.forEach(x => {
+        let top = x.b.top, shift = 0;
+        for(let pass = 0; pass < 4; pass++){
+          const hit = placed.find(p => x.b.left < p.right + 2 && x.b.right > p.left - 2 && top < p.bottom + 1 && top + x.b.height > p.top - 1);
+          if(!hit) break;
+          shift += top + x.b.height - (hit.top - 2); top = hit.top - 2 - x.b.height;
+        }
+        if(shift > 0) x.e.style.marginTop = (-shift) + 'px';
+        placed.push({left:x.b.left, right:x.b.right, top, bottom:top + x.b.height});
+      });
     }
     screens().forEach(sc => sc.draw(0));
     requestAnimationFrame(frame);
+    host.storyCheck = (n) => {
+      const out = [], N = n || 200, fwd = new T3.Vector3();
+      const rectDist = (x, z, o) => {
+        const dx = x - o.x, dz = z - o.z, c = Math.cos(o.ry), s = Math.sin(o.ry);
+        const lx = dx*c - dz*s, lz = dx*s + dz*c;
+        return Math.hypot(Math.max(Math.abs(lx) - o.hw, 0), Math.max(Math.abs(lz) - o.hd, 0));
+      };
+      // the points of a person on the floor: standing, the hips; sitting, the hips and the knees
+      const pts = name => {
+        const st = S.state[name], P = S.P[name];
+        if(st.hidden || st.m === 'lie' || st.m === 'lieL') return [];
+        const q = [[st.p[0], st.p[2]]];
+        const f = clamp((P.hipH - st.p[1])/(P.hipH - 0.52), 0, 1);
+        if(f > 0.1){ fwd.set(0, 0, 1).applyQuaternion(st.q); q.push([st.p[0] + 0.42*P.scale*f*fwd.x, st.p[2] + 0.42*P.scale*f*fwd.z]); }
+        return q;
+      };
+      for(let k = 0; k < D.steps.length; k++){
+        for(let j = 0; j <= N; j++){
+          const u = j/N; setState(k, u);
+          const names = Object.keys(S.P);
+          names.forEach(nm => {
+            const st = S.state[nm];
+            if(st.hidden || st.m !== 'stand' || st.p[1] < S.P[nm].hipH - 0.05) return;
+            S.obs.forEach(o => {
+              const d = rectDist(st.p[0], st.p[2], o);
+              // a chair or a bed may be touched by the person who is about to sit on it
+              if(o.seat && (!st.walking || Math.hypot(st.p[0] - o.x, st.p[2] - o.z) < 0.45)) return;
+              if(d < 0.17) out.push({step:k + 1, u:+u.toFixed(3), who:nm, what:o.name, d:+d.toFixed(2)});
+            });
+          });
+          for(let a = 0; a < names.length; a++) for(let b = a + 1; b < names.length; b++){
+            let dmin = 9;
+            pts(names[a]).forEach(p => pts(names[b]).forEach(q => { dmin = Math.min(dmin, Math.hypot(p[0] - q[0], p[1] - q[1])); }));
+            if(dmin < 0.42) out.push({step:k + 1, u:+u.toFixed(3), who:names[a], what:names[b], d:+dmin.toFixed(2)});
+          }
+        }
+      }
+      setState(step, clamp(t/(DUR*0.92), 0, 1));
+      return out;
+    };
+    host.storyCam = c => { camFrom = null; camera.position.set(c[0], c[1], c[2]); controls.target.set(c[3], c[4], c[5]); controls.update(); };
     host.storyGo = (k, u) => { auto = false; playing = false; step = k; t = (u === undefined ? 1 : u)*DUR*0.92; camFrom = null; const c = camTarget(k); camera.position.copy(c.p); controls.target.copy(c.t); caption(); };
   }
   if(!T3){ hosts.forEach(h => { const d = JSON.parse(h.querySelector('script.story-data').textContent); h.querySelector('.view').innerHTML = '<ol class="small" style="padding:1rem 1.5rem">' + d.steps.map(s => '<li>' + s.text + '</li>').join('') + '</ol>'; }); return; }

@@ -4,7 +4,7 @@
 <style>:root{
   --ink:#231A1A; --paper:#FBF7F6; --panel:#FFFFFF; --steel:#5E5454; --line:#E7D9D7; --grid:#F3E8E6;
   --accent:#9B1B1B; --accent2:#C0392B; --ok:#2E7D4F; --bad:#B0302A; --band:rgba(155,27,27,.07);
-  --blue:#1F5F8B; --orange:#C76A12; --orangebg:#FFF4E8; --bluebg:#EEF4FA; --casebg:#FCEFEF;
+  --blue:#1F5F8B; --orange:#C76A12; --orangebg:#FFF4E8; --bluebg:#EEF4FA; --casebg:#FCEFEF; --teal:#0E7A78; --tealbg:#EAF5F4;
   --sans:'Atkinson Hyperlegible',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
   --head:'Barlow Semi Condensed','Arial Narrow','Segoe UI',sans-serif;
   --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
@@ -12,7 +12,7 @@
 @media (prefers-color-scheme:dark){:root{
   --ink:#EEE6E6; --paper:#141012; --panel:#1D1719; --steel:#B5A9A9; --line:#3A2E30; --grid:#2A2124;
   --accent:#E5797B; --accent2:#F09A8E; --ok:#6CC08F; --bad:#EF8A80; --band:rgba(229,121,123,.12);
-  --blue:#7DB4DD; --orange:#F0A35A; --orangebg:#2B2016; --bluebg:#16222E; --casebg:#2A1A1C;
+  --blue:#7DB4DD; --orange:#F0A35A; --orangebg:#2B2016; --bluebg:#16222E; --casebg:#2A1A1C; --teal:#5FC4BE; --tealbg:#122322;
 }}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -57,6 +57,19 @@ figcaption{font-size:.88rem;color:var(--steel);margin-top:.4rem;text-align:left}
 .nbbox .btn{color:var(--orange)} .labbox .btn{color:var(--blue)}
 .casebox{background:var(--casebg);border:1px solid var(--accent);border-left:6px solid var(--accent)}
 .casebox .t{color:var(--accent)}
+.databox{background:var(--tealbg);border:1px solid var(--teal);border-left:6px solid var(--teal)}
+.databox .t{color:var(--teal)}
+.databox .dtag{display:inline-block;background:var(--teal);color:var(--paper);font-size:.78rem;font-weight:600;letter-spacing:.02em;border-radius:4px;padding:1px 8px;margin-right:6px;vertical-align:2px;text-transform:uppercase}
+.databox.switch,.databox.project{border-style:dashed;border-left-style:solid}
+.databox .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:6px 14px;margin:.6rem 0}
+.databox .facts div{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:5px 9px}
+.databox .facts dt{font-size:.78rem;color:var(--steel);margin:0}
+.databox .facts dd{margin:0;font-size:.93rem;overflow-wrap:anywhere}
+.databox .tcap{font-family:var(--head);font-weight:600;margin:.8rem 0 .1rem}
+.databox table{font-size:.86rem;margin:.3rem 0 .6rem}
+.databox table.wide td,.databox table.wide th{white-space:nowrap;padding:4px 6px}
+.databox .dlinks{font-size:.92rem;margin-top:.5rem}
+.databox td code{white-space:nowrap;overflow-wrap:normal}
 .everyday{background:var(--panel);border-left:5px solid var(--steel)}
 .privacy{background:var(--panel);border-left:5px solid var(--accent)}
 .pyinfo{background:var(--panel);border:1px dashed var(--orange)}
@@ -4054,13 +4067,11 @@ three/build/three.module.js:
 <div class="box routeinfo" id="this-week"><p class="t">This week</p><p>This week starts from the smallest building block of an artificial neural network, the neuron, and goes on to a convolutional neural network (CNN) that reads cardiac MR images. All applications of the week use the cine cardiac MR examinations of the ACDC data set. Each topic is explained on this page first, practised in the matching part of the interactive lab and then applied at a stop of the Python notebook, where the code is built step by step with Python or written by an AI tool from a prompt. At the end of the week, the imaging laboratory of the virtual clinic opens: The weekly project builds an application that writes a preliminary report for each cine MR examination of the laboratory.</p></div>
 <h2 id="topic-1">Topic 1: Cine cardiac MR and the ACDC data set</h2>
 <p>A cine cardiac magnetic resonance (MR) examination images the heart in short-axis slices that are stacked from the base to the apex. Each slice is recorded 12 to 35 times during one cardiac cycle, so every slice becomes a short film. In these images, the blood is bright and the myocardium dark. The cardiologist computes the volumes of the left ventricle and its ejection fraction from borders drawn on two frames, the end-diastolic (ED) and the end-systolic (ES) frame. These borders are called contours.</p>
-<p><b>The ACDC data set.</b> All applications of this week use ACDC, the data set of the Automated Cardiac Diagnosis Challenge. It holds 150 cine MR examinations recorded at the University Hospital of Dijon over six years, on two scanners of 1.5 and 3.0 tesla [<a href="#ref-1">1</a>]. Two experts placed each examination in one of five groups: normal (NOR), dilated cardiomyopathy (DCM), hypertrophic cardiomyopathy (HCM), previous myocardial infarction and abnormal right ventricle. The course uses the first three groups, 30 patients each, 90 patients in all. In the split of the data set itself, 20 patients of each group belong to the training set and 10 to the test set.</p>
-<p><b>The files of a patient.</b> Five files are used for each patient. A small text file named <code>Info.cfg</code> holds the group of the patient, the height, the weight and the numbers of the end-diastolic and end-systolic frames. The two frames are stored as arrays of numbers in the NIfTI format (<code>.nii.gz</code>). The expert contours of both frames come in the same format, as arrays of labels: 0 marks the background, 1 the right ventricular cavity, 2 the myocardium of the left ventricle and 3 the left ventricular cavity.</p>
+<div class="box databox data" id="data-acdc"><p class="t"><span class="dtag">Data set</span> The ACDC data set</p><p>All applications of this week use ACDC, the data set of the Automated Cardiac Diagnosis Challenge. It holds 150 cine MR examinations recorded at the University Hospital of Dijon over six years, on two scanners of 1.5 and 3.0 tesla [<a href="#ref-1">1</a>]. Two experts placed each examination in one of five groups: normal (NOR), dilated cardiomyopathy (DCM), hypertrophic cardiomyopathy (HCM), previous myocardial infarction and abnormal right ventricle. The course uses the first three groups, 30 patients each, 90 patients in all. In the split of the data set itself, 20 patients of each group belong to the training set and 10 to the test set.</p><p>Five files are used for each patient. A small text file named <code>Info.cfg</code> holds the group of the patient, the height, the weight and the numbers of the end-diastolic and end-systolic frames. The two frames are stored as arrays of numbers in the NIfTI format (<code>.nii.gz</code>). The expert contours of both frames come in the same format, as arrays of labels: 0 marks the background, 1 the right ventricular cavity, 2 the myocardium of the left ventricle and 3 the left ventricular cavity.</p><p>ACDC is offered free of charge in the database of the Human Heart Project of the CREATIS laboratory in Lyon, for non-commercial scientific research, under the licence CC BY-NC-SA 4.0. Every use of the data cites the article of Bernard and colleagues. The files are not stored in the repository of the course: The Python notebook downloads each file directly from the database and saves it in a folder named <code>acdc</code> on your computer. A small table in the repository, <code>data/acdc/acdc_files.csv</code>, lists the files of the data set with the number under which the database keeps each of them.</p><dl class="facts"><div><dt>Examinations</dt><dd>150 cine MR examinations in five groups; the course uses the 90 examinations of three groups</dd></div><div><dt>Split</dt><dd>20 patients of each group in the training set and 10 in the test set</dd></div><div><dt>Files of a patient</dt><dd><code>Info.cfg</code>, the ED and ES frames and their contours (<code>.nii.gz</code>)</dd></div><div><dt>Licence</dt><dd>CC BY-NC-SA 4.0, for non-commercial research</dd></div><div><dt>In the repository</dt><dd>Only the list of files, <code>data/acdc/acdc_files.csv</code></dd></div></dl><p class="tcap">The five files of patient 101</p><div class="tablewrap"><table><tr><th>File</th><th>Content</th><th>Size</th></tr><tr><td><code>Info.cfg</code></td><td>Group, height, weight and the numbers of the ED and ES frames</td><td>63 bytes</td></tr><tr><td><code>patient101_frame01.nii.gz</code></td><td>Frame 1, the ED frame, with 10 short-axis slices of 232 × 256 pixels</td><td>663,909 bytes</td></tr><tr><td><code>patient101_frame01_gt.nii.gz</code></td><td>The expert contours of the ED frame</td><td>6,251 bytes</td></tr><tr><td><code>patient101_frame14.nii.gz</code></td><td>Frame 14, the ES frame</td><td>667,156 bytes</td></tr><tr><td><code>patient101_frame14_gt.nii.gz</code></td><td>The expert contours of the ES frame</td><td>5,616 bytes</td></tr></table></div><p class="tcap">The file <code>Info.cfg</code> of patient 101, line by line (ACDC, CC BY-NC-SA 4.0)</p><div class="tablewrap"><table><tr><th>Line</th><th>Meaning</th></tr><tr><td><code>ED: 1</code></td><td>The end-diastolic frame is frame 1</td></tr><tr><td><code>ES: 14</code></td><td>The end-systolic frame is frame 14</td></tr><tr><td><code>Group: DCM</code></td><td>The group of the patient</td></tr><tr><td><code>Height: 169.0</code></td><td>Height in cm</td></tr><tr><td><code>NbFrame: 30</code></td><td>The cardiac cycle was recorded in 30 frames</td></tr><tr><td><code>Weight: 79.0</code></td><td>Weight in kg</td></tr></table></div><p class="dlinks"><a href="https://www.creatis.insa-lyon.fr/Challenge/acdc/databases.html">The page of the data set (CREATIS) ↗</a> · <a href="https://doi.org/10.1109/TMI.2018.2837502">The article of the data set (DOI) ↗</a> · <a href="https://github.com/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/data/acdc/acdc_files.csv">The list of files on GitHub ↗</a></p></div>
 <figure><img src="figures/w03_acdc.png" alt="The figure shows mid-ventricular short-axis slices at ED of three patients of the ACDC test set, with the expert contours of the left ventricular cavity (red) and the myocardium (yellow). From left to right, they show a normal heart, DCM and HCM. Images: ACDC, CC BY-NC-SA 4.0." width="1308" height="584" loading="lazy"><figcaption>The figure shows mid-ventricular short-axis slices at ED of three patients of the ACDC test set, with the expert contours of the left ventricular cavity (red) and the myocardium (yellow). From left to right, they show a normal heart, DCM and HCM. Images: ACDC, CC BY-NC-SA 4.0.</figcaption></figure>
-<p><b>Obtaining the data.</b> ACDC is offered free of charge in the database of the Human Heart Project of the CREATIS laboratory in Lyon, for non-commercial scientific research, under the licence CC BY-NC-SA 4.0. Every use of the data cites the article of Bernard and colleagues. The files are not stored in the repository of the course: The Python notebook downloads each file directly from the database and saves it in a folder named <code>acdc</code> on your computer. A small table in the repository, <code>data/acdc/acdc_files.csv</code>, lists the files of the data set with the number under which the database keeps each of them.</p>
 <p><b>The definitions of the groups.</b> The groups of ACDC rest on measurable definitions. In DCM, the left ventricular end-diastolic volume index (LVEDVI) is above 100 mL/m² and the ejection fraction (EF) below 40 percent. In HCM, the left ventricular mass is above 110 g/m², several segments are thicker than 15 mm in diastole and the EF is normal. The normal group has none of these findings [<a href="#ref-1">1</a>]. The 2023 guideline of the European Society of Cardiology defines HCM in adults by a wall of 15 mm or more in any segment that loading conditions alone do not explain [<a href="#ref-2">2</a>].</p>
 <h3 id="measurements-from-contours">From contours to measurements</h3>
-<p>The volume inside a contour is found by counting its voxels and multiplying the count by the volume of one voxel. A voxel is the smallest unit of a three-dimensional image: Its width and height equal the size of a pixel within the slice, and its depth equals the distance between two slices. The end-diastolic volume (EDV) and the end-systolic volume (ESV) give the ejection fraction. The height and the weight of the patient give the body surface area (BSA) by the formula of Mosteller, and the end-diastolic volume divided by the BSA gives the LVEDVI.</p>
+<p>The volume inside a contour is found by counting its voxels and multiplying the count by the volume of one voxel. A voxel is the smallest unit of a three-dimensional image: Its width and height equal the size of a pixel within the slice, and its depth equals the distance between two slices. The end-diastolic volume (EDV) and the end-systolic volume (ESV) give the ejection fraction. The height and the weight of the patient give the body surface area (BSA) by the formula of Mosteller, and the end-diastolic volume divided by the BSA gives the LVEDVI. The four measurements are computed with the formulas below:</p>
 <div class="eq">$$V = N_{vox}\,\Delta x\,\Delta y\,\Delta z, \qquad EF = \frac{EDV - ESV}{EDV} \times 100, \qquad BSA = \sqrt{\frac{h \times m}{3600}}, \qquad LVEDVI = \frac{EDV}{BSA}$$</div>
 <div class="tablewrap"><table class="sym"><tr><th>Symbol</th><th>Meaning</th><th>Unit</th></tr><tr><td>$N_{vox}$</td><td>number of voxels inside a contour</td><td>none</td></tr><tr><td>$\Delta x, \Delta y$</td><td>size of a pixel within the slice</td><td>mm</td></tr><tr><td>$\Delta z$</td><td>distance between two slices</td><td>mm</td></tr><tr><td>$EDV, ESV$</td><td>end-diastolic and end-systolic volume</td><td>mL</td></tr><tr><td>$BSA, VYA$</td><td>body surface area by the formula of Mosteller</td><td>m²</td></tr><tr><td>$h, m$</td><td>height and weight</td><td>cm, kg</td></tr></table></div>
 <div class="box example" id="worked-example-the-volumes-and-the-ejection-fraction-of-patient-101"><p class="t">Worked example: The volumes and the ejection fraction of patient 101</p><ol><li>One voxel of the examination of patient 101 of the ACDC test set measures $1.6406 \times 1.6406 \times 10$ mm, that is $26.92$ mm³ or $0.02692$ mL.</li><li>The contour of the left ventricular cavity holds 8270 voxels at ED and 5796 voxels at ES: $EDV = 8270 \times 0.02692 = 222.6$ mL and $ESV = 5796 \times 0.02692 = 156.0$ mL.</li><li>$EF$ $= (222.6 - 156.0)/222.6 \times 100$ $= 66.6/222.6 \times 100$ $= 29.9$ percent.</li><li>The patient is 169 cm tall and weighs 79 kg: $BSA$ $= \sqrt{169 \times 79/3600}$ $= \sqrt{3.709}$ $= 1.926$ m², so $LVEDVI = 222.6/1.926 = 115.6$ mL/m².</li><li>The LVEDVI is above 100 mL/m² and the EF below 40 percent: The measurements fit the definition of DCM, the group of this patient.</li></ol></div>
@@ -4073,10 +4084,12 @@ three/build/three.module.js:
 <p>An artificial neural network is made of small units of calculation called neurons. In a neuron, every input is multiplied by its own weight, and the products are added. A constant term called the bias is added to the sum. The result passes through an <i>activation function</i>, which turns it into the output of the neuron. A weight says how much an input contributes to the decision and in which direction: A positive weight makes the sum larger, a negative weight makes it smaller. The logistic regression of Week 2 is a single neuron whose activation function is the sigmoid.</p>
 <p><b>A medical analogy.</b> A neuron can be compared with a clinician who weighs findings. Each finding of a patient, such as chest pain, an ST depression or a raised troponin, enters the decision with its own weight. The bias corresponds to the baseline risk of the population that the patient comes from. The activation function turns the collected evidence into a decision or a probability. A biological neuron, and a cardiomyocyte as well, behaves in a similar way: Its membrane adds up the incoming currents, and an action potential arises only when the sum crosses a threshold. A layer can be compared with a team of consultants who look at the same findings, each for a different pattern, and the next layer with the heart team that brings their opinions together. The analogy has a limit: A network learns its weights from examples, not from textbooks, and it cannot explain them in words.</p>
 <p>A <i>layer</i> is a row of neurons that receive the same inputs. In a network, the layers follow one another, and each layer works on the outputs of the layer before it. The layers between the input and the output are called <i>hidden layers</i>, and a network with many hidden layers is called a <i>deep</i> network [<a href="#ref-4">4</a>].</p>
+<p><b>The formulas of the neuron and of the activation functions.</b> The computation of a neuron and the activation functions of the course are written with the formulas below. They show how a neuron combines its inputs and how the last layer turns its outputs into probabilities:</p>
 <div class="eq">$$a = f(z), \qquad z = \mathbf{w} \cdot \mathbf{x} + b = \sum_{j} w_j x_j + b$$</div>
 <div class="eq">$$\sigma(z) = \frac{1}{1 + e^{-z}}, \qquad \mathrm{ReLU}(z) = \max(0, z), \qquad p_k = \frac{e^{z_k}}{\sum_{m} e^{z_m}}$$</div>
 <div class="tablewrap"><table class="sym"><tr><th>Symbol</th><th>Meaning</th><th>Unit</th></tr><tr><td>$x_j$</td><td>input $j$: a measurement or a pixel</td><td>unit of the input</td></tr><tr><td>$w_j$</td><td>weight of input $j$</td><td>per unit of $x_j$</td></tr><tr><td>$b$</td><td>bias, the constant term</td><td>none</td></tr><tr><td>$z$</td><td>weighted sum of the neuron</td><td>none</td></tr><tr><td>$f$</td><td>activation function, for example $\sigma$ or ReLU</td><td>none</td></tr><tr><td>$a$</td><td>output of the neuron</td><td>none</td></tr><tr><td>$p_k$</td><td>softmax probability of class $k$</td><td>0 to 1</td></tr></table></div>
 <p><b>Activation functions.</b> Without an activation function, two layers in a row still compute a weighted sum of the inputs. However many such layers are stacked, the network can then draw only a straight boundary between the classes. The sigmoid squeezes every sum into the range 0 to 1. ReLU, the rectified linear unit, keeps positive sums as they are and sets negative sums to 0; it is simple to compute, so most hidden layers use it. The last layer has one neuron for each class, and the softmax function turns their outputs into probabilities that add up to 1.</p>
+<div class="box databox data" id="data-measurements"><p class="t"><span class="dtag">Data set</span> The measurement table of the 90 patients</p><p>The examples of this topic leave the images and use a table of numbers: the measurements that Topic 1 computed from the expert contours of the 90 patients. The table has one row for each patient, and the Python notebook builds it in Stop 1 from the contour files of ACDC. The neuron and the small network read two of its columns, the LVEDVI and the thickest wall. Their label is 1 for a heart of the group DCM or HCM and 0 for a normal heart. They learn from the 60 patients of the training set and are tested on the 30 patients of the test set.</p><dl class="facts"><div><dt>Size</dt><dd>90 rows, one per patient, and 9 columns</dd></div><div><dt>Units</dt><dd><code>edv</code> and <code>esv</code> in mL, <code>ef</code> in percent, <code>bsa</code> in m², <code>lvedvi</code> in mL/m², <code>wall</code> in mm</dd></div><div><dt>Source</dt><dd>The contour files of ACDC; the Python notebook computes the table</dd></div></dl><p class="tcap">Six rows of the table (the first two training patients of each group; ACDC, CC BY-NC-SA 4.0)</p><div class="tablewrap"><table class="wide"><tr><th><code>patient</code></th><th><code>group</code></th><th><code>split</code></th><th><code>edv</code></th><th><code>esv</code></th><th><code>ef</code></th><th><code>bsa</code></th><th><code>lvedvi</code></th><th><code>wall</code></th></tr><tr><td>patient061</td><td>NOR</td><td>training</td><td>137.4</td><td>51.5</td><td>62.5</td><td>2.221</td><td>61.9</td><td>12.6</td></tr><tr><td>patient062</td><td>NOR</td><td>training</td><td>161.4</td><td>69.7</td><td>56.8</td><td>1.880</td><td>85.8</td><td>11.2</td></tr><tr><td>patient001</td><td>DCM</td><td>training</td><td>295.5</td><td>225.6</td><td>23.7</td><td>2.204</td><td>134.1</td><td>11.7</td></tr><tr><td>patient002</td><td>DCM</td><td>training</td><td>265.7</td><td>188.3</td><td>29.1</td><td>1.764</td><td>150.7</td><td>12.3</td></tr><tr><td>patient021</td><td>HCM</td><td>training</td><td>173.9</td><td>56.4</td><td>67.6</td><td>2.422</td><td>71.8</td><td>25.2</td></tr><tr><td>patient022</td><td>HCM</td><td>training</td><td>71.7</td><td>25.2</td><td>64.9</td><td>1.387</td><td>51.7</td><td>14.6</td></tr></table></div><p class="dlinks"><a href="#data-acdc">The data set in Topic 1</a></p></div>
 <p><b>One neuron.</b> The figure below shows a single neuron that reads two measurements of patient 111. The measurements enter the neuron as standardised values, which tell how many standard deviations a measurement lies from the mean of the training patients. For patient 111, the standardised LVEDVI is −1.068 and the standardised thickest wall 0.734. The neuron multiplies the LVEDVI by the weight −1.0 and the wall by the weight 1.2, and it adds the bias −0.5: $z$ $= -1.0 \times (-1.068)$​${}+ 1.2 \times 0.734$​${}- 0.5$ $= 1.068 + 0.881 - 0.5$ $= 1.449$. Its activation function is the sigmoid, so its output is $\sigma(1.449)$ $= 1/(1 + e^{-1.449})$ $= 0.810$: The neuron gives this heart a probability of 0.810 of being abnormal. The perceptron that Rosenblatt described in 1958 made the same computation with a threshold in place of the sigmoid: Its output was 1 when the sum was above zero and 0 otherwise [<a href="#ref-5">5</a>].</p>
 <figure><img src="figures/w03_perceptron.png" alt="The structure of one neuron. The two standardised measurements of patient 111 are multiplied by their weights, the bias is added, and the sum passes through the sigmoid. Red arrows show positive weights and blue arrows negative ones; a thicker arrow means a larger weight. In the perceptron of Rosenblatt, a threshold takes the place of the sigmoid." width="937" height="445" loading="lazy"><figcaption>The structure of one neuron. The two standardised measurements of patient 111 are multiplied by their weights, the bias is added, and the sum passes through the sigmoid. Red arrows show positive weights and blue arrows negative ones; a thicker arrow means a larger weight. In the perceptron of Rosenblatt, a threshold takes the place of the sigmoid.</figcaption></figure>
 <div class="box example" id="worked-example-a-small-network-reads-two-measurements"><p class="t">Worked example: A small network reads two measurements</p><ol><li>The two measurements are standardised with the means and the standard deviations (SD) of the 60 patients of the ACDC training set: LVEDVI with the mean 96.09 and the SD 45.89 mL/m², the thickest wall with the mean 14.67 and the SD 4.67 mm. Patient 111 of the test set has an LVEDVI of 47.1 mL/m² and a thickest wall of 18.1 mm: $x_1 = (47.1 - 96.09)/45.89 = -1.068$ and $x_2 = (18.1 - 14.67)/4.67 = 0.734$.</li><li>The hidden layer has three neurons with ReLU. Neuron 2 has the weights and the bias of the single neuron above, $-1.0$, $1.2$ and $-0.5$. Its sum is again $z = 1.449$, and ReLU leaves this value as it is: $\mathrm{ReLU}(1.449) = 1.449$.</li><li>Neurons 1 and 3 have negative sums, $1.5 \times (-1.068) + 0.2 \times 0.734$ $= -1.455$ and $0.5 \times (-1.068)$​${}- 0.8 \times 0.734$​${}+ 0.1$ $= -1.021$, so ReLU sets them to 0. The hidden layer passes $(0, 1.449, 0)$ to the output layer.</li><li>The two output neurons receive $z_{normal}$ $= -1.2 \times 1.449 + 0.6$ $= -1.139$ and $z_{abnormal}$ $= 1.2 \times 1.449 - 0.6$ $= 1.139$.</li><li>Softmax: $p_{abnormal}$ $= 1/(1 + e^{-2.278})$ $= 1/1.102$ $= 0.907$. The network calls the heart abnormal with a probability of 0.907.</li><li>Neuron 2 responds to a small ventricle with a thick wall, the pattern of HCM: Its weight for the LVEDVI is negative and its weight for the wall positive. The weights of this example are set by hand; a real network learns its weights from data.</li></ol></div>
@@ -4088,7 +4101,7 @@ three/build/three.module.js:
 <p><b>Classical neural networks and deep networks.</b> The networks of the 1980s and 1990s usually had one or two hidden layers. Their inputs were mostly features that experts had chosen and measured; the LVEDVI or the wall thickness that a cardiologist measures are such features. A deep network has many layers and can read raw data, such as the pixels of an image, directly. Its first layers learn simple patterns such as edges, and its later layers combine these patterns into more complex structures. The features are therefore learned from the data instead of being defined by hand [<a href="#ref-4">4</a>]. Three developments made deep networks practical: large data sets with many labelled examples, graphics cards that speed up training, and new methods, such as the ReLU activation, that make deep networks easier to train [<a href="#ref-4">4</a>]. The small network of this topic, which reads two measurements, is an example of a classical neural network.</p>
 <h3 id="learning-loss-gradients">Learning: loss, gradients and the training loop</h3>
 <p>The weights of a network are not set by hand; they are learned from examples. The first step of learning is to measure with one number how wrong the predictions of the network are. This number is called the <i>loss</i>. For classification, the loss is the <i>cross-entropy</i>, the negative logarithm of the probability that the network gives to the true class. When this probability is 1, the loss is 0; as the probability falls towards 0, the loss grows without limit.</p>
-<p>The second step is to find out how each weight affects the loss. The <i>gradient</i> of a weight shows how much, and in which direction, the loss changes when the weight is increased a little. <i>Backpropagation</i> computes the gradients of all weights by applying the chain rule of calculus from the loss backwards, layer by layer [<a href="#ref-8">8</a>]. In <i>gradient descent</i>, every weight is then moved a small step in the direction opposite to its gradient. The size of the step is set by the <i>learning rate</i>.</p>
+<p>The second step is to find out how each weight affects the loss. The <i>gradient</i> of a weight shows how much, and in which direction, the loss changes when the weight is increased a little. <i>Backpropagation</i> computes the gradients of all weights by applying the chain rule of calculus from the loss backwards, layer by layer [<a href="#ref-8">8</a>]. In <i>gradient descent</i>, every weight is then moved a small step in the direction opposite to its gradient. The size of the step is set by the <i>learning rate</i>. For a neuron with a sigmoid and an outcome of yes or no, the loss, its gradients and one step of gradient descent are computed as follows:</p>
 <div class="eq">$$L = -\left[y \ln p + (1 - y) \ln(1 - p)\right], \qquad \frac{\partial L}{\partial w_j} = (p - y)\,x_j, \qquad \frac{\partial L}{\partial b} = p - y$$</div>
 <div class="eq">$$w_j \leftarrow w_j - \eta\,\frac{\partial L}{\partial w_j}$$</div>
 <div class="tablewrap"><table class="sym"><tr><th>Symbol</th><th>Meaning</th><th>Unit</th></tr><tr><td>$y$</td><td>label: 1 abnormal, 0 normal</td><td>none</td></tr><tr><td>$p$</td><td>probability of the abnormal class given by the neuron</td><td>0 to 1</td></tr><tr><td>$L$</td><td>binary cross-entropy loss</td><td>none</td></tr><tr><td>$\partial L/\partial w_j$</td><td>gradient: how fast the loss rises with $w_j$</td><td>per unit of $w_j$</td></tr><tr><td>$\eta$</td><td>learning rate, the size of the step</td><td>none</td></tr></table></div>
@@ -4107,8 +4120,9 @@ three/build/three.module.js:
 <h2 id="topic-3">Topic 3: Images and the convolution operation</h2>
 <h3 id="images-as-arrays">Images as arrays</h3>
 <p>A grey-scale image is a table of numbers, one number for each pixel: the brightness of that point. A cine MR examination is a stack of such tables, an array of three dimensions: The first two dimensions are the rows and the columns of a slice, the third is the number of the slice. In ACDC, the slices lie 5 to 10 mm apart, and the side of a pixel measures 0.7 to 2.0 mm, depending on the examination. The values of an image depend on the scanner and on the examination, so each image is first scaled to the range 0 to 1.</p>
+<div class="box databox switch" id="data-images101"><p class="t"><span class="dtag">Change of data set</span> Back to the images</p><p>This topic leaves the measurement table of Topic 2 and returns to the images of ACDC. An image file such as <code>patient101_frame01.nii.gz</code>, the end-diastolic frame of patient 101 from the group DCM, is a three-dimensional array of numbers. Stop 3 of the Python notebook works with the images of this patient.</p><dl class="facts"><div><dt>The array of this file</dt><dd>232 rows × 256 columns × 10 slices</dd></div><div><dt>Size of a voxel</dt><dd>1.64 × 1.64 mm in the slice, 10 mm between slices</dd></div><div><dt>Values</dt><dd>Brightness from 14 to 255</dd></div></dl><p class="dlinks"><a href="#data-acdc">The files of patient 101 in Topic 1</a></p></div>
 <h3 id="convolution">The convolution operation: Finding edges and patterns in an image</h3>
-<p>A layer that connected every pixel of an image of 64 × 64 pixels to every neuron would need 4096 weights per neuron. Such a layer would also have to learn a wall separately at every place where a wall can appear. The <i>convolution</i> uses a small table of weights instead, called a <i>filter</i> or <i>kernel</i>, usually of 3 × 3. The filter slides over the image. At each position, its weights are multiplied by the pixels under it, the products and a bias are added, and the result is written as one pixel of the output. This output is called a <i>feature map</i>. The same nine weights are used at every position, so a pattern is found wherever it lies in the image. Stacking such layers gives a <i>convolutional neural network</i> (CNN) [<a href="#ref-9">9</a>].</p>
+<p>A layer that connected every pixel of an image of 64 × 64 pixels to every neuron would need 4096 weights per neuron. Such a layer would also have to learn a wall separately at every place where a wall can appear. The <i>convolution</i> uses a small table of weights instead, called a <i>filter</i> or <i>kernel</i>, usually of 3 × 3. The filter slides over the image. At each position, its weights are multiplied by the pixels under it, the products and a bias are added, and the result is written as one pixel of the output. This output is called a <i>feature map</i>. The same nine weights are used at every position, so a pattern is found wherever it lies in the image. Stacking such layers gives a <i>convolutional neural network</i> (CNN) [<a href="#ref-9">9</a>]. The value of the feature map at one position and the size of the output are given by the formulas below:</p>
 <div class="eq">$$Y(i, j) = \sum_{u=0}^{k-1} \sum_{v=0}^{k-1} K(u, v)\,X(i + u, j + v) + b$$</div>
 <div class="eq">$$n_{out} = \left\lfloor \frac{n + 2p - k}{s} \right\rfloor + 1$$</div>
 <div class="tablewrap"><table class="sym"><tr><th>Symbol</th><th>Meaning</th><th>Unit</th></tr><tr><td>$X$</td><td>input image or feature map</td><td>pixel values</td></tr><tr><td>$K$</td><td>filter of $k \times k$ weights</td><td>none</td></tr><tr><td>$Y$</td><td>feature map, the output</td><td>none</td></tr><tr><td>$n$</td><td>size of one side of the input</td><td>pixels</td></tr><tr><td>$k$</td><td>size of the filter</td><td>pixels</td></tr><tr><td>$p$</td><td>padding: rows and columns of zeros added at each border</td><td>pixels</td></tr><tr><td>$s$</td><td>stride: the step of the filter</td><td>pixels</td></tr></table></div>
@@ -4117,7 +4131,7 @@ three/build/three.module.js:
 <figure><img src="figures/w03_conv.png" alt="A 3 × 3 filter for vertical edges on the ED slice of a patient with DCM from the ACDC test set. From left to right: the slice with one window, the nine products of that window, the feature map and the map after max pooling. Red marks places where the image grows brighter from left to right, blue where it grows darker. Image: ACDC, CC BY-NC-SA 4.0." width="1541" height="395" loading="lazy"><figcaption>A 3 × 3 filter for vertical edges on the ED slice of a patient with DCM from the ACDC test set. From left to right: the slice with one window, the nine products of that window, the feature map and the map after max pooling. Red marks places where the image grows brighter from left to right, blue where it grows darker. Image: ACDC, CC BY-NC-SA 4.0.</figcaption></figure>
 <div class="kc" data-answer="1"><p class="q">A convolution layer with 16 filters of 3 × 3 and padding 1 runs over a grey-scale image of 64 × 64 pixels. What does it produce?</p><label><input type="radio" name="kc5" value="0"> One map of 64 × 64</label><label><input type="radio" name="kc5" value="1"> 16 feature maps of 64 × 64</label><label><input type="radio" name="kc5" value="2"> 16 feature maps of 62 × 62</label><label><input type="radio" name="kc5" value="3"> 9 feature maps of 64 × 64</label><button class="btn" type="button">Check</button><div class="fb"></div><div class="ex" hidden>Every filter gives one feature map, so 16 filters give 16 maps. With padding 1 and stride 1, a 3 × 3 filter keeps the size: (64 + 2 − 3)/1 + 1 = 64.</div></div>
 <h3 id="pooling">Pooling</h3>
-<p><i>Pooling</i> makes a feature map smaller. <i>Max pooling</i> keeps the largest value of each block of 2 × 2, and <i>average pooling</i> keeps their mean. Pooling halves the width and the height of a feature map, keeps the strongest answers of the filters and makes the network less sensitive to a shift of a pixel or two. Each pooling of 2 × 2 also leaves a quarter of the work to the next layer.</p>
+<p><i>Pooling</i> makes a feature map smaller. <i>Max pooling</i> keeps the largest value of each block of 2 × 2, and <i>average pooling</i> keeps their mean. Pooling halves the width and the height of a feature map, keeps the strongest answers of the filters and makes the network less sensitive to a shift of a pixel or two. Each pooling of 2 × 2 also leaves a quarter of the work to the next layer. Each output of a max pooling of 2 × 2 is the largest of four input values:</p>
 <div class="eq">$$y_{ij} = \max\left(x_{2i,\,2j},\; x_{2i,\,2j+1},\; x_{2i+1,\,2j},\; x_{2i+1,\,2j+1}\right)$$</div>
 <div class="tablewrap"><table class="sym"><tr><th>Symbol</th><th>Meaning</th><th>Unit</th></tr><tr><td>$x_{ij}$</td><td>value of the feature map in row $i$ and column $j$</td><td>none</td></tr><tr><td>$y_{ij}$</td><td>value of the pooled map</td><td>none</td></tr></table></div>
 <div class="box example" id="worked-example-pooling-a-feature-map-of-4-4"><p class="t">Worked example: Pooling a feature map of 4 × 4</p><ol><li>The feature map has the rows (1, 3, 0, 2), (4, 2, 1, 0), (0, 1, 5, 6) and (2, 0, 3, 1).</li><li>Max pooling: The upper left block {1, 3, 4, 2} gives 4, the upper right {0, 2, 1, 0} gives 2, the lower left {0, 1, 2, 0} gives 2 and the lower right {5, 6, 3, 1} gives 6. The pooled map is (4, 2) over (2, 6).</li><li>Average pooling: $(1 + 3 + 4 + 2)/4 = 2.5$, $(0 + 2 + 1 + 0)/4 = 0.75$, $(0 + 1 + 2 + 0)/4 = 0.75$ and $(5 + 6 + 3 + 1)/4 = 3.75$.</li><li>Sixteen values become four. Max pooling keeps the strongest answer of each block, while average pooling blurs it.</li></ol></div>
@@ -4125,21 +4139,23 @@ three/build/three.module.js:
 <div class="box stop" id="stop-3"><p class="t">Python notebook, Stop 3: Images and the convolution operation</p><p>In this stop, the cine MR images of a patient are read, its short-axis slices are shown, and a square is cut around the left ventricle. A filter for vertical edges is applied to a slice, first by hand and then with PyTorch, and max pooling makes the feature map smaller.</p><p class="how-t"><b>The stop has three parts. Each part opens with the button of its own colour below.</b></p><div class="parts3"><div class="pcard basics"><a class="pbtn" href="https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-03/NB03_deep_learning_and_cnns.ipynb#scrollTo=stop-3-basics">1 · Python basics ↗</a><p>The Python constructs of the stop are taught with small examples.</p></div><div class="pcard prompt"><a class="pbtn" href="https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-03/NB03_deep_learning_and_cnns.ipynb#scrollTo=stop-3-prompt">2 · Prompt and application ↗</a><p>An AI tool writes the code of the application from a ready prompt.</p></div><div class="pcard app"><a class="pbtn" href="https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-03/NB03_deep_learning_and_cnns.ipynb#scrollTo=stop-3-app">3 · Ready application ↗</a><p>The complete code of the application is given step by step.</p></div></div><p class="small">Working in Jupyter on your own computer: <a href="NB03_deep_learning_and_cnns.ipynb" download>download the Python notebook</a>, open it and go to the heading «Stop 3».</p></div>
 <h2 id="topic-4">Topic 4: A convolutional neural network for cine MR</h2>
 <h3 id="dropout-batchnorm">Dropout and batch normalisation</h3>
-<p>Besides convolution and pooling, a modern network has two more kinds of layers. They do not change the image; they make the training more reliable. <i>Dropout</i> sets a random share $p$ of the units to 0 at each training step and multiplies the remaining units by $1/(1 - p)$, so that their mean stays the same [<a href="#ref-14">14</a>]. No unit can then rely on a few others, and the network behaves like an average of many smaller networks. At evaluation, all units pass unchanged. <i>Batch normalisation</i> rescales each feature map with the mean and the standard deviation of the mini-batch and then with two learned values, $\gamma$ and $\beta$ [<a href="#ref-15">15</a>]. It makes the training steadier and faster.</p>
+<p>Besides convolution and pooling, a modern network has two more kinds of layers. They do not change the image; they make the training more reliable. <i>Dropout</i> sets a random share $p$ of the units to 0 at each training step and multiplies the remaining units by $1/(1 - p)$, so that their mean stays the same [<a href="#ref-14">14</a>]. No unit can then rely on a few others, and the network behaves like an average of many smaller networks. At evaluation, all units pass unchanged. <i>Batch normalisation</i> rescales each feature map with the mean and the standard deviation of the mini-batch and then with two learned values, $\gamma$ and $\beta$ [<a href="#ref-15">15</a>]. It makes the training steadier and faster. The two layers change a value as follows:</p>
 <div class="eq">$$\tilde{a} = \frac{m\,a}{1 - p}, \quad m \sim \mathrm{Bernoulli}(1 - p), \qquad \hat{x} = \frac{x - \mu_B}{\sqrt{\sigma_B^2 + \varepsilon}}, \quad y = \gamma\,\hat{x} + \beta$$</div>
 <div class="tablewrap"><table class="sym"><tr><th>Symbol</th><th>Meaning</th><th>Unit</th></tr><tr><td>$p$</td><td>share of units that dropout sets to 0</td><td>0 to 1</td></tr><tr><td>$m$</td><td>random mask: 1 keeps a unit, 0 drops it</td><td>none</td></tr><tr><td>$\mu_B, \sigma_B^2$</td><td>mean and variance of the mini-batch</td><td>unit of $x$</td></tr><tr><td>$\varepsilon$</td><td>small constant against division by 0, $10^{-5}$</td><td>none</td></tr><tr><td>$\gamma, \beta$</td><td>learned scale and shift</td><td>none</td></tr></table></div>
 <div class="box example" id="worked-example-batch-normalisation-and-dropout-on-four-values"><p class="t">Worked example: Batch normalisation and dropout on four values</p><ol><li>A mini-batch carries four values of one feature: 9, 10, 12 and 13.</li><li>$\mu_B = (9 + 10 + 12 + 13)/4 = 11$ and $\sigma_B^2 = (4 + 1 + 1 + 4)/4 = 2.5$, so $\sqrt{2.5} = 1.581$.</li><li>$\hat{x} = (9 - 11)/1.581 = -1.265$, then $-0.632$, $0.632$ and $1.265$. With $\gamma = 1$ and $\beta = 0$ at the start, these are the outputs.</li><li>Dropout with $p = 0.5$ on four units of value 1 keeps about half of them and doubles them, for example $(2, 0, 0, 2)$, whose mean is 1 as before. In evaluation mode, the units pass unchanged.</li></ol></div>
 <h3 id="the-network-of-the-course">The network of the course</h3>
 <p>The network of the course reads one short-axis slice at a time and sees it at two moments: The ED and the ES frame of the slice enter as two <i>channels</i> of the same image, as a cardiologist compares the two frames side by side. A colour photograph has three channels; this image has two. The network has three blocks and a classifier. Each block has a convolution with filters of 3 × 3 and padding 1, batch normalisation, ReLU and max pooling of 2 × 2. The image shrinks from 64 to 32, 16 and 8 pixels, while the number of feature maps grows from 8 to 16 and 32. The classifier flattens the 32 maps of 8 × 8 into $32 \times 8 \times 8 = 2048$ values and passes them through dropout and a linear layer with one output for each of the three groups.</p>
 <p>Each patient is read on the three middle slices of the left ventricle, and the decision for the patient is the mean of their three probabilities. Before entering the network, each slice is cut to a square of 128 mm around the left ventricle and resampled to 64 × 64 pixels, 2 mm per pixel.</p>
+<div class="box databox data" id="data-slices"><p class="t"><span class="dtag">Data set</span> The data set of the network</p><p>This topic leaves the single images of patient 101 and works with a data set made for the network. For each of the 90 patients, it holds the three middle slices of the left ventricle, each with its end-diastolic and end-systolic frame as two channels. The images and the contours are the files of ACDC from Topic 1; the Python notebook prepares the slices from them in Stop 4.</p><dl class="facts"><div><dt>Slices</dt><dd>270, three for each patient</dd></div><div><dt>One slice</dt><dd>2 × 64 × 64 values (the ED and ES frames), 2 mm per pixel, cut 128 mm around the left ventricle</dd></div><div><dt>Label</dt><dd>The group of the patient (NOR, DCM or HCM)</dd></div></dl><p class="tcap">The three sets of patients</p><div class="tablewrap"><table><tr><th>Set</th><th>Patients</th><th>Slices</th><th>Use</th></tr><tr><td>Training</td><td>45, 15 of each group</td><td>135</td><td>Learning the weights</td></tr><tr><td>Validation</td><td>15, 5 of each group</td><td>45</td><td>Choosing the epoch whose weights are kept</td></tr><tr><td>Test</td><td>30, the test set of ACDC</td><td>90</td><td>The final measurement</td></tr></table></div><p class="dlinks"><a href="#data-acdc">The data set in Topic 1</a></p></div>
 <figure><img src="figures/w03_cnn.png" alt="The network of the course: the ED and the ES frame of a slice as two channels, three blocks of convolution, batch normalisation, ReLU and max pooling, then dropout and a linear layer with three outputs. Below each tensor is its shape, channels × rows × columns." width="1657" height="480" loading="lazy"><figcaption>The network of the course: the ED and the ES frame of a slice as two channels, three blocks of convolution, batch normalisation, ReLU and max pooling, then dropout and a linear layer with three outputs. Below each tensor is its shape, channels × rows × columns.</figcaption></figure>
+<p><b>The number of parameters.</b> The size of a network is measured by the number of weights that it learns, which shows how large it is and how many examples its training may need. A convolution, a batch normalisation and a linear layer have the following numbers of parameters:</p>
 <div class="eq">$$P_{conv} = c_{in}\,c_{out}\,k^2 + c_{out}, \qquad P_{BN} = 2c, \qquad P_{linear} = n_{in}\,n_{out} + n_{out}$$</div>
 <div class="tablewrap"><table class="sym"><tr><th>Symbol</th><th>Meaning</th><th>Unit</th></tr><tr><td>$c_{in}, c_{out}$</td><td>input and output channels of a convolution</td><td>none</td></tr><tr><td>$k$</td><td>size of the filter</td><td>pixels</td></tr><tr><td>$c$</td><td>channels of a batch normalisation, each with $\gamma$ and $\beta$</td><td>none</td></tr><tr><td>$n_{in}, n_{out}$</td><td>inputs and outputs of a linear layer</td><td>none</td></tr></table></div>
 <div class="box example" id="worked-example-the-parameters-of-the-network"><p class="t">Worked example: The parameters of the network</p><ol><li>First convolution: 2 input channels and 8 filters of 3 × 3, $2 \times 8 \times 9 + 8 = 152$ parameters. Its batch normalisation has $\gamma$ and $\beta$ for each of the 8 channels: $2 \times 8 = 16$.</li><li>Second convolution: $8 \times 16 \times 9 + 16 = 1168$, and $2 \times 16 = 32$ for its batch normalisation. Third convolution: $16 \times 32 \times 9 + 32 = 4640$, and $2 \times 32 = 64$.</li><li>Classifier: $2048 \times 3 + 3 = 6147$ parameters. The three blocks hold $168 + 1200 + 4704 = 6072$, so the network has $6072 + 6147 = 12{,}219$ parameters, about half of them in the classifier.</li><li>A fully connected layer of 2048 neurons on the $2 \times 64 \times 64 = 8192$ input values would need $8192 \times 2048 + 2048 = 16{,}779{,}264$ parameters for its first layer alone. Shared filters make the difference.</li></ol></div>
 <div class="scene" id="scene-cnn"><p class="t">Inside the network of the course</p><div class="grid"><div class="view"></div><div><div class="ctl"><button class="cnn-pick" data-k="NOR">Normal (patient 139)</button><button class="cnn-pick" data-k="DCM">DCM (patient 113)</button><button class="cnn-pick" data-k="HCM">HCM (patient 138)</button><button class="cnn-pass">Pass</button><button class="cnn-ev">Evidence colours</button></div><canvas class="zoom" width="160" height="160" style="width:160px;height:160px;image-rendering:pixelated;border:1px solid var(--line);border-radius:6px;background:#140c10;display:block;margin:.5rem 0 .2rem"></canvas><div class="readout"></div></div></div><p class="small">The ED and the ES frame of a slice of a test patient pass through the trained network. Each plane is one feature map after ReLU and max pooling, coloured from dark (0) to bright (the largest value of its block). The borders of the 32 maps of the third block show their evidence: red when a map pushes the decision towards the group that the network chooses, blue when it pushes away from it. Choose a patient, press Pass to follow the slice block by block, and click a map to see it larger. Drag to turn the scene. Images: ACDC, CC BY-NC-SA 4.0.</p></div>
 <div class="kc" data-answer="0"><p class="q">Why does the network of the course need only 12,219 parameters, while a fully connected first layer on the same input would need millions?</p><label><input type="radio" name="kc6" value="0"> Its filters are shared over all positions of the image</label><label><input type="radio" name="kc6" value="1"> It uses ReLU instead of the sigmoid</label><label><input type="radio" name="kc6" value="2"> Its images are normalised</label><label><input type="radio" name="kc6" value="3"> It has only three classes</label><button class="btn" type="button">Check</button><div class="fb"></div><div class="ex" hidden>A filter of nine weights per channel is used at every position of the image. The number of parameters therefore depends on the filters and the channels, not on the size of the image.</div></div>
 <h3 id="splitting-and-normalising">Splitting the patients and normalising the images</h3>
-<p>The patients are split once, before any learning. The 30 patients of the ACDC test set are kept for the end. The 60 patients of the training set are split into 45 for training and 15 for <i>validation</i>: The validation patients choose the epoch whose weights are kept. The split is made by patient, never by image. The slices of one patient look alike, and a network that has seen one of them would recognise the others. The mean and the standard deviation of the normalisation come from the training images alone, as the standardisation of Week 2 did [<a href="#ref-16">16</a>].</p>
+<p>The patients are split once, before any learning. The 30 patients of the ACDC test set are kept for the end. The 60 patients of the training set are split into 45 for training and 15 for <i>validation</i>: The validation patients choose the epoch whose weights are kept. The split is made by patient, never by image. The slices of one patient look alike, and a network that has seen one of them would recognise the others. The mean and the standard deviation of the normalisation come from the training images alone, as the standardisation of Week 2 did [<a href="#ref-16">16</a>]. Each pixel value is normalised with the formula below:</p>
 <div class="eq">$$x' = \frac{x - \mu_{train}}{\sigma_{train}}$$</div>
 <div class="tablewrap"><table class="sym"><tr><th>Symbol</th><th>Meaning</th><th>Unit</th></tr><tr><td>$x$</td><td>value of a pixel after the scaling of each image to 0 to 1</td><td>0 to 1</td></tr><tr><td>$\mu_{train}, \sigma_{train}$</td><td>mean and SD of all pixels of the training images</td><td>0 to 1</td></tr><tr><td>$x'$</td><td>normalised value of the pixel</td><td>SD</td></tr></table></div>
 <div class="kc" data-answer="1"><p class="q">The 270 slices of the 90 patients are shuffled and split into 80 percent for training and 20 percent for the test. What is wrong?</p><label><input type="radio" name="kc7" value="0"> Nothing: 20 percent is a usual size for a test set</label><label><input type="radio" name="kc7" value="1"> Slices of the same patient end up on both sides, and the test measures recognition of patients already seen</label><label><input type="radio" name="kc7" value="2"> The test set is too small for three classes</label><label><input type="radio" name="kc7" value="3"> The slices must be sorted by group first</label><button class="btn" type="button">Check</button><div class="fb"></div><div class="ex" hidden>Each patient contributes several slices that look alike. Splitting by slice lets the network meet the same hearts in training and in the test, and the result looks better than it will be for new patients. The split must be made by patient.</div></div>
@@ -4157,7 +4173,7 @@ three/build/three.module.js:
 <div class="kc" data-answer="1"><p class="q">The training loss falls to 0.001, while the validation loss rises after epoch 12 of 40. What does early stopping do?</p><label><input type="radio" name="kc8" value="0"> It stops after the first epoch</label><label><input type="radio" name="kc8" value="1"> It keeps the weights of the epoch with the lowest validation loss, around epoch 12</label><label><input type="radio" name="kc8" value="2"> It keeps the weights of the last epoch</label><label><input type="radio" name="kc8" value="3"> It lowers the learning rate</label><button class="btn" type="button">Check</button><div class="fb"></div><div class="ex" hidden>Early stopping watches the validation loss and keeps the weights of its lowest point. The weights of the last epoch are the most overfitted ones.</div></div>
 <div class="box labbox" id="lab-c"><p class="t">Interactive lab, Part C.</p><p>Choose one of four settings and follow the learning curves of 60 epochs, with the best epoch and the test results of each setting. The second panel turns a slice in steps of a quarter circle.</p><a class="btn" href="lab.html#part-c">Open Part C</a><p class="small">When you have finished the part, the link «Back to the lecture page» at its end brings you back to this box.</p></div>
 <h3 id="confusion-matrix-f1">Interpreting the confusion matrix and the F1 score</h3>
-<p>The three groups of the ACDC test set are of equal size, ten patients each, so the accuracy is a fair first summary here. In a clinic they rarely are: Where one patient in ten has the disease, a network that calls everyone normal reaches an accuracy of 0.900 and finds no disease at all. The <i>confusion matrix</i> says more: Its rows are the true groups, its columns the decisions, and each cell counts the patients of one pair. From it come the measures of each class. The <i>precision</i> is the share of correct alarms among all alarms, the positive predictive value of Week 2. The <i>recall</i> is the share of the patients of the class that are found, the sensitivity. The <i>F1 score</i> is their harmonic mean, and it is high only when both are high [<a href="#ref-18">18</a>].</p>
+<p>The three groups of the ACDC test set are of equal size, ten patients each, so the accuracy is a fair first summary here. In a clinic they rarely are: Where one patient in ten has the disease, a network that calls everyone normal reaches an accuracy of 0.900 and finds no disease at all. The <i>confusion matrix</i> says more: Its rows are the true groups, its columns the decisions, and each cell counts the patients of one pair. From it come the measures of each class. The <i>precision</i> is the share of correct alarms among all alarms, the positive predictive value of Week 2. The <i>recall</i> is the share of the patients of the class that are found, the sensitivity. The <i>F1 score</i> is their harmonic mean, and it is high only when both are high [<a href="#ref-18">18</a>]. The three measures and the mean of the F1 scores of the groups, the macro F1, are computed as follows:</p>
 <div class="eq">$$P = \frac{TP}{TP + FP}, \qquad R = \frac{TP}{TP + FN}, \qquad F1 = \frac{2PR}{P + R} = \frac{2\,TP}{2\,TP + FP + FN}$$</div>
 <div class="eq">$$F1_{macro} = \frac{1}{K} \sum_{k=1}^{K} F1_k$$</div>
 <div class="tablewrap"><table class="sym"><tr><th>Symbol</th><th>Meaning</th><th>Unit</th></tr><tr><td>$TP, FP, FN$</td><td>true positives, false positives and false negatives of a class</td><td>patients</td></tr><tr><td>$P$</td><td>precision of the class</td><td>0 to 1</td></tr><tr><td>$R$</td><td>recall of the class</td><td>0 to 1</td></tr><tr><td>$F1_k$</td><td>F1 score of class $k$</td><td>0 to 1</td></tr><tr><td>$K$</td><td>number of classes</td><td>none</td></tr></table></div>
@@ -4169,7 +4185,7 @@ three/build/three.module.js:
 <div class="box labbox" id="lab-d"><p class="t">Interactive lab, Part D.</p><p>Type the nine counts of a confusion matrix of three classes, or load a preset, and follow the precision, the recall and the F1 of each class and the macro F1. The presets include the network of the course, the rules of ACDC on all 90 patients and a network that calls every patient normal.</p><a class="btn" href="lab.html#part-d">Open Part D</a><p class="small">When you have finished the part, the link «Back to the lecture page» at its end brings you back to this box.</p></div>
 <div class="box stop" id="stop-4"><p class="t">Python notebook, Stop 4: A convolutional neural network for cine MR</p><p>In this stop, three slices are prepared for each of the 90 patients, the patients are split into training, validation and test, and the network of the course is trained and evaluated with the confusion matrix and the F1 score. Four ways of training against overfitting are also compared.</p><p class="how-t"><b>The stop has three parts. Each part opens with the button of its own colour below.</b></p><div class="parts3"><div class="pcard basics"><a class="pbtn" href="https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-03/NB03_deep_learning_and_cnns.ipynb#scrollTo=stop-4-basics">1 · Python basics ↗</a><p>The Python constructs of the stop are taught with small examples.</p></div><div class="pcard prompt"><a class="pbtn" href="https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-03/NB03_deep_learning_and_cnns.ipynb#scrollTo=stop-4-prompt">2 · Prompt and application ↗</a><p>An AI tool writes the code of the application from a ready prompt.</p></div><div class="pcard app"><a class="pbtn" href="https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-03/NB03_deep_learning_and_cnns.ipynb#scrollTo=stop-4-app">3 · Ready application ↗</a><p>The complete code of the application is given step by step.</p></div></div><p class="small">Working in Jupyter on your own computer: <a href="NB03_deep_learning_and_cnns.ipynb" download>download the Python notebook</a>, open it and go to the heading «Stop 4».</p></div>
 <h2 id="topic-5">Topic 5: The VGG16 and ResNet50 architectures (conceptual)</h2>
-<p>The network of the course is small. The architectures that shaped deep learning for images grew step by step. LeNet-5 read handwritten digits on bank cheques with two convolution layers and about 60,000 weights [<a href="#ref-9">9</a>]. In 2012, AlexNet won the ImageNet challenge with a top-5 error of 15.3 percent, against 26.2 percent for the next entry [<a href="#ref-10">10</a>]. It had five convolution layers and 60 million weights, trained on graphics cards. VGG then showed that stacks of small filters of 3 × 3 can replace large filters, with 16 to 19 layers [<a href="#ref-19">19</a>]. Deeper networks, however, became harder to train, until ResNet added the <i>skip connection</i> [<a href="#ref-20">20</a>].</p>
+<p>The network of the course is small. The architectures that shaped deep learning for images grew step by step. LeNet-5 read handwritten digits on bank cheques with two convolution layers and about 60,000 weights [<a href="#ref-9">9</a>]. In 2012, AlexNet won the ImageNet challenge with a top-5 error of 15.3 percent, against 26.2 percent for the next entry [<a href="#ref-10">10</a>]. It had five convolution layers and 60 million weights, trained on graphics cards. VGG then showed that stacks of small filters of 3 × 3 can replace large filters, with 16 to 19 layers [<a href="#ref-19">19</a>]. Deeper networks, however, became harder to train, until ResNet added the <i>skip connection</i> [<a href="#ref-20">20</a>]. The skip connection forms the output of a block as follows:</p>
 <div class="eq">$$y = F(x) + x$$</div>
 <p>A residual block adds its input to its output. If the block has nothing useful to add, it can learn $F(x) = 0$ and pass its input on, and the gradient flows back through the addition without being weakened. With such blocks, ResNet trained networks of 50, 101 and 152 layers on ImageNet. The network of the course is a small relative of VGG: three blocks of convolutions of 3 × 3 with pooling. Deep learning as a whole is covered in a free textbook [<a href="#ref-7">7</a>].</p>
 <p>VGG16 stacks 13 convolution layers of 3 × 3 in five blocks, each closed by max pooling, and ends with three dense layers. Of its 138,357,544 parameters, 123,642,856, or 89 percent, sit in the three dense layers. ResNet50 has 50 layers with weights and 25,557,032 parameters, fewer than a fifth of VGG16. Most of its blocks are <i>bottleneck</i> blocks: A convolution of 1 × 1 shrinks the channels, a convolution of 3 × 3 works on the smaller number, and another convolution of 1 × 1 widens them again.</p>
@@ -4183,8 +4199,8 @@ three/build/three.module.js:
 <div class="box privacy"><p class="t">Privacy first: Images carry identities</p><p>An echocardiogram or a cardiac MR study exported from a hospital system often carries the name, the date of birth and the protocol number of the patient. They sit in its Digital Imaging and Communications in Medicine (DICOM) header, and sometimes they are burned into the pixels. Such files must not be uploaded to an AI tool. A prompt needs the shape of the array, the size of a pixel, the range of the values and the meaning of the labels, never the images of real patients.</p></div>
 <div class="box labbox" id="lab-e"><p class="t">Interactive lab, Part E.</p><p>Eight pieces of training code or prompts for an AI tool each hide one problem: a split by slice, statistics from all slices, the wrong mode, gradients that stay switched on, a softmax before the loss, an augmentation that breaks the anatomy, accuracy alone and patient data. Choose the problem of each.</p><a class="btn" href="lab.html#part-e">Open Part E</a><p class="small">When you have finished the part, the link «Back to the lecture page» at its end brings you back to this box.</p></div>
 <h2 id="topic-7">Topic 7: Mini project: Classifying normal and abnormal echocardiograms of the EchoNet-Dynamic data set</h2>
-<p>EchoNet-Dynamic holds 10,030 apical four-chamber echocardiography videos of 10,030 patients examined at Stanford Medicine between 2016 and 2018 [<a href="#ref-21">21</a>]. Each video was cut to 112 × 112 pixels and cleared of text and identifiers. It comes with the EF, the end-diastolic and end-systolic volumes and the expert tracings of the left ventricle at end-diastole and end-systole. The data set is split into 7,465 videos for training, 1,288 for validation and 1,277 for the test.</p>
-<p>Downloading EchoNet-Dynamic needs a separate procedure: Each participant registers at the shared data sets of the Stanford Center for Artificial Intelligence in Medicine and Imaging (AIMI), accepts its Research Use Agreement for non-commercial research and downloads a zip file of about 7 GB. Neither the data nor the personal download link may be passed on. The Python notebook reads this copy, in Google Colab or on your own computer, without uploading it anywhere else. The task of the mini project is to tell normal from abnormal: An EF below 50 percent counts as abnormal; in the heart failure guideline of the European Society of Cardiology, it marks a reduced or mildly reduced EF [<a href="#ref-3">3</a>]. The network of the course is used with only the outputs of its last layer reduced to two: The two traced frames of each video, at end-diastole and at end-systole, enter as two channels of 64 × 64 pixels.</p>
+<div class="box databox data" id="data-echonet"><p class="t"><span class="dtag">Data set</span> The EchoNet-Dynamic data set</p><p>The mini project leaves ACDC and the cine MR images and turns to echocardiography. EchoNet-Dynamic holds 10,030 apical four-chamber echocardiography videos of 10,030 patients examined at Stanford Medicine between 2016 and 2018 [<a href="#ref-21">21</a>]. Each video was cut to 112 × 112 pixels and cleared of text and identifiers. It comes with the EF, the end-diastolic and end-systolic volumes and the expert tracings of the left ventricle at end-diastole and end-systole. The data set is split into 7,465 videos for training, 1,288 for validation and 1,277 for the test.</p><p>Downloading EchoNet-Dynamic needs a separate procedure: Each participant registers at the shared data sets of the Stanford Center for Artificial Intelligence in Medicine and Imaging (AIMI), accepts its Research Use Agreement for non-commercial research and downloads a zip file of about 7 GB. Neither the data nor the personal download link may be passed on. The Python notebook reads this copy, in Google Colab or on your own computer, without uploading it anywhere else.</p><dl class="facts"><div><dt>Videos</dt><dd>10,030 apical four-chamber videos of 112 × 112 pixels</dd></div><div><dt>Labels</dt><dd>EF, end-diastolic and end-systolic volume, expert tracings of the left ventricle</dd></div><div><dt>Split</dt><dd>7,465 training, 1,288 validation and 1,277 test videos</dd></div><div><dt>In the mini project</dt><dd>1,000 training and 400 test videos, chosen at random</dd></div><div><dt>Licence</dt><dd>The research use agreement of Stanford AIMI, for non-commercial research</dd></div><div><dt>In the repository</dt><dd>Nothing: Each participant downloads a personal copy</dd></div></dl><p class="tcap">The files in the zip archive</p><div class="tablewrap"><table><tr><th>File</th><th>Content</th></tr><tr><td><code>FileList.csv</code></td><td>One row per video: the name, the EF, the two volumes, the size of the frames, the frames per second, the number of frames and the set (<code>Split</code>)</td></tr><tr><td><code>VolumeTracings.csv</code></td><td>The expert tracings of the left ventricle as line segments (<code>X1</code>, <code>Y1</code>, <code>X2</code>, <code>Y2</code>) on the end-diastolic and end-systolic frame of every video</td></tr><tr><td><code>Videos/</code></td><td>The 10,030 videos as AVI files</td></tr></table></div><p class="dlinks"><a href="https://aimi.stanford.edu/datasets/echonet-dynamic-cardiac-ultrasound">The page of the data set at Stanford AIMI ↗</a> · <a href="https://doi.org/10.1038/s41586-020-2145-8">The article of the data set (DOI) ↗</a></p></div>
+<p>The task of the mini project is to tell normal from abnormal: An EF below 50 percent counts as abnormal; in the heart failure guideline of the European Society of Cardiology, it marks a reduced or mildly reduced EF [<a href="#ref-3">3</a>]. The network of the course is used with only the outputs of its last layer reduced to two: The two traced frames of each video, at end-diastole and at end-systole, enter as two channels of 64 × 64 pixels.</p>
 <div class="kc" data-answer="1"><p class="q">A colleague has registered for EchoNet-Dynamic and offers to share the zip file and the download link with the whole course. What is right?</p><label><input type="radio" name="kc11" value="0"> Sharing is fine within a course</label><label><input type="radio" name="kc11" value="1"> Each participant registers and accepts the agreement personally; neither the data nor the link are passed on</label><label><input type="radio" name="kc11" value="2"> Sharing is fine once the videos are renamed</label><label><input type="radio" name="kc11" value="3"> Only the link may be shared</label><button class="btn" type="button">Check</button><div class="fb"></div><div class="ex" hidden>The Research Use Agreement binds each user personally. The course therefore only explains the registration and reads each participant's own copy.</div></div>
 <h3 id="paper-of-the-week">The paper of the week</h3>
 <p>Ouyang and colleagues trained EchoNet-Dynamic, a deep learning model that reads echocardiography videos rather than single frames [<a href="#ref-21">21</a>]. It outlines the left ventricle in every frame, estimates the EF from the whole video and flags heart failure with reduced EF. On the test videos of Stanford, it outlined the left ventricle with a Dice similarity coefficient of 0.92, estimated the EF with a mean absolute error of 4.1 percentage points and classified a reduced EF with an area under the curve (AUC) of 0.97. On videos from another health care system, the error was 6.0 points and the AUC 0.96. The authors released the 10,030 videos as a public resource, under their research use agreement.</p>
@@ -4193,8 +4209,10 @@ three/build/three.module.js:
 <h2 id="weekly-project">Weekly project: The imaging laboratory</h2>
 <p>At stage 3 of the virtual clinic, the imaging laboratory opens. Stage 1 opened the registry of the clinic and its ECG laboratory, and stage 2 its risk outpatient clinic. Now cine MR examinations reach the clinic, and each of them needs a preliminary report. The imaging laboratory of the virtual clinic works with the real, anonymised examinations of ACDC.</p>
 <figure><img src="figures/w03_roadmap.png" alt="The figure shows the eleven stages of the virtual clinic. Stage 3, the imaging laboratory, adds cine MR from a public archive and a convolutional network that reads it." width="1425" height="515" loading="lazy"><figcaption>The figure shows the eleven stages of the virtual clinic. Stage 3, the imaging laboratory, adds cine MR from a public archive and a convolutional network that reads it.</figcaption></figure>
+<div class="box databox project" id="data-project"><p class="t"><span class="dtag">Data of the project</span> The data of the imaging laboratory</p><p>The project uses no new file. Its application downloads the files of the 90 patients of ACDC (Topic 1), computes their measurement table (Topic 2) and trains the network on the slices of Topic 4. The preliminary reports are written for the 30 patients of the ACDC test set.</p><dl class="facts"><div><dt>Reports</dt><dd>30 test patients (10 NOR, 10 DCM and 10 HCM)</dd></div><div><dt>Licence</dt><dd>ACDC, CC BY-NC-SA 4.0</dd></div></dl><p class="dlinks"><a href="#data-acdc">ACDC in Topic 1</a> · <a href="#data-measurements">The measurement table in Topic 2</a> · <a href="#data-slices">The slices in Topic 4</a></p></div>
 <p><b>Why this stage, and with which topics?</b> A preliminary report needs the two approaches of the week side by side. The measurements of the expert contours with the rules of ACDC (Topic 1) follow the definitions of the groups. The convolutional network (Topic 4) learns the groups from the images. The project builds one application that puts both decisions next to each other for each of the 30 test patients. When the two decisions differ, the report sends the examination to an expert. The screen of the laboratory is a small interface in the Python notebook: A patient is chosen from a list, and the screen shows the slices, the probabilities of the network and the report.</p>
-<p><b>The case of the week.</b> Patient 134 of the ACDC test set is 185 cm tall, weighs 104 kg and belongs to the group HCM. The expert contours give a left ventricular end-diastolic volume of 111.1 mL, 48.1 mL/m², an EF of 62.2 percent and a thickest wall of 16.4 mm. What does the laboratory report for this patient, and why? The 3D animation below follows his MRI study and its measurement step by step, and the 3D scene after it follows the examination through the laboratory.</p>
+<div class="box casebox"><p class="t">The case of the week</p><p>Patient 134 of the ACDC test set is 185 cm tall, weighs 104 kg and belongs to the group HCM. The expert contours give a left ventricular end-diastolic volume of 111.1 mL, 48.1 mL/m², an EF of 62.2 percent and a thickest wall of 16.4 mm. What does the laboratory report for this patient, and why?</p></div>
+<p>The 3D animation below follows his MRI study and its measurement step by step, and the 3D scene after it follows the examination through the laboratory.</p>
 <div class="scene story" id="story-w03" data-story="w03"><p class="t">The case of the week in the imaging laboratory</p><div class="view"></div><div class="cap" aria-live="polite"></div><div class="ctl steps"><button class="st" type="button">1. The patient</button><button class="st" type="button">2. Imaging</button><button class="st" type="button">3. Measurement</button><button class="st" type="button">4. Preliminary report</button></div><div class="ctl"><button class="prev" type="button" aria-label="Previous step">◀</button><button class="play" type="button">Play</button><button class="next" type="button" aria-label="Next step">▶</button></div><p class="small">The animation plays the steps one after the other when it comes into view. The numbered buttons open a step directly, and the arrows go back or forward. Drag the scene to turn it.</p><script type="application/json" class="story-data">{"steps": [{"title": "The patient", "text": "Patient 134 of the test set of ACDC is 185 cm tall and weighs 104 kg. A cine cardiac MRI study is recorded."}, {"title": "Imaging", "text": "The table moves into the bore, and the heart is imaged in short-axis slices from the base to the apex over one cardiac cycle."}, {"title": "Measurement", "text": "The measurements from the expert contours give an end-diastolic volume of 111.1 mL, or 48.1 mL/m², an EF of 62.2 percent and a thickest wall of 16.4 mm."}, {"title": "Preliminary report", "text": "The laboratory prepares a preliminary report for the study. In the weekly project, the decisions of the ACDC rules and of the convolutional network are set side by side for every test patient, and a study on which they disagree goes to expert review."}], "labels": {"patient": "Patient 134", "tech": "MRI technologist", "doc": "Cardiologist"}, "stepWord": "Step", "play": "Play", "pause": "Pause"}</script></div>
 <div class="scene" id="scene-mri3d"><p class="t">The examination of patient 134 in the imaging laboratory</p><div class="grid"><div class="view"></div><div><div class="ctl"></div><div class="readout"></div></div></div><p class="small">A model of the left ventricle with the short-axis slices of the examination, from the base (top) to the apex. Choose a heart to compare its cavity and its wall: a normal heart, DCM with a large cavity and a thin wall, or patient 134 with HCM, whose thickest wall lies near the base. The button for the slices of the network marks the three middle slices that the network reads; the thickest slice is marked in red. Press the beat to see end-diastole and end-systole. Drag to turn the scene. The model is a drawing; the thicknesses of the walls of patient 134 are those of its contours.</p></div>
 <div class="tablewrap"><table><tr><th>Result of stage 3</th><th>Value</th></tr><tr><td>Patients of ACDC in the three groups</td><td>90: 45 for training, 15 for validation, 30 for the test</td></tr><tr><td>Input of the network</td><td>the ED and the ES frame of a slice, 2 × 64 × 64; three middle slices per patient</td></tr><tr><td>Trainable parameters of the network</td><td>12,219</td></tr><tr><td>Accuracy on the 30 test patients</td><td>network 0.933 (slices: 0.911); rules of ACDC 0.967</td></tr><tr><td>Recall of normal, DCM and HCM, network</td><td>1.000, 1.000 and 0.800</td></tr><tr><td>Macro F1 of the network</td><td>0.933</td></tr><tr><td>Patients for whom the rules and the network disagree</td><td>134 and 146 (HCM), 149 (DCM)</td></tr><tr><td>Patient 134, probabilities of the network</td><td>normal 0.70, DCM 0.00, HCM 0.30</td></tr></table></div>
@@ -4702,6 +4720,11 @@ IEEE Senior Member, ACM Professional Member</p>
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const ease = u => u < 0.5 ? 2*u*u : 1 - Math.pow(-2*u + 2, 2)/2;
   const lerp = (a, b, u) => a + (b - a)*u;
+  // the shortest turn from heading a to heading b
+  const angLerp = (a, b, u) => { const d = ((b - a + Math.PI) % (2*Math.PI) + 2*Math.PI) % (2*Math.PI) - Math.PI; return a + d*u; };
+  // footprints of the furniture on the floor: the check of a story uses them to find people walking through things
+  let OBS = null;
+  function block(kind, x, z, w, d, ry, seat){ if(OBS) OBS.push({name:kind + '@' + x.toFixed(2) + ',' + z.toFixed(2), x, z, hw:w/2, hd:d/2, ry:ry || 0, seat:!!seat}); }
 
   /* ------------------------------------------------------------ materials and shapes */
   const M = {};
@@ -5090,6 +5113,7 @@ IEEE Senior Member, ACM Professional Member</p>
     return {W, D};
   }
   function bed(scene, x, z, ry, c){
+    block('bed', x, z, 1.95, 0.82, ry, true);
     const g = new T3.Group(); g.position.set(x, 0, z); g.rotation.y = ry || 0; scene.add(g);
     g.add(at(box(1.95, 0.08, 0.82, 0x8c98a2, {metalness:0.4, roughness:0.4}), 0, 0.6, 0));
     [[-0.9, -0.36], [0.9, -0.36], [-0.9, 0.36], [0.9, 0.36]].forEach(p => g.add(at(cyl(0.025, 0.025, 0.6, 0x8c98a2, 10, {metalness:0.5}), p[0], 0.3, p[1])));
@@ -5098,6 +5122,7 @@ IEEE Senior Member, ACM Professional Member</p>
     return g;
   }
   function chair(scene, x, z, ry, c){
+    block('chair', x, z, 0.46, 0.46, ry, true);
     const g = new T3.Group(); g.position.set(x, 0, z); g.rotation.y = ry || 0; scene.add(g);
     g.add(at(box(0.46, 0.06, 0.46, c || 0x455a64), 0, 0.44, 0));
     g.add(at(box(0.46, 0.5, 0.05, c || 0x455a64), 0, 0.72, -0.21));
@@ -5106,6 +5131,7 @@ IEEE Senior Member, ACM Professional Member</p>
     return g;
   }
   function desk(scene, x, z, ry){
+    block('desk', x, z, 1.4, 0.7, ry);
     const g = new T3.Group(); g.position.set(x, 0, z); g.rotation.y = ry || 0; scene.add(g);
     g.add(at(box(1.4, 0.05, 0.7, 0xc8b08a), 0, 0.74, 0));
     [[-0.65, -0.3], [0.65, -0.3], [-0.65, 0.3], [0.65, 0.3]].forEach(p => g.add(at(box(0.05, 0.74, 0.05, 0x8d8d8d), p[0], 0.37, p[1])));
@@ -5126,11 +5152,13 @@ IEEE Senior Member, ACM Professional Member</p>
     return S;
   }
   function plant(scene, x, z){
+    block('plant', x, z, 0.4, 0.4, 0);
     scene.add(at(cyl(0.16, 0.12, 0.32, 0xb35a3c, 16), x, 0.16, z));
     const leaves = mat(0x4f8a4b);
     [[0, 0.55, 0, 0.22], [0.1, 0.72, 0.05, 0.16], [-0.09, 0.68, -0.05, 0.15]].forEach(p => { const s = new T3.Mesh(new T3.IcosahedronGeometry(p[3], 1), leaves); s.position.set(x + p[0], p[1], z + p[2]); s.castShadow = true; scene.add(s); });
   }
   function shelf(scene, x, z){
+    block('shelf', x, z, 0.36, 1.24, 0);
     const g = new T3.Group(); g.position.set(x, 0, z); scene.add(g);
     const wood = 0xa47c55;
     g.add(at(box(0.36, 1.7, 0.04, wood), 0, 0.85, -0.6)); g.add(at(box(0.36, 1.7, 0.04, wood), 0, 0.85, 0.6));
@@ -5142,6 +5170,7 @@ IEEE Senior Member, ACM Professional Member</p>
     return g;
   }
   function sink(scene, x, z){
+    block('sink', x, z, 0.84, 0.54, 0);
     const g = new T3.Group(); g.position.set(x, 0, z); scene.add(g);
     g.add(at(box(0.8, 0.85, 0.5, 0xe6e9ec), 0, 0.425, 0));
     g.add(at(box(0.84, 0.04, 0.54, 0xf7f8f9), 0, 0.87, 0));
@@ -5153,6 +5182,7 @@ IEEE Senior Member, ACM Professional Member</p>
     return g;
   }
   function cart(scene, x, z, ry, sw, sh){
+    block('cart', x, z, 0.55, 0.45, ry);
     const g = new T3.Group(); g.position.set(x, 0, z); g.rotation.y = ry || 0; scene.add(g);
     g.add(at(box(0.55, 0.06, 0.45, 0xdfe3e6), 0, 0.82, 0));
     g.add(at(box(0.5, 0.06, 0.4, 0xdfe3e6), 0, 0.3, 0));
@@ -5172,6 +5202,14 @@ IEEE Senior Member, ACM Professional Member</p>
     return l;
   }
 
+  // a swivel chair turns with the person who sits on it; an empty chair stands in the direction rest
+  function swivel(S, name, g, rest){
+    const st = S.state[name];
+    if(Math.hypot(st.p[0] - g.position.x, st.p[2] - g.position.z) < 0.4 && st.p[1] < S.P[name].hipH - 0.1){
+      const f = new T3.Vector3(0, 0, 1).applyQuaternion(st.q); g.rotation.y = Math.atan2(f.x, f.z);
+    } else g.rotation.y = rest;
+  }
+
   /* ------------------------------------------------------------ the stories */
   // keyframes of a person: {u, p:[x, y, z], m:'stand'|'sit'|'lie'|'lieL', ry, pose, walk}
   const W1 = {
@@ -5181,8 +5219,8 @@ IEEE Senior Member, ACM Professional Member</p>
       S.bed = bed(S.scene, 0.5, -1.9, 0);
       S.desk = desk(S.scene, -2.6, -1.9, 0);
       S.deskScreen = monitor(S.scene, -2.6, 0.765, -2.12, 0, 0.62, 0.38);
-      chair(S.scene, -2.6, -1.3, Math.PI, 0x37474f);
-      chair(S.scene, -1.55, -1.25, -Math.PI/2, 0x546e7a);
+      S.docChair = chair(S.scene, -2.6, -1.3, Math.PI, 0x37474f);
+      chair(S.scene, -1.35, -1.25, -Math.PI/2, 0x546e7a);
       const c = cart(S.scene, 1.95, -1.25, -0.6); S.cartScreen = c.S;
       S.wall = wallScreen(S.scene, -0.4, 1.8, -3.46, 0, 2.3, 1.3);
       plant(S.scene, -4.0, -3.0); plant(S.scene, 4.0, 0.6); sink(S.scene, 3.75, -3.25);
@@ -5201,56 +5239,76 @@ IEEE Senior Member, ACM Professional Member</p>
       S.plug = new T3.Vector3(1.75, 0.92, -1.12);
     },
     init(S){
-      S.put('patient', {p:[2.6, null, -3.2], m:'stand', ry:Math.PI, pose:'stand'});
-      S.put('nurse', {p:[3.0, null, -0.6], m:'stand', ry:-1.6, pose:'stand'});
+      S.put('patient', {p:[2.6, null, -3.15], m:'stand', ry:0, pose:'stand'});
+      S.put('nurse', {p:[3.4, null, -1.0], m:'stand', ry:-Math.PI/2, pose:'stand'});
       S.put('doc', {p:[-2.6, 0.52, -1.3], m:'sit', ry:Math.PI, pose:'type'});
       S.deskScreen.set('code', {title:'Python Notebook', rows:['# ' + (TR ? 'EKG laboratuvarı' : 'ECG laboratory'), 'ecg = pd.read_csv(file)', 'qt = qt_interval(ecg)']}, 0);
       S.cartScreen.set('blank', {}, 0); S.wall.set('logo', {text:TR ? 'Sanal kardiyoloji kliniği' : 'Virtual cardiology clinic'}, 0);
+      S.docChair.rotation.y = Math.PI;
     },
+    after(S){ swivel(S, 'doc', S.docChair, Math.PI/2); },
     steps: [
       {cam:[3.8, 3.3, 5.4, -0.4, 0.9, -1.5], run(S, u){
-        S.key('patient', u, [{u:0, p:[2.6, null, -3.2], ry:Math.PI, walk:true}, {u:0.18, p:[2.35, null, -2.35], walk:true}, {u:0.42, p:[2.0, null, -0.5], walk:true}, {u:0.82, p:[-0.95, null, -0.6], walk:true}, {u:1, p:[-1.0, null, -0.7], ry:-2.2}]);
-        S.key('doc', u, [{u:0, p:[-2.6, 0.52, -1.3], m:'sit', pose:'type', ry:Math.PI}, {u:0.55, p:[-2.6, 0.52, -1.3], m:'sit', pose:'type', ry:Math.PI}, {u:0.78, p:[-2.35, null, -1.05], m:'stand', pose:'stand', ry:1.4}, {u:1, p:[-2.3, null, -1.0], pose:'greet', ry:1.35}]);
+        // the patient comes in at the door, passes the nurse and the cart and stops in front of the desk
+        S.key('patient', u, [{u:0, p:[2.6, null, -3.15], ry:0}, {u:0.04, p:[2.6, null, -3.15], ry:0}, {u:0.2, p:[2.75, null, -1.9], walk:true}, {u:0.32, p:[2.75, null, -0.6], walk:true},
+                             {u:0.62, p:[0.4, null, -0.55], walk:true}, {u:0.8, p:[-0.85, null, -0.75], walk:true, ry:-1.75}, {u:1, p:[-0.85, null, -0.75], ry:-1.75}]);
+        S.key('nurse', u, [{u:0, p:[3.4, null, -1.0], ry:-Math.PI/2}, {u:0.12, p:[3.4, null, -1.0], ry:-2.6, pose:'greet'}, {u:0.32, p:[3.4, null, -1.0], ry:-1.9, pose:'greet'}, {u:0.42, p:[3.4, null, -1.0], ry:-1.6, pose:'stand'}, {u:1, p:[3.4, null, -1.0], ry:-1.6}]);
+        // the doctor turns on the chair, stands up beside it and steps toward the patient
+        S.key('doc', u, [{u:0, p:[-2.6, 0.52, -1.3], m:'sit', pose:'type', ry:Math.PI}, {u:0.5, p:[-2.6, 0.52, -1.3], m:'sit', pose:'type', ry:Math.PI}, {u:0.58, p:[-2.6, 0.52, -1.3], m:'sit', pose:'sit', ry:Math.PI/2},
+                         {u:0.7, p:[-2.25, null, -1.3], m:'stand', pose:'stand', ry:Math.PI/2}, {u:0.84, p:[-1.95, null, -0.95], walk:true, ry:1.39}, {u:0.92, p:[-1.95, null, -0.95], pose:'greet', ry:1.39}, {u:1, p:[-1.95, null, -0.95], pose:'greet', ry:1.39}]);
         S.label(['patient', 'doc', 'nurse']);
       }},
       {cam:[-0.35, 2.0, 1.55, -2.1, 0.95, -1.55], run(S, u){
-        S.key('patient', u, [{u:0, p:[-1.0, null, -0.7], ry:-2.2}, {u:0.18, p:[-1.25, null, -1.0], walk:true}, {u:0.3, p:[-1.55, 0.52, -1.25], m:'sit', pose:'sit', ry:-Math.PI/2}, {u:1, p:[-1.55, 0.52, -1.25], m:'sit', pose:'sit', ry:-Math.PI/2}]);
-        S.key('doc', u, [{u:0, p:[-2.3, null, -1.0], pose:'greet', ry:1.35}, {u:0.3, p:[-2.6, 0.52, -1.3], m:'sit', pose:'hands', ry:Math.PI/2}, {u:1, p:[-2.6, 0.52, -1.3], m:'sit', pose:'hands', ry:Math.PI/2}]);
+        // the doctor goes back to his chair and sits facing the patient; then the patient sits on her chair
+        S.key('doc', u, [{u:0, p:[-1.95, null, -0.95], pose:'greet', ry:1.39}, {u:0.06, p:[-1.95, null, -0.95], pose:'stand', ry:1.39}, {u:0.2, p:[-2.25, null, -1.3], walk:true, ry:Math.PI/2},
+                         {u:0.32, p:[-2.6, 0.52, -1.3], m:'sit', pose:'sit', ry:Math.PI/2}, {u:0.42, p:[-2.6, 0.52, -1.3], m:'sit', pose:'hands', ry:Math.PI/2}, {u:1, p:[-2.6, 0.52, -1.3], m:'sit', pose:'hands', ry:Math.PI/2}]);
+        S.key('patient', u, [{u:0, p:[-0.85, null, -0.75], ry:-1.75}, {u:0.3, p:[-0.85, null, -0.75], ry:-1.75}, {u:0.45, p:[-1.85, null, -0.8], walk:true}, {u:0.55, p:[-1.6, null, -1.25], walk:true, ry:-Math.PI/2},
+                             {u:0.68, p:[-1.35, 0.52, -1.25], m:'sit', pose:'sit', ry:-Math.PI/2}, {u:1, p:[-1.35, 0.52, -1.25], m:'sit', pose:'sit', ry:-Math.PI/2}]);
         S.deskScreen.set('values', {title:'VC-0317', color:'#1f5f8b', rows:[[TR ? 'Yaş, cinsiyet' : 'Age, sex', TR ? '67, kadın' : '67, female'], [TR ? 'Kan basıncı' : 'Blood pressure', '121/71 mmHg'], ['LVEF', TR ? 'yüzde 63' : '63 percent'], [TR ? 'Şikâyet' : 'Complaint', TR ? 'çarpıntı' : 'palpitations']]}, S.now);
         S.wall.set('values', {title:TR ? 'VC-0317 · Poliklinik' : 'VC-0317 · Outpatient clinic', color:'#1f5f8b', rows:[[TR ? 'Kan basıncı' : 'Blood pressure', '121/71 mmHg'], [TR ? 'Sol ventrikül EF' : 'Left ventricular EF', TR ? 'yüzde 63' : '63 percent'], [TR ? 'İstenen tetkik' : 'Requested test', TR ? '12 derivasyonlu EKG' : '12-lead ECG', '#b97813']]}, S.now);
         S.label(['patient', 'doc']);
       }},
       {cam:[2.3, 2.35, 1.35, 0.45, 0.85, -2.0], run(S, u){
-        S.key('patient', u, [{u:0, p:[-1.55, 0.52, -1.25], m:'sit', pose:'sit', ry:-Math.PI/2}, {u:0.1, p:[-1.3, null, -1.0], m:'stand', pose:'stand', ry:1.4}, {u:0.3, p:[0.4, null, -1.05], ry:1.6, walk:true},
-                               {u:0.37, p:[0.45, 0.84, -1.58], m:'sit', pose:'sit', ry:0}, {u:0.47, p:[0.45, 0.9, -1.9], m:'lie', pose:'lie', ry:Math.PI/2}, {u:1, p:[0.45, 0.9, -1.9], m:'lie', pose:'lie', ry:Math.PI/2}]);
-        S.key('nurse', u, [{u:0, p:[3.0, null, -0.6], ry:-1.6}, {u:0.2, p:[3.0, null, -0.6], ry:-1.6}, {u:0.32, p:[2.7, null, -2.65], walk:true}, {u:0.45, p:[0.35, null, -2.62], walk:true}, {u:0.5, p:[0.35, null, -2.6], ry:0, pose:'reach'}, {u:1, p:[0.35, null, -2.6], ry:0, pose:'reach'}]);
-        S.key('doc', u, [{u:0, p:[-2.6, 0.52, -1.3], m:'sit', pose:'hands', ry:Math.PI/2}, {u:0.4, p:[-2.6, 0.52, -1.3], m:'sit', pose:'type', ry:Math.PI}, {u:1, p:[-2.6, 0.52, -1.3], m:'sit', pose:'type', ry:Math.PI}]);
-        S.electrodes(clamp((u - 0.5)/0.38, 0, 1));
-        S.cartScreen.set(u > 0.9 ? 'ecg' : 'blank', {hr:85}, S.now);
-        if(u > 0.9) S.wall.set('ecg', {hr:85, title:TR ? '12 derivasyonlu EKG kaydı · D2' : 'Recording the 12-lead ECG · lead II'}, S.now);
+        // the patient stands up, walks round her chair to the bed, sits on its edge and lies down
+        S.key('patient', u, [{u:0, p:[-1.35, 0.52, -1.25], m:'sit', pose:'sit', ry:-Math.PI/2}, {u:0.04, p:[-1.35, 0.52, -1.25], m:'sit', pose:'sit', ry:-Math.PI/2}, {u:0.14, p:[-1.6, null, -1.25], m:'stand', pose:'stand', ry:-Math.PI/2},
+                             {u:0.22, p:[-1.85, null, -0.8], walk:true}, {u:0.42, p:[0.05, null, -0.8], walk:true}, {u:0.52, p:[0.45, null, -1.2], walk:true, ry:0},
+                             {u:0.6, p:[0.45, 0.84, -1.6], m:'sit', pose:'sit', ry:0}, {u:0.72, p:[0.5, 0.9, -1.9], m:'lie', pose:'lie', ry:Math.PI/2}, {u:1, p:[0.5, 0.9, -1.9], m:'lie', pose:'lie', ry:Math.PI/2}]);
+        // the nurse walks behind the bed and puts on the electrodes
+        S.key('nurse', u, [{u:0, p:[3.4, null, -1.0], ry:-1.6}, {u:0.18, p:[3.4, null, -1.0], ry:-1.6}, {u:0.38, p:[3.0, null, -2.65], walk:true}, {u:0.64, p:[0.75, null, -2.72], walk:true},
+                           {u:0.7, p:[0.6, null, -2.62], walk:true, ry:0}, {u:0.75, p:[0.6, null, -2.62], ry:0, pose:'reach'}, {u:1, p:[0.6, null, -2.62], ry:0, pose:'reach'}]);
+        S.key('doc', u, [{u:0, p:[-2.6, 0.52, -1.3], m:'sit', pose:'hands', ry:Math.PI/2}, {u:0.3, p:[-2.6, 0.52, -1.3], m:'sit', pose:'hands', ry:Math.PI/2}, {u:0.42, p:[-2.6, 0.52, -1.3], m:'sit', pose:'type', ry:Math.PI}, {u:1, p:[-2.6, 0.52, -1.3], m:'sit', pose:'type', ry:Math.PI}]);
+        S.electrodes(clamp((u - 0.74)/0.2, 0, 1));
+        S.cartScreen.set(u > 0.95 ? 'ecg' : 'blank', {hr:85}, S.now);
+        if(u > 0.95) S.wall.set('ecg', {hr:85, title:TR ? '12 derivasyonlu EKG kaydı · D2' : 'Recording the 12-lead ECG · lead II'}, S.now);
         S.label(['patient', 'nurse']);
       }},
       {cam:[1.55, 1.75, 0.85, -0.1, 1.45, -3.2], run(S, u){
         S.electrodes(1);
-        S.key('nurse', u, [{u:0, p:[0.35, null, -2.6], ry:0, pose:'reach'}, {u:0.12, p:[0.35, null, -2.6], ry:0, pose:'stand'}, {u:0.4, p:[1.45, null, -2.75], walk:true}, {u:1, p:[1.45, null, -2.75], ry:-0.35, pose:'hands'}]);
+        S.key('nurse', u, [{u:0, p:[0.6, null, -2.62], ry:0, pose:'reach'}, {u:0.12, p:[0.6, null, -2.62], ry:0, pose:'stand'}, {u:0.3, p:[1.5, null, -2.8], walk:true, ry:-0.35}, {u:0.38, p:[1.5, null, -2.8], ry:-0.35, pose:'hands'}, {u:1, p:[1.5, null, -2.8], ry:-0.35, pose:'hands'}]);
         const rep = [[TR ? 'Kalp hızı 85 atım/dk · QT 391 ms' : 'Heart rate 85 bpm · QT 391 ms', '#1d2327'], [TR ? 'QTc 465 ms · UZAMIŞ' : 'QTc 465 ms · PROLONGED', '#b3261e']];
         S.cartScreen.set('ecg', {hr:85, report:rep}, S.now);
         S.wall.set('report', {title:TR ? 'Otomatik rapor · VC-0317' : 'Automatic report · VC-0317', color:'#5a6770', rows:[[TR ? 'Kalp hızı: 85 atım/dk' : 'Heart rate: 85 bpm'], ['QT: 391 ms'], ['QTc: 465 ms', '#b3261e']], flag:TR ? 'QTc uzamış olarak işaretlenmiştir' : 'QTc marked as prolonged'}, S.now);
-        S.label(['nurse', 'patient']);
+        S.label(['nurse']);
       }},
       {cam:[0.75, 1.95, 1.25, -0.9, 1.5, -3.1], run(S, u){
         S.electrodes(1);
-        S.put('nurse', {p:[1.45, null, -2.75], m:'stand', ry:-0.35, pose:'hands'});
-        S.key('doc', u, [{u:0, p:[-2.6, 0.52, -1.3], m:'sit', pose:'type', ry:Math.PI}, {u:0.15, p:[-2.3, null, -1.0], m:'stand', pose:'stand', ry:1.2}, {u:0.32, p:[-1.75, null, -1.05], walk:true}, {u:0.6, p:[-1.75, null, -2.85], walk:true}, {u:0.72, p:[-1.75, null, -2.85], ry:0.35, pose:'pointL'}, {u:1, p:[-1.75, null, -2.85], ry:0.35, pose:'pointL'}]);
+        S.put('nurse', {p:[1.5, null, -2.8], m:'stand', ry:-0.35, pose:'hands'});
+        // the doctor stands up beside his chair and walks round the empty chair of the patient and the head of the bed to the wall screen
+        S.key('doc', u, [{u:0, p:[-2.6, 0.52, -1.3], m:'sit', pose:'type', ry:Math.PI}, {u:0.06, p:[-2.6, 0.52, -1.3], m:'sit', pose:'sit', ry:Math.PI/2}, {u:0.15, p:[-2.25, null, -1.3], m:'stand', pose:'stand', ry:Math.PI/2},
+                         {u:0.25, p:[-2.05, null, -0.75], walk:true}, {u:0.38, p:[-0.85, null, -0.75], walk:true}, {u:0.5, p:[-0.85, null, -1.95], walk:true}, {u:0.6, p:[-1.1, null, -2.75], walk:true},
+                         {u:0.67, p:[-1.7, null, -2.85], walk:true, ry:0.35}, {u:0.75, p:[-1.7, null, -2.85], ry:0.35, pose:'pointL'}, {u:1, p:[-1.7, null, -2.85], ry:0.35, pose:'pointL'}]);
         S.wall.set('calipers', {title:TR ? 'Laboratuvarın kendi ölçümü · D2' : 'The measurement of the laboratory · lead II', q:'QT', ask:'QTc = ?'}, S.now);
-        S.bubble('doc', u > 0.62 ? (TR ? 'QTc gerçekten uzamış mı?' : 'Is the QTc really prolonged?') : '');
+        S.bubble('doc', u > 0.72 ? (TR ? 'QTc gerçekten uzamış mı?' : 'Is the QTc really prolonged?') : '');
         S.label(['doc']);
       }},
-      {cam:[1.1, 2.25, 1.75, -0.4, 1.7, -3.3], run(S, u){
+      {cam:[0.8, 2.4, 2.4, -1.25, 1.45, -3.0], run(S, u){
         S.electrodes(1);
-        S.put('nurse', {p:[1.45, null, -2.75], m:'stand', ry:-0.35, pose:'hands'});
+        S.put('nurse', {p:[1.5, null, -2.8], m:'stand', ry:-0.35, pose:'hands'});
         S.bubble('doc', '');
-        S.key('doc', u, [{u:0, p:[-1.75, null, -2.85], ry:0.35, pose:'pointL'}, {u:0.25, p:[-1.75, null, -1.1], walk:true}, {u:0.4, p:[-2.6, 0.52, -1.3], m:'sit', pose:'type', ry:Math.PI}, {u:1, p:[-2.6, 0.52, -1.3], m:'sit', pose:'type', ry:Math.PI}]);
+        // the same way back, and the doctor sits down beside the desk and turns to the screen
+        S.key('doc', u, [{u:0, p:[-1.7, null, -2.85], ry:0.35, pose:'pointL'}, {u:0.08, p:[-1.7, null, -2.85], ry:0.35, pose:'stand'}, {u:0.15, p:[-1.1, null, -2.75], walk:true}, {u:0.28, p:[-0.85, null, -1.95], walk:true},
+                         {u:0.4, p:[-0.85, null, -0.75], walk:true}, {u:0.52, p:[-2.05, null, -0.75], walk:true}, {u:0.6, p:[-2.25, null, -1.3], walk:true, ry:Math.PI/2},
+                         {u:0.7, p:[-2.6, 0.52, -1.3], m:'sit', pose:'sit', ry:Math.PI/2}, {u:0.8, p:[-2.6, 0.52, -1.3], m:'sit', pose:'type', ry:Math.PI}, {u:1, p:[-2.6, 0.52, -1.3], m:'sit', pose:'type', ry:Math.PI}]);
         const ids = []; for(let k = 301; k <= 324; k++) ids.push('VC-0' + k);
         S.wall.set('list', {title:TR ? 'Günlük liste · 24 EKG' : 'Daily list · 24 ECGs', color:'#1f5f8b', items:ids, mark:'VC-0317', cols:4, check:true, speed:0.18}, S.now);
         S.deskScreen.set('code', {title:'Python Notebook', rows:['# ' + (TR ? 'günlük listenin bütün EKG\'leri' : 'every ECG of the daily list'), 'for pid in day:', '    ecg = read_ecg(pid)', '    pr, qrs, qt = measure(ecg)', '    qtc = qt / sqrt(rr)', 'bland_altman(auto, ref)']}, S.now);
@@ -5265,8 +5323,8 @@ IEEE Senior Member, ACM Professional Member</p>
       room(S.scene, {w:9, d:7, door:2.7, sign:S.sign, signX:0.3, stripe:0xf1c27d, windowZ:1.1, wall:0xf6f4f0, clock:[-2.2, 2.45], poster:{z:-2.45, kind:'heart'}});
       S.desk = desk(S.scene, -2.55, -1.75, Math.PI/2);
       S.deskScreen = monitor(S.scene, -2.65, 0.765, -2.2, -Math.PI/2 + 0.5, 0.5, 0.32);
-      chair(S.scene, -3.25, -1.75, Math.PI/2, 0x37474f);
-      chair(S.scene, -1.75, -2.1, -Math.PI/2, 0x6d4c41); chair(S.scene, -1.75, -1.35, -Math.PI/2, 0x6d4c41);
+      S.docChair = chair(S.scene, -3.25, -1.75, Math.PI/2, 0x37474f);
+      chair(S.scene, -1.5, -2.1, -Math.PI/2, 0x6d4c41); chair(S.scene, -1.5, -1.35, -Math.PI/2, 0x6d4c41);
       S.wall = wallScreen(S.scene, 0.65, 1.8, -3.46, 0, 2.6, 1.45);
       plant(S.scene, -4.0, -3.0); plant(S.scene, 3.9, 0.8); shelf(S.scene, -4.25, -0.4);
       S.addPerson('patient', person({female:true, skin:1, hair:0xd6d6d6, hairStyle:'bun', top:0x8d6e63, bottom:0x4e5b6a, skirt:true, scale:0.9}));
@@ -5276,9 +5334,9 @@ IEEE Senior Member, ACM Professional Member</p>
       S.cane = new T3.Mesh(new T3.CylinderGeometry(0.014, 0.014, 0.86, 8), mat(0x5d4037)); S.cane.castShadow = true; S.scene.add(S.cane);
     },
     init(S){
-      S.put('patient', {p:[2.7, null, -3.1], m:'stand', ry:Math.PI, pose:'cane'});
-      S.put('rel', {p:[3.05, null, -3.3], m:'stand', ry:Math.PI, pose:'stand'});
-      S.put('nurse', {p:[2.2, null, -0.6], m:'stand', ry:-2.4, pose:'stand'});
+      S.put('patient', {p:[2.55, null, -3.05], m:'stand', ry:-0.12, pose:'cane'});
+      S.put('rel', {p:[2.05, null, -3.15], m:'stand', ry:0, pose:'stand'});
+      S.put('nurse', {p:[1.1, null, -2.5], m:'stand', ry:1.95, pose:'stand'});
       S.put('doc', {p:[-3.25, 0.52, -1.75], m:'sit', ry:Math.PI/2, pose:'type'});
       S.deskScreen.set('code', {title:'Python Notebook', rows:['# ' + (TR ? 'kalp yetersizliği birimi' : 'heart failure unit'), 'hf = registry[registry.hf == 1]']}, 0);
       S.wall.set('logo', {text:TR ? 'Sanal kardiyoloji kliniği' : 'Virtual cardiology clinic'}, 0);
@@ -5289,18 +5347,24 @@ IEEE Senior Member, ACM Professional Member</p>
       const sitting = S.state.patient.m !== 'stand';
       S.cane.position.set(h.x, sitting ? 0.43 : h.y - 0.43, h.z + (sitting ? 0.12 : 0));
       S.cane.rotation.set(sitting ? 0.22 : 0, 0, 0);
+      swivel(S, 'doc', S.docChair, Math.PI/2);
     },
     steps: [
       {cam:[3.5, 3.1, 5.5, 0.2, 0.9, -1.6], run(S, u){
-        S.key('patient', u, [{u:0, p:[2.7, null, -3.1], ry:Math.PI, pose:'cane', walk:true}, {u:0.25, p:[2.5, null, -2.3], pose:'cane', walk:true, slow:true}, {u:1, p:[1.0, null, -0.6], ry:-1.9, pose:'cane', walk:true, slow:true}]);
-        S.key('rel', u, [{u:0, p:[3.05, null, -3.3], ry:Math.PI, walk:true}, {u:0.3, p:[2.95, null, -2.4], walk:true}, {u:1, p:[1.55, null, -0.2], ry:-2.0, walk:true}]);
-        S.key('nurse', u, [{u:0, p:[2.2, null, -0.6], ry:-2.4}, {u:0.35, p:[2.2, null, -0.6], ry:-2.6, pose:'greet'}, {u:0.6, p:[2.2, null, -0.6], ry:-2.6, pose:'stand'}, {u:1, p:[-0.6, null, -0.3], walk:true, ry:-1.6}]);
+        // the patient and her daughter come in through the door, and the nurse greets them and shows them the desk of the doctor
+        S.key('patient', u, [{u:0, p:[2.55, null, -3.05], ry:-0.12, pose:'cane'}, {u:0.25, p:[2.45, null, -2.25], pose:'cane', walk:true, slow:true}, {u:1, p:[1.0, null, -0.6], ry:-1.9, pose:'cane', walk:true, slow:true}]);
+        S.key('rel', u, [{u:0, p:[2.05, null, -3.15], ry:0}, {u:0.25, p:[2.04, null, -2.61], walk:true}, {u:1, p:[0.59, null, -0.96], ry:-1.9, walk:true}]);
+        S.key('nurse', u, [{u:0, p:[1.1, null, -2.5], ry:1.95}, {u:0.3, p:[1.1, null, -2.5], ry:1.95, pose:'greet'}, {u:0.38, p:[1.1, null, -2.5], ry:0.25, pose:'pointR'}, {u:0.55, p:[1.1, null, -2.5], ry:0.25, pose:'pointR'},
+                           {u:0.65, p:[1.1, null, -2.5], ry:0.9, pose:'stand'}, {u:1, p:[1.1, null, -2.5], ry:1.2, pose:'stand'}]);
         S.label(['patient', 'rel', 'nurse']);
       }},
       {cam:[1.7, 2.35, 2.5, -1.0, 1.3, -2.5], run(S, u){
-        S.key('patient', u, [{u:0, p:[1.0, null, -0.6], ry:-1.9, pose:'cane'}, {u:0.35, p:[-1.75, 0.5, -2.1], m:'sit', pose:'sit', ry:-Math.PI/2, walk:true}, {u:1, p:[-1.75, 0.5, -2.1], m:'sit', pose:'sit', ry:-Math.PI/2}]);
-        S.key('rel', u, [{u:0, p:[1.55, null, -0.2], ry:-2.0}, {u:0.4, p:[-1.75, 0.52, -1.35], m:'sit', pose:'sit', ry:-Math.PI/2, walk:true}, {u:1, p:[-1.75, 0.52, -1.35], m:'sit', pose:'sit', ry:-Math.PI/2}]);
-        S.key('nurse', u, [{u:0, p:[-0.6, null, -0.3], ry:-1.6}, {u:0.5, p:[3.7, null, -1.4], walk:true}, {u:1, p:[3.7, null, -1.4], ry:-1.9}]);
+        // the patient takes the near chair and her daughter goes round to the far one; both sit facing the doctor, and the nurse goes back to her place
+        S.key('patient', u, [{u:0, p:[1.0, null, -0.6], ry:-1.9, pose:'cane'}, {u:0.35, p:[-1.92, null, -0.75], pose:'cane', walk:true, slow:true}, {u:0.45, p:[-1.92, null, -1.35], pose:'cane', walk:true, slow:true, ry:-Math.PI/2},
+                             {u:0.57, p:[-1.5, 0.5, -1.35], m:'sit', pose:'sit', ry:-Math.PI/2}, {u:1, p:[-1.5, 0.5, -1.35], m:'sit', pose:'sit', ry:-Math.PI/2}]);
+        S.key('rel', u, [{u:0, p:[0.59, null, -0.96], ry:-1.9}, {u:0.25, p:[-0.9, null, -2.7], walk:true}, {u:0.35, p:[-1.92, null, -2.72], walk:true}, {u:0.43, p:[-1.92, null, -2.1], walk:true, ry:-Math.PI/2},
+                         {u:0.53, p:[-1.5, 0.52, -2.1], m:'sit', pose:'sit', ry:-Math.PI/2}, {u:1, p:[-1.5, 0.52, -2.1], m:'sit', pose:'sit', ry:-Math.PI/2}]);
+        S.key('nurse', u, [{u:0, p:[1.1, null, -2.5], ry:1.2}, {u:0.25, p:[1.1, null, -2.5], ry:-1.2}, {u:0.45, p:[1.1, null, -2.5], ry:-1.2}, {u:0.72, p:[3.7, null, -1.4], walk:true}, {u:1, p:[3.7, null, -1.4], ry:-1.9}]);
         S.key('doc', u, [{u:0, p:[-3.25, 0.52, -1.75], m:'sit', ry:Math.PI/2, pose:'type'}, {u:0.45, p:[-3.25, 0.52, -1.75], m:'sit', ry:Math.PI/2, pose:'hands'}, {u:1, p:[-3.25, 0.52, -1.75], m:'sit', ry:Math.PI/2, pose:'hands'}]);
         const rows = [['LVEF', TR ? 'yüzde 60' : '60 percent'], [TR ? 'Sol atriyum hacim indeksi' : 'Left atrial volume index', '45 mL/m²'], ["E/e'", '19'], ['eGFR', TR ? '52 mL/dk/1,73 m²' : '52 mL/min/1.73 m²'], ['NT-proBNP', TR ? '3.515 pg/mL' : '3,515 pg/mL', '#b3261e']];
         S.wall.set('values', {title:TR ? 'VC-0303 · 79 yaşında kadın · HFpEF' : 'VC-0303 · 79-year-old woman · HFpEF', color:'#8d5a1b', rows}, S.now);
@@ -5308,13 +5372,16 @@ IEEE Senior Member, ACM Professional Member</p>
         S.label(['patient', 'rel', 'doc']);
       }},
       {cam:[1.95, 1.9, 1.35, 0.4, 1.55, -3.2], run(S, u){
-        S.key('doc', u, [{u:0, p:[-3.25, 0.52, -1.75], m:'sit', ry:Math.PI/2, pose:'hands'}, {u:0.2, p:[-3.0, null, -1.15], m:'stand', pose:'stand', ry:0.6}, {u:0.35, p:[-2.6, null, -0.85], walk:true}, {u:0.6, p:[-0.95, null, -2.75], walk:true}, {u:0.72, p:[-0.95, null, -2.75], ry:0.35, pose:'pointL'}, {u:1, p:[-0.95, null, -2.75], ry:0.35, pose:'pointL'}]);
+        // the doctor turns on her chair, stands up and walks round the far end of the desk to the wall screen
+        S.key('doc', u, [{u:0, p:[-3.25, 0.52, -1.75], m:'sit', ry:Math.PI/2, pose:'hands'}, {u:0.1, p:[-3.25, 0.52, -1.75], m:'sit', ry:Math.PI, pose:'sit'}, {u:0.2, p:[-3.25, null, -2.22], m:'stand', pose:'stand', ry:Math.PI},
+                         {u:0.28, p:[-3.05, null, -2.95], walk:true}, {u:0.5, p:[-1.25, null, -2.95], walk:true}, {u:0.58, p:[-0.95, null, -2.75], walk:true, ry:0.35},
+                         {u:0.66, p:[-0.95, null, -2.75], ry:0.35, pose:'pointL'}, {u:1, p:[-0.95, null, -2.75], ry:0.35, pose:'pointL'}]);
         S.wall.set('km', {title:TR ? 'Kayıttaki HFpEF hastaları' : 'Patients with HFpEF in the registry', color:'#8d5a1b', xlab:TR ? 'izlem süresi (ay)' : 'follow-up (months)',
           curves:[{s24:0.788, c:'#2e7d32', lab:TR ? 'HFpEF: 0,788' : 'HFpEF: 0.788', dy:-6}]}, S.now);
         S.label(['doc', 'patient', 'rel']);
       }},
       {cam:[2.6, 2.3, 2.6, 0.2, 1.5, -2.8], run(S, u){
-        S.key('doc', u, [{u:0, p:[-0.95, null, -2.75], ry:0.35, pose:'pointL'}, {u:0.45, p:[-0.95, null, -2.75], ry:-0.6, pose:'hands'}, {u:1, p:[-0.95, null, -2.75], ry:-0.75, pose:'hands'}]);
+        S.key('doc', u, [{u:0, p:[-0.95, null, -2.75], ry:0.35, pose:'pointL'}, {u:0.45, p:[-0.95, null, -2.75], ry:-0.35, pose:'hands'}, {u:1, p:[-0.95, null, -2.75], ry:-0.45, pose:'hands'}]);
         S.wall.set('clusters', {title:TR ? '407 hasta · dokuz değişken · k-means' : '407 patients · nine variables · k-means', color:'#8d5a1b', mark:'VC-0303'}, S.now);
         S.bubble('doc', u > 0.35 ? (TR ? 'Bu prognoz VC-0303\'e uyuyor mu?' : 'Does this prognosis fit VC-0303?') : '');
         S.label(['doc', 'patient', 'rel']);
@@ -5339,7 +5406,7 @@ IEEE Senior Member, ACM Professional Member</p>
       S.desk = desk(S.scene, 2.6, -3.1, 0);
       S.ws = monitor(S.scene, 2.25, 0.765, -3.32, 0.12, 0.62, 0.38);
       S.ws2 = monitor(S.scene, 2.95, 0.765, -3.32, -0.12, 0.62, 0.38);
-      chair(S.scene, 2.25, -2.45, Math.PI, 0x37474f); chair(S.scene, 3.25, -2.45, Math.PI, 0x37474f);
+      S.docChair = chair(S.scene, 2.25, -2.45, Math.PI, 0x37474f); S.techChair = chair(S.scene, 3.25, -2.45, Math.PI, 0x37474f);
       S.wall = wallScreen(S.scene, 1.35, 1.8, -3.96, 0, 2.2, 1.25);
       plant(S.scene, 4.4, -3.6);
       S.addPerson('patient', person({skin:1, hair:0x3d2b1f, top:0x6b8f71, bottom:0x34495e, scale:1.07, wide:1.18}));
@@ -5354,6 +5421,10 @@ IEEE Senior Member, ACM Professional Member</p>
       S.ws.set('blank', {}, 0); S.ws2.set('blank', {}, 0);
       S.wall.set('logo', {text:TR ? 'Sanal kardiyoloji kliniği' : 'Virtual cardiology clinic'}, 0);
     },
+    after(S){
+      // the two chairs of the control desk turn with the person who sits on them
+      swivel(S, 'doc', S.docChair, Math.PI); swivel(S, 'tech', S.techChair, Math.PI);
+    },
     steps: [
       {cam:[3.3, 3.2, 4.6, -1.3, 0.9, -1.5], run(S, u){
         S.tableZ(-0.75);
@@ -5366,14 +5437,16 @@ IEEE Senior Member, ACM Professional Member</p>
         const z = lerp(-0.75, -2.25, ease(clamp(u/0.6, 0, 1)));
         S.tableZ(z);
         S.key('patient', u, [{u:0, p:[-2.6, 0.9, 0.0], m:'lie', pose:'lie', ry:0}, {u:0.6, p:[-2.6, 0.9, -1.5], m:'lie', pose:'lie', ry:0}, {u:1, p:[-2.6, 0.9, -1.5], m:'lie', pose:'lie', ry:0}]);
-        S.key('tech', u, [{u:0, p:[-1.95, null, -0.6], ry:-1.6, pose:'reach'}, {u:0.25, p:[-1.6, null, -0.2], ry:1.2, pose:'stand', walk:true}, {u:0.75, p:[3.25, 0.52, -2.45], m:'sit', pose:'type', ry:Math.PI, walk:true}, {u:1, p:[3.25, 0.52, -2.45], m:'sit', pose:'type', ry:Math.PI}]);
+        // the technician walks to the control desk, turns her chair towards her, sits and turns back to the screens
+        S.key('tech', u, [{u:0, p:[-1.95, null, -0.6], ry:-1.6, pose:'reach'}, {u:0.2, p:[-1.6, null, -0.2], ry:1.2, pose:'stand', walk:true}, {u:0.55, p:[2.0, null, -1.4], walk:true}, {u:0.66, p:[3.25, null, -1.95], walk:true},
+                          {u:0.72, p:[3.25, null, -1.95], ry:0, pose:'stand'}, {u:0.8, p:[3.25, 0.52, -2.45], m:'sit', pose:'sit', ry:0}, {u:0.9, p:[3.25, 0.52, -2.45], m:'sit', pose:'sit', ry:Math.PI}, {u:1, p:[3.25, 0.52, -2.45], m:'sit', pose:'type', ry:Math.PI}]);
         if(u > 0.55){ S.ws.set('mri', {title:TR ? 'Kısa eksen · tabandan apekse' : 'Short axis · base to apex', n:9, thick:true}, S.now); S.wall.set('mri', {title:TR ? 'Sine MR · 134 numaralı hasta' : 'Cine MRI · patient 134', n:9, thick:true}, S.now); }
         S.label(['patient', 'tech']);
       }},
       {cam:[2.75, 2.45, -1.2, 2.6, 1.0, -3.35], run(S, u){
         S.tableZ(-2.25);
         S.put('patient', {p:[-2.6, 0.9, -1.5], m:'lie', ry:0, pose:'lie'});
-        S.put('tech', {p:[3.25, 0.52, -2.45], m:'sit', pose:'hands', ry:Math.PI - 0.5});
+        S.put('tech', {p:[3.25, 0.52, -2.45], m:'sit', pose:'hands', ry:Math.PI + 0.45});
         S.key('doc', u, [{u:0, p:[2.25, 0.52, -2.45], m:'sit', pose:'type', ry:Math.PI}, {u:1, p:[2.25, 0.52, -2.45], m:'sit', pose:'type', ry:Math.PI}]);
         const rows = [TR ? 'EDV 111,1 mL · 48,1 mL/m²' : 'EDV 111.1 mL · 48.1 mL/m²', TR ? 'EF yüzde 62,2' : 'EF 62.2 percent', TR ? 'En kalın duvar 16,4 mm' : 'Thickest wall 16.4 mm'];
         S.ws.set('mri', {title:TR ? 'Uzman konturları' : 'Expert contours', n:3, thick:true, contour:true, rows:u > 0.3 ? rows : null}, S.now);
@@ -5384,8 +5457,10 @@ IEEE Senior Member, ACM Professional Member</p>
       {cam:[2.6, 2.3, 1.2, 0.7, 1.6, -3.6], run(S, u){
         S.tableZ(-2.25);
         S.put('patient', {p:[-2.6, 0.9, -1.5], m:'lie', ry:0, pose:'lie'});
-        S.put('tech', {p:[3.25, 0.52, -2.45], m:'sit', pose:'hands', ry:Math.PI - 0.5});
-        S.key('doc', u, [{u:0, p:[2.25, 0.52, -2.45], m:'sit', pose:'type', ry:Math.PI}, {u:0.18, p:[2.0, null, -2.05], m:'stand', pose:'stand', ry:-2.0}, {u:0.3, p:[1.2, null, -1.9], walk:true}, {u:0.6, p:[-0.15, null, -3.5], walk:true}, {u:0.72, p:[-0.15, null, -3.5], ry:0.35, pose:'pointL'}, {u:1, p:[-0.15, null, -3.5], ry:0.35, pose:'pointL'}]);
+        S.put('tech', {p:[3.25, 0.52, -2.45], m:'sit', pose:'hands', ry:Math.PI + 0.45});
+        // the cardiologist turns his chair towards the room, stands up and walks to the wall screen
+        S.key('doc', u, [{u:0, p:[2.25, 0.52, -2.45], m:'sit', pose:'type', ry:Math.PI}, {u:0.1, p:[2.25, 0.52, -2.45], m:'sit', pose:'sit', ry:0}, {u:0.2, p:[2.25, null, -1.98], m:'stand', pose:'stand', ry:0},
+                         {u:0.32, p:[1.2, null, -1.9], walk:true}, {u:0.6, p:[-0.15, null, -3.5], walk:true}, {u:0.72, p:[-0.15, null, -3.5], ry:0.35, pose:'pointL'}, {u:1, p:[-0.15, null, -3.5], ry:0.35, pose:'pointL'}]);
         S.wall.set('decision', {title:TR ? 'Ön rapor · hasta 134' : 'Preliminary report · patient 134', color:'#1f5f8b', boxes:[TR ? 'ACDC kuralları' : 'ACDC rules', TR ? 'Evrişimli ağ' : 'Convolutional network'], foot:TR ? 'İki karar farklıysa: uzman değerlendirmesi' : 'If the two disagree: expert review'}, S.now);
         S.bubble('doc', u > 0.6 ? (TR ? 'Bu inceleme için nasıl bir rapor?' : 'Which report for this study?') : '');
         S.label(['doc', 'tech']);
@@ -5513,22 +5588,36 @@ IEEE Senior Member, ACM Professional Member</p>
     };
     S.key = (name, u, keys) => {
       const P = S.P[name];
-      // fill in the values that a key leaves out from the key before it
+      const defPose = m => m === 'sit' ? 'sit' : m === 'lie' ? 'lie' : m === 'lieL' ? 'lieL' : 'stand';
+      // fill in the values that a key leaves out from the key before it; a walk that ends at a key without a
+      // heading leaves the person facing the direction of the walk
       const K = []; let prev = null;
-      keys.forEach(k => { const m = k.m || (prev ? prev.m : 'stand'); const pose = k.pose || (k.m ? (m === 'sit' ? 'sit' : m === 'lie' ? 'lie' : m === 'lieL' ? 'lieL' : 'stand') : (prev ? prev.pose : 'stand'));
+      keys.forEach(k => {
+        const m = k.m || (prev ? prev.m : 'stand');
+        const pose = k.pose || (k.m ? defPose(m) : (prev ? prev.pose : 'stand'));
         const p = [k.p[0], (k.p[1] === null || k.p[1] === undefined) ? (m === 'stand' ? P.hipH : (prev ? prev.p[1] : P.hipH)) : k.p[1], k.p[2]];
-        const ry = k.ry !== undefined ? k.ry : (prev ? prev.ry : 0);
-        prev = {u:k.u, p, m, pose, ry, walk:k.walk, slow:k.slow}; K.push(prev); });
+        const walk = !!k.walk && !!prev && Math.hypot(p[0] - prev.p[0], p[2] - prev.p[2]) > 0.05;
+        const dir = walk ? Math.atan2(p[0] - prev.p[0], p[2] - prev.p[2]) : null;
+        const given = k.ry !== undefined;
+        const ry = given ? k.ry : (walk ? dir : (prev ? prev.ry : 0));
+        prev = {u:k.u, p, m, pose, ry, walk, dir, given, slow:k.slow}; K.push(prev);
+      });
       let i = 0; while(i < K.length - 2 && u > K[i + 1].u) i++;
       const a = K[i], b = K[Math.min(i + 1, K.length - 1)];
       const v = b.u > a.u ? clamp((u - a.u)/(b.u - a.u), 0, 1) : 1;
       const st = S.state[name];
       st.p = [lerp(a.p[0], b.p[0], v), lerp(a.p[1], b.p[1], v), lerp(a.p[2], b.p[2], v)];
-      let ryA = a.ry, ryB = b.ry;
-      const moving = b.walk && (Math.abs(b.p[0] - a.p[0]) + Math.abs(b.p[2] - a.p[2]) > 0.05);
-      if(moving){ const dir = Math.atan2(b.p[0] - a.p[0], b.p[2] - a.p[2]); ryA = dir; ryB = v > 0.85 ? lerp(dir, b.ry, (v - 0.85)/0.15) : dir; }
-      const qa = orient(a.m, ryA), qb = orient(b.m, moving ? ryB : b.ry);
-      st.q = qa.clone().slerp(qb, moving ? 1 : ease(v));
+      const moving = b.walk && b !== a;
+      st.walking = moving && v > 0 && v < 1;
+      if(moving){
+        // about 0.4 s to turn into the walk, and as long to turn to the heading given at its end
+        const span = Math.max(1e-6, b.u - a.u), turn = Math.min(0.06, span/2), tu = v*span;
+        let h = angLerp(a.ry, b.dir, ease(clamp(tu/turn, 0, 1)));
+        if(b.given) h = angLerp(h, b.ry, ease(clamp((tu - (span - turn))/turn, 0, 1)));
+        st.q = orient(b.m, h);
+      } else {
+        st.q = orient(a.m, a.ry).slerp(orient(b.m, b.ry), ease(v));
+      }
       st.m = v < 0.5 ? a.m : b.m;
       let pose = mixPose(poseOf(a.pose), poseOf(b.pose), ease(v));
       if(moving){
@@ -5551,7 +5640,7 @@ IEEE Senior Member, ACM Professional Member</p>
     S.label = names => { labelSet = names; };
     let bubbles = {};
     S.bubble = (name, text) => { bubbles[name] = text; };
-    D.build(S);
+    S.obs = []; OBS = S.obs; D.build(S); OBS = null;
 
     function applyAll(){
       Object.keys(S.P).forEach(name => {
@@ -5640,10 +5729,69 @@ IEEE Senior Member, ACM Professional Member</p>
       }
       if(now - lastDraw > 66){ lastDraw = now; screens().forEach(sc => sc.draw(S.now)); }
       controls.update();
-      renderer.render(scene, camera); labels.render(scene, camera);
+      renderer.render(scene, camera); labels.render(scene, camera); spread();
+    }
+    // name labels that would cover each other on the screen: the higher one moves up until both can be read
+    function spread(){
+      const els = Object.keys(S.lbl).map(n => S.lbl[n]).filter(o => o.visible).map(o => o.element);
+      if(els.length < 2) return;
+      els.forEach(e => { e.style.marginTop = '0px'; });
+      const r = els.map(e => ({e, b:e.getBoundingClientRect()})).sort((x, y) => y.b.top - x.b.top);
+      const placed = [];
+      r.forEach(x => {
+        let top = x.b.top, shift = 0;
+        for(let pass = 0; pass < 4; pass++){
+          const hit = placed.find(p => x.b.left < p.right + 2 && x.b.right > p.left - 2 && top < p.bottom + 1 && top + x.b.height > p.top - 1);
+          if(!hit) break;
+          shift += top + x.b.height - (hit.top - 2); top = hit.top - 2 - x.b.height;
+        }
+        if(shift > 0) x.e.style.marginTop = (-shift) + 'px';
+        placed.push({left:x.b.left, right:x.b.right, top, bottom:top + x.b.height});
+      });
     }
     screens().forEach(sc => sc.draw(0));
     requestAnimationFrame(frame);
+    host.storyCheck = (n) => {
+      const out = [], N = n || 200, fwd = new T3.Vector3();
+      const rectDist = (x, z, o) => {
+        const dx = x - o.x, dz = z - o.z, c = Math.cos(o.ry), s = Math.sin(o.ry);
+        const lx = dx*c - dz*s, lz = dx*s + dz*c;
+        return Math.hypot(Math.max(Math.abs(lx) - o.hw, 0), Math.max(Math.abs(lz) - o.hd, 0));
+      };
+      // the points of a person on the floor: standing, the hips; sitting, the hips and the knees
+      const pts = name => {
+        const st = S.state[name], P = S.P[name];
+        if(st.hidden || st.m === 'lie' || st.m === 'lieL') return [];
+        const q = [[st.p[0], st.p[2]]];
+        const f = clamp((P.hipH - st.p[1])/(P.hipH - 0.52), 0, 1);
+        if(f > 0.1){ fwd.set(0, 0, 1).applyQuaternion(st.q); q.push([st.p[0] + 0.42*P.scale*f*fwd.x, st.p[2] + 0.42*P.scale*f*fwd.z]); }
+        return q;
+      };
+      for(let k = 0; k < D.steps.length; k++){
+        for(let j = 0; j <= N; j++){
+          const u = j/N; setState(k, u);
+          const names = Object.keys(S.P);
+          names.forEach(nm => {
+            const st = S.state[nm];
+            if(st.hidden || st.m !== 'stand' || st.p[1] < S.P[nm].hipH - 0.05) return;
+            S.obs.forEach(o => {
+              const d = rectDist(st.p[0], st.p[2], o);
+              // a chair or a bed may be touched by the person who is about to sit on it
+              if(o.seat && (!st.walking || Math.hypot(st.p[0] - o.x, st.p[2] - o.z) < 0.45)) return;
+              if(d < 0.17) out.push({step:k + 1, u:+u.toFixed(3), who:nm, what:o.name, d:+d.toFixed(2)});
+            });
+          });
+          for(let a = 0; a < names.length; a++) for(let b = a + 1; b < names.length; b++){
+            let dmin = 9;
+            pts(names[a]).forEach(p => pts(names[b]).forEach(q => { dmin = Math.min(dmin, Math.hypot(p[0] - q[0], p[1] - q[1])); }));
+            if(dmin < 0.42) out.push({step:k + 1, u:+u.toFixed(3), who:names[a], what:names[b], d:+dmin.toFixed(2)});
+          }
+        }
+      }
+      setState(step, clamp(t/(DUR*0.92), 0, 1));
+      return out;
+    };
+    host.storyCam = c => { camFrom = null; camera.position.set(c[0], c[1], c[2]); controls.target.set(c[3], c[4], c[5]); controls.update(); };
     host.storyGo = (k, u) => { auto = false; playing = false; step = k; t = (u === undefined ? 1 : u)*DUR*0.92; camFrom = null; const c = camTarget(k); camera.position.copy(c.p); controls.target.copy(c.t); caption(); };
   }
   if(!T3){ hosts.forEach(h => { const d = JSON.parse(h.querySelector('script.story-data').textContent); h.querySelector('.view').innerHTML = '<ol class="small" style="padding:1rem 1.5rem">' + d.steps.map(s => '<li>' + s.text + '</li>').join('') + '</ol>'; }); return; }

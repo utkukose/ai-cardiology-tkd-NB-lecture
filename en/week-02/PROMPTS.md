@@ -11,7 +11,7 @@ The prompts contain no patient data, and no patient data may be added to them. R
 
 1. [Working with a prompt](#working-with-a-prompt)
 2. [Stop 1: The Cleveland data ready for a model](#stop-1-the-cleveland-data-ready-for-a-model)
-3. [Stop 2: The CAD model of the risk outpatient clinic](#stop-2-the-cad-model-of-the-risk-outpatient-clinic)
+3. [Stop 2: The CAD model of the registry](#stop-2-the-cad-model-of-the-registry)
 4. [Stop 3: Measuring the CAD model](#stop-3-measuring-the-cad-model)
 5. [Stop 4: A decision tree and a random forest](#stop-4-a-decision-tree-and-a-random-forest)
 6. [Stop 5: Mini project: The CAD model of the Cleveland data](#stop-5-mini-project-the-cad-model-of-the-cleveland-data)
@@ -62,11 +62,11 @@ and the two rules.
 
 **Expected result.** line_slope is -0.964 bpm per year, line_r2 is 0.164 and pipeline_r2 is 0.314.
 
-## Stop 2: The CAD model of the risk outpatient clinic
+## Stop 2: The CAD model of the registry
 
 [Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-02/NB02_machine_learning_fundamentals.ipynb#scrollTo=stop-2-prompt) · [Topic 2 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-02/lecture.html#topic-2)
 
-### Prompt 2.1: The model of CAD of the risk outpatient clinic
+### Prompt 2.1: The model of CAD of the registry
 
 ```text
 Write an application in Python that runs in a single code cell.

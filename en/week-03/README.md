@@ -48,6 +48,17 @@ Each topic is read on the lecture page. Then the part of the interactive lab tha
 | | **Total without the weekly project** | | | **6 hours 15 minutes** |
 | 9 | [Weekly project](#weekly-project-the-imaging-laboratory) | | [Project in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-03/NB03_deep_learning_and_cnns.ipynb#scrollTo=project) · [Project prompt](PROMPTS.md#weekly-project-the-imaging-laboratory) | about 3 hours |
 
+## Data sets of the week
+
+The week uses two data sets, ACDC and EchoNet-Dynamic, and two tables prepared from ACDC in the Python notebook. The lecture page presents each of them, with tables that show its contents, in a data box at the place where it is first used; the names in the first column lead to these boxes. The files of ACDC and EchoNet-Dynamic are not kept in the repository.
+
+| Data set | Type and size | Where it is used | Files | License |
+|---|---|---|---|---|
+| [ACDC (Automated Cardiac Diagnosis Challenge)](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-03/lecture.html#data-acdc) | Real patients; cine MR of 90 patients in three groups | Topics 1 to 4 (Stops 1 to 4) and the weekly project | [data/acdc/acdc_files.csv](../../data/acdc/acdc_files.csv) | CC BY-NC-SA 4.0 |
+| [The measurement table of the 90 patients](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-03/lecture.html#data-measurements) | Computed from the contours of ACDC; 90 patients, 9 columns | Topic 2 (Stop 2) and the weekly project | Computed in the Python notebook | CC BY-NC-SA 4.0 |
+| [The data set of the network (slices of 90 patients)](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-03/lecture.html#data-slices) | Prepared from the images of ACDC; 270 slices of 2 × 64 × 64 | Topic 4 (Stop 4) and the weekly project | Prepared in the Python notebook | CC BY-NC-SA 4.0 |
+| [EchoNet-Dynamic](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-03/lecture.html#data-echonet) | Real patients; 10,030 echocardiography videos | Topic 7, the optional mini project (Stop 5) | [Personal copy from Stanford AIMI](https://aimi.stanford.edu/datasets/echonet-dynamic-cardiac-ultrasound) | Stanford AIMI research use agreement |
+
 <table>
 <tr><td width="50%"><img src="screenshots/lab_part_b_convolution.png" alt="Interactive lab, Part B: A 3 × 3 filter slides over a short-axis slice of ACDC. The table shows the products at one position, and the feature map grows on the right." width="100%"></td><td width="50%"><img src="screenshots/notebook_learning_curves.png" alt="Python notebook, Stop 4, Ready application: The figure shows the learning curves and the test accuracies of the network of the course in four ways of training." width="100%"></td></tr>
 <tr><td>Interactive lab, Part B: A 3 × 3 filter slides over a short-axis slice of ACDC. The table shows the products at one position, and the feature map grows on the right.</td><td>Python notebook, Stop 4, Ready application: The figure shows the learning curves and the test accuracies of the network of the course in four ways of training.</td></tr>
@@ -59,7 +70,7 @@ Each topic is read on the lecture page. Then the part of the interactive lab tha
 
 At stage 3 of the virtual clinic, the imaging laboratory opens, and every cine MR examination that reaches it needs a preliminary report. The project builds this laboratory as one application that brings together two approaches of the week: the measurements of the expert contours with the rules of ACDC, and the convolutional network that reads the images. For each of the 30 test patients, the application puts the measurements, the decision of the rules and the decision of the network side by side. When the two decisions differ, its report sends the examination to an expert. The screen of the laboratory is a small interface in the Python notebook: A patient is chosen from a list, and the screen shows the slices, the probabilities of the network and the report.
 
-**The case of the week.** Patient 134 of the ACDC test set is 185 cm tall, weighs 104 kg and belongs to the group HCM. What does the laboratory report for this patient, and why?
+> **The case of the week.** Patient 134 of the ACDC test set is 185 cm tall, weighs 104 kg and belongs to the group HCM. What does the laboratory report for this patient, and why?
 
 <p align="center"><img src="figures/w03_story.png" alt="The case of the week in the imaging laboratory" width="100%"></p>
 

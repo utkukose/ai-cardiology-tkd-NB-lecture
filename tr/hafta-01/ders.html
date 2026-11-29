@@ -5156,8 +5156,8 @@ IEEE Kıdemli Üyesi, ACM Profesyonel Üyesi</p>
       room(S.scene, {w:9, d:7, door:2.7, sign:S.sign, signX:0.3, stripe:0xf1c27d, windowZ:1.1, wall:0xf6f4f0, clock:[-2.2, 2.45], poster:{z:-2.45, kind:'heart'}});
       S.desk = desk(S.scene, -2.55, -1.75, Math.PI/2);
       S.deskScreen = monitor(S.scene, -2.65, 0.765, -2.2, -Math.PI/2 + 0.5, 0.5, 0.32);
-      chair(S.scene, -3.25, -1.75, Math.PI/2, 0x37474f);
-      chair(S.scene, -1.75, -2.1, -Math.PI/2, 0x6d4c41); chair(S.scene, -1.75, -1.35, -Math.PI/2, 0x6d4c41);
+      S.docChair = chair(S.scene, -3.25, -1.75, Math.PI/2, 0x37474f);
+      chair(S.scene, -1.5, -2.1, -Math.PI/2, 0x6d4c41); chair(S.scene, -1.5, -1.35, -Math.PI/2, 0x6d4c41);
       S.wall = wallScreen(S.scene, 0.65, 1.8, -3.46, 0, 2.6, 1.45);
       plant(S.scene, -4.0, -3.0); plant(S.scene, 3.9, 0.8); shelf(S.scene, -4.25, -0.4);
       S.addPerson('patient', person({female:true, skin:1, hair:0xd6d6d6, hairStyle:'bun', top:0x8d6e63, bottom:0x4e5b6a, skirt:true, scale:0.9}));
@@ -5167,9 +5167,9 @@ IEEE Kıdemli Üyesi, ACM Profesyonel Üyesi</p>
       S.cane = new T3.Mesh(new T3.CylinderGeometry(0.014, 0.014, 0.86, 8), mat(0x5d4037)); S.cane.castShadow = true; S.scene.add(S.cane);
     },
     init(S){
-      S.put('patient', {p:[2.7, null, -3.1], m:'stand', ry:Math.PI, pose:'cane'});
-      S.put('rel', {p:[3.05, null, -3.3], m:'stand', ry:Math.PI, pose:'stand'});
-      S.put('nurse', {p:[2.2, null, -0.6], m:'stand', ry:-2.4, pose:'stand'});
+      S.put('patient', {p:[2.55, null, -3.05], m:'stand', ry:-0.12, pose:'cane'});
+      S.put('rel', {p:[2.05, null, -3.15], m:'stand', ry:0, pose:'stand'});
+      S.put('nurse', {p:[1.1, null, -2.5], m:'stand', ry:1.95, pose:'stand'});
       S.put('doc', {p:[-3.25, 0.52, -1.75], m:'sit', ry:Math.PI/2, pose:'type'});
       S.deskScreen.set('code', {title:'Python Notebook', rows:['# ' + (TR ? 'kalp yetersizliği birimi' : 'heart failure unit'), 'hf = registry[registry.hf == 1]']}, 0);
       S.wall.set('logo', {text:TR ? 'Sanal kardiyoloji kliniği' : 'Virtual cardiology clinic'}, 0);
@@ -5180,18 +5180,24 @@ IEEE Kıdemli Üyesi, ACM Profesyonel Üyesi</p>
       const sitting = S.state.patient.m !== 'stand';
       S.cane.position.set(h.x, sitting ? 0.43 : h.y - 0.43, h.z + (sitting ? 0.12 : 0));
       S.cane.rotation.set(sitting ? 0.22 : 0, 0, 0);
+      swivel(S, 'doc', S.docChair, Math.PI/2);
     },
     steps: [
       {cam:[3.5, 3.1, 5.5, 0.2, 0.9, -1.6], run(S, u){
-        S.key('patient', u, [{u:0, p:[2.7, null, -3.1], ry:Math.PI, pose:'cane', walk:true}, {u:0.25, p:[2.5, null, -2.3], pose:'cane', walk:true, slow:true}, {u:1, p:[1.0, null, -0.6], ry:-1.9, pose:'cane', walk:true, slow:true}]);
-        S.key('rel', u, [{u:0, p:[3.05, null, -3.3], ry:Math.PI, walk:true}, {u:0.3, p:[2.95, null, -2.4], walk:true}, {u:1, p:[1.55, null, -0.2], ry:-2.0, walk:true}]);
-        S.key('nurse', u, [{u:0, p:[2.2, null, -0.6], ry:-2.4}, {u:0.35, p:[2.2, null, -0.6], ry:-2.6, pose:'greet'}, {u:0.6, p:[2.2, null, -0.6], ry:-2.6, pose:'stand'}, {u:1, p:[-0.6, null, -0.3], walk:true, ry:-1.6}]);
+        // the patient and her daughter come in through the door, and the nurse greets them and shows them the desk of the doctor
+        S.key('patient', u, [{u:0, p:[2.55, null, -3.05], ry:-0.12, pose:'cane'}, {u:0.25, p:[2.45, null, -2.25], pose:'cane', walk:true, slow:true}, {u:1, p:[1.0, null, -0.6], ry:-1.9, pose:'cane', walk:true, slow:true}]);
+        S.key('rel', u, [{u:0, p:[2.05, null, -3.15], ry:0}, {u:0.25, p:[2.04, null, -2.61], walk:true}, {u:1, p:[0.59, null, -0.96], ry:-1.9, walk:true}]);
+        S.key('nurse', u, [{u:0, p:[1.1, null, -2.5], ry:1.95}, {u:0.3, p:[1.1, null, -2.5], ry:1.95, pose:'greet'}, {u:0.38, p:[1.1, null, -2.5], ry:0.25, pose:'pointR'}, {u:0.55, p:[1.1, null, -2.5], ry:0.25, pose:'pointR'},
+                           {u:0.65, p:[1.1, null, -2.5], ry:0.9, pose:'stand'}, {u:1, p:[1.1, null, -2.5], ry:1.2, pose:'stand'}]);
         S.label(['patient', 'rel', 'nurse']);
       }},
       {cam:[1.7, 2.35, 2.5, -1.0, 1.3, -2.5], run(S, u){
-        S.key('patient', u, [{u:0, p:[1.0, null, -0.6], ry:-1.9, pose:'cane'}, {u:0.35, p:[-1.75, 0.5, -2.1], m:'sit', pose:'sit', ry:-Math.PI/2, walk:true}, {u:1, p:[-1.75, 0.5, -2.1], m:'sit', pose:'sit', ry:-Math.PI/2}]);
-        S.key('rel', u, [{u:0, p:[1.55, null, -0.2], ry:-2.0}, {u:0.4, p:[-1.75, 0.52, -1.35], m:'sit', pose:'sit', ry:-Math.PI/2, walk:true}, {u:1, p:[-1.75, 0.52, -1.35], m:'sit', pose:'sit', ry:-Math.PI/2}]);
-        S.key('nurse', u, [{u:0, p:[-0.6, null, -0.3], ry:-1.6}, {u:0.5, p:[3.7, null, -1.4], walk:true}, {u:1, p:[3.7, null, -1.4], ry:-1.9}]);
+        // the patient takes the near chair and her daughter goes round to the far one; both sit facing the doctor, and the nurse goes back to her place
+        S.key('patient', u, [{u:0, p:[1.0, null, -0.6], ry:-1.9, pose:'cane'}, {u:0.35, p:[-1.92, null, -0.75], pose:'cane', walk:true, slow:true}, {u:0.45, p:[-1.92, null, -1.35], pose:'cane', walk:true, slow:true, ry:-Math.PI/2},
+                             {u:0.57, p:[-1.5, 0.5, -1.35], m:'sit', pose:'sit', ry:-Math.PI/2}, {u:1, p:[-1.5, 0.5, -1.35], m:'sit', pose:'sit', ry:-Math.PI/2}]);
+        S.key('rel', u, [{u:0, p:[0.59, null, -0.96], ry:-1.9}, {u:0.25, p:[-0.9, null, -2.7], walk:true}, {u:0.35, p:[-1.92, null, -2.72], walk:true}, {u:0.43, p:[-1.92, null, -2.1], walk:true, ry:-Math.PI/2},
+                         {u:0.53, p:[-1.5, 0.52, -2.1], m:'sit', pose:'sit', ry:-Math.PI/2}, {u:1, p:[-1.5, 0.52, -2.1], m:'sit', pose:'sit', ry:-Math.PI/2}]);
+        S.key('nurse', u, [{u:0, p:[1.1, null, -2.5], ry:1.2}, {u:0.25, p:[1.1, null, -2.5], ry:-1.2}, {u:0.45, p:[1.1, null, -2.5], ry:-1.2}, {u:0.72, p:[3.7, null, -1.4], walk:true}, {u:1, p:[3.7, null, -1.4], ry:-1.9}]);
         S.key('doc', u, [{u:0, p:[-3.25, 0.52, -1.75], m:'sit', ry:Math.PI/2, pose:'type'}, {u:0.45, p:[-3.25, 0.52, -1.75], m:'sit', ry:Math.PI/2, pose:'hands'}, {u:1, p:[-3.25, 0.52, -1.75], m:'sit', ry:Math.PI/2, pose:'hands'}]);
         const rows = [['LVEF', TR ? 'yüzde 60' : '60 percent'], [TR ? 'Sol atriyum hacim indeksi' : 'Left atrial volume index', '45 mL/m²'], ["E/e'", '19'], ['eGFR', TR ? '52 mL/dk/1,73 m²' : '52 mL/min/1.73 m²'], ['NT-proBNP', TR ? '3.515 pg/mL' : '3,515 pg/mL', '#b3261e']];
         S.wall.set('values', {title:TR ? 'VC-0303 · 79 yaşında kadın · HFpEF' : 'VC-0303 · 79-year-old woman · HFpEF', color:'#8d5a1b', rows}, S.now);
@@ -5199,13 +5205,16 @@ IEEE Kıdemli Üyesi, ACM Profesyonel Üyesi</p>
         S.label(['patient', 'rel', 'doc']);
       }},
       {cam:[1.95, 1.9, 1.35, 0.4, 1.55, -3.2], run(S, u){
-        S.key('doc', u, [{u:0, p:[-3.25, 0.52, -1.75], m:'sit', ry:Math.PI/2, pose:'hands'}, {u:0.2, p:[-3.0, null, -1.15], m:'stand', pose:'stand', ry:0.6}, {u:0.35, p:[-2.6, null, -0.85], walk:true}, {u:0.6, p:[-0.95, null, -2.75], walk:true}, {u:0.72, p:[-0.95, null, -2.75], ry:0.35, pose:'pointL'}, {u:1, p:[-0.95, null, -2.75], ry:0.35, pose:'pointL'}]);
+        // the doctor turns on her chair, stands up and walks round the far end of the desk to the wall screen
+        S.key('doc', u, [{u:0, p:[-3.25, 0.52, -1.75], m:'sit', ry:Math.PI/2, pose:'hands'}, {u:0.1, p:[-3.25, 0.52, -1.75], m:'sit', ry:Math.PI, pose:'sit'}, {u:0.2, p:[-3.25, null, -2.22], m:'stand', pose:'stand', ry:Math.PI},
+                         {u:0.28, p:[-3.05, null, -2.95], walk:true}, {u:0.5, p:[-1.25, null, -2.95], walk:true}, {u:0.58, p:[-0.95, null, -2.75], walk:true, ry:0.35},
+                         {u:0.66, p:[-0.95, null, -2.75], ry:0.35, pose:'pointL'}, {u:1, p:[-0.95, null, -2.75], ry:0.35, pose:'pointL'}]);
         S.wall.set('km', {title:TR ? 'Kayıttaki HFpEF hastaları' : 'Patients with HFpEF in the registry', color:'#8d5a1b', xlab:TR ? 'izlem süresi (ay)' : 'follow-up (months)',
           curves:[{s24:0.788, c:'#2e7d32', lab:TR ? 'HFpEF: 0,788' : 'HFpEF: 0.788', dy:-6}]}, S.now);
         S.label(['doc', 'patient', 'rel']);
       }},
       {cam:[2.6, 2.3, 2.6, 0.2, 1.5, -2.8], run(S, u){
-        S.key('doc', u, [{u:0, p:[-0.95, null, -2.75], ry:0.35, pose:'pointL'}, {u:0.45, p:[-0.95, null, -2.75], ry:-0.6, pose:'hands'}, {u:1, p:[-0.95, null, -2.75], ry:-0.75, pose:'hands'}]);
+        S.key('doc', u, [{u:0, p:[-0.95, null, -2.75], ry:0.35, pose:'pointL'}, {u:0.45, p:[-0.95, null, -2.75], ry:-0.35, pose:'hands'}, {u:1, p:[-0.95, null, -2.75], ry:-0.45, pose:'hands'}]);
         S.wall.set('clusters', {title:TR ? '407 hasta · dokuz değişken · k-means' : '407 patients · nine variables · k-means', color:'#8d5a1b', mark:'VC-0303'}, S.now);
         S.bubble('doc', u > 0.35 ? (TR ? 'Bu prognoz VC-0303\'e uyuyor mu?' : 'Does this prognosis fit VC-0303?') : '');
         S.label(['doc', 'patient', 'rel']);
@@ -5230,7 +5239,7 @@ IEEE Kıdemli Üyesi, ACM Profesyonel Üyesi</p>
       S.desk = desk(S.scene, 2.6, -3.1, 0);
       S.ws = monitor(S.scene, 2.25, 0.765, -3.32, 0.12, 0.62, 0.38);
       S.ws2 = monitor(S.scene, 2.95, 0.765, -3.32, -0.12, 0.62, 0.38);
-      chair(S.scene, 2.25, -2.45, Math.PI, 0x37474f); chair(S.scene, 3.25, -2.45, Math.PI, 0x37474f);
+      S.docChair = chair(S.scene, 2.25, -2.45, Math.PI, 0x37474f); S.techChair = chair(S.scene, 3.25, -2.45, Math.PI, 0x37474f);
       S.wall = wallScreen(S.scene, 1.35, 1.8, -3.96, 0, 2.2, 1.25);
       plant(S.scene, 4.4, -3.6);
       S.addPerson('patient', person({skin:1, hair:0x3d2b1f, top:0x6b8f71, bottom:0x34495e, scale:1.07, wide:1.18}));
@@ -5245,6 +5254,10 @@ IEEE Kıdemli Üyesi, ACM Profesyonel Üyesi</p>
       S.ws.set('blank', {}, 0); S.ws2.set('blank', {}, 0);
       S.wall.set('logo', {text:TR ? 'Sanal kardiyoloji kliniği' : 'Virtual cardiology clinic'}, 0);
     },
+    after(S){
+      // the two chairs of the control desk turn with the person who sits on them
+      swivel(S, 'doc', S.docChair, Math.PI); swivel(S, 'tech', S.techChair, Math.PI);
+    },
     steps: [
       {cam:[3.3, 3.2, 4.6, -1.3, 0.9, -1.5], run(S, u){
         S.tableZ(-0.75);
@@ -5257,14 +5270,16 @@ IEEE Kıdemli Üyesi, ACM Profesyonel Üyesi</p>
         const z = lerp(-0.75, -2.25, ease(clamp(u/0.6, 0, 1)));
         S.tableZ(z);
         S.key('patient', u, [{u:0, p:[-2.6, 0.9, 0.0], m:'lie', pose:'lie', ry:0}, {u:0.6, p:[-2.6, 0.9, -1.5], m:'lie', pose:'lie', ry:0}, {u:1, p:[-2.6, 0.9, -1.5], m:'lie', pose:'lie', ry:0}]);
-        S.key('tech', u, [{u:0, p:[-1.95, null, -0.6], ry:-1.6, pose:'reach'}, {u:0.25, p:[-1.6, null, -0.2], ry:1.2, pose:'stand', walk:true}, {u:0.75, p:[3.25, 0.52, -2.45], m:'sit', pose:'type', ry:Math.PI, walk:true}, {u:1, p:[3.25, 0.52, -2.45], m:'sit', pose:'type', ry:Math.PI}]);
+        // the technician walks to the control desk, turns her chair towards her, sits and turns back to the screens
+        S.key('tech', u, [{u:0, p:[-1.95, null, -0.6], ry:-1.6, pose:'reach'}, {u:0.2, p:[-1.6, null, -0.2], ry:1.2, pose:'stand', walk:true}, {u:0.55, p:[2.0, null, -1.4], walk:true}, {u:0.66, p:[3.25, null, -1.95], walk:true},
+                          {u:0.72, p:[3.25, null, -1.95], ry:0, pose:'stand'}, {u:0.8, p:[3.25, 0.52, -2.45], m:'sit', pose:'sit', ry:0}, {u:0.9, p:[3.25, 0.52, -2.45], m:'sit', pose:'sit', ry:Math.PI}, {u:1, p:[3.25, 0.52, -2.45], m:'sit', pose:'type', ry:Math.PI}]);
         if(u > 0.55){ S.ws.set('mri', {title:TR ? 'Kısa eksen · tabandan apekse' : 'Short axis · base to apex', n:9, thick:true}, S.now); S.wall.set('mri', {title:TR ? 'Sine MR · 134 numaralı hasta' : 'Cine MRI · patient 134', n:9, thick:true}, S.now); }
         S.label(['patient', 'tech']);
       }},
       {cam:[2.75, 2.45, -1.2, 2.6, 1.0, -3.35], run(S, u){
         S.tableZ(-2.25);
         S.put('patient', {p:[-2.6, 0.9, -1.5], m:'lie', ry:0, pose:'lie'});
-        S.put('tech', {p:[3.25, 0.52, -2.45], m:'sit', pose:'hands', ry:Math.PI - 0.5});
+        S.put('tech', {p:[3.25, 0.52, -2.45], m:'sit', pose:'hands', ry:Math.PI + 0.45});
         S.key('doc', u, [{u:0, p:[2.25, 0.52, -2.45], m:'sit', pose:'type', ry:Math.PI}, {u:1, p:[2.25, 0.52, -2.45], m:'sit', pose:'type', ry:Math.PI}]);
         const rows = [TR ? 'EDV 111,1 mL · 48,1 mL/m²' : 'EDV 111.1 mL · 48.1 mL/m²', TR ? 'EF yüzde 62,2' : 'EF 62.2 percent', TR ? 'En kalın duvar 16,4 mm' : 'Thickest wall 16.4 mm'];
         S.ws.set('mri', {title:TR ? 'Uzman konturları' : 'Expert contours', n:3, thick:true, contour:true, rows:u > 0.3 ? rows : null}, S.now);
@@ -5275,8 +5290,10 @@ IEEE Kıdemli Üyesi, ACM Profesyonel Üyesi</p>
       {cam:[2.6, 2.3, 1.2, 0.7, 1.6, -3.6], run(S, u){
         S.tableZ(-2.25);
         S.put('patient', {p:[-2.6, 0.9, -1.5], m:'lie', ry:0, pose:'lie'});
-        S.put('tech', {p:[3.25, 0.52, -2.45], m:'sit', pose:'hands', ry:Math.PI - 0.5});
-        S.key('doc', u, [{u:0, p:[2.25, 0.52, -2.45], m:'sit', pose:'type', ry:Math.PI}, {u:0.18, p:[2.0, null, -2.05], m:'stand', pose:'stand', ry:-2.0}, {u:0.3, p:[1.2, null, -1.9], walk:true}, {u:0.6, p:[-0.15, null, -3.5], walk:true}, {u:0.72, p:[-0.15, null, -3.5], ry:0.35, pose:'pointL'}, {u:1, p:[-0.15, null, -3.5], ry:0.35, pose:'pointL'}]);
+        S.put('tech', {p:[3.25, 0.52, -2.45], m:'sit', pose:'hands', ry:Math.PI + 0.45});
+        // the cardiologist turns his chair towards the room, stands up and walks to the wall screen
+        S.key('doc', u, [{u:0, p:[2.25, 0.52, -2.45], m:'sit', pose:'type', ry:Math.PI}, {u:0.1, p:[2.25, 0.52, -2.45], m:'sit', pose:'sit', ry:0}, {u:0.2, p:[2.25, null, -1.98], m:'stand', pose:'stand', ry:0},
+                         {u:0.32, p:[1.2, null, -1.9], walk:true}, {u:0.6, p:[-0.15, null, -3.5], walk:true}, {u:0.72, p:[-0.15, null, -3.5], ry:0.35, pose:'pointL'}, {u:1, p:[-0.15, null, -3.5], ry:0.35, pose:'pointL'}]);
         S.wall.set('decision', {title:TR ? 'Ön rapor · hasta 134' : 'Preliminary report · patient 134', color:'#1f5f8b', boxes:[TR ? 'ACDC kuralları' : 'ACDC rules', TR ? 'Evrişimli ağ' : 'Convolutional network'], foot:TR ? 'İki karar farklıysa: uzman değerlendirmesi' : 'If the two disagree: expert review'}, S.now);
         S.bubble('doc', u > 0.6 ? (TR ? 'Bu inceleme için nasıl bir rapor?' : 'Which report for this study?') : '');
         S.label(['doc', 'tech']);
@@ -5290,11 +5307,11 @@ IEEE Kıdemli Üyesi, ACM Profesyonel Üyesi</p>
       room(S.scene, {w:9, d:7, door:3.1, sign:S.sign, signX:1.4, stripe:0x9ad1c6, windowZ:1.0, wall:0xe9eef0, floor:'#d5dadd', clock:[3.1, 2.55], poster:{z:-0.6, kind:'heart'}});
       S.bed = bed(S.scene, 0.0, -1.8, Math.PI, 0xdde9ee);
       const c = cart(S.scene, 1.35, -1.15, -0.75, 0.56, 0.38); S.echo = c.S;
-      chair(S.scene, -0.15, -0.95, Math.PI - 0.35, 0x37474f);
+      S.examChair = chair(S.scene, -0.15, -0.95, Math.PI - 0.35, 0x37474f);
       S.desk = desk(S.scene, -2.6, -3.1, 0);
       S.ws = monitor(S.scene, -2.95, 0.765, -3.32, 0.12, 0.62, 0.38);
       S.ws2 = monitor(S.scene, -2.25, 0.765, -3.32, -0.12, 0.62, 0.38);
-      chair(S.scene, -2.6, -2.45, Math.PI, 0x37474f);
+      S.docChair = chair(S.scene, -2.6, -2.45, Math.PI, 0x37474f);
       S.wall = wallScreen(S.scene, 0.75, 1.8, -3.46, 0, 2.2, 1.25);
       plant(S.scene, 3.9, 0.2); sink(S.scene, 2.1, -3.25);
       S.addPerson('patient', person({female:true, skin:0, hair:0x6d4c41, hairStyle:'long', top:0xb5838d, bottom:0x2f3e46}));
@@ -5303,7 +5320,7 @@ IEEE Kıdemli Üyesi, ACM Profesyonel Üyesi</p>
       S.probe = cap(0.025, 0.08, 0x30363a); S.scene.add(S.probe); S.probeCable = cable(S.scene, 0x222222);
     },
     init(S){
-      S.put('patient', {p:[3.1, null, -3.2], m:'stand', ry:Math.PI, pose:'stand'});
+      S.put('patient', {p:[3.1, null, -3.2], m:'stand', ry:-0.36, pose:'stand'});
       S.put('doc', {p:[-2.6, 0.52, -2.45], m:'sit', ry:Math.PI, pose:'type'});
       S.put('nurse', {p:[2.4, null, -0.3], m:'stand', ry:-2.3, pose:'stand'});
       S.echo.set('blank', {}, 0); S.ws.set('blank', {}, 0); S.ws2.set('blank', {}, 0); S.probeHeld = false;
@@ -5314,13 +5331,19 @@ IEEE Kıdemli Üyesi, ACM Profesyonel Üyesi</p>
       if(!S.probeHeld) h.set(1.18, 0.98, -1.02);
       S.probe.position.copy(h); S.probe.rotation.set(0.2, 0, S.probeHeld ? 0.6 : 0);
       S.probeCable.setEnds(h, new T3.Vector3(1.2, 0.92, -1.05), 0.22);
+      // the stool of the examination and the chair of the desk turn with the cardiologist
+      swivel(S, 'doc', S.examChair, Math.PI - 0.35); swivel(S, 'doc', S.docChair, Math.PI);
     },
     steps: [
       {cam:[3.4, 3.0, 4.6, 0.0, 0.9, -1.6], run(S, u){
-        S.key('patient', u, [{u:0, p:[3.1, null, -3.2], ry:Math.PI, walk:true}, {u:0.18, p:[2.8, null, -2.4], walk:true}, {u:0.32, p:[2.2, null, -0.6], walk:true}, {u:0.45, p:[0.35, null, -0.75], walk:true}, {u:0.53, p:[0.0, 0.84, -1.4], m:'sit', pose:'sit', ry:0},
-                                {u:0.66, p:[0.1, 0.93, -1.8], m:'lieL', pose:'lieL', ry:Math.PI/2}, {u:1, p:[0.1, 0.93, -1.8], m:'lieL', pose:'lieL', ry:Math.PI/2}]);
-        S.key('nurse', u, [{u:0, p:[2.4, null, -0.3], ry:-2.3}, {u:0.35, p:[2.4, null, -0.3], ry:-2.3, pose:'greet'}, {u:0.55, p:[2.4, null, -0.3], pose:'stand'}, {u:0.75, p:[2.3, null, -2.85], walk:true}, {u:1, p:[2.3, null, -2.85], ry:-0.4, pose:'hands'}]);
-        S.key('doc', u, [{u:0, p:[-2.6, 0.52, -2.45], m:'sit', ry:Math.PI, pose:'type'}, {u:0.45, p:[-2.35, null, -2.05], m:'stand', ry:0.5, pose:'stand'}, {u:0.58, p:[-1.3, null, -0.7], walk:true}, {u:0.7, p:[-0.15, null, -0.45], walk:true}, {u:0.82, p:[-0.15, 0.52, -0.95], m:'sit', ry:Math.PI - 0.35, pose:'sit'}, {u:1, p:[-0.15, 0.52, -0.95], m:'sit', ry:Math.PI - 0.35, pose:'probe'}]);
+        // the patient comes in, passes the nurse and the echo cart, sits on the edge of the bed and lies on her left side
+        S.key('patient', u, [{u:0, p:[3.1, null, -3.2], ry:-0.36}, {u:0.18, p:[2.8, null, -2.4], walk:true}, {u:0.32, p:[1.95, null, -0.65], walk:true}, {u:0.38, p:[1.2, null, -0.4], walk:true}, {u:0.45, p:[0.4, null, -0.95], walk:true, ry:0},
+                             {u:0.53, p:[0.4, 0.84, -1.4], m:'sit', pose:'sit', ry:0}, {u:0.66, p:[0.1, 0.93, -1.8], m:'lieL', pose:'lieL', ry:Math.PI/2}, {u:1, p:[0.1, 0.93, -1.8], m:'lieL', pose:'lieL', ry:Math.PI/2}]);
+        S.key('nurse', u, [{u:0, p:[2.4, null, -0.3], ry:-2.3}, {u:0.35, p:[2.4, null, -0.3], ry:-2.3, pose:'greet'}, {u:0.55, p:[2.4, null, -0.3], pose:'stand'}, {u:0.75, p:[2.3, null, -2.78], walk:true}, {u:1, p:[2.3, null, -2.78], ry:-0.4, pose:'hands'}]);
+        // the cardiologist turns her chair, stands up, sits down on the stool with her back to the bed and turns it to the patient
+        S.key('doc', u, [{u:0, p:[-2.6, 0.52, -2.45], m:'sit', ry:Math.PI, pose:'type'}, {u:0.36, p:[-2.6, 0.52, -2.45], m:'sit', ry:Math.PI, pose:'type'}, {u:0.42, p:[-2.6, 0.52, -2.45], m:'sit', ry:1.33, pose:'sit'},
+                         {u:0.48, p:[-2.19, null, -2.35], m:'stand', ry:1.33, pose:'stand'}, {u:0.58, p:[-1.3, null, -0.55], walk:true}, {u:0.68, p:[-0.15, null, -0.45], walk:true}, {u:0.72, p:[-0.15, null, -0.45], ry:0, pose:'stand'},
+                         {u:0.8, p:[-0.15, 0.52, -0.95], m:'sit', ry:0, pose:'sit'}, {u:0.9, p:[-0.15, 0.52, -0.95], m:'sit', ry:Math.PI - 0.35, pose:'sit'}, {u:1, p:[-0.15, 0.52, -0.95], m:'sit', ry:Math.PI - 0.35, pose:'probe'}]);
         if(u > 0.9) S.echo.set('echo', {title:TR ? 'Apikal dört boşluk' : 'Apical four-chamber'}, S.now);
         S.probeHeld = u > 0.85;
         S.label(u < 0.5 ? ['patient', 'nurse'] : ['patient', 'doc']);
@@ -5328,7 +5351,7 @@ IEEE Kıdemli Üyesi, ACM Profesyonel Üyesi</p>
       {cam:[0.9, 1.75, 0.6, 0.2, 1.05, -1.7], run(S, u){
         S.put('patient', {p:[0.1, 0.93, -1.8], m:'lieL', ry:Math.PI/2, pose:'lieL'});
         S.put('doc', {p:[-0.15, 0.52, -0.95], m:'sit', ry:Math.PI - 0.35, pose:'probe'});
-        S.key('nurse', u, [{u:0, p:[2.3, null, -2.85], ry:-0.4, pose:'hands'}, {u:0.15, p:[2.3, null, -2.85], ry:-0.4, pose:'stand'}, {u:0.5, p:[3.9, null, -1.5], walk:true}, {u:1, p:[3.9, null, -1.5], ry:-2.2, pose:'stand'}]);
+        S.key('nurse', u, [{u:0, p:[2.3, null, -2.78], ry:-0.4, pose:'hands'}, {u:0.15, p:[2.3, null, -2.78], ry:-0.4, pose:'stand'}, {u:0.5, p:[3.9, null, -1.5], walk:true}, {u:1, p:[3.9, null, -1.5], ry:-2.2, pose:'stand'}]);
         S.probeHeld = true;
         const rows = [[TR ? 'Uzman: EDV 157,4 mL · ESV 91,1 mL' : 'Expert: EDV 157.4 mL · ESV 91.1 mL', '#a5d6a7'], [TR ? 'EF yüzde 42,1' : 'EF 42.1 percent', '#a5d6a7']];
         S.echo.set('echo', {title:TR ? 'Uzmanın sınırları · disk yöntemi' : 'Expert borders · method of discs', expert:true, discs:u > 0.3, rows:u > 0.5 ? rows : null}, S.now);
@@ -5341,7 +5364,10 @@ IEEE Kıdemli Üyesi, ACM Profesyonel Üyesi</p>
         S.hide('patient', u > 0.62);
         S.put('nurse', {p:[3.9, null, -1.5], m:'stand', ry:-2.2, pose:'stand'});
         S.probeHeld = u < 0.1;
-        S.key('doc', u, [{u:0, p:[-0.15, 0.52, -0.95], m:'sit', ry:Math.PI - 0.35, pose:'probe'}, {u:0.12, p:[-0.5, null, -0.6], m:'stand', ry:-1.2, pose:'stand'}, {u:0.32, p:[-1.75, null, -1.6], walk:true}, {u:0.5, p:[-2.6, 0.52, -2.45], m:'sit', ry:Math.PI, walk:true, pose:'type'}, {u:1, p:[-2.6, 0.52, -2.45], m:'sit', ry:Math.PI, pose:'type'}]);
+        // the cardiologist turns the stool, stands up, walks back and sits down at the desk with her back to it before she turns to the screens
+        S.key('doc', u, [{u:0, p:[-0.15, 0.52, -0.95], m:'sit', ry:Math.PI - 0.35, pose:'probe'}, {u:0.08, p:[-0.15, 0.52, -0.95], m:'sit', ry:0, pose:'sit'}, {u:0.14, p:[-0.15, null, -0.5], m:'stand', ry:0, pose:'stand'}, {u:0.2, p:[-0.7, null, -0.45], walk:true},
+                         {u:0.29, p:[-1.4, null, -1.3], walk:true}, {u:0.37, p:[-2.19, null, -2.35], walk:true}, {u:0.43, p:[-2.19, null, -2.35], ry:1.33, pose:'stand'}, {u:0.5, p:[-2.6, 0.52, -2.45], m:'sit', ry:1.33, pose:'sit'},
+                         {u:0.58, p:[-2.6, 0.52, -2.45], m:'sit', ry:Math.PI, pose:'sit'}, {u:0.66, p:[-2.6, 0.52, -2.45], m:'sit', ry:Math.PI, pose:'type'}, {u:1, p:[-2.6, 0.52, -2.45], m:'sit', ry:Math.PI, pose:'type'}]);
         S.echo.set('echo', {title:TR ? 'Apikal dört boşluk' : 'Apical four-chamber'}, S.now);
         S.ws.set('echo', {title:TR ? 'Uzman (yeşil), ağ (kırmızı)' : 'Expert (green), network (red)', expert:true, net:true}, S.now);
         S.ws2.set('efbar', {title:TR ? 'EF\'nin aralığı · hasta 201' : 'Range of the EF · patient 201', color:'#1f5f8b', ranges:[TR ? '40 ve altı' : '40 or less', '41-49', TR ? '50 ve üzeri' : '50 or more'], expert:42.1, expertLab:TR ? 'uzman 42,1' : 'expert 42.1', ask:TR ? 'ağ: ?' : 'network: ?'}, S.now);
@@ -5353,7 +5379,8 @@ IEEE Kıdemli Üyesi, ACM Profesyonel Üyesi</p>
         S.put('nurse', {p:[3.9, null, -1.5], m:'stand', ry:-2.2, pose:'stand'});
         S.probeHeld = false;
         S.bubble('doc', '');
-        S.key('doc', u, [{u:0, p:[-2.6, 0.52, -2.45], m:'sit', ry:Math.PI, pose:'type'}, {u:0.2, p:[-2.35, null, -2.05], m:'stand', ry:1.0, pose:'stand'}, {u:0.32, p:[-1.3, null, -2.75], walk:true}, {u:0.6, p:[2.2, null, -2.75], walk:true}, {u:0.72, p:[2.2, null, -2.65], ry:-0.55, pose:'pointR'}, {u:1, p:[2.2, null, -2.65], ry:-0.55, pose:'pointR'}]);
+        S.key('doc', u, [{u:0, p:[-2.6, 0.52, -2.45], m:'sit', ry:Math.PI, pose:'type'}, {u:0.1, p:[-2.6, 0.52, -2.45], m:'sit', ry:1.33, pose:'sit'}, {u:0.2, p:[-2.19, null, -2.35], m:'stand', ry:1.33, pose:'stand'},
+                         {u:0.32, p:[-1.3, null, -2.75], walk:true}, {u:0.6, p:[2.2, null, -2.75], walk:true}, {u:0.72, p:[2.2, null, -2.65], ry:-0.55, pose:'pointR'}, {u:1, p:[2.2, null, -2.65], ry:-0.55, pose:'pointR'}]);
         S.wall.set('ba', {title:TR ? '50 test hastası · ağ ve uzman' : '50 test patients · network and expert', color:'#1f5f8b', xlab:TR ? 'iki EF\'nin ortalaması' : 'mean of the two EFs', ylab:TR ? 'fark' : 'difference'}, S.now);
         S.label(['doc']);
       }}
@@ -5545,7 +5572,25 @@ IEEE Kıdemli Üyesi, ACM Profesyonel Üyesi</p>
       }
       if(now - lastDraw > 66){ lastDraw = now; screens().forEach(sc => sc.draw(S.now)); }
       controls.update();
-      renderer.render(scene, camera); labels.render(scene, camera);
+      renderer.render(scene, camera); labels.render(scene, camera); spread();
+    }
+    // name labels that would cover each other on the screen: the higher one moves up until both can be read
+    function spread(){
+      const els = Object.keys(S.lbl).map(n => S.lbl[n]).filter(o => o.visible).map(o => o.element);
+      if(els.length < 2) return;
+      els.forEach(e => { e.style.marginTop = '0px'; });
+      const r = els.map(e => ({e, b:e.getBoundingClientRect()})).sort((x, y) => y.b.top - x.b.top);
+      const placed = [];
+      r.forEach(x => {
+        let top = x.b.top, shift = 0;
+        for(let pass = 0; pass < 4; pass++){
+          const hit = placed.find(p => x.b.left < p.right + 2 && x.b.right > p.left - 2 && top < p.bottom + 1 && top + x.b.height > p.top - 1);
+          if(!hit) break;
+          shift += top + x.b.height - (hit.top - 2); top = hit.top - 2 - x.b.height;
+        }
+        if(shift > 0) x.e.style.marginTop = (-shift) + 'px';
+        placed.push({left:x.b.left, right:x.b.right, top, bottom:top + x.b.height});
+      });
     }
     screens().forEach(sc => sc.draw(0));
     requestAnimationFrame(frame);
@@ -5589,6 +5634,7 @@ IEEE Kıdemli Üyesi, ACM Profesyonel Üyesi</p>
       setState(step, clamp(t/(DUR*0.92), 0, 1));
       return out;
     };
+    host.storyCam = c => { camFrom = null; camera.position.set(c[0], c[1], c[2]); controls.target.set(c[3], c[4], c[5]); controls.update(); };
     host.storyGo = (k, u) => { auto = false; playing = false; step = k; t = (u === undefined ? 1 : u)*DUR*0.92; camFrom = null; const c = camTarget(k); camera.position.copy(c.p); controls.target.copy(c.t); caption(); };
   }
   if(!T3){ hosts.forEach(h => { const d = JSON.parse(h.querySelector('script.story-data').textContent); h.querySelector('.view').innerHTML = '<ol class="small" style="padding:1rem 1.5rem">' + d.steps.map(s => '<li>' + s.text + '</li>').join('') + '</ol>'; }); return; }

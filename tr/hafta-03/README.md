@@ -46,6 +46,17 @@ Her konu ders sayfasında okunmakta, ardından konuya ait etkileşimli lab böl�
 | | **Haftanın projesi dışında toplam** | | | **6 saat 15 dakika** |
 | 9 | [Haftanın projesi](#haftan%C4%B1n-projesi-g%C3%B6r%C3%BCnt%C3%BCleme-laboratuvar%C4%B1) | | [Python Notebook'ta proje](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-03/NB03_derin_ogrenme_ve_evrisimli_aglar.ipynb#scrollTo=project) · [Proje promptu](PROMPTLAR.md#haftan%C4%B1n-projesi-g%C3%B6r%C3%BCnt%C3%BCleme-laboratuvar%C4%B1) | yaklaşık 3 saat |
 
+## Haftanın veri setleri
+
+Haftada ACDC ve EchoNet-Dynamic olmak üzere iki veri seti ve Python Notebook'ta ACDC'den hazırlanan iki tablo kullanılmaktadır. Ders sayfasında her biri, ilk kullanıldığı yerde içeriğini gösteren tablolarla birlikte bir veri kutusunda tanıtılmaktadır; ilk sütundaki adlar bu kutulara gitmektedir. ACDC ve EchoNet-Dynamic dosyaları depoda tutulmamaktadır.
+
+| Veri seti | Türü ve boyutu | Kullanıldığı yer | Dosyalar | Lisans |
+|---|---|---|---|---|
+| [ACDC (Automated Cardiac Diagnosis Challenge)](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-03/ders.html#data-acdc) | Gerçek hastalar; üç gruptaki 90 hastanın sine MR incelemesi | Konu 1-4 (Durak 1-4) ve haftanın projesi | [data/acdc/acdc_files.csv](../../data/acdc/acdc_files.csv) | CC BY-NC-SA 4.0 |
+| [90 hastanın ölçüm tablosu](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-03/ders.html#data-measurements) | ACDC konturlarından hesaplanmıştır; 90 hasta, 9 sütun | Konu 2 (Durak 2) ve haftanın projesi | Python Notebook'ta hesaplanmaktadır | CC BY-NC-SA 4.0 |
+| [Ağın veri seti (90 hastanın kesitleri)](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-03/ders.html#data-slices) | ACDC görüntülerinden hazırlanmıştır; 2 × 64 × 64 boyutunda 270 kesit | Konu 4 (Durak 4) ve haftanın projesi | Python Notebook'ta hazırlanmaktadır | CC BY-NC-SA 4.0 |
+| [EchoNet-Dynamic](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-03/ders.html#data-echonet) | Gerçek hastalar; 10.030 ekokardiyografi videosu | Konu 7, isteğe bağlı mini proje (Durak 5) | [Stanford AIMI'den kişisel kopya](https://aimi.stanford.edu/datasets/echonet-dynamic-cardiac-ultrasound) | Stanford AIMI araştırma kullanım sözleşmesi |
+
 <table>
 <tr><td width="50%"><img src="ekran-goruntuleri/lab_b_bolumu_evrisim.png" alt="Etkileşimli lab, B bölümü: 3 × 3'lük bir filtre, ACDC'deki bir kısa eksen kesitinin üzerinde kaydırılmaktadır. Tabloda bir konumdaki çarpımlar, sağda ise oluşan öznitelik haritası görülmektedir." width="100%"></td><td width="50%"><img src="ekran-goruntuleri/defter_ogrenme_egrileri.png" alt="Python Notebook, 4. durak, Hazır uygulama: Dersin ağının dört eğitim biçimindeki öğrenme eğrileri ve test doğrulukları görülmektedir." width="100%"></td></tr>
 <tr><td>Etkileşimli lab, B bölümü: 3 × 3'lük bir filtre, ACDC'deki bir kısa eksen kesitinin üzerinde kaydırılmaktadır. Tabloda bir konumdaki çarpımlar, sağda ise oluşan öznitelik haritası görülmektedir.</td><td>Python Notebook, 4. durak, Hazır uygulama: Dersin ağının dört eğitim biçimindeki öğrenme eğrileri ve test doğrulukları görülmektedir.</td></tr>
@@ -57,7 +68,7 @@ Her konu ders sayfasında okunmakta, ardından konuya ait etkileşimli lab böl�
 
 Sanal kliniğin 3. aşamasında görüntüleme laboratuvarı açılmaktadır ve laboratuvara gelen her sine MR incelemesi için bir ön rapor hazırlanması gerekmektedir. Bu projede laboratuvar, uzman konturlarından yapılan ölçümler ve ACDC kuralları ile görüntüleri okuyan evrişimli ağ olmak üzere haftanın iki yaklaşımını bir araya getiren tek bir uygulama olarak kurulmaktadır. Uygulama, 30 test hastasının her biri için ölçümleri, kuralların kararını ve ağın kararını yan yana koymaktadır. İki karar birbirinden farklı olduğunda rapor, incelemeyi uzman değerlendirmesine yönlendirmektedir. Laboratuvarın ekranı, Python Notebook'taki küçük bir arayüzdür: Listeden bir hasta seçildiğinde ekranda kesitler, ağın olasılıkları ve rapor görüntülenmektedir.
 
-**Haftanın vakası.** ACDC test kümesindeki 134 numaralı hasta 185 cm boyunda, 104 kg ağırlığındadır ve HKMP grubunda yer almaktadır. Laboratuvar bu hasta için nasıl bir rapor yazmaktadır ve neden?
+> **Haftanın vakası.** ACDC test kümesindeki 134 numaralı hasta 185 cm boyunda, 104 kg ağırlığındadır ve HKMP grubunda yer almaktadır. Laboratuvar bu hasta için nasıl bir rapor yazmaktadır ve neden?
 
 <p align="center"><img src="sekiller/w03_story.png" alt="Haftanın vakası görüntüleme laboratuvarında" width="100%"></p>
 

@@ -4,7 +4,7 @@
 <style>:root{
   --ink:#231A1A; --paper:#FBF7F6; --panel:#FFFFFF; --steel:#5E5454; --line:#E7D9D7; --grid:#F3E8E6;
   --accent:#9B1B1B; --accent2:#C0392B; --ok:#2E7D4F; --bad:#B0302A; --band:rgba(155,27,27,.07);
-  --blue:#1F5F8B; --orange:#C76A12; --orangebg:#FFF4E8; --bluebg:#EEF4FA; --casebg:#FCEFEF;
+  --blue:#1F5F8B; --orange:#C76A12; --orangebg:#FFF4E8; --bluebg:#EEF4FA; --casebg:#FCEFEF; --teal:#0E7A78; --tealbg:#EAF5F4;
   --sans:'Atkinson Hyperlegible',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
   --head:'Barlow Semi Condensed','Arial Narrow','Segoe UI',sans-serif;
   --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
@@ -12,7 +12,7 @@
 @media (prefers-color-scheme:dark){:root{
   --ink:#EEE6E6; --paper:#141012; --panel:#1D1719; --steel:#B5A9A9; --line:#3A2E30; --grid:#2A2124;
   --accent:#E5797B; --accent2:#F09A8E; --ok:#6CC08F; --bad:#EF8A80; --band:rgba(229,121,123,.12);
-  --blue:#7DB4DD; --orange:#F0A35A; --orangebg:#2B2016; --bluebg:#16222E; --casebg:#2A1A1C;
+  --blue:#7DB4DD; --orange:#F0A35A; --orangebg:#2B2016; --bluebg:#16222E; --casebg:#2A1A1C; --teal:#5FC4BE; --tealbg:#122322;
 }}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -57,6 +57,19 @@ figcaption{font-size:.88rem;color:var(--steel);margin-top:.4rem;text-align:left}
 .nbbox .btn{color:var(--orange)} .labbox .btn{color:var(--blue)}
 .casebox{background:var(--casebg);border:1px solid var(--accent);border-left:6px solid var(--accent)}
 .casebox .t{color:var(--accent)}
+.databox{background:var(--tealbg);border:1px solid var(--teal);border-left:6px solid var(--teal)}
+.databox .t{color:var(--teal)}
+.databox .dtag{display:inline-block;background:var(--teal);color:var(--paper);font-size:.78rem;font-weight:600;letter-spacing:.02em;border-radius:4px;padding:1px 8px;margin-right:6px;vertical-align:2px;text-transform:uppercase}
+.databox.switch,.databox.project{border-style:dashed;border-left-style:solid}
+.databox .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:6px 14px;margin:.6rem 0}
+.databox .facts div{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:5px 9px}
+.databox .facts dt{font-size:.78rem;color:var(--steel);margin:0}
+.databox .facts dd{margin:0;font-size:.93rem;overflow-wrap:anywhere}
+.databox .tcap{font-family:var(--head);font-weight:600;margin:.8rem 0 .1rem}
+.databox table{font-size:.86rem;margin:.3rem 0 .6rem}
+.databox table.wide td,.databox table.wide th{white-space:nowrap;padding:4px 6px}
+.databox .dlinks{font-size:.92rem;margin-top:.5rem}
+.databox td code{white-space:nowrap;overflow-wrap:normal}
 .everyday{background:var(--panel);border-left:5px solid var(--steel)}
 .privacy{background:var(--panel);border-left:5px solid var(--accent)}
 .pyinfo{background:var(--panel);border:1px dashed var(--orange)}
@@ -4054,13 +4067,11 @@ three/build/three.module.js:
 <div class="box routeinfo" id="this-week"><p class="t">Bu hafta</p><p>Bu haftada, yapay sinir ağlarının en küçük yapı taşı olan nörondan başlanarak kardiyak MR görüntülerini okuyabilen bir evrişimli sinir ağına (CNN) kadar ilerlenmektedir. Haftanın bütün uygulamalarında ACDC veri setindeki sine kardiyak MR incelemeleri kullanılmaktadır. Her konu önce bu sayfada anlatılmakta, ardından etkileşimli labın ilgili bölümüyle pekiştirilmekte ve Python Notebook'taki bir uygulama durağıyla sona ermektedir. Uygulama duraklarında kod ya Python ile adım adım yazılmakta ya da bir prompt (istem) ile bir YZ aracına yazdırılmaktadır. Haftanın sonunda sanal kliniğin görüntüleme laboratuvarı açılmaktadır: Haftanın projesinde, laboratuvara gelen her sine MR incelemesi için ön rapor hazırlayan bir uygulama kurulacaktır.</p></div>
 <h2 id="topic-1">Konu 1: Sine kardiyak MR ve ACDC veri seti</h2>
 <p>Sine kardiyak manyetik rezonans (MR) incelemesinde kalp, tabandan apekse doğru üst üste dizilen kısa eksen kesitleriyle görüntülenmektedir. Her kesit bir kalp döngüsü boyunca 12 ile 35 kez görüntülendiği için her kesitin kısa bir filmi elde edilmektedir. Bu görüntülerde kan parlak, miyokard ise koyu görünmektedir. Kardiyolog sol ventrikülün hacimlerini ve ejeksiyon fraksiyonunu, diyastol sonu (ED) ve sistol sonu (ES) karelerinde çizilen sınırlardan hesaplamaktadır. Bu sınırlara kontur adı verilmektedir.</p>
-<p><b>ACDC veri seti.</b> Bu haftanın bütün uygulamalarında ACDC (Automated Cardiac Diagnosis Challenge) veri seti kullanılmaktadır. ACDC, Dijon Üniversite Hastanesi'nde altı yıl boyunca 1,5 ve 3,0 tesla güçteki iki cihazla çekilmiş 150 sine MR incelemesinden oluşmaktadır [<a href="#ref-1">1</a>]. İki uzman her incelemeyi normal (NOR), dilate kardiyomiyopati (DKMP), hipertrofik kardiyomiyopati (HKMP), geçirilmiş miyokard enfarktüsü ve sağ ventrikül anomalisi olmak üzere beş gruptan birine yerleştirmiştir. Bu eğitimde ilk üç grup kullanılmaktadır. Her grupta 30 hasta olmak üzere toplam 90 hasta bulunmaktadır. Veri setini hazırlayanlar her grubun 20 hastasını eğitim kümesine, 10 hastasını test kümesine ayırmıştır. Veri setinde gruplar İngilizce kısaltmalarıyla (NOR, DCM, HCM) yazıldığı için Python Notebook'ta da bu kısaltmalar kullanılmaktadır.</p>
-<p><b>Bir hastanın dosyaları.</b> Her hasta için beş dosya kullanılmaktadır. <code>Info.cfg</code> adlı küçük bir metin dosyasında hastanın grubu, boyu, kilosu ve diyastol sonu ile sistol sonu karelerinin numaraları yer almaktadır. İki kare, NIfTI biçiminde (<code>.nii.gz</code>) birer sayı dizisi olarak saklanmaktadır. Bu iki karenin uzman konturları da aynı biçimde, birer etiket dizisi olarak verilmektedir. Etiket dizisinde 0 arka planı, 1 sağ ventrikül boşluğunu, 2 sol ventrikül miyokardını, 3 ise sol ventrikül boşluğunu göstermektedir.</p>
+<div class="box databox data" id="data-acdc"><p class="t"><span class="dtag">Veri seti</span> ACDC veri seti</p><p>Bu haftanın bütün uygulamalarında ACDC (Automated Cardiac Diagnosis Challenge) veri seti kullanılmaktadır. ACDC, Dijon Üniversite Hastanesi'nde altı yıl boyunca 1,5 ve 3,0 tesla güçteki iki cihazla çekilmiş 150 sine MR incelemesinden oluşmaktadır [<a href="#ref-1">1</a>]. İki uzman her incelemeyi normal (NOR), dilate kardiyomiyopati (DKMP), hipertrofik kardiyomiyopati (HKMP), geçirilmiş miyokard enfarktüsü ve sağ ventrikül anomalisi olmak üzere beş gruptan birine yerleştirmiştir. Bu eğitimde ilk üç grup kullanılmaktadır. Her grupta 30 hasta olmak üzere toplam 90 hasta bulunmaktadır. Veri setini hazırlayanlar her grubun 20 hastasını eğitim kümesine, 10 hastasını test kümesine ayırmıştır. Veri setinde gruplar İngilizce kısaltmalarıyla (NOR, DCM, HCM) yazıldığı için Python Notebook'ta da bu kısaltmalar kullanılmaktadır.</p><p>Her hasta için beş dosya kullanılmaktadır. <code>Info.cfg</code> adlı küçük bir metin dosyasında hastanın grubu, boyu, kilosu ve diyastol sonu ile sistol sonu karelerinin numaraları yer almaktadır. İki kare, NIfTI biçiminde (<code>.nii.gz</code>) birer sayı dizisi olarak saklanmaktadır. Bu iki karenin uzman konturları da aynı biçimde, birer etiket dizisi olarak verilmektedir. Etiket dizisinde 0 arka planı, 1 sağ ventrikül boşluğunu, 2 sol ventrikül miyokardını, 3 ise sol ventrikül boşluğunu göstermektedir.</p><p>ACDC, Lyon'daki CREATIS laboratuvarının Human Heart Project veritabanında, ticari olmayan bilimsel araştırmalar için CC BY-NC-SA 4.0 lisansıyla ücretsiz olarak sunulmaktadır. Veriyi kullanan her çalışmanın Bernard ve arkadaşlarının makalesine atıf yapması gerekmektedir. Dosyalar bu eğitimin deposunda bulunmamaktadır. Python Notebook'taki kod her dosyayı doğrudan veritabanından indirerek <code>acdc</code> adlı bir klasöre kaydetmektedir. Depodaki <code>data/acdc/acdc_files.csv</code> adlı küçük tablo, veri setindeki dosyaları ve veritabanının her dosyayı hangi numarayla sakladığını listelemektedir.</p><dl class="facts"><div><dt>İncelemeler</dt><dd>Beş grupta 150 sine MR incelemesi; eğitimde üç gruptaki 90 inceleme kullanılmaktadır</dd></div><div><dt>Kümeler</dt><dd>Her grubun 20 hastası eğitim, 10 hastası test kümesinde</dd></div><div><dt>Bir hastanın dosyaları</dt><dd><code>Info.cfg</code>, ED ve ES kareleri ve bu karelerin konturları (<code>.nii.gz</code>)</dd></div><div><dt>Lisans</dt><dd>CC BY-NC-SA 4.0, ticari olmayan araştırmalar için</dd></div><div><dt>Depoda</dt><dd>Yalnızca dosya listesi, <code>data/acdc/acdc_files.csv</code></dd></div></dl><p class="tcap">101 numaralı hastanın beş dosyası</p><div class="tablewrap"><table><tr><th>Dosya</th><th>İçerik</th><th>Boyut</th></tr><tr><td><code>Info.cfg</code></td><td>Grup, boy, kilo ve ED ile ES karelerinin numaraları</td><td>63 bayt</td></tr><tr><td><code>patient101_frame01.nii.gz</code></td><td>1. kare (ED karesi), 232 × 256 piksellik 10 kısa eksen kesiti</td><td>663.909 bayt</td></tr><tr><td><code>patient101_frame01_gt.nii.gz</code></td><td>ED karesinin uzman konturları</td><td>6.251 bayt</td></tr><tr><td><code>patient101_frame14.nii.gz</code></td><td>14. kare (ES karesi)</td><td>667.156 bayt</td></tr><tr><td><code>patient101_frame14_gt.nii.gz</code></td><td>ES karesinin uzman konturları</td><td>5.616 bayt</td></tr></table></div><p class="tcap">101 numaralı hastanın <code>Info.cfg</code> dosyası, satır satır (ACDC, CC BY-NC-SA 4.0)</p><div class="tablewrap"><table><tr><th>Satır</th><th>Anlamı</th></tr><tr><td><code>ED: 1</code></td><td>Diyastol sonu karesi 1. karedir</td></tr><tr><td><code>ES: 14</code></td><td>Sistol sonu karesi 14. karedir</td></tr><tr><td><code>Group: DCM</code></td><td>Hastanın grubu</td></tr><tr><td><code>Height: 169.0</code></td><td>cm cinsinden boy</td></tr><tr><td><code>NbFrame: 30</code></td><td>Kalp döngüsü 30 karede kaydedilmiştir</td></tr><tr><td><code>Weight: 79.0</code></td><td>kg cinsinden kilo</td></tr></table></div><p class="dlinks"><a href="https://www.creatis.insa-lyon.fr/Challenge/acdc/databases.html">Veri setinin sayfası (CREATIS) ↗</a> · <a href="https://doi.org/10.1109/TMI.2018.2837502">Veri setinin makalesi (DOI) ↗</a> · <a href="https://github.com/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/data/acdc/acdc_files.csv">Dosya listesi GitHub&#x27;da ↗</a></p></div>
 <figure><img src="sekiller/w03_acdc.png" alt="Şekilde ACDC test kümesindeki üç hastanın diyastol sonundaki orta ventrikül kısa eksen kesitleri soldan sağa normal bir kalp, DKMP ve HKMP sırasıyla görülmektedir. Kırmızı çizgi sol ventrikül boşluğunun, sarı çizgi miyokardın uzman konturudur. Görüntüler: ACDC, CC BY-NC-SA 4.0." width="1308" height="587" loading="lazy"><figcaption>Şekilde ACDC test kümesindeki üç hastanın diyastol sonundaki orta ventrikül kısa eksen kesitleri soldan sağa normal bir kalp, DKMP ve HKMP sırasıyla görülmektedir. Kırmızı çizgi sol ventrikül boşluğunun, sarı çizgi miyokardın uzman konturudur. Görüntüler: ACDC, CC BY-NC-SA 4.0.</figcaption></figure>
-<p><b>Verinin elde edilmesi.</b> ACDC, Lyon'daki CREATIS laboratuvarının Human Heart Project veritabanında, ticari olmayan bilimsel araştırmalar için CC BY-NC-SA 4.0 lisansıyla ücretsiz olarak sunulmaktadır. Veriyi kullanan her çalışmanın Bernard ve arkadaşlarının makalesine atıf yapması gerekmektedir. Dosyalar bu eğitimin deposunda bulunmamaktadır. Python Notebook'taki kod her dosyayı doğrudan veritabanından indirerek <code>acdc</code> adlı bir klasöre kaydetmektedir. Depodaki <code>data/acdc/acdc_files.csv</code> adlı küçük tablo, veri setindeki dosyaları ve veritabanının her dosyayı hangi numarayla sakladığını listelemektedir.</p>
 <p><b>Grupların tanımı.</b> ACDC grupları ölçülebilir tanımlara dayanmaktadır. DKMP'de sol ventrikül diyastol sonu hacim indeksi (LVEDVI) 100 mL/m²'nin üzerinde, ejeksiyon fraksiyonu (EF) ise yüzde 40'ın altındadır. HKMP'de sol ventrikül kütlesi 110 g/m²'nin üzerindedir, diyastolde birkaç segmentin kalınlığı 15 mm'yi geçmektedir ve EF normaldir. Normal grupta bu bulguların hiçbiri bulunmamaktadır [<a href="#ref-1">1</a>]. Avrupa Kardiyoloji Derneği'nin 2023 kılavuzu da erişkinlerde HKMP'yi, herhangi bir segmentte 15 mm ya da daha kalın olan ve yüklenme koşullarıyla açıklanamayan bir duvarla tanımlamaktadır [<a href="#ref-2">2</a>].</p>
 <h3 id="measurements-from-contours">Konturlardan ölçümlere</h3>
-<p>Bir konturun içindeki hacim, konturdaki vokseller sayılarak ve bu sayı bir vokselin hacmiyle çarpılarak bulunmaktadır. Voksel, üç boyutlu bir görüntünün en küçük birimidir: Genişliği ve yüksekliği kesit içindeki piksel boyutuna, derinliği ise iki kesit arasındaki uzaklığa eşittir. Diyastol sonu hacimden (EDV) ve sistol sonu hacimden (ESV) ejeksiyon fraksiyonu hesaplanmaktadır. Vücut yüzey alanı (VYA), hastanın boyu ve kilosundan Mosteller formülüyle hesaplanmaktadır; diyastol sonu hacmin VYA'ya bölünmesiyle de LVEDVI elde edilmektedir.</p>
+<p>Bir konturun içindeki hacim, konturdaki vokseller sayılarak ve bu sayı bir vokselin hacmiyle çarpılarak bulunmaktadır. Voksel, üç boyutlu bir görüntünün en küçük birimidir: Genişliği ve yüksekliği kesit içindeki piksel boyutuna, derinliği ise iki kesit arasındaki uzaklığa eşittir. Diyastol sonu hacimden (EDV) ve sistol sonu hacimden (ESV) ejeksiyon fraksiyonu hesaplanmaktadır. Vücut yüzey alanı (VYA), hastanın boyu ve kilosundan Mosteller formülüyle hesaplanmaktadır; diyastol sonu hacmin VYA'ya bölünmesiyle de LVEDVI elde edilmektedir. Bu dört ölçüm aşağıdaki formüllerle hesaplanmaktadır:</p>
 <div class="eq">$$V = N_{vox}\,\Delta x\,\Delta y\,\Delta z, \qquad EF = \frac{EDV - ESV}{EDV} \times 100, \qquad VYA = \sqrt{\frac{h \times m}{3600}}, \qquad LVEDVI = \frac{EDV}{VYA}$$</div>
 <div class="tablewrap"><table class="sym"><tr><th>Sembol</th><th>Anlamı</th><th>Birim</th></tr><tr><td>$N_{vox}$</td><td>konturun içindeki voksel sayısı</td><td>birimsiz</td></tr><tr><td>$\Delta x, \Delta y$</td><td>kesit içindeki piksel boyutu</td><td>mm</td></tr><tr><td>$\Delta z$</td><td>iki kesit arasındaki uzaklık</td><td>mm</td></tr><tr><td>$EDV, ESV$</td><td>diyastol sonu ve sistol sonu hacim</td><td>mL</td></tr><tr><td>$BSA, VYA$</td><td>Mosteller formülüyle vücut yüzey alanı</td><td>m²</td></tr><tr><td>$h, m$</td><td>boy ve kilo</td><td>cm, kg</td></tr></table></div>
 <div class="box example" id="worked-example-the-volumes-and-the-ejection-fraction-of-patient-101"><p class="t">Çözümlü örnek: 101 numaralı hastanın hacimleri ve ejeksiyon fraksiyonu</p><ol><li>ACDC test kümesindeki 101 numaralı hastanın incelemesinde bir voksel $1{,}6406 \times 1{,}6406 \times 10$ mm boyutundadır; bu da $26{,}92$ mm³, yani $0{,}02692$ mL demektir.</li><li>Sol ventrikül boşluğunun konturunda diyastol sonunda 8.270, sistol sonunda 5.796 voksel bulunduğu için $EDV = 8270 \times 0{,}02692 = 222{,}6$ mL ve $ESV = 5796 \times 0{,}02692 = 156{,}0$ mL olmaktadır.</li><li>$EF$ $= (222{,}6 - 156{,}0)/222{,}6 \times 100$ $= 66{,}6/222{,}6 \times 100$ $= 29{,}9$; ejeksiyon fraksiyonu yüzde 29,9'dur.</li><li>Hasta 169 cm boyunda ve 79 kg ağırlığındadır: $VYA$ $= \sqrt{169 \times 79/3600}$ $= \sqrt{3{,}709}$ $= 1{,}926$ m²; dolayısıyla $LVEDVI = 222{,}6/1{,}926 = 115{,}6$ mL/m²'dir.</li><li>LVEDVI 100 mL/m²'nin üzerinde, EF ise yüzde 40'ın altındadır: Ölçümler, hastanın da içinde bulunduğu DKMP grubunun tanımına uymaktadır.</li></ol></div>
@@ -4073,10 +4084,12 @@ three/build/three.module.js:
 <p>Yapay sinir ağı, nöron adı verilen küçük hesap birimlerinden oluşmaktadır. Bir nöronda her girdi kendi ağırlığıyla çarpılmakta ve bu çarpımlar toplanmaktadır. Toplama ayrıca bias adı verilen sabit bir terim eklenmektedir. Elde edilen sonuç, <i>aktivasyon fonksiyonundan</i> geçirilerek nöronun çıktısına dönüştürülmektedir. Ağırlık, bir girdinin karara ne kadar ve hangi yönde katkı yaptığını göstermektedir: Pozitif bir ağırlık toplamı büyütmekte, negatif bir ağırlık ise küçültmektedir. 2. haftadaki lojistik regresyon, aktivasyon fonksiyonu sigmoid olan tek bir nöron olarak düşünülebilir.</p>
 <p><b>Tıbbi bir benzetme.</b> Bir nöron, bulguları tartarak karar veren bir hekime benzetilebilir. Göğüs ağrısı, ST çökmesi ya da yükselmiş troponin gibi her bulgu karara kendi ağırlığıyla katılmaktadır. Bias, hastanın içinden geldiği topluluğun başlangıç riskine karşılık gelmektedir. Aktivasyon fonksiyonu ise toplanan kanıtı bir karara ya da bir olasılığa dönüştürmektedir. Biyolojik nöron ve kardiyomiyosit de benzer biçimde davranmaktadır: Hücre zarı gelen akımları toplamakta ve aksiyon potansiyeli yalnızca toplam bir eşiği aştığında oluşmaktadır. Bir katman, aynı bulgulara her biri farklı bir örüntü arayarak bakan konsültan hekimlerden oluşan bir ekibe, sonraki katman da bu görüşleri bir araya getiren kalp ekibine benzetilebilir. Benzetmenin bir sınırı bulunmaktadır: Ağ ağırlıklarını kitaplardan değil örneklerden öğrenmektedir ve bu ağırlıkların gerekçesini sözcüklerle açıklayamamaktadır.</p>
 <p>Aynı girdileri alan nöronların oluşturduğu sıraya <i>katman</i> denmektedir. Bir ağda katmanlar art arda dizilmektedir ve her katman bir önceki katmanın çıktılarıyla çalışmaktadır. Girdi ile çıktı arasındaki katmanlara <i>gizli katman</i>, çok sayıda gizli katmanı olan ağlara ise <i>derin</i> ağ adı verilmektedir [<a href="#ref-4">4</a>].</p>
+<p><b>Nöronun ve aktivasyon fonksiyonlarının formülleri.</b> Bir nöronun hesabı ve bu eğitimde kullanılan aktivasyon fonksiyonları aşağıdaki formüllerle yazılmaktadır. Formüller, bir nöronun girdilerini nasıl birleştirdiğini ve son katmanın çıktılarını nasıl olasılıklara dönüştürdüğünü göstermektedir:</p>
 <div class="eq">$$a = f(z), \qquad z = \mathbf{w} \cdot \mathbf{x} + b = \sum_{j} w_j x_j + b$$</div>
 <div class="eq">$$\sigma(z) = \frac{1}{1 + e^{-z}}, \qquad \mathrm{ReLU}(z) = \max(0, z), \qquad p_k = \frac{e^{z_k}}{\sum_{m} e^{z_m}}$$</div>
 <div class="tablewrap"><table class="sym"><tr><th>Sembol</th><th>Anlamı</th><th>Birim</th></tr><tr><td>$x_j$</td><td>$j$. girdi: Bir ölçüm ya da bir piksel</td><td>girdinin birimi</td></tr><tr><td>$w_j$</td><td>$j$. girdinin ağırlığı</td><td>$x_j$ biriminin tersi</td></tr><tr><td>$b$</td><td>bias, yani sabit terim</td><td>birimsiz</td></tr><tr><td>$z$</td><td>nöronun ağırlıklı toplamı</td><td>birimsiz</td></tr><tr><td>$f$</td><td>aktivasyon fonksiyonu, örneğin $\sigma$ ya da ReLU</td><td>birimsiz</td></tr><tr><td>$a$</td><td>nöronun çıktısı</td><td>birimsiz</td></tr><tr><td>$p_k$</td><td>softmax ile hesaplanan $k$ sınıfının olasılığı</td><td>0 ile 1 arası</td></tr></table></div>
 <p><b>Aktivasyon fonksiyonları.</b> Aktivasyon fonksiyonu olmadığında art arda gelen iki katman yine girdilerin ağırlıklı bir toplamını hesaplamaktadır. Bu durumda katman sayısı ne kadar artırılırsa artırılsın ağ, sınıflar arasına yalnızca düz bir sınır çizebilmektedir. Sigmoid fonksiyonu her toplamı 0 ile 1 arasına sıkıştırmaktadır. ReLU (rectified linear unit) pozitif toplamları olduğu gibi bırakmakta, negatif toplamları ise 0 yapmaktadır. Hesaplanması kolay olduğu için gizli katmanların çoğunda ReLU kullanılmaktadır. Son katmanda her sınıf için bir nöron bulunmaktadır ve softmax fonksiyonu bu nöronların çıktılarını toplamı 1 olan olasılıklara dönüştürmektedir.</p>
+<div class="box databox data" id="data-measurements"><p class="t"><span class="dtag">Veri seti</span> 90 hastanın ölçüm tablosu</p><p>Bu konudaki örneklerde görüntülerden ayrılıp bir sayı tablosuyla çalışılmaktadır. Bu tablo, 1. konuda 90 hastanın uzman konturlarından hesaplanan ölçümlerden oluşmaktadır. Tabloda her hasta için bir satır bulunmaktadır ve Python Notebook tabloyu 1. durakta ACDC'nin kontur dosyalarından hazırlamaktadır. Nöron ve küçük ağ, tablonun iki sütununu, yani LVEDVI'yi ve en kalın duvarı okumaktadır. Etiket, DCM ya da HCM grubundaki bir kalp için 1, normal bir kalp için 0'dır; modeller eğitim kümesindeki 60 hastayla eğitilmekte, test kümesindeki 30 hastayla sınanmaktadır.</p><dl class="facts"><div><dt>Boyut</dt><dd>Her biri bir hastaya ait 90 satır ve 9 sütun</dd></div><div><dt>Birimler</dt><dd><code>edv</code> ve <code>esv</code> mL, <code>ef</code> yüzde, <code>bsa</code> m², <code>lvedvi</code> mL/m², <code>wall</code> mm cinsinden</dd></div><div><dt>Kaynak</dt><dd>ACDC'nin kontur dosyaları; tablo Python Notebook'ta hesaplanmaktadır</dd></div></dl><p class="tcap">Tablodan altı satır (her grubun ilk iki eğitim hastası; ACDC, CC BY-NC-SA 4.0)</p><div class="tablewrap"><table class="wide"><tr><th><code>patient</code></th><th><code>group</code></th><th><code>split</code></th><th><code>edv</code></th><th><code>esv</code></th><th><code>ef</code></th><th><code>bsa</code></th><th><code>lvedvi</code></th><th><code>wall</code></th></tr><tr><td>patient061</td><td>NOR</td><td>training</td><td>137,4</td><td>51,5</td><td>62,5</td><td>2,221</td><td>61,9</td><td>12,6</td></tr><tr><td>patient062</td><td>NOR</td><td>training</td><td>161,4</td><td>69,7</td><td>56,8</td><td>1,880</td><td>85,8</td><td>11,2</td></tr><tr><td>patient001</td><td>DCM</td><td>training</td><td>295,5</td><td>225,6</td><td>23,7</td><td>2,204</td><td>134,1</td><td>11,7</td></tr><tr><td>patient002</td><td>DCM</td><td>training</td><td>265,7</td><td>188,3</td><td>29,1</td><td>1,764</td><td>150,7</td><td>12,3</td></tr><tr><td>patient021</td><td>HCM</td><td>training</td><td>173,9</td><td>56,4</td><td>67,6</td><td>2,422</td><td>71,8</td><td>25,2</td></tr><tr><td>patient022</td><td>HCM</td><td>training</td><td>71,7</td><td>25,2</td><td>64,9</td><td>1,387</td><td>51,7</td><td>14,6</td></tr></table></div><p class="dlinks"><a href="#data-acdc">Veri setinin 1. konudaki tanıtımı</a></p></div>
 <p><b>Tek bir nöron.</b> Aşağıdaki şekilde, 111 numaralı hastanın iki ölçümünü okuyan tek bir nöron görülmektedir. Ölçümler nörona standartlaştırılmış değerleriyle girmektedir; bu değerler, bir ölçümün eğitim hastalarının ortalamasından kaç standart sapma uzakta olduğunu göstermektedir. 111 numaralı hastada LVEDVI'nin standartlaştırılmış değeri −1,068, en kalın duvarınki ise 0,734'tür. Nöron LVEDVI'yi −1,0, duvarı ise 1,2 ağırlığıyla çarpmakta ve toplama −0,5 değerindeki biası eklemektedir. Böylece ağırlıklı toplam $z$ $= -1{,}0 \times (-1{,}068)$​${}+ 1{,}2 \times 0{,}734$​${}- 0{,}5$ $= 1{,}068 + 0{,}881 - 0{,}5$ $= 1{,}449$ olmaktadır. Aktivasyon fonksiyonu sigmoid olduğu için nöron $\sigma(1{,}449)$ $= 1/(1 + e^{-1{,}449})$ $= 0{,}810$ çıktısını vermektedir; yani nöron, bu kalbin anormal olma olasılığını 0,810 olarak hesaplamaktadır. Rosenblatt'ın 1958'de tanımladığı perceptron da aynı hesabı yapmaktaydı; ancak sigmoid yerine bir eşik kullanmakta, toplam sıfırın üzerindeyse 1, değilse 0 çıktısını vermekteydi [<a href="#ref-5">5</a>].</p>
 <figure><img src="sekiller/w03_perceptron.png" alt="Tek bir nöronun yapısı. 111 numaralı hastanın standartlaştırılmış iki ölçümü ağırlıklarıyla çarpılmakta, toplama bias eklenmekte ve toplam sigmoid fonksiyonundan geçirilmektedir. Kırmızı oklar pozitif, mavi oklar negatif ağırlıkları göstermektedir; okun kalınlığı ağırlığın büyüklüğüyle artmaktadır. Rosenblatt&#x27;ın perceptronunda sigmoid yerine bir eşik fonksiyonu bulunmaktadır." width="940" height="445" loading="lazy"><figcaption>Tek bir nöronun yapısı. 111 numaralı hastanın standartlaştırılmış iki ölçümü ağırlıklarıyla çarpılmakta, toplama bias eklenmekte ve toplam sigmoid fonksiyonundan geçirilmektedir. Kırmızı oklar pozitif, mavi oklar negatif ağırlıkları göstermektedir; okun kalınlığı ağırlığın büyüklüğüyle artmaktadır. Rosenblatt'ın perceptronunda sigmoid yerine bir eşik fonksiyonu bulunmaktadır.</figcaption></figure>
 <div class="box example" id="worked-example-a-small-network-reads-two-measurements"><p class="t">Çözümlü örnek: Küçük bir ağın iki ölçümü okuması</p><ol><li>İki ölçüm, ACDC eğitim kümesindeki 60 hastanın ortalamaları ve standart sapmalarıyla (SS) standartlaştırılmaktadır. Bu hastalarda LVEDVI'nin ortalaması 96,09 mL/m², SS'si 45,89 mL/m²; en kalın duvarın ortalaması 14,67 mm, SS'si 4,67 mm'dir. Test kümesindeki 111 numaralı hastanın LVEDVI değeri 47,1 mL/m², en kalın duvarı 18,1 mm'dir. Bu hastanın standartlaştırılmış değerleri $x_1$ $= (47{,}1 - 96{,}09)/45{,}89$ $= -1{,}068$ ve $x_2$ $= (18{,}1 - 14{,}67)/4{,}67$ $= 0{,}734$ olmaktadır.</li><li>Gizli katmanda ReLU kullanan üç nöron bulunmaktadır. 2. nöronun ağırlıkları ($-1{,}0$ ve $1{,}2$) ve biası ($-0{,}5$), yukarıdaki tek nöronunkilerle aynıdır. Bu nöronun toplamı yine $z = 1{,}449$'dur ve ReLU bu değeri $\mathrm{ReLU}(1{,}449) = 1{,}449$ olarak olduğu gibi bırakmaktadır.</li><li>1. ve 3. nöronların toplamları ise $1{,}5 \times (-1{,}068)$​${}+ 0{,}2 \times 0{,}734$ $= -1{,}455$ ve $0{,}5 \times (-1{,}068)$​${}- 0{,}8 \times 0{,}734$​${}+ 0{,}1$ $= -1{,}021$ değerleriyle negatiftir. ReLU bu iki değeri 0 yapmaktadır; gizli katman çıktı katmanına $(0;\ 1{,}449;\ 0)$ değerlerini aktarmaktadır.</li><li>Çıktı katmanındaki iki nöronun toplamları $z_{normal}$ $= -1{,}2 \times 1{,}449 + 0{,}6$ $= -1{,}139$ ve $z_{anormal}$ $= 1{,}2 \times 1{,}449 - 0{,}6$ $= 1{,}139$'dur.</li><li>Softmax fonksiyonu anormal kalp olasılığını $p_{anormal}$ $= 1/(1 + e^{-2{,}278})$ $= 1/1{,}102$ $= 0{,}907$ olarak vermektedir. Ağ, bu kalbi 0,907 olasılıkla anormal olarak sınıflandırmaktadır.</li><li>2. nöron, küçük ve kalın duvarlı bir ventrikülü, yani HKMP örüntüsünü tanımaktadır: Bu nöronun LVEDVI için ağırlığı negatif, duvar için ağırlığı pozitiftir. Örnekteki ağırlıklar elle seçilmiştir; gerçek bir ağ ağırlıklarını veriden öğrenmektedir.</li></ol></div>
@@ -4088,7 +4101,7 @@ three/build/three.module.js:
 <p><b>Klasik sinir ağları ve derin ağlar.</b> 1980'lerin ve 1990'ların ağlarında çoğunlukla bir ya da iki gizli katman bulunmaktaydı. Bu ağların girdileri de genellikle uzmanların seçtiği ve ölçtüğü özniteliklerdi; bir kardiyoloğun ölçtüğü LVEDVI ya da duvar kalınlığı bu tür özniteliklere örnektir. Derin bir ağ ise çok sayıda katmandan oluşmakta ve bir görüntünün pikselleri gibi ham verileri doğrudan okuyabilmektedir. Bu ağın ilk katmanları kenar gibi basit örüntüleri öğrenmekte, sonraki katmanları ise bu örüntüleri daha karmaşık yapılarda birleştirmektedir. Böylece öznitelikler elle tanımlanmamakta, veriden öğrenilmektedir [<a href="#ref-4">4</a>]. Derin ağların yaygınlaşmasını çok sayıda etiketli örnek içeren büyük veri setleri, eğitimi hızlandıran grafik kartları ve ReLU gibi, derin ağların eğitimini kolaylaştıran yeni yöntemler olmak üzere üç gelişme sağlamıştır [<a href="#ref-4">4</a>]. Bu konudaki, iki ölçümü okuyan küçük ağ klasik bir sinir ağı örneğidir.</p>
 <h3 id="learning-loss-gradients">Öğrenme: Kayıp, gradyan ve eğitim döngüsü</h3>
 <p>Bir ağın ağırlıkları elle seçilmemekte, örneklerden öğrenilmektedir. Öğrenmenin ilk adımı, ağın tahminlerinin ne kadar yanlış olduğunun tek bir sayıyla ölçülmesidir. Bu sayıya <i>kayıp</i> adı verilmektedir. Sınıflandırmada kullanılan kayıp <i>çapraz entropidir</i>: Ağın doğru sınıfa verdiği olasılığın negatif logaritmasıdır. Bu olasılık 1 olduğunda kayıp 0'dır; olasılık 0'a yaklaştıkça kayıp sınırsız biçimde büyümektedir.</p>
-<p>İkinci adım, her ağırlığın kaybı nasıl etkilediğinin bulunmasıdır. Bir ağırlığın <i>gradyanı</i>, ağırlık biraz artırıldığında kaybın ne kadar ve hangi yönde değiştiğini göstermektedir. <i>Geri yayılım</i>, türevin zincir kuralını kayıptan geriye doğru katman katman uygulayarak bütün ağırlıkların gradyanlarını hesaplamaktadır [<a href="#ref-8">8</a>]. <i>Gradyan inişinde</i> ise her ağırlık, gradyanının tersi yönünde küçük bir adım atılarak güncellenmektedir. Adımın büyüklüğünü <i>öğrenme hızı</i> belirlemektedir.</p>
+<p>İkinci adım, her ağırlığın kaybı nasıl etkilediğinin bulunmasıdır. Bir ağırlığın <i>gradyanı</i>, ağırlık biraz artırıldığında kaybın ne kadar ve hangi yönde değiştiğini göstermektedir. <i>Geri yayılım</i>, türevin zincir kuralını kayıptan geriye doğru katman katman uygulayarak bütün ağırlıkların gradyanlarını hesaplamaktadır [<a href="#ref-8">8</a>]. <i>Gradyan inişinde</i> ise her ağırlık, gradyanının tersi yönünde küçük bir adım atılarak güncellenmektedir. Adımın büyüklüğünü <i>öğrenme hızı</i> belirlemektedir. Sigmoid kullanan bir nöronda ve evet-hayır türündeki bir sonuçta kayıp, kaybın gradyanları ve gradyan inişinin bir adımı şu formüllerle hesaplanmaktadır:</p>
 <div class="eq">$$L = -\left[y \ln p + (1 - y) \ln(1 - p)\right], \qquad \frac{\partial L}{\partial w_j} = (p - y)\,x_j, \qquad \frac{\partial L}{\partial b} = p - y$$</div>
 <div class="eq">$$w_j \leftarrow w_j - \eta\,\frac{\partial L}{\partial w_j}$$</div>
 <div class="tablewrap"><table class="sym"><tr><th>Sembol</th><th>Anlamı</th><th>Birim</th></tr><tr><td>$y$</td><td>etiket: 1 anormal, 0 normal</td><td>birimsiz</td></tr><tr><td>$p$</td><td>nöronun anormal sınıfa verdiği olasılık</td><td>0 ile 1 arası</td></tr><tr><td>$L$</td><td>ikili çapraz entropi kaybı</td><td>birimsiz</td></tr><tr><td>$\partial L/\partial w_j$</td><td>gradyan: $w_j$ arttıkça kaybın ne hızla arttığı</td><td>$w_j$ biriminin tersi</td></tr><tr><td>$\eta$</td><td>öğrenme hızı, adımın büyüklüğü</td><td>birimsiz</td></tr></table></div>
@@ -4107,8 +4120,9 @@ three/build/three.module.js:
 <h2 id="topic-3">Konu 3: Görüntüler ve konvolüsyon işlemi</h2>
 <h3 id="images-as-arrays">Sayı dizisi olarak görüntüler</h3>
 <p>Gri tonlu bir görüntü, her pikselin parlaklığını bir sayıyla veren bir tablodur. Bir sine MR incelemesi ise bu tabloların üst üste dizilmesiyle oluşan, üç boyutlu bir sayı dizisidir. İlk iki boyut kesitin satırlarını ve sütunlarını, üçüncü boyut ise kesitin sırasını göstermektedir. ACDC'de kesitler arasındaki uzaklık 5 ile 10 mm, bir pikselin kenarı ise incelemeye göre 0,7 ile 2,0 mm arasındadır. Görüntülerdeki değerler cihaza ve incelemeye göre değiştiği için her görüntü önce 0 ile 1 arasına ölçeklenmektedir.</p>
+<div class="box databox switch" id="data-images101"><p class="t"><span class="dtag">Veri seti değişikliği</span> Yeniden görüntüler</p><p>Bu konuda 2. konudaki ölçüm tablosundan ayrılıp yeniden ACDC görüntülerine dönülmektedir. DCM grubundaki 101 numaralı hastanın diyastol sonu karesini içeren <code>patient101_frame01.nii.gz</code> gibi bir görüntü dosyası, üç boyutlu bir sayı dizisidir. Python Notebook'taki 3. durakta bu hastanın görüntüleri kullanılmaktadır.</p><dl class="facts"><div><dt>Bu dosyadaki dizi</dt><dd>232 satır × 256 sütun × 10 kesit</dd></div><div><dt>Bir vokselin boyutu</dt><dd>Kesit içinde 1,64 × 1,64 mm, kesitler arasında 10 mm</dd></div><div><dt>Değerler</dt><dd>14 ile 255 arasında parlaklık</dd></div></dl><p class="dlinks"><a href="#data-acdc">101 numaralı hastanın dosyaları 1. konuda</a></p></div>
 <h3 id="convolution">Konvolüsyon işlemi: Görüntüde kenar ve desen bulma</h3>
-<p>64 × 64 piksellik bir görüntünün her pikselini her nörona bağlayan bir katmanda nöron başına 4.096 ağırlık gerekmektedir. Üstelik böyle bir katman, bir duvarı görüntünün duvar görülebilecek her yerinde ayrı ayrı öğrenmek zorunda kalmaktadır. <i>Konvolüsyon</i> işleminde bunun yerine <i>filtre</i> (kernel) adı verilen küçük bir ağırlık tablosu kullanılmaktadır; filtre çoğunlukla 3 × 3 boyutundadır. Filtre görüntünün üzerinde kaydırılmaktadır. Her konumda filtrenin ağırlıkları altındaki piksellerle çarpılmakta, çarpımlar ve bias toplanmakta ve sonuç çıktı görüntüsünün bir pikseline yazılmaktadır. Bu çıktıya <i>öznitelik haritası</i> (feature map) denmektedir. Aynı dokuz ağırlık her konumda kullanıldığı için bir desen, görüntünün neresinde olursa olsun bulunabilmektedir. Bu katmanların üst üste dizilmesiyle <i>evrişimli sinir ağı</i> (CNN) elde edilmektedir [<a href="#ref-9">9</a>].</p>
+<p>64 × 64 piksellik bir görüntünün her pikselini her nörona bağlayan bir katmanda nöron başına 4.096 ağırlık gerekmektedir. Üstelik böyle bir katman, bir duvarı görüntünün duvar görülebilecek her yerinde ayrı ayrı öğrenmek zorunda kalmaktadır. <i>Konvolüsyon</i> işleminde bunun yerine <i>filtre</i> (kernel) adı verilen küçük bir ağırlık tablosu kullanılmaktadır; filtre çoğunlukla 3 × 3 boyutundadır. Filtre görüntünün üzerinde kaydırılmaktadır. Her konumda filtrenin ağırlıkları altındaki piksellerle çarpılmakta, çarpımlar ve bias toplanmakta ve sonuç çıktı görüntüsünün bir pikseline yazılmaktadır. Bu çıktıya <i>öznitelik haritası</i> (feature map) denmektedir. Aynı dokuz ağırlık her konumda kullanıldığı için bir desen, görüntünün neresinde olursa olsun bulunabilmektedir. Bu katmanların üst üste dizilmesiyle <i>evrişimli sinir ağı</i> (CNN) elde edilmektedir [<a href="#ref-9">9</a>]. Öznitelik haritasının bir konumdaki değeri ve çıktının boyutu aşağıdaki formüllerle hesaplanmaktadır:</p>
 <div class="eq">$$Y(i, j) = \sum_{u=0}^{k-1} \sum_{v=0}^{k-1} K(u, v)\,X(i + u, j + v) + b$$</div>
 <div class="eq">$$n_{out} = \left\lfloor \frac{n + 2p - k}{s} \right\rfloor + 1$$</div>
 <div class="tablewrap"><table class="sym"><tr><th>Sembol</th><th>Anlamı</th><th>Birim</th></tr><tr><td>$X$</td><td>girdi görüntüsü ya da öznitelik haritası</td><td>piksel değerleri</td></tr><tr><td>$K$</td><td>$k \times k$ ağırlıktan oluşan filtre</td><td>birimsiz</td></tr><tr><td>$Y$</td><td>öznitelik haritası, yani çıktı</td><td>birimsiz</td></tr><tr><td>$n$</td><td>girdinin bir kenarının boyutu</td><td>piksel</td></tr><tr><td>$k$</td><td>filtrenin boyutu</td><td>piksel</td></tr><tr><td>$p$</td><td>dolgu (padding): Her kenara eklenen, sıfırlardan oluşan satır ve sütunlar</td><td>piksel</td></tr><tr><td>$s$</td><td>adım (stride): Filtrenin kayma adımı</td><td>piksel</td></tr></table></div>
@@ -4117,7 +4131,7 @@ three/build/three.module.js:
 <figure><img src="sekiller/w03_conv.png" alt="ACDC test kümesinden DKMP&#x27;li bir hastanın diyastol sonu kesitine dikey kenarları bulan 3 × 3&#x27;lük bir filtre uygulanmıştır. Soldan sağa doğru pencereyle birlikte kesit, bu pencerenin dokuz çarpımı, öznitelik haritası ve max pooling sonrasındaki harita görülmektedir. Kırmızı renk görüntünün soldan sağa doğru parlaklaştığı, mavi renk ise koyulaştığı yerleri göstermektedir. Görüntü: ACDC, CC BY-NC-SA 4.0." width="1591" height="395" loading="lazy"><figcaption>ACDC test kümesinden DKMP'li bir hastanın diyastol sonu kesitine dikey kenarları bulan 3 × 3'lük bir filtre uygulanmıştır. Soldan sağa doğru pencereyle birlikte kesit, bu pencerenin dokuz çarpımı, öznitelik haritası ve max pooling sonrasındaki harita görülmektedir. Kırmızı renk görüntünün soldan sağa doğru parlaklaştığı, mavi renk ise koyulaştığı yerleri göstermektedir. Görüntü: ACDC, CC BY-NC-SA 4.0.</figcaption></figure>
 <div class="kc" data-answer="1"><p class="q">16 adet 3 × 3'lük filtresi olan ve padding 1 kullanan bir konvolüsyon katmanı, 64 × 64 piksellik gri tonlu bir görüntüye uygulanmaktadır. Katman ne üretmektedir?</p><label><input type="radio" name="kc5" value="0"> 64 × 64'lük tek bir harita</label><label><input type="radio" name="kc5" value="1"> 64 × 64'lük 16 öznitelik haritası</label><label><input type="radio" name="kc5" value="2"> 62 × 62'lik 16 öznitelik haritası</label><label><input type="radio" name="kc5" value="3"> 64 × 64'lük 9 öznitelik haritası</label><button class="btn" type="button">Kontrol ediniz</button><div class="fb"></div><div class="ex" hidden>Her filtre bir öznitelik haritası ürettiği için 16 filtre 16 harita vermektedir. Padding 1 ve stride 1 ile 3 × 3'lük bir filtre boyutu korumaktadır, çünkü (64 + 2 − 3)/1 + 1 = 64'tür.</div></div>
 <h3 id="pooling">Pooling</h3>
-<p><i>Pooling</i> (havuzlama) bir öznitelik haritasını küçültmektedir. <i>Max pooling</i> her 2 × 2'lik bloğun en büyük değerini, <i>average pooling</i> ise bu değerlerin ortalamasını tutmaktadır. Pooling, öznitelik haritasının genişliğini ve yüksekliğini yarıya indirmekte, filtrelerin en güçlü yanıtlarını korumakta ve ağı bir iki piksellik kaymalara karşı daha az duyarlı hâle getirmektedir. 2 × 2'lik her pooling işlemi, sonraki katmana düşen işi de dörtte bire indirmektedir.</p>
+<p><i>Pooling</i> (havuzlama) bir öznitelik haritasını küçültmektedir. <i>Max pooling</i> her 2 × 2'lik bloğun en büyük değerini, <i>average pooling</i> ise bu değerlerin ortalamasını tutmaktadır. Pooling, öznitelik haritasının genişliğini ve yüksekliğini yarıya indirmekte, filtrelerin en güçlü yanıtlarını korumakta ve ağı bir iki piksellik kaymalara karşı daha az duyarlı hâle getirmektedir. 2 × 2'lik her pooling işlemi, sonraki katmana düşen işi de dörtte bire indirmektedir. 2 × 2'lik max pooling'in her çıktısı, girdideki dört değerin en büyüğüdür:</p>
 <div class="eq">$$y_{ij} = \max\left(x_{2i,\,2j},\; x_{2i,\,2j+1},\; x_{2i+1,\,2j},\; x_{2i+1,\,2j+1}\right)$$</div>
 <div class="tablewrap"><table class="sym"><tr><th>Sembol</th><th>Anlamı</th><th>Birim</th></tr><tr><td>$x_{ij}$</td><td>öznitelik haritasının $i$. satır ve $j$. sütundaki değeri</td><td>birimsiz</td></tr><tr><td>$y_{ij}$</td><td>pooling sonrasındaki haritanın değeri</td><td>birimsiz</td></tr></table></div>
 <div class="box example" id="worked-example-pooling-a-feature-map-of-4-4"><p class="t">Çözümlü örnek: 4 × 4&#x27;lük bir öznitelik haritasında pooling</p><ol><li>Öznitelik haritasının satırları (1, 3, 0, 2), (4, 2, 1, 0), (0, 1, 5, 6) ve (2, 0, 3, 1)'dir.</li><li>Max pooling: Sol üstteki {1, 3, 4, 2} bloğu 4, sağ üstteki {0, 2, 1, 0} bloğu 2, sol alttaki {0, 1, 2, 0} bloğu 2, sağ alttaki {5, 6, 3, 1} bloğu ise 6 vermektedir. Sonuçta (4, 2) ve (2, 6) satırlarından oluşan bir harita elde edilmektedir.</li><li>Average pooling ise blokların ortalamalarını $(1 + 3 + 4 + 2)/4 = 2{,}5$, $(0 + 2 + 1 + 0)/4 = 0{,}75$, $(0 + 1 + 2 + 0)/4 = 0{,}75$ ve $(5 + 6 + 3 + 1)/4 = 3{,}75$ olarak vermektedir.</li><li>On altı değer dört değere inmektedir. Max pooling her bloğun en güçlü yanıtını korumakta, average pooling ise bu yanıtı yumuşatmaktadır.</li></ol></div>
@@ -4125,21 +4139,23 @@ three/build/three.module.js:
 <div class="box stop" id="stop-3"><p class="t">Python Notebook, Durak 3: Görüntüler ve konvolüsyon işlemi</p><p>Bu durakta bir hastanın sine MR görüntüleri okunmakta, kısa eksen kesitleri gösterilmekte ve sol ventrikülün çevresinden bir kare kesilmektedir. Ardından dikey kenarları bulan bir filtre bir kesite önce elle, sonra PyTorch ile uygulanmakta ve öznitelik haritası max pooling ile küçültülmektedir.</p><p class="how-t"><b>Durak üç bölümden oluşmaktadır. Her bölüm, aşağıda kendi rengiyle gösterilen düğmeyle açılmaktadır.</b></p><div class="parts3"><div class="pcard basics"><a class="pbtn" href="https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-03/NB03_derin_ogrenme_ve_evrisimli_aglar.ipynb#scrollTo=stop-3-basics">1 · Python temelleri ↗</a><p>Durağın kullandığı Python yapıları küçük örneklerle öğretilmektedir.</p></div><div class="pcard prompt"><a class="pbtn" href="https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-03/NB03_derin_ogrenme_ve_evrisimli_aglar.ipynb#scrollTo=stop-3-prompt">2 · Prompt ile uygulama ↗</a><p>Uygulamanın kodu, hazır bir promptla bir YZ aracına yazdırılmaktadır.</p></div><div class="pcard app"><a class="pbtn" href="https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-03/NB03_derin_ogrenme_ve_evrisimli_aglar.ipynb#scrollTo=stop-3-app">3 · Hazır uygulama ↗</a><p>Uygulamanın tam kodu adım adım verilmektedir.</p></div></div><p class="small">Kendi bilgisayarınızda Jupyter ile çalışıyorsanız <a href="NB03_derin_ogrenme_ve_evrisimli_aglar.ipynb" download>Python Notebook'u indiriniz</a>, açınız ve «Durak 3» başlığına gidiniz.</p></div>
 <h2 id="topic-4">Konu 4: Sine MR için bir evrişimli sinir ağı</h2>
 <h3 id="dropout-batchnorm">Dropout ve batch normalization</h3>
-<p>Modern bir ağda konvolüsyon ve pooling dışında iki tür katman daha bulunmaktadır. Bu katmanlar görüntüyü değiştirmemekte, eğitimi daha güvenilir hâle getirmektedir. <i>Dropout</i>, her eğitim adımında birimlerin rastgele bir $p$ oranını 0 yapmakta ve kalan birimleri $1/(1 - p)$ ile çarparak ortalamalarını korumaktadır [<a href="#ref-14">14</a>]. Böylece hiçbir birim belirli birkaç birime aşırı bağımlı hâle gelememekte ve ağ, birçok küçük ağın ortalaması gibi davranmaktadır. Değerlendirme sırasında ise bütün birimler olduğu gibi geçmektedir. <i>Batch normalization</i>, her öznitelik haritasını önce mini-batch'in ortalaması ve standart sapmasıyla, ardından öğrenilen iki değerle, $\gamma$ ve $\beta$ ile yeniden ölçeklemektedir [<a href="#ref-15">15</a>]. Bu işlem eğitimi hem daha dengeli hem de daha hızlı hâle getirmektedir.</p>
+<p>Modern bir ağda konvolüsyon ve pooling dışında iki tür katman daha bulunmaktadır. Bu katmanlar görüntüyü değiştirmemekte, eğitimi daha güvenilir hâle getirmektedir. <i>Dropout</i>, her eğitim adımında birimlerin rastgele bir $p$ oranını 0 yapmakta ve kalan birimleri $1/(1 - p)$ ile çarparak ortalamalarını korumaktadır [<a href="#ref-14">14</a>]. Böylece hiçbir birim belirli birkaç birime aşırı bağımlı hâle gelememekte ve ağ, birçok küçük ağın ortalaması gibi davranmaktadır. Değerlendirme sırasında ise bütün birimler olduğu gibi geçmektedir. <i>Batch normalization</i>, her öznitelik haritasını önce mini-batch'in ortalaması ve standart sapmasıyla, ardından öğrenilen iki değerle, $\gamma$ ve $\beta$ ile yeniden ölçeklemektedir [<a href="#ref-15">15</a>]. Bu işlem eğitimi hem daha dengeli hem de daha hızlı hâle getirmektedir. İki katmanın bir değeri nasıl değiştirdiği aşağıdaki formüllerle gösterilmektedir:</p>
 <div class="eq">$$\tilde{a} = \frac{m\,a}{1 - p}, \quad m \sim \mathrm{Bernoulli}(1 - p), \qquad \hat{x} = \frac{x - \mu_B}{\sqrt{\sigma_B^2 + \varepsilon}}, \quad y = \gamma\,\hat{x} + \beta$$</div>
 <div class="tablewrap"><table class="sym"><tr><th>Sembol</th><th>Anlamı</th><th>Birim</th></tr><tr><td>$p$</td><td>dropout'un 0 yaptığı birimlerin oranı</td><td>0 ile 1 arası</td></tr><tr><td>$m$</td><td>rastgele maske; 1 birimi tutmakta, 0 kapatmaktadır</td><td>birimsiz</td></tr><tr><td>$\mu_B, \sigma_B^2$</td><td>mini-batch'in ortalaması ve varyansı</td><td>$x$ ile aynı birim</td></tr><tr><td>$\varepsilon$</td><td>0'a bölmeyi önleyen küçük sabit, $10^{-5}$</td><td>birimsiz</td></tr><tr><td>$\gamma, \beta$</td><td>öğrenilen ölçek ve kaydırma değerleri</td><td>birimsiz</td></tr></table></div>
 <div class="box example" id="worked-example-batch-normalisation-and-dropout-on-four-values"><p class="t">Çözümlü örnek: Dört değer üzerinde batch normalization ve dropout</p><ol><li>Bir mini-batch, bir özniteliğin 9, 10, 12 ve 13 olmak üzere dört değerini taşımaktadır.</li><li>$\mu_B = (9 + 10 + 12 + 13)/4 = 11$ ve $\sigma_B^2 = (4 + 1 + 1 + 4)/4 = 2{,}5$; dolayısıyla $\sqrt{2{,}5} = 1{,}581$'dir.</li><li>$\hat{x} = (9 - 11)/1{,}581 = -1{,}265$; diğerleri $-0{,}632$, $0{,}632$ ve $1{,}265$'tir. Başlangıçta $\gamma = 1$ ve $\beta = 0$ olduğu için çıktılar bu değerlerdir.</li><li>Değeri 1 olan dört birime $p = 0{,}5$ ile dropout uygulandığında birimlerin yaklaşık yarısı tutulmakta ve iki katına çıkarılmaktadır; örneğin $(2;\ 0;\ 0;\ 2)$ elde edilmektedir. Bu değerlerin ortalaması yine 1'dir. Değerlendirme modunda birimler olduğu gibi geçmektedir.</li></ol></div>
 <h3 id="the-network-of-the-course">Dersin ağı</h3>
 <p>Dersin ağı her seferinde tek bir kısa eksen kesitini, iki ayrı anda görerek okumaktadır: Kesitin diyastol sonu ve sistol sonu kareleri, kardiyoloğun iki kareyi yan yana karşılaştırması gibi, aynı görüntünün iki <i>kanalı</i> olarak ağa girmektedir. Renkli bir fotoğrafta üç kanal bulunmaktadır; bu görüntüde ise iki kanal vardır. Ağ üç bloktan ve bir sınıflandırıcıdan oluşmaktadır. Her blokta 3 × 3'lük filtreler ve padding 1 kullanan bir konvolüsyon, batch normalization, ReLU ve 2 × 2'lik max pooling bulunmaktadır. Görüntü 64 pikselden 32, 16 ve 8 piksele küçülürken öznitelik haritalarının sayısı 8'den 16'ya ve 32'ye çıkmaktadır. Sınıflandırıcı, 8 × 8'lik 32 haritayı $32 \times 8 \times 8 = 2048$ değerlik tek bir diziye dönüştürmekte ve bu diziyi dropout'tan ve üç grubun her biri için bir çıktısı olan doğrusal bir katmandan geçirmektedir.</p>
 <p>Her hasta sol ventrikülün ortadaki üç kesitinden okunmaktadır; hasta için verilen karar, bu üç kesitin olasılıklarının ortalamasına dayanmaktadır. Her kesit, ağa girmeden önce sol ventrikülün çevresinden 128 mm'lik bir kare olarak kesilmekte ve piksel başına 2 mm olacak biçimde 64 × 64 piksele yeniden örneklenmektedir.</p>
+<div class="box databox data" id="data-slices"><p class="t"><span class="dtag">Veri seti</span> Ağın veri seti</p><p>Bu konuda 101 numaralı hastanın tek tek görüntülerinden ayrılıp ağ için hazırlanan bir veri setiyle çalışılmaktadır. Bu veri setinde 90 hastanın her biri için sol ventrikülün ortadaki üç kesiti bulunmaktadır ve her kesitin diyastol sonu ile sistol sonu kareleri iki kanal olarak yer almaktadır. Görüntüler ve konturlar 1. konudaki ACDC dosyalarıdır; Python Notebook kesitleri 4. durakta bu dosyalardan hazırlamaktadır.</p><dl class="facts"><div><dt>Kesitler</dt><dd>Her hasta için üç olmak üzere 270 kesit</dd></div><div><dt>Bir kesit</dt><dd>2 × 64 × 64 değer; ED ve ES kareleri, piksel başına 2 mm, sol ventrikülün çevresinden 128 mm'lik bir kare</dd></div><div><dt>Etiket</dt><dd>Hastanın grubu (NOR, DCM ya da HCM)</dd></div></dl><p class="tcap">Üç hasta kümesi</p><div class="tablewrap"><table><tr><th>Küme</th><th>Hasta</th><th>Kesit</th><th>Kullanımı</th></tr><tr><td>Eğitim</td><td>45 (her gruptan 15)</td><td>135</td><td>Ağırlıkların öğrenilmesi</td></tr><tr><td>Doğrulama</td><td>15 (her gruptan 5)</td><td>45</td><td>Ağırlıkları saklanacak epoch'un seçilmesi</td></tr><tr><td>Test</td><td>30 (ACDC test kümesi)</td><td>90</td><td>Son değerlendirme</td></tr></table></div><p class="dlinks"><a href="#data-acdc">Veri setinin 1. konudaki tanıtımı</a></p></div>
 <figure><img src="sekiller/w03_cnn.png" alt="Dersin ağı: Bir kesitin diyastol sonu ve sistol sonu kareleri iki kanal olarak girmekte, ardından konvolüsyon, batch normalization, ReLU ve max pooling içeren üç blok, dropout ve üç çıktılı doğrusal bir katman gelmektedir. Her tensörün altında boyutu (kanal × satır × sütun) yazılıdır." width="1657" height="480" loading="lazy"><figcaption>Dersin ağı: Bir kesitin diyastol sonu ve sistol sonu kareleri iki kanal olarak girmekte, ardından konvolüsyon, batch normalization, ReLU ve max pooling içeren üç blok, dropout ve üç çıktılı doğrusal bir katman gelmektedir. Her tensörün altında boyutu (kanal × satır × sütun) yazılıdır.</figcaption></figure>
+<p><b>Parametre sayısı.</b> Bir ağın büyüklüğü öğrendiği ağırlıkların sayısıyla ölçülmektedir; bu sayı ağın ne kadar büyük olduğunu ve eğitimi için kaç örneğe ihtiyaç duyabileceğini göstermektedir. Bir konvolüsyon katmanının, bir batch normalization katmanının ve bir doğrusal katmanın parametre sayıları şu formüllerle hesaplanmaktadır:</p>
 <div class="eq">$$P_{conv} = c_{in}\,c_{out}\,k^2 + c_{out}, \qquad P_{BN} = 2c, \qquad P_{linear} = n_{in}\,n_{out} + n_{out}$$</div>
 <div class="tablewrap"><table class="sym"><tr><th>Sembol</th><th>Anlamı</th><th>Birim</th></tr><tr><td>$c_{in}, c_{out}$</td><td>bir konvolüsyonun girdi ve çıktı kanalları</td><td>birimsiz</td></tr><tr><td>$k$</td><td>filtrenin boyutu</td><td>piksel</td></tr><tr><td>$c$</td><td>batch normalization kanalları; her birinde $\gamma$ ve $\beta$ bulunmaktadır</td><td>birimsiz</td></tr><tr><td>$n_{in}, n_{out}$</td><td>doğrusal bir katmanın girdi ve çıktıları</td><td>birimsiz</td></tr></table></div>
 <div class="box example" id="worked-example-the-parameters-of-the-network"><p class="t">Çözümlü örnek: Ağın parametreleri</p><ol><li>Birinci konvolüsyonda 2 girdi kanalı ve 8 adet 3 × 3'lük filtre bulunmaktadır; bu konvolüsyonun parametre sayısı $2 \times 8 \times 9 + 8 = 152$'dir. Ardından gelen batch normalization katmanında 8 kanalın her biri için birer $\gamma$ ve $\beta$, yani $2 \times 8 = 16$ parametre bulunmaktadır.</li><li>İkinci konvolüsyonda $8 \times 16 \times 9 + 16 = 1168$, onun batch normalization katmanında $2 \times 16 = 32$ parametre bulunmaktadır. Üçüncü konvolüsyonda bu sayılar $16 \times 32 \times 9 + 32 = 4640$ ve $2 \times 32 = 64$'tür.</li><li>Sınıflandırıcıda $2048 \times 3 + 3 = 6147$ parametre bulunmaktadır. Üç blokta $168 + 1200 + 4704 = 6072$ parametre bulunduğu için ağın toplam parametre sayısı $6072 + 6147 = 12.219$'dur; bunların yaklaşık yarısı sınıflandırıcıdadır.</li><li>Aynı $2 \times 64 \times 64 = 8192$ girdi değerine bağlanan 2048 nöronlu tam bağlantılı tek bir katman için $8192 \times 2048 + 2048 = 16.779.264$ parametre gerekmektedir. Aradaki farkın nedeni, her konumda aynı filtrenin kullanılmasıdır.</li></ol></div>
 <div class="scene" id="scene-cnn"><p class="t">Dersin ağının içi</p><div class="grid"><div class="view"></div><div><div class="ctl"><button class="cnn-pick" data-k="NOR">Normal (139 numaralı hasta)</button><button class="cnn-pick" data-k="DCM">DKMP (113 numaralı hasta)</button><button class="cnn-pick" data-k="HCM">HKMP (138 numaralı hasta)</button><button class="cnn-pass">Ağdan geçiriniz</button><button class="cnn-ev">Kanıt renkleri</button></div><canvas class="zoom" width="160" height="160" style="width:160px;height:160px;image-rendering:pixelated;border:1px solid var(--line);border-radius:6px;background:#140c10;display:block;margin:.5rem 0 .2rem"></canvas><div class="readout"></div></div></div><p class="small">Bir test hastasının bir kesitine ait diyastol sonu ve sistol sonu kareleri eğitilmiş ağdan geçmektedir. Her düzlem, ReLU ve max pooling sonrasındaki bir öznitelik haritasıdır; renkler koyudan (0) parlağa (bloktaki en büyük değer) uzanmaktadır. Üçüncü bloğun 32 haritasının çerçeve renkleri her haritanın karara katkısını göstermektedir: Harita kararı ağın seçtiği gruba doğru itiyorsa çerçeve kırmızı, uzağa itiyorsa mavidir. Bir hasta seçiniz, kesitin bloklardan geçişini izlemek için düğmeye basınız ve büyütmek için bir haritaya tıklayınız. Sahneyi döndürmek için fareyle sürükleyiniz. Görüntüler: ACDC, CC BY-NC-SA 4.0.</p></div>
 <div class="kc" data-answer="0"><p class="q">Aynı girdiye bağlanan tam bağlantılı bir ilk katman milyonlarca parametreye ihtiyaç duyarken dersin ağı neden yalnızca 12.219 parametreyle yetinmektedir?</p><label><input type="radio" name="kc6" value="0"> Filtreleri görüntünün bütün konumlarında ortak kullanılmaktadır</label><label><input type="radio" name="kc6" value="1"> Sigmoid yerine ReLU kullanmaktadır</label><label><input type="radio" name="kc6" value="2"> Görüntüleri normalleştirilmiştir</label><label><input type="radio" name="kc6" value="3"> Yalnızca üç sınıfı vardır</label><button class="btn" type="button">Kontrol ediniz</button><div class="fb"></div><div class="ex" hidden>Kanal başına dokuz ağırlıktan oluşan bir filtre görüntünün her konumunda kullanılmaktadır. Bu nedenle parametre sayısı görüntünün boyutuna değil, filtrelere ve kanallara bağlıdır.</div></div>
 <h3 id="splitting-and-normalising">Hastaların ayrılması ve görüntülerin normalleştirilmesi</h3>
-<p>Hastalar, eğitim başlamadan önce bir kez kümelere ayrılmaktadır. ACDC test kümesindeki 30 hasta sona saklanmaktadır. Eğitim kümesindeki 60 hasta ise 45 eğitim ve 15 <i>doğrulama</i> hastasına ayrılmaktadır: Doğrulama hastaları, ağırlıkları saklanacak epoch'un seçilmesinde kullanılmaktadır. Ayırma işlemi görüntüye göre değil, her zaman hastaya göre yapılmaktadır. Bir hastanın kesitleri birbirine benzediği için bu kesitlerden birini görmüş bir ağ diğerlerini de tanıyabilmektedir. Normalleştirmede kullanılan ortalama ve standart sapma, 2. haftadaki standartlaştırmada olduğu gibi yalnızca eğitim görüntülerinden hesaplanmaktadır [<a href="#ref-16">16</a>].</p>
+<p>Hastalar, eğitim başlamadan önce bir kez kümelere ayrılmaktadır. ACDC test kümesindeki 30 hasta sona saklanmaktadır. Eğitim kümesindeki 60 hasta ise 45 eğitim ve 15 <i>doğrulama</i> hastasına ayrılmaktadır: Doğrulama hastaları, ağırlıkları saklanacak epoch'un seçilmesinde kullanılmaktadır. Ayırma işlemi görüntüye göre değil, her zaman hastaya göre yapılmaktadır. Bir hastanın kesitleri birbirine benzediği için bu kesitlerden birini görmüş bir ağ diğerlerini de tanıyabilmektedir. Normalleştirmede kullanılan ortalama ve standart sapma, 2. haftadaki standartlaştırmada olduğu gibi yalnızca eğitim görüntülerinden hesaplanmaktadır [<a href="#ref-16">16</a>]. Her piksel değeri aşağıdaki formülle normalleştirilmektedir:</p>
 <div class="eq">$$x' = \frac{x - \mu_{train}}{\sigma_{train}}$$</div>
 <div class="tablewrap"><table class="sym"><tr><th>Sembol</th><th>Anlamı</th><th>Birim</th></tr><tr><td>$x$</td><td>her görüntü 0 ile 1 arasına ölçeklendikten sonraki piksel değeri</td><td>0 ile 1 arası</td></tr><tr><td>$\mu_{train}, \sigma_{train}$</td><td>eğitim görüntülerindeki bütün piksellerin ortalaması ve SS'si</td><td>0 ile 1 arası</td></tr><tr><td>$x'$</td><td>pikselin normalleştirilmiş değeri</td><td>SS</td></tr></table></div>
 <div class="kc" data-answer="1"><p class="q">90 hastanın 270 kesiti karıştırılmakta ve yüzde 80'i eğitim, yüzde 20'si test için ayrılmaktadır. Bu yöntemin sorunu nedir?</p><label><input type="radio" name="kc7" value="0"> Hiçbir sorun yoktur: Yüzde 20 bir test kümesi için olağan bir büyüklüktür</label><label><input type="radio" name="kc7" value="1"> Aynı hastanın kesitleri iki kümeye de düşmekte ve test, daha önce görülmüş hastaların tanınmasını ölçmektedir</label><label><input type="radio" name="kc7" value="2"> Test kümesi üç sınıf için çok küçüktür</label><label><input type="radio" name="kc7" value="3"> Kesitler önce gruplara göre sıralanmalıdır</label><button class="btn" type="button">Kontrol ediniz</button><div class="fb"></div><div class="ex" hidden>Her hastanın birbirine benzeyen birkaç kesiti bulunmaktadır. Kesite göre ayırma, ağın aynı kalplerle hem eğitimde hem testte karşılaşmasına yol açmakta ve sonuç yeni hastalarda olacağından daha iyi görünmektedir. Ayırma işlemi hastaya göre yapılmalıdır.</div></div>
@@ -4157,7 +4173,7 @@ three/build/three.module.js:
 <div class="kc" data-answer="1"><p class="q">Eğitim kaybı 0,001'e inerken doğrulama kaybı 40 epoch'un 12.'sinden sonra yükselmektedir. Erken durdurma ne yapmaktadır?</p><label><input type="radio" name="kc8" value="0"> İlk epoch'tan sonra durmaktadır</label><label><input type="radio" name="kc8" value="1"> Doğrulama kaybının en düşük olduğu epoch'un, yani yaklaşık 12. epoch'un ağırlıklarını saklamaktadır</label><label><input type="radio" name="kc8" value="2"> Son epoch'un ağırlıklarını saklamaktadır</label><label><input type="radio" name="kc8" value="3"> Öğrenme hızını düşürmektedir</label><button class="btn" type="button">Kontrol ediniz</button><div class="fb"></div><div class="ex" hidden>Erken durdurma doğrulama kaybını izlemekte ve kaybın en düşük olduğu noktadaki ağırlıkları saklamaktadır. Son epoch'un ağırlıkları ise aşırı öğrenmenin en fazla olduğu ağırlıklardır.</div></div>
 <div class="box labbox" id="lab-c"><p class="t">Etkileşimli lab, C bölümü.</p><p>Dört ayardan birini seçiniz ve 60 epoch'luk öğrenme eğrilerini, her ayarın en iyi epoch'u ve test sonuçlarıyla birlikte izleyiniz. İkinci panel bir kesiti çeyrek tur adımlarla döndürmektedir.</p><a class="btn" href="lab.html#part-c">C bölümünü açınız</a><p class="small">Bölümü bitirdiğinizde, bölümün sonundaki «Ders sayfasına dönünüz» bağlantısı sizi yeniden bu kutuya getirmektedir.</p></div>
 <h3 id="confusion-matrix-f1">Confusion matrix ve F1 skorunun yorumlanması</h3>
-<p>ACDC test kümesindeki üç grup eşit büyüklüktedir ve her grupta on hasta bulunmaktadır; bu nedenle burada doğruluk, sonucu özetlemek için uygun bir ilk ölçüttür. Klinikte ise gruplar nadiren eşit büyüklüktedir: Her on hastadan birinde hastalığın bulunduğu bir toplulukta herkesi normal olarak sınıflandıran bir ağ 0,900 doğruluğa ulaşmakta, ancak hiçbir hastayı bulamamaktadır. <i>Karışıklık matrisi</i> (confusion matrix) daha fazla bilgi vermektedir: Satırları gerçek grupları, sütunları kararları göstermekte ve her hücre bir gerçek grup ve karar çiftindeki hastaları saymaktadır. Her sınıfın ölçütleri bu matristen hesaplanmaktadır. <i>Kesinlik</i> (precision), bütün alarmlar içinde doğru alarmların payıdır; 2. haftadaki pozitif öngörü değerine karşılık gelmektedir. <i>Duyarlılık</i> (recall), sınıftaki hastaların ne kadarının bulunduğunu göstermektedir. <i>F1 skoru</i> bu ikisinin harmonik ortalamasıdır ve yalnızca ikisi birlikte yüksek olduğunda yüksektir [<a href="#ref-18">18</a>].</p>
+<p>ACDC test kümesindeki üç grup eşit büyüklüktedir ve her grupta on hasta bulunmaktadır; bu nedenle burada doğruluk, sonucu özetlemek için uygun bir ilk ölçüttür. Klinikte ise gruplar nadiren eşit büyüklüktedir: Her on hastadan birinde hastalığın bulunduğu bir toplulukta herkesi normal olarak sınıflandıran bir ağ 0,900 doğruluğa ulaşmakta, ancak hiçbir hastayı bulamamaktadır. <i>Karışıklık matrisi</i> (confusion matrix) daha fazla bilgi vermektedir: Satırları gerçek grupları, sütunları kararları göstermekte ve her hücre bir gerçek grup ve karar çiftindeki hastaları saymaktadır. Her sınıfın ölçütleri bu matristen hesaplanmaktadır. <i>Kesinlik</i> (precision), bütün alarmlar içinde doğru alarmların payıdır; 2. haftadaki pozitif öngörü değerine karşılık gelmektedir. <i>Duyarlılık</i> (recall), sınıftaki hastaların ne kadarının bulunduğunu göstermektedir. <i>F1 skoru</i> bu ikisinin harmonik ortalamasıdır ve yalnızca ikisi birlikte yüksek olduğunda yüksektir [<a href="#ref-18">18</a>]. Bu üç ölçü ve grupların F1 skorlarının ortalaması olan makro F1 şu formüllerle hesaplanmaktadır:</p>
 <div class="eq">$$P = \frac{TP}{TP + FP}, \qquad R = \frac{TP}{TP + FN}, \qquad F1 = \frac{2PR}{P + R} = \frac{2\,TP}{2\,TP + FP + FN}$$</div>
 <div class="eq">$$F1_{macro} = \frac{1}{K} \sum_{k=1}^{K} F1_k$$</div>
 <div class="tablewrap"><table class="sym"><tr><th>Sembol</th><th>Anlamı</th><th>Birim</th></tr><tr><td>$TP, FP, FN$</td><td>bir sınıfın doğru pozitifleri, yanlış pozitifleri ve yanlış negatifleri</td><td>hasta</td></tr><tr><td>$P$</td><td>sınıfın kesinliği</td><td>0 ile 1 arası</td></tr><tr><td>$R$</td><td>sınıfın duyarlılığı</td><td>0 ile 1 arası</td></tr><tr><td>$F1_k$</td><td>$k$ sınıfının F1 skoru</td><td>0 ile 1 arası</td></tr><tr><td>$K$</td><td>sınıf sayısı</td><td>birimsiz</td></tr></table></div>
@@ -4169,7 +4185,7 @@ three/build/three.module.js:
 <div class="box labbox" id="lab-d"><p class="t">Etkileşimli lab, D bölümü.</p><p>Üç sınıflı bir karışıklık matrisinin dokuz sayısını yazınız ya da hazır bir örneği yükleyiniz ve her sınıfın kesinlik, duyarlılık ve F1 değerlerini ve makro F1 değerini izleyiniz. Hazır örnekler arasında dersin ağı, 90 hastanın tamamına uygulanan ACDC kuralları ve her hastayı normal olarak sınıflandıran bir ağ bulunmaktadır.</p><a class="btn" href="lab.html#part-d">D bölümünü açınız</a><p class="small">Bölümü bitirdiğinizde, bölümün sonundaki «Ders sayfasına dönünüz» bağlantısı sizi yeniden bu kutuya getirmektedir.</p></div>
 <div class="box stop" id="stop-4"><p class="t">Python Notebook, Durak 4: Sine MR için bir evrişimli sinir ağı</p><p>Bu durakta 90 hastanın her biri için üç kesit hazırlanmakta, hastalar eğitim, doğrulama ve test kümelerine ayrılmakta, dersin ağı eğitilmekte ve karışıklık matrisiyle ve F1 skoruyla değerlendirilmektedir. Durakta ayrıca aşırı öğrenmeye karşı dört eğitim biçimi karşılaştırılmaktadır.</p><p class="how-t"><b>Durak üç bölümden oluşmaktadır. Her bölüm, aşağıda kendi rengiyle gösterilen düğmeyle açılmaktadır.</b></p><div class="parts3"><div class="pcard basics"><a class="pbtn" href="https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-03/NB03_derin_ogrenme_ve_evrisimli_aglar.ipynb#scrollTo=stop-4-basics">1 · Python temelleri ↗</a><p>Durağın kullandığı Python yapıları küçük örneklerle öğretilmektedir.</p></div><div class="pcard prompt"><a class="pbtn" href="https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-03/NB03_derin_ogrenme_ve_evrisimli_aglar.ipynb#scrollTo=stop-4-prompt">2 · Prompt ile uygulama ↗</a><p>Uygulamanın kodu, hazır bir promptla bir YZ aracına yazdırılmaktadır.</p></div><div class="pcard app"><a class="pbtn" href="https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-03/NB03_derin_ogrenme_ve_evrisimli_aglar.ipynb#scrollTo=stop-4-app">3 · Hazır uygulama ↗</a><p>Uygulamanın tam kodu adım adım verilmektedir.</p></div></div><p class="small">Kendi bilgisayarınızda Jupyter ile çalışıyorsanız <a href="NB03_derin_ogrenme_ve_evrisimli_aglar.ipynb" download>Python Notebook'u indiriniz</a>, açınız ve «Durak 4» başlığına gidiniz.</p></div>
 <h2 id="topic-5">Konu 5: VGG16 ve ResNet50 mimarileri (kavramsal)</h2>
-<p>Dersin ağı küçük bir ağdır. Görüntüler için derin öğrenmeye yön veren mimariler adım adım büyümüştür. LeNet-5, banka çeklerindeki el yazısı rakamları iki konvolüsyon katmanı ve yaklaşık 60.000 ağırlıkla okumuştur [<a href="#ref-9">9</a>]. AlexNet 2012'de ImageNet yarışmasını, bir sonraki katılımcının yüzde 26,2'lik hatasına karşı yüzde 15,3'lük ilk beş tahmin hatasıyla (top-5 error) kazanmıştır [<a href="#ref-10">10</a>]. Bu ağda beş konvolüsyon katmanı ve grafik kartlarında eğitilen 60 milyon ağırlık bulunmaktaydı. Ardından VGG, 3 × 3'lük küçük filtrelerden oluşan yığınların büyük filtrelerin yerini alabileceğini 16 ile 19 katmanla göstermiştir [<a href="#ref-19">19</a>]. Ancak ağlar derinleştikçe eğitilmeleri de zorlaşmış ve bu sorun ResNet'in <i>atlama bağlantısıyla</i> (skip connection) aşılmıştır [<a href="#ref-20">20</a>].</p>
+<p>Dersin ağı küçük bir ağdır. Görüntüler için derin öğrenmeye yön veren mimariler adım adım büyümüştür. LeNet-5, banka çeklerindeki el yazısı rakamları iki konvolüsyon katmanı ve yaklaşık 60.000 ağırlıkla okumuştur [<a href="#ref-9">9</a>]. AlexNet 2012'de ImageNet yarışmasını, bir sonraki katılımcının yüzde 26,2'lik hatasına karşı yüzde 15,3'lük ilk beş tahmin hatasıyla (top-5 error) kazanmıştır [<a href="#ref-10">10</a>]. Bu ağda beş konvolüsyon katmanı ve grafik kartlarında eğitilen 60 milyon ağırlık bulunmaktaydı. Ardından VGG, 3 × 3'lük küçük filtrelerden oluşan yığınların büyük filtrelerin yerini alabileceğini 16 ile 19 katmanla göstermiştir [<a href="#ref-19">19</a>]. Ancak ağlar derinleştikçe eğitilmeleri de zorlaşmış ve bu sorun ResNet'in <i>atlama bağlantısıyla</i> (skip connection) aşılmıştır [<a href="#ref-20">20</a>]. Atlama bağlantısı bir bloğun çıktısını şu biçimde oluşturmaktadır:</p>
 <div class="eq">$$y = F(x) + x$$</div>
 <p>Rezidüel bir blok, girdisini çıktısına eklemektedir. Blok yararlı bir şey ekleyemiyorsa $F(x) = 0$ değerini öğrenip girdisini olduğu gibi aktarabilmekte, gradyan da bu toplama üzerinden zayıflamadan geriye akabilmektedir. ResNet, bu bloklarla ImageNet üzerinde 50, 101 ve 152 katmanlı ağları eğitmiştir. Dersin ağı VGG'nin küçük bir akrabasıdır: Ağ, 3 × 3'lük konvolüsyonlardan ve pooling işleminden oluşan üç bloktan kurulmuştur. Derin öğrenme, bütün yönleriyle ücretsiz olarak okunabilen bir ders kitabında ele alınmaktadır [<a href="#ref-7">7</a>].</p>
 <p>VGG16, 3 × 3'lük 13 konvolüsyon katmanını her biri max pooling ile kapanan beş blokta sıralamakta ve üç yoğun katmanla sona ermektedir. 138.357.544 parametresinin 123.642.856'sı, yani yüzde 89'u bu üç yoğun katmandadır. ResNet50'de ağırlık taşıyan 50 katman ve VGG16'nın beşte birinden az, 25.557.032 parametre bulunmaktadır. ResNet50'nin bloklarının çoğu <i>darboğaz</i> (bottleneck) bloklarıdır: 1 × 1'lik bir konvolüsyon kanal sayısını azaltmakta, 3 × 3'lük bir konvolüsyon daha az sayıdaki kanal üzerinde çalışmakta, 1 × 1'lik başka bir konvolüsyon da kanal sayısını yeniden artırmaktadır.</p>
@@ -4183,8 +4199,8 @@ three/build/three.module.js:
 <div class="box privacy"><p class="t">Önce gizlilik: Görüntüler kimlik taşımaktadır</p><p>Hastane sisteminden dışa aktarılan bir ekokardiyografi ya da kardiyak MR incelemesi çoğu zaman hastanın adını, doğum tarihini ve protokol numarasını taşımaktadır. Bu bilgiler dosyanın DICOM (Digital Imaging and Communications in Medicine) başlığında bulunmakta, bazen de görüntünün üzerine yazılmış olarak yer almaktadır. Bu tür dosyalar bir YZ aracına yüklenmemelidir. Bir prompt için dizinin boyutu, piksel boyutu, değerlerin aralığı ve etiketlerin anlamı yeterlidir; gerçek hastaların görüntülerine hiçbir zaman ihtiyaç yoktur.</p></div>
 <div class="box labbox" id="lab-e"><p class="t">Etkileşimli lab, E bölümü.</p><p>Sekiz eğitim kodu ya da YZ aracı için yazılmış prompt, her birinde kesite göre ayırma, bütün kesitlerden hesaplanan istatistikler, yanlış mod, açık bırakılan gradyan hesabı, kayıptan önce eklenmiş softmax, anatomiyi bozan veri artırma, yalnızca doğruluğa bakılması ya da hasta verisiyle ilgili gizlenmiş bir sorunla verilmektedir. Her birinin sorununu seçiniz.</p><a class="btn" href="lab.html#part-e">E bölümünü açınız</a><p class="small">Bölümü bitirdiğinizde, bölümün sonundaki «Ders sayfasına dönünüz» bağlantısı sizi yeniden bu kutuya getirmektedir.</p></div>
 <h2 id="topic-7">Konu 7: Mini proje: EchoNet-Dynamic veri setinden normal/anormal ekokardiyografi sınıflandırması</h2>
-<p>EchoNet-Dynamic, 2016 ile 2018 yılları arasında Stanford Medicine'de incelenen 10.030 hastanın 10.030 apikal dört boşluk ekokardiyografi videosunu içermektedir [<a href="#ref-21">21</a>]. Her video 112 × 112 piksele indirilmiş ve yazılardan ve kimlik bilgilerinden arındırılmıştır. Her videoyla birlikte EF, diyastol sonu ve sistol sonu hacimler ve sol ventrikülün diyastol sonu ile sistol sonundaki uzman çizimleri verilmektedir. Veri seti 7.465 eğitim, 1.288 doğrulama ve 1.277 test videosuna ayrılmıştır.</p>
-<p>EchoNet-Dynamic veri setini indirmek için ayrı bir prosedür gerekmektedir: Her katılımcı, Stanford Tıpta ve Görüntülemede Yapay Zekâ Merkezi'nin (AIMI) paylaşılan veri setlerine kaydolmakta, ticari olmayan araştırmalar için hazırlanmış Araştırma Kullanım Sözleşmesi'ni kabul etmekte ve yaklaşık 7 GB'lık bir zip dosyası indirmektedir. Ne veriler ne de kişisel indirme bağlantısı başkalarına aktarılabilir. Python Notebook'taki kod bu kopyayı Google Colab'da ya da kendi bilgisayarınızda, başka bir yere yüklemeden okumaktadır. Mini projenin görevi normal ve anormal incelemeleri ayırmaktır. Yüzde 50'nin altındaki EF anormal sayılmaktadır; bu değer, Avrupa Kardiyoloji Derneği'nin kalp yetersizliği kılavuzunda azalmış ya da hafif azalmış EF'ye karşılık gelmektedir [<a href="#ref-3">3</a>]. Dersin ağı, yalnızca son katmanındaki çıktı sayısı ikiye indirilerek kullanılmaktadır. Her videonun uzman çizimleri bulunan diyastol sonu ve sistol sonu kareleri ağa 64 × 64 piksellik iki kanal olarak girmektedir.</p>
+<div class="box databox data" id="data-echonet"><p class="t"><span class="dtag">Veri seti</span> EchoNet-Dynamic veri seti</p><p>Mini projede ACDC'den ve sine MR görüntülerinden ayrılıp ekokardiyografiye geçilmektedir. EchoNet-Dynamic, 2016 ile 2018 yılları arasında Stanford Medicine'de incelenen 10.030 hastanın 10.030 apikal dört boşluk ekokardiyografi videosunu içermektedir [<a href="#ref-21">21</a>]. Her video 112 × 112 piksele indirilmiş ve yazılardan ve kimlik bilgilerinden arındırılmıştır. Her videoyla birlikte EF, diyastol sonu ve sistol sonu hacimler ve sol ventrikülün diyastol sonu ile sistol sonundaki uzman çizimleri verilmektedir. Veri seti 7.465 eğitim, 1.288 doğrulama ve 1.277 test videosuna ayrılmıştır.</p><p>EchoNet-Dynamic veri setini indirmek için ayrı bir prosedür gerekmektedir: Her katılımcı, Stanford Tıpta ve Görüntülemede Yapay Zekâ Merkezi'nin (AIMI) paylaşılan veri setlerine kaydolmakta, ticari olmayan araştırmalar için hazırlanmış Araştırma Kullanım Sözleşmesi'ni kabul etmekte ve yaklaşık 7 GB'lık bir zip dosyası indirmektedir. Ne veriler ne de kişisel indirme bağlantısı başkalarına aktarılabilir. Python Notebook'taki kod bu kopyayı Google Colab'da ya da kendi bilgisayarınızda, başka bir yere yüklemeden okumaktadır.</p><dl class="facts"><div><dt>Videolar</dt><dd>112 × 112 piksellik 10.030 apikal dört boşluk videosu</dd></div><div><dt>Etiketler</dt><dd>EF, diyastol sonu ve sistol sonu hacim, sol ventrikülün uzman çizimleri</dd></div><div><dt>Kümeler</dt><dd>7.465 eğitim, 1.288 doğrulama ve 1.277 test videosu</dd></div><div><dt>Mini projede</dt><dd>Rastgele seçilen 1.000 eğitim ve 400 test videosu</dd></div><div><dt>Lisans</dt><dd>Stanford AIMI'nin araştırma kullanım sözleşmesi, ticari olmayan araştırmalar için</dd></div><div><dt>Depoda</dt><dd>Hiçbir dosya bulunmamaktadır; her katılımcı kişisel bir kopya indirmektedir</dd></div></dl><p class="tcap">Zip arşivindeki dosyalar</p><div class="tablewrap"><table><tr><th>Dosya</th><th>İçerik</th></tr><tr><td><code>FileList.csv</code></td><td>Her video için bir satır; adı, EF, iki hacim, karelerin boyutu, saniyedeki kare sayısı, kare sayısı ve küme (<code>Split</code>)</td></tr><tr><td><code>VolumeTracings.csv</code></td><td>Sol ventrikülün uzman çizimleri; her videonun diyastol sonu ve sistol sonu karesindeki çizgi parçaları (<code>X1</code>, <code>Y1</code>, <code>X2</code>, <code>Y2</code>)</td></tr><tr><td><code>Videos/</code></td><td>AVI dosyaları olarak 10.030 video</td></tr></table></div><p class="dlinks"><a href="https://aimi.stanford.edu/datasets/echonet-dynamic-cardiac-ultrasound">Veri setinin Stanford AIMI&#x27;deki sayfası ↗</a> · <a href="https://doi.org/10.1038/s41586-020-2145-8">Veri setinin makalesi (DOI) ↗</a></p></div>
+<p>Mini projenin görevi normal ve anormal incelemeleri ayırmaktır. Yüzde 50'nin altındaki EF anormal sayılmaktadır; bu değer, Avrupa Kardiyoloji Derneği'nin kalp yetersizliği kılavuzunda azalmış ya da hafif azalmış EF'ye karşılık gelmektedir [<a href="#ref-3">3</a>]. Dersin ağı, yalnızca son katmanındaki çıktı sayısı ikiye indirilerek kullanılmaktadır. Her videonun uzman çizimleri bulunan diyastol sonu ve sistol sonu kareleri ağa 64 × 64 piksellik iki kanal olarak girmektedir.</p>
 <div class="kc" data-answer="1"><p class="q">EchoNet-Dynamic'e kaydolmuş bir meslektaşınız zip dosyasını ve indirme bağlantısını bütün katılımcılarla paylaşmayı önermektedir. Doğru olan hangisidir?</p><label><input type="radio" name="kc11" value="0"> Bir eğitim içinde paylaşmak sorun değildir</label><label><input type="radio" name="kc11" value="1"> Her katılımcı kişisel olarak kaydolmakta ve sözleşmeyi kabul etmektedir; ne veriler ne de bağlantı başkalarına aktarılabilir</label><label><input type="radio" name="kc11" value="2"> Videoların adları değiştirildikten sonra paylaşılabilir</label><label><input type="radio" name="kc11" value="3"> Yalnızca bağlantı paylaşılabilir</label><button class="btn" type="button">Kontrol ediniz</button><div class="fb"></div><div class="ex" hidden>Araştırma Kullanım Sözleşmesi her kullanıcıyı kişisel olarak bağlamaktadır. Bu nedenle eğitimde yalnızca kayıt adımları anlatılmakta ve her katılımcının kendi kopyası okunmaktadır.</div></div>
 <h3 id="paper-of-the-week">Haftanın makalesi</h3>
 <p>Ouyang ve arkadaşları, tek tek kareler yerine ekokardiyografi videolarını okuyan bir derin öğrenme modeli olan EchoNet-Dynamic'i eğitmiştir [<a href="#ref-21">21</a>]. Model sol ventrikülün sınırını her karede çizmekte, EF'yi videonun tamamından tahmin etmekte ve EF'si azalmış kalp yetersizliğini işaretlemektedir. Stanford'un test videolarında model sol ventrikülü 0,92'lik bir Dice benzerlik katsayısıyla çizmiş, EF'yi 4,1 puanlık ortalama mutlak hatayla tahmin etmiş ve azalmış EF'yi 0,97'lik bir eğri altındaki alanla (AUC) sınıflandırmıştır. Başka bir sağlık sisteminden gelen videolarda ise hata 6,0 puan, AUC 0,96 olmuştur. Yazarlar 10.030 videoyu, araştırma kullanım sözleşmeleri kapsamında herkese açık bir kaynak olarak yayımlamıştır.</p>
@@ -4193,8 +4209,10 @@ three/build/three.module.js:
 <h2 id="weekly-project">Haftanın projesi: Görüntüleme laboratuvarı</h2>
 <p>Sanal kliniğin 3. aşamasında görüntüleme laboratuvarı açılmaktadır. 1. aşamada kliniğin hasta kaydı ve EKG laboratuvarı, 2. aşamada ise risk polikliniği açılmıştı. Artık kliniğe sine MR incelemeleri gelmektedir ve her inceleme için bir ön rapor hazırlanması gerekmektedir. Sanal kliniğin görüntüleme laboratuvarı, ACDC'deki gerçek ve anonimleştirilmiş incelemelerle çalışmaktadır.</p>
 <figure><img src="sekiller/w03_roadmap.png" alt="Şekilde sanal kliniğin on bir aşaması görülmektedir. 3. aşamada açılan görüntüleme laboratuvarı, açık bir arşivden gelen sine MR görüntülerini ve bu görüntüleri okuyan bir evrişimli ağı kliniğe eklemektedir." width="1425" height="515" loading="lazy"><figcaption>Şekilde sanal kliniğin on bir aşaması görülmektedir. 3. aşamada açılan görüntüleme laboratuvarı, açık bir arşivden gelen sine MR görüntülerini ve bu görüntüleri okuyan bir evrişimli ağı kliniğe eklemektedir.</figcaption></figure>
+<div class="box databox project" id="data-project"><p class="t"><span class="dtag">Projenin verileri</span> Görüntüleme laboratuvarının verileri</p><p>Projede yeni bir dosya kullanılmamaktadır. Projenin uygulaması ACDC'deki 90 hastanın dosyalarını indirmekte (1. konu), hastaların ölçüm tablosunu hesaplamakta (2. konu) ve ağı 4. konudaki kesitlerle eğitmektedir. Ön raporlar ACDC test kümesindeki 30 hasta için hazırlanmaktadır.</p><dl class="facts"><div><dt>Raporlar</dt><dd>30 test hastası (10 NOR, 10 DCM ve 10 HCM)</dd></div><div><dt>Lisans</dt><dd>ACDC, CC BY-NC-SA 4.0</dd></div></dl><p class="dlinks"><a href="#data-acdc">ACDC 1. konuda</a> · <a href="#data-measurements">Ölçüm tablosu 2. konuda</a> · <a href="#data-slices">Kesitler 4. konuda</a></p></div>
 <p><b>Bu aşamada kullanılan konular.</b> Bir ön rapor, haftanın iki yaklaşımının yan yana kullanılmasını gerektirmektedir. Uzman konturlarından yapılan ölçümler ve ACDC kuralları (Konu 1) grupların tanımlarını izlemektedir. Evrişimli ağ (Konu 4) ise grupları görüntülerden öğrenmektedir. Projede, bu iki kararı 30 test hastasının her biri için yan yana koyan tek bir uygulama kurulmaktadır. İki karar birbirinden farklı olduğunda rapor, incelemeyi uzman değerlendirmesine yönlendirmektedir. Laboratuvarın ekranı Python Notebook'taki küçük bir arayüzdür: Listeden bir hasta seçildiğinde ekranda kesitler, ağın olasılıkları ve rapor görüntülenmektedir.</p>
-<p><b>Haftanın vakası.</b> ACDC test kümesindeki 134 numaralı hasta 185 cm boyunda, 104 kg ağırlığındadır ve HKMP grubunda yer almaktadır. Uzman konturlarından yapılan ölçümlere göre sol ventrikülün diyastol sonu hacmi 111,1 mL, yani 48,1 mL/m², EF yüzde 62,2, en kalın duvar ise 16,4 mm'dir. Laboratuvar bu hasta için nasıl bir rapor yazmaktadır ve neden? Aşağıdaki 3B animasyonda hastanın MR incelemesi ve ölçümü adım adım izlenmekte, ardından gelen 3B sahne ise incelemenin laboratuvarda nasıl değerlendirildiğini göstermektedir.</p>
+<div class="box casebox"><p class="t">Haftanın vakası</p><p>ACDC test kümesindeki 134 numaralı hasta 185 cm boyunda, 104 kg ağırlığındadır ve HKMP grubunda yer almaktadır. Uzman konturlarından yapılan ölçümlere göre sol ventrikülün diyastol sonu hacmi 111,1 mL, yani 48,1 mL/m², EF yüzde 62,2, en kalın duvar ise 16,4 mm'dir. Laboratuvar bu hasta için nasıl bir rapor yazmaktadır ve neden?</p></div>
+<p>Aşağıdaki 3B animasyonda hastanın MR incelemesi ve ölçümü adım adım izlenmekte, ardından gelen 3B sahne ise incelemenin laboratuvarda nasıl değerlendirildiğini göstermektedir.</p>
 <div class="scene story" id="story-w03" data-story="w03"><p class="t">Haftanın vakası görüntüleme laboratuvarında</p><div class="view"></div><div class="cap" aria-live="polite"></div><div class="ctl steps"><button class="st" type="button">1. Hasta</button><button class="st" type="button">2. Görüntüleme</button><button class="st" type="button">3. Ölçüm</button><button class="st" type="button">4. Ön rapor</button></div><div class="ctl"><button class="prev" type="button" aria-label="Önceki adım">◀</button><button class="play" type="button">Oynat</button><button class="next" type="button" aria-label="Sonraki adım">▶</button></div><p class="small">Animasyon, ekrana geldiğinde adımları sırayla oynatmaktadır. Numaralı düğmeler bir adımı doğrudan açmakta, oklar ise bir adım geri ya da ileri gitmektedir. Sahneyi döndürmek için fareyle sürükleyiniz.</p><script type="application/json" class="story-data">{"steps": [{"title": "Hasta", "text": "ACDC test kümesindeki 134 numaralı hasta 185 cm boyunda ve 104 kg ağırlığındadır. Hastaya sine kardiyak MR incelemesi yapılmaktadır."}, {"title": "Görüntüleme", "text": "Masa tünele girmekte ve kalp, tabandan apekse kısa eksen kesitleriyle bir kalp döngüsü boyunca görüntülenmektedir."}, {"title": "Ölçüm", "text": "Uzman konturlarından yapılan ölçümlere göre sol ventrikülün diyastol sonu hacmi 111,1 mL, yani 48,1 mL/m², EF yüzde 62,2, en kalın duvar ise 16,4 mm'dir."}, {"title": "Ön rapor", "text": "Laboratuvar bu inceleme için bir ön rapor hazırlamaktadır. Haftanın projesinde ACDC kurallarının ve evrişimli ağın kararları her test hastası için yan yana konmakta, iki karar farklı olduğunda inceleme uzman değerlendirmesine yönlendirilmektedir."}], "labels": {"patient": "Hasta 134", "tech": "MR teknisyeni", "doc": "Kardiyolog"}, "stepWord": "Adım", "play": "Oynat", "pause": "Duraklat"}</script></div>
 <div class="scene" id="scene-mri3d"><p class="t">134 numaralı hastanın görüntüleme laboratuvarındaki incelemesi</p><div class="grid"><div class="view"></div><div><div class="ctl"></div><div class="readout"></div></div></div><p class="small">Sol ventrikülün bir modeli, incelemenin tabandan (üstte) apekse uzanan kısa eksen kesitleriyle birlikte görülmektedir. Boşluğunu ve duvarını karşılaştırmak için normal kalbi, geniş boşluklu ve ince duvarlı DKMP'yi ya da en kalın duvarı tabana yakın olan HKMP'li 134 numaralı hastayı seçiniz. Ağın kesitleri düğmesi, ağın okuduğu ortadaki üç kesiti işaretlemektedir; en kalın kesit kırmızıyla gösterilmektedir. Diyastol sonu ile sistol sonu arasındaki hareketi görmek için atım düğmesine basınız. Sahneyi döndürmek için fareyle sürükleyiniz. Model bir çizimdir; 134 numaralı hastanın duvar kalınlıkları ise konturlarından alınmıştır.</p></div>
 <div class="tablewrap"><table><tr><th>3. aşamanın sonucu</th><th>Değer</th></tr><tr><td>Üç gruptaki ACDC hastaları</td><td>90: 45 eğitim, 15 doğrulama, 30 test</td></tr><tr><td>Ağın girdisi</td><td>Bir kesitin ED ve ES kareleri (2 × 64 × 64); hasta başına üç orta kesit</td></tr><tr><td>Ağın eğitilebilir parametre sayısı</td><td>12.219</td></tr><tr><td>30 test hastasında doğruluk</td><td>Ağ 0,933 (kesitlerde 0,911); ACDC kuralları 0,967</td></tr><tr><td>Ağın normal, DKMP ve HKMP duyarlılıkları</td><td>1,000; 1,000 ve 0,800</td></tr><tr><td>Ağın makro F1 değeri</td><td>0,933</td></tr><tr><td>Kurallar ile ağın farklı karar verdiği hastalar</td><td>134 ve 146 (HKMP), 149 (DKMP)</td></tr><tr><td>134 numaralı hasta için ağın olasılıkları</td><td>Normal 0,70; DKMP 0,00; HKMP 0,30</td></tr></table></div>
@@ -4702,6 +4720,11 @@ IEEE Kıdemli Üyesi, ACM Profesyonel Üyesi</p>
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const ease = u => u < 0.5 ? 2*u*u : 1 - Math.pow(-2*u + 2, 2)/2;
   const lerp = (a, b, u) => a + (b - a)*u;
+  // the shortest turn from heading a to heading b
+  const angLerp = (a, b, u) => { const d = ((b - a + Math.PI) % (2*Math.PI) + 2*Math.PI) % (2*Math.PI) - Math.PI; return a + d*u; };
+  // footprints of the furniture on the floor: the check of a story uses them to find people walking through things
+  let OBS = null;
+  function block(kind, x, z, w, d, ry, seat){ if(OBS) OBS.push({name:kind + '@' + x.toFixed(2) + ',' + z.toFixed(2), x, z, hw:w/2, hd:d/2, ry:ry || 0, seat:!!seat}); }
 
   /* ------------------------------------------------------------ materials and shapes */
   const M = {};
@@ -5090,6 +5113,7 @@ IEEE Kıdemli Üyesi, ACM Profesyonel Üyesi</p>
     return {W, D};
   }
   function bed(scene, x, z, ry, c){
+    block('bed', x, z, 1.95, 0.82, ry, true);
     const g = new T3.Group(); g.position.set(x, 0, z); g.rotation.y = ry || 0; scene.add(g);
     g.add(at(box(1.95, 0.08, 0.82, 0x8c98a2, {metalness:0.4, roughness:0.4}), 0, 0.6, 0));
     [[-0.9, -0.36], [0.9, -0.36], [-0.9, 0.36], [0.9, 0.36]].forEach(p => g.add(at(cyl(0.025, 0.025, 0.6, 0x8c98a2, 10, {metalness:0.5}), p[0], 0.3, p[1])));
@@ -5098,6 +5122,7 @@ IEEE Kıdemli Üyesi, ACM Profesyonel Üyesi</p>
     return g;
   }
   function chair(scene, x, z, ry, c){
+    block('chair', x, z, 0.46, 0.46, ry, true);
     const g = new T3.Group(); g.position.set(x, 0, z); g.rotation.y = ry || 0; scene.add(g);
     g.add(at(box(0.46, 0.06, 0.46, c || 0x455a64), 0, 0.44, 0));
     g.add(at(box(0.46, 0.5, 0.05, c || 0x455a64), 0, 0.72, -0.21));
@@ -5106,6 +5131,7 @@ IEEE Kıdemli Üyesi, ACM Profesyonel Üyesi</p>
     return g;
   }
   function desk(scene, x, z, ry){
+    block('desk', x, z, 1.4, 0.7, ry);
     const g = new T3.Group(); g.position.set(x, 0, z); g.rotation.y = ry || 0; scene.add(g);
     g.add(at(box(1.4, 0.05, 0.7, 0xc8b08a), 0, 0.74, 0));
     [[-0.65, -0.3], [0.65, -0.3], [-0.65, 0.3], [0.65, 0.3]].forEach(p => g.add(at(box(0.05, 0.74, 0.05, 0x8d8d8d), p[0], 0.37, p[1])));
@@ -5126,11 +5152,13 @@ IEEE Kıdemli Üyesi, ACM Profesyonel Üyesi</p>
     return S;
   }
   function plant(scene, x, z){
+    block('plant', x, z, 0.4, 0.4, 0);
     scene.add(at(cyl(0.16, 0.12, 0.32, 0xb35a3c, 16), x, 0.16, z));
     const leaves = mat(0x4f8a4b);
     [[0, 0.55, 0, 0.22], [0.1, 0.72, 0.05, 0.16], [-0.09, 0.68, -0.05, 0.15]].forEach(p => { const s = new T3.Mesh(new T3.IcosahedronGeometry(p[3], 1), leaves); s.position.set(x + p[0], p[1], z + p[2]); s.castShadow = true; scene.add(s); });
   }
   function shelf(scene, x, z){
+    block('shelf', x, z, 0.36, 1.24, 0);
     const g = new T3.Group(); g.position.set(x, 0, z); scene.add(g);
     const wood = 0xa47c55;
     g.add(at(box(0.36, 1.7, 0.04, wood), 0, 0.85, -0.6)); g.add(at(box(0.36, 1.7, 0.04, wood), 0, 0.85, 0.6));
@@ -5142,6 +5170,7 @@ IEEE Kıdemli Üyesi, ACM Profesyonel Üyesi</p>
     return g;
   }
   function sink(scene, x, z){
+    block('sink', x, z, 0.84, 0.54, 0);
     const g = new T3.Group(); g.position.set(x, 0, z); scene.add(g);
     g.add(at(box(0.8, 0.85, 0.5, 0xe6e9ec), 0, 0.425, 0));
     g.add(at(box(0.84, 0.04, 0.54, 0xf7f8f9), 0, 0.87, 0));
@@ -5153,6 +5182,7 @@ IEEE Kıdemli Üyesi, ACM Profesyonel Üyesi</p>
     return g;
   }
   function cart(scene, x, z, ry, sw, sh){
+    block('cart', x, z, 0.55, 0.45, ry);
     const g = new T3.Group(); g.position.set(x, 0, z); g.rotation.y = ry || 0; scene.add(g);
     g.add(at(box(0.55, 0.06, 0.45, 0xdfe3e6), 0, 0.82, 0));
     g.add(at(box(0.5, 0.06, 0.4, 0xdfe3e6), 0, 0.3, 0));
@@ -5172,6 +5202,14 @@ IEEE Kıdemli Üyesi, ACM Profesyonel Üyesi</p>
     return l;
   }
 
+  // a swivel chair turns with the person who sits on it; an empty chair stands in the direction rest
+  function swivel(S, name, g, rest){
+    const st = S.state[name];
+    if(Math.hypot(st.p[0] - g.position.x, st.p[2] - g.position.z) < 0.4 && st.p[1] < S.P[name].hipH - 0.1){
+      const f = new T3.Vector3(0, 0, 1).applyQuaternion(st.q); g.rotation.y = Math.atan2(f.x, f.z);
+    } else g.rotation.y = rest;
+  }
+
   /* ------------------------------------------------------------ the stories */
   // keyframes of a person: {u, p:[x, y, z], m:'stand'|'sit'|'lie'|'lieL', ry, pose, walk}
   const W1 = {
@@ -5181,8 +5219,8 @@ IEEE Kıdemli Üyesi, ACM Profesyonel Üyesi</p>
       S.bed = bed(S.scene, 0.5, -1.9, 0);
       S.desk = desk(S.scene, -2.6, -1.9, 0);
       S.deskScreen = monitor(S.scene, -2.6, 0.765, -2.12, 0, 0.62, 0.38);
-      chair(S.scene, -2.6, -1.3, Math.PI, 0x37474f);
-      chair(S.scene, -1.55, -1.25, -Math.PI/2, 0x546e7a);
+      S.docChair = chair(S.scene, -2.6, -1.3, Math.PI, 0x37474f);
+      chair(S.scene, -1.35, -1.25, -Math.PI/2, 0x546e7a);
       const c = cart(S.scene, 1.95, -1.25, -0.6); S.cartScreen = c.S;
       S.wall = wallScreen(S.scene, -0.4, 1.8, -3.46, 0, 2.3, 1.3);
       plant(S.scene, -4.0, -3.0); plant(S.scene, 4.0, 0.6); sink(S.scene, 3.75, -3.25);
@@ -5201,56 +5239,76 @@ IEEE Kıdemli Üyesi, ACM Profesyonel Üyesi</p>
       S.plug = new T3.Vector3(1.75, 0.92, -1.12);
     },
     init(S){
-      S.put('patient', {p:[2.6, null, -3.2], m:'stand', ry:Math.PI, pose:'stand'});
-      S.put('nurse', {p:[3.0, null, -0.6], m:'stand', ry:-1.6, pose:'stand'});
+      S.put('patient', {p:[2.6, null, -3.15], m:'stand', ry:0, pose:'stand'});
+      S.put('nurse', {p:[3.4, null, -1.0], m:'stand', ry:-Math.PI/2, pose:'stand'});
       S.put('doc', {p:[-2.6, 0.52, -1.3], m:'sit', ry:Math.PI, pose:'type'});
       S.deskScreen.set('code', {title:'Python Notebook', rows:['# ' + (TR ? 'EKG laboratuvarı' : 'ECG laboratory'), 'ecg = pd.read_csv(file)', 'qt = qt_interval(ecg)']}, 0);
       S.cartScreen.set('blank', {}, 0); S.wall.set('logo', {text:TR ? 'Sanal kardiyoloji kliniği' : 'Virtual cardiology clinic'}, 0);
+      S.docChair.rotation.y = Math.PI;
     },
+    after(S){ swivel(S, 'doc', S.docChair, Math.PI/2); },
     steps: [
       {cam:[3.8, 3.3, 5.4, -0.4, 0.9, -1.5], run(S, u){
-        S.key('patient', u, [{u:0, p:[2.6, null, -3.2], ry:Math.PI, walk:true}, {u:0.18, p:[2.35, null, -2.35], walk:true}, {u:0.42, p:[2.0, null, -0.5], walk:true}, {u:0.82, p:[-0.95, null, -0.6], walk:true}, {u:1, p:[-1.0, null, -0.7], ry:-2.2}]);
-        S.key('doc', u, [{u:0, p:[-2.6, 0.52, -1.3], m:'sit', pose:'type', ry:Math.PI}, {u:0.55, p:[-2.6, 0.52, -1.3], m:'sit', pose:'type', ry:Math.PI}, {u:0.78, p:[-2.35, null, -1.05], m:'stand', pose:'stand', ry:1.4}, {u:1, p:[-2.3, null, -1.0], pose:'greet', ry:1.35}]);
+        // the patient comes in at the door, passes the nurse and the cart and stops in front of the desk
+        S.key('patient', u, [{u:0, p:[2.6, null, -3.15], ry:0}, {u:0.04, p:[2.6, null, -3.15], ry:0}, {u:0.2, p:[2.75, null, -1.9], walk:true}, {u:0.32, p:[2.75, null, -0.6], walk:true},
+                             {u:0.62, p:[0.4, null, -0.55], walk:true}, {u:0.8, p:[-0.85, null, -0.75], walk:true, ry:-1.75}, {u:1, p:[-0.85, null, -0.75], ry:-1.75}]);
+        S.key('nurse', u, [{u:0, p:[3.4, null, -1.0], ry:-Math.PI/2}, {u:0.12, p:[3.4, null, -1.0], ry:-2.6, pose:'greet'}, {u:0.32, p:[3.4, null, -1.0], ry:-1.9, pose:'greet'}, {u:0.42, p:[3.4, null, -1.0], ry:-1.6, pose:'stand'}, {u:1, p:[3.4, null, -1.0], ry:-1.6}]);
+        // the doctor turns on the chair, stands up beside it and steps toward the patient
+        S.key('doc', u, [{u:0, p:[-2.6, 0.52, -1.3], m:'sit', pose:'type', ry:Math.PI}, {u:0.5, p:[-2.6, 0.52, -1.3], m:'sit', pose:'type', ry:Math.PI}, {u:0.58, p:[-2.6, 0.52, -1.3], m:'sit', pose:'sit', ry:Math.PI/2},
+                         {u:0.7, p:[-2.25, null, -1.3], m:'stand', pose:'stand', ry:Math.PI/2}, {u:0.84, p:[-1.95, null, -0.95], walk:true, ry:1.39}, {u:0.92, p:[-1.95, null, -0.95], pose:'greet', ry:1.39}, {u:1, p:[-1.95, null, -0.95], pose:'greet', ry:1.39}]);
         S.label(['patient', 'doc', 'nurse']);
       }},
       {cam:[-0.35, 2.0, 1.55, -2.1, 0.95, -1.55], run(S, u){
-        S.key('patient', u, [{u:0, p:[-1.0, null, -0.7], ry:-2.2}, {u:0.18, p:[-1.25, null, -1.0], walk:true}, {u:0.3, p:[-1.55, 0.52, -1.25], m:'sit', pose:'sit', ry:-Math.PI/2}, {u:1, p:[-1.55, 0.52, -1.25], m:'sit', pose:'sit', ry:-Math.PI/2}]);
-        S.key('doc', u, [{u:0, p:[-2.3, null, -1.0], pose:'greet', ry:1.35}, {u:0.3, p:[-2.6, 0.52, -1.3], m:'sit', pose:'hands', ry:Math.PI/2}, {u:1, p:[-2.6, 0.52, -1.3], m:'sit', pose:'hands', ry:Math.PI/2}]);
+        // the doctor goes back to his chair and sits facing the patient; then the patient sits on her chair
+        S.key('doc', u, [{u:0, p:[-1.95, null, -0.95], pose:'greet', ry:1.39}, {u:0.06, p:[-1.95, null, -0.95], pose:'stand', ry:1.39}, {u:0.2, p:[-2.25, null, -1.3], walk:true, ry:Math.PI/2},
+                         {u:0.32, p:[-2.6, 0.52, -1.3], m:'sit', pose:'sit', ry:Math.PI/2}, {u:0.42, p:[-2.6, 0.52, -1.3], m:'sit', pose:'hands', ry:Math.PI/2}, {u:1, p:[-2.6, 0.52, -1.3], m:'sit', pose:'hands', ry:Math.PI/2}]);
+        S.key('patient', u, [{u:0, p:[-0.85, null, -0.75], ry:-1.75}, {u:0.3, p:[-0.85, null, -0.75], ry:-1.75}, {u:0.45, p:[-1.85, null, -0.8], walk:true}, {u:0.55, p:[-1.6, null, -1.25], walk:true, ry:-Math.PI/2},
+                             {u:0.68, p:[-1.35, 0.52, -1.25], m:'sit', pose:'sit', ry:-Math.PI/2}, {u:1, p:[-1.35, 0.52, -1.25], m:'sit', pose:'sit', ry:-Math.PI/2}]);
         S.deskScreen.set('values', {title:'VC-0317', color:'#1f5f8b', rows:[[TR ? 'Yaş, cinsiyet' : 'Age, sex', TR ? '67, kadın' : '67, female'], [TR ? 'Kan basıncı' : 'Blood pressure', '121/71 mmHg'], ['LVEF', TR ? 'yüzde 63' : '63 percent'], [TR ? 'Şikâyet' : 'Complaint', TR ? 'çarpıntı' : 'palpitations']]}, S.now);
         S.wall.set('values', {title:TR ? 'VC-0317 · Poliklinik' : 'VC-0317 · Outpatient clinic', color:'#1f5f8b', rows:[[TR ? 'Kan basıncı' : 'Blood pressure', '121/71 mmHg'], [TR ? 'Sol ventrikül EF' : 'Left ventricular EF', TR ? 'yüzde 63' : '63 percent'], [TR ? 'İstenen tetkik' : 'Requested test', TR ? '12 derivasyonlu EKG' : '12-lead ECG', '#b97813']]}, S.now);
         S.label(['patient', 'doc']);
       }},
       {cam:[2.3, 2.35, 1.35, 0.45, 0.85, -2.0], run(S, u){
-        S.key('patient', u, [{u:0, p:[-1.55, 0.52, -1.25], m:'sit', pose:'sit', ry:-Math.PI/2}, {u:0.1, p:[-1.3, null, -1.0], m:'stand', pose:'stand', ry:1.4}, {u:0.3, p:[0.4, null, -1.05], ry:1.6, walk:true},
-                               {u:0.37, p:[0.45, 0.84, -1.58], m:'sit', pose:'sit', ry:0}, {u:0.47, p:[0.45, 0.9, -1.9], m:'lie', pose:'lie', ry:Math.PI/2}, {u:1, p:[0.45, 0.9, -1.9], m:'lie', pose:'lie', ry:Math.PI/2}]);
-        S.key('nurse', u, [{u:0, p:[3.0, null, -0.6], ry:-1.6}, {u:0.2, p:[3.0, null, -0.6], ry:-1.6}, {u:0.32, p:[2.7, null, -2.65], walk:true}, {u:0.45, p:[0.35, null, -2.62], walk:true}, {u:0.5, p:[0.35, null, -2.6], ry:0, pose:'reach'}, {u:1, p:[0.35, null, -2.6], ry:0, pose:'reach'}]);
-        S.key('doc', u, [{u:0, p:[-2.6, 0.52, -1.3], m:'sit', pose:'hands', ry:Math.PI/2}, {u:0.4, p:[-2.6, 0.52, -1.3], m:'sit', pose:'type', ry:Math.PI}, {u:1, p:[-2.6, 0.52, -1.3], m:'sit', pose:'type', ry:Math.PI}]);
-        S.electrodes(clamp((u - 0.5)/0.38, 0, 1));
-        S.cartScreen.set(u > 0.9 ? 'ecg' : 'blank', {hr:85}, S.now);
-        if(u > 0.9) S.wall.set('ecg', {hr:85, title:TR ? '12 derivasyonlu EKG kaydı · D2' : 'Recording the 12-lead ECG · lead II'}, S.now);
+        // the patient stands up, walks round her chair to the bed, sits on its edge and lies down
+        S.key('patient', u, [{u:0, p:[-1.35, 0.52, -1.25], m:'sit', pose:'sit', ry:-Math.PI/2}, {u:0.04, p:[-1.35, 0.52, -1.25], m:'sit', pose:'sit', ry:-Math.PI/2}, {u:0.14, p:[-1.6, null, -1.25], m:'stand', pose:'stand', ry:-Math.PI/2},
+                             {u:0.22, p:[-1.85, null, -0.8], walk:true}, {u:0.42, p:[0.05, null, -0.8], walk:true}, {u:0.52, p:[0.45, null, -1.2], walk:true, ry:0},
+                             {u:0.6, p:[0.45, 0.84, -1.6], m:'sit', pose:'sit', ry:0}, {u:0.72, p:[0.5, 0.9, -1.9], m:'lie', pose:'lie', ry:Math.PI/2}, {u:1, p:[0.5, 0.9, -1.9], m:'lie', pose:'lie', ry:Math.PI/2}]);
+        // the nurse walks behind the bed and puts on the electrodes
+        S.key('nurse', u, [{u:0, p:[3.4, null, -1.0], ry:-1.6}, {u:0.18, p:[3.4, null, -1.0], ry:-1.6}, {u:0.38, p:[3.0, null, -2.65], walk:true}, {u:0.64, p:[0.75, null, -2.72], walk:true},
+                           {u:0.7, p:[0.6, null, -2.62], walk:true, ry:0}, {u:0.75, p:[0.6, null, -2.62], ry:0, pose:'reach'}, {u:1, p:[0.6, null, -2.62], ry:0, pose:'reach'}]);
+        S.key('doc', u, [{u:0, p:[-2.6, 0.52, -1.3], m:'sit', pose:'hands', ry:Math.PI/2}, {u:0.3, p:[-2.6, 0.52, -1.3], m:'sit', pose:'hands', ry:Math.PI/2}, {u:0.42, p:[-2.6, 0.52, -1.3], m:'sit', pose:'type', ry:Math.PI}, {u:1, p:[-2.6, 0.52, -1.3], m:'sit', pose:'type', ry:Math.PI}]);
+        S.electrodes(clamp((u - 0.74)/0.2, 0, 1));
+        S.cartScreen.set(u > 0.95 ? 'ecg' : 'blank', {hr:85}, S.now);
+        if(u > 0.95) S.wall.set('ecg', {hr:85, title:TR ? '12 derivasyonlu EKG kaydı · D2' : 'Recording the 12-lead ECG · lead II'}, S.now);
         S.label(['patient', 'nurse']);
       }},
       {cam:[1.55, 1.75, 0.85, -0.1, 1.45, -3.2], run(S, u){
         S.electrodes(1);
-        S.key('nurse', u, [{u:0, p:[0.35, null, -2.6], ry:0, pose:'reach'}, {u:0.12, p:[0.35, null, -2.6], ry:0, pose:'stand'}, {u:0.4, p:[1.45, null, -2.75], walk:true}, {u:1, p:[1.45, null, -2.75], ry:-0.35, pose:'hands'}]);
+        S.key('nurse', u, [{u:0, p:[0.6, null, -2.62], ry:0, pose:'reach'}, {u:0.12, p:[0.6, null, -2.62], ry:0, pose:'stand'}, {u:0.3, p:[1.5, null, -2.8], walk:true, ry:-0.35}, {u:0.38, p:[1.5, null, -2.8], ry:-0.35, pose:'hands'}, {u:1, p:[1.5, null, -2.8], ry:-0.35, pose:'hands'}]);
         const rep = [[TR ? 'Kalp hızı 85 atım/dk · QT 391 ms' : 'Heart rate 85 bpm · QT 391 ms', '#1d2327'], [TR ? 'QTc 465 ms · UZAMIŞ' : 'QTc 465 ms · PROLONGED', '#b3261e']];
         S.cartScreen.set('ecg', {hr:85, report:rep}, S.now);
         S.wall.set('report', {title:TR ? 'Otomatik rapor · VC-0317' : 'Automatic report · VC-0317', color:'#5a6770', rows:[[TR ? 'Kalp hızı: 85 atım/dk' : 'Heart rate: 85 bpm'], ['QT: 391 ms'], ['QTc: 465 ms', '#b3261e']], flag:TR ? 'QTc uzamış olarak işaretlenmiştir' : 'QTc marked as prolonged'}, S.now);
-        S.label(['nurse', 'patient']);
+        S.label(['nurse']);
       }},
       {cam:[0.75, 1.95, 1.25, -0.9, 1.5, -3.1], run(S, u){
         S.electrodes(1);
-        S.put('nurse', {p:[1.45, null, -2.75], m:'stand', ry:-0.35, pose:'hands'});
-        S.key('doc', u, [{u:0, p:[-2.6, 0.52, -1.3], m:'sit', pose:'type', ry:Math.PI}, {u:0.15, p:[-2.3, null, -1.0], m:'stand', pose:'stand', ry:1.2}, {u:0.32, p:[-1.75, null, -1.05], walk:true}, {u:0.6, p:[-1.75, null, -2.85], walk:true}, {u:0.72, p:[-1.75, null, -2.85], ry:0.35, pose:'pointL'}, {u:1, p:[-1.75, null, -2.85], ry:0.35, pose:'pointL'}]);
+        S.put('nurse', {p:[1.5, null, -2.8], m:'stand', ry:-0.35, pose:'hands'});
+        // the doctor stands up beside his chair and walks round the empty chair of the patient and the head of the bed to the wall screen
+        S.key('doc', u, [{u:0, p:[-2.6, 0.52, -1.3], m:'sit', pose:'type', ry:Math.PI}, {u:0.06, p:[-2.6, 0.52, -1.3], m:'sit', pose:'sit', ry:Math.PI/2}, {u:0.15, p:[-2.25, null, -1.3], m:'stand', pose:'stand', ry:Math.PI/2},
+                         {u:0.25, p:[-2.05, null, -0.75], walk:true}, {u:0.38, p:[-0.85, null, -0.75], walk:true}, {u:0.5, p:[-0.85, null, -1.95], walk:true}, {u:0.6, p:[-1.1, null, -2.75], walk:true},
+                         {u:0.67, p:[-1.7, null, -2.85], walk:true, ry:0.35}, {u:0.75, p:[-1.7, null, -2.85], ry:0.35, pose:'pointL'}, {u:1, p:[-1.7, null, -2.85], ry:0.35, pose:'pointL'}]);
         S.wall.set('calipers', {title:TR ? 'Laboratuvarın kendi ölçümü · D2' : 'The measurement of the laboratory · lead II', q:'QT', ask:'QTc = ?'}, S.now);
-        S.bubble('doc', u > 0.62 ? (TR ? 'QTc gerçekten uzamış mı?' : 'Is the QTc really prolonged?') : '');
+        S.bubble('doc', u > 0.72 ? (TR ? 'QTc gerçekten uzamış mı?' : 'Is the QTc really prolonged?') : '');
         S.label(['doc']);
       }},
-      {cam:[1.1, 2.25, 1.75, -0.4, 1.7, -3.3], run(S, u){
+      {cam:[0.8, 2.4, 2.4, -1.25, 1.45, -3.0], run(S, u){
         S.electrodes(1);
-        S.put('nurse', {p:[1.45, null, -2.75], m:'stand', ry:-0.35, pose:'hands'});
+        S.put('nurse', {p:[1.5, null, -2.8], m:'stand', ry:-0.35, pose:'hands'});
         S.bubble('doc', '');
-        S.key('doc', u, [{u:0, p:[-1.75, null, -2.85], ry:0.35, pose:'pointL'}, {u:0.25, p:[-1.75, null, -1.1], walk:true}, {u:0.4, p:[-2.6, 0.52, -1.3], m:'sit', pose:'type', ry:Math.PI}, {u:1, p:[-2.6, 0.52, -1.3], m:'sit', pose:'type', ry:Math.PI}]);
+        // the same way back, and the doctor sits down beside the desk and turns to the screen
+        S.key('doc', u, [{u:0, p:[-1.7, null, -2.85], ry:0.35, pose:'pointL'}, {u:0.08, p:[-1.7, null, -2.85], ry:0.35, pose:'stand'}, {u:0.15, p:[-1.1, null, -2.75], walk:true}, {u:0.28, p:[-0.85, null, -1.95], walk:true},
+                         {u:0.4, p:[-0.85, null, -0.75], walk:true}, {u:0.52, p:[-2.05, null, -0.75], walk:true}, {u:0.6, p:[-2.25, null, -1.3], walk:true, ry:Math.PI/2},
+                         {u:0.7, p:[-2.6, 0.52, -1.3], m:'sit', pose:'sit', ry:Math.PI/2}, {u:0.8, p:[-2.6, 0.52, -1.3], m:'sit', pose:'type', ry:Math.PI}, {u:1, p:[-2.6, 0.52, -1.3], m:'sit', pose:'type', ry:Math.PI}]);
         const ids = []; for(let k = 301; k <= 324; k++) ids.push('VC-0' + k);
         S.wall.set('list', {title:TR ? 'Günlük liste · 24 EKG' : 'Daily list · 24 ECGs', color:'#1f5f8b', items:ids, mark:'VC-0317', cols:4, check:true, speed:0.18}, S.now);
         S.deskScreen.set('code', {title:'Python Notebook', rows:['# ' + (TR ? 'günlük listenin bütün EKG\'leri' : 'every ECG of the daily list'), 'for pid in day:', '    ecg = read_ecg(pid)', '    pr, qrs, qt = measure(ecg)', '    qtc = qt / sqrt(rr)', 'bland_altman(auto, ref)']}, S.now);
@@ -5265,8 +5323,8 @@ IEEE Kıdemli Üyesi, ACM Profesyonel Üyesi</p>
       room(S.scene, {w:9, d:7, door:2.7, sign:S.sign, signX:0.3, stripe:0xf1c27d, windowZ:1.1, wall:0xf6f4f0, clock:[-2.2, 2.45], poster:{z:-2.45, kind:'heart'}});
       S.desk = desk(S.scene, -2.55, -1.75, Math.PI/2);
       S.deskScreen = monitor(S.scene, -2.65, 0.765, -2.2, -Math.PI/2 + 0.5, 0.5, 0.32);
-      chair(S.scene, -3.25, -1.75, Math.PI/2, 0x37474f);
-      chair(S.scene, -1.75, -2.1, -Math.PI/2, 0x6d4c41); chair(S.scene, -1.75, -1.35, -Math.PI/2, 0x6d4c41);
+      S.docChair = chair(S.scene, -3.25, -1.75, Math.PI/2, 0x37474f);
+      chair(S.scene, -1.5, -2.1, -Math.PI/2, 0x6d4c41); chair(S.scene, -1.5, -1.35, -Math.PI/2, 0x6d4c41);
       S.wall = wallScreen(S.scene, 0.65, 1.8, -3.46, 0, 2.6, 1.45);
       plant(S.scene, -4.0, -3.0); plant(S.scene, 3.9, 0.8); shelf(S.scene, -4.25, -0.4);
       S.addPerson('patient', person({female:true, skin:1, hair:0xd6d6d6, hairStyle:'bun', top:0x8d6e63, bottom:0x4e5b6a, skirt:true, scale:0.9}));
@@ -5276,9 +5334,9 @@ IEEE Kıdemli Üyesi, ACM Profesyonel Üyesi</p>
       S.cane = new T3.Mesh(new T3.CylinderGeometry(0.014, 0.014, 0.86, 8), mat(0x5d4037)); S.cane.castShadow = true; S.scene.add(S.cane);
     },
     init(S){
-      S.put('patient', {p:[2.7, null, -3.1], m:'stand', ry:Math.PI, pose:'cane'});
-      S.put('rel', {p:[3.05, null, -3.3], m:'stand', ry:Math.PI, pose:'stand'});
-      S.put('nurse', {p:[2.2, null, -0.6], m:'stand', ry:-2.4, pose:'stand'});
+      S.put('patient', {p:[2.55, null, -3.05], m:'stand', ry:-0.12, pose:'cane'});
+      S.put('rel', {p:[2.05, null, -3.15], m:'stand', ry:0, pose:'stand'});
+      S.put('nurse', {p:[1.1, null, -2.5], m:'stand', ry:1.95, pose:'stand'});
       S.put('doc', {p:[-3.25, 0.52, -1.75], m:'sit', ry:Math.PI/2, pose:'type'});
       S.deskScreen.set('code', {title:'Python Notebook', rows:['# ' + (TR ? 'kalp yetersizliği birimi' : 'heart failure unit'), 'hf = registry[registry.hf == 1]']}, 0);
       S.wall.set('logo', {text:TR ? 'Sanal kardiyoloji kliniği' : 'Virtual cardiology clinic'}, 0);
@@ -5289,18 +5347,24 @@ IEEE Kıdemli Üyesi, ACM Profesyonel Üyesi</p>
       const sitting = S.state.patient.m !== 'stand';
       S.cane.position.set(h.x, sitting ? 0.43 : h.y - 0.43, h.z + (sitting ? 0.12 : 0));
       S.cane.rotation.set(sitting ? 0.22 : 0, 0, 0);
+      swivel(S, 'doc', S.docChair, Math.PI/2);
     },
     steps: [
       {cam:[3.5, 3.1, 5.5, 0.2, 0.9, -1.6], run(S, u){
-        S.key('patient', u, [{u:0, p:[2.7, null, -3.1], ry:Math.PI, pose:'cane', walk:true}, {u:0.25, p:[2.5, null, -2.3], pose:'cane', walk:true, slow:true}, {u:1, p:[1.0, null, -0.6], ry:-1.9, pose:'cane', walk:true, slow:true}]);
-        S.key('rel', u, [{u:0, p:[3.05, null, -3.3], ry:Math.PI, walk:true}, {u:0.3, p:[2.95, null, -2.4], walk:true}, {u:1, p:[1.55, null, -0.2], ry:-2.0, walk:true}]);
-        S.key('nurse', u, [{u:0, p:[2.2, null, -0.6], ry:-2.4}, {u:0.35, p:[2.2, null, -0.6], ry:-2.6, pose:'greet'}, {u:0.6, p:[2.2, null, -0.6], ry:-2.6, pose:'stand'}, {u:1, p:[-0.6, null, -0.3], walk:true, ry:-1.6}]);
+        // the patient and her daughter come in through the door, and the nurse greets them and shows them the desk of the doctor
+        S.key('patient', u, [{u:0, p:[2.55, null, -3.05], ry:-0.12, pose:'cane'}, {u:0.25, p:[2.45, null, -2.25], pose:'cane', walk:true, slow:true}, {u:1, p:[1.0, null, -0.6], ry:-1.9, pose:'cane', walk:true, slow:true}]);
+        S.key('rel', u, [{u:0, p:[2.05, null, -3.15], ry:0}, {u:0.25, p:[2.04, null, -2.61], walk:true}, {u:1, p:[0.59, null, -0.96], ry:-1.9, walk:true}]);
+        S.key('nurse', u, [{u:0, p:[1.1, null, -2.5], ry:1.95}, {u:0.3, p:[1.1, null, -2.5], ry:1.95, pose:'greet'}, {u:0.38, p:[1.1, null, -2.5], ry:0.25, pose:'pointR'}, {u:0.55, p:[1.1, null, -2.5], ry:0.25, pose:'pointR'},
+                           {u:0.65, p:[1.1, null, -2.5], ry:0.9, pose:'stand'}, {u:1, p:[1.1, null, -2.5], ry:1.2, pose:'stand'}]);
         S.label(['patient', 'rel', 'nurse']);
       }},
       {cam:[1.7, 2.35, 2.5, -1.0, 1.3, -2.5], run(S, u){
-        S.key('patient', u, [{u:0, p:[1.0, null, -0.6], ry:-1.9, pose:'cane'}, {u:0.35, p:[-1.75, 0.5, -2.1], m:'sit', pose:'sit', ry:-Math.PI/2, walk:true}, {u:1, p:[-1.75, 0.5, -2.1], m:'sit', pose:'sit', ry:-Math.PI/2}]);
-        S.key('rel', u, [{u:0, p:[1.55, null, -0.2], ry:-2.0}, {u:0.4, p:[-1.75, 0.52, -1.35], m:'sit', pose:'sit', ry:-Math.PI/2, walk:true}, {u:1, p:[-1.75, 0.52, -1.35], m:'sit', pose:'sit', ry:-Math.PI/2}]);
-        S.key('nurse', u, [{u:0, p:[-0.6, null, -0.3], ry:-1.6}, {u:0.5, p:[3.7, null, -1.4], walk:true}, {u:1, p:[3.7, null, -1.4], ry:-1.9}]);
+        // the patient takes the near chair and her daughter goes round to the far one; both sit facing the doctor, and the nurse goes back to her place
+        S.key('patient', u, [{u:0, p:[1.0, null, -0.6], ry:-1.9, pose:'cane'}, {u:0.35, p:[-1.92, null, -0.75], pose:'cane', walk:true, slow:true}, {u:0.45, p:[-1.92, null, -1.35], pose:'cane', walk:true, slow:true, ry:-Math.PI/2},
+                             {u:0.57, p:[-1.5, 0.5, -1.35], m:'sit', pose:'sit', ry:-Math.PI/2}, {u:1, p:[-1.5, 0.5, -1.35], m:'sit', pose:'sit', ry:-Math.PI/2}]);
+        S.key('rel', u, [{u:0, p:[0.59, null, -0.96], ry:-1.9}, {u:0.25, p:[-0.9, null, -2.7], walk:true}, {u:0.35, p:[-1.92, null, -2.72], walk:true}, {u:0.43, p:[-1.92, null, -2.1], walk:true, ry:-Math.PI/2},
+                         {u:0.53, p:[-1.5, 0.52, -2.1], m:'sit', pose:'sit', ry:-Math.PI/2}, {u:1, p:[-1.5, 0.52, -2.1], m:'sit', pose:'sit', ry:-Math.PI/2}]);
+        S.key('nurse', u, [{u:0, p:[1.1, null, -2.5], ry:1.2}, {u:0.25, p:[1.1, null, -2.5], ry:-1.2}, {u:0.45, p:[1.1, null, -2.5], ry:-1.2}, {u:0.72, p:[3.7, null, -1.4], walk:true}, {u:1, p:[3.7, null, -1.4], ry:-1.9}]);
         S.key('doc', u, [{u:0, p:[-3.25, 0.52, -1.75], m:'sit', ry:Math.PI/2, pose:'type'}, {u:0.45, p:[-3.25, 0.52, -1.75], m:'sit', ry:Math.PI/2, pose:'hands'}, {u:1, p:[-3.25, 0.52, -1.75], m:'sit', ry:Math.PI/2, pose:'hands'}]);
         const rows = [['LVEF', TR ? 'yüzde 60' : '60 percent'], [TR ? 'Sol atriyum hacim indeksi' : 'Left atrial volume index', '45 mL/m²'], ["E/e'", '19'], ['eGFR', TR ? '52 mL/dk/1,73 m²' : '52 mL/min/1.73 m²'], ['NT-proBNP', TR ? '3.515 pg/mL' : '3,515 pg/mL', '#b3261e']];
         S.wall.set('values', {title:TR ? 'VC-0303 · 79 yaşında kadın · HFpEF' : 'VC-0303 · 79-year-old woman · HFpEF', color:'#8d5a1b', rows}, S.now);
@@ -5308,13 +5372,16 @@ IEEE Kıdemli Üyesi, ACM Profesyonel Üyesi</p>
         S.label(['patient', 'rel', 'doc']);
       }},
       {cam:[1.95, 1.9, 1.35, 0.4, 1.55, -3.2], run(S, u){
-        S.key('doc', u, [{u:0, p:[-3.25, 0.52, -1.75], m:'sit', ry:Math.PI/2, pose:'hands'}, {u:0.2, p:[-3.0, null, -1.15], m:'stand', pose:'stand', ry:0.6}, {u:0.35, p:[-2.6, null, -0.85], walk:true}, {u:0.6, p:[-0.95, null, -2.75], walk:true}, {u:0.72, p:[-0.95, null, -2.75], ry:0.35, pose:'pointL'}, {u:1, p:[-0.95, null, -2.75], ry:0.35, pose:'pointL'}]);
+        // the doctor turns on her chair, stands up and walks round the far end of the desk to the wall screen
+        S.key('doc', u, [{u:0, p:[-3.25, 0.52, -1.75], m:'sit', ry:Math.PI/2, pose:'hands'}, {u:0.1, p:[-3.25, 0.52, -1.75], m:'sit', ry:Math.PI, pose:'sit'}, {u:0.2, p:[-3.25, null, -2.22], m:'stand', pose:'stand', ry:Math.PI},
+                         {u:0.28, p:[-3.05, null, -2.95], walk:true}, {u:0.5, p:[-1.25, null, -2.95], walk:true}, {u:0.58, p:[-0.95, null, -2.75], walk:true, ry:0.35},
+                         {u:0.66, p:[-0.95, null, -2.75], ry:0.35, pose:'pointL'}, {u:1, p:[-0.95, null, -2.75], ry:0.35, pose:'pointL'}]);
         S.wall.set('km', {title:TR ? 'Kayıttaki HFpEF hastaları' : 'Patients with HFpEF in the registry', color:'#8d5a1b', xlab:TR ? 'izlem süresi (ay)' : 'follow-up (months)',
           curves:[{s24:0.788, c:'#2e7d32', lab:TR ? 'HFpEF: 0,788' : 'HFpEF: 0.788', dy:-6}]}, S.now);
         S.label(['doc', 'patient', 'rel']);
       }},
       {cam:[2.6, 2.3, 2.6, 0.2, 1.5, -2.8], run(S, u){
-        S.key('doc', u, [{u:0, p:[-0.95, null, -2.75], ry:0.35, pose:'pointL'}, {u:0.45, p:[-0.95, null, -2.75], ry:-0.6, pose:'hands'}, {u:1, p:[-0.95, null, -2.75], ry:-0.75, pose:'hands'}]);
+        S.key('doc', u, [{u:0, p:[-0.95, null, -2.75], ry:0.35, pose:'pointL'}, {u:0.45, p:[-0.95, null, -2.75], ry:-0.35, pose:'hands'}, {u:1, p:[-0.95, null, -2.75], ry:-0.45, pose:'hands'}]);
         S.wall.set('clusters', {title:TR ? '407 hasta · dokuz değişken · k-means' : '407 patients · nine variables · k-means', color:'#8d5a1b', mark:'VC-0303'}, S.now);
         S.bubble('doc', u > 0.35 ? (TR ? 'Bu prognoz VC-0303\'e uyuyor mu?' : 'Does this prognosis fit VC-0303?') : '');
         S.label(['doc', 'patient', 'rel']);
@@ -5339,7 +5406,7 @@ IEEE Kıdemli Üyesi, ACM Profesyonel Üyesi</p>
       S.desk = desk(S.scene, 2.6, -3.1, 0);
       S.ws = monitor(S.scene, 2.25, 0.765, -3.32, 0.12, 0.62, 0.38);
       S.ws2 = monitor(S.scene, 2.95, 0.765, -3.32, -0.12, 0.62, 0.38);
-      chair(S.scene, 2.25, -2.45, Math.PI, 0x37474f); chair(S.scene, 3.25, -2.45, Math.PI, 0x37474f);
+      S.docChair = chair(S.scene, 2.25, -2.45, Math.PI, 0x37474f); S.techChair = chair(S.scene, 3.25, -2.45, Math.PI, 0x37474f);
       S.wall = wallScreen(S.scene, 1.35, 1.8, -3.96, 0, 2.2, 1.25);
       plant(S.scene, 4.4, -3.6);
       S.addPerson('patient', person({skin:1, hair:0x3d2b1f, top:0x6b8f71, bottom:0x34495e, scale:1.07, wide:1.18}));
@@ -5354,6 +5421,10 @@ IEEE Kıdemli Üyesi, ACM Profesyonel Üyesi</p>
       S.ws.set('blank', {}, 0); S.ws2.set('blank', {}, 0);
       S.wall.set('logo', {text:TR ? 'Sanal kardiyoloji kliniği' : 'Virtual cardiology clinic'}, 0);
     },
+    after(S){
+      // the two chairs of the control desk turn with the person who sits on them
+      swivel(S, 'doc', S.docChair, Math.PI); swivel(S, 'tech', S.techChair, Math.PI);
+    },
     steps: [
       {cam:[3.3, 3.2, 4.6, -1.3, 0.9, -1.5], run(S, u){
         S.tableZ(-0.75);
@@ -5366,14 +5437,16 @@ IEEE Kıdemli Üyesi, ACM Profesyonel Üyesi</p>
         const z = lerp(-0.75, -2.25, ease(clamp(u/0.6, 0, 1)));
         S.tableZ(z);
         S.key('patient', u, [{u:0, p:[-2.6, 0.9, 0.0], m:'lie', pose:'lie', ry:0}, {u:0.6, p:[-2.6, 0.9, -1.5], m:'lie', pose:'lie', ry:0}, {u:1, p:[-2.6, 0.9, -1.5], m:'lie', pose:'lie', ry:0}]);
-        S.key('tech', u, [{u:0, p:[-1.95, null, -0.6], ry:-1.6, pose:'reach'}, {u:0.25, p:[-1.6, null, -0.2], ry:1.2, pose:'stand', walk:true}, {u:0.75, p:[3.25, 0.52, -2.45], m:'sit', pose:'type', ry:Math.PI, walk:true}, {u:1, p:[3.25, 0.52, -2.45], m:'sit', pose:'type', ry:Math.PI}]);
+        // the technician walks to the control desk, turns her chair towards her, sits and turns back to the screens
+        S.key('tech', u, [{u:0, p:[-1.95, null, -0.6], ry:-1.6, pose:'reach'}, {u:0.2, p:[-1.6, null, -0.2], ry:1.2, pose:'stand', walk:true}, {u:0.55, p:[2.0, null, -1.4], walk:true}, {u:0.66, p:[3.25, null, -1.95], walk:true},
+                          {u:0.72, p:[3.25, null, -1.95], ry:0, pose:'stand'}, {u:0.8, p:[3.25, 0.52, -2.45], m:'sit', pose:'sit', ry:0}, {u:0.9, p:[3.25, 0.52, -2.45], m:'sit', pose:'sit', ry:Math.PI}, {u:1, p:[3.25, 0.52, -2.45], m:'sit', pose:'type', ry:Math.PI}]);
         if(u > 0.55){ S.ws.set('mri', {title:TR ? 'Kısa eksen · tabandan apekse' : 'Short axis · base to apex', n:9, thick:true}, S.now); S.wall.set('mri', {title:TR ? 'Sine MR · 134 numaralı hasta' : 'Cine MRI · patient 134', n:9, thick:true}, S.now); }
         S.label(['patient', 'tech']);
       }},
       {cam:[2.75, 2.45, -1.2, 2.6, 1.0, -3.35], run(S, u){
         S.tableZ(-2.25);
         S.put('patient', {p:[-2.6, 0.9, -1.5], m:'lie', ry:0, pose:'lie'});
-        S.put('tech', {p:[3.25, 0.52, -2.45], m:'sit', pose:'hands', ry:Math.PI - 0.5});
+        S.put('tech', {p:[3.25, 0.52, -2.45], m:'sit', pose:'hands', ry:Math.PI + 0.45});
         S.key('doc', u, [{u:0, p:[2.25, 0.52, -2.45], m:'sit', pose:'type', ry:Math.PI}, {u:1, p:[2.25, 0.52, -2.45], m:'sit', pose:'type', ry:Math.PI}]);
         const rows = [TR ? 'EDV 111,1 mL · 48,1 mL/m²' : 'EDV 111.1 mL · 48.1 mL/m²', TR ? 'EF yüzde 62,2' : 'EF 62.2 percent', TR ? 'En kalın duvar 16,4 mm' : 'Thickest wall 16.4 mm'];
         S.ws.set('mri', {title:TR ? 'Uzman konturları' : 'Expert contours', n:3, thick:true, contour:true, rows:u > 0.3 ? rows : null}, S.now);
@@ -5384,8 +5457,10 @@ IEEE Kıdemli Üyesi, ACM Profesyonel Üyesi</p>
       {cam:[2.6, 2.3, 1.2, 0.7, 1.6, -3.6], run(S, u){
         S.tableZ(-2.25);
         S.put('patient', {p:[-2.6, 0.9, -1.5], m:'lie', ry:0, pose:'lie'});
-        S.put('tech', {p:[3.25, 0.52, -2.45], m:'sit', pose:'hands', ry:Math.PI - 0.5});
-        S.key('doc', u, [{u:0, p:[2.25, 0.52, -2.45], m:'sit', pose:'type', ry:Math.PI}, {u:0.18, p:[2.0, null, -2.05], m:'stand', pose:'stand', ry:-2.0}, {u:0.3, p:[1.2, null, -1.9], walk:true}, {u:0.6, p:[-0.15, null, -3.5], walk:true}, {u:0.72, p:[-0.15, null, -3.5], ry:0.35, pose:'pointL'}, {u:1, p:[-0.15, null, -3.5], ry:0.35, pose:'pointL'}]);
+        S.put('tech', {p:[3.25, 0.52, -2.45], m:'sit', pose:'hands', ry:Math.PI + 0.45});
+        // the cardiologist turns his chair towards the room, stands up and walks to the wall screen
+        S.key('doc', u, [{u:0, p:[2.25, 0.52, -2.45], m:'sit', pose:'type', ry:Math.PI}, {u:0.1, p:[2.25, 0.52, -2.45], m:'sit', pose:'sit', ry:0}, {u:0.2, p:[2.25, null, -1.98], m:'stand', pose:'stand', ry:0},
+                         {u:0.32, p:[1.2, null, -1.9], walk:true}, {u:0.6, p:[-0.15, null, -3.5], walk:true}, {u:0.72, p:[-0.15, null, -3.5], ry:0.35, pose:'pointL'}, {u:1, p:[-0.15, null, -3.5], ry:0.35, pose:'pointL'}]);
         S.wall.set('decision', {title:TR ? 'Ön rapor · hasta 134' : 'Preliminary report · patient 134', color:'#1f5f8b', boxes:[TR ? 'ACDC kuralları' : 'ACDC rules', TR ? 'Evrişimli ağ' : 'Convolutional network'], foot:TR ? 'İki karar farklıysa: uzman değerlendirmesi' : 'If the two disagree: expert review'}, S.now);
         S.bubble('doc', u > 0.6 ? (TR ? 'Bu inceleme için nasıl bir rapor?' : 'Which report for this study?') : '');
         S.label(['doc', 'tech']);
@@ -5513,22 +5588,36 @@ IEEE Kıdemli Üyesi, ACM Profesyonel Üyesi</p>
     };
     S.key = (name, u, keys) => {
       const P = S.P[name];
-      // fill in the values that a key leaves out from the key before it
+      const defPose = m => m === 'sit' ? 'sit' : m === 'lie' ? 'lie' : m === 'lieL' ? 'lieL' : 'stand';
+      // fill in the values that a key leaves out from the key before it; a walk that ends at a key without a
+      // heading leaves the person facing the direction of the walk
       const K = []; let prev = null;
-      keys.forEach(k => { const m = k.m || (prev ? prev.m : 'stand'); const pose = k.pose || (k.m ? (m === 'sit' ? 'sit' : m === 'lie' ? 'lie' : m === 'lieL' ? 'lieL' : 'stand') : (prev ? prev.pose : 'stand'));
+      keys.forEach(k => {
+        const m = k.m || (prev ? prev.m : 'stand');
+        const pose = k.pose || (k.m ? defPose(m) : (prev ? prev.pose : 'stand'));
         const p = [k.p[0], (k.p[1] === null || k.p[1] === undefined) ? (m === 'stand' ? P.hipH : (prev ? prev.p[1] : P.hipH)) : k.p[1], k.p[2]];
-        const ry = k.ry !== undefined ? k.ry : (prev ? prev.ry : 0);
-        prev = {u:k.u, p, m, pose, ry, walk:k.walk, slow:k.slow}; K.push(prev); });
+        const walk = !!k.walk && !!prev && Math.hypot(p[0] - prev.p[0], p[2] - prev.p[2]) > 0.05;
+        const dir = walk ? Math.atan2(p[0] - prev.p[0], p[2] - prev.p[2]) : null;
+        const given = k.ry !== undefined;
+        const ry = given ? k.ry : (walk ? dir : (prev ? prev.ry : 0));
+        prev = {u:k.u, p, m, pose, ry, walk, dir, given, slow:k.slow}; K.push(prev);
+      });
       let i = 0; while(i < K.length - 2 && u > K[i + 1].u) i++;
       const a = K[i], b = K[Math.min(i + 1, K.length - 1)];
       const v = b.u > a.u ? clamp((u - a.u)/(b.u - a.u), 0, 1) : 1;
       const st = S.state[name];
       st.p = [lerp(a.p[0], b.p[0], v), lerp(a.p[1], b.p[1], v), lerp(a.p[2], b.p[2], v)];
-      let ryA = a.ry, ryB = b.ry;
-      const moving = b.walk && (Math.abs(b.p[0] - a.p[0]) + Math.abs(b.p[2] - a.p[2]) > 0.05);
-      if(moving){ const dir = Math.atan2(b.p[0] - a.p[0], b.p[2] - a.p[2]); ryA = dir; ryB = v > 0.85 ? lerp(dir, b.ry, (v - 0.85)/0.15) : dir; }
-      const qa = orient(a.m, ryA), qb = orient(b.m, moving ? ryB : b.ry);
-      st.q = qa.clone().slerp(qb, moving ? 1 : ease(v));
+      const moving = b.walk && b !== a;
+      st.walking = moving && v > 0 && v < 1;
+      if(moving){
+        // about 0.4 s to turn into the walk, and as long to turn to the heading given at its end
+        const span = Math.max(1e-6, b.u - a.u), turn = Math.min(0.06, span/2), tu = v*span;
+        let h = angLerp(a.ry, b.dir, ease(clamp(tu/turn, 0, 1)));
+        if(b.given) h = angLerp(h, b.ry, ease(clamp((tu - (span - turn))/turn, 0, 1)));
+        st.q = orient(b.m, h);
+      } else {
+        st.q = orient(a.m, a.ry).slerp(orient(b.m, b.ry), ease(v));
+      }
       st.m = v < 0.5 ? a.m : b.m;
       let pose = mixPose(poseOf(a.pose), poseOf(b.pose), ease(v));
       if(moving){
@@ -5551,7 +5640,7 @@ IEEE Kıdemli Üyesi, ACM Profesyonel Üyesi</p>
     S.label = names => { labelSet = names; };
     let bubbles = {};
     S.bubble = (name, text) => { bubbles[name] = text; };
-    D.build(S);
+    S.obs = []; OBS = S.obs; D.build(S); OBS = null;
 
     function applyAll(){
       Object.keys(S.P).forEach(name => {
@@ -5640,10 +5729,69 @@ IEEE Kıdemli Üyesi, ACM Profesyonel Üyesi</p>
       }
       if(now - lastDraw > 66){ lastDraw = now; screens().forEach(sc => sc.draw(S.now)); }
       controls.update();
-      renderer.render(scene, camera); labels.render(scene, camera);
+      renderer.render(scene, camera); labels.render(scene, camera); spread();
+    }
+    // name labels that would cover each other on the screen: the higher one moves up until both can be read
+    function spread(){
+      const els = Object.keys(S.lbl).map(n => S.lbl[n]).filter(o => o.visible).map(o => o.element);
+      if(els.length < 2) return;
+      els.forEach(e => { e.style.marginTop = '0px'; });
+      const r = els.map(e => ({e, b:e.getBoundingClientRect()})).sort((x, y) => y.b.top - x.b.top);
+      const placed = [];
+      r.forEach(x => {
+        let top = x.b.top, shift = 0;
+        for(let pass = 0; pass < 4; pass++){
+          const hit = placed.find(p => x.b.left < p.right + 2 && x.b.right > p.left - 2 && top < p.bottom + 1 && top + x.b.height > p.top - 1);
+          if(!hit) break;
+          shift += top + x.b.height - (hit.top - 2); top = hit.top - 2 - x.b.height;
+        }
+        if(shift > 0) x.e.style.marginTop = (-shift) + 'px';
+        placed.push({left:x.b.left, right:x.b.right, top, bottom:top + x.b.height});
+      });
     }
     screens().forEach(sc => sc.draw(0));
     requestAnimationFrame(frame);
+    host.storyCheck = (n) => {
+      const out = [], N = n || 200, fwd = new T3.Vector3();
+      const rectDist = (x, z, o) => {
+        const dx = x - o.x, dz = z - o.z, c = Math.cos(o.ry), s = Math.sin(o.ry);
+        const lx = dx*c - dz*s, lz = dx*s + dz*c;
+        return Math.hypot(Math.max(Math.abs(lx) - o.hw, 0), Math.max(Math.abs(lz) - o.hd, 0));
+      };
+      // the points of a person on the floor: standing, the hips; sitting, the hips and the knees
+      const pts = name => {
+        const st = S.state[name], P = S.P[name];
+        if(st.hidden || st.m === 'lie' || st.m === 'lieL') return [];
+        const q = [[st.p[0], st.p[2]]];
+        const f = clamp((P.hipH - st.p[1])/(P.hipH - 0.52), 0, 1);
+        if(f > 0.1){ fwd.set(0, 0, 1).applyQuaternion(st.q); q.push([st.p[0] + 0.42*P.scale*f*fwd.x, st.p[2] + 0.42*P.scale*f*fwd.z]); }
+        return q;
+      };
+      for(let k = 0; k < D.steps.length; k++){
+        for(let j = 0; j <= N; j++){
+          const u = j/N; setState(k, u);
+          const names = Object.keys(S.P);
+          names.forEach(nm => {
+            const st = S.state[nm];
+            if(st.hidden || st.m !== 'stand' || st.p[1] < S.P[nm].hipH - 0.05) return;
+            S.obs.forEach(o => {
+              const d = rectDist(st.p[0], st.p[2], o);
+              // a chair or a bed may be touched by the person who is about to sit on it
+              if(o.seat && (!st.walking || Math.hypot(st.p[0] - o.x, st.p[2] - o.z) < 0.45)) return;
+              if(d < 0.17) out.push({step:k + 1, u:+u.toFixed(3), who:nm, what:o.name, d:+d.toFixed(2)});
+            });
+          });
+          for(let a = 0; a < names.length; a++) for(let b = a + 1; b < names.length; b++){
+            let dmin = 9;
+            pts(names[a]).forEach(p => pts(names[b]).forEach(q => { dmin = Math.min(dmin, Math.hypot(p[0] - q[0], p[1] - q[1])); }));
+            if(dmin < 0.42) out.push({step:k + 1, u:+u.toFixed(3), who:names[a], what:names[b], d:+dmin.toFixed(2)});
+          }
+        }
+      }
+      setState(step, clamp(t/(DUR*0.92), 0, 1));
+      return out;
+    };
+    host.storyCam = c => { camFrom = null; camera.position.set(c[0], c[1], c[2]); controls.target.set(c[3], c[4], c[5]); controls.update(); };
     host.storyGo = (k, u) => { auto = false; playing = false; step = k; t = (u === undefined ? 1 : u)*DUR*0.92; camFrom = null; const c = camTarget(k); camera.position.copy(c.p); controls.target.copy(c.t); caption(); };
   }
   if(!T3){ hosts.forEach(h => { const d = JSON.parse(h.querySelector('script.story-data').textContent); h.querySelector('.view').innerHTML = '<ol class="small" style="padding:1rem 1.5rem">' + d.steps.map(s => '<li>' + s.text + '</li>').join('') + '</ol>'; }); return; }

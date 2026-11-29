@@ -49,6 +49,15 @@ Her konu ders sayfasında okunmakta, ardından konuya ait etkileşimli lab böl�
 | | **Haftanın projesi dışında toplam** | | | **7 saat** |
 | 12 | [Haftanın projesi](#haftan%C4%B1n-projesi-otomatik-ejeksiyon-fraksiyonu) | | [Python Notebook'ta proje](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-04/NB04_transfer_ogrenme.ipynb#scrollTo=project) · [Proje promptu](PROMPTLAR.md#haftan%C4%B1n-projesi-otomatik-ejeksiyon-fraksiyonu) | yaklaşık 3 saat |
 
+## Haftanın veri setleri
+
+Haftada iki veri seti kullanılmaktadır. Ders sayfasında her veri seti, ilk kullanıldığı yerde içeriğini gösteren tablolarla birlikte bir veri kutusunda tanıtılmaktadır; ilk sütundaki adlar bu kutulara gitmektedir. İki veri setinin dosyaları da depoda tutulmamaktadır: Python Notebook bu dosyaları depodaki dosya listeleriyle indirmektedir.
+
+| Veri seti | Türü ve boyutu | Kullanıldığı yer | Dosyalar | Lisans |
+|---|---|---|---|---|
+| [ACDC (Automated Cardiac Diagnosis Challenge)](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-04/ders.html#data-acdc) | Gerçek hastalar; üç gruptaki 90 hastanın sine MR incelemesi (3. haftadan) | Konu 1-4 (Durak 1-3) | [data/acdc/acdc_files.csv](../../data/acdc/acdc_files.csv) | CC BY-NC-SA 4.0 |
+| [CAMUS (Cardiac Acquisitions for Multi-structure Ultrasound Segmentation)](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-04/ders.html#data-camus) | Gerçek hastalar; 500 hastadan 300'ünün apikal 2CH ve 4CH ekokardiyogramları | Konu 5-10 (Durak 4-7) ve haftanın projesi | [data/camus/camus_files.csv](../../data/camus/camus_files.csv) | CC BY-NC-SA 4.0 |
+
 <table>
 <tr><td width="50%"><img src="ekran-goruntuleri/lab_c_bolumu_diskler.png" alt="Etkileşimli lab, C bölümü: Tabloda CAMUS'taki 201 numaralı hastanın diyastol sonundaki 20 diski yer almaktadır. Alttaki adımlarda diskler toplanarak EDV, ESV ve EF hesaplanmakta, 8. diskin hesabı da gösterilmektedir." width="100%"></td><td width="50%"><img src="ekran-goruntuleri/defter_bland_altman.png" alt="Python Notebook, 7. durak, Hazır uygulama: Bland-Altman grafiklerinde U-Net'in EF, EDV ve ESV değerleri, CAMUS'un 50 test hastasında uzmanın değerleriyle karşılaştırılmaktadır." width="100%"></td></tr>
 <tr><td>Etkileşimli lab, C bölümü: Tabloda CAMUS'taki 201 numaralı hastanın diyastol sonundaki 20 diski yer almaktadır. Alttaki adımlarda diskler toplanarak EDV, ESV ve EF hesaplanmakta, 8. diskin hesabı da gösterilmektedir.</td><td>Python Notebook, 7. durak, Hazır uygulama: Bland-Altman grafiklerinde U-Net'in EF, EDV ve ESV değerleri, CAMUS'un 50 test hastasında uzmanın değerleriyle karşılaştırılmaktadır.</td></tr>
@@ -60,7 +69,7 @@ Her konu ders sayfasında okunmakta, ardından konuya ait etkileşimli lab böl�
 
 Sanal kliniğin 4. aşamasında ekokardiyografi laboratuvarı ejeksiyon fraksiyonunu otomatik olarak ölçmektedir. Bu projede ölçüm, haftanın ikinci bölümündeki konuları bir araya getiren tek bir uygulama olarak kurulmaktadır. Uygulamada U-Net her hastanın dört karesinde SV boşluğunun, miyokardın ve sol atriyumun sınırlarını çizmekte, biplan disk yöntemi bu sınırları EDV, ESV ve EF değerlerine dönüştürmekte, Bland-Altman analizi de sonucu CAMUS'un 50 test hastasında uzmanın sınırlarıyla karşılaştırmaktadır. Laboratuvarın ekranı Python Notebook'taki küçük bir arayüzdür: Listeden bir test hastası seçildiğinde ekranda iki sınırla birlikte dört kare, hacimler, EF ve EF'nin aralığı görüntülenmektedir.
 
-**Haftanın vakası.** CAMUS test kümesindeki 201 numaralı hasta 56 yaşında bir kadındır ve iki görüntüsünün kalitesi de iyidir. Uzmanın çizdiği sınırlardan elde edilen EF'si yüzde 42,1'dir. Laboratuvar bu hasta için EF'nin hangi aralığını bildirmelidir ve otomatik ölçüme ne kadar güvenilebilir?
+> **Haftanın vakası.** CAMUS test kümesindeki 201 numaralı hasta 56 yaşında bir kadındır ve iki görüntüsünün kalitesi de iyidir. Uzmanın çizdiği sınırlardan elde edilen EF'si yüzde 42,1'dir. Laboratuvar bu hasta için EF'nin hangi aralığını bildirmelidir ve otomatik ölçüme ne kadar güvenilebilir?
 
 <p align="center"><img src="sekiller/w04_story.png" alt="Haftanın vakası ekokardiyografi laboratuvarında" width="100%"></p>
 
@@ -93,7 +102,7 @@ Oturumun dört saati, konuların sırasını izleyen aşağıdaki plana göre i�
 | 2:05-2:15 | Ara verilmektedir. |
 | 2:15-2:30 | Konu 6'da kardiyak segmentasyon için U-Net mimarisi anlatılmaktadır. |
 | 2:30-2:55 | Konu 7'de çapraz entropi ve Dice kaybıyla piksel düzeyinde segmentasyon eğitimi anlatılmaktadır. Ardından etkileşimli labın B bölümü ve 5. durak çalışılmaktadır. |
-| 2:55-3:20 | Konu 8'de biplan disk yöntemiyle EF'nin otomatik ölçümü, vakanın 3B sahnesiyle birlikte anlatılmaktadır. Ardından etkileşimli labın C bölümü ve 6. durak çalışılmaktadır. |
+| 2:55-3:20 | Konu 8'de biplan disk yöntemiyle EF'nin otomatik ölçümü, 201 numaralı hastanın sol ventrikülünü gösteren 3B sahneyle birlikte anlatılmaktadır. Ardından etkileşimli labın C bölümü ve 6. durak çalışılmaktadır. |
 | 3:20-3:40 | Konu 9'da Bland-Altman analizi ve klinik doğrulamanın planlanması anlatılmaktadır. Ardından etkileşimli labın D bölümü ve 7. durak çalışılmaktadır. |
 | 3:40-3:50 | Konu 10'da bir YZ aracının yazdığı ölçüm kodunun denetlenmesi ve haftanın makalesi ele alınmaktadır. Ardından etkileşimli labın E bölümü çalışılmaktadır. |
 | 3:50-4:00 | Haftanın projesi olan ekokardiyografi laboratuvarındaki otomatik ejeksiyon fraksiyonu ölçümü tanıtılmaktadır. |

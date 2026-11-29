@@ -11,7 +11,7 @@ Promptlarda hasta verisi bulunmamaktadır ve promptlara hasta verisi eklenmemeli
 
 1. [Bir promptun kullanımı](#bir-promptun-kullan%C4%B1m%C4%B1)
 2. [Durak 1: Modele hazır Cleveland verisi](#durak-1-modele-haz%C4%B1r-cleveland-verisi)
-3. [Durak 2: Risk polikliniğinin KAH modeli](#durak-2-risk-poliklini%C4%9Finin-kah-modeli)
+3. [Durak 2: Kayıt verisiyle KAH modeli](#durak-2-kay%C4%B1t-verisiyle-kah-modeli)
 4. [Durak 3: KAH modelinin ölçülmesi](#durak-3-kah-modelinin-%C3%B6l%C3%A7%C3%BClmesi)
 5. [Durak 4: Bir karar ağacı ve bir random forest](#durak-4-bir-karar-a%C4%9Fac%C4%B1-ve-bir-random-forest)
 6. [Durak 5: Mini proje: Cleveland verisiyle KAH modeli](#durak-5-mini-proje-cleveland-verisiyle-kah-modeli)
@@ -62,11 +62,11 @@ birlikte çiz.
 
 **Beklenen sonuç.** line_slope yıl başına -0,964 atım/dk, line_r2 0,164 ve pipeline_r2 0,314'tür.
 
-## Durak 2: Risk polikliniğinin KAH modeli
+## Durak 2: Kayıt verisiyle KAH modeli
 
 [Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-02/NB02_makine_ogrenmesi_temelleri.ipynb#scrollTo=stop-2-prompt) · [Ders sayfasında Konu 2](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-02/ders.html#topic-2)
 
-### Prompt 2.1: Risk polikliniğinin KAH modeli
+### Prompt 2.1: Kayıt verisiyle KAH modeli
 
 ```text
 Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
