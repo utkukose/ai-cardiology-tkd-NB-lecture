@@ -19,7 +19,7 @@ Every Python notebook of the course runs in two places, with the same data and t
 
 1. On the lecture page of the week, press **Open in Colab** at a practice stop. The week page and the course site have the same button.
 2. Sign in with a Google account and keep your own copy with **File → Save a copy in Drive**, so that your changes are not lost.
-3. Run **Section 0**. Its start cell downloads the course package `vclinic` from GitHub in a few seconds, and the data files of the week follow when a cell first needs them. Every later part of the notebook opens with a start cell of its own, so a part can also be started directly.
+3. Run **Section 0**, the setup cell. In Weeks 1 and 3, every part of the notebook then downloads and reads its own data in its first cell. In the other weeks, the start cell downloads the course package `vclinic` from GitHub in a few seconds, and the data files of the week follow when a cell first needs them. Every part of a notebook opens with a cell of its own that prepares its data, so a part can also be started directly.
 4. Work through the three parts of each practice stop: **Python basics**, **Prompt and application** and **Ready application**. Gemini, the AI tool of Colab, opens with its button at the top of the window.
 
 Colab sessions are temporary: Files created in a session disappear when it ends, while the notebook saved in Drive stays. Colab already includes most packages of the course, PyTorch among them. The two ECG packages `wfdb` and `neurokit2` are installed by Section 0 of the Week 1 notebook.
@@ -30,7 +30,7 @@ The steps below install Anaconda, which brings Python and Jupyter, and download 
 
 ### 1. Install Anaconda
 
-Download the Anaconda Distribution for the operating system of the computer from [anaconda.com/download](https://www.anaconda.com/download) and install it with the default options. Anaconda brings Python, Jupyter and most packages that Week 1 needs: NumPy, pandas, SciPy, Matplotlib and Seaborn.
+Download the Anaconda Distribution for the operating system of the computer from [anaconda.com/download](https://www.anaconda.com/download) and install it with the default options. Anaconda brings Python, Jupyter and most packages that Week 1 needs: NumPy, pandas, SciPy, Matplotlib and ipywidgets.
 
 ### 2. Download the course folder
 
@@ -55,7 +55,7 @@ Open `en/start-here/NB00_start_here.ipynb` and run all its cells with **Run → 
 
 ### 5. Open the notebook of the week
 
-Open the Python notebook in the folder of the week, for example `en/week-01/NB01_python_and_ecg_basics.ipynb`, and run Section 0 first. Its start cell finds the course folder, loads the course package `vclinic` and the packages of the week and prints the version of the package. **Kernel → Restart Kernel and Run All Cells** starts the notebook again from a clean state.
+Open the Python notebook in the folder of the week, for example `en/week-01/NB01_python_and_ecg_basics.ipynb`, and run Section 0 first. In Weeks 1 and 3, it checks the packages of the week. In the other weeks, its start cell also finds the course folder, loads the course package `vclinic` and prints the version of the package. **Kernel → Restart Kernel and Run All Cells** starts the notebook again from a clean state.
 
 ### 6. Packages of later weeks
 
@@ -89,7 +89,7 @@ Week 10 needs one new package, Streamlit, for the web interface of the prototype
 
 Week 11 needs no new package and downloads nothing: The Cleveland data of its worked final project come with the course folder. The notebook writes the folder `final_project` next to itself, with the results, a figure and the toolbox of the final project, `final_project/code/project_tools.py`.
 
-Week 1 reads and processes ECGs with the packages `wfdb` and `neurokit2`, which neither Anaconda nor Colab includes. Section 0 of the Week 1 notebook installs them when they are missing and the computer is online. Without them, the notebooks use a built-in fallback. They can also be installed beforehand:
+Week 1 reads and processes ECGs with the packages `wfdb` and `neurokit2`, which neither Anaconda nor Colab includes. In Google Colab, Section 0 of the Week 1 notebook installs them; on one's own computer, it prints the command that installs them. They can also be installed beforehand:
 
 ```bash
 pip install wfdb neurokit2

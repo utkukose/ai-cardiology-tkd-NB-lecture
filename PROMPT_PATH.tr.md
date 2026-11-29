@@ -56,7 +56,7 @@ Bir YZ aracı, hata vermeden çalışan ama yanlış bir sayı üreten kod yazab
 
 | Hafta | Prompt kütüphanesi | Python Notebook'taki promptlar | Etkileşimli lab |
 |---|---|---|---|
-| 1 | [PROMPTLAR.md](tr/hafta-01/PROMPTLAR.md) | 3 durakta 10 prompt | F bölümü, prompt atölyesi |
+| 1 | [PROMPTLAR.md](tr/hafta-01/PROMPTLAR.md) | 6 durakta 6 prompt ve proje promptu | |
 | 2 | [PROMPTLAR.md](tr/hafta-02/PROMPTLAR.md) | 3 durakta 9 prompt | F bölümü, prompt atölyesi |
 | 3 | [PROMPTLAR.md](tr/hafta-03/PROMPTLAR.md) | 5 durakta 5 prompt ve proje promptu | |
 | 4 | [PROMPTLAR.md](tr/hafta-04/PROMPTLAR.md) | 3 durakta 9 prompt | F bölümü, prompt atölyesi |

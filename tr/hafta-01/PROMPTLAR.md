@@ -1,430 +1,256 @@
-# Prompt kütüphanesi, 1. hafta
+# 1. haftanın promptları
 
 **Python ile Yapay Zekâ Eğitimi: Kardiyologlar için Uygulamalı Eğitim Programı**<br>
 Türk Kardiyoloji Derneği · İlk sürüm: Kasım 2026
 
 [1. hafta](README.md) · [English](../../en/week-01/PROMPTS.md)
 
-Bu kütüphanede, 1. haftanın uygulama duraklarındaki bütün prompt (istem) metinleri, yani Jupyter Notebook'un *Prompt ile uygulama* bölümlerindeki promptlar yer almaktadır. Her prompt, eğitimin prompt kartına göre yazılmıştır. Promptlar olduğu gibi bir yapay zekâ (YZ) asistanına kopyalanabilir; GitHub'da her kutunun köşesinde bir kopyalama düğmesi bulunmaktadır. Asistanın yazdığı kod, Jupyter Notebook'ta aynı numaralı promptun altındaki boş hücreye yapıştırılıp orada çalıştırılır.
+Bu dosyada, 1. haftanın Python Notebook'undaki bütün prompt (istem) metinleri yer almaktadır: Durakların *Prompt ile uygulama* bölümlerindeki promptlar, haftanın projesinin promptu ve düzeltme promptu. Her prompt, verinin indirilmesinden sonuca kadar uygulamanın tamamını bir YZ aracına yazdırmaktadır. GitHub'da her promptun sağ üst köşesinde bir kopyalama düğmesi bulunmaktadır.
 
-Eğitimin hiçbir promptunda hasta verisi bulunmamaktadır ve promptlara hasta verisi eklenmemelidir. Gerçek hasta verileri hiçbir koşulda bir prompta, bulut tabanlı bir Jupyter Notebook'a ya da bir YZ sohbetine konmamalıdır.
+Promptlarda hasta verisi bulunmamaktadır ve promptlara hasta verisi eklenmemelidir. Gerçek hasta verileri yalnızca kurumun bilgisayarında işlenmelidir; bu veriler hiçbir zaman bir prompta, Google Colab'a ya da bir YZ aracına konmamalıdır.
 
-1. [Bir promptun kullanımı](#bir-promptun-kullanımı)
-2. [Durak 1: Mini proje: Kaggle Heart Disease veri seti](#durak-1-mini-proje-kaggle-heart-disease-veri-seti)
-3. [Durak 2: Veri olarak EKG](#durak-2-veri-olarak-ekg)
-4. [Durak 3: Gerçek kayıtlar ve özensiz bir prompt](#durak-3-gerçek-kayıtlar-ve-özensiz-bir-prompt)
-5. [Kodu onarmak, açıklatmak ve denetlemek için promptlar](#kodu-onarmak-açıklatmak-ve-denetlemek-için-promptlar)
-6. [Haftalık projenin promptları](#haftalık-projenin-promptları)
+1. [Bir promptun kullanımı](#bir-promptun-kullan%C4%B1m%C4%B1)
+2. [Durak 1: Python'ın ilk satırları](#durak-1-python%C4%B1n-ilk-sat%C4%B1rlar%C4%B1)
+3. [Durak 2: Sanal kliniğin hasta kaydı](#durak-2-sanal-klini%C4%9Fin-hasta-kayd%C4%B1)
+4. [Durak 3: Cleveland verisiyle mini proje](#durak-3-cleveland-verisiyle-mini-proje)
+5. [Durak 4: Veri olarak vakanın EKG'si](#durak-4-veri-olarak-vakan%C4%B1n-ekgsi)
+6. [Durak 5: MIT-BIH'nin 100 numaralı kaydı](#durak-5-mit-bihnin-100-numaral%C4%B1-kayd%C4%B1)
+7. [Durak 6: 12 derivasyon ve otomatik ölçüm](#durak-6-12-derivasyon-ve-otomatik-%C3%B6l%C3%A7%C3%BCm)
+8. [Haftanın projesi: EKG laboratuvarı](#haftan%C4%B1n-projesi-ekg-laboratuvar%C4%B1)
+9. [Düzeltme promptu](#d%C3%BCzeltme-promptu)
 
 ## Bir promptun kullanımı
 
 | Adım | Ne yapılır? |
 |---|---|
-| 1. Okuyunuz | Jupyter Notebook'ta promptun amacını okuyunuz. |
-| 2. Veriyi hazırlayınız | Bölümün başlangıç hücresini bir kez, ardından promptun altındaki veri hücresini çalıştırınız. Veri hücresi, promptun tarif ettiği "veri" tablosunu hazırlayıp göstermektedir. |
-| 3. Kopyalayınız ve gönderiniz | Promptu kopyalayınız ve bir YZ asistanına gönderiniz: Google Colab'daki Gemini ya da başka bir tarayıcı sekmesindeki ChatGPT, Claude, Copilot veya Gemini. |
-| 4. Çalıştırınız | Asistanın verdiği kodu veri hücresinin altındaki hücreye yapıştırınız ve çalıştırınız. |
-| 5. Denetleyiniz | Kontrol hücresini çalıştırınız. Hücre sonucu *doğru* ya da *henüz değil* biçiminde bildirmekte ve "cevap" sonucunun değerini göstermektedir. |
-| 6. Onarınız | Kontrol hücresi *henüz değil* sonucunu verirse onarım promptunu kodla birlikte gönderiniz. Sonuç yine yanlışsa, doğru sonucu veren *Hazır kod* hücresini çalıştırınız. |
-| 7. Açıklatınız ve kaydediniz | Asistandan kodu sade bir dille açıklamasını isteyiniz; kullandığınız aracı, promptu ve neyin denetlendiğini YZ kullanım günlüğüne yazınız. |
+| 1. Kopyalayınız | Promptu kopyalayınız ve bir YZ aracına gönderiniz: Google Colab'daki Gemini ya da tarayıcının başka bir sekmesinde ChatGPT, Claude, Copilot veya Gemini. |
+| 2. Yapıştırınız ve çalıştırınız | YZ aracının verdiği kodu Python Notebook'ta promptun altındaki boş hücreye yapıştırınız ve çalıştırınız. Kod, verisini kendisi indirmektedir. |
+| 3. Denetleyiniz | Kontrol hücresini çalıştırınız. Hücre, sonucun doğru olup olmadığını yazmaktadır. |
+| 4. Düzeltiniz | Kod hata verirse ya da kontrol hücresi *henüz değil* yazarsa düzeltme promptunu gönderiniz. Sonuç yine doğru değilse *Hazır kod* hücresini açıp çalıştırınız. |
+| 5. Açıklatınız ve kaydediniz | YZ aracından kodu sade bir dille açıklamasını isteyiniz; kullandığınız aracı, promptu ve neyi denetlediğinizi YZ kullanım günlüğünüze yazınız. |
 
-## Durak 1: Mini proje: Kaggle Heart Disease veri seti
+## Durak 1: Python'ın ilk satırları
 
-*[Ders sayfası, uygulama durağı 1](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-01/ders.html#stop-1) · Jupyter Notebook: «Durak 1 · Prompt ile uygulama», [Colab'da açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-01/NB01_python_ve_ekg_temelleri.ipynb#scrollTo=stop-1-prompt)*
+[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-01/NB01_python_ve_ekg_temelleri.ipynb#scrollTo=stop-1-prompt) · [Ders sayfasında Konu 1](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-01/ders.html#topic-1)
 
-Bu durak oturumun mini projesidir: UCI Heart Disease koleksiyonunun Cleveland verisi olan Kaggle Heart Disease veri seti yüklenir, istatistiksel olarak özetlenir ve görselleştirilir. Bir kliniğin hasta kaydı bir tablo olarak düşünülebilir: Her hasta bir satırda, her değişken bir sütunda yer alır. Bu durakta veri setindeki 303 hasta ile sanal kliniğin ilk 500 hastası bir ortalama, bir oran ve bir sayıyla özetlenmektedir. Bu sayıların her birinin ardında klinik bir soru vardır.
-
-### Prompt 1.1: Hastalığı olanların ortalama yaşı
-
-**Amaç.** Bu promptla koroner arter hastalığı olan Cleveland hastalarının ortalama yaşı hesaplanır.
+### Prompt 1.1: İki EKG şeridinin kalp hızları
 
 ```text
-Rol: Kod yazmayan bir kardiyoloğa yardım ediyorsun. Yazacağın kodu Jupyter Notebook'uma yapıştırıp
-çalıştıracağım.
-Bağlam: Cleveland Clinic'te koroner anjiyografi yapılmış 303 hastada, koroner arter hastalığı
-olanların ortalama yaşını öğrenmek istiyorum.
-Veri: Jupyter Notebook'ta "veri" adında bir tablo var. Her satır bir hastadır: "yaş" sütunu hastanın
-yaşını yıl olarak verir. "KAH" sütununda, anjiyografide en az bir büyük koroner arterinin çapı yüzde
-50'den fazla daralmış hastalar için "var", diğer hastalar için "yok" yazar.
-Görev: Koroner arter hastalığı olan hastaları seç ve ortalama yaşlarını hesapla. Kaç hasta
-seçildiğini de yazdır.
-Kısıtlar: Yalnızca bu tabloyu kullan. Kod dosya okumamalı, internetten bir şey indirmemeli ve
-program kurmamalıdır.
-Çıktı: Ortalama yaşı yıl olarak, bir ondalık basamakla yazdır ve "cevap" adıyla sakla.
-Test: Karşılaştırma için bütün hastaların ortalama yaşını da yazdır; bu değer 54,4 yıl olmalı.
-Hastalığı olanların ortalaması bundan farklı çıkmalı.
+Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
+1. VC-0317 hastasının ardışık 13 vurusunun milisaniye cinsinden RR aralıkları [686, 676, 694, 714,
+712, 702, 684, 702, 722, 744, 732, 712, 708] değerleridir. VC-0316 hastasının ardışık 13 vurusunun
+RR aralıkları ise [652, 802, 622, 732, 826, 910, 608, 938, 656, 450, 586, 448, 406] değerleridir.
+2. Bir RR aralığının kalp hızını dakikadaki atım sayısı olarak veren bir fonksiyon yaz: 60000'i
+milisaniye cinsinden aralığa böl.
+3. 60 atım/dk'nın altında "bradikardi", 100 atım/dk'nın üzerinde "taşikardi", diğer durumlarda
+"normal" sonucunu veren ikinci bir fonksiyon yaz.
+4. Her hasta için her vurunun bir ondalık basamağa yuvarlanmış kalp hızını ve sınıfını, ayrıca her
+sınıftaki vuru sayısını yazdır.
+5. Her hasta için ortalama kalp hızını 60000'in ortalama RR aralığına bölünmesiyle hesapla ve bir
+ondalık basamakla yazdır. VC-0317'nin değerini mean_hr_case adıyla, VC-0316'nın taşikardik vuru
+sayısını ise tachycardia_af adıyla sakla.
+6. VC-0317 149 cm boyunda ve 70,7 kg ağırlığındadır. Hastanın beden kitle indeksini (kg cinsinden
+ağırlığın m cinsinden boyun karesine bölümü) ve Mosteller formülüyle vücut yüzey alanını (cm
+cinsinden boy ile kg cinsinden ağırlığın çarpımının 3600'e bölümünün karekökü) hesapla. İki değeri
+iki ondalık basamakla yazdır ve vücut yüzey alanını bsa adıyla sakla.
 ```
 
-**Beklenen sonuç:** "cevap" = 56,6
+**Beklenen sonuç.** mean_hr_case 84,9 atım/dk, tachycardia_af 4 ve bsa 1,71 m²'dir.
 
-### Prompt 1.2: Kadınların oranı
+## Durak 2: Sanal kliniğin hasta kaydı
 
-**Amaç.** Bu promptla Cleveland hastaları arasında kadınların oranı bulunur.
+[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-01/NB01_python_ve_ekg_temelleri.ipynb#scrollTo=stop-2-prompt) · [Ders sayfasında Konu 2](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-01/ders.html#topic-2)
 
-```text
-Rol: Kod yazmayan bir kardiyoloğa yardım ediyorsun. Yazacağın kodu Jupyter Notebook'uma yapıştırıp
-çalıştıracağım.
-Bağlam: Cleveland Clinic'te koroner anjiyografi yapılmış 303 hastanın yüzde kaçının kadın olduğunu
-öğrenmek istiyorum.
-Veri: Jupyter Notebook'ta "veri" adında bir tablo var. Her satır bir hastadır: "yaş" sütunu hastanın
-yaşını yıl olarak verir; "cinsiyet" sütununda "kadın" ya da "erkek" yazar.
-Görev: Kadın hastaların sayısını bütün hastaların sayısına böl ve sonucu yüzde olarak ifade et.
-Erkeklerin yüzdesini de aynı yolla hesapla.
-Kısıtlar: Yalnızca bu tabloyu kullan. Kod dosya okumamalı, internetten bir şey indirmemeli ve
-program kurmamalıdır.
-Çıktı: Kadınların yüzdesini bir ondalık basamakla yazdır ve "cevap" adıyla sakla. Erkeklerin
-yüzdesini de yazdır.
-Test: Kadınların ve erkeklerin yüzdelerinin toplamı 100 olmalı.
-```
-
-**Beklenen sonuç:** "cevap" = 32,0
-
-### Prompt 1.3: Sanal klinikte HFrEF hastaları
-
-**Amaç.** Bu promptla sanal klinikteki düşük ejeksiyon fraksiyonlu kalp yetersizliği (HFrEF) hastaları sayılır ve her tanının ejeksiyon fraksiyonu tek bir şekilde gösterilir.
+### Prompt 2.1: Tanıya göre sanal kliniğin hasta kaydı
 
 ```text
-Rol: Kod yazmayan bir kardiyoloğa yardım ediyorsun. Yazacağın kodu Jupyter Notebook'uma yapıştırıp
-çalıştıracağım.
-Bağlam: Sanal kliniğin 500 sentetik hastasında düşük ejeksiyon fraksiyonlu kalp yetersizliği (HFrEF)
-olanları saymak ve ejeksiyon fraksiyonunun tanılara göre nasıl değiştiğini görmek istiyorum.
-Veri: Jupyter Notebook'ta "veri" adında bir tablo var. Her satır bir hastadır: "hasta" sütunu
-hastanın numarasını, "ana tanı" sütunu ana tanıyı, "LVEF" sütunu da sol ventrikül ejeksiyon
-fraksiyonunu yüzde olarak verir. Ana tanı şu değerlerden biridir: "yok" (tanı yok), "CCS" (kronik
-koroner sendrom), "ACS" (akut koroner sendrom), "HFrEF" (düşük ejeksiyon fraksiyonlu kalp
-yetersizliği) ve "HFpEF" (korunmuş ejeksiyon fraksiyonlu kalp yetersizliği).
-Görev: Ana tanısı HFrEF olan hastaları say. Ardından her ana tanı için ejeksiyon fraksiyonunun kutu
-grafiğini çiz; tanılar yatay eksende, yüzde cinsinden ejeksiyon fraksiyonu dikey eksende yer alsın.
-Kısıtlar: Yalnızca bu tabloyu kullan. Kod dosya okumamalı, internetten bir şey indirmemeli ve
-program kurmamalıdır.
-Çıktı: HFrEF hastalarının sayısını yazdır ve "cevap" adıyla sakla. Grafiği de göster.
-Test: Her tanıdaki hasta sayısını da yazdır; beş sayının toplamı 500 olmalı. Hiçbir HFrEF hastasının
-ejeksiyon fraksiyonu yüzde 40'ı geçmemeli.
-```
-
-**Beklenen sonuç:** "cevap" = 47
-
-## Durak 2: Veri olarak EKG
-
-*[Ders sayfası, uygulama durağı 2](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-01/ders.html#stop-2) · Jupyter Notebook: «Durak 2 · Prompt ile uygulama», [Colab'da açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-01/NB01_python_ve_ekg_temelleri.ipynb#scrollTo=stop-2-prompt)*
-
-Dijital bir EKG de bir sayı tablosudur: Her derivasyon bir sütunda, her örnek bir satırda yer alır. Bu durakta haftanın vakası olan VC-0317 numaralı hastanın EKG'sinden D2 derivasyonu çizilir ve ölçülür; başka bir hastanın QT aralığı da iki formülle kalp hızına göre düzeltilir.
-
-### Prompt 2.1: Bir D2 şeridi
-
-**Amaç.** Bu promptla D2 derivasyonunun ilk 2,5 saniyesi çizilir ve böyle bir şeridin kaç sayıdan oluştuğu görülür.
-
-```text
-Rol: Kod yazmayan bir kardiyoloğa yardım ediyorsun. Yazacağın kodu Jupyter Notebook'uma yapıştırıp
-çalıştıracağım.
-Bağlam: 67 yaşında bir kadın hastanın 10 saniyelik istirahat EKG'sinden D2 derivasyonunun ilk 2,5
-saniyesini görmek ve bu kısa şeridin kaç örnekten oluştuğunu öğrenmek istiyorum.
-Veri: Jupyter Notebook'ta "veri" adında bir tablo var. Her satır kaydın bir anıdır: "zaman" sütunu
-saniyeyi, "D2" sütunu D2 derivasyonundaki gerilimi milivolt olarak verir. Kayıt saniyede 500 kez
-örneklenmiştir.
-Görev: Zamanı 2,5 saniyeden küçük olan satırları ayır ve say. Bu bölümü, yatay eksende saniye
-cinsinden zaman, dikey eksende milivolt cinsinden gerilim olacak biçimde çiz.
-Kısıtlar: Yalnızca bu tabloyu kullan. Kod dosya okumamalı, internetten bir şey indirmemeli ve
-program kurmamalıdır.
-Çıktı: Bu 2,5 saniyedeki örnek sayısını yazdır ve "cevap" adıyla sakla. Grafiği de göster.
-Test: Grafiğin zaman ekseni 0'da başlamalı ve 2,5 saniyede bitmeli.
-```
-
-**Beklenen sonuç:** "cevap" = 1250
-
-### Prompt 2.2: R tepelerinden kalp hızı
-
-**Amaç.** Bu promptla D2 derivasyonunun R tepeleri bulunur ve aralarındaki sürelerden kalp hızı hesaplanır.
-
-```text
-Rol: Kod yazmayan bir kardiyoloğa yardım ediyorsun. Yazacağın kodu Jupyter Notebook'uma yapıştırıp
-çalıştıracağım.
-Bağlam: 67 yaşında bir kadın hastanın 10 saniyelik istirahat EKG'sinden kalp hızını ölçmek
-istiyorum.
-Veri: Jupyter Notebook'ta "veri" adında bir tablo var. Her satır kaydın bir anıdır: "zaman" sütunu
-saniyeyi, "D2" sütunu D2 derivasyonundaki gerilimi milivolt olarak verir. Kayıt saniyede 500 kez
-örneklenmiştir.
-Görev: R tepelerini bul. En yüksek değerin yarısını aşan ve birbirinden en az 0,3 saniye uzakta
-duran tepeleri R tepesi kabul et. Ardışık R tepeleri arasındaki ortalama süreden kalp hızını
-dakikadaki atım sayısı olarak hesapla.
-Kısıtlar: Yalnızca bu tabloyu kullan. Kod dosya okumamalı, internetten bir şey indirmemeli ve
-program kurmamalıdır.
-Çıktı: Kalp hızını bir ondalık basamakla yazdır ve "cevap" adıyla sakla. D2 derivasyonunu, R
-tepeleri işaretli olarak çiz.
-Test: 10 saniyede yaklaşık 14 R tepesi bulunmalı; kalp hızı dakikada 40 ile 150 atım arasında
-olmalı.
-```
-
-**Beklenen sonuç:** "cevap" = 84,9
-
-### Prompt 2.3: İki formülle QTc
-
-**Amaç.** Bu promptla VC-0254 numaralı hastanın QT aralığı, yüksek kalp hızına göre Fridericia ve Bazett formülleriyle düzeltilir ve iki sonuç karşılaştırılır.
-
-```text
-Rol: Kod yazmayan bir kardiyoloğa yardım ediyorsun. Yazacağın kodu Jupyter Notebook'uma yapıştırıp
-çalıştıracağım.
-Bağlam: Kalp hızı yüksek olan 58 yaşında bir erkek hastanın QT aralığını iki formülle düzeltmek ve
-sonuçları karşılaştırmak istiyorum.
-Veri: Jupyter Notebook'ta "veri" adında tek satırlık bir tablo var: "hasta" sütunu hastanın
-numarasını, "kalp hızı" sütunu dakikadaki atım sayısını, "QT" sütunu da QT aralığını milisaniye
-olarak verir.
-Görev: RR aralığını saniye olarak, 60'ın kalp hızına bölümüyle hesapla. Ardından QT aralığını iki
-formülle düzelt: Fridericia formülü QT'yi RR'nin küp köküne, Bazett formülü ise RR'nin kareköküne
-böler.
-Kısıtlar: Yalnızca bu tabloyu kullan. Kod dosya okumamalı, internetten bir şey indirmemeli ve
-program kurmamalıdır.
-Çıktı: Fridericia formülüyle bulunan QTc'yi milisaniye olarak, bir ondalık basamakla yazdır ve
-"cevap" adıyla sakla. Bazett formülünün sonucunu da yazdır.
-Test: Kalp hızı dakikada 60 atım olduğunda iki formül de QT'nin kendisini vermeli.
-```
-
-**Beklenen sonuç:** "cevap" = 403,9
-
-## Durak 3: Gerçek kayıtlar ve özensiz bir prompt
-
-*[Ders sayfası, uygulama durağı 3](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-01/ders.html#stop-3) · Jupyter Notebook: «Durak 3 · Prompt ile uygulama», [Colab'da açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-01/NB01_python_ve_ekg_temelleri.ipynb#scrollTo=stop-3-prompt)*
-
-Gerçek kayıtlar kendi gürültüsü, işaretlemeleri ve birimleriyle gelir. Bu durakta MIT-BIH Aritmi Veri Tabanı'ndaki 100 numaralı kayıt, kardiyologların verdiği atım etiketleriyle birlikte okunur ve normal atımlardan kalp hızı değişkenliği hesaplanır. Ardından PTB veri tabanındaki gerçek bir 12 derivasyonlu EKG çizilir. Son olarak, bir YZ asistanının kısa ve özensiz bir prompttan yazdığı QTc hesabı prompt kartıyla yeniden istenir ve sonucu denetlenir.
-
-### Prompt 3.1: 100 numaralı kaydın atımları
-
-**Amaç.** Bu promptla 30 dakikalık bir kaydın atımları, kardiyologların onlara verdiği etiketlere göre sayılır.
-
-```text
-Rol: Kod yazmayan bir kardiyoloğa yardım ediyorsun. Yazacağın kodu Jupyter Notebook'uma yapıştırıp
-çalıştıracağım.
-Bağlam: MIT-BIH Aritmi Veri Tabanı'ndaki 100 numaralı kayıt, 69 yaşında bir erkeğin 30 dakikalık
-ambulatuvar EKG kaydıdır. Bu kayıttaki atımları, kardiyologların onlara verdiği etiketlere göre
-saymak istiyorum.
-Veri: Jupyter Notebook'ta "veri" adında bir tablo var. Her satır, kardiyologların kayda koyduğu bir
-işarettir: "zaman" sütunu işaretin yerini saniye olarak, "etiket" sütunu da türünü verir. "N" normal
-atımı, "A" atriyal erken atımı, "V" ventriküler erken atımı gösterir; "+" ise ritim değişikliğini
-belirtir ve bir atım değildir.
-Görev: Her etiketin kaç kez geçtiğini say ve sayıları yazdır.
-Kısıtlar: Yalnızca bu tabloyu kullan. Kod dosya okumamalı, internetten bir şey indirmemeli ve
-program kurmamalıdır.
-Çıktı: Atriyal erken atımların sayısını yazdır ve "cevap" adıyla sakla.
-Test: N, A ve V etiketlerinin toplamı 2.273 atım olmalı.
-```
-
-**Beklenen sonuç:** "cevap" = 33
-
-### Prompt 3.2: Kalp hızı değişkenliği: SDNN
-
-**Amaç.** Bu promptla normal atımlar arasındaki sürelerin 30 dakika boyunca ne kadar değiştiği ölçülür.
-
-```text
-Rol: Kod yazmayan bir kardiyoloğa yardım ediyorsun. Yazacağın kodu Jupyter Notebook'uma yapıştırıp
-çalıştıracağım.
-Bağlam: MIT-BIH Aritmi Veri Tabanı'ndaki 100 numaralı kayıtta, yani 69 yaşında bir erkeğin 30
-dakikalık ambulatuvar EKG'sinde, kalp hızı değişkenliğini SDNN ile ölçmek istiyorum.
-Veri: Jupyter Notebook'ta "veri" adında bir tablo var. Her satır, kardiyologların kayda koyduğu bir
-işarettir: "zaman" sütunu işaretin yerini saniye olarak, "etiket" sütunu da türünü verir. "N" normal
-atımı, "A" atriyal erken atımı, "V" ventriküler erken atımı gösterir; "+" ise ritim değişikliğini
-belirtir ve bir atım değildir.
-Görev: Yalnızca atımları, yani "+" dışındaki etiketleri tut. Ardışık atımlar arasındaki RR
-aralıklarını milisaniye olarak hesapla. Bunlardan yalnızca iki ucu da normal atım ("N") olan
-aralıkları, yani NN aralıklarını kullan. SDNN, NN aralıklarının standart sapmasıdır; bu sapmayı bir
-örneklem için olduğu gibi, paydada aralık sayısının bir eksiğiyle hesapla. Ortalama NN aralığını da
+Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
+1. Sanal bir kardiyoloji kliniğinin hasta kaydını
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/registry.csv
+adresinden virtual-clinic klasörüne registry.csv adıyla indir; dosya zaten varsa yeniden indirme.
+Dosyayı pandas ile oku. Her satır sentetik bir hastadır. Burada kullanılan sütunlar main_diagnosis
+(none, CCS, ACS, HFpEF, HFrEF), lvef (yüzde cinsinden sol ventrikül ejeksiyon fraksiyonu) ve
+ntprobnp (pg/mL cinsinden NT-proBNP) sütunlarıdır.
+2. Hasta sayısını ve eksik değer içeren her sütundaki eksik değer sayısını yazdır.
+3. Her ana tanı için bir satır içeren summary adlı bir tablo hazırla; sütunları n (hasta sayısı),
+lvef_mean (bir ondalık basamaklı ortalama LVEF), lvef_median ve ntprobnp_median olsun. Tabloyu
 yazdır.
-Kısıtlar: Yalnızca bu tabloyu kullan. Kod dosya okumamalı, internetten bir şey indirmemeli ve
-program kurmamalıdır.
-Çıktı: SDNN değerini milisaniye olarak, bir ondalık basamakla yazdır ve "cevap" adıyla sakla.
-Test: Ortalama NN aralığı 700 ile 900 ms arasında olmalı.
+4. lvef_group adlı bir sütun ekle: Yüzde 40'ın altında "düşük", yüzde 40 ile 49 arasında "hafif
+düşük", yüzde 50 ve üzerinde "korunmuş" olsun. Her gruptaki hasta sayısını yazdır.
+5. İki panelli bir şekil çiz: Solda bütün hastaların LVEF değerlerinin 20 aralıklı histogramı, sağda
+her ana tanı için LVEF kutu grafikleri yer alsın. Eksenleri birimleriyle adlandır.
 ```
 
-**Beklenen sonuç:** "cevap" = 36,0
+**Beklenen sonuç.** summary tablosunun HFrEF satırında n = 47 ve lvef_mean = 30,0'dır.
 
-### Prompt 3.3: Gerçek bir 12 derivasyonlu EKG
+## Durak 3: Cleveland verisiyle mini proje
 
-**Amaç.** Bu promptla akut miyokard enfarktüsü geçiren bir hastanın gerçek 12 derivasyonlu EKG'si, EKG kâğıdındaki düzende çizilir ve kalp hızı ölçülür.
+[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-01/NB01_python_ve_ekg_temelleri.ipynb#scrollTo=stop-3-prompt) · [Ders sayfasında Konu 3](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-01/ders.html#topic-3)
+
+### Prompt 3.1: Tek uygulamada Cleveland verisi
 
 ```text
-Rol: Kod yazmayan bir kardiyoloğa yardım ediyorsun. Yazacağın kodu Jupyter Notebook'uma yapıştırıp
-çalıştıracağım.
-Bağlam: Akut infero-lateral miyokard enfarktüsüyle yatırılmış 81 yaşında bir kadın hastanın gerçek
-12 derivasyonlu EKG'sini kâğıttaki düzende görmek ve kalp hızını ölçmek istiyorum.
-Veri: Jupyter Notebook'ta "veri" adında bir tablo var. Her satır kaydın bir anıdır: "zaman" sütunu
-saniyeyi; "D1", "D2", "D3", "aVR", "aVL", "aVF" ve "V1"-"V6" sütunları da on iki standart
-derivasyondaki gerilimi milivolt olarak verir. Kayıt 38,4 saniye sürer ve saniyede 1.000 kez
-örneklenmiştir.
-Görev: On iki derivasyonun ilk 3 saniyesini EKG kâğıdındaki gibi üç satır ve dört sütun hâlinde çiz:
-Birinci sütunda D1, D2 ve D3; ikincide aVR, aVL ve aVF; üçüncüde V1-V3; dördüncüde V4-V6 yer alsın
-ve her panelin üstünde derivasyonun adı yazsın. Ardından D1 derivasyonunda R tepelerini bul. En
-yüksek değerin yarısını aşan ve birbirinden en az 0,3 saniye uzakta duran tepeleri R tepesi kabul
-et. Ardışık R tepeleri arasındaki ortalama süreden kalp hızını dakikadaki atım sayısı olarak
-hesapla.
-Kısıtlar: Yalnızca bu tabloyu kullan. Kod dosya okumamalı, internetten bir şey indirmemeli ve
-program kurmamalıdır.
-Çıktı: Kalp hızını bir ondalık basamakla yazdır ve "cevap" adıyla sakla. Şekli de göster.
-Test: Kalp hızı dakikada 40 ile 150 atım arasında olmalı ve R tepelerinin sayısı bu hızla uyumlu
-olmalı: Dakikada 80 atımla 38,4 saniyede yaklaşık 51 atım bulunur.
+Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
+1. UCI Heart Disease koleksiyonunun Cleveland verisini
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/uci-heart-disease/processed.cleveland.data
+adresinden uci-heart-disease klasörüne indir; dosya zaten varsa yeniden indirme. Dosyada başlık
+satırı yoktur. 14 sütunu sırasıyla age, sex, cp, trestbps, chol, fbs, restecg, thalach, exang,
+oldpeak, slope, ca, thal ve num'dır; eksik değerler ? ile yazılmıştır. Dosyayı pandas ile oku.
+2. Hasta sayısını ve eksik değer içeren her sütundaki eksik değer sayısını yazdır.
+3. num 0'dan büyük olduğunda 1, diğer durumlarda 0 olan disease adlı bir sütun ekle. Hastalığı olan
+hasta sayısını disease_count adıyla sakla.
+4. Hastalığı olmayan ve olan hastalar için age, trestbps, chol, thalach ve oldpeak ortalamalarını
+bir ondalık basamakla yazdır.
+5. Göğüs ağrısı cp (1 tipik anjina, 2 atipik anjina, 3 anjina dışı ağrı, 4 asemptomatik) ile disease
+sütununun çapraz tablosunu hazırla; tabloda sayılar ve her satırdaki hastalık oranı yüzde olarak yer
+alsın. Asemptomatik hastalardaki hastalık oranını asymptomatic_share adıyla sakla.
+6. İki panelli bir şekil çiz: Solda iki grubun yaş histogramları aynı panelde, sağda iki grubun
+thalach kutu grafikleri yer alsın. Eksenleri birimleriyle adlandır.
 ```
 
-**Beklenen sonuç:** "cevap" = 81,8
+**Beklenen sonuç.** disease_count 139, asymptomatic_share ise yüzde 72,9'dur.
 
-### Prompt 3.4: Özensiz bir prompttan prompt kartına
+## Durak 4: Veri olarak vakanın EKG'si
 
-**Amaç.** Bir YZ asistanı, "örnek sayısı olarak verilen qt ve rr'den qtc veren bir python fonksiyonu yaz" biçimindeki kısa prompta karşılık 17 ms gibi olanaksız bir QTc veren bir kod yazmıştır. Bu promptun veri hücresi bu sonucu da göstermektedir. Bu promptla aynı hesap, prompt kartının yedi alanıyla yeniden istenir ve sonuç denetlenir.
+[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-01/NB01_python_ve_ekg_temelleri.ipynb#scrollTo=stop-4-prompt) · [Ders sayfasında Konu 4](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-01/ders.html#topic-4)
+
+### Prompt 4.1: Veri olarak vakanın EKG'si
 
 ```text
-Rol: Kod yazmayan bir kardiyoloğa yardım ediyorsun. Yazacağın kodu Jupyter Notebook'uma yapıştırıp
-çalıştıracağım.
-Bağlam: Saniyede 500 kez örneklenmiş bir EKG'de QT ve RR aralıkları örnek sayısı olarak ölçüldü.
-Bazett yöntemiyle düzeltilmiş QT aralığını milisaniye olarak bulmak istiyorum.
-Veri: Jupyter Notebook'ta "veri" adında tek satırlık bir tablo var: "QT" sütunu QT aralığını, "RR"
-sütunu RR aralığını örnek sayısı olarak verir. Kayıt saniyede 500 kez örneklenmiştir.
-Görev: QT aralığını milisaniyeye, RR aralığını saniyeye çevir. QT'yi Bazett yöntemiyle düzelt:
-Milisaniye cinsinden QT'yi, saniye cinsinden RR aralığının kareköküne böl.
-Kısıtlar: Yalnızca bu tabloyu kullan. Saniyedeki örnek sayısını kendin varsayma; burada verilen 500
-değerini kullan. Kod dosya okumamalı, internetten bir şey indirmemeli ve program kurmamalıdır.
-Çıktı: Düzeltilmiş QT'yi milisaniye olarak, bir ondalık basamakla yazdır ve "cevap" adıyla sakla.
-Test: Aynı hesap, QT 200 örnek ve RR 500 örnek olduğunda tam 400 ms vermeli; çünkü bu durumda RR
-aralığı tam 1 saniyedir.
+Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
+1. VC-0317 hastasının 12 derivasyonlu EKG'sini
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/ecg/VC-0317.csv
+adresinden virtual-clinic/ecg klasörüne indir; dosya zaten varsa yeniden indirme. Dosyada her
+derivasyon için milivolt cinsinden bir sütun (I, II, III, aVR, aVL, aVF, V1-V6) ve her örnek için
+bir satır bulunmaktadır; kayıt saniyede 500 örnekle 10 saniye sürmektedir. Hasta kaydını da
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/registry.csv
+adresinden virtual-clinic klasörüne indir; kayıttaki ecg_qt sütununda her hastanın ms cinsinden
+referans QT aralığı yer almaktadır (hasta numarası patient_id sütunundadır).
+2. Saniye cinsinden zaman eksenini oluştur ve D2 derivasyonunun (II) 10 saniyesini EKG kâğıdının
+ızgarası üzerine çiz: Küçük kareler 0,04 s ve 0,1 mV, büyük kareler 0,2 s ve 0,5 mV olsun; 0,2 s ile
+0,5 mV aynı uzunlukta görünsün.
+3. D2'nin R tepelerini scipy.signal.find_peaks ile bul (yükseklik 0,5 mV, uzaklık 0,3 s), tepeleri
+grafikte işaretle; tepe sayısını, ms cinsinden RR aralıklarını ve ortalama kalp hızını yazdır. Kalp
+hızını hr adıyla sakla.
+4. Einthoven yasasını her örnekte denetle: II - (I + III) farkının en büyük mutlak değerini yazdır
+ve einthoven_max adıyla sakla.
+5. VC-0317'nin referans QT'sini saniye cinsinden ortalama RR aralığıyla Bazett formülü QT / RR^(1/2)
+ve Fridericia formülü QT / RR^(1/3) ile düzelt. Sonuçları qtc_bazett ve qtc_fridericia adlarıyla
+sakla ve bir ondalık basamakla yazdır.
 ```
 
-**Beklenen sonuç:** "cevap" = 466,5
+**Beklenen sonuç.** hr 84,9 atım/dk, einthoven_max en çok 0,001 mV, qtc_bazett 465,1 ms ve qtc_fridericia 439,0 ms'dir.
 
-## Kodu onarmak, açıklatmak ve denetlemek için promptlar
+## Durak 5: MIT-BIH'nin 100 numaralı kaydı
 
-Bu promptlar her adımın koduyla kullanılabilir. Köşeli parantez içindeki yerler, prompt gönderilmeden önce doldurulmalıdır.
+[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-01/NB01_python_ve_ekg_temelleri.ipynb#scrollTo=stop-5-prompt) · [Ders sayfasında Konu 6](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-01/ders.html#topic-6)
 
-### Çalışan ama kontrolden geçmeyen kodu onarmak
+### Prompt 5.1: MIT-BIH'nin 100 numaralı kaydında vuru tespiti ve kalp hızı değişkenliği
 
 ```text
-Aşağıdaki kod şu görev için yazıldı: [promptun Görev satırını yapıştırınız]. Kod çalışıyor, ancak
-dersin kontrolü "henüz değil" yazıyor. Hatayı bul, iki cümleyle açıkla ve düzeltilmiş kodu ver.
-Sonuç yine "cevap" adıyla saklanmalı.
-
-[kodu buraya yapıştırınız]
+Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
+1. MIT-BIH Aritmi Veri Tabanı'nın 100 numaralı kaydına ait 100.hea, 100.dat ve 100.atr dosyalarını
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/physionet/mitdb/
+adresinden physionet/mitdb klasörüne indir; var olan dosyaları yeniden indirme. Kaydı wfdb.rdrecord
+ile, kardiyologların vuru etiketlerini de wfdb.rdann ile (uzantı: atr) oku. İlk sinyal (MLII)
+kullanılacaktır; örnekleme frekansı record.fs içindedir.
+2. Kayıtta her sembolden kaç etiket bulunduğunu yazdır ve MLII'nin ilk 10 saniyesini, her etiket
+kendi vurusunun üzerine yazılmış olarak EKG kâğıdının ızgarası üzerine çiz.
+3. MLII'nin R tepelerini NeuroKit2 ile bul (önce nk.ecg_clean, sonra nk.ecg_peaks). Tepeleri,
+sembolü N L R B A a J S V r F e j n E / f Q ? vuru sembollerinden biri olan etiketlerle karşılaştır:
+150 ms içinde bir tespit bulunan etiketli vuru bulunmuş, 150 ms içinde etiketli vuru bulunmayan
+tespit ise yanlış sayılsın. TP, FN ve FP değerlerini yazdır; yüzde olarak duyarlılığı se_pct,
+pozitif öngörü değerini ppv_pct adıyla sakla.
+4. İlk 300 saniyedeki ardışık vurular arasından, iki vurusu da N olarak etiketlenmiş aralıkları ms
+cinsinden al. SDNN (N - 1 ile standart sapma) ve RMSSD değerlerini hesapla, sdnn_ms ve rmssd_ms
+adlarıyla sakla ve bir ondalık basamakla yazdır. Bu aralıkların takogramını ve Poincaré grafiğini
+çiz.
 ```
 
-### Bir hata mesajını anlamak
+**Beklenen sonuç.** se_pct ve ppv_pct yüzde 99,5'in üzerindedir, sdnn_ms 25,4 ms ve rmssd_ms 26,0 ms'dir.
+
+## Durak 6: 12 derivasyon ve otomatik ölçüm
+
+[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-01/NB01_python_ve_ekg_temelleri.ipynb#scrollTo=stop-6-prompt) · [Ders sayfasında Konu 7](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-01/ders.html#topic-7)
+
+### Prompt 6.1: 12 derivasyon ve otomatik aralıklar
 
 ```text
-Aşağıdaki kod bir Jupyter Notebook'ta çalıştırıldığında altta verilen hata mesajını veriyor. Hatanın
-nedenini sade bir dille açıkla ve düzeltilmiş kodu ver.
-
-[kodu buraya yapıştırınız]
-
-[hata mesajını buraya yapıştırınız]
+Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
+1. PTB Tanısal EKG Veri Tabanı'ndaki 1 numaralı hastanın s0010_re.hea, s0010_re.dat ve s0010_re.xyz
+dosyalarını
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/physionet/ptbdb/patient001/
+adresinden physionet/ptbdb/patient001 klasörüne indir; var olan dosyaları yeniden indirme. Kaydı
+wfdb.rdrecord ile oku. Kaydın ilk 12 sinyali, i, ii, iii, avr, avl, avf ve v1-v6 adlarını taşıyan
+standart derivasyonlardır ve 1000 Hz'de kaydedilmiştir.
+2. İlk 10 saniyeyi standart düzende, EKG kâğıdının ızgarası üzerine çiz (küçük kareler 0,04 s ve 0,1
+mV, büyük kareler 0,2 s ve 0,5 mV; 0,2 s ile 0,5 mV aynı uzunlukta): Dört sütunlu üç satır (I, aVR,
+V1, V4 / II, aVL, V2, V5 / III, aVF, V3, V6), her sütun 2,5 saniye, altında da bir D2 ritim şeridi
+olsun. II - (I + III) farkının en büyük mutlak değerini yazdır.
+3. VC-0317 hastasının EKG'sini
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/ecg/VC-0317.csv
+adresinden virtual-clinic/ecg klasörüne, hasta kaydını da
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/registry.csv
+adresinden virtual-clinic klasörüne indir; dosyalar zaten varsa yeniden indirme. EKG'de her
+derivasyon için saniyede 500 örnekle kaydedilmiş, mV cinsinden bir sütun bulunmaktadır; kayıtta ise
+ms cinsinden ecg_pr, ecg_qrs ve ecg_qt referans değerleri yer almaktadır (hasta numarası patient_id
+sütunundadır).
+4. VC-0317'nin D2 derivasyonunu NeuroKit2 ile ölç: nk.ecg_clean, nk.ecg_peaks ve method "dwt" ile
+nk.ecg_delineate. Her vuruda PR, ECG_R_Onsets ile ECG_P_Onsets'in; QRS, ECG_R_Offsets ile
+ECG_R_Onsets'in; QT ise ECG_T_Offsets ile ECG_R_Onsets'in farkıdır. Vuruların ortancasını eksik
+değerleri dışarıda bırakarak al ve ms'ye çevir. Sonuçları pr_auto, qrs_auto ve qt_auto adlarıyla
+sakla.
+5. qt_auto değerini saniye cinsinden ortalama RR aralığıyla Bazett ve Fridericia formülleriyle
+düzelt; PR, QRS, QT, Bazett QTc ve Fridericia QTc değerlerinin otomatik ve referans değerlerini yan
+yana gösteren bir tablo yazdır.
 ```
 
-### Kodu açıklatmak
+**Beklenen sonuç.** pr_auto, qrs_auto ve qt_auto yaklaşık 178, 108 ve 408 ms'dir.
+
+## Haftanın projesi: EKG laboratuvarı
+
+[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-01/NB01_python_ve_ekg_temelleri.ipynb#scrollTo=project)
 
 ```text
-Aşağıdaki kodu, kod yazmayan bir hekim için satır satır açıkla. Ardından kodun hata mesajı vermeden
-yanlış sonuç verebileceği iki durumu belirt.
-
-[kodu buraya yapıştırınız]
+Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
+1. Sanal bir kardiyoloji kliniğinin hasta kaydını
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/registry.csv
+adresinden virtual-clinic klasörüne, VC-0301'den VC-0324'e kadar olan hastaların EKG'lerini de
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/ecg/<hasta>.csv
+adresinden virtual-clinic/ecg klasörüne indir; var olan dosyaları yeniden indirme. Her EKG'de her
+derivasyon için (I, II, III, aVR, aVL, aVF, V1-V6) saniyede 500 örnekle 10 saniye kaydedilmiş, mV
+cinsinden bir sütun bulunmaktadır. Kayıtta (hasta numarası patient_id sütunundadır) cinsiyet (sex: F
+ya da M), yaş (age) ve atım/dk cinsinden ecg_hr ile ms cinsinden ecg_pr, ecg_qrs ve ecg_qt referans
+değerleri yer almaktadır; atriyal fibrilasyonda ecg_pr boştur.
+2. Bir derivasyonu NeuroKit2 ile ölçen bir fonksiyon yaz: nk.ecg_clean, nk.ecg_peaks ve method "dwt"
+ile nk.ecg_delineate. Fonksiyon ortalama kalp hızını, saniye cinsinden ortalama RR aralığını, RR
+aralıklarının değişim katsayısını ve ms cinsinden PR (ECG_R_Onsets eksi ECG_P_Onsets), QRS
+(ECG_R_Offsets eksi ECG_R_Onsets) ve QT (ECG_T_Offsets eksi ECG_R_Onsets) ortancalarını eksik
+değerleri dışarıda bırakarak versin.
+3. D2 derivasyonunda ölçülen değerlerle, her satırı bir hasta olan report adlı bir tablo hazırla:
+Kalp hızı; değişim katsayısı en çok 0,10 ise "düzenli", değilse "düzensiz" ritim; PR (düzensiz
+ritimde bildirilmesin), QRS, QT, Bazett ve Fridericia QTc; referans değerler ve RR = 60 / ecg_hr ile
+hesaplanan Fridericia referans QTc'si; otomatik ve referans değerler için PR > 200 ms, QRS >= 120 ms
+ve kadınlarda Fridericia QTc >= 460 ms, erkeklerde >= 450 ms işaretleri. QRS ya da QT
+ölçülemediğinde bir not ekle.
+4. Ritmi düzenli ve ölçümü tamamlanmış hastalarda PR, QRS ve QT için referansa göre sistematik
+hatayı (bias) ve yüzde 95 uyum sınırlarını (bias ± farkların SS'sinin 1,96 katı) hesapla, üç
+Bland-Altman grafiğini çiz ve otomatik işaretleri referans işaretlerinden farklı olan hastaları
+yazdır.
+5. ipywidgets ile küçük bir arayüz hazırla: 24 hastayı içeren ve VC-0317 ile başlayan bir Dropdown
+ve seçilen hastanın raporunu metin olarak, 12 derivasyonunu da EKG kâğıdının ızgarası üzerinde
+standart düzende gösteren bir Output alanı.
 ```
 
-### Test yazdırmak
+**Beklenen sonuç.** report tablosunda, aralarında VC-0317'nin de bulunduğu günlük listedeki 24 hastanın her biri için bir satır bulunmaktadır ve laboratuvarın ekranı hücrenin altında görüntülenmektedir.
+
+## Düzeltme promptu
+
+Bir promptun kodu hata verirse ya da kontrol hücresi *henüz değil* yazarsa aşağıdaki metni YZ aracına gönderiniz. Köşeli parantezin yerine hata mesajının tamamını ya da kontrol hücresinin yazdığı metni yapıştırınız.
 
 ```text
-Aşağıdaki kod için, doğru sonucu elle hesaplanabilen girdilerle üç kısa test yaz; örneğin dakikada
-60 atımlık kalp hızında RR aralığı tam olarak 1 saniyedir. Her test, sonuç yanlışsa kodu açık bir
-mesajla durdurmalı. Her testin hangi hatayı yakaladığını bir cümleyle açıkla.
-
-[kodu buraya yapıştırınız]
-```
-
-## Haftalık projenin promptları
-
-[Haftalık proje](README.md#haftal%C4%B1k-proje), her adım için bir prompt olmak üzere dört promptla yapılabilir. Her promptun tablosu, Jupyter Notebook'un sonundaki *Haftalık proje* bölümünde hazırlanmaktadır ve bu bölüm tek başına da açılabilir. Sonuçlar rapora gireceği için projede kontrol hücresi ve hazır kod bulunmamaktadır. Bir adımın testi sağlanmadan sonraki prompt gönderilmemeli ve raporun YZ kullanım günlüğünde dört promptun hepsine yer verilmelidir.
-
-### Proje adımı 1: Vakanın frontal ekseni
-
-```text
-Rol: Kod yazmayan bir kardiyoloğa yardım ediyorsun. Yazacağın kodu Jupyter Notebook'uma yapıştırıp
-çalıştıracağım.
-Bağlam: 67 yaşında bir kadın hastanın istirahat EKG'sinden frontal QRS eksenini atım atım ölçmek
-istiyorum.
-Veri: Jupyter Notebook'ta "veri" adında bir tablo var. Her satır bir atımdır: "atım" sütunu atımın
-sırasını, "D1" ve "aVF" sütunları da bu derivasyonlardaki net QRS gerilimini milivolt olarak verir.
-Net gerilim, QRS kompleksindeki en büyük pozitif ve en büyük negatif sapmanın toplamıdır.
-Görev: Her atım için yatay bileşeni D1 gerilimi, dikey bileşeni aVF geriliminin 0,866'ya bölümü olan
-vektörü kur. Frontal eksen, bu vektörün derece cinsinden açısıdır; açı D1 yönünden ölçülür ve
-ayaklara doğru artı değer alır. Ardından bütün atımların medyan eksenini bul ve −30 ile +90 derece
-arasındaki normal aralıkta olup olmadığını yazdır.
-Kısıtlar: Yalnızca bu tabloyu kullan. Kod dosya okumamalı, internetten bir şey indirmemeli ve
-program kurmamalıdır.
-Çıktı: Medyan ekseni derece olarak, bir ondalık basamakla yazdır ve "cevap" adıyla sakla.
-Test: D1'de 0,9 mV, aVF'de −0,3 mV olan bir atım yaklaşık −21 derecelik bir eksen vermeli. Kayıtta
-bu hastanın ekseni 21 derecedir; sonuç bu değerin yaklaşık 10 derece yakınında olmalı, çünkü net
-gerilimler küçük septal ve terminal kuvvetleri de içerir.
-```
-
-### Proje adımı 2: Gerçek değerlere karşı on hasta
-
-```text
-Rol: Kod yazmayan bir kardiyoloğa yardım ediyorsun. Yazacağın kodu Jupyter Notebook'uma yapıştırıp
-çalıştıracağım.
-Bağlam: Otomatik bir EKG ölçümünün, aralarında atriyal fibrilasyonu ya da sol dal bloğu olanların da
-bulunduğu on sanal klinik hastasında gerçek değerlerle ne kadar uyuştuğunu öğrenmek istiyorum.
-Veri: Jupyter Notebook'ta "veri" adında bir tablo var. Her satır bir hastanın bir ölçümüdür: "hasta"
-sütunu hastanın numarasını verir; "ritim" sütununda "sinüs" ya da "AF", "ileti" sütununda "normal"
-ya da "LBBB" (sol dal bloğu) yazar. "ölçüm" sütunu ölçümün adını ("kalp hızı", "PR", "QRS", "QT" ya
-da "eksen"), "ölçülen" sütunu otomatik ölçümün değerini, "gerçek" sütunu da gerçek değeri verir.
-Kalp hızları dakikadaki atım sayısı, aralıklar milisaniye, eksenler derece olarak verilmiştir.
-Atriyal fibrilasyonda PR aralığı olmadığından bu hücreler boştur.
-Görev: Her satır için ölçülen ile gerçek değer arasındaki farkı (ölçülen eksi gerçek) hesapla. Her
-ölçüm türü için ortalama mutlak farkı ve en büyük mutlak farkı, bu farkın görüldüğü hastayla
-birlikte yazdır. Ardından bütün farkları, her hastanın bir satırda, her ölçümün bir sütunda yer
-aldığı tek bir tabloda göster.
-Kısıtlar: Yalnızca bu tabloyu kullan. Kod dosya okumamalı, internetten bir şey indirmemeli ve
-program kurmamalıdır.
-Çıktı: İki özeti ve tabloyu yazdır; QT aralığının ortalama mutlak farkını milisaniye olarak "cevap"
-adıyla sakla.
-Test: Tabloda on satır bulunmalı. VC-0317 numaralı hastada PR, QRS ve QT farkları yalnızca birkaç
-milisaniye olmalı.
-```
-
-### Proje adımı 3: 100 numaralı kayıtta otuz dakika boyunca kalp hızı
-
-```text
-Rol: Kod yazmayan bir kardiyoloğa yardım ediyorsun. Yazacağın kodu Jupyter Notebook'uma yapıştırıp
-çalıştıracağım.
-Bağlam: MIT-BIH Aritmi Veri Tabanı'ndaki 100 numaralı kayıtta, yani 69 yaşında bir erkeğin 30
-dakikalık ambulatuvar EKG'sinde, kalp hızının zaman içinde nasıl değiştiğini görmek istiyorum.
-Veri: Jupyter Notebook'ta "veri" adında bir tablo var. Her satır, kardiyologların kayda koyduğu bir
-işarettir: "zaman" sütunu işaretin yerini saniye olarak, "etiket" sütunu da türünü verir. "N" normal
-atımı, "A" atriyal erken atımı, "V" ventriküler erken atımı gösterir; "+" ise ritim değişikliğini
-belirtir ve bir atım değildir.
-Görev: Yalnızca atımları, yani "+" dışındaki etiketleri tut. İlk atımdan sonraki her atım için kalp
-hızını, 60'ın saniye cinsinden RR aralığına bölümü olarak hesapla. Bu kalp hızını dakika cinsinden
-zamana karşı çiz. Ardından kaydın tamamının ortalama kalp hızını, 60'ın ortalama RR aralığına
-bölümüyle hesapla.
-Kısıtlar: Yalnızca bu tabloyu kullan. Kod dosya okumamalı, internetten bir şey indirmemeli ve
-program kurmamalıdır.
-Çıktı: Ortalama kalp hızını dakikadaki atım sayısı olarak, bir ondalık basamakla yazdır ve "cevap"
-adıyla sakla. Grafiği de göster.
-Test: Tam 1 saniyelik bir RR aralığı dakikada 60 atım vermeli; ortalama kalp hızı da dakikada 60 ile
-90 atım arasında olmalı.
-```
-
-### Proje adımı 4: Her hasta için Bazett mi Fridericia mı?
-
-```text
-Rol: Kod yazmayan bir kardiyoloğa yardım ediyorsun. Yazacağın kodu Jupyter Notebook'uma yapıştırıp
-çalıştıracağım.
-Bağlam: Sanal klinikteki on hastada, QT aralığının uzun olup olmadığına ilişkin kararın Bazett ya da
-Fridericia düzeltmesine göre değişip değişmediğini öğrenmek istiyorum.
-Veri: Jupyter Notebook'ta "veri" adında bir tablo var. Her satır bir hastadır: "hasta" sütunu
-hastanın numarasını verir; "cinsiyet" sütununda "kadın" ya da "erkek" yazar. "kalp hızı" sütunu
-ölçülen kalp hızını dakikadaki atım sayısı olarak, "QT" sütunu da ölçülen QT aralığını milisaniye
-olarak verir.
-Görev: Her hasta için RR aralığını saniye olarak, 60'ın kalp hızına bölümüyle hesapla. QTc'yi Bazett
-formülüyle (QT bölü RR'nin karekökü) ve Fridericia formülüyle (QT bölü RR'nin küp kökü) bul.
-Kadınlarda 460 ms ya da daha uzun, erkeklerde 450 ms ya da daha uzun bir QTc'yi uzun kabul et. İki
-formülün farklı karara götürdüğü hastaları listele.
-Kısıtlar: Yalnızca bu tabloyu kullan. Kod dosya okumamalı, internetten bir şey indirmemeli ve
-program kurmamalıdır.
-Çıktı: İki düzeltmeyi ve iki kararı içeren tabloyu ve kararları uyuşmayan hastaların listesini
-yazdır. Kararları farklı olan hastaların sayısını "cevap" adıyla sakla.
-Test: Kalp hızı dakikada yaklaşık 85 atım olan kadın hasta VC-0317, Bazett formülüne göre uzun,
-Fridericia formülüne göre normal çıkmalı.
+Yazdığın kod beklenen sonucu vermedi: [hata mesajı ya da kontrol hücresinin metni]. Sorunun nedenini
+iki cümleyle açıkla ve kodun tamamını düzeltilmiş hâliyle yeniden yaz.
 ```
 
 ---

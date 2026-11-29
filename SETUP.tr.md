@@ -19,7 +19,7 @@ Eğitimin her Python Notebook'u, aynı verilerle ve aynı sonuçlarla iki ortamd
 
 1. Haftanın ders sayfasında bir uygulama durağındaki **Colab'da aç** düğmesine basınız. Hafta sayfasında ve eğitim sitesinde de aynı düğme bulunur.
 2. Bir Google hesabıyla giriş yapınız ve değişikliklerinizin kaybolmaması için **Dosya → Drive'a kopya kaydet** (**File → Save a copy in Drive**) komutuyla kendi kopyanızı kaydediniz.
-3. **0. bölümü** çalıştırınız. Bölümün başlangıç hücresi, `vclinic` ders paketini birkaç saniye içinde GitHub'dan indirir; haftanın veri dosyaları ise bir hücre bu dosyalara ilk kez ihtiyaç duyduğunda indirilir. Python Notebook'un sonraki her bölümü kendi başlangıç hücresiyle açıldığı için bir bölüme doğrudan da başlanabilir.
+3. Kurulum hücresini, yani **0. bölümü** çalıştırınız. 1. ve 3. haftalarda Python Notebook'un her bölümü kendi verisini ilk hücresinde indirip okumaktadır. Diğer haftalarda ise başlangıç hücresi `vclinic` ders paketini birkaç saniye içinde GitHub'dan indirmekte, haftanın veri dosyaları da bir hücre bu dosyalara ilk kez ihtiyaç duyduğunda indirilmektedir. Python Notebook'un her bölümü verisini hazırlayan kendi hücresiyle açıldığı için bir bölüme doğrudan da başlanabilmektedir.
 4. Her uygulama durağının üç bölümünü sırayla çalışınız: **Python temelleri**, **Prompt ile uygulama** ve **Hazır uygulama**. Colab'ın YZ aracı Gemini, pencerenin üstündeki düğmesiyle açılır.
 
 Colab oturumları geçicidir: Bir oturumda oluşturulan dosyalar oturum sona erdiğinde silinir, Drive'a kaydedilen Python Notebook ise korunur. Colab'da PyTorch dâhil eğitimin paketlerinin çoğu hazır olarak bulunmaktadır. İki EKG paketi, `wfdb` ve `neurokit2`, 1. haftanın Python Notebook'unun 0. bölümünde kurulur.
@@ -30,7 +30,7 @@ Aşağıdaki adımlarla, Python'u ve Jupyter'i birlikte getiren Anaconda kurulur
 
 ### 1. Anaconda'yı kurunuz
 
-Bilgisayarın işletim sistemine uygun Anaconda Distribution'ı [anaconda.com/download](https://www.anaconda.com/download) adresinden indiriniz ve varsayılan seçeneklerle kurunuz. Anaconda, Python ve Jupyter ile birlikte 1. haftanın gerektirdiği paketlerin çoğunu da kurar: NumPy, pandas, SciPy, Matplotlib ve Seaborn.
+Bilgisayarın işletim sistemine uygun Anaconda Distribution'ı [anaconda.com/download](https://www.anaconda.com/download) adresinden indiriniz ve varsayılan seçeneklerle kurunuz. Anaconda, Python ve Jupyter ile birlikte 1. haftanın gerektirdiği paketlerin çoğunu da kurmaktadır: NumPy, pandas, SciPy, Matplotlib ve ipywidgets.
 
 ### 2. Ders klasörünü indiriniz
 
@@ -55,7 +55,7 @@ jupyter lab
 
 ### 5. Haftanın Python Notebook'unu açınız
 
-Haftanın klasöründeki Python Notebook'u, örneğin `tr/hafta-01/NB01_python_ve_ekg_temelleri.ipynb` dosyasını açınız ve önce 0. bölümü çalıştırınız. Bölümün başlangıç hücresi ders klasörünü bulduktan sonra `vclinic` ders paketini ve haftanın paketlerini yüklemekte ve paketin sürümünü göstermektedir. **Kernel → Restart Kernel and Run All Cells** komutu ise Python Notebook'u temiz bir durumdan başlayarak yeniden çalıştırır.
+Haftanın klasöründeki Python Notebook'u, örneğin `tr/hafta-01/NB01_python_ve_ekg_temelleri.ipynb` dosyasını açınız ve önce 0. bölümü çalıştırınız. 1. ve 3. haftalarda bu bölüm haftanın paketlerini denetlemektedir. Diğer haftalarda ise bölümün başlangıç hücresi ders klasörünü de bulmakta, `vclinic` ders paketini yüklemekte ve paketin sürümünü göstermektedir. **Kernel → Restart Kernel and Run All Cells** komutu ise Python Notebook'u temiz bir durumdan başlayarak yeniden çalıştırır.
 
 ### 6. Sonraki haftaların paketleri
 
@@ -89,7 +89,7 @@ Başka sistemler için uygun komut, [pytorch.org/get-started/locally](https://py
 
 11. hafta yeni bir paket gerektirmez ve bu haftada hiçbir dosya indirilmez: Haftanın çözümlü final projesinde kullanılan Cleveland verisi ders klasörüyle birlikte gelmektedir. Python Notebook, kendi bulunduğu klasöre sonuçları, bir grafiği ve final projesinin araç takımını (`final_project/code/project_tools.py`) içeren `final_project` klasörünü yazar.
 
-1. haftada EKG'ler, ne Anaconda'da ne de Colab'da hazır bulunan `wfdb` ve `neurokit2` paketleriyle okunup işlenmektedir. Bu paketler eksikse ve bilgisayar internete bağlıysa, 1. haftanın Python Notebook'unun 0. bölümünde kurulur. Paketler kurulamazsa Python Notebook'lar kendi içlerindeki yedek kodu kullanır. Paketler önceden de kurulabilir:
+1. haftada EKG'ler, ne Anaconda'da ne de Colab'da hazır bulunan `wfdb` ve `neurokit2` paketleriyle okunup işlenmektedir. Bu paketler Google Colab'da 1. haftanın Python Notebook'unun 0. bölümünde kurulmaktadır; kendi bilgisayarınızda ise aynı bölüm paketleri kuran komutu yazmaktadır. Paketler önceden de kurulabilir:
 
 ```bash
 pip install wfdb neurokit2
