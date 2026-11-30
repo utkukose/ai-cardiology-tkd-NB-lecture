@@ -263,7 +263,7 @@ def presentations(hospital="A", n=None, seed=DEFAULT_SEED):
 
     # the other items of HEART
     df["heart_h"] = [history_score(r) for r in df.to_dict("records")]
-    df["heart_a"] = np.select([age >= 65, age >= 45], [2, 1], 0)
+    df["heart_a"] = np.select([df["age"] >= 65, df["age"] >= 45], [2, 1], 0)
     count = smoker.astype(int) + diabetes + htn + lipid + obese + fam
     df["heart_r"] = np.select([known | (count >= 3), count >= 1], [2, 1], 0)
     df["heart"] = df[["heart_h", "heart_e", "heart_a", "heart_r", "heart_t"]].sum(axis=1)

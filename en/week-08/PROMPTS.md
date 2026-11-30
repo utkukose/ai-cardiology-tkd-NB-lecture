@@ -1,600 +1,346 @@
-# Prompt library, Week 8
+# Prompts of Week 8
 
 **Artificial Intelligence with Python: A Hands-on Training Program for Cardiologists**<br>
 Turkish Society of Cardiology · First version: November 2026
 
 [Week 8](README.md) · [Türkçe](../../tr/hafta-08/PROMPTLAR.md)
 
-This library holds every prompt of the practice stops of Week 8, from the parts *Prompt and application* of the Jupyter notebook, written on the prompt card of the course. Each prompt can be copied as it stands into an artificial intelligence (AI) assistant; GitHub shows a copy button in the corner of each box. The code that comes back goes into the Jupyter notebook, into the empty cell under the prompt of the same number, and runs there.
+This file holds every prompt of the Python notebook of Week 8: the prompts of the parts *Prompt and application* of the stops, the prompt of the weekly project and the fix prompt. Each prompt asks an AI tool for a whole application, from the download of the data to the result. On GitHub, every prompt has a copy button in its upper right corner.
 
-No prompt of the course contains patient data, and none should be added. Real patient data never enter a prompt, a cloud notebook or an AI chat.
+The prompts contain no patient data, and no patient data may be added to them. Real patient data are processed only on the computer of the institution; they never go into a prompt, into Google Colab or into an AI tool.
 
 1. [Working with a prompt](#working-with-a-prompt)
-2. [Stop 1: Heart failure events from the ECG, the echocardiogram and the laboratory](#stop-1-heart-failure-events-from-the-ecg-the-echocardiogram-and-the-laboratory)
-3. [Stop 2: Major adverse cardiac events in the chest pain unit: HEART, single modalities and fusion](#stop-2-major-adverse-cardiac-events-in-the-chest-pain-unit-heart-single-modalities-and-fusion)
-4. [Stop 3: Triage: another hospital, a threshold for discharge and net benefit](#stop-3-triage-another-hospital-a-threshold-for-discharge-and-net-benefit)
-5. [Prompts for repairing, explaining and reviewing code](#prompts-for-repairing-explaining-and-reviewing-code)
-6. [Prompts of the weekly project](#prompts-of-the-weekly-project)
+2. [Stop 1: The chest pain unit and early and late fusion of three modalities](#stop-1-the-chest-pain-unit-and-early-and-late-fusion-of-three-modalities)
+3. [Stop 2: Five kinds of data, five models: Tables, numbers, text and the ECG signal](#stop-2-five-kinds-of-data-five-models-tables-numbers-text-and-the-ecg-signal)
+4. [Stop 3: Attention-based fusion: Modalities as tokens](#stop-3-attention-based-fusion-modalities-as-tokens)
+5. [Stop 4: Missing modalities: The second troponin and the bedside echocardiogram](#stop-4-missing-modalities-the-second-troponin-and-the-bedside-echocardiogram)
+6. [Stop 5: Mini project: Heart failure risk from the ECG signal, the echocardiogram and the laboratory](#stop-5-mini-project-heart-failure-risk-from-the-ecg-signal-the-echocardiogram-and-the-laboratory)
+7. [Stop 6: The HEART score and the early warning model at arrival](#stop-6-the-heart-score-and-the-early-warning-model-at-arrival)
+8. [Stop 7: Biomarker, clinical table and imaging: Fusion against the HEART score](#stop-7-biomarker-clinical-table-and-imaging-fusion-against-the-heart-score)
+9. [Stop 8: Calibration, intervals and another hospital](#stop-8-calibration-intervals-and-another-hospital)
+10. [Weekly project: Real-time MACE prediction: A triage scenario simulation](#weekly-project-real-time-mace-prediction-a-triage-scenario-simulation)
+11. [Fix prompt](#fix-prompt)
 
 ## Working with a prompt
 
 | Step | What to do |
 |---|---|
-| 1. Read | Read the goal of the prompt in the Jupyter notebook. |
-| 2. Prepare the data | Run the start cell of the part once, then the data cell under the prompt. The data cell prepares the table "data" that the prompt describes and shows it. |
-| 3. Copy and send | Copy the prompt and send it to an AI assistant: Gemini in Google Colab, or ChatGPT, Claude, Copilot or Gemini in another browser tab. |
-| 4. Run | Paste the code of the assistant into the cell below the data cell and run it. |
-| 5. Check | Run the check cell. It prints *correct* or *not yet* and the value of the result "answer". |
-| 6. Repair | If the check prints *not yet*, send the repair prompt with the code. If the result is still wrong, run the *Ready code* cell, which gives the correct result. |
-| 7. Explain and log | Ask the assistant to explain the code in plain language, and write the tool, the prompt and what was checked in the AI usage log. |
+| 1. Copy | Copy the prompt and send it to an AI tool: Gemini in Google Colab, or ChatGPT, Claude, Copilot or Gemini in another tab of the browser. |
+| 2. Paste and run | Paste the code of the AI tool into the empty cell below the prompt in the Python notebook and run it. The code downloads its data itself. |
+| 3. Check | Run the check cell. It prints whether the result is right. |
+| 4. Fix | If the code stops with an error or the check cell prints *not yet*, send the fix prompt. If the result is still not right, open and run the *Ready code* cell. |
+| 5. Explain and record | Ask the AI tool to explain the code in plain words, and write the tool, the prompt and what was checked in your AI usage log. |
 
-## Stop 1: Heart failure events from the ECG, the echocardiogram and the laboratory
+## Stop 1: The chest pain unit and early and late fusion of three modalities
 
-*[Lecture page: practice stop 1](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-08/lecture.html#stop-1) · Jupyter notebook: «Stop 1 · Prompt and application», [open in Colab](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-08/NB08_multimodal_ai_and_data_fusion.ipynb#scrollTo=stop-1-prompt)*
+[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-08/NB08_multimodal_ai_and_data_fusion.ipynb#scrollTo=stop-1-prompt) · [Topic 1 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-08/lecture.html#topic-1)
 
-This stop is the mini project of the session. The patients of the registry of the virtual clinic are described by three modalities: the ECG, the echocardiogram and the laboratory values. A model is built for each modality alone and for all three together, early and late fusion are compared, and the last step asks how sure the difference between fusion and the best single modality is.
-
-### Prompt 1.1: The laboratory values alone
-
-**Goal.** Build a first model for heart failure events from the three laboratory values.
+### Prompt 1.1: Early and late fusion of three modalities
 
 ```text
-Role: You are helping a cardiologist who does not write code. The code will be pasted into a Jupyter
-notebook and run there.
-Context: The cardiologist wants to know how well NT-proBNP, eGFR and troponin alone predict death or
-a hospitalisation for heart failure within 24 months, as a baseline for models that add the ECG and
-the echocardiogram.
-Data: The notebook holds a table named "data" with 3,227 patients of the registry of the virtual
-clinic, a synthetic cohort: the patients who were followed for at least 24 months or had an event
-before. Each row is a patient: "patient" gives the patient, "set" the set ("training", 1,936
-patients; "validation", 640; "test", 651), and "event" is 1 when the patient died or was admitted to
-hospital for heart failure within 24 months and 0 otherwise. The ECG gives "heart rate" (per
-minute), "QRS" and "QT" (ms), "left bundle branch block" and "atrial fibrillation" (1 when present).
-The echocardiogram gives "ejection fraction" (%), "end-diastolic diameter" (mm), "left atrial volume
-index" (mL/m²), "E/e'", "TAPSE" (mm) and "LV mass index" (g/m²). The laboratory gives "NT-proBNP"
-(pg/mL), "eGFR" (mL/min/1.73 m²) and "troponin" (high-sensitivity, ng/L).
-Task: Use the logarithm of NT-proBNP and of troponin, since both are strongly skewed. Use the three
-laboratory values as the features. Standardise the columns with the training patients and fit a
-logistic regression on the training patients. Choose the amount of regularisation by the area under
-the ROC curve (AUC) on the validation patients, trying 0.01, 0.1, 1 and 10 for the inverse of its
-strength, and compute the AUC of the chosen model on the test patients.
-Constraints: Use only this table. The code must not read files, download anything from the internet
-or install programs.
-Output: Print the chosen strength and the validation and test AUC, and keep the test AUC, with three
-decimals, under the name "answer".
-Test: The AUC must lie between 0 and 1, and no test patient may be used before the last step.
+Write an application that runs in a single code cell of Python.
+1. Download the presentations of hospital A of the chest pain unit from
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/chest-pain/presentations_A.csv
+(do not download it again if the file is already there) and read it. The column set gives the sets
+training,
+validation and test, and the column mace30 gives MACE within 30 days (1 or 0).
+2. Make tables of numbers for three modalities. Clinical table: age, male (1 for men), smoker,
+diabetes,
+hypertension, hyperlipidaemia, obesity, family_history, known_cad, heart_rate, sbp and egfr.
+Troponin: divide
+troponin_0h and troponin_1h by troponin_url to get multiples; the log of the multiple at arrival,
+the log of the
+multiple after one hour (the multiple at arrival when it is missing), the change in one hour (0 when
+missing)
+and whether the second value exists (1 or 0). Echocardiogram: echo_done, lvef (60 when missing) and
+rwma
+(0 when missing).
+3. For each modality fit a logistic regression that standardises the columns (max_iter=5000); choose
+C among
+0.01, 0.1, 1 and 10 by the largest validation AUC.
+4. Early fusion: put the columns of the three tables side by side and fit a logistic regression in
+the same
+way. Late fusion: take the mean of the logits (ln(p/(1−p))) of the probabilities of the three models
+and turn
+it back into a probability.
+5. Print the test AUC of the five models; keep the one of early fusion as auc_early and the one of
+late fusion
+as auc_late.
 ```
 
-**Expected result:** "answer" = 0.849
+**Expected result.** The test AUCs of early fusion and late fusion of the three modalities lie between 0.85 and 0.95 (auc_early and auc_late; 0.900 and 0.904 in the code of the course).
 
-### Prompt 1.2: Early fusion of three modalities
+## Stop 2: Five kinds of data, five models: Tables, numbers, text and the ECG signal
 
-**Goal.** Put the 14 values of the three modalities side by side and fit one model on them.
+[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-08/NB08_multimodal_ai_and_data_fusion.ipynb#scrollTo=stop-2-prompt) · [Topic 2 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-08/lecture.html#topic-2)
+
+### Prompt 2.1: The triage note and the ECG signal
 
 ```text
-Role: You are helping a cardiologist who does not write code. The code will be pasted into a Jupyter
-notebook and run there.
-Context: The cardiologist wants to know whether a model that sees the ECG, the echocardiogram and
-the laboratory values of a patient together predicts heart failure events better than the laboratory
-values alone.
-Data: The notebook holds a table named "data" with 3,227 patients of the registry of the virtual
-clinic, a synthetic cohort: the patients who were followed for at least 24 months or had an event
-before. Each row is a patient: "patient" gives the patient, "set" the set ("training", 1,936
-patients; "validation", 640; "test", 651), and "event" is 1 when the patient died or was admitted to
-hospital for heart failure within 24 months and 0 otherwise. The ECG gives "heart rate" (per
-minute), "QRS" and "QT" (ms), "left bundle branch block" and "atrial fibrillation" (1 when present).
-The echocardiogram gives "ejection fraction" (%), "end-diastolic diameter" (mm), "left atrial volume
-index" (mL/m²), "E/e'", "TAPSE" (mm) and "LV mass index" (g/m²). The laboratory gives "NT-proBNP"
-(pg/mL), "eGFR" (mL/min/1.73 m²) and "troponin" (high-sensitivity, ng/L).
-Task: Use the logarithm of NT-proBNP and of troponin, since both are strongly skewed. The three
-modalities are the ECG (heart rate, QRS, QT, left bundle branch block, atrial fibrillation), the
-echocardiogram (ejection fraction, end-diastolic diameter, left atrial volume index, E/e', TAPSE, LV
-mass index) and the laboratory (NT-proBNP, eGFR, troponin). Use all 14 values together as the
-features of one model. Standardise the columns with the training patients and fit a logistic
-regression on the training patients. Choose the amount of regularisation by the area under the ROC
-curve (AUC) on the validation patients, trying 0.01, 0.1, 1 and 10 for the inverse of its strength,
-and compute the AUC of the chosen model on the test patients.
-Constraints: Use only this table. The code must not read files, download anything from the internet
-or install programs.
-Output: Print the chosen strength and the validation and test AUC, and keep the test AUC, with three
-decimals, under the name "answer".
-Test: The model must use 14 features, and the AUC must lie between 0 and 1.
+Write an application that runs in a single code cell of Python.
+1. Download presentations_A.csv and ecg_beats_A.npz from
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/chest-pain/
+(do not download a file again if it is already there). In the CSV, the column set gives the sets
+training,
+validation and test, the column mace30 MACE within 30 days and the column note_en the English triage
+note.
+The array beats of the NPZ file (presentation × 12 leads × 100 samples, microvolts) holds the median
+beats of
+the ECG at arrival, in the same order of rows as the CSV.
+2. Triage note: Let TfidfVectorizer(ngram_range=(1, 2), min_df=3, sublinear_tf=True) and
+TruncatedSVD(n_components=20, random_state=2026) learn from the training notes only. Fit a logistic
+regression
+that standardises the 20 columns; choose C among 0.01, 0.1, 1 and 10 by the validation AUC. Keep the
+test AUC
+as auc_note.
+3. ECG: Divide the beats by 1000 to get millivolts. Build a one-dimensional convolutional network
+with
+PyTorch: three blocks of 12 → 32 → 32 → 32 channels, each made of Conv1d (kernel 5, padding 2),
+BatchNorm1d,
+ReLU and MaxPool1d(2), the mean of the channels over time and a linear layer with one output. Build
+it with
+torch.manual_seed(2026); train it with Adam (learning rate 0.001), groups of 64 ECGs,
+BCEWithLogitsLoss and
+15 epochs; shift every group at random in time by −3 to +3 samples (torch.roll), and keep the
+weights of the
+epoch with the best validation AUC. Keep the test AUC as auc_ecg.
 ```
 
-**Expected result:** "answer" = 0.83
+**Expected result.** The test AUC of the triage note lies between 0.70 and 0.85 (auc_note; 0.775 in the code of the course), and that of the ECG network between 0.65 and 0.85 (auc_ecg; 0.740).
 
-### Prompt 1.3: Late fusion by the mean of the logits
+## Stop 3: Attention-based fusion: Modalities as tokens
 
-**Goal.** Fit one model for each modality and combine their predictions by the mean of their logits.
+[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-08/NB08_multimodal_ai_and_data_fusion.ipynb#scrollTo=stop-3-prompt) · [Topic 3 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-08/lecture.html#topic-3)
+
+### Prompt 3.1: Modalities as tokens
 
 ```text
-Role: You are helping a cardiologist who does not write code. The code will be pasted into a Jupyter
-notebook and run there.
-Context: The cardiologist wants to compare a single model on all values with three separate models,
-one for each modality, whose opinions are averaged.
-Data: The notebook holds a table named "data" with 3,227 patients of the registry of the virtual
-clinic, a synthetic cohort: the patients who were followed for at least 24 months or had an event
-before. Each row is a patient: "patient" gives the patient, "set" the set ("training", 1,936
-patients; "validation", 640; "test", 651), and "event" is 1 when the patient died or was admitted to
-hospital for heart failure within 24 months and 0 otherwise. The ECG gives "heart rate" (per
-minute), "QRS" and "QT" (ms), "left bundle branch block" and "atrial fibrillation" (1 when present).
-The echocardiogram gives "ejection fraction" (%), "end-diastolic diameter" (mm), "left atrial volume
-index" (mL/m²), "E/e'", "TAPSE" (mm) and "LV mass index" (g/m²). The laboratory gives "NT-proBNP"
-(pg/mL), "eGFR" (mL/min/1.73 m²) and "troponin" (high-sensitivity, ng/L).
-Task: Use the logarithm of NT-proBNP and of troponin, since both are strongly skewed. The three
-modalities are the ECG (heart rate, QRS, QT, left bundle branch block, atrial fibrillation), the
-echocardiogram (ejection fraction, end-diastolic diameter, left atrial volume index, E/e', TAPSE, LV
-mass index) and the laboratory (NT-proBNP, eGFR, troponin). For each modality separately:
-standardise the columns with the training patients and fit a logistic regression on the training
-patients. Choose the amount of regularisation by the area under the ROC curve (AUC) on the
-validation patients, trying 0.01, 0.1, 1 and 10 for the inverse of its strength, and compute the AUC
-of the chosen model on the test patients. Then turn the three probabilities of every patient into
-logits, log(p / (1 − p)), take their mean, turn the mean back into a probability and compute its AUC
-on the test patients.
-Constraints: Use only this table. The code must not read files, download anything from the internet
-or install programs.
-Output: Print the test AUC of each modality and of their late fusion, and keep the AUC of the late
-fusion, with three decimals, under the name "answer".
-Test: There must be three models, one for each modality, and the AUC must lie between 0 and 1.
+Write an application that runs in a single code cell of Python.
+1. Download and read presentations_A.csv as in prompt 1.1 and make the same three tables of numbers
+for the
+clinical table, troponin and the echocardiogram. Standardise every table with a StandardScaler
+learned on the
+training set. Make a mask of patient × 3 values of True and False that masks the echocardiogram
+token in the
+patients whose echo_done is 0.
+2. Write an attention-based fusion network with PyTorch: Turn every modality into a token of 32
+numbers with
+its own linear layer and add a learned vector that tells the kind of the modality; put a learned
+class token
+at the start. Pass the tokens through two transformer blocks with 4 heads, layer normalisation and
+residual
+connections; in the attention scores, set the tokens that are False in the mask to minus infinity
+before the
+softmax, and keep the attention weights. Send the class token to a layer with one output.
+3. Build the network with torch.manual_seed(2026); train it with Adam (learning rate 0.001,
+weight_decay 1e-4),
+groups of 64 patients, BCEWithLogitsLoss and 40 epochs; during training hide every present modality
+with a
+probability of 0.15, and keep the weights of the epoch with the best validation AUC. Keep the test
+AUC as
+auc_attention.
+4. In the test patients, take the weights of the class token over the three modality tokens from the
+attention
+of the last block, averaged over the heads, scale them to add up to 1 for every patient, and keep
+the mean share
+of every modality in a dictionary named attention_share.
 ```
 
-**Expected result:** "answer" = 0.833
+**Expected result.** The test AUC of attention-based fusion lies between 0.85 and 0.95 (auc_attention; 0.901 in the code of the course). The shares of the modalities in the attention are in a dictionary that sums to 1 (attention_share; clinical table 0.51, troponin 0.30, echocardiogram 0.19).
 
-### Prompt 1.4: How sure is the difference?
+## Stop 4: Missing modalities: The second troponin and the bedside echocardiogram
 
-**Goal.** Draw the test patients again and again with replacement and see how often early fusion beats the laboratory alone.
+[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-08/NB08_multimodal_ai_and_data_fusion.ipynb#scrollTo=stop-4-prompt) · [Topic 4 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-08/lecture.html#topic-4)
+
+### Prompt 4.1: When a modality is missing at test time
 
 ```text
-Role: You are helping a cardiologist who does not write code. The code will be pasted into a Jupyter
-notebook and run there.
-Context: The cardiologist wants to know whether the difference between a model of three modalities
-and the laboratory values alone, measured on a few hundred test patients with few events, would hold
-on other patients.
-Data: The notebook holds a table named "data" with 3,227 patients of the registry of the virtual
-clinic, a synthetic cohort: the patients who were followed for at least 24 months or had an event
-before. Each row is a patient: "patient" gives the patient, "set" the set ("training", 1,936
-patients; "validation", 640; "test", 651), and "event" is 1 when the patient died or was admitted to
-hospital for heart failure within 24 months and 0 otherwise. The ECG gives "heart rate" (per
-minute), "QRS" and "QT" (ms), "left bundle branch block" and "atrial fibrillation" (1 when present).
-The echocardiogram gives "ejection fraction" (%), "end-diastolic diameter" (mm), "left atrial volume
-index" (mL/m²), "E/e'", "TAPSE" (mm) and "LV mass index" (g/m²). The laboratory gives "NT-proBNP"
-(pg/mL), "eGFR" (mL/min/1.73 m²) and "troponin" (high-sensitivity, ng/L).
-Task: Use the logarithm of NT-proBNP and of troponin, since both are strongly skewed. The three
-modalities are the ECG (heart rate, QRS, QT, left bundle branch block, atrial fibrillation), the
-echocardiogram (ejection fraction, end-diastolic diameter, left atrial volume index, E/e', TAPSE, LV
-mass index) and the laboratory (NT-proBNP, eGFR, troponin). Fit the model of the laboratory values
-and the model of all 14 values as follows. Standardise the columns with the training patients and
-fit a logistic regression on the training patients. Choose the amount of regularisation by the area
-under the ROC curve (AUC) on the validation patients, trying 0.01, 0.1, 1 and 10 for the inverse of
-its strength, and compute the AUC of the chosen model on the test patients. Then draw 2,000
-bootstrap samples, each drawing as many test patients as there are with replacement. Fix the random
-seed to 2026 so that the result can be repeated. In every sample that contains patients with and
-without an event, compute the AUC of both models and the difference, early fusion minus the
-laboratory. Report the mean difference, its 95 percent interval from the 2.5th to the 97.5th
-percentile, and the share of samples in which the difference is above 0.
-Constraints: Use only this table. The code must not read files, download anything from the internet
-or install programs.
-Output: Print the mean difference and its interval, and keep the share, with three decimals, under
-the name "answer".
-Test: The share must lie between 0 and 1, and both models must be compared on the same patients of
-every sample.
+Write an application that runs in a single code cell of Python.
+1. Download and read presentations_A.csv as in prompt 1.1, make the same three tables of numbers for
+the
+clinical table, troponin and the echocardiogram, put them side by side and fit an early fusion
+logistic
+regression as in prompt 1.1 (choose C by the validation AUC).
+2. Evaluate the model on the test set and put its test AUC into a dictionary named hidden_auc under
+the key
+"none".
+3. For each modality, in a copy of the test table, put the means of the training set into all
+columns of that
+modality; compute the test AUC without retraining the model and put it into hidden_auc under the
+name of the
+modality. Print the dictionary with three decimals.
 ```
 
-**Expected result:** "answer" = 0.041
+**Expected result.** The test AUC of early fusion drops when a modality is hidden (hidden_auc; in the code of the course 0.900 with nothing hidden, 0.888 without the clinical table, 0.817 without troponin and 0.893 without the echocardiogram).
 
-## Stop 2: Major adverse cardiac events in the chest pain unit: HEART, single modalities and fusion
+## Stop 5: Mini project: Heart failure risk from the ECG signal, the echocardiogram and the laboratory
 
-*[Lecture page: practice stop 2](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-08/lecture.html#stop-2) · Jupyter notebook: «Stop 2 · Prompt and application», [open in Colab](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-08/NB08_multimodal_ai_and_data_fusion.ipynb#scrollTo=stop-2-prompt)*
+[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-08/NB08_multimodal_ai_and_data_fusion.ipynb#scrollTo=stop-5-prompt) · [Topic 5 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-08/lecture.html#topic-5)
 
-The chest pain unit of the virtual clinic predicts MACE within 30 days. The HEART score sets the bar. A model fuses the clinical table, the troponins and the echocardiogram, a second model stacks five single models, and the last step asks whether the probabilities of two kinds of late fusion can be trusted.
-
-### Prompt 2.1: The HEART score
-
-**Goal.** Add up the five items of the HEART score and see how well the total separates the presentations with and without a MACE.
+### Prompt 5.1: Three modalities for the risk of heart failure
 
 ```text
-Role: You are helping a cardiologist who does not write code. The code will be pasted into a Jupyter
-notebook and run there.
-Context: The cardiologist wants the result of the HEART score on the test presentations of the chest
-pain unit, the bar that every model of the unit must clear.
-Data: The notebook holds a table named "data" with the 800 test presentations of a chest pain unit
-of the virtual clinic, a synthetic data set. Each row is a presentation: "presentation" gives its
-number, the five columns "history", "ECG", "age", "risk factors" and "troponin" give the points of
-the five items of the HEART score (0, 1 or 2 each), and "MACE" is 1 when a major adverse cardiac
-event (myocardial infarction, urgent revascularisation or death) followed within 30 days and 0
-otherwise.
-Task: Add up the five items into the HEART score (0 to 10). Compute its AUC against the column
-"MACE". Then form the groups 0 to 3, 4 to 6 and 7 to 10 and give, for each, the number of
-presentations, its share and the share of MACE in it.
-Constraints: Use only this table. The code must not read files, download anything from the internet
-or install programs.
-Output: Print the table of the three groups, and keep the AUC, with three decimals, under the name
-"answer".
-Test: Every score must lie between 0 and 10, and the three groups must hold all 800 presentations.
+Write an application that runs in a single code cell of Python.
+1. Download registry_2000.csv, followup.csv and ecg_beats_2000.npz from
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/
+(do not download a file again if it is already there). Join the two tables on patient_id. The array
+beats of
+the NPZ file (patient × 12 × 100, microvolts) is in the same order as the table; divide it by 1000
+to get
+millivolts.
+2. Outcome: 1 for the patients whose event is 1 and whose followup_months is at most 36, 0 for the
+other
+patients whose followup_months is at least 36; remove the patients followed for less than 36 months
+without an
+event from the table and the array. Patients whose number (1 in VC-0001) is at most 1,000 form the
+training set,
+those up to 1,400 the validation set and the others the test set.
+3. Fit a logistic regression that standardises its columns for the echocardiogram (lvef, lvedd_mm,
+lavi,
+e_e_prime, tapse_mm, lv_mass_index) and one for the laboratory (the log of ntprobnp, egfr, the log
+of troponin);
+choose C among 0.01, 0.1, 1 and 10 by the validation AUC.
+4. For the ECG, train the one-dimensional convolutional network of prompt 2.1 on the median beats
+for 30 epochs.
+5. Early fusion: add the logit of the probability of the ECG network to the columns of the
+echocardiogram and
+the laboratory and fit a logistic regression. Late fusion: the mean of the logits of the three
+models.
+Stacking: a logistic regression on the three logits, fitted on the validation set.
+6. Keep the test AUC of the six models in a dictionary named auc_hf and print it.
 ```
 
-**Expected result:** "answer" = 0.903
+**Expected result.** The test AUCs of the six models lie between 0.55 and 0.95 (auc_hf; in the code of the course echocardiogram 0.828, laboratory 0.848, ECG network 0.636, early fusion 0.854, late fusion 0.856, stacking 0.855).
 
-### Prompt 2.2: Early fusion of the clinical table, the troponins and the echocardiogram
+## Stop 6: The HEART score and the early warning model at arrival
 
-**Goal.** Put the clinical values, the troponins and the echocardiogram of every presentation in one row, fill the gaps with a marker, and fit one model.
+[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-08/NB08_multimodal_ai_and_data_fusion.ipynb#scrollTo=stop-6-prompt) · [Topic 7 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-08/lecture.html#topic-7)
+
+### Prompt 6.1: The HEART score and the model at arrival
 
 ```text
-Role: You are helping a cardiologist who does not write code. The code will be pasted into a Jupyter
-notebook and run there.
-Context: The cardiologist wants a risk model for MACE within 30 days from what the team knows one
-hour after arrival, without the ECG and the note, keeping the patients whose second troponin or
-echocardiogram is missing.
-Data: The notebook holds a table named "data" with the 4,000 presentations with chest pain of a
-chest pain unit of the virtual clinic, a synthetic data set. Each row is a presentation:
-"presentation" gives its number and "set" its set ("training", 2,400; "validation", 800; "test",
-800). The clinical table gives "age" (years), "sex" ("man" or "woman"), seven risk factors that are
-1 when present ("smoker", "diabetes", "hypertension", "hyperlipidaemia", "obesity", "family history"
-and "known coronary artery disease"), "heart rate" (per minute), "systolic pressure" (mmHg) and
-"eGFR". High-sensitivity troponin T is given in multiples of the upper reference limit of the assay:
-"troponin at arrival" and "troponin after one hour", which is empty when it was not measured. The
-bedside echocardiogram gives "echocardiogram done" (1 or 0), and when it was done "ejection
-fraction" (%) and "wall motion abnormality" (1 when a regional abnormality was seen); both are empty
-otherwise. "HEART" is the HEART score, and "MACE" is 1 when a major adverse cardiac event followed
-within 30 days and 0 otherwise.
-Task: Build the features of every presentation: age, sex as 1 for a man, the seven risk factors,
-heart rate, systolic pressure and eGFR; the logarithm of the troponin at arrival, the logarithm of
-the troponin after one hour (the value at arrival when it was not measured), the change in one hour
-(0 when not measured) and a column that is 1 when the second troponin was measured; whether the
-echocardiogram was done, the ejection fraction (60 when not done) and the wall motion abnormality (0
-when not done). Do not use the HEART score. Standardise the columns with the training presentations
-and fit a logistic regression on the training presentations. Choose the amount of regularisation by
-the area under the ROC curve (AUC) on the validation presentations, trying 0.01, 0.1, 1 and 10 for
-the inverse of its strength, and compute the AUC of the chosen model on the test presentations.
-Constraints: Use only this table. The code must not read files, download anything from the internet
-or install programs.
-Output: Print the chosen strength and the validation and test AUC, and keep the test AUC, with three
-decimals, under the name "answer".
-Test: All 4,000 presentations must be kept, the model must use 19 features, and the HEART score must
-not be among them.
+Write an application that runs in a single code cell of Python.
+1. Download and read presentations_A.csv as in prompt 1.1.
+2. Compute the five items of the HEART score. History: hx_pressure, hx_radiation, hx_exertion,
+hx_sweating and
+hx_nausea are typical, hx_sharp, hx_pleuritic, hx_positional and hx_palpation atypical features; 2
+with at least
+three typical and no atypical features, 0 with at most one typical and at least one atypical
+feature, 1
+otherwise. ECG: 2 if ecg_reading is "ST elevation" or "ST depression", 1 if it is "LBBB", "LVH with
+repolarisation changes" or "T-wave inversion", 0 otherwise. Age: 2 for 65 and older, 1 for 45 to 64,
+0
+otherwise. Risk: 2 if known_cad is 1 or at least three of smoker, diabetes, hypertension,
+hyperlipidaemia,
+obesity and family_history are 1, 1 if at least one is 1, 0 otherwise. Troponin: 2 if troponin_0h /
+troponin_url is above 3, 1 if above 1, 0 otherwise. Check that the sum equals the column heart.
+3. Print the number of presentations and the share of MACE of the groups HEART 0-3, 4-6 and 7-10 in
+the test
+set; keep the test AUC of HEART as auc_heart.
+4. The early warning model at arrival: add the nine columns that start with hx_, 1/0 columns for the
+five
+readings of ecg_reading other than "normal" and log(troponin_0h / troponin_url) to the clinical
+table of prompt
+1.1; fit a logistic regression as in prompt 1.1. Keep the test AUC as auc_arrival.
 ```
 
-**Expected result:** "answer" = 0.9
+**Expected result.** The test AUC of the HEART score is 0.903 (auc_heart), and that of the model at arrival lies between 0.85 and 0.95 (auc_arrival; 0.913 in the code of the course).
 
-### Prompt 2.3: Stacking five single models
+## Stop 7: Biomarker, clinical table and imaging: Fusion against the HEART score
 
-**Goal.** Learn on the validation presentations how much each of five single models should count, and test the combination.
+[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-08/NB08_multimodal_ai_and_data_fusion.ipynb#scrollTo=stop-7-prompt) · [Topic 8 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-08/lecture.html#topic-8)
+
+### Prompt 7.1: Fusion against the HEART score and troponin
 
 ```text
-Role: You are helping a cardiologist who does not write code. The code will be pasted into a Jupyter
-notebook and run there.
-Context: The cardiologist has five models, each reading one modality of a presentation with chest
-pain, and wants to combine their opinions into one risk with weights learned from data rather than
-an equal vote.
-Data: The notebook holds a table named "data" with the 800 validation and the 800 test presentations
-of a chest pain unit of the virtual clinic, a synthetic data set. Each row is a presentation: "set"
-gives its set ("validation" or "test"), and five columns give the probability of a major adverse
-cardiac event within 30 days that five models of the course give from one modality each, all trained
-on the training presentations: "probability, clinical", "probability, troponin", "probability,
-echocardiogram", "probability, ECG network" and "probability, note". "MACE" is 1 when such an event
-followed and 0 otherwise.
-Task: Turn the five probabilities of every presentation into logits, log(p / (1 − p)). Fit a
-logistic regression of MACE on the five logits on the validation presentations only, with the
-default regularisation. Report its five weights and its intercept, and compute the AUC of its
-probabilities on the test presentations. Compare it with the mean of the five logits.
-Constraints: Use only this table. The code must not read files, download anything from the internet
-or install programs.
-Output: Print the weights, the intercept and the test AUC of stacking and of the mean, and keep the
-test AUC of stacking, with three decimals, under the name "answer".
-Test: Stacking must learn on the validation presentations only, and every weight must be printed.
+Write an application that runs in a single code cell of Python.
+1. Download and read presentations_A.csv as in prompt 1.1 and make the same three tables of numbers
+for the
+clinical table, troponin and the echocardiogram.
+2. Fit early fusion of the three tables and a model of troponin alone as in prompt 1.1.
+3. Make 2,000 bootstrap samples of the test presentations drawn with replacement
+(np.random.default_rng(2026);
+skip samples without events or with events only). In every sample compute the AUC of fusion minus
+the AUC of the
+HEART score (the column heart) and the AUC of fusion minus the AUC of troponin.
+4. For each comparison keep the mean of the differences and their 2.5 and 97.5 percentiles in a
+dictionary named
+diffs under the keys "HEART" and "troponin", and print it.
 ```
 
-**Expected result:** "answer" = 0.922
+**Expected result.** The differences of fusion to the HEART score and to troponin are in a dictionary with their means and 95 percent intervals (diffs; in the code of the course −0.002, from −0.026 to 0.020, against HEART and +0.018, from 0.002 to 0.035, against troponin).
 
-### Prompt 2.4: Can the probabilities be trusted?
+## Stop 8: Calibration, intervals and another hospital
 
-**Goal.** Judge the calibration of two models with almost the same AUC: early fusion and the mean of the logits.
+[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-08/NB08_multimodal_ai_and_data_fusion.ipynb#scrollTo=stop-8-prompt) · [Topic 9 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-08/lecture.html#topic-9)
+
+### Prompt 8.1: Calibration and an update for hospital B
 
 ```text
-Role: You are helping a cardiologist who does not write code. The code will be pasted into a Jupyter
-notebook and run there.
-Context: The cardiologist wants to tell patients their risk of MACE and to send home those below a
-threshold, and wants to know whether the probabilities of two models that rank the patients equally
-well mean what they say.
-Data: The notebook holds a table named "data" with the 800 test presentations of a chest pain unit
-of the virtual clinic, a synthetic data set. Each row is a presentation: "probability, early fusion"
-is the probability of a major adverse cardiac event within 30 days from a model of the course that
-uses all five modalities together, "probability, mean of the logits" the probability from the mean
-of the logits of five single-modality models, and "MACE" is 1 when such an event followed and 0
-otherwise.
-Task: For both probability columns, compute the AUC and the mean predicted risk against the share of
-MACE. Compute the calibration intercept (the shift of the logits that makes the mean predicted risk
-equal to the observed share, with the slope fixed at 1), the calibration slope (a logistic
-regression of MACE on the logit of the probability, without regularisation) and the Brier score.
-Then draw a reliability curve for each: Sort the presentations by the probability, cut them into ten
-groups of equal size, and plot the mean probability of each group against its share of MACE, with
-the diagonal.
-Constraints: Use only this table. The code must not read files, download anything from the internet
-or install programs.
-Output: Print the AUC, the mean predicted risk, the intercept, the slope and the Brier score of both
-models, show the two curves, and keep the calibration slope of the mean of the logits, with two
-decimals, under the name "answer".
-Test: The two curves must have ten points each, and the Brier scores must lie between 0 and 1.
+Write an application that runs in a single code cell of Python.
+1. Download and read presentations_A.csv and presentations_B.csv as in prompt 1.1. Fit early fusion
+of three
+modalities (clinical table, troponin, echocardiogram) at A as in prompt 1.1; make the tables of B
+with the same
+functions and apply the model to B without retraining it.
+2. Write a function that measures calibration: The calibration intercept is the shift that, added to
+the logits
+with the slope fixed at 1, makes the mean risk equal to the observed share (find it with Newton's
+method); the
+calibration slope is the coefficient of a logistic regression of the outcome on the logits. Print
+the mean risk,
+the observed share, the intercept, the slope and the Brier score in the test set of A and at B.
+3. Compute the calibration intercept in the first 300 patients of B and keep it as shift_B. Add this
+shift to the
+logits of all patients of B to get new risks.
+4. In the next 700 patients of B, print the mean risk, the observed share, the intercept, the slope,
+the Brier
+score and the AUC before and after the update.
 ```
 
-**Expected result:** "answer" = 2.78
+**Expected result.** The first 300 patients of hospital B shift the logits by an amount between 0.2 and 0.9 (shift_B; 0.222 in the code of the course).
 
-## Stop 3: Triage: another hospital, a threshold for discharge and net benefit
+## Weekly project: Real-time MACE prediction: A triage scenario simulation
 
-*[Lecture page: practice stop 3](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-08/lecture.html#stop-3) · Jupyter notebook: «Stop 3 · Prompt and application», [open in Colab](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-08/NB08_multimodal_ai_and_data_fusion.ipynb#scrollTo=stop-3-prompt)*
-
-A model that leaves its hospital must be checked where it is used. The first step updates the model at hospital B with its first patients. The second chooses a threshold for discharge on the validation presentations and compares it with HEART 0 to 3 on the test presentations. The last asks for the net benefit of the model and of HEART for the decision to admit.
-
-### Prompt 3.1: An update for another hospital
-
-**Goal.** Shift the logits of the model so that its mean risk matches the share of events of the first 300 patients of hospital B, and check the next 700.
+[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-08/NB08_multimodal_ai_and_data_fusion.ipynb#scrollTo=project)
 
 ```text
-Role: You are helping a cardiologist who does not write code. The code will be pasted into a Jupyter
-notebook and run there.
-Context: The cardiologist of hospital B wants to use a model from hospital A, whose patients and
-practice differ, and wants to correct the level of its risks with the first patients of B before
-relying on it.
-Data: The notebook holds a table named "data" with the 1,000 presentations with chest pain of a
-second hospital, B, of the virtual clinic, a synthetic data set, in the order in which they arrived.
-Each row is a presentation: "order" gives its place in time, "probability" the probability of a
-major adverse cardiac event within 30 days from a model that learned at the first hospital, A, and
-"MACE" is 1 when such an event followed and 0 otherwise.
-Task: Turn the probabilities into logits. On the first 300 presentations, find the shift that, added
-to every logit, makes the mean of the shifted probabilities equal to the share of MACE of these 300
-(for example by Newton steps). Add the shift to the logits of all presentations. For the remaining
-700, report the mean predicted risk before and after the update, the observed share of MACE and the
-AUC before and after.
-Constraints: Use only this table. The code must not read files, download anything from the internet
-or install programs.
-Output: Print the shift, the means, the observed share and the two AUCs, and keep the shift, with
-two decimals, under the name "answer".
-Test: Only the first 300 presentations may be used to find the shift, and the AUC must not change.
+Write an application that runs in a single code cell of Python.
+1. Download the presentations of hospitals A and B of the chest pain unit and the median beats of
+their ECGs as in prompts 1.1 and 2.1. Fit the five single-modality models of prompts 1.1 and 2.1 for
+the clinical table, troponin (both values), the echocardiogram, the ECG network and the triage note
+on the training set of A.
+2. The model at arrival: a logistic regression, fitted on the validation set, on the logits of the
+probabilities of the clinical table, of a troponin model with log(troponin_0h / troponin_url) only,
+of the ECG network and of the triage note (stacking). The model after one hour: stacking in the same
+way on the logits of the five single-modality models. Print the test AUC of the two models with
+intervals from 2,000 bootstrap samples.
+3. Choose three thresholds on the validation set: for the model at arrival, the largest threshold
+that keeps at least 99 percent of the events above it (t0); for the model after one hour, the
+threshold that sends home as many validation patients as have a HEART score of 0 to 3 (t1); a risk
+of 20 percent for admission.
+4. Decide the test presentations of A in the order of arrival: home at arrival if the risk at
+arrival is at most t0; otherwise home after one hour if the risk after one hour is at most t1,
+admission if it is at least 20 percent, and observation otherwise. For every decision print the
+number of presentations, the number of MACE and the share of MACE with its 95 percent Wilson
+interval; compare the total sent home with HEART 0-3. Keep the numbers (MACE, presentations) of
+those sent home as home_mace.
+5. Draw the net benefit curves of the model after one hour, of the rule "admit HEART 4 and above"
+and of admitting everyone for threshold probabilities from 1 to 30 percent.
+6. At B, compute the calibration intercept of the two models in the first 300 patients, add it to
+the logits and decide the next 700 patients with the same thresholds. Print the risk at arrival and
+after one hour and the decision for patient CP-3304; keep the decision as case_decision.
 ```
 
-**Expected result:** "answer" = 0.37
+**Expected result.** The share of MACE among the presentations sent home is below 5 percent (home_mace; 7 MACE among 380 presentations in the code of the course), and the decision for patient CP-3304 is kept as case_decision (admission in the code of the course).
 
-### Prompt 3.2: A threshold for discharge
+## Fix prompt
 
-**Goal.** Choose on the validation presentations a threshold of the model that sends home as many patients as HEART 0 to 3, and count the MACE among the test patients it sends home.
-
-```text
-Role: You are helping a cardiologist who does not write code. The code will be pasted into a Jupyter
-notebook and run there.
-Context: The cardiologist wants to know whether discharging by the risk of a model instead of by
-HEART 0 to 3, with the same number of patients sent home, would miss fewer major adverse cardiac
-events.
-Data: The notebook holds a table named "data" with the 800 validation and the 800 test presentations
-of a chest pain unit of the virtual clinic, a synthetic data set. Each row is a presentation: "set"
-gives its set ("validation" or "test"), "HEART" the HEART score (0 to 10), "probability" the
-probability of a major adverse cardiac event within 30 days from a model of the course that uses
-five modalities, and "MACE" is 1 when such an event followed and 0 otherwise.
-Task: On the validation presentations, count the patients with HEART 0 to 3; call this number k.
-Sort the validation presentations by the probability; the threshold is the probability of the k-th
-lowest. On the test presentations, send home every patient at or below the threshold, and report the
-number sent home, the MACE among them, their share with a 95 percent Wilson interval, and the
-sensitivity for MACE. Report the same for HEART 0 to 3 on the test presentations.
-Constraints: Use only this table. The code must not read files, download anything from the internet
-or install programs.
-Output: Print the threshold and both results, and keep the number of MACE among the test patients
-sent home by the model under the name "answer".
-Test: The threshold must come from the validation presentations only, and the number sent home by
-the model must be close to that of HEART.
-```
-
-**Expected result:** "answer" = 9
-
-### Prompt 3.3: Net benefit for the decision to admit
-
-**Goal.** Compute the net benefit of admitting by the risk of the model and by HEART 4 or more, at a threshold probability of 20 percent.
+If the code of a prompt stops with an error, or if the check cell prints *not yet*, send the text below to the AI tool. Replace the square brackets with the whole error message, or with the text of the check cell.
 
 ```text
-Role: You are helping a cardiologist who does not write code. The code will be pasted into a Jupyter
-notebook and run there.
-Context: The cardiologist would admit a patient with a risk of 20 percent of MACE, accepting four
-unnecessary admissions for every event caught, and wants to know whether the probabilities of a
-model serve this decision better than the rule "admit every patient with HEART 4 or more".
-Data: The notebook holds a table named "data" with the 800 test presentations of a chest pain unit
-of the virtual clinic, a synthetic data set. Each row is a presentation: "HEART" gives the HEART
-score (0 to 10), "probability" the probability of a major adverse cardiac event within 30 days from
-a model of the course that uses five modalities, and "MACE" is 1 when such an event followed and 0
-otherwise.
-Task: At the threshold probability t = 0.20, count the true positives (MACE among the admitted) and
-the false positives (no MACE among the admitted), once for admitting every patient whose probability
-is at least t and once for admitting every patient with HEART 4 or more. The net benefit is the true
-positives divided by the number of patients minus the false positives divided by the number of
-patients times t / (1 − t). Also give the net benefit of admitting everyone.
-Constraints: Use only this table. The code must not read files, download anything from the internet
-or install programs.
-Output: Print the counts and the net benefit of the three strategies, and keep the net benefit of
-the model, with three decimals, under the name "answer".
-Test: The net benefit of admitting no one is 0, and that of the model must be computed on all 800
-test presentations.
-```
-
-**Expected result:** "answer" = 0.125
-
-## Prompts for repairing, explaining and reviewing code
-
-These prompts work with the code of any step. The parts in square brackets are replaced before the prompt is sent.
-
-### Repair code that runs but does not pass the check
-
-```text
-The code below was written for this task: [paste the Task line of the prompt]. It runs, but the
-check of the course prints "not yet". Find the error, explain it in two sentences and return the
-corrected code. The result must still be kept under the name "answer".
-
-[paste the code here]
-```
-
-### Understand an error message
-
-```text
-Running the code below in a Jupyter notebook gives the error message that follows. Explain the cause
-in plain language and return the corrected code.
-
-[paste the code here]
-
-[paste the error message here]
-```
-
-### Explain the code
-
-```text
-Explain the code below line by line for a physician who does not write code. Then name two ways in
-which it could give a wrong result without an error message.
-
-[paste the code here]
-```
-
-### Ask for a review of a fusion pipeline
-
-```text
-Review the code below, which joins several kinds of data of patients into a risk model and reports
-its accuracy. Check seven points. Does every input exist at the time of the decision, with no value
-recorded later? Can any input reveal the outcome, such as a final diagnosis, a type of event or a
-length of stay? Are scaling, filling of missing values, text models and every reduction learned on
-the training data only? Are the thresholds and every other choice taken from the validation data,
-never from the test data? Is calibration reported next to discrimination, with the intercept, the
-slope and the Brier score? Are the units and the assays of every laboratory value the same across
-hospitals, or converted, for example troponin in multiples of the upper reference limit of its
-assay? Could any record or free text of a real patient leave the institution? For each point, quote
-the line concerned, say whether it is right, and give the corrected code where it is not.
-```
-
-## Prompts of the weekly project
-
-The [weekly project](README.md#weekly-project) can be built with four prompts, one for each step. The section *Weekly project* at the end of the Jupyter notebook prepares the table of each prompt and opens on its own. The project has no check and no ready code, because its results go into the report. The test of a step must hold before the next prompt is sent, and the report lists all four prompts in the AI usage log.
-
-### Project step 1: Single modalities, fusion and HEART
-
-```text
-Role: You are helping a cardiologist who does not write code. The code will be pasted into a Jupyter
-notebook and run there.
-Context: The cardiologist wants to compare models for MACE within 30 days from each modality of a
-chest pain unit and from all of them together with the HEART score, with intervals that show how
-sure each difference is.
-Data: The notebook holds a table named "data" with the 4,000 presentations with chest pain of a
-chest pain unit of the virtual clinic, a synthetic data set. Each row is a presentation:
-"presentation" gives its number and "set" its set ("training", 2,400; "validation", 800; "test",
-800). The clinical table gives "age" (years), "sex" ("man" or "woman"), seven risk factors that are
-1 when present ("smoker", "diabetes", "hypertension", "hyperlipidaemia", "obesity", "family history"
-and "known coronary artery disease"), "heart rate" (per minute), "systolic pressure" (mmHg) and
-"eGFR". High-sensitivity troponin T is given in multiples of the upper reference limit of the assay:
-"troponin at arrival" and "troponin after one hour", which is empty when it was not measured. The
-bedside echocardiogram gives "echocardiogram done" (1 or 0), and when it was done "ejection
-fraction" (%) and "wall motion abnormality" (1 when a regional abnormality was seen); both are empty
-otherwise. "HEART" is the HEART score, and "MACE" is 1 when a major adverse cardiac event followed
-within 30 days and 0 otherwise. Two more columns come from models of the course trained on the
-training presentations: "ECG score", the logit of the probability of MACE that a network gives from
-the 12-lead ECG, and "note score", the logit of the probability from the triage note.
-Task: Build five groups of features: the clinical table (age, sex as 1 for a man, the seven risk
-factors, heart rate, systolic pressure, eGFR); the troponin (the logarithm of the troponin at
-arrival, the logarithm of the troponin after one hour with the value at arrival when it was not
-measured, the change in one hour with 0 when not measured, and a column that is 1 when the second
-troponin was measured); the echocardiogram (whether it was done, the ejection fraction with 60 and
-the wall motion abnormality with 0 when not done); the ECG score; and the note score. Fit a model on
-each group alone and one on all groups together (early fusion), each as follows. Standardise the
-columns with the training presentations and fit a logistic regression on the training presentations.
-Choose the amount of regularisation by the area under the ROC curve (AUC) on the validation
-presentations, trying 0.01, 0.1, 1 and 10 for the inverse of its strength, and compute the AUC of
-the chosen model on the test presentations. Give every AUC a 95 percent interval from 2,000
-bootstrap samples of the test presentations, from the 2.5th to the 97.5th percentile, and compute
-the difference of each model to the HEART score in the same samples. Fix the random seed to 2026 so
-that the result can be repeated.
-Constraints: Use only this table. The code must not read files, download anything from the internet
-or install programs.
-Output: Show a table with one row for each model and for HEART: its test AUC with the interval and
-its difference to HEART with the interval; keep the test AUC of early fusion, with three decimals,
-under the name "answer".
-Test: No test presentation may be used for a choice, and the HEART score must not be a feature of
-any model.
-```
-
-### Project step 2: Calibration at two hospitals
-
-```text
-Role: You are helping a cardiologist who does not write code. The code will be pasted into a Jupyter
-notebook and run there.
-Context: The cardiologist wants to know whether the probabilities of a risk model for MACE can be
-trusted on the test patients of the hospital where it learned and at a second hospital, before and
-after an update with its first patients.
-Data: The notebook holds a table named "data" with presentations with chest pain of two hospitals of
-the virtual clinic, a synthetic data set: the 800 validation and the 800 test presentations of
-hospital A and the 1,000 presentations of hospital B. Each row is a presentation: "set" gives
-"validation", "test" or "hospital B", "order" the place in time of a presentation of B (1 to 1,000;
-0 for A), "HEART" the HEART score (0 to 10), "probability" the probability of a major adverse
-cardiac event within 30 days from a model of hospital A that fuses five modalities, and "MACE" is 1
-when such an event followed and 0 otherwise.
-Task: For the test presentations of A, compute the mean predicted risk against the share of MACE.
-Compute the calibration intercept (the shift of the logits that makes the mean predicted risk equal
-to the observed share, with the slope fixed at 1), the calibration slope (a logistic regression of
-MACE on the logit of the probability, without regularisation) and the Brier score. Draw a
-reliability curve of ten groups of equal size with the diagonal. For hospital B, find on the
-presentations with order 1 to 300 the shift of the logits that makes their mean predicted risk equal
-to their share of MACE, add it to the logits of all presentations of B, and repeat the measures and
-the curve for the presentations with order 301 to 1,000, before and after the update.
-Constraints: Use only this table. The code must not read files, download anything from the internet
-or install programs.
-Output: Show the measures in a table with three rows (A test, B before, B after) and the three
-curves; keep the calibration intercept at B after the update, with two decimals, under the name
-"answer".
-Test: Only the presentations of B with order 1 to 300 may be used to find the shift.
-```
-
-### Project step 3: Two thresholds for discharge
-
-```text
-Role: You are helping a cardiologist who does not write code. The code will be pasted into a Jupyter
-notebook and run there.
-Context: The cardiologist wants to choose a threshold for discharging patients with chest pain by
-the risk of a model, and to know how many events it would miss at the hospital where it was chosen
-and at another hospital, next to HEART 0 to 3.
-Data: The notebook holds a table named "data" with presentations with chest pain of two hospitals of
-the virtual clinic, a synthetic data set: the 800 validation and the 800 test presentations of
-hospital A and the 1,000 presentations of hospital B. Each row is a presentation: "set" gives
-"validation", "test" or "hospital B", "order" the place in time of a presentation of B (1 to 1,000;
-0 for A), "HEART" the HEART score (0 to 10), "probability" the probability of a major adverse
-cardiac event within 30 days from a model of hospital A that fuses five modalities, and "MACE" is 1
-when such an event followed and 0 otherwise.
-Task: Choose two thresholds on the validation presentations of A only. First: count the validation
-presentations with HEART 0 to 3, k, and take the k-th lowest probability. Second: the largest
-probability at which at most 2 percent of the validation presentations with MACE fall at or below
-it. For each threshold and for HEART 0 to 3, report on the test presentations of A and on the
-presentations of B with order 301 to 1,000: the number and the share sent home (at or below the
-threshold), the MACE among them with a 95 percent Wilson interval, and the sensitivity for MACE.
-Constraints: Use only this table. The code must not read files, download anything from the internet
-or install programs.
-Output: Show a table with one row for each rule at each hospital, and keep the number of MACE among
-the test presentations of A sent home at the first threshold under the name "answer".
-Test: Both thresholds must come from the validation presentations of A only.
-```
-
-### Project step 4: A decision curve for the heart team
-
-```text
-Role: You are helping a cardiologist who does not write code. The code will be pasted into a Jupyter
-notebook and run there.
-Context: The cardiologist wants to show a heart team for which decision a risk model for MACE helps,
-by comparing its net benefit with that of the HEART score over a range of thresholds for admission.
-Data: The notebook holds a table named "data" with presentations with chest pain of two hospitals of
-the virtual clinic, a synthetic data set: the 800 validation and the 800 test presentations of
-hospital A and the 1,000 presentations of hospital B. Each row is a presentation: "set" gives
-"validation", "test" or "hospital B", "order" the place in time of a presentation of B (1 to 1,000;
-0 for A), "HEART" the HEART score (0 to 10), "probability" the probability of a major adverse
-cardiac event within 30 days from a model of hospital A that fuses five modalities, and "MACE" is 1
-when such an event followed and 0 otherwise.
-Task: Use the test presentations of A. For every threshold probability t from 0.01 to 0.30 in steps
-of 0.01, compute the net benefit of admitting every presentation whose probability is at least t, of
-admitting every presentation with HEART 4 or more, and of admitting everyone: the true positives
-divided by the number of presentations minus the false positives divided by the number of
-presentations times t / (1 − t). Draw the three curves with the line at 0 for admitting no one.
-Constraints: Use only this table. The code must not read files, download anything from the internet
-or install programs.
-Output: Show the decision curve and print the three net benefits at 0.05, 0.10, 0.20 and 0.30; keep
-the net benefit of the model at 0.20, with three decimals, under the name "answer".
-Test: The net benefit of admitting no one is 0 at every threshold.
+The code you wrote did not give the expected result: [error message or text of the check cell].
+Explain the cause of the problem in two sentences and write the whole code again, corrected.
 ```
 
 ---
