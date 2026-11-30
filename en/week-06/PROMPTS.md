@@ -1,705 +1,336 @@
-# Prompt library, Week 6
+# Prompts of Week 6
 
 **Artificial Intelligence with Python: A Hands-on Training Program for Cardiologists**<br>
 Turkish Society of Cardiology · First version: November 2026
 
 [Week 6](README.md) · [Türkçe](../../tr/hafta-06/PROMPTLAR.md)
 
-This library holds every prompt of the practice stops of Week 6, from the parts *Prompt and application* of the Jupyter notebook, written on the prompt card of the course. Each prompt can be copied as it stands into an artificial intelligence (AI) assistant; GitHub shows a copy button in the corner of each box. The code that comes back goes into the Jupyter notebook, into the empty cell under the prompt of the same number, and runs there.
+This file holds every prompt of the Python notebook of Week 6: the prompts of the parts *Prompt and application* of the stops, the prompt of the weekly project and the fix prompt. Each prompt asks an AI tool for a whole application, from the download of the data to the result. On GitHub, every prompt has a copy button in its upper right corner.
 
-No prompt of the course contains patient data, and none should be added. Real patient data never enter a prompt, a cloud notebook or an AI chat.
+The prompts contain no patient data, and no patient data may be added to them. Real patient data are processed only on the computer of the institution; they never go into a prompt, into Google Colab or into an AI tool.
 
 1. [Working with a prompt](#working-with-a-prompt)
-2. [Stop 1: Six diagnoses from discharge summaries: rules and a model](#stop-1-six-diagnoses-from-discharge-summaries-rules-and-a-model)
-3. [Stop 2: Mini project: STEMI, AF and heart failure with an NER pipeline](#stop-2-mini-project-stemi-af-and-heart-failure-with-an-ner-pipeline)
-4. [Stop 3: Angiography reports: the degree of stenosis and the vessel](#stop-3-angiography-reports-the-degree-of-stenosis-and-the-vessel)
-5. [Prompts for repairing, explaining and reviewing code](#prompts-for-repairing-explaining-and-reviewing-code)
-6. [Prompts of the weekly project](#prompts-of-the-weekly-project)
+2. [Stop 1: The words of the discharge summaries and a rule for six diagnoses](#stop-1-the-words-of-the-discharge-summaries-and-a-rule-for-six-diagnoses)
+3. [Stop 2: TF-IDF, logistic regression and word vectors](#stop-2-tf-idf-logistic-regression-and-word-vectors)
+4. [Stop 3: BERT and BioBERT from the Hugging Face Hub](#stop-3-bert-and-biobert-from-the-hugging-face-hub)
+5. [Stop 4: A Turkish language model: Tokens and the masked language model](#stop-4-a-turkish-language-model-tokens-and-the-masked-language-model)
+6. [Stop 5: Fine-tuning for entities: Diagnosis, drug and procedure](#stop-5-fine-tuning-for-entities-diagnosis-drug-and-procedure)
+7. [Stop 6: Mini project: STEMI, AF and heart failure with an NER pipeline](#stop-6-mini-project-stemi-af-and-heart-failure-with-an-ner-pipeline)
+8. [Stop 7: Summarising angiography reports: Vessel, stenosis and conclusion](#stop-7-summarising-angiography-reports-vessel-stenosis-and-conclusion)
+9. [Stop 8: Screening the archive for a course trial](#stop-8-screening-the-archive-for-a-course-trial)
+10. [Weekly project: Stenosis and vessel in angiography reports](#weekly-project-stenosis-and-vessel-in-angiography-reports)
+11. [Fix prompt](#fix-prompt)
 
 ## Working with a prompt
 
 | Step | What to do |
 |---|---|
-| 1. Read | Read the goal of the prompt in the Jupyter notebook. |
-| 2. Prepare the data | Run the start cell of the part once, then the data cell under the prompt. The data cell prepares the table "data" that the prompt describes and shows it. |
-| 3. Copy and send | Copy the prompt and send it to an AI assistant: Gemini in Google Colab, or ChatGPT, Claude, Copilot or Gemini in another browser tab. |
-| 4. Run | Paste the code of the assistant into the cell below the data cell and run it. |
-| 5. Check | Run the check cell. It prints *correct* or *not yet* and the value of the result "answer". |
-| 6. Repair | If the check prints *not yet*, send the repair prompt with the code. If the result is still wrong, run the *Ready code* cell, which gives the correct result. |
-| 7. Explain and log | Ask the assistant to explain the code in plain language, and write the tool, the prompt and what was checked in the AI usage log. |
+| 1. Copy | Copy the prompt and send it to an AI tool: Gemini in Google Colab, or ChatGPT, Claude, Copilot or Gemini in another tab of the browser. |
+| 2. Paste and run | Paste the code of the AI tool into the empty cell below the prompt in the Python notebook and run it. The code downloads its data itself. |
+| 3. Check | Run the check cell. It prints whether the result is right. |
+| 4. Fix | If the code stops with an error or the check cell prints *not yet*, send the fix prompt. If the result is still not right, open and run the *Ready code* cell. |
+| 5. Explain and record | Ask the AI tool to explain the code in plain words, and write the tool, the prompt and what was checked in your AI usage log. |
 
-## Stop 1: Six diagnoses from discharge summaries: rules and a model
+## Stop 1: The words of the discharge summaries and a rule for six diagnoses
 
-*[Lecture page: practice stop 1](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-06/lecture.html#stop-1) · Jupyter notebook: «Stop 1 · Prompt and application», [open in Colab](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-06/NB06_clinical_text_mining.ipynb#scrollTo=stop-1-prompt)*
+[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-06/NB06_clinical_text_mining.ipynb#scrollTo=stop-1-prompt) · [Topic 1 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-06/lecture.html#topic-1)
 
-The six chronic diagnoses are read from the discharge summaries of the virtual clinic, first by searching for their words, then with the assertion of every mention, then with the drugs and two laboratory values, and finally by a model that learns from the training summaries. Every method is judged on the test set of hospital A, and the model also on the summaries of hospital B.
-
-### Prompt 1.1: A keyword rule
-
-**Goal.** Search the summaries for the words of six diagnoses and see where a search for words goes wrong.
+### Prompt 1.1: A rule for six diagnoses: Assertion, drugs and laboratory values
 
 ```text
-Role: You are helping a cardiologist who does not write code. The code will be pasted into a Jupyter
-notebook and run there.
-Context: The cardiologist wants to know how well a simple search for the words of a diagnosis finds
-six chronic diagnoses in discharge summaries.
-Data: The notebook holds a table named "data" with the 600 discharge summaries of the test set of
-hospital A of the virtual clinic, a synthetic registry. Each row is a patient: "summary" holds the
-discharge summary in Turkish, and the six columns "HF", "AF", "CAD", "HT", "DM" and "CKD" hold 0 or
-1, with 1 when the registry records heart failure, atrial fibrillation, coronary artery disease,
-hypertension, diabetes mellitus and chronic kidney disease, and 0 otherwise.
-Task: Bring every text to small letters by the Turkish rules: First turn I into ı and İ into i, then
-make the other letters small. Look for these words of each diagnosis as whole words, so that no word
-is found inside a longer word: heart failure "kalp yetersizliği", "kalp yetmezliği", "konjestif kalp
-yetmezliği", "ky" and "kky"; atrial fibrillation "atriyal fibrilasyon", "af" and "afib"; coronary
-artery disease "koroner arter hastalığı", "kah", "iskemik kalp hastalığı", "miyokard enfarktüsü" and
-"akut koroner sendrom"; hypertension "hipertansiyon" and "ht"; diabetes mellitus "diyabet",
-"diyabetes mellitus" and "dm"; chronic kidney disease "kronik böbrek hastalığı", "kronik böbrek
-yetmezliği", "kbh" and "kby". A diagnosis is present when at least one of its words is found
-anywhere in the summary. Compare the six decisions with the six columns of the registry and compute,
-for each diagnosis, the sensitivity, the positive predictive value and the F1 score (twice the true
-positives divided by twice the true positives plus the false positives plus the false negatives),
-and the mean of the six F1 scores, the macro F1.
-Constraints: Use only this table. The code must not read files, download anything from the internet
-or install programs.
-Output: Print a table with one row for each diagnosis and the three values, and the macro F1. Keep
-the positive predictive value of atrial fibrillation, with three decimals, under the name "answer".
-Test: Every value must lie between 0 and 1, and the summary of patient VC-2444 must be called
-positive for heart failure, atrial fibrillation and coronary artery disease.
+Write an application in Python that runs in a single code cell.
+1. Download the two files of the report archive of the virtual clinic, discharge_summaries.csv and
+discharge_truth.csv, from
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/reports/;
+do not download them again if they are there. Join the two tables on the column patient_id. The
+summaries are in the column text_tr; the columns HF, AF, CAD, HT, DM and CKD give the six diagnoses
+of the registry as 1 or 0, and the column split gives the set (training, validation, test,
+external).
+2. Write a function that lower-cases a text by the rules of Turkish: first replace I with ı and İ
+with i, then call lower().
+3. Search the words of the six diagnoses as whole words: for HF "kalp yetersizliği", "kalp
+yetmezliği", "konjestif kalp yetmezliği", "ky", "kky"; for AF "atriyal fibrilasyon", "af", "afib";
+for CAD "koroner arter hastalığı", "kah", "iskemik kalp hastalığı", "miyokard enfarktüsü", "akut
+koroner sendrom"; for HT "hipertansiyon", "ht"; for DM "diyabet", "diyabetes mellitus", "dm"; for
+CKD "kronik böbrek hastalığı", "kronik böbrek yetmezliği", "kbh", "kby".
+4. Decide the assertion of every mention. The scope after a mention ends at the first full stop, the
+first semicolon or the next mention of another diagnosis; the mention is negated if the scope
+contains "yok", "izlenmedi", "saptanmadı", "tanımlamıyor", "dışlandı" or "(-)", and possible if it
+contains "şüphe", "olası" or "ön tanı". The mention is family history if "babası", "annesi",
+"kardeşi", "babada", "annede" or "soygeçmiş" stands before it in its sentence. A diagnosis is
+present if at least one of its mentions is in none of these three states.
+5. Use further evidence: furosemid or sakubitril show HF; apiksaban, rivaroksaban, edoksaban or
+dabigatran AF; klopidogrel, tikagrelor, pkg, kabg or stent CAD; amlodipin or hidroklorotiyazid HT;
+metformin, gliklazid, insülin or sitagliptin DM. Count CKD as present if the first number after the
+word "egfr" is below 60, and DM if the first number after "hba1c" (it may have a decimal comma) is
+6.5 or more.
+6. Apply the rule to the sets test and external. For each set, print a table with the sensitivity,
+the positive predictive value and the F1 of each diagnosis; keep the mean of the six F1 values as
+macro_f1_a (test, hospital A) and macro_f1_b (external, hospital B).
 ```
 
-**Expected result:** "answer" = 0.19
+**Expected result.** The macro F1 of the six diagnoses is at least 0.95 on the test set of hospital A (macro_f1_a) and in hospital B (macro_f1_b); the rule of the course reaches 0.980 and 0.985.
 
-### Prompt 1.2: The assertion of every mention
+## Stop 2: TF-IDF, logistic regression and word vectors
 
-**Goal.** Leave out the mentions that are negated, possible or in a relative.
+[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-06/NB06_clinical_text_mining.ipynb#scrollTo=stop-2-prompt) · [Topic 2 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-06/lecture.html#topic-2)
+
+### Prompt 2.1: A model that learns from the summaries: TF-IDF and logistic regression
 
 ```text
-Role: You are helping a cardiologist who does not write code. The code will be pasted into a Jupyter
-notebook and run there.
-Context: The cardiologist wants to know how much a search for the words of six diagnoses in
-discharge summaries improves when mentions that are negated, only suspected or about a relative are
-left out.
-Data: The notebook holds a table named "data" with the 600 discharge summaries of the test set of
-hospital A of the virtual clinic, a synthetic registry. Each row is a patient: "summary" holds the
-discharge summary in Turkish, and the six columns "HF", "AF", "CAD", "HT", "DM" and "CKD" hold 0 or
-1, with 1 when the registry records heart failure, atrial fibrillation, coronary artery disease,
-hypertension, diabetes mellitus and chronic kidney disease, and 0 otherwise.
-Task: Bring every text to small letters by the Turkish rules: First turn I into ı and İ into i, then
-make the other letters small. Look for these words of each diagnosis as whole words, so that no word
-is found inside a longer word: heart failure "kalp yetersizliği", "kalp yetmezliği", "konjestif kalp
-yetmezliği", "ky" and "kky"; atrial fibrillation "atriyal fibrilasyon", "af" and "afib"; coronary
-artery disease "koroner arter hastalığı", "kah", "iskemik kalp hastalığı", "miyokard enfarktüsü" and
-"akut koroner sendrom"; hypertension "hipertansiyon" and "ht"; diabetes mellitus "diyabet",
-"diyabetes mellitus" and "dm"; chronic kidney disease "kronik böbrek hastalığı", "kronik böbrek
-yetmezliği", "kbh" and "kby". A mention does not count when, after it and before the end of its
-sentence or the next mention of another diagnosis, one of these words follows: "yok", "izlenmedi",
-"saptanmadı", "tanımlamıyor", "dışlandı" or "(-)" (negated), or "şüphe", "olası" or "ön tanı"
-(possible). It does not count either when, earlier in the same sentence, one of these words stands:
-"babası", "annesi", "kardeşi", "babada", "annede" or "soygeçmiş" (a relative). A diagnosis is
-present when at least one of its mentions counts. Compare the six decisions with the six columns of
-the registry and compute, for each diagnosis, the sensitivity, the positive predictive value and the
-F1 score (twice the true positives divided by twice the true positives plus the false positives plus
-the false negatives), and the mean of the six F1 scores, the macro F1.
-Constraints: Use only this table. The code must not read files, download anything from the internet
-or install programs.
-Output: Print a table with one row for each diagnosis and the three values, and keep the macro F1,
-with three decimals, under the name "answer".
-Test: The positive predictive value of atrial fibrillation must be higher than with Prompt 1.1, and
-the summary of patient VC-2444 must be positive only for heart failure.
+Write an application in Python that runs in a single code cell.
+1. Download discharge_summaries.csv and discharge_truth.csv of the report archive of the virtual
+clinic from
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/reports/
+(do not download them again if they are there) and join them on the column patient_id. The summaries
+are in the column text_tr; the columns HF, AF, CAD, HT, DM and CKD give the six diagnoses as 1 or 0,
+and the column split gives the set (training, validation, test, external).
+2. Fit scikit-learn's TfidfVectorizer on the training summaries with a Turkish lower-case function
+(first I → ı and İ → i, then lower()), token_pattern=r"(?u)\b\w+\b", ngram_range=(1, 2), min_df=2
+and sublinear_tf=True; only transform the other sets.
+3. Train one LogisticRegression(C=10, max_iter=2000) per diagnosis. Choose its threshold among the
+values from 0.05 to 0.95 in steps of 0.05 as the value with the highest F1 on the validation set.
+4. With the chosen thresholds, print the F1 of each diagnosis on the sets test (hospital A) and
+external (hospital B); keep the means of the six F1 values as macro_f1_a and macro_f1_b. Keep the
+number of terms as n_terms.
+5. Show the eight terms with the largest weights of the models of AF, HT and CKD in horizontal bar
+charts.
 ```
 
-**Expected result:** "answer" = 0.856
+**Expected result.** The vectorizer keeps between 3,500 and 4,200 terms (n_terms; 3,887 in the code of the course). The macro F1 is at least 0.95 in hospital A and at least 0.1 lower in hospital B (0.990 and 0.708 in the code of the course).
 
-### Prompt 1.3: Drugs and laboratory values
+## Stop 3: BERT and BioBERT from the Hugging Face Hub
 
-**Goal.** Add the evidence that is not a word for the disease: drugs, eGFR and HbA1c.
+[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-06/NB06_clinical_text_mining.ipynb#scrollTo=stop-3-prompt) · [Topic 3 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-06/lecture.html#topic-3)
+
+### Prompt 3.1: The configurations and tokens of two language models
 
 ```text
-Role: You are helping a cardiologist who does not write code. The code will be pasted into a Jupyter
-notebook and run there.
-Context: The cardiologist wants to find six chronic diagnoses in discharge summaries also when the
-summary does not name them but lists a drug that is given for them or a laboratory value that
-defines them.
-Data: The notebook holds a table named "data" with the 600 discharge summaries of the test set of
-hospital A of the virtual clinic, a synthetic registry. Each row is a patient: "summary" holds the
-discharge summary in Turkish, and the six columns "HF", "AF", "CAD", "HT", "DM" and "CKD" hold 0 or
-1, with 1 when the registry records heart failure, atrial fibrillation, coronary artery disease,
-hypertension, diabetes mellitus and chronic kidney disease, and 0 otherwise.
-Task: Bring every text to small letters by the Turkish rules: First turn I into ı and İ into i, then
-make the other letters small. Look for these words of each diagnosis as whole words, so that no word
-is found inside a longer word: heart failure "kalp yetersizliği", "kalp yetmezliği", "konjestif kalp
-yetmezliği", "ky" and "kky"; atrial fibrillation "atriyal fibrilasyon", "af" and "afib"; coronary
-artery disease "koroner arter hastalığı", "kah", "iskemik kalp hastalığı", "miyokard enfarktüsü" and
-"akut koroner sendrom"; hypertension "hipertansiyon" and "ht"; diabetes mellitus "diyabet",
-"diyabetes mellitus" and "dm"; chronic kidney disease "kronik böbrek hastalığı", "kronik böbrek
-yetmezliği", "kbh" and "kby". A mention does not count when, after it and before the end of its
-sentence or the next mention of another diagnosis, one of these words follows: "yok", "izlenmedi",
-"saptanmadı", "tanımlamıyor", "dışlandı" or "(-)" (negated), or "şüphe", "olası" or "ön tanı"
-(possible). It does not count either when, earlier in the same sentence, one of these words stands:
-"babası", "annesi", "kardeşi", "babada", "annede" or "soygeçmiş" (a relative). A diagnosis is
-present when at least one of its mentions counts. A diagnosis is also present when the summary names
-one of its drugs, as a whole word or the start of a word: heart failure "furosemid" or "sakubitril";
-atrial fibrillation "apiksaban", "rivaroksaban", "edoksaban" or "dabigatran"; coronary artery
-disease "klopidogrel", "tikagrelor", "pkg", "kabg" or "stent"; hypertension "amlodipin" or
-"hidroklorotiyazid"; diabetes mellitus "metformin", "gliklazid", "insülin" or "sitagliptin". Chronic
-kidney disease is present when the first number after "egfr" is below 60, and diabetes mellitus when
-the first number after "hba1c" and an optional percent sign is 6.5 or more; these numbers use a
-decimal comma. Compare the six decisions with the six columns of the registry and compute, for each
-diagnosis, the sensitivity, the positive predictive value and the F1 score (twice the true positives
-divided by twice the true positives plus the false positives plus the false negatives), and the mean
-of the six F1 scores, the macro F1.
-Constraints: Use only this table. The code must not read files, download anything from the internet
-or install programs.
-Output: Print a table with one row for each diagnosis and the three values, and keep the macro F1,
-with three decimals, under the name "answer".
-Test: The sensitivity of chronic kidney disease must be 1, and the summary of patient VC-2444 must
-be positive for heart failure, hypertension and chronic kidney disease.
+Write an application in Python that runs in a single code cell.
+1. Download the summaries of the virtual clinic from
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/reports/discharge_summaries.csv
+(do not download the file again if it is there) and read them with keep_default_na=False. The
+Turkish summaries are in text_tr, the English versions of hospital A in text_en and the sets in the
+column split.
+2. Load the configuration (AutoConfig), the tokenizer (AutoTokenizer) and the model (AutoModel) of
+two models from the Hugging Face Hub with the package transformers:
+"dmis-lab/biobert-base-cased-v1.2" (with do_lower_case=False for its tokenizer) and
+"ytu-ce-cosmos/turkish-tiny-bert-uncased".
+3. Print a table with the number of layers, the length of the vectors, the number of attention
+heads, the width of the feed-forward layer, the size of the vocabulary and the number of parameters
+of the two models. Keep the numbers of parameters as n_params_bio and n_params_tr.
+4. In the first 200 summaries whose split is test, compute the mean number of tokens per word; count
+the words as the runs of letters and digits of the text in Turkish lower case (first I → ı and İ →
+i, then lower()). Use the English and the Turkish texts as written for BioBERT, and the Turkish
+texts in Turkish lower case for the Turkish model. Keep the results as pieces_bio_en, pieces_bio_tr
+and pieces_tr_tr.
+5. Print the sentence "Kalp yetmezliğinin nedeni koroner arter hastalığıdır." cut by the tokenizers
+of the two models.
 ```
 
-**Expected result:** "answer" = 0.98
+**Expected result.** BioBERT has 108,310,272 parameters and the Turkish model 4,575,104 (n_params_bio, n_params_tr). BioBERT cuts a Turkish word into more pieces than the Turkish model (pieces_bio_tr and pieces_tr_tr; about 3.4 and 2.1).
 
-### Prompt 1.4: A model that learns from the summaries: TF-IDF and logistic regression
+## Stop 4: A Turkish language model: Tokens and the masked language model
 
-**Goal.** Train a model on the summaries of hospital A and judge it on hospital A and on hospital B.
+[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-06/NB06_clinical_text_mining.ipynb#scrollTo=stop-4-prompt) · [Topic 4 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-06/lecture.html#topic-4)
+
+### Prompt 4.1: The tokens of the Turkish model and its masked language model
 
 ```text
-Role: You are helping a cardiologist who does not write code. The code will be pasted into a Jupyter
-notebook and run there.
-Context: The cardiologist wants to train a model that finds six chronic diagnoses in discharge
-summaries from examples, and to know how well it works in its own hospital and in another hospital
-that writes in another style.
-Data: The notebook holds a table named "data" with the 3,600 discharge summaries of the virtual
-clinic, a synthetic registry. Each row is a patient: "set" gives the set of the summary ("training",
-1,800 summaries; "validation", 600; "test", 600, all three from hospital A; "external", 600
-summaries from hospital B, written in a short style with (+) and (-)), "summary" holds the discharge
-summary in Turkish, and the six columns "HF", "AF", "CAD", "HT", "DM" and "CKD" hold 0 or 1, with 1
-when the registry records heart failure, atrial fibrillation, coronary artery disease, hypertension,
-diabetes mellitus and chronic kidney disease, and 0 otherwise.
-Task: Bring every text to small letters by the Turkish rules: First turn I into ı and İ into i, then
-make the other letters small. Turn every summary into a vector of TF-IDF weights of its words and of
-its pairs of neighbouring words; a word is a run of letters and digits, and only the terms that
-occur in at least two training summaries are kept. Learn the terms and their weights from the
-training summaries only, use the logarithm of the count plus one as the frequency of a term, and
-scale every vector to length 1. For each diagnosis, train a logistic regression with an inverse
-regularisation strength of 10 on the training summaries. On the validation summaries, choose for
-each diagnosis the threshold of the probability, from 0.05 to 0.95 in steps of 0.05, where its F1
-score is highest. With these thresholds, compute the F1 score of each diagnosis and the macro F1 on
-the test summaries and on the external summaries.
-Constraints: Use only this table. The code must not read files, download anything from the internet
-or install programs.
-Output: Print a table with the F1 score of each diagnosis on the test and on the external summaries,
-and keep the macro F1 on the external summaries, with three decimals, under the name "answer".
-Test: The terms must come from the training summaries only, the thresholds from the validation
-summaries only, and the macro F1 on the test summaries must be above 0.9.
+Write an application in Python that runs in a single code cell.
+1. Download the summaries of the virtual clinic from
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/reports/discharge_summaries.csv
+(do not download the file again if it is there) and read them with keep_default_na=False. The
+Turkish summaries are in text_tr and the sets in the column split; training and test belong to
+hospital A, external to hospital B.
+2. Load the tokenizer of the model "ytu-ce-cosmos/turkish-tiny-bert-uncased" from the Hugging Face
+Hub.
+3. Tokenize the summaries of the sets training and external in three forms: as written, with
+Python's lower() method and in Turkish lower case (first I → ı and İ → i, then lower()). For each
+form and set, print a table with the mean number of tokens per summary and the percentage of unknown
+tokens ([UNK]), leaving out [CLS] and [SEP]. Keep the percentages of the form as written as
+unk_raw_a and unk_raw_b, and those in Turkish lower case as unk_tr_a and unk_tr_b.
+4. Load the same model with transformers' pipeline("fill-mask", model=...) and print the five most
+likely tokens with their probabilities for the sentences "hastanın kan [MASK] yüksekti.", "hasta
+[MASK] ağrısı yakınmasıyla başvurdu." and "taburcu tedavisi: [MASK] 40 mg.".
 ```
 
-**Expected result:** "answer" = 0.708
+**Expected result.** With the Turkish lower case, no unknown token is left in either hospital (unk_tr_a and unk_tr_b are zero). With the text as written, the share of unknown tokens is at least 5 percent in hospital A and higher in hospital B (unk_raw_a and unk_raw_b; about 12.6 and 19.5 percent).
 
-## Stop 2: Mini project: STEMI, AF and heart failure with an NER pipeline
+## Stop 5: Fine-tuning for entities: Diagnosis, drug and procedure
 
-*[Lecture page: practice stop 2](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-06/lecture.html#stop-2) · Jupyter notebook: «Stop 2 · Prompt and application», [open in Colab](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-06/NB06_clinical_text_mining.ipynb#scrollTo=stop-2-prompt)*
+[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-06/NB06_clinical_text_mining.ipynb#scrollTo=stop-5-prompt) · [Topic 5 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-06/lecture.html#topic-5)
 
-This stop is the mini project of the session. A pretrained Turkish language model from the Hugging Face Hub reads the summaries here. Its tokenizer shows first what the capital letters of hospital B do to a model. The model is then fine-tuned to find diagnoses, drugs and procedures, and its entities, with the assertion rule and the drugs of Stop 1, give the six diagnoses of the summaries of hospital B. The last step adds STEMI, read from the acute coronary syndrome and the ST elevation of the summaries.
-
-### Prompt 2.1: The tokens of a pretrained Turkish model
-
-**Goal.** See how a pretrained Turkish model cuts the summaries of hospital B into tokens, and what the case of the letters changes.
+### Prompt 5.1: Fine-tuning the model for entities
 
 ```text
-Role: You are helping a cardiologist who does not write code. The code will be pasted into a Jupyter
-notebook and run there.
-Context: The cardiologist wants to use a pretrained Turkish language model on discharge summaries
-written partly in capitals, and to know whether the model knows their words.
-Data: The notebook holds a table named "data" with the 600 discharge summaries of hospital B of the
-virtual clinic, a synthetic registry, written in Turkish in a short style with abbreviations in
-capitals. Each row is a patient, and "summary" holds the discharge summary.
-Task: Load the tokenizer of the model "ytu-ce-cosmos/turkish-tiny-bert-uncased" from the Hugging
-Face Hub. Cut every summary into tokens three times: as it is written, after the usual lower case of
-the programming language, and after the Turkish lower case (first I becomes ı and İ becomes i, then
-the other letters become small). For each of the three, count the tokens without the special tokens
-at the start and the end, and compute the percentage of them that are the unknown token. Also show
-the tokens of the first summary in all three forms.
-Constraints: Use only this table. The code must not read files, download anything from the internet
-or install programs.
-Output: Print the number of tokens and the percentage of unknown tokens for the three forms, and
-keep the percentage for the text as written, with one decimal, under the name "answer".
-Test: The Turkish lower case must leave no unknown token, and the first summary must give more
-tokens after the usual lower case than after the Turkish one or the same number.
+Write an application in Python that runs in a single code cell.
+1. Download discharge_summaries.csv and discharge_entities.csv from
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/reports/
+(do not download them again if they are there). The summaries are in text_tr and the sets in split
+(training and test belong to hospital A, external to hospital B). The file of the entities holds
+patient_id, language, start, end and label (DIAG, DRUG or PROC) for each entity; use the rows whose
+language is tr. start is the position of the first character, end the position after the last
+character.
+2. Load the tokenizer of the model "ytu-ce-cosmos/turkish-tiny-bert-uncased" from the Hugging Face
+Hub and the model with seven tags through AutoModelForTokenClassification: O, B-DIAG, I-DIAG,
+B-DRUG, I-DRUG, B-PROC, I-PROC.
+3. Turn each summary into Turkish lower case (first I → ı and İ → i, then lower(); this keeps the
+positions) and cut it into at most 384 tokens with return_offsets_mapping=True. A token takes the
+type of an entity if its first character lies inside the entity: B- if it starts at the first
+character of the entity, I- otherwise. Give the special tokens -100.
+4. With the seed value 2026, fine-tune the model on the training summaries for 4 epochs, in shuffled
+groups of 16 summaries, with AdamW and a learning rate of 0.0003.
+5. Tag the summaries of test and external, join the tokens of each entity into one span of
+characters (start, end, type), and compute the precision, recall and F1 of the entities by exact
+match: A predicted entity is right if its type, start and end equal those of an annotated entity.
+Print the F1 of both sets by type and for all entities; keep the F1 of all entities as ner_f1_a and
+ner_f1_b.
 ```
 
-**Expected result:** "answer" = 19.5
+**Expected result.** The entity F1 of the fine-tuned model on the test set of hospital A (ner_f1_a) is at least 0.90, and the value in hospital B (ner_f1_b) is lower.
 
-### Prompt 2.2: Fine-tuning the model for entities
+## Stop 6: Mini project: STEMI, AF and heart failure with an NER pipeline
 
-**Goal.** Teach the pretrained model to tag diagnoses, drugs and procedures. The training takes a few minutes.
+[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-06/NB06_clinical_text_mining.ipynb#scrollTo=stop-6-prompt) · [Topic 6 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-06/lecture.html#topic-6)
+
+### Prompt 6.1: STEMI, AF and heart failure from the entities
 
 ```text
-Role: You are helping a cardiologist who does not write code. The code will be pasted into a Jupyter
-notebook and run there.
-Context: The cardiologist wants to adapt a small pretrained Turkish language model so that it finds
-the diagnoses, drugs and procedures of discharge summaries, and to know how exactly it finds them in
-summaries it has not seen.
-Data: The notebook holds a table named "data" with 3,000 discharge summaries of the virtual clinic,
-a synthetic registry. Each row is a patient: "set" gives the set ("training", 1,800 summaries of
-hospital A; "test", 600 of hospital A; "external", 600 of hospital B), "summary" holds the discharge
-summary in Turkish, and "entities" lists its annotated entities, each as (first character, last
-character plus one, type), counted from 0, with the types "DIAG" for a diagnosis, "DRUG" for a drug
-and "PROC" for a procedure; the six columns "HF", "AF", "CAD", "HT", "DM" and "CKD" hold 0 or 1,
-with 1 when the registry records heart failure, atrial fibrillation, coronary artery disease,
-hypertension, diabetes mellitus and chronic kidney disease, and 0 otherwise.
-Task: Use the model "ytu-ce-cosmos/turkish-tiny-bert-uncased" from the Hugging Face Hub with a layer
-that gives every token one of seven tags: outside an entity, or the beginning or the inside of a
-diagnosis, a drug or a procedure. Bring every summary to the Turkish lower case (first I becomes ı
-and İ becomes i), which keeps the positions of the characters, and cut it into at most 384 tokens. A
-token gets the tag of the entity in which its first character lies: the beginning tag when it starts
-the entity, the inside tag otherwise. Fine-tune the model on the training summaries for 4 epochs, in
-shuffled groups of 16 summaries, with the optimiser AdamW and a learning rate of 0.0003. Then tag
-the test summaries and the external summaries, join the tokens of every entity back into a stretch
-of characters, and compute the precision, the recall and the F1 score of the entities, where a
-predicted entity counts only when its type, its first character and its last character match an
-annotated one. Fix the random seed to 2026 so that the result can be repeated.
-Constraints: Use only this table. The code must not read files, download anything from the internet
-or install programs.
-Output: Print the loss of every epoch and a table with the precision, the recall and the F1 score
-for all entities and for each type, on the test and on the external summaries, and keep the F1 score
-of all entities on the test summaries, with three decimals, under the name "answer".
-Test: The loss must fall from the first to the last epoch, and the F1 score must lie between 0 and
-1.
+Write an application in Python that runs in a single code cell.
+1. Build and train the model of prompt 5.1 as in steps 1 to 4; with the model, find the entities
+(start, end, type) of the summaries of the sets test and external. Also download
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/reports/discharge_truth.csv
+and join it with the summaries on patient_id; the columns STEMI, AF and HF give the diagnoses of the
+registry as 1 or 0.
+2. Link each DIAG entity to a diagnosis by the word lists of prompt 1.1: If the text of the entity
+contains a word of a list as a whole word, give it that diagnosis; otherwise give it the diagnosis
+of the most similar word by difflib.SequenceMatcher (the similarity must be at least 0.8; otherwise
+skip the entity). Decide the assertion of each entity with the scope rule of prompt 1.1.
+3. Count AF as present if there is a present AF entity or a DRUG entity containing apiksaban,
+rivaroksaban, edoksaban or dabigatran; count HF as present if there is a present HF entity or a DRUG
+entity containing furosemid or sakubitril. Count STEMI as present if there is a present entity whose
+text is "akut koroner sendrom" or "aks" and the summary in Turkish lower case contains "st
+yükselmesi".
+4. For each set and the three diagnoses, print a table with the number of patients with the
+diagnosis, the sensitivity, the positive predictive value and the F1, and keep the table as
+mini_table. Keep the F1 of STEMI on the sets test and external as f1_stemi_a and f1_stemi_b, and the
+F1 of AF on the set external as f1_af_b.
 ```
 
-**Expected result:** "answer" = 0.981
+**Expected result.** The F1 of STEMI in hospital A (f1_stemi_a) and the F1 of AF in hospital B (f1_af_b) are at least 0.90; the F1 of STEMI in hospital B (f1_stemi_b) is below 0.5.
 
-### Prompt 2.3: From entities to the six diagnoses of hospital B
+## Stop 7: Summarising angiography reports: Vessel, stenosis and conclusion
 
-**Goal.** Turn the entities of the model into the six diagnoses of every summary of hospital B, with the assertion rule and the drugs of Stop 1.
+[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-06/NB06_clinical_text_mining.ipynb#scrollTo=stop-7-prompt) · [Topic 7 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-06/lecture.html#topic-7)
+
+### Prompt 7.1: A table of territories and a conclusion from the angiography reports
 
 ```text
-Role: You are helping a cardiologist who does not write code. The code will be pasted into a Jupyter
-notebook and run there.
-Context: The cardiologist wants to turn the diagnoses and drugs that a language model found in
-discharge summaries of another hospital into the six chronic diagnoses of every patient, and to know
-how well this works.
-Data: The notebook holds a table named "data" with the 600 discharge summaries of hospital B of the
-virtual clinic, a synthetic registry, written in Turkish in a short style. Each row is a patient:
-"summary" holds the discharge summary; "entities" lists its annotated entities and "model entities"
-the entities that the tiny Turkish language model of the course, fine-tuned on the training
-summaries of hospital A, found in it, both as (first character, last character plus one, type),
-counted from 0, with the types "DIAG" for a diagnosis, "DRUG" for a drug and "PROC" for a procedure;
-the six columns "HF", "AF", "CAD", "HT", "DM" and "CKD" hold 0 or 1, with 1 when the registry
-records heart failure, atrial fibrillation, coronary artery disease, hypertension, diabetes mellitus
-and chronic kidney disease, and 0 otherwise.
-Task: Use the column "model entities". Give every diagnosis entity to one of the six diagnoses by
-its words, as in Stop 1, and decide its assertion with the rule of Stop 1; a diagnosis is present
-when one of its entities is present. Add the diagnoses of the drug entities and of the values of
-eGFR and HbA1c, as in Stop 1. Compare the six decisions with the six columns of the registry and
-compute, for each diagnosis, the sensitivity, the positive predictive value and the F1 score (twice
-the true positives divided by twice the true positives plus the false positives plus the false
-negatives), and the mean of the six F1 scores, the macro F1.
-Constraints: Use only this table. The code must not read files, download anything from the internet
-or install programs.
-Output: Print a table with one row for each diagnosis and the three values, and keep the macro F1,
-with three decimals, under the name "answer".
-Test: Every value must lie between 0 and 1, and a summary without any entity must be negative for
-every diagnosis except chronic kidney disease and diabetes, which can come from the laboratory
-values.
+Write an application in Python that runs in a single code cell.
+1. Download angiography_reports.csv and angiography_truth.csv from
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/reports/
+(do not download them again if they are there), read them with keep_default_na=False and join them
+on patient_id. The reports are in text_tr and the sets in the column split; max_LM, max_LAD, max_LCX
+and max_RCA give the largest stenosis of each territory in percent, and n_vessels the number of
+diseased vessels.
+2. Split a report into sentences at full stops followed by a space and a capital letter or a digit,
+and turn each sentence into Turkish lower case (first I → ı and İ → i, then lower()). Skip the
+sentences that start with "endikasyon", "öykü", "sol ventrikülografi", "sv:", "girişim" or "işlem".
+3. Search the arteries in each sentence: for LM "sol ana koroner" or "lmca"; for the LAD territory
+"sol ön inen", "lad" and the diagonal branches (d1, d2, "birinci diyagonal", "ikinci diyagonal");
+for the LCX territory "sirkumfleks", "cx", "lcx" and the obtuse marginal branches (om1, om2); for
+the RCA territory "sağ koroner", "rca", "arka inen", "posterior desendan" and "pda". Search the
+abbreviations as whole words. A sentence without the name of an artery belongs to the first artery
+of the sentence before.
+4. Read the degrees of stenosis of each sentence: numbers such as "%80" or "yüzde 80" (a range such
+as "%70-80" counts with its upper end) and words: "total oklüzyon", "tam tıkanıklık" and "to" 100,
+"subtotal" 99, "kritik" 95, "ileri derecede" 80, "orta derecede" 60, "hafif", "plak" and "plaklı"
+30. Keep the largest stenosis of each territory.
+5. For each report of the set test, compare the categories (0 below 50, 1 for 50-69, 2 for 70-89, 3
+for 90-99, 4 for 100) territory by territory with those of the registry and print the rates of
+agreement. Compare the number of diseased vessels (those of LAD, LCX and RCA with a stenosis of 70
+percent or more) with n_vessels and keep the rate of correct numbers as nv_acc_a.
+6. For patient VC-2464, build a conclusion in the form "2 damar hastalığı: LAD %95, RCA %75." and
+keep it as conclusion_case: the number of diseased vessels, followed by every stenosis of 50 percent
+or more in LM and of 70 percent or more in the other territories; a stenosis of 100 percent is
+written in the form "LCX tıkalı". If LM has a stenosis of 50 percent or more, the sentence starts
+with "Sol ana koroner hastalığı".
 ```
 
-**Expected result:** "answer" = 0.754
+**Expected result.** The number of diseased vessels is right in at least 90 percent of the test reports of hospital A (nv_acc_a; 95.9 percent in the code of the course), and the conclusion of patient VC-2464 (conclusion_case) contains LAD and RCA.
 
-### Prompt 2.4: STEMI from the course and the ECG of a summary
+## Stop 8: Screening the archive for a course trial
 
-**Goal.** Find the patients with a STEMI from what the summaries write about the acute coronary syndrome and the ST segment, and judge the result on both hospitals.
+[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-06/NB06_clinical_text_mining.ipynb#scrollTo=stop-8-prompt) · [Topic 8 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-06/lecture.html#topic-8)
+
+### Prompt 8.1: The five criteria of a course trial
 
 ```text
-Role: You are helping a cardiologist who does not write code. The code will be pasted into a Jupyter
-notebook and run there.
-Context: The cardiologist wants to find the patients with an ST-elevation myocardial infarction in
-the discharge summaries of two hospitals and to know how reliably a simple rule finds them.
-Data: The notebook holds a table named "data" with the 1,200 discharge summaries of the test set of
-hospital A, 600 in full sentences, and of hospital B, 600 in a short style, written in Turkish. Each
-row is a patient: "set" gives the set ("test" or "external"), "summary" holds the discharge summary,
-and "STEMI" is 1 when the registry of the virtual clinic recorded an ST-elevation myocardial
-infarction and 0 otherwise.
-Task: Bring every summary to small letters by the Turkish rules: First turn I into ı and İ into i,
-then make the other letters small. Call a summary STEMI when it mentions an acute coronary syndrome,
-"akut koroner sendrom" or the abbreviation "aks" as a whole word, without one of the words
-"dışlandı", "yok", "izlenmedi" or "saptanmadı" after it in the same sentence, and when it also
-contains "st yükselmesi". Compare with the column "STEMI" and compute, for each set, the number of
-patients with STEMI, the number found, the sensitivity, the positive predictive value and the F1.
-Constraints: Use only this table. The code must not read files, download anything from the internet
-or install programs.
-Output: Print a table with one row for each set and these values, and keep the F1 of the set "test",
-with three decimals, under the name "answer".
-Test: Every value must lie between 0 and 1, and the number of patients with STEMI of each set must
-equal the sum of the column "STEMI" in that set.
+Write an application in Python that runs in a single code cell.
+1. Download discharge_summaries.csv and discharge_truth.csv from
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/reports/
+(do not download them again if they are there), read them with keep_default_na=False and join them
+on patient_id. The summaries are in text_tr and the sets in the column split; by the registry, HF
+gives heart failure (1 or 0), lvef the ejection fraction, age the age, egfr the eGFR and
+main_diagnosis the main diagnosis ("ACS" for an acute coronary syndrome).
+2. Read the five criteria of a course trial from each summary in Turkish lower case (first I → ı and
+İ → i, then lower()). Heart failure: HF present by the rule of prompt 1.1. Ejection fraction: the
+"%" and the number after "ejeksiyon fraksiyonu" or "ef"; the criterion is met if the number is 40 or
+less. Age: the first number followed by "yaşında" or by the whole word "y"; the criterion is met if
+it lies between 18 and 85 (ends included). eGFR: the criterion of exclusion is met if the first
+number after the word "egfr" is below 30. Acute coronary syndrome: the criterion of exclusion is met
+if one of the mentions "akut koroner sendrom" or the whole word "aks" is present by the assertion
+rule of prompt 1.1.
+3. A patient is eligible for the trial if the three criteria of inclusion are met and none of the
+two criteria of exclusion. Compute the eligibility by the registry with the same criteria: HF 1,
+lvef at most 40, age 18-85, egfr 30 or more and main_diagnosis not ACS.
+4. For the sets test and external, print the rate of agreement of each criterion with the registry
+and the sensitivity and positive predictive value of the decision of eligibility. Keep the
+sensitivities as se_a and se_b and the positive predictive values as ppv_a and ppv_b.
 ```
 
-**Expected result:** "answer" = 1.0
+**Expected result.** The sensitivity and the positive predictive value of the decision of eligibility are at least 0.90 in both hospitals (se_a, se_b, ppv_a and ppv_b); all four are 1.0 in the code of the course.
 
-## Stop 3: Angiography reports: the degree of stenosis and the vessel
+## Weekly project: Stenosis and vessel in angiography reports
 
-*[Lecture page: practice stop 3](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-06/lecture.html#stop-3) · Jupyter notebook: «Stop 3 · Prompt and application», [open in Colab](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-06/NB06_clinical_text_mining.ipynb#scrollTo=stop-3-prompt)*
-
-The angiography reports of the virtual clinic are read here as a registry would read them. The pipeline of the lecture finds the arteries, the segments and the degrees of stenosis of a report, keeps the largest stenosis of every territory and counts the diseased vessels. It is applied first to one report, then to the test reports of hospital A and finally to the reports of hospital B, which are written in capitals.
-
-### Prompt 3.1: One report, sentence by sentence
-
-**Goal.** Read one angiography report as the pipeline of the lecture does.
+[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-06/NB06_clinical_text_mining.ipynb#scrollTo=project)
 
 ```text
-Role: You are helping a cardiologist who does not write code. The code will be pasted into a Jupyter
-notebook and run there.
-Context: The cardiologist wants a program that reads a coronary angiography report written in
-Turkish and gives the largest stenosis of every coronary territory and the number of diseased
-vessels.
-Data: The notebook holds a table named "data" with one row: "report" holds the coronary angiography
-report of patient VC-2914 of the virtual clinic, a synthetic registry, written in Turkish.
-Task: Read the report sentence by sentence; a sentence ends at a full stop that is followed by a
-space and a capital letter or a digit. Bring every sentence to small letters by the Turkish rules
-(first I becomes ı and İ becomes i). Skip the sentences that start with "endikasyon", "öykü", "sol
-ventrikülografi", "sv:", "girişim" or "işlem". In every other sentence, find the first artery that
-it names: the left main "sol ana koroner" or "lmca"; the LAD "sol ön inen" or "lad", with its
-branches "birinci diyagonal", "1. diyagonal" or "d1" and "ikinci diyagonal", "2. diyagonal" or "d2";
-the circumflex "sirkumfleks", "cx" or "lcx", with its branches "birinci obtus", "1. obtus" or "om1"
-and "ikinci obtus", "2. obtus" or "om2"; the RCA "sağ koroner" or "rca", with "arka inen",
-"posterior desendan" or "pda". Short names count only as whole words. A sentence without an artery
-belongs to the artery of the sentence before. Read every degree of stenosis of the sentence: a
-number after "%" or "yüzde " (a range such as "%70-80" counts as its upper end, 80), and the words
-"total oklüzyon", "tam tıkanıklık" or "to" (100), "subtotal" (99), "kritik" (95), "ileri derecede"
-(80), "orta derecede" (60), and "hafif", "plak" or "plaklı" (30). Give every value to the territory
-of its artery (the branches belong to the territory of their main artery) and keep the largest value
-of each territory; a territory without a value has 0. The number of diseased vessels counts the
-territories LAD, LCX and RCA with 70 or more. Show every sentence with the artery it belongs to and
-the values found in it.
-Constraints: Use only this table. The code must not read files, download anything from the internet
-or install programs.
-Output: Print the sentences, the largest stenosis of the four territories LM, LAD, LCX and RCA, and
-the number of diseased vessels, and keep the number of diseased vessels under the name "answer".
-Test: The sentence "Proksimal segmentinde ileri derecede darlık saptandı." must belong to the RCA,
-and the number of the catheters, 6, must not appear as a stenosis.
+Write an application in Python that runs in a single code cell.
+1. Build the pipeline of prompt 7.1 as in its steps 1 to 4 and apply it to every report of the sets
+test and external; keep for each report the largest stenosis of the four territories, the number of
+diseased vessels and the conclusion of prompt 7.1.
+2. Print a table with the rate of agreement of the categories with the registry for each set and
+territory, and the rate of correct numbers of diseased vessels.
+3. Compare left main disease (a stenosis of 50 percent or more in LM) with the column left_main of
+the registry for both sets; print the sensitivity and the positive predictive value. Print a cross
+table of the number of diseased vessels of the registry against that of the pipeline.
+4. Count the reports in which the category of at least one territory is wrong; print the number of
+the patient, the two sets of values and the first 400 characters of the text of the first three.
+5. Apply the rule of prompt 1.1 to the summaries of discharge_summaries.csv and join each
+angiography with the summary of the same patient on patient_id. Count the patients who have
+significant stenosis by the pipeline (at least one diseased vessel or a stenosis of 50 percent or
+more in LM) but no coronary artery disease (CAD) in their summary, and keep the count as n_no_cad.
+6. Build a screen with ipywidgets: a Dropdown with the reports of both sets, starting with VC-2914;
+an HTML widget that shows the text of the chosen report with the arteries in blue and the degrees of
+stenosis in red; a second HTML widget with the values of the pipeline and the registry for the four
+territories and the two conclusions. Update both widgets with observe when another report is chosen.
+Do not use an Output widget.
+7. Keep the table whose index is patient_id and whose columns are split, LM, LAD, LCX, RCA,
+n_vessels_found, conclusion and cad_summary as report, and the conclusion of VC-2914 as
+case_conclusion.
 ```
 
-**Expected result:** "answer" = 3
+**Expected result.** The table report holds the 767 reports of the two sets. The conclusion of patient VC-2914 (case_conclusion) is "3 damar hastalığı: LAD %95, LCX tıkalı, RCA %80." (three-vessel disease), and 35 patients (n_no_cad) have significant stenosis but no coronary artery disease in their summary. The screen of the archive appears below the cell.
 
-### Prompt 3.2: All test reports of hospital A
+## Fix prompt
 
-**Goal.** Apply the pipeline to every test report and compare it with the registry.
-
-```text
-Role: You are helping a cardiologist who does not write code. The code will be pasted into a Jupyter
-notebook and run there.
-Context: The cardiologist wants to know how often a program that reads coronary angiography reports
-gives the same number of diseased vessels and the same degree of stenosis as the registry.
-Data: The notebook holds a table named "data" with the 394 coronary angiography reports of the test
-set of hospital A of the virtual clinic, a synthetic registry, written in Turkish. Each row is a
-patient: "report" holds the report, the four columns "LM", "LAD", "LCX" and "RCA" give the largest
-stenosis in percent of the territories of the left main coronary artery, the left anterior
-descending artery with its diagonal branches, the left circumflex artery with its obtuse marginal
-branches, and the right coronary artery with the posterior descending artery, as recorded in the
-registry, and "diseased vessels" gives the number of the territories LAD, LCX and RCA with a
-stenosis of 70 percent or more.
-Task: Read the report sentence by sentence; a sentence ends at a full stop that is followed by a
-space and a capital letter or a digit. Bring every sentence to small letters by the Turkish rules
-(first I becomes ı and İ becomes i). Skip the sentences that start with "endikasyon", "öykü", "sol
-ventrikülografi", "sv:", "girişim" or "işlem". In every other sentence, find the first artery that
-it names: the left main "sol ana koroner" or "lmca"; the LAD "sol ön inen" or "lad", with its
-branches "birinci diyagonal", "1. diyagonal" or "d1" and "ikinci diyagonal", "2. diyagonal" or "d2";
-the circumflex "sirkumfleks", "cx" or "lcx", with its branches "birinci obtus", "1. obtus" or "om1"
-and "ikinci obtus", "2. obtus" or "om2"; the RCA "sağ koroner" or "rca", with "arka inen",
-"posterior desendan" or "pda". Short names count only as whole words. A sentence without an artery
-belongs to the artery of the sentence before. Read every degree of stenosis of the sentence: a
-number after "%" or "yüzde " (a range such as "%70-80" counts as its upper end, 80), and the words
-"total oklüzyon", "tam tıkanıklık" or "to" (100), "subtotal" (99), "kritik" (95), "ileri derecede"
-(80), "orta derecede" (60), and "hafif", "plak" or "plaklı" (30). Give every value to the territory
-of its artery (the branches belong to the territory of their main artery) and keep the largest value
-of each territory; a territory without a value has 0. The number of diseased vessels counts the
-territories LAD, LCX and RCA with 70 or more. Apply this to every report. Put every largest
-stenosis, of the program and of the registry, into one of five categories: below 50, 50 to 69, 70 to
-89, 90 to 99 and 100 percent. Compute for each territory the share of reports in which the
-categories agree, and the share of reports in which the number of diseased vessels agrees. Show the
-reports in which the number of diseased vessels differs.
-Constraints: Use only this table. The code must not read files, download anything from the internet
-or install programs.
-Output: Print the four shares of the territories and the share for the number of diseased vessels,
-and keep the last, with three decimals, under the name "answer".
-Test: Every share must lie between 0 and 1, and the program must find 3 diseased vessels in the
-report of patient VC-2914.
-```
-
-**Expected result:** "answer" = 0.959
-
-### Prompt 3.3: The reports of hospital B, in capitals
-
-**Goal.** Apply the same pipeline to the reports of another hospital, written in capitals and in a short style.
+If the code of a prompt stops with an error, or if the check cell prints *not yet*, send the text below to the AI tool. Replace the square brackets with the whole error message, or with the text of the check cell.
 
 ```text
-Role: You are helping a cardiologist who does not write code. The code will be pasted into a Jupyter
-notebook and run there.
-Context: The cardiologist wants to know whether a program that reads the coronary angiography
-reports of one hospital also reads those of another hospital, written in capitals and in a short
-style.
-Data: The notebook holds a table named "data" with the 373 coronary angiography reports of the
-hospital B of the virtual clinic, a synthetic registry, written in Turkish in capital letters. Each
-row is a patient: "report" holds the report, the four columns "LM", "LAD", "LCX" and "RCA" give the
-largest stenosis in percent of the territories of the left main coronary artery, the left anterior
-descending artery with its diagonal branches, the left circumflex artery with its obtuse marginal
-branches, and the right coronary artery with the posterior descending artery, as recorded in the
-registry, and "diseased vessels" gives the number of the territories LAD, LCX and RCA with a
-stenosis of 70 percent or more.
-Task: Read the report sentence by sentence; a sentence ends at a full stop that is followed by a
-space and a capital letter or a digit. Bring every sentence to small letters by the Turkish rules
-(first I becomes ı and İ becomes i). Skip the sentences that start with "endikasyon", "öykü", "sol
-ventrikülografi", "sv:", "girişim" or "işlem". In every other sentence, find the first artery that
-it names: the left main "sol ana koroner" or "lmca"; the LAD "sol ön inen" or "lad", with its
-branches "birinci diyagonal", "1. diyagonal" or "d1" and "ikinci diyagonal", "2. diyagonal" or "d2";
-the circumflex "sirkumfleks", "cx" or "lcx", with its branches "birinci obtus", "1. obtus" or "om1"
-and "ikinci obtus", "2. obtus" or "om2"; the RCA "sağ koroner" or "rca", with "arka inen",
-"posterior desendan" or "pda". Short names count only as whole words. A sentence without an artery
-belongs to the artery of the sentence before. Read every degree of stenosis of the sentence: a
-number after "%" or "yüzde " (a range such as "%70-80" counts as its upper end, 80), and the words
-"total oklüzyon", "tam tıkanıklık" or "to" (100), "subtotal" (99), "kritik" (95), "ileri derecede"
-(80), "orta derecede" (60), and "hafif", "plak" or "plaklı" (30). Give every value to the territory
-of its artery (the branches belong to the territory of their main artery) and keep the largest value
-of each territory; a territory without a value has 0. The number of diseased vessels counts the
-territories LAD, LCX and RCA with 70 or more. Apply this to every report and compute the share of
-reports in which the number of diseased vessels agrees with the registry. Then repeat it with the
-usual lower case of the programming language instead of the Turkish one and compute the share again.
-Constraints: Use only this table. The code must not read files, download anything from the internet
-or install programs.
-Output: Print the two shares, and keep the share with the Turkish lower case, with three decimals,
-under the name "answer".
-Test: The share with the Turkish lower case must be higher than with the usual lower case.
-```
-
-**Expected result:** "answer" = 1.0
-
-## Prompts for repairing, explaining and reviewing code
-
-These prompts work with the code of any step. The parts in square brackets are replaced before the prompt is sent.
-
-### Repair code that runs but does not pass the check
-
-```text
-The code below was written for this task: [paste the Task line of the prompt]. It runs, but the
-check of the course prints "not yet". Find the error, explain it in two sentences and return the
-corrected code. The result must still be kept under the name "answer".
-
-[paste the code here]
-```
-
-### Understand an error message
-
-```text
-Running the code below in a Jupyter notebook gives the error message that follows. Explain the cause
-in plain language and return the corrected code.
-
-[paste the code here]
-
-[paste the error message here]
-```
-
-### Explain the code
-
-```text
-Explain the code below line by line for a physician who does not write code. Then name two ways in
-which it could give a wrong result without an error message.
-
-[paste the code here]
-```
-
-### Ask for a review of a text pipeline
-
-```text
-Review the code below, which reads clinical reports in Turkish and reports diagnoses, entities or
-stenoses. Check six points. Is the text brought to small letters by the Turkish rules, with I
-becoming ı and İ becoming i, and does the code keep the positions of the characters? Are the reports
-of one patient and of the external hospital kept out of the training set, and are the vocabulary and
-the thresholds learned on the training and validation sets only? Does every rule look for negation,
-the relative and uncertainty, in the right direction for Turkish, where the negation usually follows
-the disease? Are numbers read as numbers, with the decimal comma and ranges, and kept apart from
-numbers of other kinds, such as a dose, a catheter size or an ejection fraction? Are the results
-given per diagnosis, with sensitivity, positive predictive value and F1, and on an external test
-set? Is any text of a real patient sent to a service outside the institution? For each point, quote
-the line of the code that is wrong and propose the correction.
-
-[paste the code here]
-```
-
-## Prompts of the weekly project
-
-The [weekly project](README.md#weekly-project) can be built with four prompts, one for each step. The section *Weekly project* at the end of the Jupyter notebook prepares the table of each prompt and opens on its own. The project has no check and no ready code, because its results go into the report. The test of a step must hold before the next prompt is sent, and the report lists all four prompts in the AI usage log.
-
-### Project step 1: Territory by territory in both hospitals
-
-```text
-Role: You are helping a cardiologist who does not write code. The code will be pasted into a Jupyter
-notebook and run there.
-Context: The cardiologist wants to build a program that reads the coronary angiography reports of
-two hospitals for a registry, and to know how often it gives the same degree of stenosis as the
-registry in every coronary territory.
-Data: The notebook holds a table named "data" with the 767 coronary angiography reports of the test
-set of hospital A (394) and of hospital B (373) of the virtual clinic, a synthetic registry, written
-in Turkish; hospital B writes in capitals and in a short style. Each row is a patient: "set" gives
-the set ("test" or "external"), "patient" the patient, "report" the report, the four columns "LM",
-"LAD", "LCX" and "RCA" the largest stenosis in percent of the four coronary territories as recorded
-in the registry, and "diseased vessels" the number of the territories LAD, LCX and RCA with a
-stenosis of 70 percent or more. "summary" holds the discharge summary of the same patient.
-Task: Read the report sentence by sentence; a sentence ends at a full stop that is followed by a
-space and a capital letter or a digit. Bring every sentence to small letters by the Turkish rules
-(first I becomes ı and İ becomes i). Skip the sentences that start with "endikasyon", "öykü", "sol
-ventrikülografi", "sv:", "girişim" or "işlem". In every other sentence, find the first artery that
-it names: the left main "sol ana koroner" or "lmca"; the LAD "sol ön inen" or "lad", with its
-branches "birinci diyagonal", "1. diyagonal" or "d1" and "ikinci diyagonal", "2. diyagonal" or "d2";
-the circumflex "sirkumfleks", "cx" or "lcx", with its branches "birinci obtus", "1. obtus" or "om1"
-and "ikinci obtus", "2. obtus" or "om2"; the RCA "sağ koroner" or "rca", with "arka inen",
-"posterior desendan" or "pda". Short names count only as whole words. A sentence without an artery
-belongs to the artery of the sentence before. Read every degree of stenosis of the sentence: a
-number after "%" or "yüzde " (a range such as "%70-80" counts as its upper end, 80), and the words
-"total oklüzyon", "tam tıkanıklık" or "to" (100), "subtotal" (99), "kritik" (95), "ileri derecede"
-(80), "orta derecede" (60), and "hafif", "plak" or "plaklı" (30). Give every value to the territory
-of its artery (the branches belong to the territory of their main artery) and keep the largest value
-of each territory; a territory without a value has 0. The number of diseased vessels counts the
-territories LAD, LCX and RCA with 70 or more. Apply this to every report. Put every largest
-stenosis, of the program and of the registry, into one of five categories: below 50, 50 to 69, 70 to
-89, 90 to 99 and 100 percent. For each set and each territory, compute the share of reports in which
-the categories agree, and the share of reports in which all four territories agree.
-Constraints: Use only this table. The code must not read files, download anything from the internet
-or install programs.
-Output: Show a table with one row for each set and the five shares, and keep the share of reports of
-the set "test" in which all four territories agree, with three decimals, under the name "answer".
-Test: There must be 394 reports in the set "test" and 373 in the set "external", and every share
-must lie between 0 and 1.
-```
-
-### Project step 2: The left main coronary artery and the number of diseased vessels
-
-```text
-Role: You are helping a cardiologist who does not write code. The code will be pasted into a Jupyter
-notebook and run there.
-Context: The cardiologist wants to know how well a program that reads coronary angiography reports
-finds left main disease and the number of diseased vessels, the two findings that decide between
-surgery and stents.
-Data: The notebook holds a table named "data" with the 767 coronary angiography reports of the test
-set of hospital A (394) and of hospital B (373) of the virtual clinic, a synthetic registry, written
-in Turkish; hospital B writes in capitals and in a short style. Each row is a patient: "set" gives
-the set ("test" or "external"), "patient" the patient, "report" the report, the four columns "LM",
-"LAD", "LCX" and "RCA" the largest stenosis in percent of the four coronary territories as recorded
-in the registry, and "diseased vessels" the number of the territories LAD, LCX and RCA with a
-stenosis of 70 percent or more. "summary" holds the discharge summary of the same patient.
-Task: Read the report sentence by sentence; a sentence ends at a full stop that is followed by a
-space and a capital letter or a digit. Bring every sentence to small letters by the Turkish rules
-(first I becomes ı and İ becomes i). Skip the sentences that start with "endikasyon", "öykü", "sol
-ventrikülografi", "sv:", "girişim" or "işlem". In every other sentence, find the first artery that
-it names: the left main "sol ana koroner" or "lmca"; the LAD "sol ön inen" or "lad", with its
-branches "birinci diyagonal", "1. diyagonal" or "d1" and "ikinci diyagonal", "2. diyagonal" or "d2";
-the circumflex "sirkumfleks", "cx" or "lcx", with its branches "birinci obtus", "1. obtus" or "om1"
-and "ikinci obtus", "2. obtus" or "om2"; the RCA "sağ koroner" or "rca", with "arka inen",
-"posterior desendan" or "pda". Short names count only as whole words. A sentence without an artery
-belongs to the artery of the sentence before. Read every degree of stenosis of the sentence: a
-number after "%" or "yüzde " (a range such as "%70-80" counts as its upper end, 80), and the words
-"total oklüzyon", "tam tıkanıklık" or "to" (100), "subtotal" (99), "kritik" (95), "ileri derecede"
-(80), "orta derecede" (60), and "hafif", "plak" or "plaklı" (30). Give every value to the territory
-of its artery (the branches belong to the territory of their main artery) and keep the largest value
-of each territory; a territory without a value has 0. The number of diseased vessels counts the
-territories LAD, LCX and RCA with 70 or more. Apply this to every report. Left main disease is a
-largest stenosis of 50 percent or more in the territory LM. For each set, compute the sensitivity
-and the positive predictive value of the program for left main disease against the column "LM", and
-show a table of the number of diseased vessels of the registry against that of the program.
-Constraints: Use only this table. The code must not read files, download anything from the internet
-or install programs.
-Output: Print the two values for each set and the two tables, and keep the positive predictive value
-for left main disease in the set "test", with three decimals, under the name "answer".
-Test: The numbers of the two tables must add up to the number of reports of the set.
-```
-
-### Project step 3: The errors and their causes
-
-```text
-Role: You are helping a cardiologist who does not write code. The code will be pasted into a Jupyter
-notebook and run there.
-Context: The cardiologist wants to see every report that a program for coronary angiography reports
-reads wrongly, and to find the sentence that misled it.
-Data: The notebook holds a table named "data" with the 767 coronary angiography reports of the test
-set of hospital A (394) and of hospital B (373) of the virtual clinic, a synthetic registry, written
-in Turkish; hospital B writes in capitals and in a short style. Each row is a patient: "set" gives
-the set ("test" or "external"), "patient" the patient, "report" the report, the four columns "LM",
-"LAD", "LCX" and "RCA" the largest stenosis in percent of the four coronary territories as recorded
-in the registry, and "diseased vessels" the number of the territories LAD, LCX and RCA with a
-stenosis of 70 percent or more. "summary" holds the discharge summary of the same patient.
-Task: Read the report sentence by sentence; a sentence ends at a full stop that is followed by a
-space and a capital letter or a digit. Bring every sentence to small letters by the Turkish rules
-(first I becomes ı and İ becomes i). Skip the sentences that start with "endikasyon", "öykü", "sol
-ventrikülografi", "sv:", "girişim" or "işlem". In every other sentence, find the first artery that
-it names: the left main "sol ana koroner" or "lmca"; the LAD "sol ön inen" or "lad", with its
-branches "birinci diyagonal", "1. diyagonal" or "d1" and "ikinci diyagonal", "2. diyagonal" or "d2";
-the circumflex "sirkumfleks", "cx" or "lcx", with its branches "birinci obtus", "1. obtus" or "om1"
-and "ikinci obtus", "2. obtus" or "om2"; the RCA "sağ koroner" or "rca", with "arka inen",
-"posterior desendan" or "pda". Short names count only as whole words. A sentence without an artery
-belongs to the artery of the sentence before. Read every degree of stenosis of the sentence: a
-number after "%" or "yüzde " (a range such as "%70-80" counts as its upper end, 80), and the words
-"total oklüzyon", "tam tıkanıklık" or "to" (100), "subtotal" (99), "kritik" (95), "ileri derecede"
-(80), "orta derecede" (60), and "hafif", "plak" or "plaklı" (30). Give every value to the territory
-of its artery (the branches belong to the territory of their main artery) and keep the largest value
-of each territory; a territory without a value has 0. The number of diseased vessels counts the
-territories LAD, LCX and RCA with 70 or more. Apply this to every report of the set "test". Put
-every largest stenosis, of the program and of the registry, into one of five categories: below 50,
-50 to 69, 70 to 89, 90 to 99 and 100 percent. A report is wrong when at least one territory
-disagrees. For every wrong report, show the territories that disagree and the sentences that name no
-artery known to the program but contain a degree of stenosis.
-Constraints: Use only this table. The code must not read files, download anything from the internet
-or install programs.
-Output: Print the wrong reports with their territories and sentences, and keep the number of wrong
-reports under the name "answer".
-Test: The number of wrong reports cannot be larger than 394.
-```
-
-### Project step 4: The angiography and the discharge summary together
-
-```text
-Role: You are helping a cardiologist who does not write code. The code will be pasted into a Jupyter
-notebook and run there.
-Context: The cardiologist wants to know how many patients with a significant coronary stenosis on
-angiography have no coronary artery disease in their discharge summary, as a search of discharge
-summaries would find it.
-Data: The notebook holds a table named "data" with the 767 coronary angiography reports of the test
-set of hospital A (394) and of hospital B (373) of the virtual clinic, a synthetic registry, written
-in Turkish; hospital B writes in capitals and in a short style. Each row is a patient: "set" gives
-the set ("test" or "external"), "patient" the patient, "report" the report, the four columns "LM",
-"LAD", "LCX" and "RCA" the largest stenosis in percent of the four coronary territories as recorded
-in the registry, and "diseased vessels" the number of the territories LAD, LCX and RCA with a
-stenosis of 70 percent or more. "summary" holds the discharge summary of the same patient.
-Task: Read the report sentence by sentence; a sentence ends at a full stop that is followed by a
-space and a capital letter or a digit. Bring every sentence to small letters by the Turkish rules
-(first I becomes ı and İ becomes i). Skip the sentences that start with "endikasyon", "öykü", "sol
-ventrikülografi", "sv:", "girişim" or "işlem". In every other sentence, find the first artery that
-it names: the left main "sol ana koroner" or "lmca"; the LAD "sol ön inen" or "lad", with its
-branches "birinci diyagonal", "1. diyagonal" or "d1" and "ikinci diyagonal", "2. diyagonal" or "d2";
-the circumflex "sirkumfleks", "cx" or "lcx", with its branches "birinci obtus", "1. obtus" or "om1"
-and "ikinci obtus", "2. obtus" or "om2"; the RCA "sağ koroner" or "rca", with "arka inen",
-"posterior desendan" or "pda". Short names count only as whole words. A sentence without an artery
-belongs to the artery of the sentence before. Read every degree of stenosis of the sentence: a
-number after "%" or "yüzde " (a range such as "%70-80" counts as its upper end, 80), and the words
-"total oklüzyon", "tam tıkanıklık" or "to" (100), "subtotal" (99), "kritik" (95), "ileri derecede"
-(80), "orta derecede" (60), and "hafif", "plak" or "plaklı" (30). Give every value to the territory
-of its artery (the branches belong to the territory of their main artery) and keep the largest value
-of each territory; a territory without a value has 0. The number of diseased vessels counts the
-territories LAD, LCX and RCA with 70 or more. Apply this to every report; a patient has a
-significant stenosis when the program finds at least one diseased vessel or left main disease. Then
-read the discharge summary of the same patient: Bring every text to small letters by the Turkish
-rules: First turn I into ı and İ into i, then make the other letters small. Coronary artery disease
-is present in the summary when "koroner arter hastalığı", "kah", "iskemik kalp hastalığı", "miyokard
-enfarktüsü" or "akut koroner sendrom" occurs as a whole word and is not followed, before the end of
-its sentence or the next mention of another diagnosis, by "yok", "izlenmedi", "saptanmadı",
-"tanımlamıyor", "dışlandı", "(-)", "şüphe", "olası" or "ön tanı", and is not preceded in its
-sentence by "babası", "annesi", "kardeşi", "babada", "annede" or "soygeçmiş", or when the summary
-names "klopidogrel", "tikagrelor", "pkg", "kabg" or "stent". For each set, count the patients with a
-significant stenosis whose summary has no coronary artery disease.
-Constraints: Use only this table. The code must not read files, download anything from the internet
-or install programs.
-Output: Print the counts for each set and three of these summaries, and keep the count of the set
-"test" under the name "answer".
-Test: The count cannot be larger than the number of patients of the set with a significant stenosis.
+The code you wrote did not give the expected result: [error message or text of the check cell].
+Explain the cause of the problem in two sentences and write the whole code again, corrected.
 ```
 
 ---

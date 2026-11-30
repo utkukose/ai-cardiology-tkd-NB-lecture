@@ -2,7 +2,7 @@
 
 The virtual cardiology clinic is the running project of the course. Its patients are synthetic: No value in these files belongs to a real person, so the files can be shared, downloaded and used in prompts without any risk to privacy. The data are teaching material and are not for clinical use.
 
-The patients were generated once with the code in the folder [`vclinic`](../../vclinic) of this repository (`make_cohort(500, seed=2026)` and `patient_ecg`). The files of Week 2 were generated in the same way, with `make_cohort(2000, seed=2026)` and `add_followup(seed=2026)`. The files of Week 5 come from the same code: The ECGs of the four inpatients from `patient_ecg`, and the Holter recording from `recording(seed=2026)` in [`vclinic/holter.py`](../../vclinic/holter.py). The relations between the variables follow broad clinical patterns, for example older age, smoking or diabetes raise the chance of coronary artery disease, and heart failure raises the natriuretic peptide. The Python notebooks do not run this code: They download the files below.
+The patients were generated once with the code in the folder [`vclinic`](../../vclinic) of this repository (`make_cohort(500, seed=2026)` and `patient_ecg`). The files of Week 2 were generated in the same way, with `make_cohort(2000, seed=2026)` and `add_followup(seed=2026)`. The files of Week 5 come from the same code: The ECGs of the four inpatients from `patient_ecg`, and the Holter recording from `recording(seed=2026)` in [`vclinic/holter.py`](../../vclinic/holter.py). The report archive of Week 6 comes from `archive(seed=2026)` and `angiography_archive(seed=2026)` in [`vclinic/reports.py`](../../vclinic/reports.py). The relations between the variables follow broad clinical patterns, for example older age, smoking or diabetes raise the chance of coronary artery disease, and heart failure raises the natriuretic peptide. The Python notebooks do not run this code: They download the files below.
 
 ## Files
 
@@ -18,6 +18,12 @@ The patients were generated once with the code in the folder [`vclinic`](../../v
 | `holter/VC-0128_beats.csv` | The 24-hour Holter recording of patient VC-0128 in Week 5: every beat that the recorder found, 104,314 rows |
 | `holter/VC-0128_events.csv` | The true episodes of atrial fibrillation (AF) and the periods of electrode noise of the recording |
 | `holter/VC-0128_strips.csv` | Four strips of lead II of the recording, 10 seconds each at 250 Hz |
+| `reports/discharge_summaries.csv` | The report archive of Week 6: one discharge summary for each of 3,600 patients, from hospital A in Turkish and English and from hospital B in Turkish |
+| `reports/discharge_truth.csv` | The values of the registry for the patients of the summaries: the six chronic diagnoses, STEMI, age, sex, ejection fraction, eGFR and main diagnosis |
+| `reports/discharge_entities.csv` | The annotated mentions of diagnoses, drugs and procedures in the summaries, with their character positions and assertions |
+| `reports/angiography_reports.csv` | One coronary angiography report for each of the 2,311 patients of the archive with an angiography |
+| `reports/angiography_truth.csv` | The values of the registry for the angiographies: the largest stenosis of each territory, its category and significance, left main disease, the number of diseased vessels and the treatment |
+| `reports/angiography_entities.csv` | The annotated mentions of vessels, segments and stenoses in the angiography reports |
 
 ## The registry
 
@@ -109,6 +115,28 @@ The recording of patient VC-0128 starts at 08:00 and lasts 24 hours. Its times a
 | `VC-0128_strips.csv`: `time_s` | Time from the start of the strip | s |
 | `VC-0128_strips.csv`: `sinus_0830`, `af_1325`, `pac_1801`, `noise_0705` | Lead II at 08:30 (sinus rhythm), 13:25 (AF), 18:01 (premature atrial beats) and 07:05 (electrode noise) | mV |
 
+## The report archive of Week 6
+
+The archive has four sets. Hospital A wrote 3,000 discharge summaries in full sentences, in Turkish and, for the same patients, in English: 1,800 for training, 600 for validation and 600 for the test. Hospital B wrote the other 600 in Turkish in a short style with (+) and (-); they form the external test set and are never used for training. The coronary angiography reports belong to the same patients and keep their sets.
+
+| File and column | Meaning | Unit or values |
+|---|---|---|
+| `discharge_summaries.csv`, `angiography_reports.csv`: `patient_id` | Patient number | VC-0001 to VC-3600 |
+| `split` | Set of the patient | training, validation, test, external |
+| `hospital` | Hospital that wrote the report | A, B |
+| `text_tr`, `text_en` | The report in Turkish and in English; `text_en` is empty for hospital B | text |
+| `discharge_truth.csv`: `HF`, `AF`, `CAD`, `HT`, `DM`, `CKD` | Heart failure, atrial fibrillation, coronary artery disease, hypertension, diabetes mellitus and chronic kidney disease in the registry | 1 yes, 0 no |
+| `STEMI`, `stemi_territory` | ST-elevation myocardial infarction and its territory | 1 or 0; none, anterior, inferior, lateral |
+| `age`, `sex`, `lvef`, `egfr`, `main_diagnosis` | Values of the registry, as in `registry.csv` | years; M, F; percent; mL/min/1.73 m²; diagnosis |
+| `angiography_truth.csv`: `max_LM`, `max_LAD`, `max_LCX`, `max_RCA` | Largest stenosis of the territory | percent |
+| `cat_LM` ... `cat_RCA` | Category of the largest stenosis | 0 below 50, 1 for 50-69, 2 for 70-89, 3 for 90-99, 4 for an occlusion |
+| `sig_LM` ... `sig_RCA` | Significant stenosis: 50 percent or more in LM, 70 percent or more elsewhere | 1 yes, 0 no |
+| `left_main`, `n_vessels`, `treatment` | Left main disease; number of diseased vessels (LAD, LCX and RCA with 70 percent or more); treatment | 1 or 0; 0 to 3; PCI, CABG, medical |
+| `*_entities.csv`: `patient_id`, `language` | Patient number and language of the text | tr, en |
+| `start`, `end` | Position of the first character and the position after the last character of the mention in the text | characters |
+| `label`, `code` | Type of the mention and its code | DIAG, DRUG, PROC, VESSEL, SEGMENT, STENOSIS; for a stenosis its value in percent |
+| `assertion`, `text` | Assertion of a diagnosis and the text of the mention | present, negated, possible, family; text |
+
 ## How the values were generated
 
 The course set the rules below, so that a model can be compared with the known truth. The exact code is in [`vclinic/cohort.py`](../../vclinic/cohort.py) and [`vclinic/followup.py`](../../vclinic/followup.py).
@@ -152,6 +180,8 @@ The exponent of the last factor is limited to the range from −3 to 4. The base
 **The inpatients of Week 5.** The age, the sex and the main diagnosis of the four patients are those of the registry. The course set the loop diuretic, the potassium, the number of QT-prolonging drugs and sepsis, so that the four patients cover different levels of the risk score. The ECGs come from `patient_ecg`, like the ECGs of Week 1.
 
 **The Holter recording of Week 5.** In sinus rhythm the heart rate follows the time of day, from about 55 beats per minute at 04:00 to about 73 at 16:00, and the hour of walking from 09:30 to 10:30 adds 30 beats per minute. Premature atrial beats come at a rate of 6 per hour, and of 150 per hour between 18:00 and 19:00; each is followed by a pause. Three episodes of AF were set: 165 minutes from 13:20 with a mean heart rate of 118 per minute, 12 minutes from 21:40 with 126 per minute and 45 minutes from 02:10 with 104 per minute. In AF the RR intervals were drawn from a gamma distribution with the coefficients of variation 0.15, 0.24 and 0.20. In the two periods of electrode noise, from 23:30 to 23:36 and from 07:00 to 07:24, the recorder misses 10 percent of the beats and adds a false beat before 8 percent of them. The episodes of AF cover 15.4 percent of the recording.
+
+**The report archive of Week 6.** Every patient of `make_cohort(3600, seed=2026)` received a discharge summary written from the values of the registry: the complaint, the history, the examination, the ECG, the echocardiogram, the laboratory values, the course in hospital and the drugs at discharge. The summaries carry no list of diagnoses: The six chronic diagnoses appear in the narrative as terms, abbreviations, misspellings, negations, family history, drugs and laboratory values, and some appear only as drugs or laboratory values. The two languages of hospital A share every random choice, so that the two texts say the same. Every patient with coronary artery disease and a quarter of the other patients received a coronary angiography; its report names the arteries one by one and gives the degrees of stenosis as numbers, ranges or words. Every mention was annotated with its character positions while the text was written. The truth of the diagnoses and of the stenoses comes from the registry, not from the text.
 
 ## License
 

@@ -1,698 +1,328 @@
-# Prompt kütüphanesi, 6. hafta
+# 6. haftanın promptları
 
 **Python ile Yapay Zekâ Eğitimi: Kardiyologlar için Uygulamalı Eğitim Programı**<br>
 Türk Kardiyoloji Derneği · İlk sürüm: Kasım 2026
 
 [6. hafta](README.md) · [English](../../en/week-06/PROMPTS.md)
 
-Bu kütüphanede, 6. haftanın uygulama duraklarındaki bütün prompt (istem) metinleri, yani Jupyter Notebook'un *Prompt ile uygulama* bölümlerindeki promptlar yer almaktadır. Her prompt, eğitimin prompt kartına göre yazılmıştır. Promptlar olduğu gibi bir yapay zekâ (YZ) asistanına kopyalanabilir; GitHub'da her kutunun köşesinde bir kopyalama düğmesi bulunmaktadır. Asistanın yazdığı kod, Jupyter Notebook'ta aynı numaralı promptun altındaki boş hücreye yapıştırılıp orada çalıştırılır.
+Bu dosyada 6. haftanın bütün prompt (istem) metinleri bir arada verilmektedir. Bu metinler, Python Notebook'taki durakların *Prompt ile uygulama* bölümlerinde yer alan promptlar, haftanın projesinin promptu ve düzeltme promptudur. Her prompt, verinin indirilmesinden sonuca kadar uygulamanın tamamını bir YZ aracına yazdırmaktadır. GitHub'da her promptun sağ üst köşesinde bir kopyalama düğmesi bulunmaktadır.
 
-Eğitimin hiçbir promptunda hasta verisi bulunmamaktadır ve promptlara hasta verisi eklenmemelidir. Gerçek hasta verileri hiçbir koşulda bir prompta, bulut tabanlı bir Jupyter Notebook'a ya da bir YZ sohbetine konmamalıdır.
+Promptlarda hasta verisi bulunmamaktadır ve promptlara hasta verisi eklenmemelidir. Gerçek hasta verileri yalnızca kurumun bilgisayarında işlenmelidir; bu veriler hiçbir zaman bir prompta, Google Colab'a ya da bir YZ aracına konmamalıdır.
 
-1. [Bir promptun kullanımı](#bir-promptun-kullanımı)
-2. [Durak 1: Epikrizlerden altı tanı: Kurallar ve bir model](#durak-1-epikrizlerden-altı-tanı-kurallar-ve-bir-model)
-3. [Durak 2: Mini proje: NER pipeline ile STEMI, AF ve kalp yetersizliği](#durak-2-mini-proje-ner-pipeline-ile-stemi-af-ve-kalp-yetersizliği)
-4. [Durak 3: Anjiyografi raporları: Darlık derecesi ve damar](#durak-3-anjiyografi-raporları-darlık-derecesi-ve-damar)
-5. [Kodu onarmak, açıklatmak ve denetlemek için promptlar](#kodu-onarmak-açıklatmak-ve-denetlemek-için-promptlar)
-6. [Haftalık projenin promptları](#haftalık-projenin-promptları)
+1. [Bir promptun kullanımı](#bir-promptun-kullan%C4%B1m%C4%B1)
+2. [Durak 1: Epikrizlerin kelimeleri ve altı tanı için bir kural](#durak-1-epikrizlerin-kelimeleri-ve-alt%C4%B1-tan%C4%B1-i%C3%A7in-bir-kural)
+3. [Durak 2: TF-IDF, lojistik regresyon ve kelime vektörleri](#durak-2-tf-idf-lojistik-regresyon-ve-kelime-vekt%C3%B6rleri)
+4. [Durak 3: Hugging Face Hub'dan BERT ve BioBERT](#durak-3-hugging-face-hubdan-bert-ve-biobert)
+5. [Durak 4: Türkçe bir dil modeli: Token'lar ve maskeli dil modeli](#durak-4-t%C3%BCrk%C3%A7e-bir-dil-modeli-tokenlar-ve-maskeli-dil-modeli)
+6. [Durak 5: Varlıklar için ince ayar: Tanı, ilaç ve işlem](#durak-5-varl%C4%B1klar-i%C3%A7in-ince-ayar-tan%C4%B1-ila%C3%A7-ve-i%C5%9Flem)
+7. [Durak 6: Mini proje: NER işlem hattıyla STEMI, AF ve kalp yetersizliği](#durak-6-mini-proje-ner-i%C5%9Flem-hatt%C4%B1yla-stemi-af-ve-kalp-yetersizli%C4%9Fi)
+8. [Durak 7: Anjiyografi raporlarının özeti: Damar, darlık ve sonuç](#durak-7-anjiyografi-raporlar%C4%B1n%C4%B1n-%C3%B6zeti-damar-darl%C4%B1k-ve-sonu%C3%A7)
+9. [Durak 8: Bir eğitim çalışması için arşivin taranması](#durak-8-bir-e%C4%9Fitim-%C3%A7al%C4%B1%C5%9Fmas%C4%B1-i%C3%A7in-ar%C5%9Fivin-taranmas%C4%B1)
+10. [Haftanın projesi: Anjiyografi raporlarında darlık ve damar](#haftan%C4%B1n-projesi-anjiyografi-raporlar%C4%B1nda-darl%C4%B1k-ve-damar)
+11. [Düzeltme promptu](#d%C3%BCzeltme-promptu)
 
 ## Bir promptun kullanımı
 
 | Adım | Ne yapılır? |
 |---|---|
-| 1. Okuyunuz | Jupyter Notebook'ta promptun amacını okuyunuz. |
-| 2. Veriyi hazırlayınız | Bölümün başlangıç hücresini bir kez, ardından promptun altındaki veri hücresini çalıştırınız. Veri hücresi, promptun tarif ettiği "veri" tablosunu hazırlayıp göstermektedir. |
-| 3. Kopyalayınız ve gönderiniz | Promptu kopyalayınız ve bir YZ asistanına gönderiniz: Google Colab'daki Gemini ya da başka bir tarayıcı sekmesindeki ChatGPT, Claude, Copilot veya Gemini. |
-| 4. Çalıştırınız | Asistanın verdiği kodu veri hücresinin altındaki hücreye yapıştırınız ve çalıştırınız. |
-| 5. Denetleyiniz | Kontrol hücresini çalıştırınız. Hücre sonucu *doğru* ya da *henüz değil* biçiminde bildirmekte ve "cevap" sonucunun değerini göstermektedir. |
-| 6. Onarınız | Kontrol hücresi *henüz değil* sonucunu verirse onarım promptunu kodla birlikte gönderiniz. Sonuç yine yanlışsa, doğru sonucu veren *Hazır kod* hücresini çalıştırınız. |
-| 7. Açıklatınız ve kaydediniz | Asistandan kodu sade bir dille açıklamasını isteyiniz; kullandığınız aracı, promptu ve neyin denetlendiğini YZ kullanım günlüğüne yazınız. |
+| 1. Kopyalayınız | Promptu kopyalayınız ve Google Colab'daki Gemini'ye ya da tarayıcının başka bir sekmesinde açacağınız ChatGPT, Claude, Copilot veya Gemini gibi bir YZ aracına gönderiniz. |
+| 2. Yapıştırınız ve çalıştırınız | YZ aracının verdiği kodu Python Notebook'ta promptun altındaki boş hücreye yapıştırınız ve çalıştırınız. Kod, verisini kendisi indirmektedir. |
+| 3. Denetleyiniz | Kontrol hücresini çalıştırınız. Hücre, sonucun doğru olup olmadığını yazmaktadır. |
+| 4. Düzeltiniz | Kod hata verirse ya da kontrol hücresi *henüz değil* yazarsa düzeltme promptunu gönderiniz. Sonuç yine doğru değilse *Hazır kod* hücresini açıp çalıştırınız. |
+| 5. Açıklatınız ve kaydediniz | YZ aracından kodu sade bir dille açıklamasını isteyiniz; kullandığınız aracı, promptu ve neyi denetlediğinizi YZ kullanım günlüğünüze yazınız. |
 
-## Durak 1: Epikrizlerden altı tanı: Kurallar ve bir model
+## Durak 1: Epikrizlerin kelimeleri ve altı tanı için bir kural
 
-*[Ders sayfası, uygulama durağı 1](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-06/ders.html#stop-1) · Jupyter Notebook: «Durak 1 · Prompt ile uygulama», [Colab'da açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-06/NB06_klinik_metin_madenciligi.ipynb#scrollTo=stop-1-prompt)*
+[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-06/NB06_klinik_metin_madenciligi.ipynb#scrollTo=stop-1-prompt) · [Ders sayfasında Konu 1](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-06/ders.html#topic-1)
 
-Altı kronik tanı sanal kliniğin epikrizlerinden okunur: Önce tanıların kelimeleri aranır, sonra her geçişin durumu belirlenir, ardından ilaçlar ve iki laboratuvar değeri eklenir; son olarak eğitim epikrizlerinden öğrenen bir model kurulur. Her yöntem A hastanesinin test kümesinde, model ayrıca B hastanesinin epikrizlerinde değerlendirilir.
-
-### Prompt 1.1: Bir anahtar kelime kuralı
-
-**Amaç.** Bu promptla epikrizlerde altı tanının kelimeleri aranır ve bir kelime aramasının nerede yanıldığı görülür.
+### Prompt 1.1: Altı tanı için bir kural: Durum, ilaçlar ve laboratuvar değerleri
 
 ```text
-Rol: Kod yazmayan bir kardiyoloğa yardım ediyorsun. Yazacağın kodu Jupyter Notebook'uma yapıştırıp
-çalıştıracağım.
-Bağlam: Bir tanının kelimelerini arayan basit bir aramanın epikrizlerde altı kronik tanıyı ne kadar
-iyi bulduğunu öğrenmek istiyorum.
-Veri: Jupyter Notebook'ta "veri" adında bir tablo var; sentetik bir kayıt sistemi olan sanal
-kliniğin A hastanesine ait test kümesindeki 600 epikrizi tutar. Her satır bir hastadır: "epikriz"
-sütunu Türkçe epikrizi tutar; "KY", "AF", "KAH", "HT", "DM" ve "KBH" adlı altı sütun 0 ya da 1
-değerini alır; kayıt sisteminde sırasıyla kalp yetersizliği, atriyal fibrilasyon, koroner arter
-hastalığı, hipertansiyon, diyabetes mellitus ve kronik böbrek hastalığı kayıtlıysa değer 1, değilse
-0 olur.
-Görev: Her metni Türkçe kurallarına göre küçük harfe çevir: Önce I'yı ı, İ'yi i yap, ardından öteki
-harfleri küçült. Her tanının şu kelimelerini tam kelime olarak ara; böylece hiçbir kelime daha uzun
-bir kelimenin içinde bulunmaz: Kalp yetersizliği için "kalp yetersizliği", "kalp yetmezliği",
-"konjestif kalp yetmezliği", "ky" ve "kky"; atriyal fibrilasyon için "atriyal fibrilasyon", "af" ve
-"afib"; koroner arter hastalığı için "koroner arter hastalığı", "kah", "iskemik kalp hastalığı",
-"miyokard enfarktüsü" ve "akut koroner sendrom"; hipertansiyon için "hipertansiyon" ve "ht";
-diyabetes mellitus için "diyabet", "diyabetes mellitus" ve "dm"; kronik böbrek hastalığı için
-"kronik böbrek hastalığı", "kronik böbrek yetmezliği", "kbh" ve "kby". Kelimelerinden en az biri
-epikrizin herhangi bir yerinde bulunan tanı var kabul edilir. Altı kararı kayıt sistemindeki altı
-sütunla karşılaştır; her tanı için duyarlılığı, pozitif öngörü değerini ve F1 değerini (doğru
-pozitiflerin iki katı, doğru pozitiflerin iki katı ile yanlış pozitiflerin ve yanlış negatiflerin
-toplamına bölünür) ve altı F1 değerinin ortalamasını, yani makro F1 değerini hesapla.
-Kısıtlar: Yalnızca bu tabloyu kullan. Kod dosya okumamalı, internetten bir şey indirmemeli ve
-program kurmamalıdır.
-Çıktı: Her tanı için bir satır ve üç değer içeren bir tablo ile makro F1 değerini yazdır. Atriyal
-fibrilasyonun pozitif öngörü değerini üç ondalık basamakla "cevap" adıyla sakla.
-Test: Her değer 0 ile 1 arasında olmalı ve VC-2444 numaralı hastanın epikrizi kalp yetersizliği,
-atriyal fibrilasyon ve koroner arter hastalığı için pozitif bulunmalı.
+Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
+1. Sanal kliniğin rapor arşivinin iki dosyasını,
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/reports/
+adresinden discharge_summaries.csv ve discharge_truth.csv adlarıyla indir; dosyalar varsa yeniden
+indirme. İki tabloyu patient_id sütunu üzerinden birleştir. Epikrizler text_tr sütunundadır; HF, AF,
+CAD, HT, DM ve CKD sütunları kayıt sistemindeki altı tanıyı 1 ya da 0 olarak, split sütunu ise
+kümeyi (training, validation, test, external) vermektedir.
+2. Metinleri Türkçe kurallarla küçük harfe çeviren bir fonksiyon yaz: Önce I harfini ı ile, İ
+harfini i ile değiştir, sonra lower() çağır.
+3. Altı tanının kelimelerini tam kelime olarak ara: HF için "kalp yetersizliği", "kalp yetmezliği",
+"konjestif kalp yetmezliği", "ky", "kky"; AF için "atriyal fibrilasyon", "af", "afib"; CAD için
+"koroner arter hastalığı", "kah", "iskemik kalp hastalığı", "miyokard enfarktüsü", "akut koroner
+sendrom"; HT için "hipertansiyon", "ht"; DM için "diyabet", "diyabetes mellitus", "dm"; CKD için
+"kronik böbrek hastalığı", "kronik böbrek yetmezliği", "kbh", "kby".
+4. Her geçişin durumuna karar ver. Geçişten sonraki kapsam ilk nokta, ilk noktalı virgül ya da başka
+bir tanının bir sonraki geçişiyle bitmektedir; kapsamda "yok", "izlenmedi", "saptanmadı",
+"tanımlamıyor", "dışlandı" ya da "(-)" varsa geçiş olumsuzdur, "şüphe", "olası" ya da "ön tanı"
+varsa olasıdır. Geçişin cümlesinde, geçişten önce "babası", "annesi", "kardeşi", "babada", "annede"
+ya da "soygeçmiş" varsa geçiş aile öyküsüdür. Geçişlerinden en az biri bu üç durumun hiçbirinde
+değilse tanıyı var say.
+5. Ek kanıtları kullan: Furosemid ya da sakubitril HF'yi; apiksaban, rivaroksaban, edoksaban ya da
+dabigatran AF'yi; klopidogrel, tikagrelor, pkg, kabg ya da stent CAD'yi; amlodipin ya da
+hidroklorotiyazid HT'yi; metformin, gliklazid, insülin ya da sitagliptin DM'yi göstermektedir.
+"egfr" kelimesinden sonraki ilk sayı 60'ın altındaysa CKD'yi, "hba1c" kelimesinden sonraki ilk sayı
+(virgüllü olabilir) 6,5 ya da üzerindeyse DM'yi var say.
+6. Kuralı test ve external kümelerine uygula. Her küme için her tanının duyarlılığını, pozitif
+öngörü değerini ve F1 değerini bir tablo olarak yazdır; altı F1 değerinin ortalamasını macro_f1_a
+(test, A hastanesi) ve macro_f1_b (external, B hastanesi) adlarıyla sakla.
 ```
 
-**Beklenen sonuç:** "cevap" = 0,19
+**Beklenen sonuç.** Altı tanının makro F1 değeri A hastanesinin test kümesinde (macro_f1_a) ve B hastanesinde (macro_f1_b) en az 0,95'tir; dersin kuralı 0,980 ve 0,985 değerlerine ulaşmaktadır.
 
-### Prompt 1.2: Her geçişin durumu
+## Durak 2: TF-IDF, lojistik regresyon ve kelime vektörleri
 
-**Amaç.** Bu promptla yok sayılan, olası ya da bir yakına ait geçişler dışarıda bırakılır.
+[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-06/NB06_klinik_metin_madenciligi.ipynb#scrollTo=stop-2-prompt) · [Ders sayfasında Konu 2](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-06/ders.html#topic-2)
+
+### Prompt 2.1: Epikrizlerden öğrenen bir model: TF-IDF ve lojistik regresyon
 
 ```text
-Rol: Kod yazmayan bir kardiyoloğa yardım ediyorsun. Yazacağın kodu Jupyter Notebook'uma yapıştırıp
-çalıştıracağım.
-Bağlam: Epikrizlerde altı tanının kelimelerini arayan bir aramanın, yok sayılan, yalnızca
-şüphelenilen ya da bir yakına ait geçişler dışarıda bırakıldığında ne kadar iyileştiğini öğrenmek
-istiyorum.
-Veri: Jupyter Notebook'ta "veri" adında bir tablo var; sentetik bir kayıt sistemi olan sanal
-kliniğin A hastanesine ait test kümesindeki 600 epikrizi tutar. Her satır bir hastadır: "epikriz"
-sütunu Türkçe epikrizi tutar; "KY", "AF", "KAH", "HT", "DM" ve "KBH" adlı altı sütun 0 ya da 1
-değerini alır; kayıt sisteminde sırasıyla kalp yetersizliği, atriyal fibrilasyon, koroner arter
-hastalığı, hipertansiyon, diyabetes mellitus ve kronik böbrek hastalığı kayıtlıysa değer 1, değilse
-0 olur.
-Görev: Her metni Türkçe kurallarına göre küçük harfe çevir: Önce I'yı ı, İ'yi i yap, ardından öteki
-harfleri küçült. Her tanının şu kelimelerini tam kelime olarak ara; böylece hiçbir kelime daha uzun
-bir kelimenin içinde bulunmaz: Kalp yetersizliği için "kalp yetersizliği", "kalp yetmezliği",
-"konjestif kalp yetmezliği", "ky" ve "kky"; atriyal fibrilasyon için "atriyal fibrilasyon", "af" ve
-"afib"; koroner arter hastalığı için "koroner arter hastalığı", "kah", "iskemik kalp hastalığı",
-"miyokard enfarktüsü" ve "akut koroner sendrom"; hipertansiyon için "hipertansiyon" ve "ht";
-diyabetes mellitus için "diyabet", "diyabetes mellitus" ve "dm"; kronik böbrek hastalığı için
-"kronik böbrek hastalığı", "kronik böbrek yetmezliği", "kbh" ve "kby". Bir geçişten sonra,
-cümlesinin sonuna ya da başka bir tanının bir sonraki geçişine kadar şu kelimelerden biri geliyorsa
-geçiş sayılmaz: "yok", "izlenmedi", "saptanmadı", "tanımlamıyor", "dışlandı" ya da "(-)" (olumsuz);
-"şüphe", "olası" ya da "ön tanı" (olası). Aynı cümlede geçişten önce şu kelimelerden biri duruyorsa
-da geçiş sayılmaz: "babası", "annesi", "kardeşi", "babada", "annede" ya da "soygeçmiş" (bir yakın).
-Geçişlerinden en az biri sayılan tanı var kabul edilir. Altı kararı kayıt sistemindeki altı sütunla
-karşılaştır; her tanı için duyarlılığı, pozitif öngörü değerini ve F1 değerini (doğru pozitiflerin
-iki katı, doğru pozitiflerin iki katı ile yanlış pozitiflerin ve yanlış negatiflerin toplamına
-bölünür) ve altı F1 değerinin ortalamasını, yani makro F1 değerini hesapla.
-Kısıtlar: Yalnızca bu tabloyu kullan. Kod dosya okumamalı, internetten bir şey indirmemeli ve
-program kurmamalıdır.
-Çıktı: Her tanı için bir satır ve üç değer içeren bir tablo yazdır; makro F1 değerini üç ondalık
-basamakla "cevap" adıyla sakla.
-Test: Atriyal fibrilasyonun pozitif öngörü değeri Prompt 1.1'dekinden yüksek olmalı ve VC-2444
-numaralı hastanın epikrizi yalnızca kalp yetersizliği için pozitif bulunmalı.
+Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
+1. Sanal kliniğin rapor arşivinin discharge_summaries.csv ve discharge_truth.csv dosyalarını
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/reports/
+adresinden indir (dosyalar varsa yeniden indirme) ve patient_id sütunu üzerinden birleştir.
+Epikrizler text_tr sütunundadır; HF, AF, CAD, HT, DM ve CKD sütunları altı tanıyı 1 ya da 0 olarak,
+split sütunu kümeyi (training, validation, test, external) vermektedir.
+2. scikit-learn'ün TfidfVectorizer sınıfını Türkçe küçük harf fonksiyonuyla (önce I → ı ve İ → i,
+sonra lower()), token_pattern=r"(?u)\b\w+\b", ngram_range=(1, 2), min_df=2 ve sublinear_tf=True ile
+training epikrizlerinde eğit; öteki kümeleri yalnızca dönüştür.
+3. Her tanı için bir LogisticRegression(C=10, max_iter=2000) eğit. Eşiği 0,05'ten 0,95'e kadar 0,05
+adımlı değerler arasından, validation kümesindeki F1 değerini en yüksek yapan değer olarak seç.
+4. Seçilen eşiklerle test (A hastanesi) ve external (B hastanesi) kümelerinde her tanının F1
+değerini yazdır; altı F1 değerinin ortalamasını macro_f1_a ve macro_f1_b adlarıyla sakla. Terim
+sayısını n_terms adıyla sakla.
+5. AF, HT ve CKD modellerinin ağırlığı en büyük sekiz terimini yatay çubuk grafikleriyle göster.
 ```
 
-**Beklenen sonuç:** "cevap" = 0,856
+**Beklenen sonuç.** Vektörleştirici 3.500 ile 4.200 arasında terim tutmaktadır (n_terms; dersin kodunda 3.887). Makro F1 değeri A hastanesinde en az 0,95'tir, B hastanesinde ise bundan en az 0,1 düşüktür (dersin kodunda 0,990 ve 0,708).
 
-### Prompt 1.3: İlaçlar ve laboratuvar değerleri
+## Durak 3: Hugging Face Hub'dan BERT ve BioBERT
 
-**Amaç.** Bu promptla hastalığın adı olmayan kanıtlar eklenir: İlaçlar, eGFR ve HbA1c.
+[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-06/NB06_klinik_metin_madenciligi.ipynb#scrollTo=stop-3-prompt) · [Ders sayfasında Konu 3](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-06/ders.html#topic-3)
+
+### Prompt 3.1: İki dil modelinin yapılandırması ve token'ları
 
 ```text
-Rol: Kod yazmayan bir kardiyoloğa yardım ediyorsun. Yazacağın kodu Jupyter Notebook'uma yapıştırıp
-çalıştıracağım.
-Bağlam: Epikrizlerde altı kronik tanıyı, epikriz bu tanıların adını anmadığında ama onlar için
-verilen bir ilacı ya da onları tanımlayan bir laboratuvar değerini andığında da bulmak istiyorum.
-Veri: Jupyter Notebook'ta "veri" adında bir tablo var; sentetik bir kayıt sistemi olan sanal
-kliniğin A hastanesine ait test kümesindeki 600 epikrizi tutar. Her satır bir hastadır: "epikriz"
-sütunu Türkçe epikrizi tutar; "KY", "AF", "KAH", "HT", "DM" ve "KBH" adlı altı sütun 0 ya da 1
-değerini alır; kayıt sisteminde sırasıyla kalp yetersizliği, atriyal fibrilasyon, koroner arter
-hastalığı, hipertansiyon, diyabetes mellitus ve kronik böbrek hastalığı kayıtlıysa değer 1, değilse
-0 olur.
-Görev: Her metni Türkçe kurallarına göre küçük harfe çevir: Önce I'yı ı, İ'yi i yap, ardından öteki
-harfleri küçült. Her tanının şu kelimelerini tam kelime olarak ara; böylece hiçbir kelime daha uzun
-bir kelimenin içinde bulunmaz: Kalp yetersizliği için "kalp yetersizliği", "kalp yetmezliği",
-"konjestif kalp yetmezliği", "ky" ve "kky"; atriyal fibrilasyon için "atriyal fibrilasyon", "af" ve
-"afib"; koroner arter hastalığı için "koroner arter hastalığı", "kah", "iskemik kalp hastalığı",
-"miyokard enfarktüsü" ve "akut koroner sendrom"; hipertansiyon için "hipertansiyon" ve "ht";
-diyabetes mellitus için "diyabet", "diyabetes mellitus" ve "dm"; kronik böbrek hastalığı için
-"kronik böbrek hastalığı", "kronik böbrek yetmezliği", "kbh" ve "kby". Bir geçişten sonra,
-cümlesinin sonuna ya da başka bir tanının bir sonraki geçişine kadar şu kelimelerden biri geliyorsa
-geçiş sayılmaz: "yok", "izlenmedi", "saptanmadı", "tanımlamıyor", "dışlandı" ya da "(-)" (olumsuz);
-"şüphe", "olası" ya da "ön tanı" (olası). Aynı cümlede geçişten önce şu kelimelerden biri duruyorsa
-da geçiş sayılmaz: "babası", "annesi", "kardeşi", "babada", "annede" ya da "soygeçmiş" (bir yakın).
-Geçişlerinden en az biri sayılan tanı var kabul edilir. Epikriz bir tanının ilaçlarından birini tam
-kelime ya da bir kelimenin başı olarak anıyorsa da tanı var kabul edilir: Kalp yetersizliği için
-"furosemid" ya da "sakubitril"; atriyal fibrilasyon için "apiksaban", "rivaroksaban", "edoksaban" ya
-da "dabigatran"; koroner arter hastalığı için "klopidogrel", "tikagrelor", "pkg", "kabg" ya da
-"stent"; hipertansiyon için "amlodipin" ya da "hidroklorotiyazid"; diyabetes mellitus için
-"metformin", "gliklazid", "insülin" ya da "sitagliptin". "egfr" ifadesinden sonraki ilk sayı 60'ın
-altındaysa kronik böbrek hastalığı, "hba1c" ifadesinden ve isteğe bağlı bir yüzde işaretinden
-sonraki ilk sayı 6,5 ya da üstündeyse diyabetes mellitus vardır; bu sayılarda ondalık ayırıcı
-virgüldür. Altı kararı kayıt sistemindeki altı sütunla karşılaştır; her tanı için duyarlılığı,
-pozitif öngörü değerini ve F1 değerini (doğru pozitiflerin iki katı, doğru pozitiflerin iki katı ile
-yanlış pozitiflerin ve yanlış negatiflerin toplamına bölünür) ve altı F1 değerinin ortalamasını,
-yani makro F1 değerini hesapla.
-Kısıtlar: Yalnızca bu tabloyu kullan. Kod dosya okumamalı, internetten bir şey indirmemeli ve
-program kurmamalıdır.
-Çıktı: Her tanı için bir satır ve üç değer içeren bir tablo yazdır; makro F1 değerini üç ondalık
-basamakla "cevap" adıyla sakla.
-Test: Kronik böbrek hastalığının duyarlılığı 1 olmalı ve VC-2444 numaralı hastanın epikrizi kalp
-yetersizliği, hipertansiyon ve kronik böbrek hastalığı için pozitif bulunmalı.
+Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
+1. Sanal kliniğin epikrizlerini
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/reports/discharge_summaries.csv
+adresinden indir (dosya varsa yeniden indirme) ve keep_default_na=False ile oku. Türkçe epikrizler
+text_tr, A hastanesinin İngilizce sürümleri text_en, kümeler split sütunundadır.
+2. Hugging Face Hub'dan transformers paketiyle iki modelin yapılandırmasını (AutoConfig),
+tokenizer'ını (AutoTokenizer) ve modelini (AutoModel) yükle: "dmis-lab/biobert-base-cased-v1.2"
+(tokenizer için do_lower_case=False) ve "ytu-ce-cosmos/turkish-tiny-bert-uncased".
+3. İki modelin katman sayısını, vektör boyunu, dikkat başı sayısını, ileri beslemeli katmanın
+genişliğini, sözlüğünün büyüklüğünü ve parametre sayısını bir tablo olarak yazdır. Parametre
+sayılarını n_params_bio ve n_params_tr adlarıyla sakla.
+4. split değeri test olan ilk 200 epikrizde, kelime başına düşen token sayısının ortalamasını
+hesapla; kelimeleri, Türkçe küçük harfe çevrilmiş (önce I → ı ve İ → i, sonra lower()) metindeki
+harf ve rakam dizileri olarak say. BioBERT için İngilizce ve Türkçe metinleri yazıldıkları gibi,
+Türkçe model için Türkçe metinleri Türkçe küçük harfe çevirerek kullan. Sonuçları pieces_bio_en,
+pieces_bio_tr ve pieces_tr_tr adlarıyla sakla.
+5. "Kalp yetmezliğinin nedeni koroner arter hastalığıdır." cümlesinin iki modelin tokenizer'ıyla
+bölünmüş hâlini yazdır.
 ```
 
-**Beklenen sonuç:** "cevap" = 0,98
+**Beklenen sonuç.** BioBERT'in 108.310.272, Türkçe modelin 4.575.104 parametresi bulunmaktadır (n_params_bio, n_params_tr). BioBERT Türkçe bir kelimeyi Türkçe modelden daha çok parçaya bölmektedir (pieces_bio_tr ve pieces_tr_tr; yaklaşık 3,4 ve 2,1).
 
-### Prompt 1.4: Epikrizlerden öğrenen bir model: TF-IDF ve lojistik regresyon
+## Durak 4: Türkçe bir dil modeli: Token'lar ve maskeli dil modeli
 
-**Amaç.** Bu promptla A hastanesinin epikrizleriyle bir model eğitilir ve A ile B hastanelerinde değerlendirilir.
+[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-06/NB06_klinik_metin_madenciligi.ipynb#scrollTo=stop-4-prompt) · [Ders sayfasında Konu 4](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-06/ders.html#topic-4)
+
+### Prompt 4.1: Türkçe modelin token'ları ve maskeli dil modeli
 
 ```text
-Rol: Kod yazmayan bir kardiyoloğa yardım ediyorsun. Yazacağın kodu Jupyter Notebook'uma yapıştırıp
-çalıştıracağım.
-Bağlam: Epikrizlerde altı kronik tanıyı örneklerden öğrenerek bulan bir model eğitmek ve bu modelin
-kendi hastanesinde ve başka bir üslupla yazan başka bir hastanede ne kadar iyi çalıştığını öğrenmek
-istiyorum.
-Veri: Jupyter Notebook'ta "veri" adında bir tablo var; sentetik bir kayıt sistemi olan sanal
-kliniğin 3.600 epikrizini tutar. Her satır bir hastadır: "küme" sütunu epikrizin kümesini verir
-("eğitim": 1.800 epikriz; "doğrulama": 600; "test": 600; bu üçü A hastanesindendir; "dış": B
-hastanesinden, (+) ve (-) işaretli kısa bir üslupla yazılmış 600 epikriz). "epikriz" sütunu Türkçe
-epikrizi tutar; "KY", "AF", "KAH", "HT", "DM" ve "KBH" adlı altı sütun 0 ya da 1 değerini alır;
-kayıt sisteminde sırasıyla kalp yetersizliği, atriyal fibrilasyon, koroner arter hastalığı,
-hipertansiyon, diyabetes mellitus ve kronik böbrek hastalığı kayıtlıysa değer 1, değilse 0 olur.
-Görev: Her metni Türkçe kurallarına göre küçük harfe çevir: Önce I'yı ı, İ'yi i yap, ardından öteki
-harfleri küçült. Her epikrizi, kelimelerinin ve yan yana duran kelime çiftlerinin TF-IDF
-ağırlıklarından oluşan bir vektöre dönüştür; kelime, harf ve rakamlardan oluşan kesintisiz bir
-dizidir ve yalnızca en az iki eğitim epikrizinde geçen terimler tutulur. Terimleri ve ağırlıklarını
-yalnızca eğitim epikrizlerinden öğren; bir terimin sıklığı olarak sayısının bir fazlasının
-logaritmasını kullan ve her vektörü 1 uzunluğuna ölçekle. Her tanı için eğitim epikrizlerinde ters
-düzenlileştirme gücü 10 olan bir lojistik regresyon eğit. Doğrulama epikrizlerinde her tanı için
-olasılık eşiğini, 0,05'ten 0,95'e 0,05'lik adımlarla, F1 değerinin en yüksek olduğu değer olarak
-seç. Bu eşiklerle her tanının F1 değerini ve makro F1 değerini test epikrizlerinde ve dış
-epikrizlerde hesapla.
-Kısıtlar: Yalnızca bu tabloyu kullan. Kod dosya okumamalı, internetten bir şey indirmemeli ve
-program kurmamalıdır.
-Çıktı: Her tanının test ve dış epikrizlerdeki F1 değerini gösteren bir tablo yazdır; dış
-epikrizlerdeki makro F1 değerini üç ondalık basamakla "cevap" adıyla sakla.
-Test: Terimler yalnızca eğitim epikrizlerinden, eşikler yalnızca doğrulama epikrizlerinden gelmeli;
-test epikrizlerindeki makro F1 değeri 0,9'un üstünde olmalı.
+Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
+1. Sanal kliniğin epikrizlerini
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/reports/discharge_summaries.csv
+adresinden indir (dosya varsa yeniden indirme) ve keep_default_na=False ile oku. Türkçe epikrizler
+text_tr, kümeler split sütunundadır; training ve test A hastanesine, external B hastanesine aittir.
+2. Hugging Face Hub'dan "ytu-ce-cosmos/turkish-tiny-bert-uncased" modelinin tokenizer'ını yükle.
+3. training ve external kümelerinin epikrizlerini üç biçimde tokenize et: Yazıldığı gibi, Python'un
+lower() metoduyla ve Türkçe küçük harfle (önce I → ı ve İ → i, sonra lower()). Her biçim ve küme
+için epikriz başına token sayısının ortalamasını ve bilinmeyen token'ların ([UNK]) yüzdesini, [CLS]
+ve [SEP] dışarıda bırakılarak bir tablo olarak yazdır. Yazıldığı gibi biçimdeki yüzdeleri unk_raw_a
+ve unk_raw_b, Türkçe küçük harfle olanları unk_tr_a ve unk_tr_b adlarıyla sakla.
+4. Aynı modeli transformers'ın pipeline("fill-mask", model=...) fonksiyonuyla yükle ve "hastanın kan
+[MASK] yüksekti.", "hasta [MASK] ağrısı yakınmasıyla başvurdu." ve "taburcu tedavisi: [MASK] 40 mg."
+cümleleri için en olası beş token'ı olasılıklarıyla yazdır.
 ```
 
-**Beklenen sonuç:** "cevap" = 0,708
+**Beklenen sonuç.** Türkçe küçük harfle iki hastanede de bilinmeyen token kalmamaktadır (unk_tr_a ve unk_tr_b sıfırdır). Metin yazıldığı gibi verildiğinde bilinmeyen token'ların oranı A hastanesinde en az yüzde 5'tir ve B hastanesinde daha yüksektir (unk_raw_a ve unk_raw_b; yaklaşık yüzde 12,6 ve 19,5).
 
-## Durak 2: Mini proje: NER pipeline ile STEMI, AF ve kalp yetersizliği
+## Durak 5: Varlıklar için ince ayar: Tanı, ilaç ve işlem
 
-*[Ders sayfası, uygulama durağı 2](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-06/ders.html#stop-2) · Jupyter Notebook: «Durak 2 · Prompt ile uygulama», [Colab'da açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-06/NB06_klinik_metin_madenciligi.ipynb#scrollTo=stop-2-prompt)*
+[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-06/NB06_klinik_metin_madenciligi.ipynb#scrollTo=stop-5-prompt) · [Ders sayfasında Konu 5](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-06/ders.html#topic-5)
 
-Bu durak oturumun mini projesidir. Burada epikrizleri Hugging Face Hub'dan alınan, önceden eğitilmiş Türkçe bir dil modeli okur. Modelin tokenizer'ı önce B hastanesinin büyük harflerinin bir modele ne yaptığını gösterir. Model ardından tanıları, ilaçları ve işlemleri bulmak için ince ayarla eğitilir; bulduğu varlıklar, 1. duraktaki durum kuralı ve ilaçlarla birlikte B hastanesinin epikrizlerindeki altı tanıyı verir. Son adım, epikrizlerdeki akut koroner sendromdan ve ST yükselmesinden okunan STEMI'yi ekler.
-
-### Prompt 2.1: Önceden eğitilmiş Türkçe bir modelin token'ları
-
-**Amaç.** Bu promptla önceden eğitilmiş Türkçe bir modelin B hastanesinin epikrizlerini nasıl token'lara böldüğü ve harflerin büyük ya da küçük olmasının neyi değiştirdiği görülür.
+### Prompt 5.1: Varlıklar için modele ince ayar
 
 ```text
-Rol: Kod yazmayan bir kardiyoloğa yardım ediyorsun. Yazacağın kodu Jupyter Notebook'uma yapıştırıp
-çalıştıracağım.
-Bağlam: Kısmen büyük harflerle yazılmış epikrizlerde önceden eğitilmiş Türkçe bir dil modeli
-kullanmak ve modelin bu epikrizlerin kelimelerini bilip bilmediğini öğrenmek istiyorum.
-Veri: Jupyter Notebook'ta "veri" adında bir tablo var; sentetik bir kayıt sistemi olan sanal
-kliniğin B hastanesine ait, büyük harfli kısaltmalar içeren kısa bir üslupla Türkçe yazılmış 600
-epikrizi tutar. Her satır bir hastadır ve "epikriz" sütunu epikrizi tutar.
-Görev: "ytu-ce-cosmos/turkish-tiny-bert-uncased" modelinin tokenizer'ını Hugging Face Hub'dan yükle.
-Her epikrizi üç kez token'lara böl: Yazıldığı gibi, programlama dilinin olağan küçük harf işleminden
-sonra ve Türkçe küçük harf işleminden sonra (önce I, ı; İ, i olur, ardından öteki harfler küçülür).
-Üçünün her biri için baştaki ve sondaki özel token'lar hariç token'ları say ve bunların yüzde
-kaçının bilinmeyen token olduğunu hesapla. İlk epikrizin token'larını da üç biçimde göster.
-Kısıtlar: Yalnızca bu tabloyu kullan. Kod dosya okumamalı, internetten bir şey indirmemeli ve
-program kurmamalıdır.
-Çıktı: Üç biçim için token sayısını ve bilinmeyen token'ların yüzdesini yazdır; yazıldığı gibi
-verilen metindeki yüzdeyi bir ondalık basamakla "cevap" adıyla sakla.
-Test: Türkçe küçük harf işleminden sonra hiç bilinmeyen token kalmamalı; ilk epikriz olağan küçük
-harf işleminden sonra Türkçe işlemden sonrakinden daha çok ya da aynı sayıda token vermeli.
+Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
+1.
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/reports/
+adresinden discharge_summaries.csv ve discharge_entities.csv dosyalarını indir (dosyalar varsa
+yeniden indirme). Epikrizler text_tr, kümeler split sütunundadır (training ve test A hastanesine,
+external B hastanesine aittir). Varlık dosyasında her varlık için patient_id, language, start, end
+ve label (DIAG, DRUG ya da PROC) bulunmaktadır; language değeri tr olan satırları kullan. start ilk
+karakterin, end son karakterden sonraki karakterin konumudur.
+2. Hugging Face Hub'dan "ytu-ce-cosmos/turkish-tiny-bert-uncased" modelinin tokenizer'ını ve
+AutoModelForTokenClassification ile yedi etiketli bir modelini yükle: O, B-DIAG, I-DIAG, B-DRUG,
+I-DRUG, B-PROC, I-PROC.
+3. Her epikrizi Türkçe küçük harfe çevir (önce I → ı ve İ → i, sonra lower(); bu işlem konumları
+korumaktadır) ve return_offsets_mapping=True ile en fazla 384 token'a böl. Bir token, ilk karakteri
+bir varlığın içindeyse o varlığın türünü almaktadır: Varlığın ilk karakteriyle başlıyorsa B-,
+başlamıyorsa I-. Özel token'lara -100 ver.
+4. Seed değerini 2026 yaparak modele training epikrizleriyle 4 epoch boyunca, karıştırılmış 16
+epikrizlik gruplar hâlinde, AdamW ve 0,0003 öğrenme hızıyla ince ayar yap.
+5. test ve external epikrizlerini etiketle, her varlığın token'larını bir karakter parçasına
+(başlangıç, bitiş, tür) birleştir ve varlıkların kesinliğini, duyarlılığını ve F1 değerini tam
+eşleşmeye göre hesapla: Tahmin edilen bir varlık, türü, başlangıcı ve bitişi açıklanmış bir varlıkla
+aynıysa doğrudur. İki kümenin F1 değerlerini türlere göre ve bütün varlıklar için yazdır; bütün
+varlıkların F1 değerlerini ner_f1_a ve ner_f1_b adlarıyla sakla.
 ```
 
-**Beklenen sonuç:** "cevap" = 19,5
+**Beklenen sonuç.** İnce ayar yapılmış modelin varlık F1 değeri A hastanesinin test kümesinde (ner_f1_a) en az 0,90'dır ve B hastanesindeki değer (ner_f1_b) bundan düşüktür.
 
-### Prompt 2.2: Varlıklar için modele ince ayar
+## Durak 6: Mini proje: NER işlem hattıyla STEMI, AF ve kalp yetersizliği
 
-**Amaç.** Bu promptla önceden eğitilmiş modele tanıları, ilaçları ve işlemleri etiketlemesi öğretilir. Eğitim birkaç dakika sürer.
+[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-06/NB06_klinik_metin_madenciligi.ipynb#scrollTo=stop-6-prompt) · [Ders sayfasında Konu 6](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-06/ders.html#topic-6)
+
+### Prompt 6.1: Varlıklardan STEMI, AF ve kalp yetersizliği
 
 ```text
-Rol: Kod yazmayan bir kardiyoloğa yardım ediyorsun. Yazacağın kodu Jupyter Notebook'uma yapıştırıp
-çalıştıracağım.
-Bağlam: Küçük ve önceden eğitilmiş Türkçe bir dil modelini epikrizlerdeki tanıları, ilaçları ve
-işlemleri bulacak biçimde uyarlamak ve modelin bunları görmediği epikrizlerde ne kadar doğru
-bulduğunu öğrenmek istiyorum.
-Veri: Jupyter Notebook'ta "veri" adında bir tablo var; sentetik bir kayıt sistemi olan sanal
-klinikten 3.000 epikriz tutar. Her satır bir hastadır: "küme" sütunu kümeyi verir ("eğitim": A
-hastanesinden 1.800 epikriz; "test": A hastanesinden 600; "dış": B hastanesinden 600). "epikriz"
-sütunu Türkçe epikrizi tutar; "varlıklar" sütunu epikrizdeki açıklanmış varlıkları, 0'dan başlayarak
-sayılan (ilk karakter, son karakter artı bir, tür) üçlüleri hâlinde listeler. Türler tanı için
-"DIAG", ilaç için "DRUG", işlem için "PROC" olarak yazılmıştır; "KY", "AF", "KAH", "HT", "DM" ve
-"KBH" adlı altı sütun 0 ya da 1 değerini alır; kayıt sisteminde sırasıyla kalp yetersizliği, atriyal
-fibrilasyon, koroner arter hastalığı, hipertansiyon, diyabetes mellitus ve kronik böbrek hastalığı
-kayıtlıysa değer 1, değilse 0 olur.
-Görev: "ytu-ce-cosmos/turkish-tiny-bert-uncased" modelini Hugging Face Hub'dan, her token'a yedi
-etiketten birini veren bir katmanla kullan: Varlığın dışında ya da bir tanının, bir ilacın veya bir
-işlemin başlangıcı ya da içi. Her epikrizi Türkçe küçük harfe çevir (önce I, ı; İ, i olur); bu işlem
-karakterlerin konumlarını korur. Epikrizi en fazla 384 token'a böl. Bir token, ilk karakterinin
-içinde bulunduğu varlığın etiketini alır: Varlığı başlatıyorsa başlangıç etiketini, başlatmıyorsa iç
-etiketini. Modele eğitim epikrizleriyle 4 epoch boyunca, karıştırılmış 16 epikrizlik gruplar
-hâlinde, AdamW optimizasyon algoritması ve 0,0003 öğrenme hızıyla ince ayar yap. Ardından test ve
-dış epikrizleri etiketle, her varlığın token'larını yeniden bir karakter parçasına birleştir ve
-varlıkların kesinliğini, duyarlılığını ve F1 değerini hesapla; tahmin edilen bir varlık ancak türü,
-ilk karakteri ve son karakteri açıklanmış bir varlıkla eşleştiğinde sayılır. Sonucun
-tekrarlanabilmesi için seed değerini 2026 olarak sabitle.
-Kısıtlar: Yalnızca bu tabloyu kullan. Kod dosya okumamalı, internetten bir şey indirmemeli ve
-program kurmamalıdır.
-Çıktı: Her epoch'un kaybını ve test ile dış epikrizlerde bütün varlıklar ve her tür için kesinliği,
-duyarlılığı ve F1 değerini gösteren bir tablo yazdır; test epikrizlerinde bütün varlıkların F1
-değerini üç ondalık basamakla "cevap" adıyla sakla.
-Test: Kayıp ilk epoch'tan son epoch'a düşmeli ve F1 değeri 0 ile 1 arasında olmalı.
+Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
+1. Prompt 5.1'deki modeli 1-4. adımlardaki gibi kur ve eğit; modelle test ve external kümelerinin
+epikrizlerindeki varlıkları (başlangıç, bitiş, tür) bul. Ayrıca
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/reports/discharge_truth.csv
+dosyasını indir ve patient_id üzerinden epikrizlerle birleştir; STEMI, AF ve HF sütunları kayıt
+sistemindeki tanıları 1 ya da 0 olarak vermektedir.
+2. Her DIAG varlığını Prompt 1.1'deki kelime listelerine göre bir tanıya bağla: Varlığın metni bir
+listenin kelimesini tam kelime olarak içeriyorsa o tanıyı, içermiyorsa difflib.SequenceMatcher ile
+en benzer kelimenin tanısını ver (benzerlik en az 0,8 olmalıdır; değilse varlığı atla). Her varlığın
+durumunu Prompt 1.1'deki kapsam kuralıyla belirle.
+3. AF'yi, durumu var olan bir AF varlığı ya da apiksaban, rivaroksaban, edoksaban veya dabigatran
+içeren bir DRUG varlığı varsa; HF'yi, durumu var olan bir HF varlığı ya da furosemid veya sakubitril
+içeren bir DRUG varlığı varsa var say. STEMI'yi, metni "akut koroner sendrom" ya da "aks" olan ve
+durumu var olan bir varlık bulunuyorsa ve Türkçe küçük harfle epikriz "st yükselmesi" ifadesini
+içeriyorsa var say.
+4. Her küme ve üç tanı için tanılı hasta sayısını, duyarlılığı, pozitif öngörü değerini ve F1
+değerini bir tablo olarak yazdır ve tabloyu mini_table adıyla sakla. STEMI'nin test ve external
+kümelerindeki F1 değerlerini f1_stemi_a ve f1_stemi_b, AF'nin external kümesindeki F1 değerini
+f1_af_b adıyla sakla.
 ```
 
-**Beklenen sonuç:** "cevap" = 0,981
+**Beklenen sonuç.** STEMI'nin F1 değeri A hastanesinde (f1_stemi_a) ve AF'nin F1 değeri B hastanesinde (f1_af_b) en az 0,90'dır; B hastanesinde STEMI'nin F1 değeri (f1_stemi_b) 0,5'in altındadır.
 
-### Prompt 2.3: Varlıklardan B hastanesindeki altı tanıya
+## Durak 7: Anjiyografi raporlarının özeti: Damar, darlık ve sonuç
 
-**Amaç.** Bu promptla modelin varlıkları, 1. duraktaki durum kuralı ve ilaçlarla B hastanesinin her epikrizi için altı tanıya dönüştürülür.
+[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-06/NB06_klinik_metin_madenciligi.ipynb#scrollTo=stop-7-prompt) · [Ders sayfasında Konu 7](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-06/ders.html#topic-7)
+
+### Prompt 7.1: Anjiyografi raporlarından bölge tablosu ve sonuç
 
 ```text
-Rol: Kod yazmayan bir kardiyoloğa yardım ediyorsun. Yazacağın kodu Jupyter Notebook'uma yapıştırıp
-çalıştıracağım.
-Bağlam: Bir dil modelinin başka bir hastanenin epikrizlerinde bulduğu tanıları ve ilaçları her
-hastanın altı kronik tanısına dönüştürmek ve bunun ne kadar iyi çalıştığını öğrenmek istiyorum.
-Veri: Jupyter Notebook'ta "veri" adında bir tablo var; sentetik bir kayıt sistemi olan sanal
-kliniğin B hastanesine ait, kısa bir üslupla Türkçe yazılmış 600 epikrizi tutar. Her satır bir
-hastadır: "epikriz" sütunu epikrizi tutar; "varlıklar" sütunu epikrizdeki açıklanmış varlıkları,
-"model varlıkları" sütunu ise A hastanesinin eğitim epikrizleriyle ince ayar yapılmış küçük Türkçe
-dil modelinin epikrizde bulduğu varlıkları listeler. İki sütunda da varlıklar, 0'dan başlayarak
-sayılan (ilk karakter, son karakter artı bir, tür) üçlüleri hâlinde yazılmıştır; türler tanı için
-"DIAG", ilaç için "DRUG" ve işlem için "PROC" olarak gösterilir. "KY", "AF", "KAH", "HT", "DM" ve
-"KBH" adlı altı sütun 0 ya da 1 değerini alır; kayıt sisteminde sırasıyla kalp yetersizliği, atriyal
-fibrilasyon, koroner arter hastalığı, hipertansiyon, diyabetes mellitus ve kronik böbrek hastalığı
-kayıtlıysa değer 1, değilse 0 olur.
-Görev: "model varlıkları" sütununu kullan. Her tanı varlığını, 1. duraktaki gibi kelimelerine göre
-altı tanıdan birine ver ve durumunu 1. duraktaki kuralla belirle; varlıklarından biri var durumunda
-olan tanı var kabul edilir. 1. duraktaki gibi ilaç varlıklarının ve eGFR ile HbA1c değerlerinin
-gösterdiği tanıları ekle. Altı kararı kayıt sistemindeki altı sütunla karşılaştır; her tanı için
-duyarlılığı, pozitif öngörü değerini ve F1 değerini (doğru pozitiflerin iki katı, doğru pozitiflerin
-iki katı ile yanlış pozitiflerin ve yanlış negatiflerin toplamına bölünür) ve altı F1 değerinin
-ortalamasını, yani makro F1 değerini hesapla.
-Kısıtlar: Yalnızca bu tabloyu kullan. Kod dosya okumamalı, internetten bir şey indirmemeli ve
-program kurmamalıdır.
-Çıktı: Her tanı için bir satır ve üç değer içeren bir tablo yazdır; makro F1 değerini üç ondalık
-basamakla "cevap" adıyla sakla.
-Test: Her değer 0 ile 1 arasında olmalı; hiç varlığı olmayan bir epikriz, laboratuvar değerlerinden
-gelebilen kronik böbrek hastalığı ve diyabet dışında her tanı için negatif olmalı.
+Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
+1.
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/reports/
+adresinden angiography_reports.csv ve angiography_truth.csv dosyalarını indir (dosyalar varsa
+yeniden indirme), keep_default_na=False ile oku ve patient_id üzerinden birleştir. Raporlar text_tr,
+kümeler split sütunundadır; max_LM, max_LAD, max_LCX ve max_RCA her bölgenin en büyük darlığını
+yüzde olarak, n_vessels hastalıklı damar sayısını vermektedir.
+2. Bir raporu, ardından bir boşluk ve büyük harf ya da rakam gelen noktalardan cümlelere böl ve her
+cümleyi Türkçe küçük harfe çevir (önce I → ı ve İ → i, sonra lower()). "endikasyon", "öykü", "sol
+ventrikülografi", "sv:", "girişim" ya da "işlem" ile başlayan cümleleri atla.
+3. Her cümlede arterleri ara: LM için "sol ana koroner" ya da "lmca"; LAD bölgesi için "sol ön
+inen", "lad", diyagonal dallar (d1, d2, "birinci diyagonal", "ikinci diyagonal"); LCX bölgesi için
+"sirkumfleks", "cx", "lcx", obtus marjinal dallar (om1, om2); RCA bölgesi için "sağ koroner", "rca",
+"arka inen", "posterior desendan", "pda". Kısaltmaları tam kelime olarak ara. Arter adı geçmeyen bir
+cümle, önceki cümlede ilk geçen artere aittir.
+4. Her cümledeki darlık derecelerini oku: "%80" ya da "yüzde 80" gibi sayılar (bir aralık, örneğin
+"%70-80", üst ucuyla sayılır) ve kelimeler: "total oklüzyon", "tam tıkanıklık" ve "to" 100,
+"subtotal" 99, "kritik" 95, "ileri derecede" 80, "orta derecede" 60, "hafif", "plak" ve "plaklı" 30.
+Her bölge için en büyük darlığı sakla.
+5. test kümesindeki her rapor için kategorileri (50'nin altı 0, 50-69 için 1, 70-89 için 2, 90-99
+için 3, 100 için 4) kayıt sisteminin kategorileriyle bölge bölge karşılaştır ve uyum oranlarını
+yazdır. Hastalıklı damar sayısını (LAD, LCX ve RCA'dan yüzde 70 ya da daha fazla darlığı olanlar)
+n_vessels ile karşılaştır ve doğru oranını nv_acc_a adıyla sakla.
+6. VC-2464 numaralı hasta için "2 damar hastalığı: LAD %95, RCA %75." biçiminde bir sonuç cümlesi
+kur ve conclusion_case adıyla sakla: Hastalıklı damar sayısı, ardından LM için yüzde 50, öteki
+bölgeler için yüzde 70 ya da daha fazla olan her darlık; yüzde 100'lük bir darlık "LCX tıkalı"
+biçiminde yazılmalıdır. LM'de yüzde 50 ya da daha fazla darlık varsa cümle "Sol ana koroner
+hastalığı" ile başlamalıdır.
 ```
 
-**Beklenen sonuç:** "cevap" = 0,754
+**Beklenen sonuç.** Hastalıklı damar sayısı A hastanesinin test raporlarının en az yüzde 90'ında doğrudur (nv_acc_a; dersin kodunda yüzde 95,9) ve VC-2464 numaralı hastanın sonucu (conclusion_case) LAD ve RCA'yı içermektedir.
 
-### Prompt 2.4: Seyirden ve EKG'den STEMI
+## Durak 8: Bir eğitim çalışması için arşivin taranması
 
-**Amaç.** Bu promptla epikrizlerin akut koroner sendrom ve ST segmenti hakkında yazdıklarından STEMI geçiren hastalar bulunur ve sonuç iki hastanede değerlendirilir.
+[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-06/NB06_klinik_metin_madenciligi.ipynb#scrollTo=stop-8-prompt) · [Ders sayfasında Konu 8](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-06/ders.html#topic-8)
+
+### Prompt 8.1: Bir eğitim çalışmasının beş ölçütü
 
 ```text
-Rol: Kod yazmayan bir kardiyoloğa yardım ediyorsun. Yazacağın kodu Jupyter Notebook'uma yapıştırıp
-çalıştıracağım.
-Bağlam: İki hastanenin epikrizlerinde ST yükselmeli miyokard enfarktüsü geçiren hastaları bulmak ve
-basit bir kuralın onları ne kadar güvenilir biçimde bulduğunu öğrenmek istiyorum.
-Veri: Jupyter Notebook'ta "veri" adında bir tablo var; A hastanesinin test kümesine ait, tam
-cümlelerle yazılmış 600 epikrizi ve B hastanesine ait, kısa bir üslupla yazılmış 600 epikrizi, yani
-Türkçe yazılmış toplam 1.200 epikrizi tutar. Her satır bir hastadır: "küme" sütunu kümeyi ("test" ya
-da "dış"), "epikriz" sütunu epikrizi verir; "STEMI" sütunu sanal kliniğin kayıt sistemi ST
-yükselmeli miyokard enfarktüsü kaydettiyse 1, kaydetmediyse 0'dır.
-Görev: Her epikrizi Türkçe kurallarına göre küçük harfe çevir: Önce I'yı ı, İ'yi i yap, ardından
-öteki harfleri küçült. Bir epikriz akut koroner sendromdan, yani "akut koroner sendrom" ifadesinden
-ya da tam kelime olarak "aks" kısaltmasından söz ediyorsa ve aynı cümlede ardından "dışlandı",
-"yok", "izlenmedi" ya da "saptanmadı" kelimelerinden biri gelmiyorsa, ayrıca "st yükselmesi"
-ifadesini de içeriyorsa ona STEMI de. Sonucu "STEMI" sütunuyla karşılaştır ve her küme için STEMI
-geçiren hasta sayısını, bulunan hasta sayısını, duyarlılığı, pozitif öngörü değerini ve F1 değerini
-hesapla.
-Kısıtlar: Yalnızca bu tabloyu kullan. Kod dosya okumamalı, internetten bir şey indirmemeli ve
-program kurmamalıdır.
-Çıktı: Her küme için bir satır ve bu değerleri içeren bir tablo yazdır; "test" kümesinin F1 değerini
-üç ondalık basamakla "cevap" adıyla sakla.
-Test: Her değer 0 ile 1 arasında olmalı ve her kümedeki STEMI geçiren hasta sayısı o kümedeki
-"STEMI" sütununun toplamına eşit olmalı.
+Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
+1.
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/reports/
+adresinden discharge_summaries.csv ve discharge_truth.csv dosyalarını indir (dosyalar varsa yeniden
+indirme), keep_default_na=False ile oku ve patient_id üzerinden birleştir. Epikrizler text_tr,
+kümeler split sütunundadır; kayıt sistemine göre HF kalp yetersizliğini (1 ya da 0), lvef ejeksiyon
+fraksiyonunu, age yaşı, egfr eGFR değerini, main_diagnosis ana tanıyı (akut koroner sendrom için
+"ACS") vermektedir.
+2. Bir eğitim çalışmasının beş ölçütünü Türkçe küçük harfe çevrilmiş (önce I → ı ve İ → i, sonra
+lower()) her epikrizden oku. Kalp yetersizliği: Prompt 1.1'deki kurala göre HF var. Ejeksiyon
+fraksiyonu: "ejeksiyon fraksiyonu" ya da "ef" ifadesinden sonra gelen "%" ve sayı; sayı 40 ya da
+daha küçükse ölçüt karşılanır. Yaş: "yaşında" ya da tam kelime "y" ile biten ilk sayı; 18 ile 85
+arasındaysa (uçlar dahil) ölçüt karşılanır. eGFR: "egfr" kelimesinden sonraki ilk sayı 30'un
+altındaysa dışlama ölçütü karşılanır. Akut koroner sendrom: "akut koroner sendrom" ya da tam kelime
+"aks" geçişlerinden biri Prompt 1.1'deki durum kuralına göre var durumundaysa dışlama ölçütü
+karşılanır.
+3. Bir hasta, üç dahil etme ölçütünü karşılıyor ve iki dışlama ölçütünün hiçbirini karşılamıyorsa
+çalışmaya uygundur. Kayıt sistemine göre uygunluğu aynı ölçütlerle hesapla: HF 1, lvef en fazla 40,
+age 18-85, egfr 30 ya da üstü ve main_diagnosis ACS değil.
+4. test ve external kümeleri için her ölçütün kayıt sistemiyle uyum oranını ve uygunluk kararının
+duyarlılığını ve pozitif öngörü değerini yazdır. Duyarlılıkları se_a ve se_b, pozitif öngörü
+değerlerini ppv_a ve ppv_b adlarıyla sakla.
 ```
 
-**Beklenen sonuç:** "cevap" = 1,0
+**Beklenen sonuç.** Uygunluk kararının duyarlılığı ve pozitif öngörü değeri iki hastanede de en az 0,90'dır (se_a, se_b, ppv_a ve ppv_b); dersin kodunda dördü de 1,0'dır.
 
-## Durak 3: Anjiyografi raporları: Darlık derecesi ve damar
+## Haftanın projesi: Anjiyografi raporlarında darlık ve damar
 
-*[Ders sayfası, uygulama durağı 3](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-06/ders.html#stop-3) · Jupyter Notebook: «Durak 3 · Prompt ile uygulama», [Colab'da açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-06/NB06_klinik_metin_madenciligi.ipynb#scrollTo=stop-3-prompt)*
-
-Burada sanal kliniğin anjiyografi raporları bir kayıt sisteminin okuyacağı gibi okunur. Dersteki işlem hattı bir rapordaki arterleri, segmentleri ve darlık derecelerini bulur, her bölgenin en büyük darlığını tutar ve hastalıklı damarları sayar. İşlem hattı önce tek bir rapora, sonra A hastanesinin test raporlarına, son olarak da büyük harflerle yazılmış B hastanesi raporlarına uygulanır.
-
-### Prompt 3.1: Tek bir rapor, cümle cümle
-
-**Amaç.** Bu promptla tek bir anjiyografi raporu dersteki işlem hattının yaptığı gibi okunur.
+[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-06/NB06_klinik_metin_madenciligi.ipynb#scrollTo=project)
 
 ```text
-Rol: Kod yazmayan bir kardiyoloğa yardım ediyorsun. Yazacağın kodu Jupyter Notebook'uma yapıştırıp
-çalıştıracağım.
-Bağlam: Türkçe yazılmış bir koroner anjiyografi raporunu okuyan ve her koroner bölgenin en büyük
-darlığını ve hastalıklı damar sayısını veren bir program istiyorum.
-Veri: Jupyter Notebook'ta "veri" adında tek satırlık bir tablo var: "rapor" sütunu, sentetik bir
-kayıt sistemi olan sanal kliniğin VC-2914 numaralı hastasının Türkçe yazılmış koroner anjiyografi
-raporunu tutar.
-Görev: Raporu cümle cümle oku; bir cümle, ardından bir boşluk ve bir büyük harf ya da bir rakam
-gelen noktada biter. Her cümleyi Türkçe kurallarına göre küçük harfe çevir (önce I, ı; İ, i olur).
-"endikasyon", "öykü", "sol ventrikülografi", "sv:", "girişim" ya da "işlem" ile başlayan cümleleri
-atla. Öteki her cümlede, cümlenin andığı ilk arteri bul: Sol ana koroner için "sol ana koroner" ya
-da "lmca"; LAD için "sol ön inen" ya da "lad", dalları için "birinci diyagonal", "1. diyagonal" ya
-da "d1" ve "ikinci diyagonal", "2. diyagonal" ya da "d2"; sirkumfleks için "sirkumfleks", "cx" ya da
-"lcx", dalları için "birinci obtus", "1. obtus" ya da "om1" ve "ikinci obtus", "2. obtus" ya da
-"om2"; RCA için "sağ koroner" ya da "rca" ve "arka inen", "posterior desendan" ya da "pda". Kısa
-adlar yalnızca tam kelime olarak sayılır. Arter adı geçmeyen bir cümle, önceki cümlenin arterine
-aittir. Cümledeki her darlık derecesini oku: "%" ya da "yüzde " ifadesinden sonraki sayı ("%70-80"
-gibi bir aralık üst ucuyla, yani 80 olarak sayılır) ve "total oklüzyon", "tam tıkanıklık" ya da "to"
-(100), "subtotal" (99), "kritik" (95), "ileri derecede" (80), "orta derecede" (60) ile "hafif",
-"plak" ya da "plaklı" (30) kelimeleri. Her değeri arterinin bölgesine ver (dallar ana arterlerinin
-bölgesine aittir) ve her bölgenin en büyük değerini tut; değeri olmayan bölge 0 alır. Hastalıklı
-damar sayısı, değeri 70 ya da daha fazla olan LAD, CX ve RCA bölgelerini sayar. Her cümleyi ait
-olduğu arterle ve içinde bulunan değerlerle birlikte göster.
-Kısıtlar: Yalnızca bu tabloyu kullan. Kod dosya okumamalı, internetten bir şey indirmemeli ve
-program kurmamalıdır.
-Çıktı: Cümleleri, LM, LAD, CX ve RCA bölgelerinin en büyük darlığını ve hastalıklı damar sayısını
-yazdır; hastalıklı damar sayısını "cevap" adıyla sakla.
-Test: "Proksimal segmentinde ileri derecede darlık saptandı." cümlesi RCA'ya ait olmalı ve
-kateterlerin numarası olan 6 bir darlık olarak görünmemeli.
+Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
+1. Prompt 7.1'deki işlem hattını 1-4. adımlardaki gibi kur ve test ile external kümelerindeki her
+rapora uygula; her rapor için dört bölgenin en büyük darlığını, hastalıklı damar sayısını ve Prompt
+7.1'deki sonuç cümlesini sakla.
+2. Her küme ve bölge için kategorilerin kayıt sistemiyle uyum oranını ve hastalıklı damar sayısının
+doğru oranını bir tablo olarak yazdır.
+3. Sol ana koroner arter hastalığını (LM'de yüzde 50 ya da daha fazla darlık) iki küme için kayıt
+sisteminin left_main sütunuyla karşılaştır; duyarlılığı ve pozitif öngörü değerini yazdır. Kayıt
+sisteminin hastalıklı damar sayısını işlem hattınınkine karşı gösteren bir çapraz tablo yazdır.
+4. En az bir bölgesinin kategorisi yanlış olan raporları say; ilk üçünün hasta numarasını, iki değer
+kümesini ve metninin ilk 400 karakterini yazdır.
+5. Prompt 1.1'deki kuralı discharge_summaries.csv dosyasındaki epikrizlere uygula ve her
+anjiyografiyi aynı hastanın epikriziyle patient_id üzerinden birleştir. İşlem hattına göre anlamlı
+darlığı olan (en az bir hastalıklı damar ya da LM'de yüzde 50 ya da daha fazla darlık) ama
+epikrizinde koroner arter hastalığı (CAD) bulunmayan hastaları say ve sayıyı n_no_cad adıyla sakla.
+6. ipywidgets ile bir ekran kur: VC-2914 ile başlayan, iki kümenin raporlarını içeren bir Dropdown;
+seçilen raporun metnini arterleri mavi, darlık derecelerini kırmızı renkle gösteren bir HTML
+bileşeni; dört bölge için işlem hattının ve kayıt sisteminin değerlerini ve iki sonuç cümlesini
+gösteren ikinci bir HTML bileşeni. Başka bir rapor seçildiğinde iki bileşeni observe ile güncelle.
+Output bileşenini kullanma.
+7. İndeksi patient_id olan ve split, LM, LAD, LCX, RCA, n_vessels_found, conclusion ve cad_summary
+sütunlarını içeren tabloyu report adıyla, VC-2914'ün sonuç cümlesini case_conclusion adıyla sakla.
 ```
 
-**Beklenen sonuç:** "cevap" = 3
+**Beklenen sonuç.** report tablosunda iki kümenin 767 raporu bulunmaktadır. VC-2914 numaralı hastanın sonucu (case_conclusion) "3 damar hastalığı: LAD %95, LCX tıkalı, RCA %80." olmaktadır ve anlamlı darlığı olduğu hâlde epikrizinde koroner arter hastalığı bulunmayan hasta sayısı (n_no_cad) 35'tir. Arşivin ekranı hücrenin altında görüntülenmektedir.
 
-### Prompt 3.2: A hastanesinin bütün test raporları
+## Düzeltme promptu
 
-**Amaç.** Bu promptla işlem hattı her test raporuna uygulanır ve kayıt sistemiyle karşılaştırılır.
-
-```text
-Rol: Kod yazmayan bir kardiyoloğa yardım ediyorsun. Yazacağın kodu Jupyter Notebook'uma yapıştırıp
-çalıştıracağım.
-Bağlam: Koroner anjiyografi raporlarını okuyan bir programın ne sıklıkla kayıt sistemiyle aynı
-hastalıklı damar sayısını ve aynı darlık derecesini verdiğini öğrenmek istiyorum.
-Veri: Jupyter Notebook'ta "veri" adında bir tablo var; sentetik bir kayıt sistemi olan sanal
-kliniğin A hastanesine ait test kümesindeki Türkçe yazılmış 394 koroner anjiyografi raporunu tutar.
-Her satır bir hastadır: "rapor" sütunu raporu tutar; "LM", "LAD", "CX" ve "RCA" adlı dört sütun,
-kayıt sistemine göre sırasıyla sol ana koroner arterin, diyagonal dallarıyla sol ön inen arterin,
-obtus marjinal dallarıyla sirkumfleks arterin ve arka inen arterle sağ koroner arterin
-bölgelerindeki en büyük darlığı yüzde olarak verir. "hastalıklı damar" sütunu, yüzde 70 ya da daha
-fazla darlığı olan LAD, CX ve RCA bölgelerinin sayısını verir.
-Görev: Raporu cümle cümle oku; bir cümle, ardından bir boşluk ve bir büyük harf ya da bir rakam
-gelen noktada biter. Her cümleyi Türkçe kurallarına göre küçük harfe çevir (önce I, ı; İ, i olur).
-"endikasyon", "öykü", "sol ventrikülografi", "sv:", "girişim" ya da "işlem" ile başlayan cümleleri
-atla. Öteki her cümlede, cümlenin andığı ilk arteri bul: Sol ana koroner için "sol ana koroner" ya
-da "lmca"; LAD için "sol ön inen" ya da "lad", dalları için "birinci diyagonal", "1. diyagonal" ya
-da "d1" ve "ikinci diyagonal", "2. diyagonal" ya da "d2"; sirkumfleks için "sirkumfleks", "cx" ya da
-"lcx", dalları için "birinci obtus", "1. obtus" ya da "om1" ve "ikinci obtus", "2. obtus" ya da
-"om2"; RCA için "sağ koroner" ya da "rca" ve "arka inen", "posterior desendan" ya da "pda". Kısa
-adlar yalnızca tam kelime olarak sayılır. Arter adı geçmeyen bir cümle, önceki cümlenin arterine
-aittir. Cümledeki her darlık derecesini oku: "%" ya da "yüzde " ifadesinden sonraki sayı ("%70-80"
-gibi bir aralık üst ucuyla, yani 80 olarak sayılır) ve "total oklüzyon", "tam tıkanıklık" ya da "to"
-(100), "subtotal" (99), "kritik" (95), "ileri derecede" (80), "orta derecede" (60) ile "hafif",
-"plak" ya da "plaklı" (30) kelimeleri. Her değeri arterinin bölgesine ver (dallar ana arterlerinin
-bölgesine aittir) ve her bölgenin en büyük değerini tut; değeri olmayan bölge 0 alır. Hastalıklı
-damar sayısı, değeri 70 ya da daha fazla olan LAD, CX ve RCA bölgelerini sayar. Bunu her rapora
-uygula. Programın ve kayıt sisteminin verdiği her en büyük darlığı beş kategoriden birine koy:
-50'nin altı, 50-69, 70-89, 90-99 ve 100. Her bölge için kategorilerin uyuştuğu raporların oranını ve
-hastalıklı damar sayısının uyuştuğu raporların oranını hesapla. Hastalıklı damar sayısının farklı
-olduğu raporları göster.
-Kısıtlar: Yalnızca bu tabloyu kullan. Kod dosya okumamalı, internetten bir şey indirmemeli ve
-program kurmamalıdır.
-Çıktı: Bölgelere ait dört oranı ve hastalıklı damar sayısına ait oranı yazdır; sonuncusunu üç
-ondalık basamakla "cevap" adıyla sakla.
-Test: Her oran 0 ile 1 arasında olmalı ve program VC-2914 numaralı hastanın raporunda 3 hastalıklı
-damar bulmalı.
-```
-
-**Beklenen sonuç:** "cevap" = 0,959
-
-### Prompt 3.3: B hastanesinin büyük harfli raporları
-
-**Amaç.** Bu promptla aynı işlem hattı, büyük harflerle ve kısa bir üslupla yazılmış başka bir hastanenin raporlarına uygulanır.
+Bir promptun kodu hata verirse ya da kontrol hücresi *henüz değil* yazarsa aşağıdaki metni YZ aracına gönderiniz. Köşeli parantezin yerine hata mesajının tamamını ya da kontrol hücresinin yazdığı metni yapıştırınız.
 
 ```text
-Rol: Kod yazmayan bir kardiyoloğa yardım ediyorsun. Yazacağın kodu Jupyter Notebook'uma yapıştırıp
-çalıştıracağım.
-Bağlam: Bir hastanenin koroner anjiyografi raporlarını okuyan bir programın, büyük harflerle ve kısa
-bir üslupla yazılmış başka bir hastanenin raporlarını da okuyup okumadığını öğrenmek istiyorum.
-Veri: Jupyter Notebook'ta "veri" adında bir tablo var; sentetik bir kayıt sistemi olan sanal
-kliniğin B hastanesinden gelen ve Türkçe yazılmış 373 koroner anjiyografi raporunu tutar; raporlar
-büyük harflerle yazılmıştır. Her satır bir hastadır: "rapor" sütunu raporu tutar; "LM", "LAD", "CX"
-ve "RCA" adlı dört sütun, kayıt sistemine göre sırasıyla sol ana koroner arterin, diyagonal
-dallarıyla sol ön inen arterin, obtus marjinal dallarıyla sirkumfleks arterin ve arka inen arterle
-sağ koroner arterin bölgelerindeki en büyük darlığı yüzde olarak verir. "hastalıklı damar" sütunu,
-yüzde 70 ya da daha fazla darlığı olan LAD, CX ve RCA bölgelerinin sayısını verir.
-Görev: Raporu cümle cümle oku; bir cümle, ardından bir boşluk ve bir büyük harf ya da bir rakam
-gelen noktada biter. Her cümleyi Türkçe kurallarına göre küçük harfe çevir (önce I, ı; İ, i olur).
-"endikasyon", "öykü", "sol ventrikülografi", "sv:", "girişim" ya da "işlem" ile başlayan cümleleri
-atla. Öteki her cümlede, cümlenin andığı ilk arteri bul: Sol ana koroner için "sol ana koroner" ya
-da "lmca"; LAD için "sol ön inen" ya da "lad", dalları için "birinci diyagonal", "1. diyagonal" ya
-da "d1" ve "ikinci diyagonal", "2. diyagonal" ya da "d2"; sirkumfleks için "sirkumfleks", "cx" ya da
-"lcx", dalları için "birinci obtus", "1. obtus" ya da "om1" ve "ikinci obtus", "2. obtus" ya da
-"om2"; RCA için "sağ koroner" ya da "rca" ve "arka inen", "posterior desendan" ya da "pda". Kısa
-adlar yalnızca tam kelime olarak sayılır. Arter adı geçmeyen bir cümle, önceki cümlenin arterine
-aittir. Cümledeki her darlık derecesini oku: "%" ya da "yüzde " ifadesinden sonraki sayı ("%70-80"
-gibi bir aralık üst ucuyla, yani 80 olarak sayılır) ve "total oklüzyon", "tam tıkanıklık" ya da "to"
-(100), "subtotal" (99), "kritik" (95), "ileri derecede" (80), "orta derecede" (60) ile "hafif",
-"plak" ya da "plaklı" (30) kelimeleri. Her değeri arterinin bölgesine ver (dallar ana arterlerinin
-bölgesine aittir) ve her bölgenin en büyük değerini tut; değeri olmayan bölge 0 alır. Hastalıklı
-damar sayısı, değeri 70 ya da daha fazla olan LAD, CX ve RCA bölgelerini sayar. Bunu her rapora
-uygula ve hastalıklı damar sayısının kayıt sistemiyle uyuştuğu raporların oranını hesapla. Ardından
-Türkçe küçük harf işlemi yerine programlama dilinin olağan küçük harf işlemini kullanarak tekrarla
-ve oranı yeniden hesapla.
-Kısıtlar: Yalnızca bu tabloyu kullan. Kod dosya okumamalı, internetten bir şey indirmemeli ve
-program kurmamalıdır.
-Çıktı: İki oranı yazdır; Türkçe küçük harf işlemiyle bulunan oranı üç ondalık basamakla "cevap"
-adıyla sakla.
-Test: Türkçe küçük harf işlemiyle bulunan oran, olağan küçük harf işlemiyle bulunandan yüksek
-olmalı.
-```
-
-**Beklenen sonuç:** "cevap" = 1,0
-
-## Kodu onarmak, açıklatmak ve denetlemek için promptlar
-
-Bu promptlar her adımın koduyla kullanılabilir. Köşeli parantez içindeki yerler, prompt gönderilmeden önce doldurulmalıdır.
-
-### Çalışan ama kontrolden geçmeyen kodu onarmak
-
-```text
-Aşağıdaki kod şu görev için yazıldı: [promptun Görev satırını yapıştırınız]. Kod çalışıyor, ancak
-dersin kontrolü "henüz değil" yazıyor. Hatayı bul, iki cümleyle açıkla ve düzeltilmiş kodu ver.
-Sonuç yine "cevap" adıyla saklanmalı.
-
-[kodu buraya yapıştırınız]
-```
-
-### Bir hata mesajını anlamak
-
-```text
-Aşağıdaki kod bir Jupyter Notebook'ta çalıştırıldığında altta verilen hata mesajını veriyor. Hatanın
-nedenini sade bir dille açıkla ve düzeltilmiş kodu ver.
-
-[kodu buraya yapıştırınız]
-
-[hata mesajını buraya yapıştırınız]
-```
-
-### Kodu açıklatmak
-
-```text
-Aşağıdaki kodu, kod yazmayan bir hekim için satır satır açıkla. Ardından kodun hata mesajı vermeden
-yanlış sonuç verebileceği iki durumu belirt.
-
-[kodu buraya yapıştırınız]
-```
-
-### Bir metin işlem hattını denetletmek
-
-```text
-Aşağıdaki kodu denetle; kod Türkçe klinik raporları okuyor ve tanıları, varlıkları ya da darlıkları
-bildiriyor. Altı noktayı kontrol et. Metin Türkçe kurallarına göre, I ı ve İ i olacak biçimde küçük
-harfe çevrilmiş mi ve kod karakterlerin konumlarını koruyor mu? Bir hastanın raporları ve dış
-hastanenin raporları eğitim kümesinin dışında tutulmuş mu; sözlük ve eşikler yalnızca eğitim ve
-doğrulama kümelerinde mi öğrenilmiş? Her kural olumsuzluğu, yakın akrabayı ve belirsizliği Türkçeye
-uygun yönde, yani olumsuzluğun çoğunlukla hastalıktan sonra geldiğini göz önünde tutarak mı arıyor?
-Sayılar ondalık virgül ve aralıklarla birlikte sayı olarak okunuyor ve doz, kateter boyutu ya da
-ejeksiyon fraksiyonu gibi başka türden sayılardan ayrılıyor mu? Sonuçlar her tanı için duyarlılık,
-pozitif öngörü değeri ve F1 ile ve bir dış test kümesinde veriliyor mu? Gerçek bir hastanın herhangi
-bir metni kurumun dışındaki bir hizmete gönderiliyor mu? Her nokta için kodun yanlış satırını
-alıntıla ve düzeltmesini öner.
-
-[kodu buraya yapıştırınız]
-```
-
-## Haftalık projenin promptları
-
-[Haftalık proje](README.md#haftal%C4%B1k-proje), her adım için bir prompt olmak üzere dört promptla yapılabilir. Her promptun tablosu, Jupyter Notebook'un sonundaki *Haftalık proje* bölümünde hazırlanmaktadır ve bu bölüm tek başına da açılabilir. Sonuçlar rapora gireceği için projede kontrol hücresi ve hazır kod bulunmamaktadır. Bir adımın testi sağlanmadan sonraki prompt gönderilmemeli ve raporun YZ kullanım günlüğünde dört promptun hepsine yer verilmelidir.
-
-### Proje adımı 1: İki hastanede bölge bölge
-
-```text
-Rol: Kod yazmayan bir kardiyoloğa yardım ediyorsun. Yazacağın kodu Jupyter Notebook'uma yapıştırıp
-çalıştıracağım.
-Bağlam: Bir kayıt sistemi için iki hastanenin koroner anjiyografi raporlarını okuyan bir program
-kurmak ve programın her koroner bölgede ne sıklıkla kayıt sistemiyle aynı darlık derecesini
-verdiğini öğrenmek istiyorum.
-Veri: Jupyter Notebook'ta "veri" adında bir tablo var; sentetik bir kayıt sistemi olan sanal
-kliniğin A hastanesine ait test kümesindeki 394 ve B hastanesindeki 373 koroner anjiyografi
-raporunu, yani Türkçe yazılmış toplam 767 raporu tutar; B hastanesi büyük harflerle ve kısa bir
-üslupla yazar. Her satır bir hastadır: "küme" sütunu kümeyi ("test" ya da "dış"), "hasta" hastayı,
-"rapor" raporu verir; "LM", "LAD", "CX" ve "RCA" adlı dört sütun kayıt sistemine göre dört koroner
-bölgenin en büyük darlığını yüzde olarak, "hastalıklı damar" ise yüzde 70 ya da daha fazla darlığı
-olan LAD, CX ve RCA bölgelerinin sayısını verir. "epikriz" sütunu aynı hastanın epikrizini tutar.
-Görev: Raporu cümle cümle oku; bir cümle, ardından bir boşluk ve bir büyük harf ya da bir rakam
-gelen noktada biter. Her cümleyi Türkçe kurallarına göre küçük harfe çevir (önce I, ı; İ, i olur).
-"endikasyon", "öykü", "sol ventrikülografi", "sv:", "girişim" ya da "işlem" ile başlayan cümleleri
-atla. Öteki her cümlede, cümlenin andığı ilk arteri bul: Sol ana koroner için "sol ana koroner" ya
-da "lmca"; LAD için "sol ön inen" ya da "lad", dalları için "birinci diyagonal", "1. diyagonal" ya
-da "d1" ve "ikinci diyagonal", "2. diyagonal" ya da "d2"; sirkumfleks için "sirkumfleks", "cx" ya da
-"lcx", dalları için "birinci obtus", "1. obtus" ya da "om1" ve "ikinci obtus", "2. obtus" ya da
-"om2"; RCA için "sağ koroner" ya da "rca" ve "arka inen", "posterior desendan" ya da "pda". Kısa
-adlar yalnızca tam kelime olarak sayılır. Arter adı geçmeyen bir cümle, önceki cümlenin arterine
-aittir. Cümledeki her darlık derecesini oku: "%" ya da "yüzde " ifadesinden sonraki sayı ("%70-80"
-gibi bir aralık üst ucuyla, yani 80 olarak sayılır) ve "total oklüzyon", "tam tıkanıklık" ya da "to"
-(100), "subtotal" (99), "kritik" (95), "ileri derecede" (80), "orta derecede" (60) ile "hafif",
-"plak" ya da "plaklı" (30) kelimeleri. Her değeri arterinin bölgesine ver (dallar ana arterlerinin
-bölgesine aittir) ve her bölgenin en büyük değerini tut; değeri olmayan bölge 0 alır. Hastalıklı
-damar sayısı, değeri 70 ya da daha fazla olan LAD, CX ve RCA bölgelerini sayar. Bunu her rapora
-uygula. Programın ve kayıt sisteminin verdiği her en büyük darlığı beş kategoriden birine koy:
-50'nin altı, 50-69, 70-89, 90-99 ve 100. Her küme ve her bölge için kategorilerin uyuştuğu
-raporların oranını ve dört bölgenin de uyuştuğu raporların oranını hesapla.
-Kısıtlar: Yalnızca bu tabloyu kullan. Kod dosya okumamalı, internetten bir şey indirmemeli ve
-program kurmamalıdır.
-Çıktı: Her küme için bir satır ve beş oran içeren bir tablo göster; "test" kümesinde dört bölgenin
-de uyuştuğu raporların oranını üç ondalık basamakla "cevap" adıyla sakla.
-Test: "test" kümesinde 394, "dış" kümesinde 373 rapor bulunmalı ve her oran 0 ile 1 arasında olmalı.
-```
-
-### Proje adımı 2: Sol ana koroner arter ve hastalıklı damar sayısı
-
-```text
-Rol: Kod yazmayan bir kardiyoloğa yardım ediyorsun. Yazacağın kodu Jupyter Notebook'uma yapıştırıp
-çalıştıracağım.
-Bağlam: Koroner anjiyografi raporlarını okuyan bir programın, cerrahi ile stent arasındaki kararı
-belirleyen iki bulguyu, yani sol ana koroner arter hastalığını ve hastalıklı damar sayısını ne kadar
-iyi bulduğunu öğrenmek istiyorum.
-Veri: Jupyter Notebook'ta "veri" adında bir tablo var; sentetik bir kayıt sistemi olan sanal
-kliniğin A hastanesine ait test kümesindeki 394 ve B hastanesindeki 373 koroner anjiyografi
-raporunu, yani Türkçe yazılmış toplam 767 raporu tutar; B hastanesi büyük harflerle ve kısa bir
-üslupla yazar. Her satır bir hastadır: "küme" sütunu kümeyi ("test" ya da "dış"), "hasta" hastayı,
-"rapor" raporu verir; "LM", "LAD", "CX" ve "RCA" adlı dört sütun kayıt sistemine göre dört koroner
-bölgenin en büyük darlığını yüzde olarak, "hastalıklı damar" ise yüzde 70 ya da daha fazla darlığı
-olan LAD, CX ve RCA bölgelerinin sayısını verir. "epikriz" sütunu aynı hastanın epikrizini tutar.
-Görev: Raporu cümle cümle oku; bir cümle, ardından bir boşluk ve bir büyük harf ya da bir rakam
-gelen noktada biter. Her cümleyi Türkçe kurallarına göre küçük harfe çevir (önce I, ı; İ, i olur).
-"endikasyon", "öykü", "sol ventrikülografi", "sv:", "girişim" ya da "işlem" ile başlayan cümleleri
-atla. Öteki her cümlede, cümlenin andığı ilk arteri bul: Sol ana koroner için "sol ana koroner" ya
-da "lmca"; LAD için "sol ön inen" ya da "lad", dalları için "birinci diyagonal", "1. diyagonal" ya
-da "d1" ve "ikinci diyagonal", "2. diyagonal" ya da "d2"; sirkumfleks için "sirkumfleks", "cx" ya da
-"lcx", dalları için "birinci obtus", "1. obtus" ya da "om1" ve "ikinci obtus", "2. obtus" ya da
-"om2"; RCA için "sağ koroner" ya da "rca" ve "arka inen", "posterior desendan" ya da "pda". Kısa
-adlar yalnızca tam kelime olarak sayılır. Arter adı geçmeyen bir cümle, önceki cümlenin arterine
-aittir. Cümledeki her darlık derecesini oku: "%" ya da "yüzde " ifadesinden sonraki sayı ("%70-80"
-gibi bir aralık üst ucuyla, yani 80 olarak sayılır) ve "total oklüzyon", "tam tıkanıklık" ya da "to"
-(100), "subtotal" (99), "kritik" (95), "ileri derecede" (80), "orta derecede" (60) ile "hafif",
-"plak" ya da "plaklı" (30) kelimeleri. Her değeri arterinin bölgesine ver (dallar ana arterlerinin
-bölgesine aittir) ve her bölgenin en büyük değerini tut; değeri olmayan bölge 0 alır. Hastalıklı
-damar sayısı, değeri 70 ya da daha fazla olan LAD, CX ve RCA bölgelerini sayar. Bunu her rapora
-uygula. Sol ana koroner arter hastalığı, LM bölgesinde en büyük darlığın yüzde 50 ya da daha fazla
-olmasıdır. Her küme için programın sol ana koroner arter hastalığındaki duyarlılığını ve pozitif
-öngörü değerini "LM" sütununa göre hesapla; kayıt sistemindeki hastalıklı damar sayısını
-programınkine karşı gösteren bir tablo göster.
-Kısıtlar: Yalnızca bu tabloyu kullan. Kod dosya okumamalı, internetten bir şey indirmemeli ve
-program kurmamalıdır.
-Çıktı: Her küme için iki değeri ve iki tabloyu yazdır; "test" kümesinde sol ana koroner arter
-hastalığının pozitif öngörü değerini üç ondalık basamakla "cevap" adıyla sakla.
-Test: İki tablonun sayılarının toplamı kümedeki rapor sayısına eşit olmalı.
-```
-
-### Proje adımı 3: Hatalar ve nedenleri
-
-```text
-Rol: Kod yazmayan bir kardiyoloğa yardım ediyorsun. Yazacağın kodu Jupyter Notebook'uma yapıştırıp
-çalıştıracağım.
-Bağlam: Koroner anjiyografi raporlarını okuyan bir programın yanlış okuduğu her raporu görmek ve
-programı yanıltan cümleyi bulmak istiyorum.
-Veri: Jupyter Notebook'ta "veri" adında bir tablo var; sentetik bir kayıt sistemi olan sanal
-kliniğin A hastanesine ait test kümesindeki 394 ve B hastanesindeki 373 koroner anjiyografi
-raporunu, yani Türkçe yazılmış toplam 767 raporu tutar; B hastanesi büyük harflerle ve kısa bir
-üslupla yazar. Her satır bir hastadır: "küme" sütunu kümeyi ("test" ya da "dış"), "hasta" hastayı,
-"rapor" raporu verir; "LM", "LAD", "CX" ve "RCA" adlı dört sütun kayıt sistemine göre dört koroner
-bölgenin en büyük darlığını yüzde olarak, "hastalıklı damar" ise yüzde 70 ya da daha fazla darlığı
-olan LAD, CX ve RCA bölgelerinin sayısını verir. "epikriz" sütunu aynı hastanın epikrizini tutar.
-Görev: Raporu cümle cümle oku; bir cümle, ardından bir boşluk ve bir büyük harf ya da bir rakam
-gelen noktada biter. Her cümleyi Türkçe kurallarına göre küçük harfe çevir (önce I, ı; İ, i olur).
-"endikasyon", "öykü", "sol ventrikülografi", "sv:", "girişim" ya da "işlem" ile başlayan cümleleri
-atla. Öteki her cümlede, cümlenin andığı ilk arteri bul: Sol ana koroner için "sol ana koroner" ya
-da "lmca"; LAD için "sol ön inen" ya da "lad", dalları için "birinci diyagonal", "1. diyagonal" ya
-da "d1" ve "ikinci diyagonal", "2. diyagonal" ya da "d2"; sirkumfleks için "sirkumfleks", "cx" ya da
-"lcx", dalları için "birinci obtus", "1. obtus" ya da "om1" ve "ikinci obtus", "2. obtus" ya da
-"om2"; RCA için "sağ koroner" ya da "rca" ve "arka inen", "posterior desendan" ya da "pda". Kısa
-adlar yalnızca tam kelime olarak sayılır. Arter adı geçmeyen bir cümle, önceki cümlenin arterine
-aittir. Cümledeki her darlık derecesini oku: "%" ya da "yüzde " ifadesinden sonraki sayı ("%70-80"
-gibi bir aralık üst ucuyla, yani 80 olarak sayılır) ve "total oklüzyon", "tam tıkanıklık" ya da "to"
-(100), "subtotal" (99), "kritik" (95), "ileri derecede" (80), "orta derecede" (60) ile "hafif",
-"plak" ya da "plaklı" (30) kelimeleri. Her değeri arterinin bölgesine ver (dallar ana arterlerinin
-bölgesine aittir) ve her bölgenin en büyük değerini tut; değeri olmayan bölge 0 alır. Hastalıklı
-damar sayısı, değeri 70 ya da daha fazla olan LAD, CX ve RCA bölgelerini sayar. Bunu "test"
-kümesindeki her rapora uygula. Programın ve kayıt sisteminin verdiği her en büyük darlığı beş
-kategoriden birine koy: 50'nin altı, 50-69, 70-89, 90-99 ve 100. En az bir bölgesi uyuşmayan rapor
-yanlıştır. Her yanlış rapor için uyuşmayan bölgeleri ve programın tanıdığı hiçbir arteri anmayan ama
-bir darlık derecesi içeren cümleleri göster.
-Kısıtlar: Yalnızca bu tabloyu kullan. Kod dosya okumamalı, internetten bir şey indirmemeli ve
-program kurmamalıdır.
-Çıktı: Yanlış raporları bölgeleri ve cümleleriyle birlikte yazdır; yanlış raporların sayısını
-"cevap" adıyla sakla.
-Test: Yanlış rapor sayısı 394'ten büyük olamaz.
-```
-
-### Proje adımı 4: Anjiyografi ve epikriz birlikte
-
-```text
-Rol: Kod yazmayan bir kardiyoloğa yardım ediyorsun. Yazacağın kodu Jupyter Notebook'uma yapıştırıp
-çalıştıracağım.
-Bağlam: Anjiyografide anlamlı koroner darlığı olan hastalardan kaçının epikrizinde, epikrizleri
-tarayan bir aramanın bulacağı biçimde koroner arter hastalığı bulunmadığını öğrenmek istiyorum.
-Veri: Jupyter Notebook'ta "veri" adında bir tablo var; sentetik bir kayıt sistemi olan sanal
-kliniğin A hastanesine ait test kümesindeki 394 ve B hastanesindeki 373 koroner anjiyografi
-raporunu, yani Türkçe yazılmış toplam 767 raporu tutar; B hastanesi büyük harflerle ve kısa bir
-üslupla yazar. Her satır bir hastadır: "küme" sütunu kümeyi ("test" ya da "dış"), "hasta" hastayı,
-"rapor" raporu verir; "LM", "LAD", "CX" ve "RCA" adlı dört sütun kayıt sistemine göre dört koroner
-bölgenin en büyük darlığını yüzde olarak, "hastalıklı damar" ise yüzde 70 ya da daha fazla darlığı
-olan LAD, CX ve RCA bölgelerinin sayısını verir. "epikriz" sütunu aynı hastanın epikrizini tutar.
-Görev: Raporu cümle cümle oku; bir cümle, ardından bir boşluk ve bir büyük harf ya da bir rakam
-gelen noktada biter. Her cümleyi Türkçe kurallarına göre küçük harfe çevir (önce I, ı; İ, i olur).
-"endikasyon", "öykü", "sol ventrikülografi", "sv:", "girişim" ya da "işlem" ile başlayan cümleleri
-atla. Öteki her cümlede, cümlenin andığı ilk arteri bul: Sol ana koroner için "sol ana koroner" ya
-da "lmca"; LAD için "sol ön inen" ya da "lad", dalları için "birinci diyagonal", "1. diyagonal" ya
-da "d1" ve "ikinci diyagonal", "2. diyagonal" ya da "d2"; sirkumfleks için "sirkumfleks", "cx" ya da
-"lcx", dalları için "birinci obtus", "1. obtus" ya da "om1" ve "ikinci obtus", "2. obtus" ya da
-"om2"; RCA için "sağ koroner" ya da "rca" ve "arka inen", "posterior desendan" ya da "pda". Kısa
-adlar yalnızca tam kelime olarak sayılır. Arter adı geçmeyen bir cümle, önceki cümlenin arterine
-aittir. Cümledeki her darlık derecesini oku: "%" ya da "yüzde " ifadesinden sonraki sayı ("%70-80"
-gibi bir aralık üst ucuyla, yani 80 olarak sayılır) ve "total oklüzyon", "tam tıkanıklık" ya da "to"
-(100), "subtotal" (99), "kritik" (95), "ileri derecede" (80), "orta derecede" (60) ile "hafif",
-"plak" ya da "plaklı" (30) kelimeleri. Her değeri arterinin bölgesine ver (dallar ana arterlerinin
-bölgesine aittir) ve her bölgenin en büyük değerini tut; değeri olmayan bölge 0 alır. Hastalıklı
-damar sayısı, değeri 70 ya da daha fazla olan LAD, CX ve RCA bölgelerini sayar. Bunu her rapora
-uygula; program en az bir hastalıklı damar ya da sol ana koroner arter hastalığı bulduğunda hastada
-anlamlı darlık vardır. Ardından aynı hastanın epikrizini oku: Her metni Türkçe kurallarına göre
-küçük harfe çevir: Önce I'yı ı, İ'yi i yap, ardından öteki harfleri küçült. "koroner arter
-hastalığı", "kah", "iskemik kalp hastalığı", "miyokard enfarktüsü" ya da "akut koroner sendrom" tam
-kelime olarak geçiyor, cümlesinin sonuna ya da başka bir tanının bir sonraki geçişine kadar ardından
-"yok", "izlenmedi", "saptanmadı", "tanımlamıyor", "dışlandı", "(-)", "şüphe", "olası" ya da "ön
-tanı" gelmiyor ve cümlesinde önünde "babası", "annesi", "kardeşi", "babada", "annede" ya da
-"soygeçmiş" durmuyorsa ya da epikriz "klopidogrel", "tikagrelor", "pkg", "kabg" ya da "stent"
-kelimelerinden birini anıyorsa epikrizde koroner arter hastalığı vardır. Her küme için anlamlı
-darlığı olduğu hâlde epikrizinde koroner arter hastalığı bulunmayan hastaları say.
-Kısıtlar: Yalnızca bu tabloyu kullan. Kod dosya okumamalı, internetten bir şey indirmemeli ve
-program kurmamalıdır.
-Çıktı: Her küme için sayıları ve bu epikrizlerden üçünü yazdır; "test" kümesindeki sayıyı "cevap"
-adıyla sakla.
-Test: Sayı, kümede anlamlı darlığı olan hastaların sayısından büyük olamaz.
+Yazdığın kod beklenen sonucu vermedi: [hata mesajı ya da kontrol hücresinin metni]. Sorunun nedenini
+iki cümleyle açıkla ve kodun tamamını düzeltilmiş hâliyle yeniden yaz.
 ```
 
 ---
