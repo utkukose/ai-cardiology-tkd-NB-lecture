@@ -2,7 +2,7 @@
 
 The virtual cardiology clinic is the running project of the course. Its patients are synthetic: No value in these files belongs to a real person, so the files can be shared, downloaded and used in prompts without any risk to privacy. The data are teaching material and are not for clinical use.
 
-The patients were generated once with the code in the folder [`vclinic`](../../vclinic) of this repository (`make_cohort(500, seed=2026)` and `patient_ecg`). The files of Week 2 were generated in the same way, with `make_cohort(2000, seed=2026)` and `add_followup(seed=2026)`. The relations between the variables follow broad clinical patterns, for example older age, smoking or diabetes raise the chance of coronary artery disease, and heart failure raises the natriuretic peptide. The Python notebooks do not run this code: They download the files below.
+The patients were generated once with the code in the folder [`vclinic`](../../vclinic) of this repository (`make_cohort(500, seed=2026)` and `patient_ecg`). The files of Week 2 were generated in the same way, with `make_cohort(2000, seed=2026)` and `add_followup(seed=2026)`. The files of Week 5 come from the same code: The ECGs of the four inpatients from `patient_ecg`, and the Holter recording from `recording(seed=2026)` in [`vclinic/holter.py`](../../vclinic/holter.py). The relations between the variables follow broad clinical patterns, for example older age, smoking or diabetes raise the chance of coronary artery disease, and heart failure raises the natriuretic peptide. The Python notebooks do not run this code: They download the files below.
 
 ## Files
 
@@ -13,6 +13,11 @@ The patients were generated once with the code in the folder [`vclinic`](../../v
 | `registry_2000.csv` | The registry of the risk outpatient clinic in Week 2: 2,000 patients, one row per patient, 39 columns. The first 500 rows are the patients of `registry.csv`, and six echocardiographic columns follow the 33 columns of the registry |
 | `followup.csv` | The follow-up of the 2,000 patients of `registry_2000.csv`: the time to the first event or to the last contact, and the event |
 | `phenogroups.csv` | The phenogroup of each of the 407 patients with heart failure, kept out of the registry |
+| `ward.csv` | The four inpatients of Week 5 for whom the risk score for QTc prolongation is computed: one row per patient, 8 columns |
+| `ecg/VC-0002.csv`, `ecg/VC-0009.csv`, `ecg/VC-0183.csv` and `ecg/VC-0335.csv` | The 12-lead ECGs of the four inpatients of `ward.csv` |
+| `holter/VC-0128_beats.csv` | The 24-hour Holter recording of patient VC-0128 in Week 5: every beat that the recorder found, 104,314 rows |
+| `holter/VC-0128_events.csv` | The true episodes of atrial fibrillation (AF) and the periods of electrode noise of the recording |
+| `holter/VC-0128_strips.csv` | Four strips of lead II of the recording, 10 seconds each at 250 Hz |
 
 ## The registry
 
@@ -74,6 +79,36 @@ The event is the first of death and hospitalisation for heart failure. The follo
 
 `phenogroups.csv` has two columns, `patient_id` and `phenogroup`. The phenogroup is HFrEF for the 206 patients with HFrEF, and HFpEF-metabolic (106 patients) or HFpEF-cardiorenal (95 patients) for the patients with HFpEF. The file is kept apart from the registry, so that the clustering of Week 2 does not see it. The weekly project of Week 2 compares the clusters with it.
 
+## The inpatients of Week 5
+
+| Column | Meaning | Unit or values |
+|---|---|---|
+| `patient_id` | Patient number, as in the registry | VC-0335, VC-0009, VC-0183, VC-0002 |
+| `age` | Age, as in the registry | years |
+| `sex` | Sex, as in the registry | M, F |
+| `main_diagnosis` | Main diagnosis, as in the registry | ACS, HFrEF, CCS, none |
+| `loop_diuretic` | Treatment with a loop diuretic | 1 yes, 0 no |
+| `potassium` | Serum potassium | mmol/L |
+| `qt_drugs` | Number of drugs that prolong the QT interval | count |
+| `sepsis` | Sepsis | 1 yes, 0 no |
+
+The ECG files of the four patients have the format of the other ECG files.
+
+## The Holter recording of Week 5
+
+The recording of patient VC-0128 starts at 08:00 and lasts 24 hours. Its times are given in seconds from the start of the recording.
+
+| File and column | Meaning | Unit or values |
+|---|---|---|
+| `VC-0128_beats.csv`: `time_s` | Time of a beat that the recorder found | s |
+| `VC-0128_beats.csv`: `rr_s` | Time since the previous beat found; empty for the first beat | s |
+| `VC-0128_beats.csv`: `af` | Whether the beat lies in a true episode of AF | 1 yes, 0 no |
+| `VC-0128_events.csv`: `event` | Kind of the event | af, noise |
+| `VC-0128_events.csv`: `start_s`, `end_s` | Start and end of the event | s |
+| `VC-0128_events.csv`: `start_clock`, `end_clock` | Start and end of the event as clock times | hh:mm |
+| `VC-0128_strips.csv`: `time_s` | Time from the start of the strip | s |
+| `VC-0128_strips.csv`: `sinus_0830`, `af_1325`, `pac_1801`, `noise_0705` | Lead II at 08:30 (sinus rhythm), 13:25 (AF), 18:01 (premature atrial beats) and 07:05 (electrode noise) | mV |
+
 ## How the values were generated
 
 The course set the rules below, so that a model can be compared with the known truth. The exact code is in [`vclinic/cohort.py`](../../vclinic/cohort.py) and [`vclinic/followup.py`](../../vclinic/followup.py).
@@ -113,6 +148,10 @@ hazard = base hazard × 1.35^((age - 70)/10) × 1.35 (if eGFR < 60) × 1.15 (if 
 ```
 
 The exponent of the last factor is limited to the range from −3 to 4. The base hazard is 0.0009 per month for the patients without heart failure, 0.0075 for HFrEF, 0.0038 for HFpEF-metabolic and 0.0070 for HFpEF-cardiorenal. The time to the event follows an exponential distribution with this hazard. The study ends for each patient at a time drawn evenly between 36 and 60 months, and the time to a loss to follow-up follows an exponential distribution with a mean of 240 months. Of the events, 45 percent are deaths in the patients with heart failure and 70 percent in the other patients.
+
+**The inpatients of Week 5.** The age, the sex and the main diagnosis of the four patients are those of the registry. The course set the loop diuretic, the potassium, the number of QT-prolonging drugs and sepsis, so that the four patients cover different levels of the risk score. The ECGs come from `patient_ecg`, like the ECGs of Week 1.
+
+**The Holter recording of Week 5.** In sinus rhythm the heart rate follows the time of day, from about 55 beats per minute at 04:00 to about 73 at 16:00, and the hour of walking from 09:30 to 10:30 adds 30 beats per minute. Premature atrial beats come at a rate of 6 per hour, and of 150 per hour between 18:00 and 19:00; each is followed by a pause. Three episodes of AF were set: 165 minutes from 13:20 with a mean heart rate of 118 per minute, 12 minutes from 21:40 with 126 per minute and 45 minutes from 02:10 with 104 per minute. In AF the RR intervals were drawn from a gamma distribution with the coefficients of variation 0.15, 0.24 and 0.20. In the two periods of electrode noise, from 23:30 to 23:36 and from 07:00 to 07:24, the recorder misses 10 percent of the beats and adds a false beat before 8 percent of them. The episodes of AF cover 15.4 percent of the recording.
 
 ## License
 

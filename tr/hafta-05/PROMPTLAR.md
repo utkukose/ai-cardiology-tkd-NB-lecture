@@ -1,576 +1,325 @@
-# Prompt kütüphanesi, 5. hafta
+# 5. haftanın promptları
 
 **Python ile Yapay Zekâ Eğitimi: Kardiyologlar için Uygulamalı Eğitim Programı**<br>
 Türk Kardiyoloji Derneği · İlk sürüm: Kasım 2026
 
 [5. hafta](README.md) · [English](../../en/week-05/PROMPTS.md)
 
-Bu kütüphanede, 5. haftanın uygulama duraklarındaki bütün prompt (istem) metinleri, yani Jupyter Notebook'un *Prompt ile uygulama* bölümlerindeki promptlar yer almaktadır. Her prompt, eğitimin prompt kartına göre yazılmıştır. Promptlar olduğu gibi bir yapay zekâ (YZ) asistanına kopyalanabilir; GitHub'da her kutunun köşesinde bir kopyalama düğmesi bulunmaktadır. Asistanın yazdığı kod, Jupyter Notebook'ta aynı numaralı promptun altındaki boş hücreye yapıştırılıp orada çalıştırılır.
+Bu dosyada 5. haftanın bütün prompt (istem) metinleri bir arada verilmektedir. Bu metinler, Python Notebook'taki durakların *Prompt ile uygulama* bölümlerinde yer alan promptlar, haftanın projesinin promptu ve düzeltme promptudur. Her prompt, verinin indirilmesinden sonuca kadar uygulamanın tamamını bir YZ aracına yazdırmaktadır. GitHub'da her promptun sağ üst köşesinde bir kopyalama düğmesi bulunmaktadır.
 
-Eğitimin hiçbir promptunda hasta verisi bulunmamaktadır ve promptlara hasta verisi eklenmemelidir. Gerçek hasta verileri hiçbir koşulda bir prompta, bulut tabanlı bir Jupyter Notebook'a ya da bir YZ sohbetine konmamalıdır.
+Promptlarda hasta verisi bulunmamaktadır ve promptlara hasta verisi eklenmemelidir. Gerçek hasta verileri yalnızca kurumun bilgisayarında işlenmelidir; bu veriler hiçbir zaman bir prompta, Google Colab'a ya da bir YZ aracına konmamalıdır.
 
-1. [Bir promptun kullanımı](#bir-promptun-kullanımı)
-2. [Durak 1: Mini proje: Ritim, bir kuraldan PhysioNet 2020 Challenge'ın dokuz sınıfına](#durak-1-mini-proje-ritim-bir-kuraldan-physionet-2020-challengeın-dokuz-sınıfına)
-3. [Durak 2: ST yükselmesi: Medyan atım, J noktası ve alarm](#durak-2-st-yükselmesi-medyan-atım-j-noktası-ve-alarm)
-4. [Durak 3: Uzun süreli izlem: Pencereler, AF yükü ve yanlış alarmlar](#durak-3-uzun-süreli-izlem-pencereler-af-yükü-ve-yanlış-alarmlar)
-5. [Kodu onarmak, açıklatmak ve denetlemek için promptlar](#kodu-onarmak-açıklatmak-ve-denetlemek-için-promptlar)
-6. [Haftalık projenin promptları](#haftalık-projenin-promptları)
+1. [Bir promptun kullanımı](#bir-promptun-kullan%C4%B1m%C4%B1)
+2. [Durak 1: PTB-XL'in 12 derivasyonlu EKG'leri](#durak-1-ptb-xlin-12-derivasyonlu-ekgleri)
+3. [Durak 2: RR kuralı ve altı etiket için tek boyutlu bir evrişimli ağ](#durak-2-rr-kural%C4%B1-ve-alt%C4%B1-etiket-i%C3%A7in-tek-boyutlu-bir-evri%C5%9Fimli-a%C4%9F)
+4. [Durak 3: RR aralıkları üzerinde GRU ve LSTM](#durak-3-rr-aral%C4%B1klar%C4%B1-%C3%BCzerinde-gru-ve-lstm)
+5. [Durak 4: Etiket etiket AUC ve eşikler](#durak-4-etiket-etiket-auc-ve-e%C5%9Fikler)
+6. [Durak 5: Mini proje: PhysioNet 2020 Challenge'ın dokuz sınıfı](#durak-5-mini-proje-physionet-2020-challenge%C4%B1n-dokuz-s%C4%B1n%C4%B1f%C4%B1)
+7. [Durak 6: Medyan atım, J noktası ve STEMI alarmı](#durak-6-medyan-at%C4%B1m-j-noktas%C4%B1-ve-stemi-alarm%C4%B1)
+8. [Durak 7: QT aralığı ve QTc uzaması için bir risk skoru](#durak-7-qt-aral%C4%B1%C4%9F%C4%B1-ve-qtc-uzamas%C4%B1-i%C3%A7in-bir-risk-skoru)
+9. [Durak 8: 24 saatlik bir Holter kaydı: Pencereler, AF yükü ve yanlış alarmlar](#durak-8-24-saatlik-bir-holter-kayd%C4%B1-pencereler-af-y%C3%BCk%C3%BC-ve-yanl%C4%B1%C5%9F-alarmlar)
+10. [Haftanın projesi: Ritim ve STEMI alarmı](#haftan%C4%B1n-projesi-ritim-ve-stemi-alarm%C4%B1)
+11. [Düzeltme promptu](#d%C3%BCzeltme-promptu)
 
 ## Bir promptun kullanımı
 
 | Adım | Ne yapılır? |
 |---|---|
-| 1. Okuyunuz | Jupyter Notebook'ta promptun amacını okuyunuz. |
-| 2. Veriyi hazırlayınız | Bölümün başlangıç hücresini bir kez, ardından promptun altındaki veri hücresini çalıştırınız. Veri hücresi, promptun tarif ettiği "veri" tablosunu hazırlayıp göstermektedir. |
-| 3. Kopyalayınız ve gönderiniz | Promptu kopyalayınız ve bir YZ asistanına gönderiniz: Google Colab'daki Gemini ya da başka bir tarayıcı sekmesindeki ChatGPT, Claude, Copilot veya Gemini. |
-| 4. Çalıştırınız | Asistanın verdiği kodu veri hücresinin altındaki hücreye yapıştırınız ve çalıştırınız. |
-| 5. Denetleyiniz | Kontrol hücresini çalıştırınız. Hücre sonucu *doğru* ya da *henüz değil* biçiminde bildirmekte ve "cevap" sonucunun değerini göstermektedir. |
-| 6. Onarınız | Kontrol hücresi *henüz değil* sonucunu verirse onarım promptunu kodla birlikte gönderiniz. Sonuç yine yanlışsa, doğru sonucu veren *Hazır kod* hücresini çalıştırınız. |
-| 7. Açıklatınız ve kaydediniz | Asistandan kodu sade bir dille açıklamasını isteyiniz; kullandığınız aracı, promptu ve neyin denetlendiğini YZ kullanım günlüğüne yazınız. |
+| 1. Kopyalayınız | Promptu kopyalayınız ve Google Colab'daki Gemini'ye ya da tarayıcının başka bir sekmesinde açacağınız ChatGPT, Claude, Copilot veya Gemini gibi bir YZ aracına gönderiniz. |
+| 2. Yapıştırınız ve çalıştırınız | YZ aracının verdiği kodu Python Notebook'ta promptun altındaki boş hücreye yapıştırınız ve çalıştırınız. Kod, verisini kendisi indirmektedir. |
+| 3. Denetleyiniz | Kontrol hücresini çalıştırınız. Hücre, sonucun doğru olup olmadığını yazmaktadır. |
+| 4. Düzeltiniz | Kod hata verirse ya da kontrol hücresi *henüz değil* yazarsa düzeltme promptunu gönderiniz. Sonuç yine doğru değilse *Hazır kod* hücresini açıp çalıştırınız. |
+| 5. Açıklatınız ve kaydediniz | YZ aracından kodu sade bir dille açıklamasını isteyiniz; kullandığınız aracı, promptu ve neyi denetlediğinizi YZ kullanım günlüğünüze yazınız. |
 
-## Durak 1: Mini proje: Ritim, bir kuraldan PhysioNet 2020 Challenge'ın dokuz sınıfına
+## Durak 1: PTB-XL'in 12 derivasyonlu EKG'leri
 
-*[Ders sayfası, uygulama durağı 1](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-05/ders.html#stop-1) · Jupyter Notebook: «Durak 1 · Prompt ile uygulama», [Colab'da açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-05/NB05_zaman_serisi_ve_ekg_yapay_zekasi.ipynb#scrollTo=stop-1-prompt)*
+[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-05/NB05_zaman_serisi_ve_ekg_yapay_zekasi.ipynb#scrollTo=stop-1-prompt) · [Ders sayfasında Konu 1](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-05/ders.html#topic-1)
 
-Bu durak oturumun mini projesidir. PTB-XL'in 12 derivasyonlu EKG'leri önce bir kardiyoloğun ritmi okuduğu gibi RR aralıklarından, ardından altı etiketi aynı anda öğrenen tek boyutlu evrişimli bir ağ tarafından okunur. Ağ 1. ve 2. katlarla eğitilir, eşikleri 9. katta seçilir; kural da ağ da 10. katta değerlendirilir. Son adım, aynı ağın PhysioNet 2020 Challenge'ın dokuz sınıfı için eğitilmiş hâlini değerlendirir.
-
-### Prompt 1.1: RR aralıklarından bir kural
-
-**Amaç.** Bu promptla AF için klinik kuralın ilk yarısı, yani düzensiz biçimde düzensiz RR aralıkları, test katında sınanır.
+### Prompt 1.1: PTB-XL'in kayıtları ve bir kaydın 12 derivasyonu
 
 ```text
-Rol: Kod yazmayan bir kardiyoloğa yardım ediyorsun. Yazacağın kodu Jupyter Notebook'uma yapıştırıp
-çalıştıracağım.
-Bağlam: RR aralıklarına dayanan basit bir kuralın 10 saniyelik 12 derivasyonlu EKG'lerde atriyal
-fibrilasyonu (AF) ne kadar iyi bulduğunu öğrenmek istiyorum.
-Veri: Jupyter Notebook'ta "veri" adında bir tablo var; klinik ortamda alınmış 10 saniyelik 12
-derivasyonlu EKG'lerden oluşan herkese açık PTB-XL veri setinin test katındaki 2.198 kaydı tutar.
-Her satır bir kayıttır: "kayıt" sütunu kaydın numarasını verir, "RR" sütunu kaydın 12 derivasyonun
-hepsinden bulunan R tepelerine göre hesaplanmış RR aralıklarını saniye olarak tutar, "AF" sütunu ise
-kardiyologlar atriyal fibrilasyon tanımladıysa 1, tanımlamadıysa 0'dır.
-Görev: En az üç RR aralığı olan her kayıt için değişim katsayısını hesapla: Aralıkların standart
-sapması (paydada aralık sayısının bir eksiği kullanılır) ortalamalarına bölünür. Değişim katsayısı
-0,10'un üstünde olan kayda AF de. Kuralı "AF" sütunuyla karşılaştır; duyarlılığını, özgüllüğünü ve
-pozitif öngörü değerini hesapla. AF'li ve AF'siz kayıtların değişim katsayılarını iki histogram
-olarak çiz ve 0,10 düzeyine dikey bir çizgi ekle.
-Kısıtlar: Yalnızca bu tabloyu kullan. Kod dosya okumamalı, internetten bir şey indirmemeli ve
-program kurmamalıdır.
-Çıktı: Alarm sayısını ve üç değeri yazdır; duyarlılığı üç ondalık basamakla "cevap" adıyla sakla.
-Test: Alarmların sayısı doğru ve yanlış alarmların toplamına, duyarlılık da doğru alarmların AF'li
-kayıtların sayısına bölümüne eşit olmalı.
+Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
+1. PTB-XL veri setinin kayıt tablosunu https://physionet.org/files/ptb-xl/1.0.3/ptbxl_database.csv
+adresinden ptbxl klasörüne indir; dosya zaten varsa yeniden indirme. Tabloyu ecg_id sütununu indeks
+yaparak oku ve yalnızca strat_fold değeri 1, 2, 9 ya da 10 olan kayıtları tut. 1 ve 2 değerlerine
+"training", 9'a "validation", 10'a "test" diyen bir split sütunu ekle. scp_codes sütunundaki
+metinleri ast.literal_eval ile sözlüğe çevir ve codes sütununa yaz.
+2. Her kümedeki kayıt sayısını ve farklı hasta (patient_id) sayısını bir tablo olarak yazdır ve
+kayıt sayılarını anahtarları training, validation ve test olan n_records sözlüğünde sakla.
+3. SR, AFIB, STACH, SBRAD, SARRH ve PVC ifadelerinin her kümede kaç kayıtta geçtiğini bir tablo
+olarak yazdır.
+4. 13913 numaralı kaydın 100 Hz'deki dosyasını, https://physionet.org/files/ptb-xl/1.0.3/ adresine
+filename_lr sütunundaki yolu ve ".dat" ekini ekleyerek ptbxl klasöründeki aynı yola indir. Dosya
+küçük sonlu (little-endian) 16 bitlik işaretli tamsayılardan oluşmaktadır: 1.000 örneğin her biri
+için I, II, III, aVR, aVL, aVF ve V1-V6 derivasyonlarının değerleri bu sırayla yer almaktadır ve
+değerler 1000'e bölündüğünde mV vermektedir. Kaydı 12 × 1000 boyutunda bir NumPy dizisi olarak
+case_ecg adıyla sakla.
+5. case_ecg'nin 12 derivasyonunu, yatay ekseni saniye cinsinden zaman olan 6 × 2'lik alt grafiklerle
+çiz ve kaydın yaşını, cinsiyetini ve raporunu yazdır.
 ```
 
-**Beklenen sonuç:** "cevap" = 0,914
+**Beklenen sonuç.** n_records sözlüğünde eğitim kümesi için 4.356, doğrulama kümesi için 2.183, test kümesi için 2.198 kayıt bulunmaktadır ve case_ecg 12 × 1000 boyutundadır.
 
-### Prompt 1.2: Altı etiket için tek boyutlu bir ağ
+## Durak 2: RR kuralı ve altı etiket için tek boyutlu bir evrişimli ağ
 
-**Amaç.** Bu promptla 12 derivasyonun sinyalinin tamamını okuyan ve aynı anda altı etiket veren bir ağ eğitilir. Eğitim yaklaşık bir dakika sürer.
+[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-05/NB05_zaman_serisi_ve_ekg_yapay_zekasi.ipynb#scrollTo=stop-2-prompt) · [Ders sayfasında Konu 2](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-05/ders.html#topic-2)
+
+### Prompt 2.1: Altı ritim etiketi için tek boyutlu bir evrişimli ağ
 
 ```text
-Rol: Kod yazmayan bir kardiyoloğa yardım ediyorsun. Yazacağın kodu Jupyter Notebook'uma yapıştırıp
-çalıştıracağım.
-Bağlam: 10 saniyelik 12 derivasyonlu EKG'leri okuyan ve altı ritim bulgusunu aynı anda tanıyan bir
-ağ eğitmek ve bu ağın bulguları yeni kayıtlarda ne kadar iyi ayırdığını öğrenmek istiyorum.
-Veri: Jupyter Notebook'ta "veri" adında bir tablo var; klinik ortamda alınmış 10 saniyelik 12
-derivasyonlu EKG'lerden oluşan herkese açık PTB-XL veri setinden 6.539 kayıt tutar. Her satır bir
-kayıttır: "küme" sütunu kaydın kümesini verir ("eğitim": 1. ve 2. katlar, 4.356 kayıt; "doğrulama":
-9. kat, 2.183 kayıt). "EKG" sütununun her hücresi kaydı, 100 Hz'de alınmış 12 derivasyon × 1.000
-örnekten oluşan ve mV cinsinden değerler içeren bir dizi olarak tutar; derivasyonların sırası D1,
-D2, D3, aVR, aVL, aVF ve V1-V6'dır. "SR", "AFIB", "STACH", "SBRAD", "SARRH" ve "PVC" adlı altı
-sütun, kardiyologlar ilgili ifadeyi verdiyse 1, vermediyse 0'dır. Bu ifadeler sırasıyla sinüs ritmi,
-atriyal fibrilasyon, sinüs taşikardisi, sinüs bradikardisi, sinüs aritmisi ve ventriküler erken
-vurulardır.
-Görev: Altı etiketin her birine bir skor veren tek boyutlu bir evrişimli ağ kur. Ağda zaman boyunca
-dört evrişim katmanı bulunur; her katmanın adımı 2'dir ve her katmanı batch normalizasyonu ile ReLU
-izler. Katmanlar sırasıyla 12 derivasyon üzerinde 7 örneklik 32 çekirdek, ardından 5 örneklik 64
-çekirdek, 5 örneklik 64 çekirdek ve 3 örneklik 128 çekirdekten oluşur. 128 kanalın her birinin zaman
-boyunca ortalaması, altı çıktısı olan son bir doğrusal katmana verilir. Eğitimden önce sinyallerin
-değerlerini −5 ile 5 mV aralığıyla sınırla. Ağı eğitim kayıtlarıyla, karıştırılmış 64 kayıtlık
-gruplar hâlinde 15 epoch boyunca eğit; kayıp olarak altı etiketin ikili çapraz entropisini,
-optimizasyon algoritması olarak Adam'ı kullan. Tek döngülü (one-cycle) bir öğrenme hızı kullan ve en
-yüksek değerini 0,003 yap. Her epoch'tan sonra doğrulama kayıtlarında her etiketin ROC eğrisi
-altındaki alanını (AUC) ve bunların ortalamasını hesapla; ortalamanın en yüksek olduğu epoch'un
-ağırlıklarını sakla. Rastgele seçimler her çalıştırmada aynı olsun; bunun için başlangıç değeri
-olarak 2026 sayısını kullan.
-Kısıtlar: Yalnızca bu tabloyu kullan. Kod dosya okumamalı, internetten bir şey indirmemeli ve
-program kurmamalıdır.
-Çıktı: Parametre sayısını, her epoch'un ortalama AUC değerini ve en iyi epoch'u yazdır; en iyi
-ortalama AUC değerini üç ondalık basamakla "cevap" adıyla sakla.
-Test: Ağın 59.622 parametresi olmalı ve ortalama AUC 0,5 ile 1 arasında olmalı.
+Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
+1. PTB-XL veri setinin kayıt tablosunu https://physionet.org/files/ptb-xl/1.0.3/ptbxl_database.csv
+adresinden ptbxl klasörüne indir (dosya varsa yeniden indirme), ecg_id sütununu indeks yaparak oku
+ve strat_fold değeri 1, 2 ya da 9 olan kayıtları tut: 1 ve 2 eğitim, 9 doğrulama kümesidir.
+scp_codes sütunundaki metinleri ast.literal_eval ile sözlüğe çevir.
+2. Bu kayıtların 100 Hz'deki dosyalarını, https://physionet.org/files/ptb-xl/1.0.3/ adresine
+filename_lr sütunundaki yolu ve ".dat" ekini ekleyerek ptbxl klasöründeki aynı yola indir; var olan
+dosyaları atla ve indirmeyi 16 iş parçacığıyla (ThreadPoolExecutor) yap. Her dosya küçük sonlu 16
+bitlik işaretli tamsayılardan oluşmaktadır: 1.000 örneğin her biri için 12 derivasyon art arda yer
+almaktadır ve değerler 1000'e bölündüğünde mV vermektedir. Kayıtları kayıt × 12 × 1000 boyutunda bir
+float32 dizisine yerleştir ve değerleri −5 ile 5 mV aralığıyla sınırla.
+3. Her kayıt için SR, AFIB, STACH, SBRAD, SARRH ve PVC ifadeleri sözlükte varsa 1, yoksa 0 olan altı
+etiketi hazırla.
+4. PyTorch ile bir ağ kur: Zaman boyunca adımı 2 olan ve her birini batch normalizasyonu ile
+ReLU'nun izlediği dört Conv1d katmanı (12 kanaldan 7 örneklik 32 çekirdek, ardından 5 örneklik 64, 5
+örneklik 64 ve 3 örneklik 128 çekirdek; padding çekirdek uzunluğunun yarısı, aşağı yuvarlanmış), 128
+kanalın her birinin zaman boyunca ortalaması ve altı çıktılı bir doğrusal katman. Parametrelerin
+sayısını n_params adıyla sakla.
+5. torch.manual_seed(2026) ile başla. Ağı eğitim kayıtlarıyla, her epoch'ta karıştırılan 64 kayıtlık
+batch'ler hâlinde 15 epoch boyunca eğit: Kayıp BCEWithLogitsLoss, optimizasyon algoritması Adam,
+öğrenme hızı en yüksek değeri 0,003 olan OneCycleLR. Her epoch'un sonunda doğrulama kayıtlarında
+altı etiketin AUC değerlerinin ortalamasını yazdır; en yüksek ortalamayı best_auc, bu ortalamanın
+epoch'unu best_epoch adıyla sakla.
 ```
 
-**Beklenen sonuç:** "cevap" = 0,881
+**Beklenen sonuç.** Ağın parametre sayısı (n_params) 59.622'dir ve doğrulama kümesindeki en iyi ortalama AUC (best_auc) 0,80 ile 0,97 arasındadır.
 
-### Prompt 1.3: Test katında her etiket
+## Durak 3: RR aralıkları üzerinde GRU ve LSTM
 
-**Amaç.** Bu promptla dersin ağı, hiç görmediği kayıtlarda etiket etiket değerlendirilir.
+[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-05/NB05_zaman_serisi_ve_ekg_yapay_zekasi.ipynb#scrollTo=stop-3-prompt) · [Ders sayfasında Konu 3](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-05/ders.html#topic-3)
+
+### Prompt 3.1: RR aralıklarını okuyan bir GRU
 
 ```text
-Rol: Kod yazmayan bir kardiyoloğa yardım ediyorsun. Yazacağın kodu Jupyter Notebook'uma yapıştırıp
-çalıştıracağım.
-Bağlam: Altı ritim bulgusunun her biri için bir ağın, bulguyu taşıyan 12 derivasyonlu EKG'leri
-taşımayanlardan ne kadar iyi ayırdığını öğrenmek istiyorum.
-Veri: Jupyter Notebook'ta "veri" adında bir tablo var; PTB-XL'in test katındaki 2.198 kaydı tutar.
-Her satır bir kayıttır: "kayıt" sütunu kaydın numarasını verir. "SR", "AFIB", "STACH", "SBRAD",
-"SARRH" ve "PVC" adlı altı sütun, kardiyologlar ilgili ifadeyi verdiyse 1, vermediyse 0'dır. Bu
-ifadeler sırasıyla sinüs ritmi, atriyal fibrilasyon, sinüs taşikardisi, sinüs bradikardisi, sinüs
-aritmisi ve ventriküler erken vurulardır. "olasılık SR" ile "olasılık PVC" arasındaki altı sütun, 1.
-ve 2. katlarla eğitilmiş tek boyutlu evrişimli bir ağın altı etikete verdiği olasılıkları tutar.
-Görev: Altı etiketin her biri için, o etiketin olasılığının 0 ve 1 değerlerinden oluşan kendi
-sütununa karşı ROC eğrisi altındaki alanını (AUC) hesapla. Altı ROC eğrisini tek bir şekilde çiz ve
-her birinin AUC değerini açıklamaya yaz.
-Kısıtlar: Yalnızca bu tabloyu kullan. Kod dosya okumamalı, internetten bir şey indirmemeli ve
-program kurmamalıdır.
-Çıktı: Etiketi, o etiketi taşıyan kayıt sayısını ve AUC değerini gösteren küçük bir tablo yazdır;
-"AFIB" etiketinin AUC değerini üç ondalık basamakla "cevap" adıyla sakla.
-Test: Her AUC 0 ile 1 arasında olmalı; bir kayıt birkaç etiket taşıyabildiği için kayıt sayılarının
-toplamı en az 2.198 olmalı.
+Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
+1. PTB-XL veri setinin kayıt tablosunu https://physionet.org/files/ptb-xl/1.0.3/ptbxl_database.csv
+adresinden ptbxl klasörüne indir (dosya varsa yeniden indirme), ecg_id sütununu indeks yaparak oku
+ve strat_fold değeri 1, 2, 9 ya da 10 olan kayıtları tut: 1 ve 2 eğitim, 9 doğrulama, 10 test
+kümesidir. scp_codes sütunundaki metinleri ast.literal_eval ile sözlüğe çevir; SR, AFIB, STACH,
+SBRAD, SARRH ve PVC ifadeleri sözlükte varsa 1, yoksa 0 olan altı etiketi hazırla.
+2. Kayıtların 100 Hz'deki dosyalarını, https://physionet.org/files/ptb-xl/1.0.3/ adresine
+filename_lr sütunundaki yolu ve ".dat" ekini ekleyerek ptbxl klasöründeki aynı yola 16 iş
+parçacığıyla indir; var olan dosyaları atla. Her dosya küçük sonlu 16 bitlik işaretli tamsayılardan
+oluşmaktadır: 1.000 örneğin her biri için 12 derivasyon art arda yer almaktadır ve değerler 1000'e
+bölündüğünde mV vermektedir.
+3. Her kaydın R tepelerini bul: Her derivasyonu 5-15 Hz'lik 2. dereceden bir Butterworth süzgeciyle
+filtfilt kullanarak süz, np.gradient ile türevini al ve 100 ile çarp, karesini al ve 15 örneklik bir
+hareketli ortalamayla düzleştir. Her derivasyonun sonucunu kendi 99. yüzdeliğine böl ve 12
+derivasyonu topla. scipy.signal.find_peaks ile toplamın 99. yüzdeliğinin 0,3 katından yüksek ve
+birbirinden en az 25 örnek uzak tepelerini bul. RR aralıklarını saniye cinsinden hesapla.
+4. Her kaydın ilk 32 RR aralığını (RR - 0,8) / 0,2 ile ölçekle, kısa dizileri sonlarına sıfır
+ekleyerek 32'ye tamamla ve her dizinin gerçek uzunluğunu sakla.
+5. torch.manual_seed(2026) ile başla. Bir girdisi ve 16 sayılık bir gizli durumu olan bir GRU
+(batch_first=True) ve son durumundan altı etikete giden doğrusal bir katman kur; dizileri
+pack_padded_sequence ile ver. Parametre sayısını n_params adıyla sakla. Ağı eğitim kümesinde 60
+epoch boyunca, karıştırılmış 64 kayıtlık batch'lerle, BCEWithLogitsLoss ve öğrenme hızı 0,01 olan
+Adam ile eğit; doğrulama kümesinde ortalama AUC'si en yüksek epoch'un ağırlıklarını sakla.
+6. Bu ağla test kümesinde her etiketin AUC değerini hesaplayıp bir tablo olarak yazdır ve AFIB
+etiketinin AUC değerini auc_af adıyla sakla.
 ```
 
-**Beklenen sonuç:** "cevap" = 0,975
+**Beklenen sonuç.** GRU'nun parametre sayısı (n_params) 1.014'tür ve test kümesinde AF'nin AUC değeri (auc_af) en az 0,90'dır.
 
-### Prompt 1.4: 9. katta seçilen eşikler
+## Durak 4: Etiket etiket AUC ve eşikler
 
-**Amaç.** Bu promptla olasılıklar, her etiket için 9. katta seçilip 10. katta değerlendirilen bir eşikle kararlara dönüştürülür.
+[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-05/NB05_zaman_serisi_ve_ekg_yapay_zekasi.ipynb#scrollTo=stop-4-prompt) · [Ders sayfasında Konu 4](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-05/ders.html#topic-4)
+
+### Prompt 4.1: Test kümesinde her etiket ve 9. katta seçilen eşikler
 
 ```text
-Rol: Kod yazmayan bir kardiyoloğa yardım ediyorsun. Yazacağın kodu Jupyter Notebook'uma yapıştırıp
-çalıştıracağım.
-Bağlam: Bir ağın altı ritim bulgusu için verdiği olasılıkları, her bulgu için testten ayrı tutulan
-kayıtlarda seçilmiş bir eşikle kararlara dönüştürmek istiyorum.
-Veri: Jupyter Notebook'ta "veri" adında bir tablo var; PTB-XL'in 9. ve 10. katlarındaki 4.381 kaydı
-tutar. Her satır bir kayıttır: "kayıt" sütunu kaydın numarasını, "küme" sütunu ise kümesini verir
-("doğrulama": 9. kat; "test": 10. kat). "SR", "AFIB", "STACH", "SBRAD", "SARRH" ve "PVC" adlı altı
-sütun, kardiyologlar ilgili ifadeyi verdiyse 1, vermediyse 0'dır. Bu ifadeler sırasıyla sinüs ritmi,
-atriyal fibrilasyon, sinüs taşikardisi, sinüs bradikardisi, sinüs aritmisi ve ventriküler erken
-vurulardır. "olasılık SR" ile "olasılık PVC" arasındaki altı sütun, 1. ve 2. katlarla eğitilmiş tek
-boyutlu evrişimli bir ağın altı etikete verdiği olasılıkları tutar.
-Görev: Her etiket için doğrulama kayıtlarında, duyarlılık ile özgüllüğün toplamının en yüksek olduğu
-olasılık eşiğini seç. Her eşiği test kayıtlarına uygula: Bir etiketin olasılığı eşiğine ulaştığında
-o etiket verilir. Her etiketin test kayıtlarındaki duyarlılığını, özgüllüğünü ve pozitif öngörü
-değerini hesapla.
-Kısıtlar: Yalnızca bu tabloyu kullan. Kod dosya okumamalı, internetten bir şey indirmemeli ve
-program kurmamalıdır.
-Çıktı: Etiketi, eşiğini ve üç değeri gösteren bir tablo yazdır; "AFIB" etiketinin test
-kayıtlarındaki pozitif öngörü değerini üç ondalık basamakla "cevap" adıyla sakla.
-Test: Eşikler yalnızca doğrulama kayıtlarından gelmeli; her duyarlılık ve özgüllük 0 ile 1 arasında
-olmalı.
+Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
+1. Prompt 2.1'deki ağı 1-5. adımlardaki gibi kur ve eğit; ancak strat_fold değeri 10 olan test
+kayıtlarını da tut ve indir. Eğitimden sonra en iyi epoch'un ağırlıklarını ağa geri yükle.
+2. Ağın doğrulama (9. kat) ve test (10. kat) kayıtları için altı etiketin olasılıklarını sigmoid
+fonksiyonuyla hesapla.
+3. Her etiket için doğrulama kayıtlarında duyarlılık ile özgüllüğün toplamının en yüksek olduğu
+eşiği sklearn.metrics.roc_curve ile seç. Bu eşiği test kayıtlarına uygula: Olasılık eşiğe
+ulaştığında etiket verilir.
+4. Her etiket için test kayıtlarındaki AUC değerini, seçilen eşiği ve bu eşikteki duyarlılığı,
+özgüllüğü ve pozitif öngörü değerini, indeksi etiket adı olan ve auc, threshold, se, sp ve ppv
+sütunlarını içeren label_table tablosunda sakla ve tabloyu yazdır.
+5. Altı etiketin test kayıtlarındaki ROC eğrilerini tek bir grafikte, her eğrinin açıklamasında
+etiketin AUC değeriyle çiz.
 ```
 
-**Beklenen sonuç:** "cevap" = 0,636
+**Beklenen sonuç.** label_table tablosunda altı etiketin her biri için bir satır bulunmaktadır. AFIB'in test kümesindeki AUC değeri en az 0,93'tür ve bütün eşikler 0 ile 1 arasındadır.
 
-### Prompt 1.5: PhysioNet 2020 Challenge'ın dokuz sınıfı
+## Durak 5: Mini proje: PhysioNet 2020 Challenge'ın dokuz sınıfı
 
-**Amaç.** Bu promptla PhysioNet 2020 Challenge'ın veri tabanlarından biri olan CPSC 2018'in dokuz sınıfı için eğitilmiş bir ağ, sınıf sınıf değerlendirilir. Eğitim yaklaşık bir dakika sürer.
+[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-05/NB05_zaman_serisi_ve_ekg_yapay_zekasi.ipynb#scrollTo=stop-5-prompt) · [Ders sayfasında Konu 5](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-05/ders.html#topic-5)
+
+### Prompt 5.1: PhysioNet 2020 Challenge'ın dokuz sınıfı
 
 ```text
-Rol: Kod yazmayan bir kardiyoloğa yardım ediyorsun. Yazacağın kodu Jupyter Notebook'uma yapıştırıp
-çalıştıracağım.
-Bağlam: Bir ağın normal EKG'den ST yükselmesine kadar dokuz 12 derivasyonlu EKG bulgusunu aynı anda
-ne kadar iyi tanıdığını ve hangi bulguları kaçırdığını öğrenmek istiyorum.
-Veri: Jupyter Notebook'ta "veri" adında bir tablo var; PTB-XL'in test katındaki 2.198 kaydı tutar.
-Her satır bir kayıttır: "kayıt" sütunu kaydın numarasını verir. "Normal", "AF", "I-AVB", "LBBB",
-"RBBB", "PAC", "PVC", "STD" ve "STE" adlı dokuz sütun, kardiyologlar ilgili bulguyu verdiyse 1,
-vermediyse 0'dır. Bu bulgular sırasıyla normal EKG, atriyal fibrilasyon, birinci derece
-atriyoventriküler blok, sol ve sağ dal bloğu, atriyal ve ventriküler erken vurular, ST çökmesi ve ST
-yükselmesidir; yani PhysioNet 2020 Challenge'ın veri tabanlarından biri olan China Physiological
-Signal Challenge 2018'in dokuz sınıfıdır. "olasılık Normal" ile "olasılık STE" arasındaki dokuz
-sütun, 1. ve 2. katlarla eğitilmiş tek boyutlu evrişimli bir ağın dokuz sınıfa verdiği olasılıkları
-tutar.
-Görev: Dokuz sınıfın her biri için o sınıfı taşıyan kayıtları say ve sınıfın olasılığının 0 ve 1
-değerlerinden oluşan kendi sütununa karşı ROC eğrisi altındaki alanını (AUC) hesapla. Dokuz AUC
-değerini en düşükten en yükseğe sıralanmış yatay bir çubuk grafikle çiz ve 0,5 düzeyine kesikli bir
-çizgi ekle.
-Kısıtlar: Yalnızca bu tabloyu kullan. Kod dosya okumamalı, internetten bir şey indirmemeli ve
-program kurmamalıdır.
-Çıktı: Sınıfı, kayıt sayısını ve AUC değerini gösteren bir tablo yazdır; dokuz sınıfın ortalama AUC
-değerini üç ondalık basamakla "cevap" adıyla sakla.
-Test: Her AUC 0 ile 1 arasında olmalı ve tablodaki her sınıfın en az bir kaydı bulunmalı.
+Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
+1. Prompt 2.1'deki kayıtları 1. ve 2. adımlardaki gibi indir ve oku; ancak strat_fold değeri 10 olan
+test kayıtlarını da tut ve indir.
+2. PhysioNet 2020 Challenge'ın veri tabanlarından biri olan CPSC 2018'in dokuz sınıfı için her kayda
+dokuz etiket ver: Normal için NORM, AF için AFIB, I-AVB için 1AVB, LBBB için CLBBB, RBBB için CRBBB,
+PAC için PAC, PVC için PVC, STD için STD_ ve STE için STE_ ifadesi kaydın sözlüğünde varsa 1, yoksa
+0.
+3. Prompt 2.1'deki ağı dokuz çıktıyla kur ve 5. adımdaki gibi eğit; doğrulama kümesinde dokuz
+sınıfın ortalama AUC'si en yüksek epoch'un ağırlıklarını ağa geri yükle.
+4. Test kümesinde her sınıfın kayıt sayısını ve AUC değerini, indeksi sınıfın adı olan ve records
+ile auc sütunlarını içeren class_table tablosunda sakla ve yazdır. Dokuz AUC değerini en düşükten en
+yükseğe sıralanmış yatay bir çubuk grafikle çiz ve 0,5 düzeyine kesikli bir çizgi ekle.
+5. Dokuz sınıfın ortalama AUC değerini mean_auc adıyla sakla.
 ```
 
-**Beklenen sonuç:** "cevap" = 0,848
+**Beklenen sonuç.** class_table tablosunda dokuz sınıfın her biri için bir satır bulunmaktadır. Ortalama AUC (mean_auc) 0,75 ile 0,95 arasındadır ve sol dal bloğunun (LBBB) AUC değeri en az 0,95'tir.
 
-## Durak 2: ST yükselmesi: Medyan atım, J noktası ve alarm
+## Durak 6: Medyan atım, J noktası ve STEMI alarmı
 
-*[Ders sayfası, uygulama durağı 2](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-05/ders.html#stop-2) · Jupyter Notebook: «Durak 2 · Prompt ile uygulama», [Colab'da açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-05/NB05_zaman_serisi_ve_ekg_yapay_zekasi.ipynb#scrollTo=stop-2-prompt)*
+[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-05/NB05_zaman_serisi_ve_ekg_yapay_zekasi.ipynb#scrollTo=stop-6-prompt) · [Ders sayfasında Konu 6](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-05/ders.html#topic-6)
 
-Haftanın vakası olan 13913 numaralı kayıt, burada bir STEMI alarmının okuduğu gibi okunur. Tek tek atımlar R tepelerine göre hizalanır ve medyanları her derivasyon için temiz bir atım verir. J noktasındaki ST sapması PR segmentine göre ölçülür, alarmın kararını evrensel tanımın ölçütleri verir; aynı alarm daha sonra test katındaki sol dal bloklu kayıtlarda denenir.
-
-### Prompt 2.1: Vakanın medyan atımı
-
-**Amaç.** Bu promptla vakanın tek tek atımlarından, bir EKG cihazının yazılımının ölçümden önce yaptığı gibi, her derivasyon için temiz bir atım oluşturulur.
+### Prompt 6.1: Medyan atımda ST sapması ve STEMI alarmı
 
 ```text
-Rol: Kod yazmayan bir kardiyoloğa yardım ediyorsun. Yazacağın kodu Jupyter Notebook'uma yapıştırıp
-çalıştıracağım.
-Bağlam: ST segmenti ölçülmeden önce 10 saniyelik 12 derivasyonlu bir EKG'nin medyan atımını, yani
-her derivasyon için temiz bir atımı oluşturmak istiyorum.
-Veri: Jupyter Notebook'ta "veri" adında bir tablo var; PTB-XL'in 13913 numaralı kaydını, yani 68
-yaşında bir erkeğin 100 Hz'de alınmış 10 saniyelik 12 derivasyonlu EKG'sini tutar. Her satır, bir
-öncekinden 10 ms sonra alınmış bir örnektir: "zaman" sütunu örneğin zamanını saniye olarak verir,
-"I" ile "V6" arasındaki on iki sütun on iki derivasyonun değerlerini mV olarak tutar; "R tepesi"
-sütunu ise R tepelerinin bulunduğu örneklerde 1, diğer örneklerde 0'dır.
-Görev: Her atımı R tepesinden 0,30 s önceden 0,55 s sonraya kadar kes ve yalnızca penceresi tamamen
-10 saniyenin içinde kalan atımları tut. Her derivasyon için bu atımların örnek örnek medyanını al:
-Medyan atım budur. V2'nin medyan atımını, V2'nin tek tek atımlarının üzerine çiz; tek tek atımlar
-açık gri olsun ve yatay eksende R tepesine göre zaman ms olarak yer alsın.
-Kısıtlar: Yalnızca bu tabloyu kullan. Kod dosya okumamalı, internetten bir şey indirmemeli ve
-program kurmamalıdır.
-Çıktı: Kullanılan atım sayısını yazdır ve "cevap" adıyla sakla.
-Test: Her atım −300 ile 550 ms arasında 86 örnek içermeli; V2'nin medyan atımı her örnekte tek tek
-atımların aralığında kalmalı.
+Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
+1. PTB-XL veri setinin kayıt tablosunu https://physionet.org/files/ptb-xl/1.0.3/ptbxl_database.csv
+adresinden ptbxl klasörüne indir (dosya varsa yeniden indirme), ecg_id sütununu indeks yaparak oku
+ve strat_fold değeri 9 ya da 10 olan kayıtları tut. Cinsiyeti 0 erkek, 1 kadın olarak; 90 yaş ve
+üstünü 300 olarak saklayan tabloda 300 yaşlarını 90 yap. infarction_stadium1 ya da
+infarction_stadium2 sütunu "Stadium I" ya da "Stadium I-II" olan kayıtları akut enfarktüs say.
+2. Bu kayıtların 100 Hz'deki dosyalarını, https://physionet.org/files/ptb-xl/1.0.3/ adresine
+filename_lr sütunundaki yolu ve ".dat" ekini ekleyerek ptbxl klasöründeki aynı yola 16 iş
+parçacığıyla indir; var olan dosyaları atla. Her dosya küçük sonlu 16 bitlik işaretli tamsayılardan
+oluşmaktadır: 1.000 örneğin her biri için I, II, III, aVR, aVL, aVF, V1-V6 derivasyonları art arda
+yer almaktadır ve değerler 1000'e bölündüğünde mV vermektedir.
+3. Her kaydın R tepelerini prompt 3.1'in 3. adımındaki yöntemle bul. R tepesinden 30 örnek önceden
+55 örnek sonrasına kadar uzanan ve kaydın içinde kalan bütün pencerelerin örnek örnek medyanını
+alarak medyan atımı (12 × 86) oluştur.
+4. Medyan atımda QRS başlangıcını ve J noktasını bul: Her derivasyonu 1-40 Hz'lik 2. dereceden
+Butterworth süzgeciyle filtfilt kullanarak süz, np.gradient ile türevini al, mutlak değerlerini
+derivasyonlar boyunca toplayıp 100 ile çarp (toplam eğim). R tepesi 30. örnektedir. 18. ile 44.
+örnekler arasındaki toplam eğimin en büyük değerinin yüzde 8'i düzeydir. QRS başlangıcı için 18. ile
+30. örnekler arasında toplam eğimin en büyük olduğu örnekten geriye doğru git ve düzeyin altına
+inilen ilk örnekte dur (en fazla 18. örneğe kadar). J noktası için 30. ile 38. örnekler arasında
+toplam eğimin en büyük olduğu örnekten ileriye doğru git ve düzeyin altına inilen ilk örnekte dur
+(en fazla 44. örneğe kadar).
+5. Her derivasyonun ST sapmasını J noktasındaki değerden, QRS başlangıcından 6 örnek önce başlayıp 2
+örnek önce biten aralığın ortalamasını çıkararak hesapla. Bir derivasyonun eşiği V2 ve V3'te 40 yaş
+ve üstündeki erkekler için 0,2 mV, 40 yaşın altındaki erkekler için 0,25 mV, kadınlar için 0,15 mV;
+diğer derivasyonlarda 0,1 mV'dur. Anterior (V1-V6), inferior (II, III, aVF) ya da lateral (I, aVL)
+gruptan en az iki derivasyon eşiğine ulaştığında alarm ver.
+6. Her kayıt için bir satır içeren ve akut enfarktüs (acute) ile alarm (alarm) sütunlarını taşıyan
+st_table tablosunu sakla. Alarmın akut enfarktüslere göre duyarlılığını, özgüllüğünü ve pozitif
+öngörü değerini yazdır ve 13913 numaralı kaydın alarmını case_alarm adıyla sakla.
 ```
 
-**Beklenen sonuç:** "cevap" = 19
+**Beklenen sonuç.** st_table tablosunda 9. ve 10. katlardaki 4.381 kayda yakın sayıda satır bulunmaktadır. Alarm birkaç yüz kez çalmakta, akut enfarktüslerin en az yüzde 30'unu bulmakta ve 13913 numaralı kayıtta da çalmaktadır (case_alarm).
 
-### Prompt 2.2: J noktasında ST ve evrensel tanımın ölçütleri
+## Durak 7: QT aralığı ve QTc uzaması için bir risk skoru
 
-**Amaç.** Bu promptla vakanın on iki derivasyonundaki ST sapması ölçülür ve otomatik bir STEMI alarmının yaptığı gibi evrensel tanımın ölçütleri uygulanır.
+[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-05/NB05_zaman_serisi_ve_ekg_yapay_zekasi.ipynb#scrollTo=stop-7-prompt) · [Ders sayfasında Konu 7](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-05/ders.html#topic-7)
+
+### Prompt 7.1: Yatan dört hasta için QTc ve risk skoru
 
 ```text
-Rol: Kod yazmayan bir kardiyoloğa yardım ediyorsun. Yazacağın kodu Jupyter Notebook'uma yapıştırıp
-çalıştıracağım.
-Bağlam: Bir medyan atımın on iki derivasyonunda J noktasındaki ST sapmasını ölçmek ve EKG'nin
-miyokard enfarktüsünün dördüncü evrensel tanımındaki ST ölçütlerini karşılayıp karşılamadığını
-görmek istiyorum.
-Veri: Jupyter Notebook'ta "veri" adında bir tablo var; PTB-XL'in 13913 numaralı kaydının, yani 68
-yaşında bir erkeğin EKG'sinin 12 derivasyonuna ait medyan atımı tutar. Medyan atım, R tepelerine
-göre hizalanmış tek tek atımların örnek örnek medyanıdır. Her satır, bir öncekinden 10 ms sonra
-gelen bir örnektir: "zaman" sütunu örneğin R tepesine göre zamanını −300 ile 550 ms arasında ms
-olarak verir, "I" ile "V6" arasındaki on iki sütun ise on iki derivasyonun değerlerini mV olarak
-tutar. Bu medyan atımda QRS kompleksi, on iki derivasyonun eğimlerinin gösterdiği gibi, R tepesinden
-70 ms önce başlar ve R tepesinden 50 ms sonra J noktasında biter.
-Görev: Her derivasyon için referans düzeyi olarak R tepesinden 130, 120, 110 ve 100 ms önceki
-değerlerin ortalamasını al; bunlar PR segmentinin, QRS başlangıcından 20 ms önce biten 40 ms'sidir.
-Bir derivasyonun ST sapması, R tepesinden 50 ms sonraki J noktasındaki değerinden referans düzeyinin
-çıkarılmasıyla bulunur. Bir derivasyon, J noktasındaki ST yükselmesi kendi eşiğine ulaştığında
-miyokard enfarktüsünün dördüncü evrensel tanımındaki ölçütü karşılar. Eşikler V2 ve V3 için 40 yaş
-ve üstündeki erkeklerde 0,2 mV, 40 yaşın altındaki erkeklerde 0,25 mV, kadınlarda 0,15 mV; diğer
-bütün derivasyonlarda ise 0,1 mV'tur. Aynı gruptaki en az iki derivasyon ölçütü karşıladığında alarm
-çalar. Ardışık derivasyon grupları anterior (V1-V6), inferior (D2, D3 ve aVF; tablodaki "II", "III"
-ve "aVF" sütunları) ve lateraldir (D1 ve aVL; tablodaki "I" ve "aVL" sütunları); aVR hiçbir gruba
-girmez.
-Kısıtlar: Yalnızca bu tabloyu kullan. Kod dosya okumamalı, internetten bir şey indirmemeli ve
-program kurmamalıdır.
-Çıktı: Her derivasyonun ST sapmasını mV ve mm olarak (1 mm = 0,1 mV), ölçütü karşılayan
-derivasyonları ve alarmın çaldığı grupları yazdır; ölçütü karşılayan derivasyonların sayısını
-"cevap" adıyla sakla.
-Test: D3'ün (tablodaki "III" sütunu) ve aVR'nin ST sapmaları negatif olmalı; çünkü kardiyologların
-raporu D3'te ST çökmesi tanımlamaktadır.
+Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
+1. Sanal kliniğin yatan dört hastasının tablosunu
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/ward.csv
+adresinden indir (sütunlar: patient_id, age, sex (F ya da M), main_diagnosis (none, CCS, ACS, HFrEF,
+HFpEF), loop_diuretic (1 ya da 0), potassium (mmol/L), qt_drugs (QT'yi uzatan ilaç sayısı), sepsis
+(1 ya da 0)). Her hastanın EKG'sini aynı adresteki ecg/<patient_id>.csv dosyasından indir: Dosyada
+I, II, III, aVR, aVL, aVF, V1-V6 adlı 12 sütun ve 500 Hz'de 10 saniyelik 5.000 satır vardır;
+değerler mV cinsindendir.
+2. Her EKG'nin R tepelerini prompt 3.1'in 3. adımındaki yöntemle, sayıları 500 Hz'e göre
+ölçekleyerek bul (hareketli ortalama 75 örnek, tepeler arasında en az 125 örnek) ve ortalama RR
+aralığını saniye cinsinden hesapla. Medyan atımı, R tepesinden 0,30 s önceden 0,55 s sonrasına kadar
+uzanan pencerelerin medyanı olarak oluştur.
+3. QRS başlangıcını prompt 6.1'in 4. adımındaki gibi bul (süreleri 500 Hz'e çevirerek: R tepesinden
+60 ms önce ile 70 ms sonra arasındaki toplam eğim ve 10 ms'lik bir düzleştirme). T dalgasının sonunu
+V5 derivasyonunda teğet yöntemiyle bul: J noktasından 80 ms sonra başlayan ve bir sonraki R tepesine
+kalan yolun yüzde 70'inde biten aralıkta taban çizgisinden en uzak noktayı T tepesi say; tepeden
+sonraki 200 ms içinde en dik inişin teğetini taban çizgisine kadar uzat. Taban çizgisi, QRS
+başlangıcından 60 ms önce başlayıp 20 ms önce biten aralığın ortalamasıdır. QT, QRS başlangıcından T
+sonuna kadar geçen süredir.
+4. QTc'yi Bazett formülüyle (QT / RR^0,5) hesapla. Tisdale risk skorunu hesapla: 68 yaş ve üstü 1,
+kadın 1, kıvrım diüretiği 1, potasyum 3,5 mmol/L ya da altı 2, QTc 450 ms ya da üstü 2, akut
+miyokard enfarktüsü (ACS) 2, bir QT ilacı 3, iki ya da daha fazla ilaç 6, sepsis 3, kalp
+yetersizliği (HFrEF ya da HFpEF) 3 puan. 6 puan ve altı düşük, 7-10 orta, 11 ve üstü yüksek risktir.
+5. İndeksi patient_id olan ve qtc, points ve risk sütunlarını içeren ward_table tablosunu sakla ve
+yazdır.
 ```
 
-**Beklenen sonuç:** "cevap" = 9
+**Beklenen sonuç.** ward_table tablosunda dört hasta bulunmaktadır. QTc değerleri 350 ile 550 ms arasındadır ve VC-0335 numaralı hastanın puanı en az 10'dur.
 
-### Prompt 2.3: Sol dal bloğunda alarm
+## Durak 8: 24 saatlik bir Holter kaydı: Pencereler, AF yükü ve yanlış alarmlar
 
-**Amaç.** Bu promptla aynı alarm test katındaki bütün kayıtlarda denenir ve ölçütlerin uygulanamadığı sol dal bloğunda ne yaptığı görülür.
+[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-05/NB05_zaman_serisi_ve_ekg_yapay_zekasi.ipynb#scrollTo=stop-8-prompt) · [Ders sayfasında Konu 8](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-05/ders.html#topic-8)
+
+### Prompt 8.1: Holter kaydında pencereler ve AF yükü
 
 ```text
-Rol: Kod yazmayan bir kardiyoloğa yardım ediyorsun. Yazacağın kodu Jupyter Notebook'uma yapıştırıp
-çalıştıracağım.
-Bağlam: Miyokard enfarktüsünün dördüncü evrensel tanımındaki ST ölçütlerine dayanan otomatik bir
-STEMI alarmını bir test kümesinin bütün EKG'lerine uygulamak ve alarmın tam sol dal bloğunda ne
-sıklıkla çaldığını görmek istiyorum.
-Veri: Jupyter Notebook'ta "veri" adında bir tablo var; PTB-XL'in test katındaki 2.198 kaydı tutar.
-Her satır bir kayıttır: "kayıt" sütunu kaydın numarasını, "cinsiyet" hastanın cinsiyetini ("E" ya da
-"K"), "yaş" ise yaşını verir; "LBBB" sütunu kardiyologlar tam sol dal bloğu tanımladıysa 1,
-tanımlamadıysa 0'dır. "I" ile "V6" arasındaki on iki sütun, on iki derivasyonun ST sapmasını mV
-olarak tutar: Kaydın medyan atımında J noktasındaki değerden PR segmentinin düzeyi çıkarılmıştır.
-Görev: Bir derivasyon, J noktasındaki ST yükselmesi kendi eşiğine ulaştığında miyokard enfarktüsünün
-dördüncü evrensel tanımındaki ölçütü karşılar. Eşikler V2 ve V3 için 40 yaş ve üstündeki erkeklerde
-0,2 mV, 40 yaşın altındaki erkeklerde 0,25 mV, kadınlarda 0,15 mV; diğer bütün derivasyonlarda ise
-0,1 mV'tur. Aynı gruptaki en az iki derivasyon ölçütü karşıladığında alarm çalar. Ardışık derivasyon
-grupları anterior (V1-V6), inferior (D2, D3 ve aVF; tablodaki "II", "III" ve "aVF" sütunları) ve
-lateraldir (D1 ve aVL; tablodaki "I" ve "aVL" sütunları); aVR hiçbir gruba girmez. Alarmı her kayda
-uygula; V2 ve V3'ün eşiklerini kaydın sahibi olan hastanın cinsiyetine ve yaşına göre seç. Bütün
-kayıtlar arasındaki ve sol dal bloğu olan kayıtlar arasındaki alarmları say.
-Kısıtlar: Yalnızca bu tabloyu kullan. Kod dosya okumamalı, internetten bir şey indirmemeli ve
-program kurmamalıdır.
-Çıktı: Bütün kayıtlar arasındaki ve sol dal bloğu olan kayıtlar arasındaki alarm sayılarını kayıt
-sayılarıyla birlikte yazdır; sol dal bloğu olan kayıtlar arasındaki alarm sayısını "cevap" adıyla
-sakla.
-Test: 2.198 kayıt bulunmalı ve bunların 54'ünde sol dal bloğu olmalı; bu kayıtlar arasındaki
-alarmlar 54'ten fazla olamaz.
+Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
+1. Sanal kliniğin VC-0128 numaralı hastasının 24 saatlik Holter kaydını
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/holter/VC-0128_beats.csv
+adresinden indir. Dosyada kayıt cihazının algıladığı her atım için bir satır vardır: time_s (kaydın
+başından itibaren saniye), rr_s (bir önceki atımdan bu yana geçen süre, s; ilk satırda boş) ve af
+(atım kardiyoloğun doğruladığı bir AF atağının içindeyse 1, değilse 0). Kayıt saat 08:00'de
+başlamaktadır. Aynı klasördeki VC-0128_events.csv dosyası, event sütunu "af" olan satırlarda AF
+ataklarının start_s ve end_s değerlerini vermektedir.
+2. Kaydı 30 saniyelik pencerelere böl. Her pencere için RR aralıklarının değişim katsayısını
+(standart sapma / ortalama), pencerenin gerçek durumunu (atımlarının yarısından fazlası AF ise AF)
+ve bir kalite kuralını (0,3 s'den kısa ya da 1,6 s'den uzun bir RR aralığı varsa kötü) hesapla.
+3. Değişim katsayısı 0,10'u aşan ve kalite kuralına göre kötü olmayan pencerelerde AF alarmı ver.
+Alarm sayısını, yanlış alarmları ve kaçırılan AF pencerelerini yazdır; yanlış alarmları gün saatine
+göre say.
+4. Alarm veren pencerelerin toplam süresinin 24 saate oranını burden_est, AF ataklarının toplam
+süresinin 24 saate oranını true_burden adıyla, ikisi de yüzde olarak sakla ve yazdır.
+5. RR aralıklarını 24 saat boyunca nokta grafiğiyle çiz, AF ataklarını gölgeli alanlarla göster ve
+yatay eksende saatleri 08:00'den başlayarak yaz.
 ```
 
-**Beklenen sonuç:** "cevap" = 51
+**Beklenen sonuç.** Gerçek AF yükü (true_burden) yüzde 15,4'tür ve pencerelerin kestirdiği yük (burden_est) yüzde 10 ile 20 arasındadır.
 
-## Durak 3: Uzun süreli izlem: Pencereler, AF yükü ve yanlış alarmlar
+## Haftanın projesi: Ritim ve STEMI alarmı
 
-*[Ders sayfası, uygulama durağı 3](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-05/ders.html#stop-3) · Jupyter Notebook: «Durak 3 · Prompt ile uygulama», [Colab'da açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-05/NB05_zaman_serisi_ve_ekg_yapay_zekasi.ipynb#scrollTo=stop-3-prompt)*
-
-Sanal kliniğin bir Holter cihazı VC-0128 numaralı hastayı 24 saat izlemiştir. Bu durakta kaydın atımları, bir kayıt cihazının algoritmasının yaptığı gibi 30 saniyelik pencereler hâlinde okunur: Her penceredeki RR aralıklarının düzensizliği alarmı belirler, alarm verilen pencereler AF yükünü verir ve yanlış alarmların hangi saatlerde çıktığı izlenir. Kayıt sentetik olduğu için gerçek durum atım atım bilinmektedir ve hiçbir şeyin indirilmesi gerekmez.
-
-### Prompt 3.1: 30 saniyelik pencerelerde ritmin düzensizliği
-
-**Amaç.** Bu adımda 24 saat, bir monitörün yaptığı gibi pencere pencere okunur ve RR aralıkları düzensiz olan pencereler sayılır.
+[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-05/NB05_zaman_serisi_ve_ekg_yapay_zekasi.ipynb#scrollTo=project)
 
 ```text
-Rol: Kod yazmayan bir kardiyoloğa yardım ediyorsun. Yazacağın kodu Jupyter Notebook'uma yapıştırıp
-çalıştıracağım.
-Bağlam: 24 saatlik bir Holter kaydını 30 saniyelik pencereler hâlinde okumak ve kaç pencerede RR
-aralıklarının bir atriyal fibrilasyon (AF) alarmı verecek kadar düzensiz olduğunu görmek istiyorum.
-Veri: Jupyter Notebook'ta "veri" adında bir tablo var; sanal kliniğin VC-0128 numaralı hastasına,
-çarpıntı yakınması olan 76 yaşındaki bir kadına ait 24 saatlik bir Holter kaydının atımlarını, kayıt
-cihazının atım algılayıcısının bulduğu biçimiyle tutar. Kayıt saat 08.00'de başlar. Her satır bir
-atımdır: "zaman" sütunu atımın kaydın başından itibaren saniye cinsinden zamanını, "RR" ise önceki
-atımdan bu yana geçen aralığı saniye olarak verir.
-Görev: 24 saati, kaydın başından başlayarak 30 saniyelik pencerelere böl ve her atımı zamanının
-düştüğü pencereye ver. En az beş RR aralığı içeren her pencerede ritmin düzensizliğini değişim
-katsayısıyla ölç: Penceredeki RR aralıklarının standart sapması (paydada aralık sayısının bir eksiği
-kullanılır) ortalamalarına bölünür. Her pencerenin değişim katsayısını saate karşı çiz ve 0,10
-düzeyinde yatay bir çizgi ekle.
-Kısıtlar: Yalnızca bu tabloyu kullan. Kod dosya okumamalı, internetten bir şey indirmemeli ve
-program kurmamalıdır.
-Çıktı: Pencere sayısını yazdır; değişim katsayısı 0,10'un üstünde olan pencerelerin sayısını "cevap"
-adıyla sakla.
-Test: 30 saniyelik 2.880 pencere bulunmalı ve bütün değişim katsayıları pozitif olmalı.
+Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
+1. Prompt 6.1'deki STEMI alarmını 1-5. adımlardaki gibi PTB-XL'in 9. ve 10. katlarındaki kayıtlar
+için kur; her kayıt için J noktasındaki 12 ST sapmasını, QRS başlangıcını, J noktasını, alarmı ve
+alarm veren grupları sakla.
+2. Prompt 2.1'deki ağı 1-5. adımlardaki gibi kur ve eğit (eğitim için 1. ve 2. katları da indir).
+Her kaydın AF olasılığını hesapla ve 9. katta duyarlılık ile özgüllüğün toplamının en yüksek olduğu
+AF eşiğini seç.
+3. İndeksi ecg_id olan ve split, sex, age, acute, I-V6 arasındaki 12 ST sütunu, alarm, groups,
+af_prob ve af sütunlarını içeren report tablosunu sakla. Alarmın akut enfarktüslere göre
+duyarlılığını, özgüllüğünü ve pozitif öngörü değerini yazdır.
+4. Yanlış alarmların ifadelerini sayıp en sık sekizini yazdır.
+5. Bütün eşikleri 0,5, 0,75, 1, 1,25, 1,5 ve 2 ile çarparak alarmı yeniden hesapla; her katsayı için
+alarm sayısını, duyarlılığı, özgüllüğü ve pozitif öngörü değerini bir tablo olarak yazdır.
+6. CLBBB, PACE ya da WPW ifadesi taşıyan kayıtları dışarıda bırakarak üç değeri yeniden yazdır.
+7. ipywidgets ile bir ekran kur: 13913 ile başlayan ve alarm veren kayıtları içeren bir Dropdown,
+seçilen kaydın yaşını, cinsiyetini, alarmını, alarm veren gruplarını, AF olasılığını ve ifadelerini
+gösteren bir HTML bileşeni ve kaydın 12 derivasyonunun medyan atımını PR düzeyi ve J noktasıyla
+gösteren bir Image bileşeni; başka bir kayıt seçildiğinde iki bileşeni observe ile güncelle. Output
+bileşenini kullanma. Şekillere "PTB-XL, CC BY 4.0" notunu ekle.
+8. 13913 numaralı kaydın alarm veren gruplarını case_groups adıyla (metin olarak) sakla.
 ```
 
-**Beklenen sonuç:** "cevap" = 519
+**Beklenen sonuç.** report tablosunda 9. ve 10. katlardaki 4.381 kayda yakın sayıda satır bulunmaktadır. Alarm birkaç yüz kayıtta, 13913 numaralı kayıtta da anterior grupta çalmaktadır ve odanın ekranı hücrenin altında görüntülenmektedir.
 
-### Prompt 3.2: AF yükü
+## Düzeltme promptu
 
-**Amaç.** Bu adımda pencereler, bir Holter raporunun verdiği sayıya, yani günün AF içinde geçen bölümünün oranına dönüştürülür.
-
-```text
-Rol: Kod yazmayan bir kardiyoloğa yardım ediyorsun. Yazacağın kodu Jupyter Notebook'uma yapıştırıp
-çalıştıracağım.
-Bağlam: 24 saatlik bir Holter kaydının AF yükünü, yani kaydın atriyal fibrilasyon içinde geçen
-bölümünün oranını, 30 saniyelik pencereleri okuyan bir algoritmanın bildireceği biçimde öğrenmek
-istiyorum.
-Veri: Jupyter Notebook'ta "veri" adında bir tablo var; sanal kliniğin VC-0128 numaralı hastasına,
-çarpıntı yakınması olan 76 yaşındaki bir kadına ait 24 saatlik bir Holter kaydının atımlarını, kayıt
-cihazının atım algılayıcısının bulduğu biçimiyle tutar. Kayıt saat 08.00'de başlar. Her satır bir
-atımdır: "zaman" sütunu atımın kaydın başından itibaren saniye cinsinden zamanını, "RR" ise önceki
-atımdan bu yana geçen aralığı saniye olarak verir.
-Görev: 24 saati, kaydın başından başlayarak 30 saniyelik pencerelere böl ve her atımı zamanının
-düştüğü pencereye ver. En az beş RR aralığı içeren her pencerede ritmin düzensizliğini değişim
-katsayısıyla ölç: Penceredeki RR aralıklarının standart sapması (paydada aralık sayısının bir eksiği
-kullanılır) ortalamalarına bölünür. Değişim katsayısı 0,10'un üstünde olan pencereye AF de. AF yükü,
-AF penceresi sayısının 30 saniyeyle çarpımının kaydın 24 saatine bölümüdür. İlk ve son AF
-penceresinin saatini de bul.
-Kısıtlar: Yalnızca bu tabloyu kullan. Kod dosya okumamalı, internetten bir şey indirmemeli ve
-program kurmamalıdır.
-Çıktı: AF penceresi sayısını yazdır; AF yükünü yüzde olarak bir ondalık basamakla "cevap" adıyla
-sakla.
-Test: Yük, AF pencerelerinin 30 saniyelik bütün pencereler içindeki oranının 100 ile çarpımına eşit
-olmalı.
-```
-
-**Beklenen sonuç:** "cevap" = 18,0
-
-### Prompt 3.3: Yanlış alarmlar nereden geliyor?
-
-**Amaç.** Bu adımda alarm doğrulanmış ataklarla karşılaştırılır ve bir Holter okuyucusunun yapacağı gibi yanlış alarmların saatleri bulunur.
+Bir promptun kodu hata verirse ya da kontrol hücresi *henüz değil* yazarsa aşağıdaki metni YZ aracına gönderiniz. Köşeli parantezin yerine hata mesajının tamamını ya da kontrol hücresinin yazdığı metni yapıştırınız.
 
 ```text
-Rol: Kod yazmayan bir kardiyoloğa yardım ediyorsun. Yazacağın kodu Jupyter Notebook'uma yapıştırıp
-çalıştıracağım.
-Bağlam: 24 saatlik bir Holter kaydının AF alarmını bir kardiyoloğun doğruladığı ataklarla
-karşılaştırmak ve yanlış alarmların günün hangi saatlerinde çıktığını görmek istiyorum.
-Veri: Jupyter Notebook'ta "veri" adında bir tablo var; sanal kliniğin VC-0128 numaralı hastasına,
-çarpıntı yakınması olan 76 yaşındaki bir kadına ait 24 saatlik bir Holter kaydının atımlarını, kayıt
-cihazının atım algılayıcısının bulduğu biçimiyle tutar. Kayıt saat 08.00'de başlar. Her satır bir
-atımdır: "zaman" sütunu atımın kaydın başından itibaren saniye cinsinden zamanını, "RR" ise önceki
-atımdan bu yana geçen aralığı saniye olarak verir. "AF" sütunu, bir kardiyoloğun kaydın tamamında
-doğruladığı atriyal fibrilasyon ataklarındaki atımlar için 1, öteki bütün atımlar için 0'dır.
-Görev: 24 saati, kaydın başından başlayarak 30 saniyelik pencerelere böl ve her atımı zamanının
-düştüğü pencereye ver. En az beş RR aralığı içeren her pencerede ritmin düzensizliğini değişim
-katsayısıyla ölç: Penceredeki RR aralıklarının standart sapması (paydada aralık sayısının bir eksiği
-kullanılır) ortalamalarına bölünür. Değişim katsayısı 0,10'un üstünde olan pencereye AF de.
-Atımlarının yarısından fazlası doğrulanmış bir atağa ait olan pencere gerçek bir AF penceresidir.
-Yanlış alarmları, yani gerçek AF penceresi olmayan AF pencerelerini, ve kaçırılan pencereleri, yani
-alarm verilmeyen gerçek AF pencerelerini say. Ardından yanlış alarmları her saat için ayrı ayrı say.
-Kısıtlar: Yalnızca bu tabloyu kullan. Kod dosya okumamalı, internetten bir şey indirmemeli ve
-program kurmamalıdır.
-Çıktı: Kaçırılan pencere sayısını ve yanlış alarmların saatlere göre dağılımını gösteren küçük bir
-tablo yazdır; yanlış alarmların toplam sayısını "cevap" adıyla sakla.
-Test: Bütün saatlerdeki yanlış alarmların toplamı genel toplama eşit olmalı; AF pencereleri de alarm
-verilen gerçek AF pencereleriyle yanlış alarmların toplamına eşit olmalı.
-```
-
-**Beklenen sonuç:** "cevap" = 75
-
-## Kodu onarmak, açıklatmak ve denetlemek için promptlar
-
-Bu promptlar her adımın koduyla kullanılabilir. Köşeli parantez içindeki yerler, prompt gönderilmeden önce doldurulmalıdır.
-
-### Çalışan ama kontrolden geçmeyen kodu onarmak
-
-```text
-Aşağıdaki kod şu görev için yazıldı: [promptun Görev satırını yapıştırınız]. Kod çalışıyor, ancak
-dersin kontrolü "henüz değil" yazıyor. Hatayı bul, iki cümleyle açıkla ve düzeltilmiş kodu ver.
-Sonuç yine "cevap" adıyla saklanmalı.
-
-[kodu buraya yapıştırınız]
-```
-
-### Bir hata mesajını anlamak
-
-```text
-Aşağıdaki kod bir Jupyter Notebook'ta çalıştırıldığında altta verilen hata mesajını veriyor. Hatanın
-nedenini sade bir dille açıkla ve düzeltilmiş kodu ver.
-
-[kodu buraya yapıştırınız]
-
-[hata mesajını buraya yapıştırınız]
-```
-
-### Kodu açıklatmak
-
-```text
-Aşağıdaki kodu, kod yazmayan bir hekim için satır satır açıkla. Ardından kodun hata mesajı vermeden
-yanlış sonuç verebileceği iki durumu belirt.
-
-[kodu buraya yapıştırınız]
-```
-
-### Bir zaman serisi işlem hattını denetletmek
-
-```text
-Aşağıdaki kodu denetle; kod 12 derivasyonlu EKG'leri okuyor ve bir modelin ya da bir alarmın
-sonuçlarını bildiriyor. Altı noktayı kontrol et. Bir hastanın kayıtları tek bir kümede, eğitimde,
-doğrulamada ya da testte tutulmuş mu? Örnekleme frekansı ve birimler doğru mu? Derivasyonlar
-konumlarına göre değil, adlarına göre mi alınmış? Eşikler test kümesinde değil, doğrulama kümesinde
-mi seçilmiş? Sonuçlar her etiket için, etiketin ne sıklıkla görüldüğüyle birlikte mi bildirilmiş?
-Her ölçümün kuralı, yani taban çizgisi, J noktası ve cinsiyete ve yaşa göre eşikler belirtilmiş mi?
-Her sorun için ilgili satırı aktar, sonucunu klinik sözcüklerle açıkla ve düzeltilmiş satırı ver.
-Başka hiçbir şeyi değiştirme.
-```
-
-## Haftalık projenin promptları
-
-[Haftalık proje](README.md#haftal%C4%B1k-proje), her adım için bir prompt olmak üzere dört promptla yapılabilir. Her promptun tablosu, Jupyter Notebook'un sonundaki *Haftalık proje* bölümünde hazırlanmaktadır ve bu bölüm tek başına da açılabilir. Sonuçlar rapora gireceği için projede kontrol hücresi ve hazır kod bulunmamaktadır. Bir adımın testi sağlanmadan sonraki prompt gönderilmemeli ve raporun YZ kullanım günlüğünde dört promptun hepsine yer verilmelidir.
-
-### Proje adımı 1: Alarm ve akut enfarktüsler
-
-```text
-Rol: Kod yazmayan bir kardiyoloğa yardım ediyorsun. Yazacağın kodu Jupyter Notebook'uma yapıştırıp
-çalıştıracağım.
-Bağlam: Miyokard enfarktüsünün dördüncü evrensel tanımındaki ST ölçütlerine dayanan otomatik bir
-STEMI alarmını bir göğüs ağrısı biriminin yapacağı gibi değerlendirmek istiyorum: Alarm kaç akut
-enfarktüsü bulur ve alarmlarının kaçı doğrudur?
-Veri: Jupyter Notebook'ta "veri" adında bir tablo var; PTB-XL'in 9. ve 10. katlarındaki 4.381 kaydı
-tutar. Her satır bir kayıttır: "kayıt" sütunu kaydın numarasını, "küme" kümesini ("doğrulama" ya da
-"test"), "cinsiyet" hastanın cinsiyetini ("E" ya da "K"), "yaş" ise yaşını verir. "akut enfarktüs"
-sütunu, kardiyologlar kayıttaki bir enfarktüsü akut (I. ya da I-II. evre) olarak sınıfladıysa 1,
-sınıflamadıysa 0'dır. "ifadeler" sütunu kardiyologların bütün ifadelerinin kodlarını virgülle
-ayrılmış olarak listeler; örneğin tam sol dal bloğu için "CLBBB", sol ventrikül hipertrofisi için
-"LVH", kalp pili için "PACE". "I" ile "V6" arasındaki on iki sütun, on iki derivasyonun ST sapmasını
-mV olarak tutar: Kaydın medyan atımında J noktasındaki değerden PR segmentinin düzeyi çıkarılmıştır.
-Görev: Bir derivasyon, J noktasındaki ST yükselmesi kendi eşiğine ulaştığında miyokard enfarktüsünün
-dördüncü evrensel tanımındaki ölçütü karşılar. Eşikler V2 ve V3 için 40 yaş ve üstündeki erkeklerde
-0,2 mV, 40 yaşın altındaki erkeklerde 0,25 mV, kadınlarda 0,15 mV; diğer bütün derivasyonlarda ise
-0,1 mV'tur. Aynı gruptaki en az iki derivasyon ölçütü karşıladığında alarm çalar. Ardışık derivasyon
-grupları anterior (V1-V6), inferior (D2, D3 ve aVF; tablodaki "II", "III" ve "aVF" sütunları) ve
-lateraldir (D1 ve aVL; tablodaki "I" ve "aVL" sütunları); aVR hiçbir gruba girmez. Alarmı her kayda
-uygula; V2 ve V3'ün eşiklerini hastanın cinsiyetine ve yaşına göre seç. Alarmı "akut enfarktüs"
-sütunuyla karşılaştır; duyarlılığını, özgüllüğünü ve pozitif öngörü değerini bütün kayıtlar için ve
-her küme için ayrı ayrı hesapla.
-Kısıtlar: Yalnızca bu tabloyu kullan. Kod dosya okumamalı, internetten bir şey indirmemeli ve
-program kurmamalıdır.
-Çıktı: Kayıt, akut enfarktüs ve alarm sayılarını ve üç değeri gösteren bir tablo göster; tabloda her
-küme için bir satır ve bütün kayıtlar için bir satır olsun. Bütün kayıtlardaki duyarlılığı üç
-ondalık basamakla "cevap" adıyla sakla.
-Test: 4.381 kayıt ve 26 akut enfarktüs bulunmalı; doğru alarmlar 26'dan fazla olamaz.
-```
-
-### Proje adımı 2: Yanlış alarmlar nereden geliyor?
-
-```text
-Rol: Kod yazmayan bir kardiyoloğa yardım ediyorsun. Yazacağın kodu Jupyter Notebook'uma yapıştırıp
-çalıştıracağım.
-Bağlam: Otomatik bir STEMI alarmının yanlış alarmlarının hangi tanıları taşıdığını öğrenmek ve
-böylece ölçütlerinin nerede uymadığını görmek istiyorum.
-Veri: Jupyter Notebook'ta "veri" adında bir tablo var; PTB-XL'in 9. ve 10. katlarındaki 4.381 kaydı
-tutar. Her satır bir kayıttır: "kayıt" sütunu kaydın numarasını, "küme" kümesini ("doğrulama" ya da
-"test"), "cinsiyet" hastanın cinsiyetini ("E" ya da "K"), "yaş" ise yaşını verir. "akut enfarktüs"
-sütunu, kardiyologlar kayıttaki bir enfarktüsü akut (I. ya da I-II. evre) olarak sınıfladıysa 1,
-sınıflamadıysa 0'dır. "ifadeler" sütunu kardiyologların bütün ifadelerinin kodlarını virgülle
-ayrılmış olarak listeler; örneğin tam sol dal bloğu için "CLBBB", sol ventrikül hipertrofisi için
-"LVH", kalp pili için "PACE". "I" ile "V6" arasındaki on iki sütun, on iki derivasyonun ST sapmasını
-mV olarak tutar: Kaydın medyan atımında J noktasındaki değerden PR segmentinin düzeyi çıkarılmıştır.
-Görev: Bir derivasyon, J noktasındaki ST yükselmesi kendi eşiğine ulaştığında miyokard enfarktüsünün
-dördüncü evrensel tanımındaki ölçütü karşılar. Eşikler V2 ve V3 için 40 yaş ve üstündeki erkeklerde
-0,2 mV, 40 yaşın altındaki erkeklerde 0,25 mV, kadınlarda 0,15 mV; diğer bütün derivasyonlarda ise
-0,1 mV'tur. Aynı gruptaki en az iki derivasyon ölçütü karşıladığında alarm çalar. Ardışık derivasyon
-grupları anterior (V1-V6), inferior (D2, D3 ve aVF; tablodaki "II", "III" ve "aVF" sütunları) ve
-lateraldir (D1 ve aVL; tablodaki "I" ve "aVL" sütunları); aVR hiçbir gruba girmez. Alarmı her kayda
-uygula; V2 ve V3'ün eşiklerini hastanın cinsiyetine ve yaşına göre seç. Akut enfarktüsü olmayan bir
-kayıttaki alarm yanlış alarmdır. Her ifade için o ifadeyi taşıyan kayıtlardaki yanlış alarmları say;
-"CLBBB", "PACE" ve "LVH" ifadeleri için ayrıca bu ifadeleri taşıyan kayıtların ne kadarının alarm
-verdiğini hesapla.
-Kısıtlar: Yalnızca bu tabloyu kullan. Kod dosya okumamalı, internetten bir şey indirmemeli ve
-program kurmamalıdır.
-Çıktı: En çok yanlış alarm veren 15 ifadeyi göster; "CLBBB" taşıyan kayıtlardaki yanlış alarm
-sayısını "cevap" adıyla sakla.
-Test: Bir ifadenin yanlış alarmları, o ifadeyi taşıyan kayıtlardan fazla olamaz; yanlış alarmların
-toplamı da 1. adımdaki alarmlardan doğru alarmların çıkarılmasıyla bulunan sayıya eşit olmalı.
-```
-
-### Proje adımı 3: Eşiklerin taranması
-
-```text
-Rol: Kod yazmayan bir kardiyoloğa yardım ediyorsun. Yazacağın kodu Jupyter Notebook'uma yapıştırıp
-çalıştıracağım.
-Bağlam: Otomatik bir STEMI alarmının bütün eşikleri birlikte yükseltildiğinde duyarlılığının ve
-pozitif öngörü değerinin nasıl değiştiğini görmek istiyorum.
-Veri: Jupyter Notebook'ta "veri" adında bir tablo var; PTB-XL'in 9. ve 10. katlarındaki 4.381 kaydı
-tutar. Her satır bir kayıttır: "kayıt" sütunu kaydın numarasını, "küme" kümesini ("doğrulama" ya da
-"test"), "cinsiyet" hastanın cinsiyetini ("E" ya da "K"), "yaş" ise yaşını verir. "akut enfarktüs"
-sütunu, kardiyologlar kayıttaki bir enfarktüsü akut (I. ya da I-II. evre) olarak sınıfladıysa 1,
-sınıflamadıysa 0'dır. "ifadeler" sütunu kardiyologların bütün ifadelerinin kodlarını virgülle
-ayrılmış olarak listeler; örneğin tam sol dal bloğu için "CLBBB", sol ventrikül hipertrofisi için
-"LVH", kalp pili için "PACE". "I" ile "V6" arasındaki on iki sütun, on iki derivasyonun ST sapmasını
-mV olarak tutar: Kaydın medyan atımında J noktasındaki değerden PR segmentinin düzeyi çıkarılmıştır.
-Görev: Bir derivasyon, J noktasındaki ST yükselmesi kendi eşiğine ulaştığında miyokard enfarktüsünün
-dördüncü evrensel tanımındaki ölçütü karşılar. Eşikler V2 ve V3 için 40 yaş ve üstündeki erkeklerde
-0,2 mV, 40 yaşın altındaki erkeklerde 0,25 mV, kadınlarda 0,15 mV; diğer bütün derivasyonlarda ise
-0,1 mV'tur. Aynı gruptaki en az iki derivasyon ölçütü karşıladığında alarm çalar. Ardışık derivasyon
-grupları anterior (V1-V6), inferior (D2, D3 ve aVF; tablodaki "II", "III" ve "aVF" sütunları) ve
-lateraldir (D1 ve aVL; tablodaki "I" ve "aVL" sütunları); aVR hiçbir gruba girmez. Alarmı her kayda
-uygula; V2 ve V3'ün eşiklerini hastanın cinsiyetine ve yaşına göre seç. Alarmı her eşiğe sırasıyla
-0; 0,05; 0,10; 0,15 ve 0,20 mV eklenmiş olarak tekrarla. Her pay için "akut enfarktüs" sütununa göre
-duyarlılığı, özgüllüğü ve pozitif öngörü değerini hesapla; duyarlılığı ve pozitif öngörü değerini
-paya karşı çiz.
-Kısıtlar: Yalnızca bu tabloyu kullan. Kod dosya okumamalı, internetten bir şey indirmemeli ve
-program kurmamalıdır.
-Çıktı: Her pay için bir satır içeren bir tablo göster; 0,10 mV paydaki duyarlılığı üç ondalık
-basamakla "cevap" adıyla sakla.
-Test: Pay büyüdükçe alarm sayısı artamaz; payın 0 olduğu satır 1. adımın sonucuna eşit olmalı.
-```
-
-### Proje adımı 4: Ölçütlerin uygulanamadığı kayıtları dışarıda bırakmak
-
-```text
-Rol: Kod yazmayan bir kardiyoloğa yardım ediyorsun. Yazacağın kodu Jupyter Notebook'uma yapıştırıp
-çalıştıracağım.
-Bağlam: Otomatik bir STEMI alarmını yalnızca evrensel tanımın ST ölçütlerinin uygulanabildiği
-EKG'lerde değerlendirmek; sol dal bloğunu ve kalp pili ritmini dışarıda bırakmak istiyorum.
-Veri: Jupyter Notebook'ta "veri" adında bir tablo var; PTB-XL'in 9. ve 10. katlarındaki 4.381 kaydı
-tutar. Her satır bir kayıttır: "kayıt" sütunu kaydın numarasını, "küme" kümesini ("doğrulama" ya da
-"test"), "cinsiyet" hastanın cinsiyetini ("E" ya da "K"), "yaş" ise yaşını verir. "akut enfarktüs"
-sütunu, kardiyologlar kayıttaki bir enfarktüsü akut (I. ya da I-II. evre) olarak sınıfladıysa 1,
-sınıflamadıysa 0'dır. "ifadeler" sütunu kardiyologların bütün ifadelerinin kodlarını virgülle
-ayrılmış olarak listeler; örneğin tam sol dal bloğu için "CLBBB", sol ventrikül hipertrofisi için
-"LVH", kalp pili için "PACE". "I" ile "V6" arasındaki on iki sütun, on iki derivasyonun ST sapmasını
-mV olarak tutar: Kaydın medyan atımında J noktasındaki değerden PR segmentinin düzeyi çıkarılmıştır.
-Görev: İfadeleri arasında "CLBBB" ya da "PACE" bulunan her kaydı dışarıda bırak. Bir derivasyon, J
-noktasındaki ST yükselmesi kendi eşiğine ulaştığında miyokard enfarktüsünün dördüncü evrensel
-tanımındaki ölçütü karşılar. Eşikler V2 ve V3 için 40 yaş ve üstündeki erkeklerde 0,2 mV, 40 yaşın
-altındaki erkeklerde 0,25 mV, kadınlarda 0,15 mV; diğer bütün derivasyonlarda ise 0,1 mV'tur. Aynı
-gruptaki en az iki derivasyon ölçütü karşıladığında alarm çalar. Ardışık derivasyon grupları
-anterior (V1-V6), inferior (D2, D3 ve aVF; tablodaki "II", "III" ve "aVF" sütunları) ve lateraldir
-(D1 ve aVL; tablodaki "I" ve "aVL" sütunları); aVR hiçbir gruba girmez. Alarmı her kayda uygula; V2
-ve V3'ün eşiklerini hastanın cinsiyetine ve yaşına göre seç. Kalan kayıtlarda "akut enfarktüs"
-sütununa göre duyarlılığı, özgüllüğü ve pozitif öngörü değerini hesapla ve bunları 1. adımla
-karşılaştır.
-Kısıtlar: Yalnızca bu tabloyu kullan. Kod dosya okumamalı, internetten bir şey indirmemeli ve
-program kurmamalıdır.
-Çıktı: Dışarıda bırakılan kayıt sayısını ve üç değeri yazdır; pozitif öngörü değerini üç ondalık
-basamakla "cevap" adıyla sakla.
-Test: Dışarıda bırakılan ve kalan kayıtların toplamı 4.381 olmalı.
+Yazdığın kod beklenen sonucu vermedi: [hata mesajı ya da kontrol hücresinin metni]. Sorunun nedenini
+iki cümleyle açıkla ve kodun tamamını düzeltilmiş hâliyle yeniden yaz.
 ```
 
 ---
