@@ -1,564 +1,295 @@
-# Prompt library, Week 11
+# Prompts of Week 11
 
 **Artificial Intelligence with Python: A Hands-on Training Program for Cardiologists**<br>
 Turkish Society of Cardiology · First version: November 2026
 
 [Week 11](README.md) · [Türkçe](../../tr/hafta-11/PROMPTLAR.md)
 
-This library holds every prompt of the practice stops of Week 11, from the parts *Prompt and application* of the Jupyter notebook, written on the prompt card of the course. Each prompt can be copied as it stands into an artificial intelligence (AI) assistant; GitHub shows a copy button in the corner of each box. The code that comes back goes into the Jupyter notebook, into the empty cell under the prompt of the same number, and runs there.
+This file holds every prompt of the Python notebook of Week 11: the prompts of the parts *Prompt and application* of the stops, the prompt of the weekly project and the fix prompt. Each prompt asks an AI tool for a whole application, from the download of the data to the result. On GitHub, every prompt has a copy button in its upper right corner.
 
-No prompt of the course contains patient data, and none should be added. Real patient data never enter a prompt, a cloud notebook or an AI chat.
+The prompts contain no patient data, and no patient data may be added to them. Real patient data are processed only on the computer of the institution; they never go into a prompt, into Google Colab or into an AI tool.
 
 1. [Working with a prompt](#working-with-a-prompt)
-2. [Stop 1: The question, the data and a reference](#stop-1-the-question-the-data-and-a-reference)
-3. [Stop 2: Uncertainty and calibration](#stop-2-uncertainty-and-calibration)
-4. [Stop 3: The rule-out and its limits](#stop-3-the-rule-out-and-its-limits)
-5. [Prompts for repairing, explaining and reviewing code](#prompts-for-repairing-explaining-and-reviewing-code)
-6. [Prompts of the weekly project](#prompts-of-the-weekly-project)
+2. [Stop 1: The question and the data: A structured question and the Cleveland data](#stop-1-the-question-and-the-data-a-structured-question-and-the-cleveland-data)
+3. [Stop 2: Preparing the data and choosing the model: Audit, split, sample size and a reference](#stop-2-preparing-the-data-and-choosing-the-model-audit-split-sample-size-and-a-reference)
+4. [Stop 3: Training, optimising and explaining the model: Setting, bootstrap and contributions](#stop-3-training-optimising-and-explaining-the-model-setting-bootstrap-and-contributions)
+5. [Stop 4: Evaluating the clinical validity: Calibration, a rule-out threshold and the size of an external validation](#stop-4-evaluating-the-clinical-validity-calibration-a-rule-out-threshold-and-the-size-of-an-external-validation)
+6. [Stop 5: Mini project: Personal or group final project: An end-to-end AI pipeline on a real cardiology problem](#stop-5-mini-project-personal-or-group-final-project-an-end-to-end-ai-pipeline-on-a-real-cardiology-problem)
+7. [Stop 6: Presenting the final project: A figure on one page and seven slides](#stop-6-presenting-the-final-project-a-figure-on-one-page-and-seven-slides)
+8. [Stop 7: The evaluation by the jury and the participants: Rubric scores and the agreement between raters](#stop-7-the-evaluation-by-the-jury-and-the-participants-rubric-scores-and-the-agreement-between-raters)
+9. [Stop 8: The certificate: Computing the grades and the conditions](#stop-8-the-certificate-computing-the-grades-and-the-conditions)
+10. [Weekly project: Final project presentation and the personal action plan 'How will I use AI in my clinical practice?'](#weekly-project-final-project-presentation-and-the-personal-action-plan-how-will-i-use-ai-in-my-clinical-practice)
+11. [Fix prompt](#fix-prompt)
 
 ## Working with a prompt
 
 | Step | What to do |
 |---|---|
-| 1. Read | Read the goal of the prompt in the Jupyter notebook. |
-| 2. Prepare the data | Run the start cell of the part once, then the data cell under the prompt. The data cell prepares the table "data" that the prompt describes and shows it. |
-| 3. Copy and send | Copy the prompt and send it to an AI assistant: Gemini in Google Colab, or ChatGPT, Claude, Copilot or Gemini in another browser tab. |
-| 4. Run | Paste the code of the assistant into the cell below the data cell and run it. |
-| 5. Check | Run the check cell. It prints *correct* or *not yet* and the value of the result "answer". |
-| 6. Repair | If the check prints *not yet*, send the repair prompt with the code. If the result is still wrong, run the *Ready code* cell, which gives the correct result. |
-| 7. Explain and log | Ask the assistant to explain the code in plain language, and write the tool, the prompt and what was checked in the AI usage log. |
+| 1. Copy | Copy the prompt and send it to an AI tool: Gemini in Google Colab, or ChatGPT, Claude, Copilot or Gemini in another tab of the browser. |
+| 2. Paste and run | Paste the code of the AI tool into the empty cell below the prompt in the Python notebook and run it. The code downloads its data itself. |
+| 3. Check | Run the check cell. It prints whether the result is right. |
+| 4. Fix | If the code stops with an error or the check cell prints *not yet*, send the fix prompt. If the result is still not right, open and run the *Ready code* cell. |
+| 5. Explain and record | Ask the AI tool to explain the code in plain words, and write the tool, the prompt and what was checked in your AI usage log. |
 
-## Stop 1: The question, the data and a reference
+## Stop 1: The question and the data: A structured question and the Cleveland data
 
-*[Lecture page: practice stop 1](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-11/lecture.html#stop-1) · Jupyter notebook: «Stop 1 · Prompt and application», [open in Colab](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-11/NB11_final_project_workshop.ipynb#scrollTo=stop-1-prompt)*
+[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-11/NB11_final_project_workshop.ipynb#scrollTo=stop-1-prompt) · [Topic 1 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-11/lecture.html#topic-1)
 
-This stop is the first half of the workshop on the final projects, on the worked project of the week. The data of the Cleveland patients are audited, the size that a model of ten parameters needs is compared with the training patients, and the reference of age, sex and chest pain type is tested once on the test patients. After the stop, the same three steps are repeated on the data of your own final project.
-
-### Prompt 1.1: The audit of the data
-
-**Goal.** Count the missing values of the data, column by column, and see which columns the project uses.
+### Prompt 1.1: The question and the data of the project
 
 ```text
-Role: You are helping a cardiologist who does not write code. The code will be pasted into a Jupyter
-notebook and run there.
-Context: A cardiologist plans a final project on ruling out coronary artery disease after an
-exercise test, so that some patients need not be referred for angiography. Before any model, the
-data are audited: Which columns have missing values, and are they columns that the decision would
-have at its moment?
-Data: The notebook holds a table named "data" with the 303 patients of the Cleveland data of the UCI
-Heart Disease data set, patients referred for coronary angiography after an exercise test, with all
-their columns. Each row is a patient: "patient" gives the number of the patient in the data (0 to
-302). The eight variables of the project are "age" (years), "sex" ("man" or "woman"), "chest pain
-type" ("typical angina", "atypical angina", "non-anginal pain" or "no pain"), "resting blood
-pressure" (mmHg), "cholesterol" (mg/dL), "maximum heart rate" (the highest heart rate during the
-exercise test, per minute), "exercise angina" (1 when the exercise test brought on angina) and "ST
-depression" (the depression of the ST segment during exercise compared with rest, mm). Five more
-columns come from the data set: "fasting blood sugar above 120" (1 when the fasting blood sugar was
-above 120 mg/dL), "resting ECG" (0 normal, 1 an abnormality of the ST segment or the T wave, 2 left
-ventricular hypertrophy), "ST slope" (the slope of the ST segment at peak exercise: 1 up, 2 flat, 3
-down), "vessels on fluoroscopy" (the number of major vessels coloured by fluoroscopy, 0 to 3) and
-"thallium scan" (3 normal, 6 fixed defect, 7 reversible defect). An empty cell is a missing value.
-"disease" is 1 when the angiogram showed more than 50 percent narrowing of the diameter of at least
-one major coronary artery, and 0 otherwise.
-Task: Count the missing values of every column except "patient". The project uses nine columns: the
-eight variables and "disease". Mark for each column whether the project uses it, and add up the
-missing values of the columns that it does not use. Also give the number of patients, the number
-with disease and their share.
-Constraints: Use only this table. The code must not read files, download anything from the internet
-or install programs.
-Output: Show a table with the missing values of each column and whether the project uses it, print
-the counts of the patients, and keep the number of missing values in the columns that the project
-does not use under the name "answer".
-Test: The nine columns that the project uses must have no missing value, and the table must hold 303
-patients.
+Write Python code that runs in a single code cell. Do not invent the value of any variable; the code
+prints the result when it runs.
+1. Read the Cleveland data of the UCI Heart Disease collection with pandas from this address:
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/uci-heart-disease/processed.cleveland.data
+   The file has no header; the column names are, in order, age, sex, cp, trestbps, chol, fbs,
+restecg, thalach, exang, oldpeak, slope, ca, thal, num,
+   and missing values are written as ?. Keep the table as heart.
+2. Add the column disease, which is 1 when num is above 0 and 0 otherwise.
+3. Keep the question of the project in a dictionary named question with the keys population, input,
+output, decision, time and reference;
+   the values describe a model that predicts the probability of a significant narrowing, to decide
+after the exercise test whether to defer the angiography.
+4. Compute the share of disease among all patients as prevalence, and the number of patients and the
+share of disease by chest pain type (cp)
+   in a table named by_chest_pain (columns: patients and share), and print both.
 ```
 
-**Expected result:** "answer" = 6
+**Expected result.** The share with disease is 139/303, that is 0.459, the question is written in its six parts, and the share in the asymptomatic patients is 105/144, that is 0.729 (prevalence, question and by_chest_pain).
 
-### Prompt 1.2: How much data the model needs
+## Stop 2: Preparing the data and choosing the model: Audit, split, sample size and a reference
 
-**Goal.** Compute the three minimum sizes of Riley and colleagues for a model of ten parameters and compare them with the training patients.
+[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-11/NB11_final_project_workshop.ipynb#scrollTo=stop-2-prompt) · [Topic 2 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-11/lecture.html#topic-2)
+
+### Prompt 2.1: The audit, the split and the choice of the model family
 
 ```text
-Role: You are helping a cardiologist who does not write code. The code will be pasted into a Jupyter
-notebook and run there.
-Context: The full model of the project has ten parameters: seven variables and three columns for the
-chest pain type. The cardiologist wants to know whether 227 training patients are enough, and takes
-the R squared of the reference of age, sex and chest pain type as the anticipated value.
-Data: The notebook holds a table named "data" with the 227 training patients of the Cleveland data
-of the UCI Heart Disease data set, patients referred for coronary angiography after an exercise
-test. Each row is a patient: "patient" gives the number of the patient in the data, and
-"probability, reference" the probability of coronary artery disease that a reference model of the
-course, a logistic regression on the age, the sex and the chest pain type, gives the patient after
-it was fitted on these same patients. "disease" is 1 when the angiogram showed more than 50 percent
-narrowing of the diameter of at least one major coronary artery, and 0 otherwise.
-Task: Compute the Cox-Snell R squared of the probabilities: Take the log-likelihood of the
-probabilities, the sum over the patients of the natural logarithm of the probability given to the
-outcome that the patient had, and the log-likelihood of a model that gives every patient the overall
-share of disease; the R squared is one minus the exponential of two times the difference, null minus
-model, divided by the number of patients. Then compute the three minimum sizes of Riley and
-colleagues for a model with 10 parameters. The largest R squared that the share of disease allows is
-one minus the exponential of two times the log-likelihood of the overall share, divided by the
-number of patients. Size (i), for a shrinkage of 0.9, is 10 divided by (0.9 minus 1) times the
-natural logarithm of one minus the R squared divided by 0.9. Size (ii) uses the same formula with
-the shrinkage replaced by the R squared divided by the sum of the R squared and 0.05 times the
-largest R squared. Size (iii) is (1.96 divided by 0.05) squared, times the share of disease, times
-one minus the share. Round every size up to a whole patient.
-Constraints: Use only this table. The code must not read files, download anything from the internet
-or install programs.
-Output: Print the Cox-Snell R squared, the largest R squared, the three sizes and the number of
-training patients, and keep size (i) under the name "answer".
-Test: The R squared must lie between 0 and the largest R squared, and size (iii) must not depend on
-the probabilities.
+Write Python code that runs in a single code cell. Do not invent the value of any variable; the code
+prints the result when it runs.
+1. Read the Cleveland data with pandas from this address:
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/uci-heart-disease/processed.cleveland.data
+   There is no header; the columns are age, sex, cp, trestbps, chol, fbs, restecg, thalach, exang,
+oldpeak, slope, ca, thal, num, and missing values are written as ?.
+   Add the column disease, which is 1 when num is above 0.
+2. Use the variables age, sex, trestbps, chol, thalach, exang, oldpeak and cp; turn cp into three
+columns with pd.get_dummies, drop_first=True and dtype=int.
+   Print the number of missing values in these eight variables as missing.
+3. Split the patients with train_test_split, test_size=0.25, stratify=disease and random_state=2026,
+into X_train, X_test, y_train, y_test.
+4. On the training patients only, compute with StratifiedKFold (5 folds, shuffle=True,
+random_state=2026) the cross-validated AUC of three models:
+   a reference logistic regression on age, sex and the three columns of cp; a logistic regression on
+the ten columns; a random forest of 300 trees with max_depth=4 on the ten columns.
+   Use a pipeline with StandardScaler for the logistic regressions. Keep the results in a dictionary
+named cv_auc with the keys reference, logistic and forest, and print it.
 ```
 
-**Expected result:** "answer" = 241
+**Expected result.** The patients are split into 227 training and 76 test patients; the cross-validated AUC of the logistic regression lies between 0.84 and 0.90 and above that of the reference (cv_auc; reference 0.822, logistic regression 0.869 and random forest 0.848 in the code of the course).
 
-### Prompt 1.3: The reference on the test patients
+## Stop 3: Training, optimising and explaining the model: Setting, bootstrap and contributions
 
-**Goal.** Fit the reference model of age, sex and chest pain type on the training patients and test it once on the test patients.
+[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-11/NB11_final_project_workshop.ipynb#scrollTo=stop-3-prompt) · [Topic 3 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-11/lecture.html#topic-3)
+
+### Prompt 3.1: The final model, the interval of the gain and the contributions of one patient
 
 ```text
-Role: You are helping a cardiologist who does not write code. The code will be pasted into a Jupyter
-notebook and run there.
-Context: Before the cardiologist asks whether the results of the exercise test help, the project
-needs the bar to clear: what a cardiologist knows before the test, the age, the sex and the type of
-chest pain.
-Data: The notebook holds a table named "data" with the 303 patients of the Cleveland data of the UCI
-Heart Disease data set, patients referred for coronary angiography after an exercise test. Each row
-is a patient: "patient" gives the number of the patient in the data (0 to 302) and "set" the set of
-Week 2 ("training", 227 patients; "test", 76 patients). The clinical variables are "age" (years),
-"sex" ("man" or "woman"), "chest pain type" ("typical angina", "atypical angina", "non-anginal pain"
-or "no pain"), "resting blood pressure" (mmHg), "cholesterol" (mg/dL), "maximum heart rate" (the
-highest heart rate during the exercise test, per minute), "exercise angina" (1 when the exercise
-test brought on angina) and "ST depression" (the depression of the ST segment during exercise
-compared with rest, mm). "disease" is 1 when the angiogram showed more than 50 percent narrowing of
-the diameter of at least one major coronary artery, and 0 otherwise.
-Task: Make the inputs of the reference: the age, a column that is 1 for men and 0 for women, and
-three columns of 0 and 1 for atypical angina, non-anginal pain and no pain, so that typical angina
-is the reference category. Turn each input into a z-score with the mean and the standard deviation
-of the training patients, and fit the usual logistic regression for disease, with its standard
-settings and at most 1,000 iterations, on the training patients only. Compute the probability of
-disease for every test patient and the area under the ROC curve (AUC) on the test patients.
-Constraints: Use only this table. The code must not read files, download anything from the internet
-or install programs.
-Output: Print the number of training and test patients and the test AUC of the reference, and keep
-the AUC, with three decimals, under the name "answer".
-Test: The model must be fitted on 227 training patients only, and the AUC must lie between 0.5 and
-1.
+Write Python code that runs in a single code cell. Do not invent the value of any variable; the code
+prints the result when it runs.
+1. Read the Cleveland data from this address:
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/uci-heart-disease/processed.cleveland.data
+   There is no header; the columns are age, sex, cp, trestbps, chol, fbs, restecg, thalach, exang,
+oldpeak, slope, ca, thal, num; ? is a missing value. disease = (num > 0).
+   Use age, sex, trestbps, chol, thalach, exang, oldpeak and cp; turn cp into three columns with
+get_dummies, drop_first=True and dtype=int. Keep the index of the rows.
+   Split with train_test_split, test_size=0.25, stratify=disease and random_state=2026 into X_train,
+X_test, y_train, y_test.
+2. Fit two pipelines of StandardScaler and LogisticRegression(max_iter=1000) on the training
+patients: a reference on age, sex and the three columns of cp, and a model on the ten columns.
+   Compute their AUCs on the test patients as auc_reference and auc_model.
+3. Draw 2,000 bootstrap samples of the test patients with np.random.default_rng(2026); in each,
+compute both AUCs and their difference (model minus reference),
+   skip samples with one class only, and keep the 95 percent percentile interval of the difference
+as gain_interval.
+4. For the test patient with the index 172, compute the contribution of each column to the log-odds
+as the z-score, found with the mean and the standard deviation of the scaler,
+   times the coefficient, in a series named contrib_172. Print all results.
 ```
 
-**Expected result:** "answer" = 0.9
+**Expected result.** The test AUC of the model lies between 0.92 and 0.94, the bootstrap interval of the gain includes zero, and the contributions with the intercept give the log-odds of Patient 172 (auc_model, gain_interval and contrib_172; 0.900 and 0.931, [−0.020, 0.094] and 0.212 in the code of the course).
 
-## Stop 2: Uncertainty and calibration
+## Stop 4: Evaluating the clinical validity: Calibration, a rule-out threshold and the size of an external validation
 
-*[Lecture page: practice stop 2](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-11/lecture.html#stop-2) · Jupyter notebook: «Stop 2 · Prompt and application», [open in Colab](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-11/NB11_final_project_workshop.ipynb#scrollTo=stop-2-prompt)*
+[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-11/NB11_final_project_workshop.ipynb#scrollTo=stop-4-prompt) · [Topic 4 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-11/lecture.html#topic-4)
 
-This stop asks how sure the results are. The bootstrap gives the intervals of the AUCs of the reference and of the full model, and of their difference in the same resamples; the calibration slope asks whether the probabilities of the full model hold on the test patients.
-
-### Prompt 2.1: The intervals of the two AUCs
-
-**Goal.** Give the test AUCs of the reference and of the full model with their bootstrap intervals.
+### Prompt 4.1: The rule-out threshold chosen on the training patients and its test results
 
 ```text
-Role: You are helping a cardiologist who does not write code. The code will be pasted into a Jupyter
-notebook and run there.
-Context: The report of the final project gives every result with its uncertainty. With 76 test
-patients, the cardiologist wants to know how far each AUC could move with other patients of the same
-kind.
-Data: The notebook holds a table named "data" with the 76 test patients of the Cleveland data of the
-UCI Heart Disease data set, patients referred for coronary angiography after an exercise test. Each
-row is a patient: "patient" gives the number of the patient in the data, "probability, reference"
-the probability of coronary artery disease from a reference model of the course (a logistic
-regression on the age, the sex and the chest pain type), and "probability, model" the probability
-from the full model of the course (the same with the resting blood pressure, the cholesterol and
-three results of the exercise test added). Both models were fitted on the 227 training patients
-only. "disease" is 1 when the angiogram showed more than 50 percent narrowing of the diameter of at
-least one major coronary artery, and 0 otherwise.
-Task: Draw 2,000 resamples of the test patients: Each resample draws as many patients as the table
-has, with replacement, with a random number generator started with the seed 2026. Skip a resample
-that holds patients of one outcome only. In each resample, compute the area under the ROC curve
-(AUC) of the reference and of the model on the same patients, and the difference, model minus
-reference. The 95 percent interval of a result runs from the 2.5th to the 97.5th percentile of its
-values over the resamples.
-Constraints: Use only this table. The code must not read files, download anything from the internet
-or install programs.
-Output: Print the number of resamples used and a table with the AUC of each model and of the
-difference on all test patients, with their 2.5th and 97.5th percentiles, and keep the 2.5th
-percentile of the AUC of the model, with three decimals, under the name "answer".
-Test: Each interval must contain the AUC of all test patients, and the same resamples must serve
-both models.
+Write Python code that runs in a single code cell. Do not invent the value of any variable; the code
+prints the result when it runs.
+1. Read the Cleveland data from this address:
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/uci-heart-disease/processed.cleveland.data
+   There is no header; the columns are age, sex, cp, trestbps, chol, fbs, restecg, thalach, exang,
+oldpeak, slope, ca, thal, num; ? is a missing value. disease = (num > 0).
+   Use age, sex, trestbps, chol, thalach, exang, oldpeak and cp; turn cp into three columns with
+get_dummies, drop_first=True and dtype=int.
+   Split with train_test_split, test_size=0.25, stratify=disease and random_state=2026 into X_train,
+X_test, y_train, y_test.
+2. Fit a pipeline of StandardScaler and LogisticRegression(max_iter=1000) on the ten columns of the
+training patients and compute the probabilities of the test patients.
+3. Compute the cross-validated probabilities of the training patients with cross_val_predict
+(StratifiedKFold, 5 folds, shuffle=True, random_state=2026).
+   Among the thresholds from 0.01 to 0.50 in steps of 0.01, choose as threshold the highest one with
+a sensitivity of at least 0.95 on these probabilities.
+4. Count the test patients whose probability lies below the threshold as ruled out. Keep the numbers
+TP, FN, TN and FP in a dictionary named counts,
+   and compute the 95 percent Wilson intervals of the sensitivity and of the negative predictive
+value as sensitivity_interval and npv_interval. Print them.
 ```
 
-**Expected result:** "answer" = 0.872
+**Expected result.** The threshold lies between 0.10 and 0.30, at most 2 patients are missed, the two-by-two table holds 76 patients, and the lower bound of the negative predictive value is below 1 (threshold and counts; 0.18, TP 35, FN 0, TN 27 and FP 14 in the code of the course).
 
-### Prompt 2.2: The interval of the gain
+## Stop 5: Mini project: Personal or group final project: An end-to-end AI pipeline on a real cardiology problem
 
-**Goal.** Give the difference between the full model and the reference with its bootstrap interval, computed on the same resamples.
+[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-11/NB11_final_project_workshop.ipynb#scrollTo=stop-5-prompt) · [Topic 5 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-11/lecture.html#topic-5)
+
+### Prompt 5.1: The whole project in one function
 
 ```text
-Role: You are helping a cardiologist who does not write code. The code will be pasted into a Jupyter
-notebook and run there.
-Context: The question of the project is whether the results of the exercise test add to what the
-cardiologist knew before the test. The answer is the interval of the difference, not the two AUCs
-side by side.
-Data: The notebook holds a table named "data" with the 76 test patients of the Cleveland data of the
-UCI Heart Disease data set, patients referred for coronary angiography after an exercise test. Each
-row is a patient: "patient" gives the number of the patient in the data, "probability, reference"
-the probability of coronary artery disease from a reference model of the course (a logistic
-regression on the age, the sex and the chest pain type), and "probability, model" the probability
-from the full model of the course (the same with the resting blood pressure, the cholesterol and
-three results of the exercise test added). Both models were fitted on the 227 training patients
-only. "disease" is 1 when the angiogram showed more than 50 percent narrowing of the diameter of at
-least one major coronary artery, and 0 otherwise.
-Task: Draw 2,000 resamples of the test patients: Each resample draws as many patients as the table
-has, with replacement, with a random number generator started with the seed 2026. Skip a resample
-that holds patients of one outcome only. In each resample, compute the area under the ROC curve
-(AUC) of the reference and of the model on the same patients, and the difference, model minus
-reference. The 95 percent interval of a result runs from the 2.5th to the 97.5th percentile of its
-values over the resamples. Also give the share of the resamples in which the difference is 0 or
-less.
-Constraints: Use only this table. The code must not read files, download anything from the internet
-or install programs.
-Output: Print the table of the three results with their intervals and the share of resamples in
-which the model is not better, and keep the 2.5th percentile of the difference, with three decimals,
-under the name "answer".
-Test: The difference must be computed in each resample from the two AUCs of that resample, not from
-two separate sets of resamples.
+Write Python code that runs in a single code cell. Do not invent the value of any variable; the code
+prints the result when it runs.
+1. Write a function named run_pipeline(seed) with a documentation text. The function reads the
+Cleveland data from this address:
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/uci-heart-disease/processed.cleveland.data
+   (no header; the columns age, sex, cp, trestbps, chol, fbs, restecg, thalach, exang, oldpeak,
+slope, ca, thal, num; ? is a missing value; disease = (num > 0)).
+2. The function uses age, sex, trestbps, chol, thalach, exang, oldpeak and cp (cp: get_dummies,
+drop_first=True, dtype=int), splits the patients with train_test_split,
+   test_size=0.25, stratify=disease and random_state=seed, and fits two pipelines of StandardScaler
+and LogisticRegression(max_iter=1000):
+   a reference on age, sex and the three columns of cp, and a model on the ten columns.
+3. The function returns these results as a dictionary: auc_reference and auc_model on the test
+patients (three decimals); the highest threshold between 0.01 and 0.50
+   with a sensitivity of at least 0.95 on the cross-validated probabilities of the training patients
+from cross_val_predict (StratifiedKFold, 5 folds, shuffle=True, random_state=seed) as threshold;
+   and TP, FN, TN and FP on the test patients, counting those below the threshold as ruled out
+(counts).
+4. Run it as results = run_pipeline(2026); write the result with json into the file
+final_project/results/results.json, together with the seed and the versions of numpy, pandas and
+scikit-learn.
+   Run the function a second time and print whether both results are the same, as same.
 ```
 
-**Expected result:** "answer" = −0.02
+**Expected result.** The model of the pipeline reaches an AUC between 0.92 and 0.94, a second run gives the same result, and results.json holds the seed (results and same; 0.931, 0.900 and 0.18 in the code of the course).
 
-### Prompt 2.3: Calibration on the test patients
+## Stop 6: Presenting the final project: A figure on one page and seven slides
 
-**Goal.** Compute the calibration intercept and slope of the full model on the test patients.
+[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-11/NB11_final_project_workshop.ipynb#scrollTo=stop-6-prompt) · [Topic 6 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-11/lecture.html#topic-6)
+
+### Prompt 6.1: The figure of the project on one page
 
 ```text
-Role: You are helping a cardiologist who does not write code. The code will be pasted into a Jupyter
-notebook and run there.
-Context: A rule-out uses the probabilities themselves. The cardiologist wants to know whether they
-are right on average and whether they are too extreme or too modest.
-Data: The notebook holds a table named "data" with the 76 test patients of the Cleveland data of the
-UCI Heart Disease data set, patients referred for coronary angiography after an exercise test. Each
-row is a patient: "patient" gives the number of the patient in the data, and "probability, model"
-the probability of coronary artery disease from a logistic regression of the course on eight
-clinical variables, fitted on the 227 training patients only. "disease" is 1 when the angiogram
-showed more than 50 percent narrowing of the diameter of at least one major coronary artery, and 0
-otherwise.
-Task: Turn every probability into its log-odds, the natural logarithm of the probability divided by
-one minus the probability. The calibration intercept comes from a logistic regression for disease
-with only an intercept and the log-odds as a fixed offset; the calibration slope is the coefficient
-of the log-odds in a logistic regression for disease with an intercept and the log-odds as its only
-input. Fit both without any penalty, for example by Newton steps.
-Constraints: Use only this table. The code must not read files, download anything from the internet
-or install programs.
-Output: Print the mean probability, the observed share of disease, the calibration intercept and the
-calibration slope, and keep the slope, with three decimals, under the name "answer".
-Test: A model that is perfectly calibrated would give an intercept of 0 and a slope of 1; the
-intercept must have the sign of the observed share minus the mean probability.
+Write Python code that runs in a single code cell. Do not invent the value of any variable; the code
+prints the result when it runs.
+1. This Python notebook defines the variables yt (the outcomes of the test patients), p_ref and
+p_model (the test probabilities of the reference and of the full model), threshold (the rule-out
+threshold) and
+   counts (a dictionary with the keys TP, FN, TN and FP); use them and do not compute them again.
+2. Draw with matplotlib a figure of 10 × 7.6 inches with 2 × 2 panels: (1) the ROC curves of both
+models with their AUCs; (2) the histogram of the difference of the two AUCs
+   in 2,000 bootstrap samples drawn with np.random.default_rng(2026), with a vertical line at zero
+and the 95 percent interval in the title; (3) a calibration plot with p_model cut into five equal
+groups;
+   (4) horizontal bars with the numbers of the ruled-out and the referred test patients by disease.
+3. Save the figure at 300 dpi to the file final_project/figures/project_one_page.png (create the
+folder if needed) and print the width of the saved file in pixels as width.
 ```
 
-**Expected result:** "answer" = 1.241
+**Expected result.** The file project_one_page.png is at least 2,400 pixels wide (width; 3,000 pixels in the code of the course).
 
-## Stop 3: The rule-out and its limits
+## Stop 7: The evaluation by the jury and the participants: Rubric scores and the agreement between raters
 
-*[Lecture page: practice stop 3](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-11/lecture.html#stop-3) · Jupyter notebook: «Stop 3 · Prompt and application», [open in Colab](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-11/NB11_final_project_workshop.ipynb#scrollTo=stop-3-prompt)*
+[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-11/NB11_final_project_workshop.ipynb#scrollTo=stop-7-prompt) · [Topic 7 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-11/lecture.html#topic-7)
 
-This stop turns the probabilities into a decision. The rule-out threshold is chosen on the cross-validated probabilities of the training patients, the test patients show how many referrals it would spare, and the women and men of the test set show whether the rule-out can be called safe in both groups.
-
-### Prompt 3.1: The rule-out threshold
-
-**Goal.** Choose the rule-out threshold on the cross-validated probabilities of the training patients.
+### Prompt 7.1: The scores of a presentation
 
 ```text
-Role: You are helping a cardiologist who does not write code. The code will be pasted into a Jupyter
-notebook and run there.
-Context: A patient below the threshold would not be referred for angiography, so the threshold must
-keep a very high sensitivity: at least 95 percent of the patients with disease must lie at or above
-it. The test patients must play no part in the choice.
-Data: The notebook holds a table named "data" with the 227 training patients of the Cleveland data
-of the UCI Heart Disease data set, patients referred for coronary angiography after an exercise
-test. Each row is a patient: "patient" gives the number of the patient in the data, and
-"probability, cross-validated" the probability of coronary artery disease from a logistic regression
-of the course on eight clinical variables, computed by five-fold cross-validation: Each patient gets
-the probability of a model that was fitted on the other four fifths of the training patients.
-"disease" is 1 when the angiogram showed more than 50 percent narrowing of the diameter of at least
-one major coronary artery, and 0 otherwise.
-Task: Among the thresholds 0.01, 0.02 and so on up to 0.50, take the highest at which at least 95
-percent of the training patients with disease have a probability at or above it. Give the
-sensitivity at that threshold and the share of the training patients whose probability lies below
-it.
-Constraints: Use only this table. The code must not read files, download anything from the internet
-or install programs.
-Output: Print the threshold, the sensitivity and the share ruled out on the training patients, and
-keep the threshold, with two decimals, under the name "answer".
-Test: The sensitivity at the threshold must be at least 0.95, and at the next threshold of the grid
-it must be below 0.95.
+Write Python code that runs in a single code cell. Do not invent the value of any variable; the code
+prints the result when it runs.
+1. Keep the rubric of the final project as a pandas series named rubric: question 15, data 15,
+methods 25, results 15, explanation and limits 15, presentation and reproducibility 15.
+2. Keep the scores of three members of the jury, in the same order, in a table named jury: jury 1:
+14, 13, 22, 13, 12, 14; jury 2: 13, 14, 20, 14, 13, 13; jury 3: 15, 12, 23, 12, 11, 14.
+   Check that no score exceeds the highest points of its criterion.
+3. Compute the total of each member of the jury as totals and the mean of the totals as jury_mean.
+Keep the criteria on which the largest and the smallest score of the jury differ by more than 2
+   in a list named disagreement.
+4. The total scores of twelve participants are 82, 88, 90, 79, 85, 91, 87, 84, 80, 89, 86 and 83;
+compute their median as participant_median. Print all results.
 ```
 
-**Expected result:** "answer" = 0.18
+**Expected result.** The mean of the jury is 87.33, the jury differs by more than 2 points on one criterion only, and the median of the participants is 85.5 (jury_mean, disagreement and participant_median; the criterion is the methods in the code of the course).
 
-### Prompt 3.2: The rule-out on the test patients
+## Stop 8: The certificate: Computing the grades and the conditions
 
-**Goal.** Apply the threshold to the test patients once and give the sensitivity, the specificity and the negative predictive value with their Wilson intervals.
+[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-11/NB11_final_project_workshop.ipynb#scrollTo=stop-8-prompt) · [Topic 8 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-11/lecture.html#topic-8)
+
+### Prompt 8.1: The certificate status of three participants
 
 ```text
-Role: You are helping a cardiologist who does not write code. The code will be pasted into a Jupyter
-notebook and run there.
-Context: The cardiologist wants to know how many referrals the rule-out would spare, whether it
-misses any patient with disease, and how sure these numbers are with 76 patients.
-Data: The notebook holds a table named "data" with the 76 test patients of the Cleveland data of the
-UCI Heart Disease data set, patients referred for coronary angiography after an exercise test. Each
-row is a patient: "patient" gives the number of the patient in the data, and "probability, model"
-the probability of coronary artery disease from a logistic regression of the course on eight
-clinical variables, fitted on the 227 training patients only. "disease" is 1 when the angiogram
-showed more than 50 percent narrowing of the diameter of at least one major coronary artery, and 0
-otherwise. The rule-out threshold of the project, chosen on the training patients, is 0.18: A
-patient whose probability lies below it would not be referred for angiography.
-Task: A patient is ruled out when the probability lies below the threshold. Count the patients with
-and without disease among the ruled out and among the referred, and compute the sensitivity, the
-specificity and the negative predictive value, the share free of disease among the patients ruled
-out. Give each proportion with its 95 percent Wilson interval: For k of n, with z = 1.96, the centre
-is (k/n plus z squared over 2n) divided by (1 plus z squared over n), and the half-width is z times
-the square root of (k/n times one minus k/n, divided by n, plus z squared over 4n squared), divided
-by (1 plus z squared over n).
-Constraints: Use only this table. The code must not read files, download anything from the internet
-or install programs.
-Output: Show the table of the four counts, print the three proportions with their Wilson intervals,
-and keep the number of patients ruled out under the name "answer".
-Test: The four counts must add up to 76, and every interval must lie between 0 and 1 and contain its
-proportion.
+Write Python code that runs in a single code cell. Do not invent the value of any variable; the code
+prints the result when it runs.
+1. Define the rules of the assessment: weekly projects 40 percent, final project 40 percent,
+participation 20 percent; every weekly project must reach at least 70, and at least 9 of the 11
+sessions must be attended.
+2. Keep the information of three participants in a dictionary:
+   A: weekly projects 85, 78, 92, 88, 74, 81, 90, 86, 79, 84; final 87; participation 95; sessions
+attended 11.
+   B: weekly projects 90, 88, 65, 92, 85, 87, 91, 89, 84, 86; final 90; participation 90; sessions
+attended 10.
+   C: weekly projects 80, 82, 79, 85, 88, 76, 81, 83, 80, 78; final 84; participation 70; sessions
+attended 8.
+3. Write a function named certificate(record) with a documentation text that returns the overall
+grade (the weighted sum of the mean of the weekly projects, the final and the participation, two
+decimals),
+   whether the certificate is given, and the conditions that are not met.
+4. Gather the results of the three participants in a pandas table named results with the columns
+grade, certified and reasons, and print it.
 ```
 
-**Expected result:** "answer" = 27
+**Expected result.** The overall grade of A is 87.28, and only A receives the certificate (results; B stays at 88.28 with 65 points in Week 3, and C at 80.08 with 8 of the 11 sessions in the code of the course).
 
-### Prompt 3.3: Women and men
+## Weekly project: Final project presentation and the personal action plan 'How will I use AI in my clinical practice?'
 
-**Goal.** Give the sensitivity of the rule-out in women and in men with the lower bounds of their Wilson intervals.
+[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-11/NB11_final_project_workshop.ipynb#scrollTo=project)
 
 ```text
-Role: You are helping a cardiologist who does not write code. The code will be pasted into a Jupyter
-notebook and run there.
-Context: A rule-out has to be safe in every group in which it is used. The test set holds fewer
-women than men, and fewer of the women have disease.
-Data: The notebook holds a table named "data" with the 76 test patients of the Cleveland data of the
-UCI Heart Disease data set, patients referred for coronary angiography after an exercise test. Each
-row is a patient: "patient" gives the number of the patient in the data, "sex" is "man" or "woman",
-and "probability, model" the probability of coronary artery disease from a logistic regression of
-the course on eight clinical variables, fitted on the 227 training patients only. "disease" is 1
-when the angiogram showed more than 50 percent narrowing of the diameter of at least one major
-coronary artery, and 0 otherwise. The rule-out threshold of the project, chosen on the training
-patients, is 0.18.
-Task: For women and for men separately, count the patients, the patients with disease, the patients
-with disease at or above the threshold and the patients ruled out, and compute the sensitivity. Give
-each proportion with its 95 percent Wilson interval: For k of n, with z = 1.96, the centre is (k/n
-plus z squared over 2n) divided by (1 plus z squared over n), and the half-width is z times the
-square root of (k/n times one minus k/n, divided by n, plus z squared over 4n squared), divided by
-(1 plus z squared over n).
-Constraints: Use only this table. The code must not read files, download anything from the internet
-or install programs.
-Output: Show a table with one row for each sex, with the lower bound of the Wilson interval of the
-sensitivity, and keep the lower bound for women, with three decimals, under the name "answer".
-Test: The patients of the two rows must add up to 76, and a sensitivity of 1 must have an upper
-bound of 1.
+Write an application that runs in a single code cell of Python.
+1. Read the Cleveland data from the address of the stops, use the eight variables and the split of
+Week 2 (test_size=0.25, stratify=disease, random_state=2026), and fit two logistic regressions: a
+reference on age, sex and chest pain type, and a model on the ten columns of the eight variables.
+2. On the test patients compute both AUCs and the 95 percent interval of their difference over 2,000
+bootstrap samples, the calibration intercept and slope, the highest rule-out threshold with a
+sensitivity of at least 0.95 on the cross-validated probabilities of the training patients, and the
+two-by-two table of this threshold on the test patients with Wilson intervals.
+3. For test patient 260, the case of the week, compute both probabilities, whether she lies below
+the threshold and the contribution of each column to the log-odds (the coefficient times the
+z-score) as p_case, ruled_out_case and c260; print the Wilson lower bound of the sensitivity in
+women.
+4. Save the figure of the results on one page with four panels to the file
+final_project/figures/project_one_page.png at 300 dpi.
+5. Write the personal action plan in a dictionary named action_plan with the keys use, first step
+and date, data and permission, and colleague who checks.
 ```
 
-**Expected result:** "answer" = 0.646
+**Expected result.** The probability of Patient 260, p_case, is about 0.032 and lies below the threshold; the personal action plan is written in its four parts in the dictionary action_plan (reference 0.049, log-odds −3.417 and a lower bound of the sensitivity in women of 0.646 in the code of the course).
 
-## Prompts for repairing, explaining and reviewing code
+## Fix prompt
 
-These prompts work with the code of any step. The parts in square brackets are replaced before the prompt is sent.
-
-### Repair code that runs but does not pass the check
+If the code of a prompt stops with an error, or if the check cell prints *not yet*, send the text below to the AI tool. Replace the square brackets with the whole error message, or with the text of the check cell.
 
 ```text
-The code below was written for this task: [paste the Task line of the prompt]. It runs, but the
-check of the course prints "not yet". Find the error, explain it in two sentences and return the
-corrected code. The result must still be kept under the name "answer".
-
-[paste the code here]
-```
-
-### Understand an error message
-
-```text
-Running the code below in a Jupyter notebook gives the error message that follows. Explain the cause
-in plain language and return the corrected code.
-
-[paste the code here]
-
-[paste the error message here]
-```
-
-### Explain the code
-
-```text
-Explain the code below line by line for a physician who does not write code. Then name two ways in
-which it could give a wrong result without an error message.
-
-[paste the code here]
-```
-
-### Ask for a review of a final project
-
-```text
-Review the code below, which is the analysis of a final project of a course for physicians on
-artificial intelligence. Check seven points. Is every input known at the moment of the clinical
-decision, or does any input come from a later test? Was the test set opened once, after every choice
-was made on the training data? Is the number of patients with the outcome large enough for the
-number of parameters of the model? Is the model compared with a simple reference on the same test
-patients? Does every result carry an interval, and is the gain over the reference given as the
-interval of a difference computed on the same resamples? Was the decision threshold chosen on the
-training data only? Does any line send data of patients outside this computer? For each point,
-answer yes, no or not clear, with the line of the code that shows it.
-
-[paste the code here]
-```
-
-## Prompts of the weekly project
-
-The [weekly project](README.md#weekly-project) can be built with four prompts, one for each step. The section *Weekly project* at the end of the Jupyter notebook prepares the table of each prompt and opens on its own. The project has no check and no ready code, because its results go into the report. The test of a step must hold before the next prompt is sent, and the report lists all four prompts in the AI usage log.
-
-### Project step 1: The audit of the data and the split
-
-```text
-Role: You are helping a cardiologist who does not write code. The code will be pasted into a Jupyter
-notebook and run there.
-Context: A cardiologist builds a final project on ruling out coronary artery disease after an
-exercise test. Before any model, the data are audited and split once into training and test
-patients. For a final project of your own, rewrite the Data line for your own table: its columns,
-their units and the meaning of the outcome, in words, and never a row of a patient.
-Data: The notebook holds a table named "data" with the 303 patients of the Cleveland data of the UCI
-Heart Disease data set, patients referred for coronary angiography after an exercise test, with all
-their columns. Each row is a patient: "patient" gives the number of the patient in the data (0 to
-302). The eight variables of the project are "age" (years), "sex" ("man" or "woman"), "chest pain
-type" ("typical angina", "atypical angina", "non-anginal pain" or "no pain"), "resting blood
-pressure" (mmHg), "cholesterol" (mg/dL), "maximum heart rate" (the highest heart rate during the
-exercise test, per minute), "exercise angina" (1 when the exercise test brought on angina) and "ST
-depression" (the depression of the ST segment during exercise compared with rest, mm). Five more
-columns come from the data set: "fasting blood sugar above 120" (1 when the fasting blood sugar was
-above 120 mg/dL), "resting ECG" (0 normal, 1 an abnormality of the ST segment or the T wave, 2 left
-ventricular hypertrophy), "ST slope" (the slope of the ST segment at peak exercise: 1 up, 2 flat, 3
-down), "vessels on fluoroscopy" (the number of major vessels coloured by fluoroscopy, 0 to 3) and
-"thallium scan" (3 normal, 6 fixed defect, 7 reversible defect). An empty cell is a missing value.
-"disease" is 1 when the angiogram showed more than 50 percent narrowing of the diameter of at least
-one major coronary artery, and 0 otherwise.
-Task: Give the number of patients, the number and the share with disease, and the missing values of
-every column. Then split the patients once, with all rows of a patient in the same set: a quarter of
-them for the test, with the same share of disease in both sets, using the seed 2026 for the random
-numbers. Give the numbers of patients and of patients with disease in each set.
-Constraints: Use only this table. The code must not read files, download anything from the internet
-or install programs.
-Output: Show the table of the missing values and the table of the two sets, and keep the number of
-test patients with disease under the name "answer".
-Test: The two sets must add up to all patients, and no patient may be in both.
-```
-
-### Project step 2: A reference, the model and the interval of the gain
-
-```text
-Role: You are helping a cardiologist who does not write code. The code will be pasted into a Jupyter
-notebook and run there.
-Context: The cardiologist compares the full model with what is known before the exercise test, on
-the same test patients, and gives the gain with its interval.
-Data: The notebook holds a table named "data" with the 303 patients of the Cleveland data of the UCI
-Heart Disease data set, patients referred for coronary angiography after an exercise test. Each row
-is a patient: "patient" gives the number of the patient in the data (0 to 302) and "set" the set of
-Week 2 ("training", 227 patients; "test", 76 patients). The clinical variables are "age" (years),
-"sex" ("man" or "woman"), "chest pain type" ("typical angina", "atypical angina", "non-anginal pain"
-or "no pain"), "resting blood pressure" (mmHg), "cholesterol" (mg/dL), "maximum heart rate" (the
-highest heart rate during the exercise test, per minute), "exercise angina" (1 when the exercise
-test brought on angina) and "ST depression" (the depression of the ST segment during exercise
-compared with rest, mm). "disease" is 1 when the angiogram showed more than 50 percent narrowing of
-the diameter of at least one major coronary artery, and 0 otherwise.
-Task: Make the inputs of the reference: the age, a column that is 1 for men and 0 for women, and
-three columns of 0 and 1 for atypical angina, non-anginal pain and no pain, so that typical angina
-is the reference category. Turn each input into a z-score with the mean and the standard deviation
-of the training patients, and fit the usual logistic regression for disease, with its standard
-settings and at most 1,000 iterations, on the training patients only. The full model uses the same
-inputs and adds the resting blood pressure, the cholesterol, the maximum heart rate, exercise angina
-and the ST depression, fitted in the same way. Compute the probability of disease of both models for
-every test patient and their AUCs on the test patients. Draw 2,000 resamples of the test patients:
-Each resample draws as many patients as the table has, with replacement, with a random number
-generator started with the seed 2026. Skip a resample that holds patients of one outcome only. In
-each resample, compute the area under the ROC curve (AUC) of the reference and of the model on the
-same patients, and the difference, model minus reference. The 95 percent interval of a result runs
-from the 2.5th to the 97.5th percentile of its values over the resamples.
-Constraints: Use only this table. The code must not read files, download anything from the internet
-or install programs.
-Output: Show a table with the AUCs of the two models and of the difference with their intervals, and
-keep the 2.5th percentile of the difference, with three decimals, under the name "answer".
-Test: No test patient may be used to fit either model, and both models must be judged on the same
-resamples.
-```
-
-### Project step 3: Calibration and the decision threshold
-
-```text
-Role: You are helping a cardiologist who does not write code. The code will be pasted into a Jupyter
-notebook and run there.
-Context: The cardiologist chooses the rule-out threshold of the full model on the training patients
-and checks the calibration before the test patients are opened.
-Data: The notebook holds a table named "data" with the 303 patients of the Cleveland data of the UCI
-Heart Disease data set, patients referred for coronary angiography after an exercise test. Each row
-is a patient: "patient" gives the number of the patient in the data (0 to 302) and "set" the set of
-Week 2 ("training", 227 patients; "test", 76 patients). The clinical variables are "age" (years),
-"sex" ("man" or "woman"), "chest pain type" ("typical angina", "atypical angina", "non-anginal pain"
-or "no pain"), "resting blood pressure" (mmHg), "cholesterol" (mg/dL), "maximum heart rate" (the
-highest heart rate during the exercise test, per minute), "exercise angina" (1 when the exercise
-test brought on angina) and "ST depression" (the depression of the ST segment during exercise
-compared with rest, mm). "disease" is 1 when the angiogram showed more than 50 percent narrowing of
-the diameter of at least one major coronary artery, and 0 otherwise.
-Task: Fit the full model of step 2 by five-fold cross-validation on the training patients, with the
-folds drawn with the same share of disease and the seed 2026, so that every training patient gets
-the probability of a model that did not see that patient. On these probabilities, compute the
-calibration intercept and slope as in Stop 2, and choose the highest threshold among 0.01, 0.02 and
-so on up to 0.50 at which at least 95 percent of the training patients with disease have a
-probability at or above it. Then fit the full model on all training patients, apply the threshold
-once to the test patients and count the patients ruled out, with and without disease.
-Constraints: Use only this table. The code must not read files, download anything from the internet
-or install programs.
-Output: Print the calibration of the cross-validated probabilities, the threshold and the counts on
-the test patients, and keep the number of test patients ruled out under the name "answer".
-Test: The threshold must be chosen before any test patient is used, and the sensitivity on the
-training patients at the threshold must be at least 0.95.
-```
-
-### Project step 4: The table of results for the report
-
-```text
-Role: You are helping a cardiologist who does not write code. The code will be pasted into a Jupyter
-notebook and run there.
-Context: The report of the final project follows TRIPOD+AI: Every result comes with its interval,
-overall and in the groups in which the model would be used.
-Data: The notebook holds a table named "data" with the 76 test patients of the Cleveland data of the
-UCI Heart Disease data set, patients referred for coronary angiography after an exercise test. Each
-row is a patient: "patient" gives the number of the patient in the data, "sex" is "man" or "woman",
-"probability, reference" the probability of coronary artery disease from a reference model of the
-course (a logistic regression on the age, the sex and the chest pain type), and "probability, model"
-the probability from the full model of the course (the same with the resting blood pressure, the
-cholesterol and three results of the exercise test added). Both models were fitted on the 227
-training patients only. "disease" is 1 when the angiogram showed more than 50 percent narrowing of
-the diameter of at least one major coronary artery, and 0 otherwise. The rule-out threshold of the
-project, chosen on the training patients, is 0.18.
-Task: Draw 2,000 resamples of the test patients: Each resample draws as many patients as the table
-has, with replacement, with a random number generator started with the seed 2026. Skip a resample
-that holds patients of one outcome only. In each resample, compute the area under the ROC curve
-(AUC) of the reference and of the model on the same patients, and the difference, model minus
-reference. The 95 percent interval of a result runs from the 2.5th to the 97.5th percentile of its
-values over the resamples. Then, at the rule-out threshold of 0.18, compute the sensitivity, the
-specificity and the negative predictive value for all test patients, for women and for men. Give
-each proportion with its 95 percent Wilson interval: For k of n, with z = 1.96, the centre is (k/n
-plus z squared over 2n) divided by (1 plus z squared over n), and the half-width is z times the
-square root of (k/n times one minus k/n, divided by n, plus z squared over 4n squared), divided by
-(1 plus z squared over n). Write all results into one table with the columns result, group, value,
-lower bound and upper bound, ready to be copied into the report.
-Constraints: Use only this table. The code must not read files, download anything from the internet
-or install programs.
-Output: Show the table, and keep the lower bound of the negative predictive value of all test
-patients, with three decimals, under the name "answer".
-Test: Every interval must contain its value and lie between 0 and 1, except the interval of the
-difference of the AUCs, which can be negative.
+The code you wrote did not give the expected result: [error message or text of the check cell].
+Explain the cause of the problem in two sentences and write the whole code again, corrected.
 ```
 
 ---

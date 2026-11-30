@@ -1,555 +1,289 @@
-# Prompt kütüphanesi, 11. hafta
+# 11. haftanın promptları
 
 **Python ile Yapay Zekâ Eğitimi: Kardiyologlar için Uygulamalı Eğitim Programı**<br>
 Türk Kardiyoloji Derneği · İlk sürüm: Kasım 2026
 
 [11. hafta](README.md) · [English](../../en/week-11/PROMPTS.md)
 
-Bu kütüphanede, 11. haftanın uygulama duraklarındaki bütün prompt (istem) metinleri, yani Jupyter Notebook'un *Prompt ile uygulama* bölümlerindeki promptlar yer almaktadır. Her prompt, eğitimin prompt kartına göre yazılmıştır. Promptlar olduğu gibi bir yapay zekâ (YZ) asistanına kopyalanabilir; GitHub'da her kutunun köşesinde bir kopyalama düğmesi bulunmaktadır. Asistanın yazdığı kod, Jupyter Notebook'ta aynı numaralı promptun altındaki boş hücreye yapıştırılıp orada çalıştırılır.
+Bu dosyada 11. haftanın bütün prompt (istem) metinleri bir arada verilmektedir. Bu metinler, Python Notebook'taki durakların *Prompt ile uygulama* bölümlerinde yer alan promptlar, haftanın projesinin promptu ve düzeltme promptudur. Her prompt, verinin indirilmesinden sonuca kadar uygulamanın tamamını bir YZ aracına yazdırmaktadır. GitHub'da her promptun sağ üst köşesinde bir kopyalama düğmesi bulunmaktadır.
 
-Eğitimin hiçbir promptunda hasta verisi bulunmamaktadır ve promptlara hasta verisi eklenmemelidir. Gerçek hasta verileri hiçbir koşulda bir prompta, bulut tabanlı bir Jupyter Notebook'a ya da bir YZ sohbetine konmamalıdır.
+Promptlarda hasta verisi bulunmamaktadır ve promptlara hasta verisi eklenmemelidir. Gerçek hasta verileri yalnızca kurumun bilgisayarında işlenmelidir; bu veriler hiçbir zaman bir prompta, Google Colab'a ya da bir YZ aracına konmamalıdır.
 
-1. [Bir promptun kullanımı](#bir-promptun-kullanımı)
-2. [Durak 1: Soru, veriler ve bir referans](#durak-1-soru-veriler-ve-bir-referans)
-3. [Durak 2: Belirsizlik ve kalibrasyon](#durak-2-belirsizlik-ve-kalibrasyon)
-4. [Durak 3: Dışlama ve sınırları](#durak-3-dışlama-ve-sınırları)
-5. [Kodu onarmak, açıklatmak ve denetlemek için promptlar](#kodu-onarmak-açıklatmak-ve-denetlemek-için-promptlar)
-6. [Haftalık projenin promptları](#haftalık-projenin-promptları)
+1. [Bir promptun kullanımı](#bir-promptun-kullan%C4%B1m%C4%B1)
+2. [Durak 1: Soru ve veri: Yapılandırılmış bir soru ve Cleveland verisi](#durak-1-soru-ve-veri-yap%C4%B1land%C4%B1r%C4%B1lm%C4%B1%C5%9F-bir-soru-ve-cleveland-verisi)
+3. [Durak 2: Verinin hazırlanması ve modelin seçimi: Denetim, ayırma, örneklem büyüklüğü ve referans](#durak-2-verinin-haz%C4%B1rlanmas%C4%B1-ve-modelin-se%C3%A7imi-denetim-ay%C4%B1rma-%C3%B6rneklem-b%C3%BCy%C3%BCkl%C3%BC%C4%9F%C3%BC-ve-referans)
+4. [Durak 3: Modelin eğitimi, optimizasyonu ve açıklaması: Ayar, bootstrap ve katkılar](#durak-3-modelin-e%C4%9Fitimi-optimizasyonu-ve-a%C3%A7%C4%B1klamas%C4%B1-ayar-bootstrap-ve-katk%C4%B1lar)
+5. [Durak 4: Klinik geçerliliğin değerlendirilmesi: Kalibrasyon, dışlama eşiği ve bir dış doğrulamanın büyüklüğü](#durak-4-klinik-ge%C3%A7erlili%C4%9Fin-de%C4%9Ferlendirilmesi-kalibrasyon-d%C4%B1%C5%9Flama-e%C5%9Fi%C4%9Fi-ve-bir-d%C4%B1%C5%9F-do%C4%9Frulaman%C4%B1n-b%C3%BCy%C3%BCkl%C3%BC%C4%9F%C3%BC)
+6. [Durak 5: Mini proje: Kişisel/grup final projesi: Gerçek kardiyoloji problemi üzerinde uçtan uca AI pipeline](#durak-5-mini-proje-ki%C5%9Fiselgrup-final-projesi-ger%C3%A7ek-kardiyoloji-problemi-%C3%BCzerinde-u%C3%A7tan-uca-ai-pipeline)
+7. [Durak 6: Final projesinin sunumu: Tek sayfalık şekil ve yedi slayt](#durak-6-final-projesinin-sunumu-tek-sayfal%C4%B1k-%C5%9Fekil-ve-yedi-slayt)
+8. [Durak 7: Jürinin ve katılımcıların değerlendirmesi: Rubrik puanları ve değerlendiriciler arasındaki uyum](#durak-7-j%C3%BCrinin-ve-kat%C4%B1l%C4%B1mc%C4%B1lar%C4%B1n-de%C4%9Ferlendirmesi-rubrik-puanlar%C4%B1-ve-de%C4%9Ferlendiriciler-aras%C4%B1ndaki-uyum)
+9. [Durak 8: Sertifika: Notların ve koşulların hesaplanması](#durak-8-sertifika-notlar%C4%B1n-ve-ko%C5%9Fullar%C4%B1n-hesaplanmas%C4%B1)
+10. [Haftanın projesi: Final proje sunumu ve 'Klinik Pratiğimde AI Nasıl Kullanacağım?' kişisel eylem planı](#haftan%C4%B1n-projesi-final-proje-sunumu-ve-klinik-prati%C4%9Fimde-ai-nas%C4%B1l-kullanaca%C4%9F%C4%B1m-ki%C5%9Fisel-eylem-plan%C4%B1)
+11. [Düzeltme promptu](#d%C3%BCzeltme-promptu)
 
 ## Bir promptun kullanımı
 
 | Adım | Ne yapılır? |
 |---|---|
-| 1. Okuyunuz | Jupyter Notebook'ta promptun amacını okuyunuz. |
-| 2. Veriyi hazırlayınız | Bölümün başlangıç hücresini bir kez, ardından promptun altındaki veri hücresini çalıştırınız. Veri hücresi, promptun tarif ettiği "veri" tablosunu hazırlayıp göstermektedir. |
-| 3. Kopyalayınız ve gönderiniz | Promptu kopyalayınız ve bir YZ asistanına gönderiniz: Google Colab'daki Gemini ya da başka bir tarayıcı sekmesindeki ChatGPT, Claude, Copilot veya Gemini. |
-| 4. Çalıştırınız | Asistanın verdiği kodu veri hücresinin altındaki hücreye yapıştırınız ve çalıştırınız. |
-| 5. Denetleyiniz | Kontrol hücresini çalıştırınız. Hücre sonucu *doğru* ya da *henüz değil* biçiminde bildirmekte ve "cevap" sonucunun değerini göstermektedir. |
-| 6. Onarınız | Kontrol hücresi *henüz değil* sonucunu verirse onarım promptunu kodla birlikte gönderiniz. Sonuç yine yanlışsa, doğru sonucu veren *Hazır kod* hücresini çalıştırınız. |
-| 7. Açıklatınız ve kaydediniz | Asistandan kodu sade bir dille açıklamasını isteyiniz; kullandığınız aracı, promptu ve neyin denetlendiğini YZ kullanım günlüğüne yazınız. |
+| 1. Kopyalayınız | Promptu kopyalayınız ve Google Colab'daki Gemini'ye ya da tarayıcının başka bir sekmesinde açacağınız ChatGPT, Claude, Copilot veya Gemini gibi bir YZ aracına gönderiniz. |
+| 2. Yapıştırınız ve çalıştırınız | YZ aracının verdiği kodu Python Notebook'ta promptun altındaki boş hücreye yapıştırınız ve çalıştırınız. Kod, verisini kendisi indirmektedir. |
+| 3. Denetleyiniz | Kontrol hücresini çalıştırınız. Hücre, sonucun doğru olup olmadığını yazmaktadır. |
+| 4. Düzeltiniz | Kod hata verirse ya da kontrol hücresi *henüz değil* yazarsa düzeltme promptunu gönderiniz. Sonuç yine doğru değilse *Hazır kod* hücresini açıp çalıştırınız. |
+| 5. Açıklatınız ve kaydediniz | YZ aracından kodu sade bir dille açıklamasını isteyiniz; kullandığınız aracı, promptu ve neyi denetlediğinizi YZ kullanım günlüğünüze yazınız. |
 
-## Durak 1: Soru, veriler ve bir referans
+## Durak 1: Soru ve veri: Yapılandırılmış bir soru ve Cleveland verisi
 
-*[Ders sayfası, uygulama durağı 1](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-11/ders.html#stop-1) · Jupyter Notebook: «Durak 1 · Prompt ile uygulama», [Colab'da açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-11/NB11_final_projesi_atolyesi.ipynb#scrollTo=stop-1-prompt)*
+[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-11/NB11_final_projesi_atolyesi.ipynb#scrollTo=stop-1-prompt) · [Ders sayfasında Konu 1](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-11/ders.html#topic-1)
 
-Bu durak, haftanın çözümlü projesi üzerinde final projeleri atölyesinin ilk yarısıdır. Cleveland hastalarının verileri denetlenir, on parametreli bir modelin ihtiyaç duyduğu büyüklük eğitim hastalarıyla karşılaştırılır ve yaş, cinsiyet ve göğüs ağrısı tipinden oluşan referans test hastalarında bir kez sınanır. Duraktan sonra aynı üç adım kendi final projenizin verileriyle tekrarlanır.
-
-### Prompt 1.1: Verilerin denetimi
-
-**Amaç.** Bu promptla verilerin eksik değerleri sütun sütun sayılır ve projenin hangi sütunları kullandığı görülür.
+### Prompt 1.1: Projenin sorusu ve verisi
 
 ```text
-Rol: Kod yazmayan bir kardiyoloğa yardım ediyorsun. Yazacağın kodu Jupyter Notebook'uma yapıştırıp
-çalıştıracağım.
-Bağlam: Bir kardiyolog, bazı hastaların anjiyografiye gönderilmesine gerek kalmasın diye egzersiz
-testinden sonra koroner arter hastalığını dışlamayı amaçlayan bir final projesi planlıyor. Herhangi
-bir modelden önce veriler denetlenir: Hangi sütunlarda eksik değer var ve bunlar kararın kendi
-anında sahip olacağı sütunlar mı?
-Veri: Jupyter Notebook'ta "veri" adlı bir tablo vardır. Tabloda UCI Heart Disease veri setinin
-Cleveland verisinden, yani bir egzersiz testinden sonra koroner anjiyografiye gönderilmiş
-hastalardan 303 hasta, bütün sütunlarıyla birlikte bulunur. Her satır bir hastadır: "hasta" hastanın
-verideki numarasını (0-302) verir. Projenin sekiz değişkeni şunlardır: "yaş" (yıl), "cinsiyet"
-("erkek" ya da "kadın"), "göğüs ağrısı tipi" ("tipik anjina", "atipik anjina", "anjina dışı ağrı" ya
-da "ağrı yok"), "istirahat kan basıncı" (mmHg), "kolesterol" (mg/dL), "en yüksek kalp hızı"
-(egzersiz testinde ulaşılan en yüksek kalp hızı, dakikada), "egzersiz anjinası" (egzersiz testi
-anjinaya yol açtıysa 1) ve "ST çökmesi" (egzersizde ST segmentinin istirahate göre çökmesi, mm).
-Veri setinden beş sütun daha gelir: "açlık kan şekeri 120 üstü" (açlık kan şekeri 120 mg/dL'nin
-üstündeyse 1), "istirahat EKG'si" (0 normal, 1 ST segmenti ya da T dalgası bozukluğu, 2 sol
-ventrikül hipertrofisi), "ST eğimi" (egzersizin doruğunda ST segmentinin eğimi: 1 yukarı, 2 düz, 3
-aşağı), "floroskopide damar" (floroskopiyle boyanan ana damar sayısı, 0-3) ve "talyum sintigrafisi"
-(3 normal, 6 sabit defekt, 7 geri dönüşlü defekt). Boş bir hücre eksik bir değerdir. "hastalık",
-anjiyogramda en az bir ana koroner arterde çapın yüzde 50'sinden fazla daralma görüldüyse 1, aksi
-hâlde 0 olur.
-Görev: "hasta" dışındaki her sütunun eksik değerlerini say. Proje dokuz sütun kullanır; bunlar sekiz
-değişken ve "hastalık" sütunudur. Her sütun için projenin onu kullanıp kullanmadığını işaretle ve
-projenin kullanmadığı sütunlardaki eksik değerleri topla. Ayrıca hasta sayısını, hastalığı olanların
-sayısını ve oranlarını ver.
-Kısıtlar: Yalnızca bu tabloyu kullan. Kod dosya okumamalı, internetten bir şey indirmemeli ve
-program kurmamalıdır.
-Çıktı: Her sütunun eksik değerlerini ve projenin o sütunu kullanıp kullanmadığını bir tabloda
-göster, hasta sayılarını yazdır; projenin kullanmadığı sütunlardaki eksik değer sayısını "cevap"
-adıyla sakla.
-Test: Projenin kullandığı dokuz sütunda hiç eksik değer olmamalı ve tablo 303 hasta içermeli.
+Python ile tek bir kod hücresinde çalışacak bir kod yaz. Bir değişkenin değerini kendin uydurma; kod
+çalışınca sonucu yazsın.
+1. UCI Heart Disease koleksiyonunun Cleveland verisini şu adresten pandas ile oku:
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/uci-heart-disease/processed.cleveland.data
+   Dosyanın başlığı yoktur; sütun adları sırasıyla age, sex, cp, trestbps, chol, fbs, restecg,
+thalach, exang, oldpeak, slope, ca, thal, num'dır
+   ve eksik değerler ? ile yazılmıştır. Tabloyu heart adıyla tut.
+2. num 0'dan büyükse 1, değilse 0 olan disease sütununu ekle.
+3. Projenin sorusunu question adlı bir sözlükte tut: Anahtarlar popülasyon, girdi, çıktı, karar,
+zaman ve referans olsun;
+   değerler, efor testinden sonra anjiyografinin ertelenmesine karar vermek için anlamlı darlık
+olasılığını tahmin eden bir modeli tarif etsin.
+4. Hastalığın bütün hastalardaki payını prevalence adıyla, göğüs ağrısı tipine (cp) göre hasta
+sayısını ve hastalığın payını
+   by_chest_pain adlı bir tabloda (sütunlar: patients ve share) hesapla ve ikisini de yazdır.
 ```
 
-**Beklenen sonuç:** "cevap" = 6
+**Beklenen sonuç.** Hastalığın payı 139/303, yani 0,459'dur, soru altı parçasıyla yazılmıştır ve asemptomatik hastalarda pay 105/144, yani 0,729'dur (prevalence, question ve by_chest_pain).
 
-### Prompt 1.2: Modelin ihtiyaç duyduğu veri
+## Durak 2: Verinin hazırlanması ve modelin seçimi: Denetim, ayırma, örneklem büyüklüğü ve referans
 
-**Amaç.** Bu promptla Riley ve arkadaşlarının ölçütlerine göre on parametreli bir modelin ihtiyaç duyduğu üç en küçük büyüklük hesaplanır ve eğitim hastalarının sayısıyla karşılaştırılır.
+[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-11/NB11_final_projesi_atolyesi.ipynb#scrollTo=stop-2-prompt) · [Ders sayfasında Konu 2](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-11/ders.html#topic-2)
+
+### Prompt 2.1: Denetim, ayırma ve model ailesinin seçimi
 
 ```text
-Rol: Kod yazmayan bir kardiyoloğa yardım ediyorsun. Yazacağın kodu Jupyter Notebook'uma yapıştırıp
-çalıştıracağım.
-Bağlam: Projenin tam modelinin on parametresi vardır: Yedi değişken ve göğüs ağrısı tipi için üç
-sütun. Kardiyolog 227 eğitim hastasının yeterli olup olmadığını öğrenmek istiyor ve öngörülen değer
-olarak yaş, cinsiyet ve göğüs ağrısı tipinden oluşan referansın R kare değerini alıyor.
-Veri: Jupyter Notebook'ta "veri" adlı bir tablo vardır. Tabloda UCI Heart Disease veri setinin
-Cleveland verisinden, yani bir egzersiz testinden sonra koroner anjiyografiye gönderilmiş
-hastalardan 227 eğitim hastası bulunur. Her satır bir hastadır: "hasta" hastanın verideki
-numarasını, "olasılık, referans" ise dersin bir referans modelinin, yani yaş, cinsiyet ve göğüs
-ağrısı tipiyle kurulan bir lojistik regresyonun, aynı hastalarda kurulduktan sonra hastaya verdiği
-koroner arter hastalığı olasılığını verir. "hastalık", anjiyogramda en az bir ana koroner arterde
-çapın yüzde 50'sinden fazla daralma görüldüyse 1, aksi hâlde 0 olur.
-Görev: Olasılıkların Cox-Snell R kare değerini hesapla: Olasılıkların log-olabilirliğini, yani her
-hastada hastanın sahip olduğu sonuca verilen olasılığın doğal logaritmasının toplamını ve her
-hastaya genel hastalık oranını veren bir modelin log-olabilirliğini al; R kare, boş modelin
-değerinden modelin değeri çıkarılarak bulunan farkın iki katının hasta sayısına bölümünün üstelinin
-birden çıkarılmasıyla elde edilir. Ardından Riley ve arkadaşlarının 10 parametreli bir model için üç
-en küçük büyüklüğünü hesapla. Hastalık oranının izin verdiği en büyük R kare, genel oranın
-log-olabilirliğinin iki katının hasta sayısına bölümünün üstelinin birden çıkarılmasıyla bulunur.
-0,9 büzülme için (i) büyüklüğü, 10'un, (0,9 eksi 1) ile bir eksi R karenin 0,9'a bölümünün doğal
-logaritmasının çarpımına bölümüdür. (ii) büyüklüğü aynı formülü kullanır; yalnızca büzülmenin yerine
-R karenin, R kare ile en büyük R karenin 0,05 katının toplamına bölümü konur. (iii) büyüklüğü (1,96
-bölü 0,05) karesinin hastalık oranıyla ve bir eksi oranla çarpımıdır. Her büyüklüğü tam bir hastaya
-yukarı yuvarla.
-Kısıtlar: Yalnızca bu tabloyu kullan. Kod dosya okumamalı, internetten bir şey indirmemeli ve
-program kurmamalıdır.
-Çıktı: Cox-Snell R kare değerini, en büyük R kareyi, üç büyüklüğü ve eğitim hastası sayısını yazdır;
-(i) büyüklüğünü "cevap" adıyla sakla.
-Test: R kare 0 ile en büyük R kare arasında olmalı ve (iii) büyüklüğü olasılıklara bağlı olmamalı.
+Python ile tek bir kod hücresinde çalışacak bir kod yaz. Bir değişkenin değerini kendin uydurma; kod
+çalışınca sonucu yazsın.
+1. Cleveland verisini şu adresten pandas ile oku:
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/uci-heart-disease/processed.cleveland.data
+   Başlık yoktur; sütunlar age, sex, cp, trestbps, chol, fbs, restecg, thalach, exang, oldpeak,
+slope, ca, thal, num'dır ve eksik değerler ? ile yazılmıştır.
+   num 0'dan büyükse 1 olan disease sütununu ekle.
+2. age, sex, trestbps, chol, thalach, exang, oldpeak ve cp değişkenlerini kullan; cp'yi
+pd.get_dummies ile drop_first=True ve dtype=int vererek üç sütuna çevir.
+   Bu sekiz değişkende eksik değer sayısını missing adıyla yazdır.
+3. Hastaları train_test_split ile test_size=0.25, stratify=disease ve random_state=2026 vererek
+X_train, X_test, y_train, y_test olarak ayır.
+4. Yalnızca eğitim hastalarında StratifiedKFold (5 kat, shuffle=True, random_state=2026) ile şu üç
+modelin çapraz doğrulanmış AUC değerini hesapla:
+   age, sex ve cp'nin üç sütunuyla bir referans lojistik regresyon; on sütunla bir lojistik
+regresyon; on sütunla 300 ağaçlı, max_depth=4 bir rastgele orman.
+   Lojistik regresyonlarda StandardScaler ile bir pipeline kullan. Sonuçları cv_auc adlı bir
+sözlükte reference, logistic ve forest anahtarlarıyla tut ve yazdır.
 ```
 
-**Beklenen sonuç:** "cevap" = 241
+**Beklenen sonuç.** Hastalar 227 eğitim ve 76 test hastasına ayrılmıştır; lojistik regresyonun çapraz doğrulanmış AUC değeri 0,84 ile 0,90 arasındadır ve referansınkinden yüksektir (cv_auc; eğitimin kodunda referans 0,822, lojistik regresyon 0,869, rastgele orman 0,848).
 
-### Prompt 1.3: Test hastalarında referans
+## Durak 3: Modelin eğitimi, optimizasyonu ve açıklaması: Ayar, bootstrap ve katkılar
 
-**Amaç.** Bu promptla yaş, cinsiyet ve göğüs ağrısı tipinden oluşan referans model eğitim hastalarında kurulur ve test hastalarında bir kez sınanır.
+[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-11/NB11_final_projesi_atolyesi.ipynb#scrollTo=stop-3-prompt) · [Ders sayfasında Konu 3](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-11/ders.html#topic-3)
+
+### Prompt 3.1: Son model, kazancın aralığı ve bir hastanın katkıları
 
 ```text
-Rol: Kod yazmayan bir kardiyoloğa yardım ediyorsun. Yazacağın kodu Jupyter Notebook'uma yapıştırıp
-çalıştıracağım.
-Bağlam: Kardiyolog egzersiz testinin sonuçlarının yardımcı olup olmadığını sormadan önce, projenin
-aşması gereken çıtaya ihtiyacı vardır. Bu çıta, kardiyoloğun testten önce bildiği yaş, cinsiyet ve
-göğüs ağrısı tipidir.
-Veri: Jupyter Notebook'ta "veri" adlı bir tablo vardır. Tabloda UCI Heart Disease veri setinin
-Cleveland verisinden, yani bir egzersiz testinden sonra koroner anjiyografiye gönderilmiş
-hastalardan 303 hasta bulunur. Her satır bir hastadır: "hasta" hastanın verideki numarasını (0-302),
-"küme" 2. haftanın kümesini verir ("eğitim", 227 hasta; "test", 76 hasta). Klinik değişkenler
-şunlardır: "yaş" (yıl), "cinsiyet" ("erkek" ya da "kadın"), "göğüs ağrısı tipi" ("tipik anjina",
-"atipik anjina", "anjina dışı ağrı" ya da "ağrı yok"), "istirahat kan basıncı" (mmHg), "kolesterol"
-(mg/dL), "en yüksek kalp hızı" (egzersiz testinde ulaşılan en yüksek kalp hızı, dakikada), "egzersiz
-anjinası" (egzersiz testi anjinaya yol açtıysa 1) ve "ST çökmesi" (egzersizde ST segmentinin
-istirahate göre çökmesi, mm). "hastalık", anjiyogramda en az bir ana koroner arterde çapın yüzde
-50'sinden fazla daralma görüldüyse 1, aksi hâlde 0 olur.
-Görev: Referansın girdilerini hazırla. Girdiler yaş, erkekler için 1 ve kadınlar için 0 olan bir
-sütun ve atipik anjina, anjina dışı ağrı ve ağrı yok için 0 ile 1 değerlerinden oluşan üç sütundur;
-böylece tipik anjina referans kategori olur. Her girdiyi eğitim hastalarının ortalaması ve standart
-sapmasıyla bir z-skoruna dönüştür ve hastalık için olağan lojistik regresyonu, standart ayarlarıyla
-ve en fazla 1.000 yinelemeyle, yalnızca eğitim hastalarında kur. Her test hastası için hastalık
-olasılığını ve test hastalarındaki ROC eğrisi altındaki alanı (AUC) hesapla.
-Kısıtlar: Yalnızca bu tabloyu kullan. Kod dosya okumamalı, internetten bir şey indirmemeli ve
-program kurmamalıdır.
-Çıktı: Eğitim ve test hastalarının sayısını ve referansın test AUC değerini yazdır; AUC değerini üç
-ondalık basamakla "cevap" adıyla sakla.
-Test: Model yalnızca 227 eğitim hastasında kurulmalı ve AUC 0,5 ile 1 arasında olmalı.
+Python ile tek bir kod hücresinde çalışacak bir kod yaz. Bir değişkenin değerini kendin uydurma; kod
+çalışınca sonucu yazsın.
+1. Cleveland verisini şu adresten oku:
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/uci-heart-disease/processed.cleveland.data
+   Başlık yoktur; sütunlar age, sex, cp, trestbps, chol, fbs, restecg, thalach, exang, oldpeak,
+slope, ca, thal, num'dır; ? eksik değerdir. disease = (num > 0).
+   age, sex, trestbps, chol, thalach, exang, oldpeak ve cp'yi kullan; cp'yi get_dummies ile
+drop_first=True, dtype=int vererek üç sütuna çevir. Satırların indeksini koru.
+   train_test_split ile test_size=0.25, stratify=disease, random_state=2026 vererek X_train, X_test,
+y_train, y_test olarak ayır.
+2. StandardScaler ve LogisticRegression(max_iter=1000) içeren iki pipeline'ı eğitim hastalarında
+eğit: age, sex ve cp'nin üç sütunuyla bir referans ve on sütunla bir model.
+   Test hastalarındaki AUC değerlerini auc_reference ve auc_model adıyla hesapla.
+3. np.random.default_rng(2026) ile test hastalarından 2.000 bootstrap örneklemi çek; her örneklemde
+iki AUC değerini ve farkını (model eksi referans) hesapla,
+   tek sınıflı örneklemleri atla ve farkın yüzde 95 yüzdelik aralığını gain_interval adıyla tut.
+4. İndeksi 172 olan test hastası için her sütunun log-odds değerine katkısını, ölçekleyicinin
+ortalaması ve standart sapmasıyla bulunan z-skoru çarpı katsayı olarak
+   contrib_172 adlı bir seride hesapla. Bütün sonuçları yazdır.
 ```
 
-**Beklenen sonuç:** "cevap" = 0,9
+**Beklenen sonuç.** Modelin test AUC değeri 0,92 ile 0,94 arasındadır, kazancın bootstrap aralığı sıfırı içermektedir ve katkılar sabit terimle birlikte 172 numaralı hastanın log-odds değerini vermektedir (auc_model, gain_interval ve contrib_172; eğitimin kodunda 0,900 ve 0,931, [−0,020; 0,094] ve 0,212).
 
-## Durak 2: Belirsizlik ve kalibrasyon
+## Durak 4: Klinik geçerliliğin değerlendirilmesi: Kalibrasyon, dışlama eşiği ve bir dış doğrulamanın büyüklüğü
 
-*[Ders sayfası, uygulama durağı 2](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-11/ders.html#stop-2) · Jupyter Notebook: «Durak 2 · Prompt ile uygulama», [Colab'da açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-11/NB11_final_projesi_atolyesi.ipynb#scrollTo=stop-2-prompt)*
+[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-11/NB11_final_projesi_atolyesi.ipynb#scrollTo=stop-4-prompt) · [Ders sayfasında Konu 4](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-11/ders.html#topic-4)
 
-Bu durak sonuçlardan ne kadar emin olunabileceğini sorar. Bootstrap yöntemi, referansın ve tam modelin AUC değerlerinin ve aynı yeniden örneklemlerdeki farklarının aralıklarını verir; kalibrasyon eğimi ise tam modelin olasılıklarının test hastalarında tutup tutmadığını sorar.
-
-### Prompt 2.1: İki AUC değerinin aralıkları
-
-**Amaç.** Bu promptla referansın ve tam modelin test AUC değerleri bootstrap aralıklarıyla birlikte verilir.
+### Prompt 4.1: Eğitim hastalarında seçilen dışlama eşiği ve test sonuçları
 
 ```text
-Rol: Kod yazmayan bir kardiyoloğa yardım ediyorsun. Yazacağın kodu Jupyter Notebook'uma yapıştırıp
-çalıştıracağım.
-Bağlam: Final projesinin raporu her sonucu belirsizliğiyle birlikte verir. 76 test hastasıyla
-kardiyolog, aynı türden başka hastalarla her AUC değerinin ne kadar değişebileceğini öğrenmek
-istiyor.
-Veri: Jupyter Notebook'ta "veri" adlı bir tablo vardır. Tabloda UCI Heart Disease veri setinin
-Cleveland verisinden, yani bir egzersiz testinden sonra koroner anjiyografiye gönderilmiş
-hastalardan 76 test hastası bulunur. Her satır bir hastadır: "hasta" hastanın verideki numarasını,
-"olasılık, referans" dersin bir referans modelinin (yaş, cinsiyet ve göğüs ağrısı tipiyle kurulan
-bir lojistik regresyon) verdiği koroner arter hastalığı olasılığını, "olasılık, model" ise dersin
-tam modelinin (buna istirahat kan basıncı, kolesterol ve egzersiz testinin üç sonucu eklenmiş hâli)
-verdiği olasılığı gösterir. İki model de yalnızca 227 eğitim hastasında kurulmuştur. "hastalık",
-anjiyogramda en az bir ana koroner arterde çapın yüzde 50'sinden fazla daralma görüldüyse 1, aksi
-hâlde 0 olur.
-Görev: Test hastalarından 2.000 yeniden örneklem çek: Her yeniden örneklem, 2026 seed değeriyle
-başlatılan bir rastgele sayı üreteciyle, tablodaki hasta sayısı kadar hastayı yerine koyarak çeker.
-Yalnızca tek bir sonucun hastalarını içeren yeniden örneklemi atla. Her yeniden örneklemde aynı
-hastalarda referansın ve modelin ROC eğrisi altındaki alanını (AUC) ve farklarını (model eksi
-referans) hesapla. Bir sonucun yüzde 95'lik aralığı, değerlerinin yeniden örneklemler boyunca 2,5.
-yüzdeliğinden 97,5. yüzdeliğine uzanır.
-Kısıtlar: Yalnızca bu tabloyu kullan. Kod dosya okumamalı, internetten bir şey indirmemeli ve
-program kurmamalıdır.
-Çıktı: Kullanılan yeniden örneklem sayısını ve her modelin ve farkın bütün test hastalarındaki AUC
-değerini 2,5. ve 97,5. yüzdelikleriyle veren bir tabloyu yazdır; modelin AUC değerinin 2,5.
-yüzdeliğini üç ondalık basamakla "cevap" adıyla sakla.
-Test: Her aralık bütün test hastalarındaki AUC değerini içermeli ve aynı yeniden örneklemler iki
-model için de kullanılmalı.
+Python ile tek bir kod hücresinde çalışacak bir kod yaz. Bir değişkenin değerini kendin uydurma; kod
+çalışınca sonucu yazsın.
+1. Cleveland verisini şu adresten oku:
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/uci-heart-disease/processed.cleveland.data
+   Başlık yoktur; sütunlar age, sex, cp, trestbps, chol, fbs, restecg, thalach, exang, oldpeak,
+slope, ca, thal, num'dır; ? eksik değerdir. disease = (num > 0).
+   age, sex, trestbps, chol, thalach, exang, oldpeak ve cp'yi kullan; cp'yi get_dummies ile
+drop_first=True, dtype=int vererek üç sütuna çevir.
+   train_test_split ile test_size=0.25, stratify=disease, random_state=2026 vererek X_train, X_test,
+y_train, y_test olarak ayır.
+2. StandardScaler ve LogisticRegression(max_iter=1000) içeren bir pipeline'ı on sütunla eğitim
+hastalarında eğit ve test hastalarının olasılıklarını hesapla.
+3. Eğitim hastalarının çapraz doğrulanmış olasılıklarını cross_val_predict ile (StratifiedKFold, 5
+kat, shuffle=True, random_state=2026) hesapla.
+   0,01'den 0,50'ye 0,01 adımlı eşiklerden, bu olasılıklarda duyarlılığı en az 0,95 olan en
+yükseğini threshold adıyla seç.
+4. Test hastalarında olasılığı eşiğin altında kalanları dışlanmış say. TP, FN, TN ve FP sayılarını
+counts adlı bir sözlükte tut;
+   duyarlılığın ve negatif öngörü değerinin yüzde 95 Wilson aralıklarını sensitivity_interval ve
+npv_interval adıyla hesapla ve yazdır.
 ```
 
-**Beklenen sonuç:** "cevap" = 0,872
+**Beklenen sonuç.** Eşik 0,10 ile 0,30 arasındadır, en fazla 2 hasta kaçırılmaktadır, dörtlü tablo 76 hastayı içermektedir ve negatif öngörü değerinin alt sınırı 1'in altındadır (threshold ve counts; eğitimin kodunda 0,18, TP 35, FN 0, TN 27, FP 14).
 
-### Prompt 2.2: Kazancın aralığı
+## Durak 5: Mini proje: Kişisel/grup final projesi: Gerçek kardiyoloji problemi üzerinde uçtan uca AI pipeline
 
-**Amaç.** Bu promptla tam model ile referans arasındaki fark, aynı yeniden örneklemlerde hesaplanan bootstrap aralığıyla birlikte verilir.
+[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-11/NB11_final_projesi_atolyesi.ipynb#scrollTo=stop-5-prompt) · [Ders sayfasında Konu 5](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-11/ders.html#topic-5)
+
+### Prompt 5.1: Tek fonksiyonda bütün proje
 
 ```text
-Rol: Kod yazmayan bir kardiyoloğa yardım ediyorsun. Yazacağın kodu Jupyter Notebook'uma yapıştırıp
-çalıştıracağım.
-Bağlam: Projenin sorusu, egzersiz testinin sonuçlarının kardiyoloğun testten önce bildiklerine bir
-şey katıp katmadığıdır. Cevap yan yana konan iki AUC değeri değil, farkın aralığıdır.
-Veri: Jupyter Notebook'ta "veri" adlı bir tablo vardır. Tabloda UCI Heart Disease veri setinin
-Cleveland verisinden, yani bir egzersiz testinden sonra koroner anjiyografiye gönderilmiş
-hastalardan 76 test hastası bulunur. Her satır bir hastadır: "hasta" hastanın verideki numarasını,
-"olasılık, referans" dersin bir referans modelinin (yaş, cinsiyet ve göğüs ağrısı tipiyle kurulan
-bir lojistik regresyon) verdiği koroner arter hastalığı olasılığını, "olasılık, model" ise dersin
-tam modelinin (buna istirahat kan basıncı, kolesterol ve egzersiz testinin üç sonucu eklenmiş hâli)
-verdiği olasılığı gösterir. İki model de yalnızca 227 eğitim hastasında kurulmuştur. "hastalık",
-anjiyogramda en az bir ana koroner arterde çapın yüzde 50'sinden fazla daralma görüldüyse 1, aksi
-hâlde 0 olur.
-Görev: Test hastalarından 2.000 yeniden örneklem çek: Her yeniden örneklem, 2026 seed değeriyle
-başlatılan bir rastgele sayı üreteciyle, tablodaki hasta sayısı kadar hastayı yerine koyarak çeker.
-Yalnızca tek bir sonucun hastalarını içeren yeniden örneklemi atla. Her yeniden örneklemde aynı
-hastalarda referansın ve modelin ROC eğrisi altındaki alanını (AUC) ve farklarını (model eksi
-referans) hesapla. Bir sonucun yüzde 95'lik aralığı, değerlerinin yeniden örneklemler boyunca 2,5.
-yüzdeliğinden 97,5. yüzdeliğine uzanır. Ayrıca farkın 0 ya da daha küçük olduğu yeniden
-örneklemlerin payını ver.
-Kısıtlar: Yalnızca bu tabloyu kullan. Kod dosya okumamalı, internetten bir şey indirmemeli ve
-program kurmamalıdır.
-Çıktı: Üç sonucun aralıklarıyla birlikte tablosunu ve modelin daha iyi olmadığı yeniden
-örneklemlerin payını yazdır; farkın 2,5. yüzdeliğini üç ondalık basamakla "cevap" adıyla sakla.
-Test: Fark her yeniden örneklemde o yeniden örneklemin iki AUC değerinden hesaplanmalı; iki ayrı
-yeniden örneklem kümesinden hesaplanmamalı.
+Python ile tek bir kod hücresinde çalışacak bir kod yaz. Bir değişkenin değerini kendin uydurma; kod
+çalışınca sonucu yazsın.
+1. run_pipeline(seed) adında, belge metni olan bir fonksiyon yaz. Fonksiyon Cleveland verisini şu
+adresten okusun:
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/uci-heart-disease/processed.cleveland.data
+   (başlık yok; sütunlar age, sex, cp, trestbps, chol, fbs, restecg, thalach, exang, oldpeak, slope,
+ca, thal, num; ? eksik değer; disease = (num > 0)).
+2. Fonksiyon age, sex, trestbps, chol, thalach, exang, oldpeak ve cp'yi kullansın (cp: get_dummies,
+drop_first=True, dtype=int), hastaları train_test_split ile
+   test_size=0.25, stratify=disease, random_state=seed vererek ayırsın ve StandardScaler ile
+LogisticRegression(max_iter=1000) içeren iki pipeline'ı eğitsin:
+   age, sex ve cp'nin üç sütunuyla bir referans ve on sütunla bir model.
+3. Fonksiyon şu sonuçları bir sözlük olarak döndürsün: test hastalarındaki auc_reference ve
+auc_model (üç ondalık); eğitim hastalarının cross_val_predict ile
+   (StratifiedKFold, 5 kat, shuffle=True, random_state=seed) çapraz doğrulanmış olasılıklarında
+duyarlılığı en az 0,95 olan 0,01-0,50 arasındaki en yüksek eşik (threshold);
+   test hastalarında bu eşiğin altında kalanlar dışlanmış sayılarak TP, FN, TN ve FP (counts).
+4. results = run_pipeline(2026) ile çalıştır; sonucu json ile final_project/results/results.json
+dosyasına seed değeri ve numpy, pandas ve scikit-learn sürümleriyle birlikte yaz.
+   Fonksiyonu ikinci kez çalıştırıp iki sonucun aynı olup olmadığını same adıyla yazdır.
 ```
 
-**Beklenen sonuç:** "cevap" = −0,02
+**Beklenen sonuç.** Pipeline'ın modeli 0,92 ile 0,94 arasında bir AUC değerine ulaşmaktadır, ikinci çalıştırma aynı sonucu vermektedir ve results.json seed değerini içermektedir (results ve same; eğitimin kodunda 0,931, 0,900 ve 0,18).
 
-### Prompt 2.3: Test hastalarında kalibrasyon
+## Durak 6: Final projesinin sunumu: Tek sayfalık şekil ve yedi slayt
 
-**Amaç.** Bu promptla tam modelin test hastalarındaki kalibrasyon sabiti ve eğimi hesaplanır.
+[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-11/NB11_final_projesi_atolyesi.ipynb#scrollTo=stop-6-prompt) · [Ders sayfasında Konu 6](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-11/ders.html#topic-6)
+
+### Prompt 6.1: Projenin tek sayfalık şekli
 
 ```text
-Rol: Kod yazmayan bir kardiyoloğa yardım ediyorsun. Yazacağın kodu Jupyter Notebook'uma yapıştırıp
-çalıştıracağım.
-Bağlam: Bir dışlama olasılıkların kendisini kullanır. Kardiyolog, olasılıkların ortalamada doğru
-olup olmadığını ve fazla uç ya da fazla ılımlı olup olmadıklarını öğrenmek istiyor.
-Veri: Jupyter Notebook'ta "veri" adlı bir tablo vardır. Tabloda UCI Heart Disease veri setinin
-Cleveland verisinden, yani bir egzersiz testinden sonra koroner anjiyografiye gönderilmiş
-hastalardan 76 test hastası bulunur. Her satır bir hastadır: "hasta" hastanın verideki numarasını,
-"olasılık, model" ise dersin sekiz klinik değişkenle ve yalnızca 227 eğitim hastasında kurulan bir
-lojistik regresyonunun verdiği koroner arter hastalığı olasılığını gösterir. "hastalık",
-anjiyogramda en az bir ana koroner arterde çapın yüzde 50'sinden fazla daralma görüldüyse 1, aksi
-hâlde 0 olur.
-Görev: Her olasılığı log-odds değerine, yani olasılığın bir eksi olasılığa bölümünün doğal
-logaritmasına dönüştür. Kalibrasyon sabiti, hastalık için yalnızca bir sabit terim içeren ve
-log-odds değerini sabit bir kayma olarak alan bir lojistik regresyondan gelir. Kalibrasyon eğimi ise
-hastalık için bir sabit terim ve tek girdi olarak log-odds içeren bir lojistik regresyonda log-odds
-değerinin katsayısıdır. İkisini de hiçbir ceza terimi olmadan, örneğin Newton adımlarıyla kur.
-Kısıtlar: Yalnızca bu tabloyu kullan. Kod dosya okumamalı, internetten bir şey indirmemeli ve
-program kurmamalıdır.
-Çıktı: Ortalama olasılığı, gözlenen hastalık oranını, kalibrasyon sabitini ve kalibrasyon eğimini
-yazdır; eğimi üç ondalık basamakla "cevap" adıyla sakla.
-Test: Kusursuz kalibre edilmiş bir model 0 sabit ve 1 eğim verirdi; sabitin işareti, gözlenen oran
-eksi ortalama olasılık farkının işaretiyle aynı olmalı.
+Python ile tek bir kod hücresinde çalışacak bir kod yaz. Bir değişkenin değerini kendin uydurma; kod
+çalışınca sonucu yazsın.
+1. Bu Python Notebook'ta yt (test hastalarının sonlanımları), p_ref ve p_model (referansın ve tam
+modelin test olasılıkları), threshold (dışlama eşiği) ve
+   counts (TP, FN, TN ve FP anahtarlı bir sözlük) değişkenleri tanımlıdır; bunları kullan ve yeniden
+hesaplama.
+2. matplotlib ile 2 × 2 panelli, 10 × 7,6 inçlik bir şekil çiz: (1) iki modelin ROC eğrileri ve AUC
+değerleri; (2) np.random.default_rng(2026) ile 2.000 bootstrap örnekleminde
+   iki AUC değerinin farkının histogramı, sıfırda bir dikey çizgi ve başlıkta yüzde 95 aralığı; (3)
+p_model'in beş eşit gruba bölündüğü bir kalibrasyon grafiği;
+   (4) dışlanan ve yönlendirilen test hastalarının hastalığa göre sayılarını gösteren yatay
+çubuklar.
+3. Şekli final_project/figures/project_one_page.png dosyasına 300 dpi ile kaydet (klasörü gerekirse
+oluştur) ve kaydedilen dosyanın piksel genişliğini width adıyla yazdır.
 ```
 
-**Beklenen sonuç:** "cevap" = 1,241
+**Beklenen sonuç.** project_one_page.png dosyası en az 2.400 piksel genişliğindedir (width; eğitimin kodunda 3.000 piksel).
 
-## Durak 3: Dışlama ve sınırları
+## Durak 7: Jürinin ve katılımcıların değerlendirmesi: Rubrik puanları ve değerlendiriciler arasındaki uyum
 
-*[Ders sayfası, uygulama durağı 3](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-11/ders.html#stop-3) · Jupyter Notebook: «Durak 3 · Prompt ile uygulama», [Colab'da açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-11/NB11_final_projesi_atolyesi.ipynb#scrollTo=stop-3-prompt)*
+[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-11/NB11_final_projesi_atolyesi.ipynb#scrollTo=stop-7-prompt) · [Ders sayfasında Konu 7](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-11/ders.html#topic-7)
 
-Bu durak olasılıkları bir karara dönüştürür. Dışlama eşiği eğitim hastalarının çapraz doğrulama olasılıklarında seçilir; test hastaları bu eşiğin kaç sevki önleyeceğini, test kümesindeki kadınlar ve erkekler de dışlamanın iki grupta da güvenli sayılıp sayılamayacağını gösterir.
-
-### Prompt 3.1: Dışlama eşiği
-
-**Amaç.** Bu promptla dışlama eşiği eğitim hastalarının çapraz doğrulama olasılıklarında seçilir.
+### Prompt 7.1: Bir sunumun puanları
 
 ```text
-Rol: Kod yazmayan bir kardiyoloğa yardım ediyorsun. Yazacağın kodu Jupyter Notebook'uma yapıştırıp
-çalıştıracağım.
-Bağlam: Eşiğin altındaki bir hasta anjiyografiye gönderilmezdi; bu yüzden eşik çok yüksek bir
-duyarlılığı korumalıdır: Hastalığı olanların en az yüzde 95'i eşikte ya da eşiğin üstünde
-kalmalıdır. Test hastaları bu seçimde hiçbir rol oynamamalıdır.
-Veri: Jupyter Notebook'ta "veri" adlı bir tablo vardır. Tabloda UCI Heart Disease veri setinin
-Cleveland verisinden, yani bir egzersiz testinden sonra koroner anjiyografiye gönderilmiş
-hastalardan 227 eğitim hastası bulunur. Her satır bir hastadır: "hasta" hastanın verideki
-numarasını, "olasılık, çapraz doğrulama" ise dersin sekiz klinik değişkenle kurulan bir lojistik
-regresyonunun beş katlı çapraz doğrulamayla hesaplanan koroner arter hastalığı olasılığını verir:
-Her hasta, eğitim hastalarının öteki beşte dördünde kurulmuş bir modelin olasılığını alır.
-"hastalık", anjiyogramda en az bir ana koroner arterde çapın yüzde 50'sinden fazla daralma
-görüldüyse 1, aksi hâlde 0 olur.
-Görev: 0,01, 0,02 ve bu biçimde 0,50'ye kadar giden eşikler arasından, hastalığı olan eğitim
-hastalarının en az yüzde 95'inin olasılığının ona eşit ya da ondan büyük olduğu en yüksek eşiği al.
-Bu eşikteki duyarlılığı ve olasılığı eşiğin altında kalan eğitim hastalarının payını ver.
-Kısıtlar: Yalnızca bu tabloyu kullan. Kod dosya okumamalı, internetten bir şey indirmemeli ve
-program kurmamalıdır.
-Çıktı: Eşiği, eğitim hastalarındaki duyarlılığı ve dışlanan payı yazdır; eşiği iki ondalık basamakla
-"cevap" adıyla sakla.
-Test: Eşikteki duyarlılık en az 0,95 olmalı; ızgaradaki bir sonraki eşikte ise 0,95'in altına
-düşmeli.
+Python ile tek bir kod hücresinde çalışacak bir kod yaz. Bir değişkenin değerini kendin uydurma; kod
+çalışınca sonucu yazsın.
+1. Final projesinin rubriğini pandas ile rubric adlı bir seride tut: soru 15, veri 15, yöntemler 25,
+sonuçlar 15, açıklama ve sınırlılıklar 15, sunum ve tekrar üretilebilirlik 15.
+2. Üç jüri üyesinin aynı sıradaki puanlarını jury adlı bir tabloda tut: jüri 1: 14, 13, 22, 13, 12,
+14; jüri 2: 13, 14, 20, 14, 13, 13; jüri 3: 15, 12, 23, 12, 11, 14.
+   Hiçbir puanın kendi ölçütünün en yüksek puanını aşmadığını denetle.
+3. Her jüri üyesinin toplamını totals, toplamların ortalamasını jury_mean adıyla hesapla. Jüri
+üyelerinin en büyük ve en küçük puanı arasındaki farkın 2'den büyük olduğu
+   ölçütleri disagreement adlı bir listede tut.
+4. On iki katılımcının toplam puanları 82, 88, 90, 79, 85, 91, 87, 84, 80, 89, 86 ve 83'tür;
+ortancalarını participant_median adıyla hesapla. Bütün sonuçları yazdır.
 ```
 
-**Beklenen sonuç:** "cevap" = 0,18
+**Beklenen sonuç.** Jürinin ortalaması 87,33'tür, jüri yalnızca bir ölçütte 2 puandan fazla ayrışmaktadır ve katılımcıların ortancası 85,5'tir (jury_mean, disagreement ve participant_median; eğitimin kodunda ayrışılan ölçüt yöntemlerdir).
 
-### Prompt 3.2: Test hastalarında dışlama
+## Durak 8: Sertifika: Notların ve koşulların hesaplanması
 
-**Amaç.** Bu promptla eşik test hastalarına bir kez uygulanır ve duyarlılık, özgüllük ve negatif öngörü değeri Wilson aralıklarıyla birlikte verilir.
+[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-11/NB11_final_projesi_atolyesi.ipynb#scrollTo=stop-8-prompt) · [Ders sayfasında Konu 8](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-11/ders.html#topic-8)
+
+### Prompt 8.1: Üç katılımcının sertifika durumu
 
 ```text
-Rol: Kod yazmayan bir kardiyoloğa yardım ediyorsun. Yazacağın kodu Jupyter Notebook'uma yapıştırıp
-çalıştıracağım.
-Bağlam: Kardiyolog, dışlamanın kaç sevki önleyeceğini, hastalığı olan herhangi bir hastayı kaçırıp
-kaçırmadığını ve 76 hastayla bu sayılardan ne kadar emin olunabileceğini öğrenmek istiyor.
-Veri: Jupyter Notebook'ta "veri" adlı bir tablo vardır. Tabloda UCI Heart Disease veri setinin
-Cleveland verisinden, yani bir egzersiz testinden sonra koroner anjiyografiye gönderilmiş
-hastalardan 76 test hastası bulunur. Her satır bir hastadır: "hasta" hastanın verideki numarasını,
-"olasılık, model" ise dersin sekiz klinik değişkenle ve yalnızca 227 eğitim hastasında kurulan bir
-lojistik regresyonunun verdiği koroner arter hastalığı olasılığını gösterir. "hastalık",
-anjiyogramda en az bir ana koroner arterde çapın yüzde 50'sinden fazla daralma görüldüyse 1, aksi
-hâlde 0 olur. Projenin eğitim hastalarında seçilen dışlama eşiği 0,18 değerindedir: Olasılığı bu
-eşiğin altında kalan bir hasta anjiyografiye gönderilmezdi.
-Görev: Olasılığı eşiğin altında kalan hasta dışlanır. Dışlananlar ve sevk edilenler arasında
-hastalığı olan ve olmayan hastaları say; duyarlılığı, özgüllüğü ve negatif öngörü değerini, yani
-dışlanan hastalar arasında hastalığı olmayanların payını hesapla. Her oranı yüzde 95'lik Wilson
-aralığıyla ver: n hastanın k tanesi için, z = 1,96 olmak üzere merkez (k/n artı z kare bölü 2n) bölü
-(1 artı z kare bölü n), yarı genişlik ise z çarpı (k/n çarpı bir eksi k/n, bölü n, artı z kare bölü
-4n kare) değerinin karekökü, bölü (1 artı z kare bölü n) olur.
-Kısıtlar: Yalnızca bu tabloyu kullan. Kod dosya okumamalı, internetten bir şey indirmemeli ve
-program kurmamalıdır.
-Çıktı: Dört sayının tablosunu göster, üç oranı Wilson aralıklarıyla birlikte yazdır; dışlanan hasta
-sayısını "cevap" adıyla sakla.
-Test: Dört sayının toplamı 76 olmalı ve her aralık 0 ile 1 arasında kalıp kendi oranını içermeli.
+Python ile tek bir kod hücresinde çalışacak bir kod yaz. Bir değişkenin değerini kendin uydurma; kod
+çalışınca sonucu yazsın.
+1. Değerlendirmenin kurallarını tanımla: Haftalık projeler yüzde 40, final projesi yüzde 40, katılım
+yüzde 20; her haftalık proje en az 70 olmalı ve 11 oturumun en az 9'una katılılmalıdır.
+2. Üç katılımcının bilgilerini bir sözlükte tut:
+   A: haftalık projeler 85, 78, 92, 88, 74, 81, 90, 86, 79, 84; final 87; katılım 95; katıldığı
+oturum 11.
+   B: haftalık projeler 90, 88, 65, 92, 85, 87, 91, 89, 84, 86; final 90; katılım 90; katıldığı
+oturum 10.
+   C: haftalık projeler 80, 82, 79, 85, 88, 76, 81, 83, 80, 78; final 84; katılım 70; katıldığı
+oturum 8.
+3. certificate(record) adında, belge metni olan bir fonksiyon yaz: Genel notu (haftalık projelerin
+ortalaması, final ve katılımın ağırlıklı toplamı, iki ondalık),
+   sertifikanın verilip verilmediğini ve karşılanmayan koşulları döndürsün.
+4. Üç katılımcının sonuçlarını grade, certified ve reasons sütunlarıyla results adlı bir pandas
+tablosunda topla ve yazdır.
 ```
 
-**Beklenen sonuç:** "cevap" = 27
+**Beklenen sonuç.** A'nın genel notu 87,28'dir ve sertifikayı yalnızca A almaktadır (results; eğitimin kodunda B 88,28 ile 3. haftanın 65 puanında, C 80,08 ile 11 oturumun 8'inde kalmaktadır).
 
-### Prompt 3.3: Kadınlar ve erkekler
+## Haftanın projesi: Final proje sunumu ve 'Klinik Pratiğimde AI Nasıl Kullanacağım?' kişisel eylem planı
 
-**Amaç.** Bu promptla dışlamanın kadınlardaki ve erkeklerdeki duyarlılığı Wilson aralıklarının alt sınırlarıyla birlikte verilir.
+[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-11/NB11_final_projesi_atolyesi.ipynb#scrollTo=project)
 
 ```text
-Rol: Kod yazmayan bir kardiyoloğa yardım ediyorsun. Yazacağın kodu Jupyter Notebook'uma yapıştırıp
-çalıştıracağım.
-Bağlam: Bir dışlama kullanıldığı her grupta güvenli olmalıdır. Test kümesinde kadınlar erkeklerden
-azdır ve kadınların daha azında hastalık vardır.
-Veri: Jupyter Notebook'ta "veri" adlı bir tablo vardır. Tabloda UCI Heart Disease veri setinin
-Cleveland verisinden, yani bir egzersiz testinden sonra koroner anjiyografiye gönderilmiş
-hastalardan 76 test hastası bulunur. Her satır bir hastadır: "hasta" hastanın verideki numarasını,
-"cinsiyet" "erkek" ya da "kadın" değerini, "olasılık, model" ise dersin sekiz klinik değişkenle ve
-yalnızca 227 eğitim hastasında kurulan bir lojistik regresyonunun verdiği koroner arter hastalığı
-olasılığını gösterir. "hastalık", anjiyogramda en az bir ana koroner arterde çapın yüzde 50'sinden
-fazla daralma görüldüyse 1, aksi hâlde 0 olur. Projenin eğitim hastalarında seçilen dışlama eşiği
-0,18 değerindedir.
-Görev: Kadınlar ve erkekler için ayrı ayrı hastaları, hastalığı olanları, hastalığı olup eşikte ya
-da eşiğin üstünde kalanları ve dışlananları say; duyarlılığı hesapla. Her oranı yüzde 95'lik Wilson
-aralığıyla ver: n hastanın k tanesi için, z = 1,96 olmak üzere merkez (k/n artı z kare bölü 2n) bölü
-(1 artı z kare bölü n), yarı genişlik ise z çarpı (k/n çarpı bir eksi k/n, bölü n, artı z kare bölü
-4n kare) değerinin karekökü, bölü (1 artı z kare bölü n) olur.
-Kısıtlar: Yalnızca bu tabloyu kullan. Kod dosya okumamalı, internetten bir şey indirmemeli ve
-program kurmamalıdır.
-Çıktı: Her cinsiyet için bir satırdan oluşan ve duyarlılığın Wilson aralığının alt sınırını içeren
-bir tablo göster; kadınlar için alt sınırı üç ondalık basamakla "cevap" adıyla sakla.
-Test: İki satırın hastalarının toplamı 76 olmalı ve 1 olan bir duyarlılığın üst sınırı 1 olmalı.
+Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
+1. Cleveland verisini durakların adresinden oku, sekiz değişkeni ve 2. haftanın ayrımını kullan
+(test_size=0.25, stratify=disease, random_state=2026) ve iki lojistik regresyon eğit: yaş, cinsiyet
+ve göğüs ağrısı tipiyle bir referans ve sekiz değişkenin on sütunuyla bir model.
+2. Test hastalarında iki AUC değerini ve 2.000 bootstrap örnekleminde farklarının yüzde 95
+aralığını, kalibrasyon sabitini ve eğimini, eğitim hastalarının çapraz doğrulanmış olasılıklarında
+duyarlılığı en az 0,95 olan en yüksek dışlama eşiğini ve bu eşiğin test hastalarındaki dörtlü
+tablosunu Wilson aralıklarıyla hesapla.
+3. Haftanın vakası olan 260 numaralı test hastasının iki olasılığını, eşiğin altında kalıp
+kalmadığını ve her sütunun log-odds değerine katkısını (katsayı çarpı z-skoru) p_case,
+ruled_out_case ve c260 adlarıyla hesapla; kadınlarda duyarlılığın Wilson alt sınırını yazdır.
+4. Sonuçların dört panelli tek sayfalık şeklini final_project/figures/project_one_page.png dosyasına
+300 dpi ile kaydet.
+5. Kişisel eylem planını action_plan adlı bir sözlükte kullanım, ilk adım ve tarih, veri ve izin,
+denetleyen meslektaş anahtarlarıyla yaz.
 ```
 
-**Beklenen sonuç:** "cevap" = 0,646
+**Beklenen sonuç.** 260 numaralı hastanın olasılığı p_case adıyla yaklaşık 0,032'dir ve eşiğin altında kalmaktadır; kişisel eylem planı action_plan adlı sözlükte dört parçasıyla yazılmıştır (eğitimin kodunda referans 0,049, log-odds değeri −3,417; kadınlarda duyarlılığın alt sınırı 0,646).
 
-## Kodu onarmak, açıklatmak ve denetlemek için promptlar
+## Düzeltme promptu
 
-Bu promptlar her adımın koduyla kullanılabilir. Köşeli parantez içindeki yerler, prompt gönderilmeden önce doldurulmalıdır.
-
-### Çalışan ama kontrolden geçmeyen kodu onarmak
+Bir promptun kodu hata verirse ya da kontrol hücresi *henüz değil* yazarsa aşağıdaki metni YZ aracına gönderiniz. Köşeli parantezin yerine hata mesajının tamamını ya da kontrol hücresinin yazdığı metni yapıştırınız.
 
 ```text
-Aşağıdaki kod şu görev için yazıldı: [promptun Görev satırını yapıştırınız]. Kod çalışıyor, ancak
-dersin kontrolü "henüz değil" yazıyor. Hatayı bul, iki cümleyle açıkla ve düzeltilmiş kodu ver.
-Sonuç yine "cevap" adıyla saklanmalı.
-
-[kodu buraya yapıştırınız]
-```
-
-### Bir hata mesajını anlamak
-
-```text
-Aşağıdaki kod bir Jupyter Notebook'ta çalıştırıldığında altta verilen hata mesajını veriyor. Hatanın
-nedenini sade bir dille açıkla ve düzeltilmiş kodu ver.
-
-[kodu buraya yapıştırınız]
-
-[hata mesajını buraya yapıştırınız]
-```
-
-### Kodu açıklatmak
-
-```text
-Aşağıdaki kodu, kod yazmayan bir hekim için satır satır açıkla. Ardından kodun hata mesajı vermeden
-yanlış sonuç verebileceği iki durumu belirt.
-
-[kodu buraya yapıştırınız]
-```
-
-### Bir final projesini denetletmek
-
-```text
-Aşağıdaki kodu denetle; kod, hekimlere yönelik bir yapay zekâ eğitiminin bir final projesinin
-analizidir. Yedi noktayı kontrol et. Her girdi klinik karar anında biliniyor mu, yoksa girdilerden
-biri daha sonraki bir tetkikten mi geliyor? Test kümesi, bütün seçimler eğitim verilerinde
-yapıldıktan sonra bir kez mi açılmış? Sonucu olan hasta sayısı modelin parametre sayısı için
-yeterince büyük mü? Model aynı test hastalarında basit bir referansla karşılaştırılmış mı? Her sonuç
-bir aralık taşıyor mu ve referansa göre kazanç, aynı yeniden örneklemlerde hesaplanmış bir farkın
-aralığı olarak mı verilmiş? Karar eşiği yalnızca eğitim verilerinde mi seçilmiş? Herhangi bir satır
-hastaların verilerini bu bilgisayarın dışına gönderiyor mu? Her nokta için kodda bunu gösteren
-satırla birlikte evet, hayır ya da belirsiz diye cevap ver.
-
-[kodu buraya yapıştırınız]
-```
-
-## Haftalık projenin promptları
-
-[Haftalık proje](README.md#haftal%C4%B1k-proje), her adım için bir prompt olmak üzere dört promptla yapılabilir. Her promptun tablosu, Jupyter Notebook'un sonundaki *Haftalık proje* bölümünde hazırlanmaktadır ve bu bölüm tek başına da açılabilir. Sonuçlar rapora gireceği için projede kontrol hücresi ve hazır kod bulunmamaktadır. Bir adımın testi sağlanmadan sonraki prompt gönderilmemeli ve raporun YZ kullanım günlüğünde dört promptun hepsine yer verilmelidir.
-
-### Proje adımı 1: Verilerin denetimi ve ayırma
-
-```text
-Rol: Kod yazmayan bir kardiyoloğa yardım ediyorsun. Yazacağın kodu Jupyter Notebook'uma yapıştırıp
-çalıştıracağım.
-Bağlam: Bir kardiyolog, egzersiz testinden sonra koroner arter hastalığını dışlamayı amaçlayan bir
-final projesi kuruyor. Herhangi bir modelden önce veriler denetlenir ve bir kez eğitim ve test
-hastalarına ayrılır. Kendi final projeniz için Veri satırını kendi tablonuza göre yeniden yazınız:
-Sütunları, birimlerini ve sonucun anlamını kelimelerle anlatınız; hiçbir zaman bir hastanın satırını
-eklemeyiniz.
-Veri: Jupyter Notebook'ta "veri" adlı bir tablo vardır. Tabloda UCI Heart Disease veri setinin
-Cleveland verisinden, yani bir egzersiz testinden sonra koroner anjiyografiye gönderilmiş
-hastalardan 303 hasta, bütün sütunlarıyla birlikte bulunur. Her satır bir hastadır: "hasta" hastanın
-verideki numarasını (0-302) verir. Projenin sekiz değişkeni şunlardır: "yaş" (yıl), "cinsiyet"
-("erkek" ya da "kadın"), "göğüs ağrısı tipi" ("tipik anjina", "atipik anjina", "anjina dışı ağrı" ya
-da "ağrı yok"), "istirahat kan basıncı" (mmHg), "kolesterol" (mg/dL), "en yüksek kalp hızı"
-(egzersiz testinde ulaşılan en yüksek kalp hızı, dakikada), "egzersiz anjinası" (egzersiz testi
-anjinaya yol açtıysa 1) ve "ST çökmesi" (egzersizde ST segmentinin istirahate göre çökmesi, mm).
-Veri setinden beş sütun daha gelir: "açlık kan şekeri 120 üstü" (açlık kan şekeri 120 mg/dL'nin
-üstündeyse 1), "istirahat EKG'si" (0 normal, 1 ST segmenti ya da T dalgası bozukluğu, 2 sol
-ventrikül hipertrofisi), "ST eğimi" (egzersizin doruğunda ST segmentinin eğimi: 1 yukarı, 2 düz, 3
-aşağı), "floroskopide damar" (floroskopiyle boyanan ana damar sayısı, 0-3) ve "talyum sintigrafisi"
-(3 normal, 6 sabit defekt, 7 geri dönüşlü defekt). Boş bir hücre eksik bir değerdir. "hastalık",
-anjiyogramda en az bir ana koroner arterde çapın yüzde 50'sinden fazla daralma görüldüyse 1, aksi
-hâlde 0 olur.
-Görev: Hasta sayısını, hastalığı olanların sayısını ve oranını ve her sütunun eksik değerlerini ver.
-Ardından hastaları, bir hastanın bütün satırları aynı kümede kalacak biçimde bir kez ayır: Dörtte
-biri test için ayrılsın, iki kümede hastalık oranı aynı olsun ve rastgele sayılar için 2026 seed
-değeri kullanılsın. Her kümedeki hasta sayısını ve hastalığı olan hasta sayısını ver.
-Kısıtlar: Yalnızca bu tabloyu kullan. Kod dosya okumamalı, internetten bir şey indirmemeli ve
-program kurmamalıdır.
-Çıktı: Eksik değerlerin tablosunu ve iki kümenin tablosunu göster; hastalığı olan test hastalarının
-sayısını "cevap" adıyla sakla.
-Test: İki küme bütün hastaları kapsamalı ve hiçbir hasta iki kümede birden bulunmamalı.
-```
-
-### Proje adımı 2: Bir referans, model ve kazancın aralığı
-
-```text
-Rol: Kod yazmayan bir kardiyoloğa yardım ediyorsun. Yazacağın kodu Jupyter Notebook'uma yapıştırıp
-çalıştıracağım.
-Bağlam: Kardiyolog tam modeli, egzersiz testinden önce bilinenlerle aynı test hastalarında
-karşılaştırıyor ve kazancı aralığıyla birlikte veriyor.
-Veri: Jupyter Notebook'ta "veri" adlı bir tablo vardır. Tabloda UCI Heart Disease veri setinin
-Cleveland verisinden, yani bir egzersiz testinden sonra koroner anjiyografiye gönderilmiş
-hastalardan 303 hasta bulunur. Her satır bir hastadır: "hasta" hastanın verideki numarasını (0-302),
-"küme" 2. haftanın kümesini verir ("eğitim", 227 hasta; "test", 76 hasta). Klinik değişkenler
-şunlardır: "yaş" (yıl), "cinsiyet" ("erkek" ya da "kadın"), "göğüs ağrısı tipi" ("tipik anjina",
-"atipik anjina", "anjina dışı ağrı" ya da "ağrı yok"), "istirahat kan basıncı" (mmHg), "kolesterol"
-(mg/dL), "en yüksek kalp hızı" (egzersiz testinde ulaşılan en yüksek kalp hızı, dakikada), "egzersiz
-anjinası" (egzersiz testi anjinaya yol açtıysa 1) ve "ST çökmesi" (egzersizde ST segmentinin
-istirahate göre çökmesi, mm). "hastalık", anjiyogramda en az bir ana koroner arterde çapın yüzde
-50'sinden fazla daralma görüldüyse 1, aksi hâlde 0 olur.
-Görev: Referansın girdilerini hazırla. Girdiler yaş, erkekler için 1 ve kadınlar için 0 olan bir
-sütun ve atipik anjina, anjina dışı ağrı ve ağrı yok için 0 ile 1 değerlerinden oluşan üç sütundur;
-böylece tipik anjina referans kategori olur. Her girdiyi eğitim hastalarının ortalaması ve standart
-sapmasıyla bir z-skoruna dönüştür ve hastalık için olağan lojistik regresyonu, standart ayarlarıyla
-ve en fazla 1.000 yinelemeyle, yalnızca eğitim hastalarında kur. Tam model aynı girdileri kullanır
-ve bunlara istirahat kan basıncını, kolesterolü, en yüksek kalp hızını, egzersiz anjinasını ve ST
-çökmesini ekler; aynı yolla kurulur. Her test hastası için iki modelin hastalık olasılığını ve test
-hastalarındaki AUC değerlerini hesapla. Test hastalarından 2.000 yeniden örneklem çek: Her yeniden
-örneklem, 2026 seed değeriyle başlatılan bir rastgele sayı üreteciyle, tablodaki hasta sayısı kadar
-hastayı yerine koyarak çeker. Yalnızca tek bir sonucun hastalarını içeren yeniden örneklemi atla.
-Her yeniden örneklemde aynı hastalarda referansın ve modelin ROC eğrisi altındaki alanını (AUC) ve
-farklarını (model eksi referans) hesapla. Bir sonucun yüzde 95'lik aralığı, değerlerinin yeniden
-örneklemler boyunca 2,5. yüzdeliğinden 97,5. yüzdeliğine uzanır.
-Kısıtlar: Yalnızca bu tabloyu kullan. Kod dosya okumamalı, internetten bir şey indirmemeli ve
-program kurmamalıdır.
-Çıktı: İki modelin ve farkın AUC değerlerini aralıklarıyla birlikte bir tabloda göster; farkın 2,5.
-yüzdeliğini üç ondalık basamakla "cevap" adıyla sakla.
-Test: Hiçbir test hastası iki modelden birini kurmak için kullanılmamalı ve iki model aynı yeniden
-örneklemlerde değerlendirilmeli.
-```
-
-### Proje adımı 3: Kalibrasyon ve karar eşiği
-
-```text
-Rol: Kod yazmayan bir kardiyoloğa yardım ediyorsun. Yazacağın kodu Jupyter Notebook'uma yapıştırıp
-çalıştıracağım.
-Bağlam: Kardiyolog, tam modelin dışlama eşiğini eğitim hastalarında seçiyor ve test hastaları
-açılmadan önce kalibrasyonu denetliyor.
-Veri: Jupyter Notebook'ta "veri" adlı bir tablo vardır. Tabloda UCI Heart Disease veri setinin
-Cleveland verisinden, yani bir egzersiz testinden sonra koroner anjiyografiye gönderilmiş
-hastalardan 303 hasta bulunur. Her satır bir hastadır: "hasta" hastanın verideki numarasını (0-302),
-"küme" 2. haftanın kümesini verir ("eğitim", 227 hasta; "test", 76 hasta). Klinik değişkenler
-şunlardır: "yaş" (yıl), "cinsiyet" ("erkek" ya da "kadın"), "göğüs ağrısı tipi" ("tipik anjina",
-"atipik anjina", "anjina dışı ağrı" ya da "ağrı yok"), "istirahat kan basıncı" (mmHg), "kolesterol"
-(mg/dL), "en yüksek kalp hızı" (egzersiz testinde ulaşılan en yüksek kalp hızı, dakikada), "egzersiz
-anjinası" (egzersiz testi anjinaya yol açtıysa 1) ve "ST çökmesi" (egzersizde ST segmentinin
-istirahate göre çökmesi, mm). "hastalık", anjiyogramda en az bir ana koroner arterde çapın yüzde
-50'sinden fazla daralma görüldüyse 1, aksi hâlde 0 olur.
-Görev: 2. adımdaki tam modeli eğitim hastalarında beş katlı çapraz doğrulamayla kur; katlar aynı
-hastalık oranıyla ve 2026 seed değeriyle çekilsin; böylece her eğitim hastası onu görmemiş bir
-modelin olasılığını alsın. Bu olasılıklarda kalibrasyon sabitini ve eğimini 2. duraktaki gibi
-hesapla; 0,01, 0,02 ve bu biçimde 0,50'ye kadar giden eşikler arasından, hastalığı olan eğitim
-hastalarının en az yüzde 95'inin olasılığının ona eşit ya da ondan büyük olduğu en yüksek eşiği seç.
-Ardından tam modeli bütün eğitim hastalarında kur, eşiği test hastalarına bir kez uygula ve dışlanan
-hastaları hastalığı olan ve olmayan olarak say.
-Kısıtlar: Yalnızca bu tabloyu kullan. Kod dosya okumamalı, internetten bir şey indirmemeli ve
-program kurmamalıdır.
-Çıktı: Çapraz doğrulama olasılıklarının kalibrasyonunu, eşiği ve test hastalarındaki sayıları
-yazdır; dışlanan test hastalarının sayısını "cevap" adıyla sakla.
-Test: Eşik herhangi bir test hastası kullanılmadan seçilmeli ve eşikteki eğitim duyarlılığı en az
-0,95 olmalı.
-```
-
-### Proje adımı 4: Rapor için sonuç tablosu
-
-```text
-Rol: Kod yazmayan bir kardiyoloğa yardım ediyorsun. Yazacağın kodu Jupyter Notebook'uma yapıştırıp
-çalıştıracağım.
-Bağlam: Final projesinin raporu TRIPOD+AI'ı izler: Her sonuç, hem bütün hastalarda hem de modelin
-kullanılacağı gruplarda aralığıyla birlikte verilir.
-Veri: Jupyter Notebook'ta "veri" adlı bir tablo vardır. Tabloda UCI Heart Disease veri setinin
-Cleveland verisinden, yani bir egzersiz testinden sonra koroner anjiyografiye gönderilmiş
-hastalardan 76 test hastası bulunur. Her satır bir hastadır: "hasta" hastanın verideki numarasını,
-"cinsiyet" "erkek" ya da "kadın" değerini, "olasılık, referans" dersin bir referans modelinin (yaş,
-cinsiyet ve göğüs ağrısı tipiyle kurulan bir lojistik regresyon) verdiği koroner arter hastalığı
-olasılığını, "olasılık, model" ise dersin tam modelinin (buna istirahat kan basıncı, kolesterol ve
-egzersiz testinin üç sonucu eklenmiş hâli) verdiği olasılığı gösterir. İki model de yalnızca 227
-eğitim hastasında kurulmuştur. "hastalık", anjiyogramda en az bir ana koroner arterde çapın yüzde
-50'sinden fazla daralma görüldüyse 1, aksi hâlde 0 olur. Projenin eğitim hastalarında seçilen
-dışlama eşiği 0,18 değerindedir.
-Görev: Test hastalarından 2.000 yeniden örneklem çek: Her yeniden örneklem, 2026 seed değeriyle
-başlatılan bir rastgele sayı üreteciyle, tablodaki hasta sayısı kadar hastayı yerine koyarak çeker.
-Yalnızca tek bir sonucun hastalarını içeren yeniden örneklemi atla. Her yeniden örneklemde aynı
-hastalarda referansın ve modelin ROC eğrisi altındaki alanını (AUC) ve farklarını (model eksi
-referans) hesapla. Bir sonucun yüzde 95'lik aralığı, değerlerinin yeniden örneklemler boyunca 2,5.
-yüzdeliğinden 97,5. yüzdeliğine uzanır. Ardından 0,18 dışlama eşiğinde duyarlılığı, özgüllüğü ve
-negatif öngörü değerini bütün test hastaları, kadınlar ve erkekler için hesapla. Her oranı yüzde
-95'lik Wilson aralığıyla ver: n hastanın k tanesi için, z = 1,96 olmak üzere merkez (k/n artı z kare
-bölü 2n) bölü (1 artı z kare bölü n), yarı genişlik ise z çarpı (k/n çarpı bir eksi k/n, bölü n,
-artı z kare bölü 4n kare) değerinin karekökü, bölü (1 artı z kare bölü n) olur. Bütün sonuçları
-sonuç, grup, değer, alt sınır ve üst sınır sütunlarından oluşan ve rapora kopyalanmaya hazır tek bir
-tabloya yaz.
-Kısıtlar: Yalnızca bu tabloyu kullan. Kod dosya okumamalı, internetten bir şey indirmemeli ve
-program kurmamalıdır.
-Çıktı: Tabloyu göster; bütün test hastalarındaki negatif öngörü değerinin alt sınırını üç ondalık
-basamakla "cevap" adıyla sakla.
-Test: Her aralık kendi değerini içermeli ve 0 ile 1 arasında kalmalı; yalnızca AUC farkının aralığı
-negatif olabilir.
+Yazdığın kod beklenen sonucu vermedi: [hata mesajı ya da kontrol hücresinin metni]. Sorunun nedenini
+iki cümleyle açıkla ve kodun tamamını düzeltilmiş hâliyle yeniden yaz.
 ```
 
 ---

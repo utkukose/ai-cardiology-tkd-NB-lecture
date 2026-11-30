@@ -5,7 +5,7 @@ Turkish Society of Cardiology · First version: November 2026
 
 [Course home](README.md) · [Türkçe](DATASETS.tr.md)
 
-Every data set of the course is either synthetic or public. The files of Weeks 1 and 2 are included in the [data](data) folder, so that their Python notebooks run without registration. The synthetic files of the virtual clinic of Weeks 5 to 8 are in the same folder. Each data set keeps its own license, and its citation is given below.
+Every data set of the course is either synthetic or public. The files of Weeks 1 and 2 are included in the [data](data) folder, so that their Python notebooks run without registration. The synthetic files of the virtual clinic of Weeks 5 to 10 are in the same folder. Each data set keeps its own license, and its citation is given below.
 
 ## Data sets of Week 1
 
@@ -115,11 +115,11 @@ Week 10 uses two data sets. The Python notebook downloads the annotation files o
 
 ## Data sets of Week 11
 
-Week 11 adds no data to the repository. Its worked final project returns to the Cleveland data, and the data of the final projects of the participants never enter the repository.
+Week 11 adds no data to the repository. The Python notebook and the worked final project use the Cleveland data of Week 1 again, with the split of Week 2, and the data of the final projects of the participants never enter the repository.
 
 | Data set | Access | Source and license | Used in |
 |---|---|---|---|
-| UCI Heart Disease, Cleveland data [1, 2]: 303 patients referred for coronary angiography after an exercise test, with the split of Week 2 into 227 training and 76 test patients | In the repository, as in Week 1 | UCI Machine Learning Repository; CC BY 4.0 | Week 11, practice stops 1 to 3 and the toolbox of the final project |
+| UCI Heart Disease, Cleveland data [1, 2]: 303 patients referred for coronary angiography after an exercise test, with the split of Week 2 into 227 training and 76 test patients | In the repository, as in Week 1 | UCI Machine Learning Repository; CC BY 4.0 | Week 11, Stops 1 to 6, the weekly project and Part C of the interactive lab |
 
 ## Data sets of the final projects
 

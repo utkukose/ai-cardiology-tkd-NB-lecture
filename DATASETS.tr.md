@@ -5,7 +5,7 @@ Türk Kardiyoloji Derneği · İlk sürüm: Kasım 2026
 
 [Eğitimin ana sayfası](README.tr.md) · [English](DATASETS.md)
 
-Eğitimdeki her veri seti ya sentetiktir ya da açık veridir. 1. ve 2. haftaların dosyaları [data](data) klasöründe yer aldığı için bu haftaların Python Notebook'ları üyelik gerektirmeden çalışmaktadır. 5-8. haftalarda kullanılan sanal kliniğin sentetik dosyaları da aynı klasörde bulunmaktadır. Her veri seti kendi lisansına tabidir ve künyesi aşağıda verilmiştir.
+Eğitimdeki her veri seti ya sentetiktir ya da açık veridir. 1. ve 2. haftaların dosyaları [data](data) klasöründe yer aldığı için bu haftaların Python Notebook'ları üyelik gerektirmeden çalışmaktadır. 5-10. haftalarda kullanılan sanal kliniğin sentetik dosyaları da aynı klasörde bulunmaktadır. Her veri seti kendi lisansına tabidir ve künyesi aşağıda verilmiştir.
 
 ## 1. haftanın veri setleri
 
@@ -115,11 +115,11 @@ Sanal kliniğin göğüs ağrısı ünitesindeki başvurular ve bu başvuruları
 
 ## 11. haftanın veri setleri
 
-11. haftada depoya yeni bir veri eklenmemektedir. Haftanın çözümlü final projesinde yeniden Cleveland verisi kullanılır; katılımcıların final projelerinin verileri ise hiçbir zaman depoya konmaz.
+11. haftada depoya yeni bir veri eklenmemektedir. Python Notebook ve haftanın çözümlü final projesi, 1. haftanın Cleveland verisini 2. haftadaki ayırmayla yeniden kullanmaktadır; katılımcıların final projelerinin verileri ise hiçbir zaman depoya konmaz.
 
 | Veri seti | Erişim | Kaynak ve lisans | Kullanıldığı yer |
 |---|---|---|---|
-| UCI Heart Disease, Cleveland verisi [1, 2]: Bir egzersiz testinden sonra koroner anjiyografiye gönderilmiş 303 hasta; 2. haftadaki ayırmayla 227 eğitim ve 76 test hastası | 1. haftadaki gibi depoda | UCI Machine Learning Repository; CC BY 4.0 | 11. hafta, 1-3. uygulama durakları ve final projesinin araç takımı |
+| UCI Heart Disease, Cleveland verisi [1, 2]: Bir egzersiz testinden sonra koroner anjiyografiye gönderilmiş 303 hasta; 2. haftadaki ayırmayla 227 eğitim ve 76 test hastası | 1. haftadaki gibi depoda | UCI Machine Learning Repository; CC BY 4.0 | 11. hafta, 1-6. duraklar, haftanın projesi ve etkileşimli labın C bölümü |
 
 ## Final projelerinin veri setleri
 

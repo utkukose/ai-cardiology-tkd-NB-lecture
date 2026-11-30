@@ -2030,6 +2030,27 @@
     ]
   },
   {
+    "key": "esc2026event",
+    "type": "web",
+    "authors": [
+      {
+        "literal": "European Society of Cardiology"
+      }
+    ],
+    "year": "2026",
+    "title": "ESC Digital & AI Summit 2026",
+    "container": "ESC events",
+    "volume": "",
+    "issue": "",
+    "pages": "",
+    "doi": "",
+    "url": "https://www.escardio.org/events/congresses/digital-ai-summit/",
+    "apa": "European Society of Cardiology. (2026). ESC Digital & AI Summit 2026. In *ESC events*. European Society of Cardiology. https://www.escardio.org/events/congresses/digital-ai-summit/",
+    "used_in": [
+      "Week 11: lecture page and Jupyter notebook"
+    ]
+  },
+  {
     "key": "finlayson2021",
     "type": "article",
     "authors": [

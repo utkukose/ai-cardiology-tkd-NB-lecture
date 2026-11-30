@@ -55,7 +55,7 @@ Bir YZ aracı, hata vermeden çalışan ama yanlış bir sayı üreten kod yazab
 | 8 | [PROMPTLAR.md](tr/hafta-08/PROMPTLAR.md) | 8 durağın her birinde bir prompt ve haftanın projesinin promptu |
 | 9 | [PROMPTLAR.md](tr/hafta-09/PROMPTLAR.md) | 8 durağın her birinde bir prompt ve haftanın projesinin promptu |
 | 10 | [PROMPTLAR.md](tr/hafta-10/PROMPTLAR.md) | 8 durağın her birinde bir prompt ve haftanın projesinin promptu |
-| 11 | [PROMPTLAR.md](tr/hafta-11/PROMPTLAR.md) | 3 durakta 9 prompt |
+| 11 | [PROMPTLAR.md](tr/hafta-11/PROMPTLAR.md) | 8 durağın her birinde bir prompt ve haftanın projesinin promptu |
 
 Bir haftanın prompt dosyasında, bütün durakların promptları GitHub'da her birinin yanında bir kopyalama düğmesiyle birlikte yer almaktadır. Dosyada ayrıca haftanın projesinin promptu ve düzeltme promptu bulunmaktadır.
 
