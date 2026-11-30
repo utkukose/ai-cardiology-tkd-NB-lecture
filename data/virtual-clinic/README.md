@@ -2,7 +2,7 @@
 
 The virtual cardiology clinic is the running project of the course. Its patients are synthetic: No value in these files belongs to a real person, so the files can be shared, downloaded and used in prompts without any risk to privacy. The data are teaching material and are not for clinical use.
 
-The patients were generated once with the code in the folder [`vclinic`](../../vclinic) of this repository (`make_cohort(500, seed=2026)` and `patient_ecg`). The files of Week 2 were generated in the same way, with `make_cohort(2000, seed=2026)` and `add_followup(seed=2026)`. The files of Week 5 come from the same code: The ECGs of the four inpatients from `patient_ecg`, and the Holter recording from `recording(seed=2026)` in [`vclinic/holter.py`](../../vclinic/holter.py). The report archive of Week 6 comes from `archive(seed=2026)` and `angiography_archive(seed=2026)` in [`vclinic/reports.py`](../../vclinic/reports.py), and the synthetic angiograms of Week 7 from `patient_frames` and `patches` in [`vclinic/angiogram.py`](../../vclinic/angiogram.py). The presentations of the chest pain unit of Week 8 come from `presentations("A")` and `presentations("B")` in [`vclinic/triage.py`](../../vclinic/triage.py), and the median beats of Week 8 from the ECGs of `ecg` in the same file and of `patient_ecg`. The relations between the variables follow broad clinical patterns, for example older age, smoking or diabetes raise the chance of coronary artery disease, and heart failure raises the natriuretic peptide. The Python notebooks do not run this code: They download the files below.
+The patients were generated once with the code in the folder [`vclinic`](../../vclinic) of this repository (`make_cohort(500, seed=2026)` and `patient_ecg`). The files of Week 2 were generated in the same way, with `make_cohort(2000, seed=2026)` and `add_followup(seed=2026)`. The files of Week 5 come from the same code: The ECGs of the four inpatients from `patient_ecg`, and the Holter recording from `recording(seed=2026)` in [`vclinic/holter.py`](../../vclinic/holter.py). The report archive of Week 6 comes from `archive(seed=2026)` and `angiography_archive(seed=2026)` in [`vclinic/reports.py`](../../vclinic/reports.py), and the synthetic angiograms of Week 7 from `patient_frames` and `patches` in [`vclinic/angiogram.py`](../../vclinic/angiogram.py). The presentations of the chest pain unit of Week 8 come from `presentations("A")` and `presentations("B")` in [`vclinic/triage.py`](../../vclinic/triage.py), and the median beats of Week 8 from the ECGs of `ecg` in the same file and of `patient_ecg`. The telemetry ward of Week 10 comes from `ward` and `strip` in [`vclinic/holter.py`](../../vclinic/holter.py). The relations between the variables follow broad clinical patterns, for example older age, smoking or diabetes raise the chance of coronary artery disease, and heart failure raises the natriuretic peptide. The Python notebooks do not run this code: They download the files below.
 
 ## Files
 
@@ -32,6 +32,10 @@ The patients were generated once with the code in the folder [`vclinic`](../../v
 | `chest-pain/presentations_A.csv` | The chest pain unit of Week 8: the 4,000 presentations with chest pain of hospital A, one row per presentation, 49 columns, in the sets training (2,400), validation (800) and test (800) |
 | `chest-pain/presentations_B.csv` | The 1,000 presentations of hospital B, the external test set of Week 8, with the same columns |
 | `chest-pain/ecg_beats_A.npz` and `chest-pain/ecg_beats_B.npz` | The 12-lead median beats of the ECGs at arrival of the presentations of hospitals A and B |
+| `telemetry/ward.csv` | The telemetry ward of Week 10: the four patients, one row per patient, 10 columns |
+| `telemetry/events.csv` | The true episodes of AF and the periods of electrode noise of the four recordings of the ward |
+| `telemetry/VC-0347_beats.csv`, `telemetry/VC-0519_beats.csv` and `telemetry/VC-0733_beats.csv` | The 24-hour recordings of VC-0347, VC-0519 and VC-0733: every beat that the recorder found. The beats of VC-0128 are those of `holter/VC-0128_beats.csv` |
+| `telemetry/VC-0128_ecg_1300.csv` | One hour of lead II of VC-0128, from 13:00 to 14:00, at 250 samples per second: 900,000 values |
 
 ## The registry
 
@@ -191,6 +195,23 @@ Every presentation is a patient who comes with chest pain. The table holds what 
 | `patient_id` | Presentation or patient of each median beat, in the order of the table | CP-, CPB- or VC- numbers |
 | `leads`, `fs`, `t0` | Names of the leads, sampling rate and time of the first sample relative to the R peak | I, II, III, aVR, aVL, aVF, V1 to V6; 100 Hz; −0.3 s |
 
+## The telemetry ward of Week 10
+
+The four recordings start at 08:00 and last 24 hours. Their times are given in seconds from the start of the recording, and the beat files have the columns of `holter/VC-0128_beats.csv`.
+
+| File and column | Meaning | Unit or values |
+|---|---|---|
+| `ward.csv`: `patient_id`, `age`, `sex` | Patient, age and sex, as in `registry_2000.csv` | VC- numbers; years; M, F |
+| `start_clock`, `hours` | Clock time of the start and length of the recording | hh:mm; hours |
+| `beats`, `beats_file` | Number of beats that the recorder found, and the file that holds them | count; path from `data/virtual-clinic` |
+| `true_af_burden_percent` | Share of the recording spent in true AF | percent |
+| `description_en`, `description_tr` | Rhythm of the recording in English and in Turkish | text |
+| `events.csv`: `patient_id`, `event` | Patient and kind of the event | VC- numbers; af, noise |
+| `start_s`, `end_s` | Start and end of the event | s |
+| `start_clock`, `end_clock` | Start and end of the event as clock times | hh:mm |
+| `VC-0347_beats.csv`, `VC-0519_beats.csv`, `VC-0733_beats.csv`: `time_s`, `rr_s`, `af` | Time of a beat that the recorder found, time since the previous beat found (empty for the first beat), and whether the beat lies in a true episode of AF | s; s; 1 yes, 0 no |
+| `VC-0128_ecg_1300.csv`: `mV` | Lead II from 13:00 to 14:00, 250 samples per second | mV |
+
 ## How the values were generated
 
 The course set the rules below, so that a model can be compared with the known truth. The exact code is in [`vclinic/cohort.py`](../../vclinic/cohort.py) and [`vclinic/followup.py`](../../vclinic/followup.py).
@@ -242,6 +263,8 @@ The exponent of the last factor is limited to the range from −3 to 4. The base
 **The chest pain unit of Week 8.** The risk factors depend on age and sex, and the true diagnosis comes from a logistic model of age, sex, the risk factors and known coronary artery disease; at A about one presentation in five has an acute coronary syndrome, split into unstable angina (25 percent), NSTEMI (50 percent) and STEMI (25 percent). Each feature of the pain is present with a probability that depends on the diagnosis, for example a pressing pain in 32 percent of the non-cardiac presentations and in 66 percent of STEMI. The triage note mentions a present feature with a probability of 0.88 and an absent one, as absent, with a probability of 0.35. The ECG follows the diagnosis: ST elevation in every STEMI, ST depression in 38 percent of NSTEMI and 22 percent of unstable angina, and T-wave inversion, LBBB or LVH in some of the other presentations. Troponin is the sum of a baseline value, which rises with age, with an eGFR below 60 and with known coronary artery disease, and, in a myocardial infarction, a rise of (1 − e^(−t/6)) times the size of the infarction, where t is the time since the start of the pain in hours; 8 percent of the presentations without an infarction, and 14 percent above the age of 70, have an acute myocardial injury of another cause. The values of hospital B are scaled by the ratio of the upper reference limits of the two assays and by 1.15. The second value is missing in 80 percent of STEMI and in 30 percent of the other presentations, and the echocardiogram is done more often when the ECG or troponin is abnormal, in known coronary artery disease and in older patients. The items of the HEART score are computed as follows: History 2 for three or more typical features without an atypical one and 0 for at most one typical feature with at least one atypical feature; ECG 2 for a significant ST deviation and 1 for LBBB, LVH or T-wave inversion; Age 2 from 65 years and 1 from 45 years; Risk factors 2 for known coronary artery disease or three or more risk factors and 1 for one or two; Troponin 2 above three times the upper reference limit and 1 above the limit. A MACE within 30 days is an index myocardial infarction (NSTEMI or STEMI), an urgent revascularisation, with a probability of 0.92 in STEMI, 0.65 in NSTEMI, 0.45 in unstable angina, 0.14 in stable angina and 0.005, or 0.02 with known coronary artery disease, in the other presentations at A (0.65 and 0.30 for the two kinds of angina at B), or death, from a logistic model of age, myocardial infarction, an eGFR below 45 and known coronary artery disease.
 
 **The median beats of Week 8.** A median beat is the median, sample by sample, of the beats of a 10-second ECG at 500 Hz, from 0.3 seconds before to 0.7 seconds after each R peak, averaged over blocks of 5 samples to 100 Hz. The ECGs of the chest pain unit come from `ecg` in [`vclinic/triage.py`](../../vclinic/triage.py), and the resting ECGs of the registry from `patient_ecg`, as the ECG files of Week 1.
+
+**The telemetry ward of Week 10.** The four recordings come from `ward` in [`vclinic/holter.py`](../../vclinic/holter.py), with the rules of the Holter recording of Week 5 and the settings of each patient. VC-0128 is the recording of Week 5. VC-0347 has no AF; its premature atrial beats come at a rate of 120 per hour, and of 1,800 per hour from 14:00 to 22:00. VC-0519 is in AF over the whole day, with a mean heart rate of 84 per minute and a coefficient of variation of the RR intervals of 0.17. VC-0733 has no AF; in four periods of electrode noise, from 09:00 to 09:30, from 13:00 to 13:42, from 17:00 to 17:18 and from 22:00 to 22:36, the recorder misses 30 percent of the beats and adds a false beat before 30 percent of them. The ECG of VC-0128 from 13:00 to 14:00 comes from `strip` in the same file, as the strips of Week 5.
 
 ## License
 

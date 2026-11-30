@@ -1,0 +1,5 @@
+patient_id,age,sex,start_clock,hours,beats,beats_file,true_af_burden_percent,description_en,description_tr
+VC-0128,76,F,08:00,24,104314,holter/VC-0128_beats.csv,15.42,"Paroxysmal AF: three episodes, premature atrial beats and two periods of electrode noise","Paroksismal AF: Üç atak, atriyal erken vurular ve iki elektrot gürültüsü dönemi"
+VC-0347,65,M,08:00,24,96271,telemetry/VC-0347_beats.csv,0.0,"Sinus rhythm with premature atrial beats, 120 per hour and 1,800 per hour from 14:00 to 22:00; no AF","Atriyal erken vurulu sinüs ritmi: Saatte 120, 14:00 ile 22:00 arasında saatte 1.800 erken vuru; AF yok"
+VC-0519,62,F,08:00,24,120925,telemetry/VC-0519_beats.csv,100.0,"Persistent AF over the whole day, rate controlled","Bütün gün süren, hızı kontrol altındaki persistan AF"
+VC-0733,84,M,08:00,24,93955,telemetry/VC-0733_beats.csv,0.0,"Sinus rhythm with long periods of electrode noise, in which the recorder misses and adds beats; no AF","Uzun elektrot gürültüsü dönemleri olan sinüs ritmi: Bu dönemlerde kayıt cihazı bazı vuruları kaçırmakta, bazılarını fazladan bulmaktadır; AF yok"
