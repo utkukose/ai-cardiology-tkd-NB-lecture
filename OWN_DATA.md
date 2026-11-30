@@ -56,7 +56,7 @@ In every case, a part of the data is set aside as a test set before the first mo
 
 ## 5. Where to compute, and the AI tools
 
-The data of real patients are analysed on a computer of the institution, in Jupyter (Anaconda), and never in a cloud service such as Google Colab or in an AI chat. The disk of a laptop that holds such data should be encrypted.
+The data of real patients are analysed on a computer of the institution, in Jupyter (Anaconda), and never in a cloud service such as Google Colab or in an AI chat. The disk of a laptop that holds such data should be encrypted. How an exported file is opened in Python by its name or its path, and how CSV and Excel files are read, is explained in [Part 3 of the start-here Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/start-here/NB00_start_here.ipynb#scrollTo=part-3).
 
 The prompts of the course work with one's own data as well, with one rule: The prompt describes the structure of the data, such as the names of the columns, their units, their codes and the sampling frequency, and never contains a row of a patient. A good habit is to test the code first on a synthetic table with the same columns, a few rows of random values under the column names of the real data, and to run it on the real data only after it passes. Pretrained language models that run on one's own computer, which Week 6 uses, keep the text of reports on that computer.
 

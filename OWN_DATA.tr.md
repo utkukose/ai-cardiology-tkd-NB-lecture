@@ -56,7 +56,7 @@ Her durumda verilerin bir bölümü ilk modelden önce test kümesi olarak ayrı
 
 ## 5. Hesap nerede yapılır ve YZ araçları nasıl kullanılır?
 
-Gerçek hastaların verileri kurumun bir bilgisayarında, Jupyter'de (Anaconda) analiz edilmeli; Google Colab gibi bulut tabanlı bir Python Notebook ortamına ya da bir YZ sohbetine asla aktarılmamalıdır. Böyle verileri taşıyan bir dizüstü bilgisayarın diski şifrelenmelidir.
+Gerçek hastaların verileri kurumun bir bilgisayarında, Jupyter'de (Anaconda) analiz edilmeli; Google Colab gibi bulut tabanlı bir Python Notebook ortamına ya da bir YZ sohbetine asla aktarılmamalıdır. Böyle verileri taşıyan bir dizüstü bilgisayarın diski şifrelenmelidir. Dışa aktarılan bir dosyanın Python'da adıyla ya da yoluyla nasıl açıldığı ve CSV ile Excel dosyalarının nasıl okunduğu, [başlangıç Python Notebook'unun 3. kısmında](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/baslangic/NB00_baslangic.ipynb#scrollTo=part-3) anlatılmaktadır.
 
 Kodu hazır bir prompt (istem) yardımıyla bir YZ aracına yazdırmak, kişinin kendi verileriyle de işe yaramaktadır. Bu kullanımın tek kuralı, promptun yalnızca verinin yapısını, yani sütunların adlarını, birimlerini, kodlarını ve örnekleme frekansını tarif etmesi ve hiçbir zaman bir hastanın satırını içermemesidir. Kodu önce aynı sütunlara sahip sentetik bir tabloda denemek, gerçek veride ise ancak bu denemeden geçtikten sonra çalıştırmak iyi bir alışkanlıktır. Böyle bir tablo, gerçek verideki sütun adlarını taşıyan ve rastgele değerlerden oluşan birkaç satırla hazırlanabilmektedir. 6. haftada kullanılan önceden eğitilmiş dil modelleri bilgisayarda yerel olarak çalıştığı için raporların metni o bilgisayarın dışına çıkmamaktadır.
 

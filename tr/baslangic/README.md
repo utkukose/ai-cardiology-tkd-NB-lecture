@@ -5,15 +5,16 @@ Türk Kardiyoloji Derneği
 
 [Eğitimin ana sayfası](../../README.tr.md) · [Kurulum](../../SETUP.tr.md) · [English](../../en/start-here/README.md)
 
-[NB00_baslangic.ipynb](NB00_baslangic.ipynb) Python Notebook'u ile 1. haftadan önce, yaklaşık 30 dakikada eğitime hazırlanabilirsiniz. Bu Python Notebook, kurulum gerektirmeyen Google Colab'da ve kendi bilgisayarınızdaki Jupyter'de aynı biçimde çalışmaktadır. Eğitimde bir uygulamanın kodu ya hazır bir prompt (istem), yani yazılı bir talimat yardımıyla bir yapay zekâ (YZ) aracına yazdırılmakta ya da doğrudan Python ile yazılmaktadır. Python Notebook'ta iki yol da kısaca tanıtılmaktadır.
+[NB00_baslangic.ipynb](NB00_baslangic.ipynb) Python Notebook'u ile 1. haftadan önce, yaklaşık 40 dakikada eğitime hazırlanabilirsiniz. Bu Python Notebook, kurulum gerektirmeyen Google Colab'da ve kendi bilgisayarınızdaki Jupyter'de aynı biçimde çalışmaktadır. Eğitimde bir uygulamanın kodu ya hazır bir prompt (istem), yani yazılı bir talimat yardımıyla bir yapay zekâ (YZ) aracına yazdırılmakta ya da doğrudan Python ile yazılmaktadır. Python Notebook'ta iki yol da kısaca tanıtılmaktadır.
 
 | | Kimler için? | Ne yapılır? | Süre |
 |---|---|---|---|
 | 0. bölüm: Hazırlık | Herkes | Hücreler çalıştırılmakta, paketler denetlenmekte ve sanal kliniğin ilk elektrokardiyogramı (EKG) çizilmektedir. | 10 dk |
 | Kısım 1: İlk prompt | Herkes; kod yazılmamaktadır | Bir YZ aracına ilk prompt gönderilmekte, aracın verdiği kod çalıştırılmakta ve sonuç denetlenmektedir. | 10 dk |
 | Kısım 2: Python'a ilk adımlar | Python öğrenmek isteyen herkes | Klinik sayılarla ilk Python kodları yazılmaktadır. | 10 dk |
+| Kısım 3: Bilgisayarınızdaki bir dosya | Kendi dosyasıyla çalışacak herkes | Bir dosyanın Python'da adıyla ya da yoluyla nasıl açıldığı gösterilmekte, CSV ve Excel dosyaları okunup denetlenmektedir. Eğitimin veri setleri kullanılmamaktadır. | 10 dk |
 
-Bu iki kısım sizi, Python Notebook'ta Python temelleri, Prompt ile uygulama ve Hazır uygulama olmak üzere üç bölümden oluşan haftalık uygulama duraklarına hazırlamaktadır. Her şey çalışıyorsa son hücre **1. haftaya hazırsınız** yazmaktadır.
+Kısım 1 ve Kısım 2 sizi, Python Notebook'ta Python temelleri, Prompt ile uygulama ve Hazır uygulama olmak üzere üç bölümden oluşan haftalık uygulama duraklarına hazırlamaktadır. Kısım 3 ise kendi dosyanızla çalışırken başvurabileceğiniz bir rehberdir. Her şey çalışıyorsa son hücre **1. haftaya hazırsınız** yazmaktadır.
 
 | Google Colab | Jupyter (Anaconda) |
 |---|---|
