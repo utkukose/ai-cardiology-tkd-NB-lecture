@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eğitimin veri setleri | Kardiyologlar için Python ile Yapay Zekâ</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>:root{
+  --ink:#231A1A; --paper:#FBF7F6; --panel:#FFFFFF; --steel:#5E5454; --line:#E7D9D7; --grid:#F3E8E6;
+  --accent:#9B1B1B; --accent2:#C0392B; --ok:#2E7D4F; --bad:#B0302A; --band:rgba(155,27,27,.07);
+  --blue:#1F5F8B; --orange:#C76A12; --orangebg:#FFF4E8; --bluebg:#EEF4FA; --casebg:#FCEFEF; --teal:#0E7A78; --tealbg:#EAF5F4;
+  --sans:'Atkinson Hyperlegible',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --head:'Barlow Semi Condensed','Arial Narrow','Segoe UI',sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root{
+  --ink:#EEE6E6; --paper:#141012; --panel:#1D1719; --steel:#B5A9A9; --line:#3A2E30; --grid:#2A2124;
+  --accent:#E5797B; --accent2:#F09A8E; --ok:#6CC08F; --bad:#EF8A80; --band:rgba(229,121,123,.12);
+  --blue:#7DB4DD; --orange:#F0A35A; --orangebg:#2B2016; --bluebg:#16222E; --casebg:#2A1A1C; --teal:#5FC4BE; --tealbg:#122322;
+}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.62 var(--sans)}
+a{color:var(--blue);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:22px 20px 70px}
+header.top{border-bottom:3px solid var(--accent);padding-bottom:14px;margin-bottom:20px;position:relative}
+header.top .course{margin:0;color:var(--steel);font-size:.92rem;padding-right:5.5rem}
+header.top h1{font-family:var(--head);font-weight:600;font-size:clamp(1.7rem,4.2vw,2.5rem);line-height:1.1;margin:.3rem 0 .3rem}
+header.top .sub{margin:0 0 .4rem;font-size:1.02rem;color:var(--steel)}
+header.top .who{margin:0;font-size:.9rem;color:var(--steel)}
+header.top nav{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px 14px}
+header.top nav a{font-size:.95rem}
+header.top .lang{position:absolute;right:0;top:0;font-size:.85rem}
+h2{font-family:var(--head);font-weight:600;font-size:1.6rem;line-height:1.15;margin:2rem 0 .55rem}
+h3{font-family:var(--head);font-weight:600;font-size:1.25rem;margin:1.3rem 0 .4rem}
+h4,h5,h6{font-family:var(--head);font-weight:600;font-size:1.08rem;margin:1.1rem 0 .3rem}
+p,li{max-width:74ch;overflow-wrap:break-word}
+.small{font-size:.86rem;color:var(--steel)}
+code,pre{font-family:var(--mono);font-size:.86em}
+code{background:var(--band);padding:.06em .3em;border-radius:3px;overflow-wrap:anywhere}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.93rem;background:var(--panel)}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:var(--band)}
+.tablewrap{overflow-x:auto}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.box{border-radius:8px;padding:12px 16px;margin:1.1rem 0;border:1px solid var(--line)}
+.box p{margin:.35rem 0}
+.databox{background:var(--tealbg);border:1px solid var(--teal);border-left:6px solid var(--teal)}
+.notice{background:var(--orangebg);border:1px solid var(--orange);border-left:6px solid var(--orange)}
+.box .meta{margin:.55rem 0 .1rem;font-size:.9rem;color:var(--steel);max-width:none}
+.box .meta a{white-space:nowrap}
+.box .meta .sep{color:var(--teal)}
+.after{margin:.5rem 0 0}
+.btn{display:inline-block;border:1px solid currentColor;border-radius:999px;padding:4px 14px;font-size:.92rem;text-decoration:none;color:var(--teal);background:transparent;font-family:var(--sans)}
+.toolbar{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 18px;margin:1.3rem 0 .5rem}
+.toolbar.bottom{margin:.6rem 0 0}
+.toolbar label{display:flex;flex-direction:column;gap:3px;font-size:.85rem;color:var(--steel)}
+.toolbar input,.toolbar select{font:inherit;font-size:.95rem;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:6px 10px}
+.toolbar input{width:min(82vw,300px)}
+.pager{display:flex;align-items:center;gap:6px}
+.pager .pg{min-width:4.5em;text-align:center;font-size:.92rem;color:var(--steel)}
+.pager button{font:inherit;font-size:1rem;line-height:1;min-width:2.4rem;padding:7px 8px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink);cursor:pointer}
+.pager button:disabled{opacity:.35;cursor:default}
+.status{font-size:.9rem;color:var(--steel);margin:.2rem 0 .4rem}
+.grid{max-height:70vh;overflow:auto;border:1px solid var(--line);border-radius:8px;background:var(--panel);-webkit-overflow-scrolling:touch}
+.grid table{border-collapse:separate;border-spacing:0;width:max-content;min-width:100%;margin:0;font-size:.85rem}
+.grid th,.grid td{border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:3px 10px;white-space:nowrap;vertical-align:middle}
+.grid td{font-family:var(--mono);font-size:.8rem}
+.grid thead th{position:sticky;top:0;z-index:2;background-color:var(--panel);background-image:linear-gradient(var(--band),var(--band));padding:0}
+.grid thead th button{all:unset;box-sizing:border-box;display:block;width:100%;cursor:pointer;padding:6px 10px;font-family:var(--mono);font-size:.8rem;font-weight:600;color:var(--ink)}
+.grid thead th button:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
+.grid thead th .ar{color:var(--accent);margin-left:.35em}
+.grid .rn{position:sticky;left:0;z-index:1;background-color:var(--panel);background-image:linear-gradient(var(--band),var(--band));color:var(--steel);text-align:right;font-family:var(--mono);font-size:.78rem}
+.grid thead th.rn{z-index:3;padding:6px 10px}
+.grid td.num,.grid th.num button{text-align:right}
+.grid td.na{background:var(--grid)}
+.grid tbody tr:hover td{background-color:var(--bluebg)}
+pre.file{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px;overflow:auto;max-height:75vh;font-size:.85rem;line-height:1.5}
+table.files td.acts{white-space:nowrap}
+table.files td.acts a+a{margin-left:.9em}
+table.files td.nw{white-space:nowrap}
+.doc pre{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 12px;overflow-x:auto;font-size:.84rem}
+.doc table{font-size:.9rem}
+ul.index{padding-left:1.2rem}
+ul.index li{margin:.35rem 0}
+ul.index li code{margin-left:.3em;font-size:.78em}
+footer{margin-top:3rem;border-top:2px solid var(--line);padding-top:1rem;font-size:.86rem;color:var(--steel);text-align:center}
+footer p{max-width:none;margin:.2rem 0}
+.trbanner{position:sticky;top:0;z-index:20;background:#9B1B1B;color:#fff;text-align:center;padding:9px 14px;font-size:1rem;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.trbanner a{color:#fff;font-weight:700;margin-left:.4rem;white-space:nowrap}
+@media (max-width:480px){body{font-size:16px} .wrap{padding:16px 14px 60px} th,td{padding:5px 6px} .box{padding:10px 12px} .grid{max-height:64vh} .toolbar{gap:10px 12px}}</style></head>
+<body><div class="wrap">
+<header class="top">
+<a class="lang" data-other href="../en/data.html">English</a>
+<p class="course">Python ile Yapay Zekâ Eğitimi · Kardiyologlar için Uygulamalı Eğitim Programı · Türk Kardiyoloji Derneği</p>
+<h1 id="title">Eğitimin veri setleri</h1>
+<p class="sub" id="sub">Eğitimin deposundaki veri dosyaları</p>
+<p class="who">Prof. Dr. Utku Köse</p>
+<nav id="nav"><a href="../index.html">Eğitimin ana sayfası</a></nav>
+</header>
+<main id="main"><noscript><p>Dosyayı görüntülemek için tarayıcınızda JavaScript'in açık olması gerekmektedir.</p></noscript></main>
+<footer><p><b>Prof. Dr. Utku Köse</b></p>
+<p>Profesör, Bilgisayar Mühendisliği Bölümü, Süleyman Demirel Üniversitesi, Isparta, Türkiye<br>
+Kurucu Müdür, Yapay Zekâ Uygulama ve Araştırma Merkezi (YAZEM), Süleyman Demirel Üniversitesi<br>
+Bilgisayar Bilimleri Anabilim Dalı Başkanı, Bilgisayar Mühendisliği Bölümü, Süleyman Demirel Üniversitesi<br>
+Diğer kurumlar: University of North Dakota (ABD), Universidad Panamericana (Meksiko, Meksika), Vel Tech University (Chennai, Hindistan)<br>
+IEEE Kıdemli Üyesi, ACM Profesyonel Üyesi</p>
+<p><a href="https://orcid.org/0000-0002-9652-6415">ORCID 0000-0002-9652-6415</a> | <a href="https://www.utkukose.com">utkukose.com</a> | <a href="https://github.com/utkukose">github.com/utkukose</a></p>
+<p><a href="mailto:utkukose@sdu.edu.tr">utkukose@sdu.edu.tr</a> | <a href="mailto:utku.kose@und.edu">utku.kose@und.edu</a> | <a href="mailto:ukose@up.edu.mx">ukose@up.edu.mx</a> | <a href="mailto:utkukose@gmail.com">utkukose@gmail.com</a></p><p>Python ile Yapay Zekâ Eğitimi: Kardiyologlar için Uygulamalı Eğitim Programı, Türk Kardiyoloji Derneği. İlk sürüm: Kasım 2026. İçerik CC BY 4.0, kod MIT.</p></footer>
+</div>
+<script>
+(function () {
+  'use strict';
+  var M = {"self":"veri.html","alias":{"data/virtual-clinic":"data/virtual-clinic/README.md"},"entries":{"data/virtual-clinic/registry.csv":{"kind":"table","title":"Sanal kliniğin hasta kaydı","desc":"Dosyada sanal kardiyoloji kliniğinin 500 sentetik hastası yer almaktadır. Her satır bir hastadır; 33 sütun hastanın demografik bilgilerini, risk faktörlerini, kan basıncını, laboratuvar değerlerini, ejeksiyon fraksiyonunu, tanısını ve EKG ölçümlerini içermektedir. Dosyadaki hiçbir değer gerçek bir kişiye ait değildir.","license":"CC BY 4.0","box":"hafta-01/ders.html#data-registry","search":"ör. VC-0317 ya da HFrEF","readme":"data/virtual-clinic/README.md","bytes":77505,"rows":500,"cols":33},"data/uci-heart-disease/processed.cleveland.data":{"kind":"table","title":"UCI Heart Disease koleksiyonunun Cleveland verisi","desc":"Dosyada koroner anjiyografiye yönlendirilmiş 303 gerçek hastanın verisi bulunmaktadır. Her satır bir hastadır ve satırlarda kimlik bilgisi yer almamaktadır. Dosya, UCI deposundaki özgün dosyanın değiştirilmemiş bir kopyasıdır.","license":"CC BY 4.0","box":"hafta-01/ders.html#data-cleveland","note":"Özgün dosyada başlık satırı bulunmamaktadır. Tablodaki sütun adları, Python Notebook'ta dosya okunurken verilen adlardır. Eksik değerler dosyada soru işaretiyle (?) yazılmıştır.","search":"ör. 63.0 ya da ?","source":{"url":"https://doi.org/10.24432/C52P4X","label":"Veri setinin UCI deposundaki sayfası"},"header":false,"na":"?","columns":["age","sex","cp","trestbps","chol","fbs","restecg","thalach","exang","oldpeak","slope","ca","thal","num"],"bytes":18461,"rows":303,"cols":14},"data/virtual-clinic/ecg":{"kind":"folder","title":"Sanal kliniğin EKG dosyaları","desc":"Klasörde sanal kliniğin 24 hastasının her biri için bir dosya bulunmaktadır. Her dosyada 10 saniyelik 12 derivasyonlu bir EKG yer almaktadır: 5.000 satır (örnek) ve 12 sütun (derivasyon). Dosyalar, kayıttaki değerlerden eğitim için üretilmiş sentetik EKG'lerdir.","license":"CC BY 4.0","box":"hafta-01/ders.html#data-ecg","navlabel":"Klasördeki bütün EKG dosyaları","readme":"data/virtual-clinic/README.md","files":["data/virtual-clinic/ecg/VC-0301.csv","data/virtual-clinic/ecg/VC-0302.csv","data/virtual-clinic/ecg/VC-0303.csv","data/virtual-clinic/ecg/VC-0304.csv","data/virtual-clinic/ecg/VC-0305.csv","data/virtual-clinic/ecg/VC-0306.csv","data/virtual-clinic/ecg/VC-0307.csv","data/virtual-clinic/ecg/VC-0308.csv","data/virtual-clinic/ecg/VC-0309.csv","data/virtual-clinic/ecg/VC-0310.csv","data/virtual-clinic/ecg/VC-0311.csv","data/virtual-clinic/ecg/VC-0312.csv","data/virtual-clinic/ecg/VC-0313.csv","data/virtual-clinic/ecg/VC-0314.csv","data/virtual-clinic/ecg/VC-0315.csv","data/virtual-clinic/ecg/VC-0316.csv","data/virtual-clinic/ecg/VC-0317.csv","data/virtual-clinic/ecg/VC-0318.csv","data/virtual-clinic/ecg/VC-0319.csv","data/virtual-clinic/ecg/VC-0320.csv","data/virtual-clinic/ecg/VC-0321.csv","data/virtual-clinic/ecg/VC-0322.csv","data/virtual-clinic/ecg/VC-0323.csv","data/virtual-clinic/ecg/VC-0324.csv"]},"data/virtual-clinic/ecg/VC-0301.csv":{"kind":"table","title":"VC-0301 numaralı hastanın EKG'si","desc":"Dosyada sanal kliniğin sentetik hastalarından birinin 10 saniyelik 12 derivasyonlu EKG'si bulunmaktadır. Her satır bir örneği, her sütun bir derivasyonu göstermektedir. Değerler milivolt (mV) cinsinden üç ondalık basamakla yazılmıştır ve örnekleme frekansı saniyede 500 örnektir.","license":"CC BY 4.0","box":"hafta-01/ders.html#data-ecg","search":"ör. 0.289","content":"12 derivasyonlu EKG, 10 saniye, 500 Hz","readme":"data/virtual-clinic/README.md","folder":"data/virtual-clinic/ecg","bytes":384015,"rows":5000,"cols":12},"data/virtual-clinic/ecg/VC-0302.csv":{"kind":"table","title":"VC-0302 numaralı hastanın EKG'si","desc":"Dosyada sanal kliniğin sentetik hastalarından birinin 10 saniyelik 12 derivasyonlu EKG'si bulunmaktadır. Her satır bir örneği, her sütun bir derivasyonu göstermektedir. Değerler milivolt (mV) cinsinden üç ondalık basamakla yazılmıştır ve örnekleme frekansı saniyede 500 örnektir.","license":"CC BY 4.0","box":"hafta-01/ders.html#data-ecg","search":"ör. 0.289","content":"12 derivasyonlu EKG, 10 saniye, 500 Hz","readme":"data/virtual-clinic/README.md","folder":"data/virtual-clinic/ecg","bytes":382694,"rows":5000,"cols":12},"data/virtual-clinic/ecg/VC-0303.csv":{"kind":"table","title":"VC-0303 numaralı hastanın EKG'si","desc":"Dosyada sanal kliniğin sentetik hastalarından birinin 10 saniyelik 12 derivasyonlu EKG'si bulunmaktadır. Her satır bir örneği, her sütun bir derivasyonu göstermektedir. Değerler milivolt (mV) cinsinden üç ondalık basamakla yazılmıştır ve örnekleme frekansı saniyede 500 örnektir.","license":"CC BY 4.0","box":"hafta-01/ders.html#data-ecg","search":"ör. 0.289","content":"12 derivasyonlu EKG, 10 saniye, 500 Hz","readme":"data/virtual-clinic/README.md","folder":"data/virtual-clinic/ecg","bytes":381262,"rows":5000,"cols":12},"data/virtual-clinic/ecg/VC-0304.csv":{"kind":"table","title":"VC-0304 numaralı hastanın EKG'si","desc":"Dosyada sanal kliniğin sentetik hastalarından birinin 10 saniyelik 12 derivasyonlu EKG'si bulunmaktadır. Her satır bir örneği, her sütun bir derivasyonu göstermektedir. Değerler milivolt (mV) cinsinden üç ondalık basamakla yazılmıştır ve örnekleme frekansı saniyede 500 örnektir.","license":"CC BY 4.0","box":"hafta-01/ders.html#data-ecg","search":"ör. 0.289","content":"12 derivasyonlu EKG, 10 saniye, 500 Hz","readme":"data/virtual-clinic/README.md","folder":"data/virtual-clinic/ecg","bytes":384632,"rows":5000,"cols":12},"data/virtual-clinic/ecg/VC-0305.csv":{"kind":"table","title":"VC-0305 numaralı hastanın EKG'si","desc":"Dosyada sanal kliniğin sentetik hastalarından birinin 10 saniyelik 12 derivasyonlu EKG'si bulunmaktadır. Her satır bir örneği, her sütun bir derivasyonu göstermektedir. Değerler milivolt (mV) cinsinden üç ondalık basamakla yazılmıştır ve örnekleme frekansı saniyede 500 örnektir.","license":"CC BY 4.0","box":"hafta-01/ders.html#data-ecg","search":"ör. 0.289","content":"12 derivasyonlu EKG, 10 saniye, 500 Hz","readme":"data/virtual-clinic/README.md","folder":"data/virtual-clinic/ecg","bytes":382338,"rows":5000,"cols":12},"data/virtual-clinic/ecg/VC-0306.csv":{"kind":"table","title":"VC-0306 numaralı hastanın EKG'si","desc":"Dosyada sanal kliniğin sentetik hastalarından birinin 10 saniyelik 12 derivasyonlu EKG'si bulunmaktadır. Her satır bir örneği, her sütun bir derivasyonu göstermektedir. Değerler milivolt (mV) cinsinden üç ondalık basamakla yazılmıştır ve örnekleme frekansı saniyede 500 örnektir.","license":"CC BY 4.0","box":"hafta-01/ders.html#data-ecg","search":"ör. 0.289","content":"12 derivasyonlu EKG, 10 saniye, 500 Hz","readme":"data/virtual-clinic/README.md","folder":"data/virtual-clinic/ecg","bytes":381667,"rows":5000,"cols":12},"data/virtual-clinic/ecg/VC-0307.csv":{"kind":"table","title":"VC-0307 numaralı hastanın EKG'si","desc":"Dosyada sanal kliniğin sentetik hastalarından birinin 10 saniyelik 12 derivasyonlu EKG'si bulunmaktadır. Her satır bir örneği, her sütun bir derivasyonu göstermektedir. Değerler milivolt (mV) cinsinden üç ondalık basamakla yazılmıştır ve örnekleme frekansı saniyede 500 örnektir.","license":"CC BY 4.0","box":"hafta-01/ders.html#data-ecg","search":"ör. 0.289","content":"12 derivasyonlu EKG, 10 saniye, 500 Hz","readme":"data/virtual-clinic/README.md","folder":"data/virtual-clinic/ecg","bytes":381993,"rows":5000,"cols":12},"data/virtual-clinic/ecg/VC-0308.csv":{"kind":"table","title":"VC-0308 numaralı hastanın EKG'si","desc":"Dosyada sanal kliniğin sentetik hastalarından birinin 10 saniyelik 12 derivasyonlu EKG'si bulunmaktadır. Her satır bir örneği, her sütun bir derivasyonu göstermektedir. Değerler milivolt (mV) cinsinden üç ondalık basamakla yazılmıştır ve örnekleme frekansı saniyede 500 örnektir.","license":"CC BY 4.0","box":"hafta-01/ders.html#data-ecg","search":"ör. 0.289","content":"12 derivasyonlu EKG, 10 saniye, 500 Hz","readme":"data/virtual-clinic/README.md","folder":"data/virtual-clinic/ecg","bytes":385433,"rows":5000,"cols":12},"data/virtual-clinic/ecg/VC-0309.csv":{"kind":"table","title":"VC-0309 numaralı hastanın EKG'si","desc":"Dosyada sanal kliniğin sentetik hastalarından birinin 10 saniyelik 12 derivasyonlu EKG'si bulunmaktadır. Her satır bir örneği, her sütun bir derivasyonu göstermektedir. Değerler milivolt (mV) cinsinden üç ondalık basamakla yazılmıştır ve örnekleme frekansı saniyede 500 örnektir.","license":"CC BY 4.0","box":"hafta-01/ders.html#data-ecg","search":"ör. 0.289","content":"12 derivasyonlu EKG, 10 saniye, 500 Hz","readme":"data/virtual-clinic/README.md","folder":"data/virtual-clinic/ecg","bytes":381930,"rows":5000,"cols":12},"data/virtual-clinic/ecg/VC-0310.csv":{"kind":"table","title":"VC-0310 numaralı hastanın EKG'si","desc":"Dosyada sanal kliniğin sentetik hastalarından birinin 10 saniyelik 12 derivasyonlu EKG'si bulunmaktadır. Her satır bir örneği, her sütun bir derivasyonu göstermektedir. Değerler milivolt (mV) cinsinden üç ondalık basamakla yazılmıştır ve örnekleme frekansı saniyede 500 örnektir.","license":"CC BY 4.0","box":"hafta-01/ders.html#data-ecg","search":"ör. 0.289","content":"12 derivasyonlu EKG, 10 saniye, 500 Hz","readme":"data/virtual-clinic/README.md","folder":"data/virtual-clinic/ecg","bytes":382752,"rows":5000,"cols":12},"data/virtual-clinic/ecg/VC-0311.csv":{"kind":"table","title":"VC-0311 numaralı hastanın EKG'si","desc":"Dosyada sanal kliniğin sentetik hastalarından birinin 10 saniyelik 12 derivasyonlu EKG'si bulunmaktadır. Her satır bir örneği, her sütun bir derivasyonu göstermektedir. Değerler milivolt (mV) cinsinden üç ondalık basamakla yazılmıştır ve örnekleme frekansı saniyede 500 örnektir.","license":"CC BY 4.0","box":"hafta-01/ders.html#data-ecg","search":"ör. 0.289","content":"12 derivasyonlu EKG, 10 saniye, 500 Hz","readme":"data/virtual-clinic/README.md","folder":"data/virtual-clinic/ecg","bytes":382720,"rows":5000,"cols":12},"data/virtual-clinic/ecg/VC-0312.csv":{"kind":"table","title":"VC-0312 numaralı hastanın EKG'si","desc":"Dosyada sanal kliniğin sentetik hastalarından birinin 10 saniyelik 12 derivasyonlu EKG'si bulunmaktadır. Her satır bir örneği, her sütun bir derivasyonu göstermektedir. Değerler milivolt (mV) cinsinden üç ondalık basamakla yazılmıştır ve örnekleme frekansı saniyede 500 örnektir.","license":"CC BY 4.0","box":"hafta-01/ders.html#data-ecg","search":"ör. 0.289","content":"12 derivasyonlu EKG, 10 saniye, 500 Hz","readme":"data/virtual-clinic/README.md","folder":"data/virtual-clinic/ecg","bytes":381905,"rows":5000,"cols":12},"data/virtual-clinic/ecg/VC-0313.csv":{"kind":"table","title":"VC-0313 numaralı hastanın EKG'si","desc":"Dosyada sanal kliniğin sentetik hastalarından birinin 10 saniyelik 12 derivasyonlu EKG'si bulunmaktadır. Her satır bir örneği, her sütun bir derivasyonu göstermektedir. Değerler milivolt (mV) cinsinden üç ondalık basamakla yazılmıştır ve örnekleme frekansı saniyede 500 örnektir.","license":"CC BY 4.0","box":"hafta-01/ders.html#data-ecg","search":"ör. 0.289","content":"12 derivasyonlu EKG, 10 saniye, 500 Hz","readme":"data/virtual-clinic/README.md","folder":"data/virtual-clinic/ecg","bytes":382547,"rows":5000,"cols":12},"data/virtual-clinic/ecg/VC-0314.csv":{"kind":"table","title":"VC-0314 numaralı hastanın EKG'si","desc":"Dosyada sanal kliniğin sentetik hastalarından birinin 10 saniyelik 12 derivasyonlu EKG'si bulunmaktadır. Her satır bir örneği, her sütun bir derivasyonu göstermektedir. Değerler milivolt (mV) cinsinden üç ondalık basamakla yazılmıştır ve örnekleme frekansı saniyede 500 örnektir.","license":"CC BY 4.0","box":"hafta-01/ders.html#data-ecg","search":"ör. 0.289","content":"12 derivasyonlu EKG, 10 saniye, 500 Hz","readme":"data/virtual-clinic/README.md","folder":"data/virtual-clinic/ecg","bytes":381478,"rows":5000,"cols":12},"data/virtual-clinic/ecg/VC-0315.csv":{"kind":"table","title":"VC-0315 numaralı hastanın EKG'si","desc":"Dosyada sanal kliniğin sentetik hastalarından birinin 10 saniyelik 12 derivasyonlu EKG'si bulunmaktadır. Her satır bir örneği, her sütun bir derivasyonu göstermektedir. Değerler milivolt (mV) cinsinden üç ondalık basamakla yazılmıştır ve örnekleme frekansı saniyede 500 örnektir.","license":"CC BY 4.0","box":"hafta-01/ders.html#data-ecg","search":"ör. 0.289","content":"12 derivasyonlu EKG, 10 saniye, 500 Hz","readme":"data/virtual-clinic/README.md","folder":"data/virtual-clinic/ecg","bytes":383689,"rows":5000,"cols":12},"data/virtual-clinic/ecg/VC-0316.csv":{"kind":"table","title":"VC-0316 numaralı hastanın EKG'si","desc":"Dosyada sanal kliniğin sentetik hastalarından birinin 10 saniyelik 12 derivasyonlu EKG'si bulunmaktadır. Her satır bir örneği, her sütun bir derivasyonu göstermektedir. Değerler milivolt (mV) cinsinden üç ondalık basamakla yazılmıştır ve örnekleme frekansı saniyede 500 örnektir.","license":"CC BY 4.0","box":"hafta-01/ders.html#data-ecg","search":"ör. 0.289","content":"12 derivasyonlu EKG, 10 saniye, 500 Hz","readme":"data/virtual-clinic/README.md","folder":"data/virtual-clinic/ecg","bytes":384368,"rows":5000,"cols":12},"data/virtual-clinic/ecg/VC-0317.csv":{"kind":"table","title":"VC-0317 numaralı hastanın EKG'si","desc":"Dosyada sanal kliniğin sentetik hastalarından birinin 10 saniyelik 12 derivasyonlu EKG'si bulunmaktadır. Her satır bir örneği, her sütun bir derivasyonu göstermektedir. Değerler milivolt (mV) cinsinden üç ondalık basamakla yazılmıştır ve örnekleme frekansı saniyede 500 örnektir.","license":"CC BY 4.0","box":"hafta-01/ders.html#data-ecg","search":"ör. 0.289","content":"12 derivasyonlu EKG, 10 saniye, 500 Hz","readme":"data/virtual-clinic/README.md","folder":"data/virtual-clinic/ecg","bytes":381985,"rows":5000,"cols":12},"data/virtual-clinic/ecg/VC-0318.csv":{"kind":"table","title":"VC-0318 numaralı hastanın EKG'si","desc":"Dosyada sanal kliniğin sentetik hastalarından birinin 10 saniyelik 12 derivasyonlu EKG'si bulunmaktadır. Her satır bir örneği, her sütun bir derivasyonu göstermektedir. Değerler milivolt (mV) cinsinden üç ondalık basamakla yazılmıştır ve örnekleme frekansı saniyede 500 örnektir.","license":"CC BY 4.0","box":"hafta-01/ders.html#data-ecg","search":"ör. 0.289","content":"12 derivasyonlu EKG, 10 saniye, 500 Hz","readme":"data/virtual-clinic/README.md","folder":"data/virtual-clinic/ecg","bytes":381571,"rows":5000,"cols":12},"data/virtual-clinic/ecg/VC-0319.csv":{"kind":"table","title":"VC-0319 numaralı hastanın EKG'si","desc":"Dosyada sanal kliniğin sentetik hastalarından birinin 10 saniyelik 12 derivasyonlu EKG'si bulunmaktadır. Her satır bir örneği, her sütun bir derivasyonu göstermektedir. Değerler milivolt (mV) cinsinden üç ondalık basamakla yazılmıştır ve örnekleme frekansı saniyede 500 örnektir.","license":"CC BY 4.0","box":"hafta-01/ders.html#data-ecg","search":"ör. 0.289","content":"12 derivasyonlu EKG, 10 saniye, 500 Hz","readme":"data/virtual-clinic/README.md","folder":"data/virtual-clinic/ecg","bytes":381712,"rows":5000,"cols":12},"data/virtual-clinic/ecg/VC-0320.csv":{"kind":"table","title":"VC-0320 numaralı hastanın EKG'si","desc":"Dosyada sanal kliniğin sentetik hastalarından birinin 10 saniyelik 12 derivasyonlu EKG'si bulunmaktadır. Her satır bir örneği, her sütun bir derivasyonu göstermektedir. Değerler milivolt (mV) cinsinden üç ondalık basamakla yazılmıştır ve örnekleme frekansı saniyede 500 örnektir.","license":"CC BY 4.0","box":"hafta-01/ders.html#data-ecg","search":"ör. 0.289","content":"12 derivasyonlu EKG, 10 saniye, 500 Hz","readme":"data/virtual-clinic/README.md","folder":"data/virtual-clinic/ecg","bytes":384248,"rows":5000,"cols":12},"data/virtual-clinic/ecg/VC-0321.csv":{"kind":"table","title":"VC-0321 numaralı hastanın EKG'si","desc":"Dosyada sanal kliniğin sentetik hastalarından birinin 10 saniyelik 12 derivasyonlu EKG'si bulunmaktadır. Her satır bir örneği, her sütun bir derivasyonu göstermektedir. Değerler milivolt (mV) cinsinden üç ondalık basamakla yazılmıştır ve örnekleme frekansı saniyede 500 örnektir.","license":"CC BY 4.0","box":"hafta-01/ders.html#data-ecg","search":"ör. 0.289","content":"12 derivasyonlu EKG, 10 saniye, 500 Hz","readme":"data/virtual-clinic/README.md","folder":"data/virtual-clinic/ecg","bytes":381908,"rows":5000,"cols":12},"data/virtual-clinic/ecg/VC-0322.csv":{"kind":"table","title":"VC-0322 numaralı hastanın EKG'si","desc":"Dosyada sanal kliniğin sentetik hastalarından birinin 10 saniyelik 12 derivasyonlu EKG'si bulunmaktadır. Her satır bir örneği, her sütun bir derivasyonu göstermektedir. Değerler milivolt (mV) cinsinden üç ondalık basamakla yazılmıştır ve örnekleme frekansı saniyede 500 örnektir.","license":"CC BY 4.0","box":"hafta-01/ders.html#data-ecg","search":"ör. 0.289","content":"12 derivasyonlu EKG, 10 saniye, 500 Hz","readme":"data/virtual-clinic/README.md","folder":"data/virtual-clinic/ecg","bytes":383476,"rows":5000,"cols":12},"data/virtual-clinic/ecg/VC-0323.csv":{"kind":"table","title":"VC-0323 numaralı hastanın EKG'si","desc":"Dosyada sanal kliniğin sentetik hastalarından birinin 10 saniyelik 12 derivasyonlu EKG'si bulunmaktadır. Her satır bir örneği, her sütun bir derivasyonu göstermektedir. Değerler milivolt (mV) cinsinden üç ondalık basamakla yazılmıştır ve örnekleme frekansı saniyede 500 örnektir.","license":"CC BY 4.0","box":"hafta-01/ders.html#data-ecg","search":"ör. 0.289","content":"12 derivasyonlu EKG, 10 saniye, 500 Hz","readme":"data/virtual-clinic/README.md","folder":"data/virtual-clinic/ecg","bytes":383207,"rows":5000,"cols":12},"data/virtual-clinic/ecg/VC-0324.csv":{"kind":"table","title":"VC-0324 numaralı hastanın EKG'si","desc":"Dosyada sanal kliniğin sentetik hastalarından birinin 10 saniyelik 12 derivasyonlu EKG'si bulunmaktadır. Her satır bir örneği, her sütun bir derivasyonu göstermektedir. Değerler milivolt (mV) cinsinden üç ondalık basamakla yazılmıştır ve örnekleme frekansı saniyede 500 örnektir.","license":"CC BY 4.0","box":"hafta-01/ders.html#data-ecg","search":"ör. 0.289","content":"12 derivasyonlu EKG, 10 saniye, 500 Hz","readme":"data/virtual-clinic/README.md","folder":"data/virtual-clinic/ecg","bytes":386918,"rows":5000,"cols":12},"data/physionet/mitdb":{"kind":"folder","title":"MIT-BIH Aritmi Veri Tabanı'nın 100 numaralı kaydı","desc":"Kayıt, 69 yaşında bir erkek hastanın gerçek kaydıdır ve üç dosyadan oluşmaktadır: 100.hea başlık dosyası sinyalleri tanımlamakta, 100.dat sinyal dosyası örnekleri saklamakta, 100.atr işaret dosyası ise kardiyologların her atıma verdiği etiketi tutmaktadır. Dosyalar, PhysioNet'teki dosyaların değiştirilmemiş kopyalarıdır.","license":"Open Data Commons Atıf Lisansı (ODC-By) 1.0","box":"hafta-01/ders.html#data-mitdb100","navlabel":"Kaydın bütün dosyaları","source":{"url":"https://doi.org/10.13026/C2F305","label":"Veri tabanının PhysioNet'teki sayfası"},"files":["data/physionet/mitdb/100.hea","data/physionet/mitdb/100.dat","data/physionet/mitdb/100.atr"]},"data/physionet/mitdb/100.hea":{"kind":"text","title":"MIT-BIH 100 numaralı kaydın başlık dosyası","desc":"Başlık dosyasının ilk satırı kaydın adını, sinyal sayısını, örnekleme frekansını ve örnek sayısını vermektedir. Sonraki satırlar her sinyalin dosyasını, biçimini, kazancını ve adını göstermekte, # ile başlayan satırlar ise açıklama satırlarıdır.","license":"Open Data Commons Atıf Lisansı (ODC-By) 1.0","box":"hafta-01/ders.html#data-mitdb100","content":"Başlık dosyası: iki sinyalin ve kaydın tanımı","source":{"url":"https://doi.org/10.13026/C2F305","label":"Veri tabanının PhysioNet'teki sayfası"},"folder":"data/physionet/mitdb","bytes":138},"data/physionet/mitdb/100.dat":{"kind":"binary","title":"MIT-BIH 100 numaralı kaydın sinyal dosyası","desc":"Sinyal dosyası, MLII ve V5 kanallarının 360 Hz'deki 650.000'er örneğini 212 biçiminde saklamaktadır.","license":"Open Data Commons Atıf Lisansı (ODC-By) 1.0","box":"hafta-01/ders.html#data-mitdb100","content":"Sinyal dosyası: MLII ve V5 kanallarının 360 Hz'deki örnekleri, 212 biçiminde","source":{"url":"https://doi.org/10.13026/C2F305","label":"Veri tabanının PhysioNet'teki sayfası"},"folder":"data/physionet/mitdb","bytes":1950000},"data/physionet/mitdb/100.atr":{"kind":"binary","title":"MIT-BIH 100 numaralı kaydın işaret dosyası","desc":"İşaret dosyası, 2.273 atımın her biri için bir etiket ve ritim değişikliğini gösteren bir işaret olmak üzere 2.274 etiket içermektedir.","license":"Open Data Commons Atıf Lisansı (ODC-By) 1.0","box":"hafta-01/ders.html#data-mitdb100","content":"İşaret dosyası: her atımın etiketi ve ritim değişikliğini gösteren işaret","source":{"url":"https://doi.org/10.13026/C2F305","label":"Veri tabanının PhysioNet'teki sayfası"},"folder":"data/physionet/mitdb","bytes":4558},"data/physionet/ptbdb/patient001":{"kind":"folder","title":"PTB Tanısal EKG Veri Tabanı'nın s0010_re kaydı","desc":"1 numaralı hastanın s0010_re kaydı 1.000 Hz'de 38,4 saniye sürmekte, 12 standart derivasyonu ve üç Frank derivasyonunu içermektedir. Kayıt üç dosyadan oluşmaktadır: s0010_re.hea başlık dosyası kaydı tanımlamakta, s0010_re.dat dosyası 12 standart derivasyonu, s0010_re.xyz dosyası ise Frank derivasyonlarını saklamaktadır. Dosyalar, PhysioNet'teki dosyaların değiştirilmemiş kopyalarıdır.","license":"Open Data Commons Atıf Lisansı (ODC-By) 1.0","box":"hafta-01/ders.html#data-ptb","navlabel":"Kaydın bütün dosyaları","source":{"url":"https://doi.org/10.13026/C28C71","label":"Veri tabanının PhysioNet'teki sayfası"},"files":["data/physionet/ptbdb/patient001/s0010_re.hea","data/physionet/ptbdb/patient001/s0010_re.dat","data/physionet/ptbdb/patient001/s0010_re.xyz"]},"data/physionet/ptbdb/patient001/s0010_re.hea":{"kind":"text","title":"s0010_re kaydının başlık dosyası","desc":"Başlık dosyasının ilk satırı kaydın adını, sinyal sayısını, örnekleme frekansını ve örnek sayısını vermektedir. Sonraki 15 satır her sinyalin dosyasını, biçimini, kazancını ve adını göstermekte, # ile başlayan satırlar ise hastanın klinik özetini vermektedir.","license":"Open Data Commons Atıf Lisansı (ODC-By) 1.0","box":"hafta-01/ders.html#data-ptb","content":"Başlık dosyası: 15 sinyalin tanımı ve hastanın klinik özeti","source":{"url":"https://doi.org/10.13026/C28C71","label":"Veri tabanının PhysioNet'teki sayfası"},"folder":"data/physionet/ptbdb/patient001","bytes":2687},"data/physionet/ptbdb/patient001/s0010_re.dat":{"kind":"binary","title":"s0010_re kaydının standart derivasyonları","desc":"Dosya, 12 standart derivasyonun 1.000 Hz'deki 38.400'er örneğini 16 biçiminde saklamaktadır.","license":"Open Data Commons Atıf Lisansı (ODC-By) 1.0","box":"hafta-01/ders.html#data-ptb","content":"12 standart derivasyonun 1.000 Hz'deki örnekleri, 16 biçiminde","source":{"url":"https://doi.org/10.13026/C28C71","label":"Veri tabanının PhysioNet'teki sayfası"},"folder":"data/physionet/ptbdb/patient001","bytes":921600},"data/physionet/ptbdb/patient001/s0010_re.xyz":{"kind":"binary","title":"s0010_re kaydının Frank derivasyonları","desc":"Dosya, vx, vy ve vz Frank derivasyonlarının 1.000 Hz'deki 38.400'er örneğini 16 biçiminde saklamaktadır.","license":"Open Data Commons Atıf Lisansı (ODC-By) 1.0","box":"hafta-01/ders.html#data-ptb","content":"vx, vy ve vz Frank derivasyonlarının 1.000 Hz'deki örnekleri, 16 biçiminde","source":{"url":"https://doi.org/10.13026/C28C71","label":"Veri tabanının PhysioNet'teki sayfası"},"folder":"data/physionet/ptbdb/patient001","bytes":230400},"data/examples/example_caliper_measurements.csv":{"kind":"table","title":"Örnek kaliper ölçümleri","desc":"Dosyada sanal kliniğin beş hastasında RR, PR, QRS ve QT için yapılmış örnek kaliper ölçümleri yer almaktadır. Dosya, 1. haftadaki etkileşimli labın C bölümünün dışa aktardığı biçimdedir. Python Notebook'un 4. durağı, kendi ölçümleriniz verilmediğinde bu ölçümleri kullanmaktadır.","license":"CC BY 4.0","bytes":332,"rows":20,"cols":3},"data/virtual-clinic/README.md":{"kind":"doc","title":"Sanal kliniğin veri sözlüğü (README)","desc":"Bu açıklama dosyası sanal kliniğin her dosyasını ve sütununu birimiyle birlikte tanımlamakta, değerlerin hangi kurallarla üretildiğini de vermektedir. Dosya İngilizce hazırlanmıştır.","license":"CC BY 4.0","box":"hafta-01/ders.html#data-registry","language":"İngilizce","bytes":7975},"data/virtual-clinic/registry_2000.csv":{"kind":"table","title":"2.000 hastalık kayıt","desc":"Dosyada sanal kliniğin 2.000 sentetik hastası yer almaktadır. Her satır bir hastadır. İlk 500 satır 1. haftadaki hasta kaydının hastalarıdır ve kaydın 33 sütununu altı ekokardiyografik sütun izlemektedir. Dosyadaki hiçbir değer gerçek bir kişiye ait değildir.","license":"CC BY 4.0","box":"hafta-02/ders.html#data-registry2000","search":"ör. VC-1203 ya da HFpEF","readme":"data/virtual-clinic/README.md","bytes":367180,"rows":2000,"cols":39},"data/virtual-clinic/followup.csv":{"kind":"table","title":"Kaydın izlem verisi","desc":"Dosyada 2.000 hastalık kaydın her hastası için bir satır bulunmaktadır. Satırda hasta numarası, ay cinsinden izlem süresi, olay (olay için 1, sansürlenmiş hasta için 0) ve ilk olayın türü (ölüm ya da kalp yetersizliği nedeniyle hastaneye yatış) yer almaktadır. İzlem verisi kayda hasta numarası üzerinden bağlanmaktadır.","license":"CC BY 4.0","box":"hafta-02/ders.html#data-followup","search":"ör. death","readme":"data/virtual-clinic/README.md","bytes":41477,"rows":2000,"cols":4},"data/virtual-clinic/phenogroups.csv":{"kind":"table","title":"Kalp yetersizliği hastalarının fenogrupları","desc":"Dosyada kayıttaki kalp yetersizliği olan 407 hastanın her birinin fenogrubu yer almaktadır: 206 hasta HFrEF, 106 hasta HFpEF-metabolic, 95 hasta ise HFpEF-cardiorenal fenogrubundadır. Dosya, kümelemenin bu bilgiyi görmemesi için kayıttan ayrı tutulmakta ve yalnızca haftanın projesinde kullanılmaktadır.","license":"CC BY 4.0","box":"hafta-02/ders.html#data-project","search":"ör. HFpEF-cardiorenal","readme":"data/virtual-clinic/README.md","bytes":7920,"rows":407,"cols":2},"data/acdc/acdc_files.csv":{"kind":"table","title":"ACDC veri setinin dosya listesi","desc":"ACDC'nin görüntüleri eğitimin deposunda saklanmamaktadır. Bu tablo, veri setinin 150 incelemesinin her biri için beş dosyayı listelemektedir. Her satırda hastanın grubu ve kümesi, diyastol sonu (ED) ve sistol sonu (ES) karelerinin numaraları, dosyanın adı, Human Heart Project veritabanının dosyayı sakladığı numara ve dosyanın bayt cinsinden boyutu yer almaktadır. Python Notebook dosyaları bu listeyle doğrudan veritabanından indirmektedir.","license":"CC BY-NC-SA 4.0, veri setiyle aynı","box":"hafta-03/ders.html#data-acdc","search":"ör. patient101","source":{"url":"https://www.creatis.insa-lyon.fr/Challenge/acdc/databases.html","label":"Veri setinin sayfası (CREATIS)"},"bytes":62741,"rows":750,"cols":8},"data/camus/camus_files.csv":{"kind":"table","title":"CAMUS veri setinin dosya listesi","desc":"CAMUS'un görüntüleri eğitimin deposunda saklanmamaktadır. Bu tablo, 500 hastanın her birinin on dosyasını listelemektedir: İki apikal görüntünün diyastol sonu (ED) ve sistol sonu (ES) kareleri, bu karelerin sınırları ve iki bilgi dosyası. Her satırda hastanın CAMUS'taki kümesi, dosyanın adı, Human Heart Project veritabanındaki kimlik numarası ve bayt cinsinden boyutu yer almaktadır. Python Notebook dosyaları bu listeyle indirmektedir.","license":"CC BY-NC-SA 4.0, veri setiyle aynı","box":"hafta-04/ders.html#data-camus","search":"ör. patient0201","source":{"url":"https://www.creatis.insa-lyon.fr/Challenge/camus/","label":"Veri setinin sayfası (CREATIS)"},"bytes":385394,"rows":5000,"cols":5}},"groups":[{"label":"1. hafta","items":["data/virtual-clinic/registry.csv","data/uci-heart-disease/processed.cleveland.data","data/virtual-clinic/ecg","data/physionet/mitdb","data/physionet/ptbdb/patient001","data/examples/example_caliper_measurements.csv","data/virtual-clinic/README.md"]},{"label":"2. hafta","items":["data/virtual-clinic/registry_2000.csv","data/virtual-clinic/followup.csv","data/virtual-clinic/phenogroups.csv"]},{"label":"3. hafta","items":["data/acdc/acdc_files.csv"]},{"label":"4. hafta","items":["data/camus/camus_files.csv"]}]};
+  var T = {"site":"Kardiyologlar için Python ile Yapay Zekâ","indexTitle":"Eğitimin veri setleri","indexSub":"Eğitimin deposundaki veri dosyaları","indexIntro":"Bu sayfa, eğitimin GitHub deposundaki veri dosyalarını tarayıcıda göstermektedir. Görmek istediğiniz dosyayı aşağıdaki listeden seçiniz.","notFound":"İstenen dosya bu sayfada gösterilen dosyalar arasında bulunmamaktadır:","loading":"Dosya yükleniyor…","loadError":"Dosya yüklenemedi. İnternet bağlantınızı denetleyip sayfayı yenileyiniz. Dosyayı aşağıdaki bağlantıyla indirip kendi bilgisayarınızda da açabilirsiniz.","provenance":"Bu sayfa, dosyayı eğitimin GitHub deposundaki hâliyle göstermektedir; değerler dosyada yazıldığı gibidir.","box":"Ders sayfasındaki tanıtım","readme":"Sütunların açıklaması (README)","index":"Bütün veri setleri","home":"Eğitimin ana sayfası","file":"Dosya","folder":"Klasör","size":"Boyut","filesize":"Dosya boyutu","type":"Türü","license":"Lisans","files":"Dosyalar","language":"Dili","rowscols":"{r} satır ve {c} sütun","nfiles":"{n} dosya","bytes":"bayt","kinds":{"csv":"CSV (virgülle ayrılmış değerler)","data":"Virgülle ayrılmış değerler, başlık satırı olmadan","hea":"WFDB başlık dosyası (metin)","dat":"WFDB sinyal dosyası (ikili)","xyz":"WFDB sinyal dosyası (ikili)","atr":"WFDB işaret dosyası (ikili)","md":"Markdown metni"},"short":{"csv":"CSV","data":"metin","hea":"metin","dat":"ikili","xyz":"ikili","atr":"ikili","md":"Markdown"},"download":"Dosyayı indiriniz","search":"Satırlarda arayınız","searchPh":"Bir değer ya da metin yazınız","perPage":"Sayfa başına satır","all":"Tümü","pages":"Sayfalar","first":"İlk sayfa","prev":"Önceki sayfa","next":"Sonraki sayfa","last":"Son sayfa","pageOf":"{p} / {t}","rowStatus":"Satır {a}–{b} / {n}","matchStatus":"Aramaya uyan {m} satır · {a}–{b}","noMatch":"Aramaya uyan satır bulunmamaktadır.","sortHint":"Bir sütuna göre sıralamak için sütunun başlığına tıklayınız. İkinci tıklama sırayı tersine çevirmekte, üçüncü tıklama dosyadaki sıraya dönmektedir. Soldaki sayı, satırın dosyadaki sırasını göstermektedir.","gridLabel":"Dosyanın satırları","empty":"Boş değer","missingQ":"Eksik değer (?)","content":"Dosyanın içeriği","binary":"Bu dosya ikili (binary) biçimdedir; içeriği tarayıcıda metin olarak gösterilememektedir. Python Notebook bu kaydı wfdb kütüphanesiyle okumaktadır. Dosyayı aşağıdaki bağlantıyla indirebilirsiniz.","contentCol":"İçeriği","actions":"İşlemler","viewAct":"Görüntüleyiniz","downloadAct":"İndiriniz"};
+  var LANG = document.documentElement.lang;
+  var ROOT = '../';
+  var GH = 'https://github.com/utkukose/ai-cardiology-tkd-NB-lecture';
+  var LOCALE = LANG === 'tr' ? 'tr-TR' : 'en-US';
+  var nf = new Intl.NumberFormat(LOCALE);
+  var nf1 = new Intl.NumberFormat(LOCALE, { maximumFractionDigits: 1 });
+  var collator = new Intl.Collator(LANG, { numeric: true, sensitivity: 'base' });
+
+  function $(id) { return document.getElementById(id); }
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function fmt(s, o) { return s.replace(/\{(\w+)\}/g, function (m, k) { return o[k]; }); }
+  function size(n) {
+    if (n < 1024) return nf.format(n) + ' ' + T.bytes;
+    if (n < 1048576) return nf.format(Math.round(n / 1024)) + ' KB';
+    return nf1.format(n / 1048576) + ' MB';
+  }
+  function norm(s) { return s.replace(/[İIı]/g, 'i').toLowerCase(); }
+  function link(p) { return M.self + '?f=' + p; }
+  function ext(p) { return p.split('.').pop().toLowerCase(); }
+
+  var params = new URLSearchParams(location.search);
+  var f = (params.get('f') || '').replace(/^\/+|\/+$/g, '');
+  if (M.alias[f]) f = M.alias[f];
+
+  var others = document.querySelectorAll('a[data-other]');
+  for (var o = 0; o < others.length; o++) {
+    others[o].href = others[o].getAttribute('href').split('?')[0] + (f ? '?f=' + f : '');
+  }
+
+  var main = $('main');
+
+  if (!f) { showIndex(''); return; }
+  var e = M.entries[f];
+  if (!e) { showIndex(f); return; }
+  e.path = f;
+  head(e);
+  if (e.kind === 'table') showTable(e);
+  else if (e.kind === 'text') showText(e);
+  else if (e.kind === 'binary') showBinary(e);
+  else if (e.kind === 'folder') showFolder(e);
+  else if (e.kind === 'doc') showDoc(e);
+
+  function head(e) {
+    document.title = e.title + ' | ' + T.site;
+    $('title').textContent = e.title;
+    $('sub').innerHTML = '<code>' + esc(e.path) + '</code>';
+    var nav = [];
+    if (e.box) nav.push([e.box, T.box]);
+    if (e.folder) nav.push([link(e.folder), M.entries[e.folder].navlabel]);
+    if (e.readme) nav.push([link(e.readme), T.readme]);
+    if (e.source) nav.push([e.source.url, e.source.label]);
+    nav.push([M.self, T.index]);
+    nav.push([ROOT + 'index.html', T.home]);
+    $('nav').innerHTML = nav.map(function (n) {
+      return '<a href="' + esc(n[0]) + '">' + esc(n[1]) + '</a>';
+    }).join('');
+  }
+
+  function intro(e, meta) {
+    var h = '<div class="box databox"><p>' + esc(e.desc) + '</p>';
+    if (e.note) h += '<p>' + esc(e.note) + '</p>';
+    h += '<p class="meta">' + meta.join('<span class="sep" aria-hidden="true"> · </span>') + '</p>';
+    return h + '</div>';
+  }
+
+  function fileMeta(e) {
+    var m = [];
+    if (e.rows !== undefined) m.push(esc(fmt(T.rowscols, { r: nf.format(e.rows), c: nf.format(e.cols) })));
+    m.push(esc(T.kinds[ext(e.path)] + ', ' + size(e.bytes)));
+    m.push(esc(T.license + ': ' + e.license));
+    m.push('<a href="' + esc(ROOT + e.path) + '" download>' + esc(T.download) + '</a>');
+    return m;
+  }
+
+  function after(text) { return '<p class="small after">' + esc(text) + '</p>'; }
+
+  function download(e) {
+    return '<p><a class="btn" href="' + esc(ROOT + e.path) + '" download>' +
+      esc(T.download + ' (' + T.short[ext(e.path)] + ', ' + size(e.bytes) + ')') + '</a></p>';
+  }
+
+  function failed(id, e) {
+    var el = $(id);
+    var box = document.createElement('div');
+    box.className = 'box notice';
+    box.innerHTML = '<p>' + esc(T.loadError) + '</p>' + download(e);
+    el.parentNode.replaceChild(box, el);
+  }
+
+  function load(e) {
+    return fetch(ROOT + e.path).then(function (r) {
+      if (!r.ok) throw new Error(String(r.status));
+      return r.text();
+    });
+  }
+
+  function parseCSV(text) {
+    var rows = [], row = [], field = '', q = false, n = text.length;
+    for (var i = 0; i < n; i++) {
+      var c = text[i];
+      if (q) {
+        if (c === '"') {
+          if (text[i + 1] === '"') { field += '"'; i++; } else q = false;
+        } else field += c;
+      } else if (c === '"') q = true;
+      else if (c === ',') { row.push(field); field = ''; }
+      else if (c === '\n') { row.push(field); rows.push(row); row = []; field = ''; }
+      else if (c !== '\r') field += c;
+    }
+    if (field !== '' || row.length) { row.push(field); rows.push(row); }
+    return rows;
+  }
+
+  function showTable(e) {
+    main.innerHTML = intro(e, fileMeta(e)) + '<p class="small" id="loading">' + esc(T.loading) + '</p>';
+    load(e).then(function (text) {
+      var rows = parseCSV(text);
+      var cols = e.header === false ? e.columns : rows.shift();
+      while (rows.length && rows[rows.length - 1].length === 1 && rows[rows.length - 1][0] === '') rows.pop();
+      grid(e, cols, rows);
+    }).catch(function () { failed('loading', e); });
+  }
+
+  function grid(e, cols, rows) {
+    var na = e.na || null;
+    var n = cols.length;
+    function missing(v) { return v === undefined || v === '' || v === na; }
+    var numeric = cols.map(function (c, j) {
+      var any = false;
+      for (var i = 0; i < rows.length; i++) {
+        var v = rows[i][j];
+        if (missing(v)) continue;
+        if (!/^\s*[-+]?(\d+\.?\d*|\.\d+)([eE][-+]?\d+)?\s*$/.test(v)) return false;
+        any = true;
+      }
+      return any;
+    });
+    var keys = rows.map(function (r) { return norm(r.join('\u0001')); });
+    var st = { q: '', sort: -1, dir: 1, page: 0, size: 100, idx: [] };
+
+    var ph = e.search || T.searchPh;
+    var box = document.createElement('div');
+    box.innerHTML =
+      '<div class="toolbar">' +
+      '<label>' + esc(T.search) + '<input type="search" id="q" placeholder="' + esc(ph) + '" autocomplete="off" spellcheck="false"></label>' +
+      '<label>' + esc(T.perPage) + '<select id="ps"><option>50</option><option selected>100</option><option>250</option><option>500</option><option value="0">' + esc(T.all) + '</option></select></label>' +
+      pager('p1') + '</div>' +
+      '<p class="status" id="st" aria-live="polite"></p>' +
+      '<div class="grid" id="grid" tabindex="0" role="region" aria-label="' + esc(T.gridLabel) + '"></div>' +
+      '<div class="toolbar bottom">' + pager('p2') + '</div>' + after(T.sortHint) + after(T.provenance);
+    var old = $('loading');
+    old.parentNode.replaceChild(box, old);
+    var gridEl = $('grid');
+
+    function pager(id) {
+      return '<div class="pager" id="' + id + '" role="group" aria-label="' + esc(T.pages) + '">' +
+        '<button type="button" data-go="first" aria-label="' + esc(T.first) + '">«</button>' +
+        '<button type="button" data-go="prev" aria-label="' + esc(T.prev) + '">‹</button>' +
+        '<span class="pg"></span>' +
+        '<button type="button" data-go="next" aria-label="' + esc(T.next) + '">›</button>' +
+        '<button type="button" data-go="last" aria-label="' + esc(T.last) + '">»</button></div>';
+    }
+
+    function order() {
+      var idx = [], q = st.q;
+      for (var i = 0; i < rows.length; i++) if (!q || keys[i].indexOf(q) !== -1) idx.push(i);
+      if (st.sort >= 0) {
+        var j = st.sort, d = st.dir, num = numeric[j];
+        idx.sort(function (a, b) {
+          var x = rows[a][j], y = rows[b][j], xm = missing(x), ym = missing(y);
+          if (xm || ym) return xm === ym ? a - b : (xm ? 1 : -1);
+          var c = num ? (+x - +y) : collator.compare(x, y);
+          return c !== 0 ? c * d : a - b;
+        });
+      }
+      st.idx = idx;
+    }
+
+    function draw() {
+      var idx = st.idx, total = idx.length;
+      var per = st.size || Math.max(total, 1);
+      var pages = Math.max(1, Math.ceil(total / per));
+      if (st.page > pages - 1) st.page = pages - 1;
+      var a = st.page * per, b = Math.min(total, a + per);
+      var h = ['<table><caption class="vh">' + esc(e.title) + '</caption><thead><tr><th class="rn" scope="col">#</th>'];
+      for (var j = 0; j < n; j++) {
+        var s = st.sort === j ? (st.dir > 0 ? 'ascending' : 'descending') : 'none';
+        h.push('<th scope="col" aria-sort="' + s + '"' + (numeric[j] ? ' class="num"' : '') + '><button type="button" data-j="' + j + '">' +
+          esc(cols[j]) + '<span class="ar" aria-hidden="true">' + (s === 'ascending' ? '▲' : s === 'descending' ? '▼' : '') + '</span></button></th>');
+      }
+      h.push('</tr></thead><tbody>');
+      for (var k = a; k < b; k++) {
+        var i = idx[k], r = rows[i];
+        h.push('<tr><td class="rn">' + nf.format(i + 1) + '</td>');
+        for (var c = 0; c < n; c++) {
+          var v = r[c] === undefined ? '' : r[c];
+          var m = missing(v);
+          h.push('<td' + (numeric[c] || m ? ' class="' + (numeric[c] ? 'num' : '') + (m ? ' na' : '') + '"' : '') +
+            (m ? ' title="' + esc(v === na ? T.missingQ : T.empty) + '"' : '') + '>' + esc(v) + '</td>');
+        }
+        h.push('</tr>');
+      }
+      h.push('</tbody></table>');
+      gridEl.innerHTML = h.join('');
+      if (st.q) {
+        $('st').textContent = total ? fmt(T.matchStatus, { m: nf.format(total), a: nf.format(a + 1), b: nf.format(b) }) : T.noMatch;
+      } else {
+        $('st').textContent = fmt(T.rowStatus, { a: nf.format(total ? a + 1 : 0), b: nf.format(b), n: nf.format(total) });
+      }
+      ['p1', 'p2'].forEach(function (id) {
+        var p = $(id);
+        p.querySelector('.pg').textContent = fmt(T.pageOf, { p: nf.format(st.page + 1), t: nf.format(pages) });
+        p.querySelector('[data-go=first]').disabled = p.querySelector('[data-go=prev]').disabled = st.page === 0;
+        p.querySelector('[data-go=next]').disabled = p.querySelector('[data-go=last]').disabled = st.page >= pages - 1;
+        p.style.visibility = pages > 1 ? 'visible' : 'hidden';
+      });
+    }
+
+    gridEl.addEventListener('click', function (ev) {
+      var btn = ev.target.closest('button[data-j]');
+      if (!btn) return;
+      var j = +btn.getAttribute('data-j');
+      if (st.sort !== j) { st.sort = j; st.dir = 1; }
+      else if (st.dir === 1) st.dir = -1;
+      else st.sort = -1;
+      order(); st.page = 0; draw();
+      var again = gridEl.querySelector('button[data-j="' + j + '"]');
+      if (again) again.focus();
+    });
+    var timer = null;
+    $('q').addEventListener('input', function (ev) {
+      clearTimeout(timer);
+      var v = ev.target.value;
+      timer = setTimeout(function () { st.q = norm(v.trim()); order(); st.page = 0; draw(); gridEl.scrollTop = 0; }, 180);
+    });
+    $('ps').addEventListener('change', function (ev) { st.size = +ev.target.value; st.page = 0; draw(); gridEl.scrollTop = 0; });
+    box.addEventListener('click', function (ev) {
+      var btn = ev.target.closest('button[data-go]');
+      if (!btn) return;
+      var per = st.size || Math.max(st.idx.length, 1);
+      var pages = Math.max(1, Math.ceil(st.idx.length / per));
+      var go = btn.getAttribute('data-go');
+      st.page = go === 'first' ? 0 : go === 'prev' ? st.page - 1 : go === 'next' ? st.page + 1 : pages - 1;
+      st.page = Math.max(0, Math.min(pages - 1, st.page));
+      draw();
+      gridEl.scrollTop = 0;
+      if (btn.closest('#p2')) gridEl.scrollIntoView({ block: 'nearest' });
+    });
+    order(); draw();
+  }
+
+  function showText(e) {
+    main.innerHTML = intro(e, fileMeta(e)) + '<h2>' + esc(T.content) + '</h2><pre class="file" id="loading">' + esc(T.loading) + '</pre>' + after(T.provenance);
+    load(e).then(function (text) { $('loading').textContent = text; }).catch(function () { failed('loading', e); });
+  }
+
+  function showBinary(e) {
+    main.innerHTML = intro(e, fileMeta(e)) + '<div class="box notice"><p>' + esc(T.binary) + '</p>' + download(e) + '</div>';
+  }
+
+  function showFolder(e) {
+    var h = intro(e, [esc(fmt(T.nfiles, { n: nf.format(e.files.length) })), esc(T.license + ': ' + e.license)]);
+    h += '<div class="tablewrap"><table class="files"><thead><tr><th>' + esc(T.file) + '</th><th>' + esc(T.contentCol) + '</th><th>' + esc(T.filesize) + '</th><th><span class="vh">' + esc(T.actions) + '</span></th></tr></thead><tbody>';
+    e.files.forEach(function (p) {
+      var x = M.entries[p];
+      var name = p.split('/').pop();
+      var acts = (x.kind === 'binary' ? '' : '<a href="' + esc(link(p)) + '">' + esc(T.viewAct) + '</a>') +
+        '<a href="' + esc(ROOT + p) + '" download>' + esc(T.downloadAct) + '</a>';
+      h += '<tr><td><code>' + esc(name) + '</code></td><td>' + esc(x.content) + '</td><td class="nw">' + esc(size(x.bytes)) + '</td><td class="acts">' + acts + '</td></tr>';
+    });
+    h += '</tbody></table></div>';
+    main.innerHTML = h;
+  }
+
+  function resolve(base, rel) {
+    var out = [];
+    (base + rel).split('/').forEach(function (p) {
+      if (p === '..') out.pop();
+      else if (p !== '.' && p !== '') out.push(p);
+    });
+    return out.join('/');
+  }
+
+  function showDoc(e) {
+    main.innerHTML = intro(e, fileMeta(e)) + '<div class="doc" id="doc"><p class="small">' + esc(T.loading) + '</p></div>';
+    var base = e.path.slice(0, e.path.lastIndexOf('/') + 1);
+    var ctx = {
+      url: function (u) {
+        if (/^[a-z][a-z0-9+.-]*:/i.test(u) || u.charAt(0) === '#') return u;
+        var p = resolve(base, u);
+        if (M.entries[p]) return link(p);
+        return GH + (/\.[a-z0-9]+$/i.test(p) ? '/blob/main/' : '/tree/main/') + p;
+      },
+      code: function (c) {
+        var p = resolve(base, c);
+        if (M.entries[p] && M.entries[p].kind !== 'doc') return '<a href="' + esc(link(p)) + '"><code>' + esc(c) + '</code></a>';
+        return '<code>' + esc(c) + '</code>';
+      }
+    };
+    load(e).then(function (text) { $('doc').innerHTML = markdown(text, ctx); }).catch(function () { failed('doc', e); });
+  }
+
+  function markdown(src, ctx) {
+    var L = src.replace(/\r\n?/g, '\n').split('\n'), out = [], i = 0;
+    function inline(t, inLink) {
+      var toks = [];
+      function keep(html) { toks.push(html); return '\u0000' + (toks.length - 1) + '\u0000'; }
+      var s = t;
+      if (!inLink) {
+        s = s.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, function (m, txt, url) {
+          return keep('<a href="' + esc(ctx.url(url)) + '">' + inline(txt, true) + '</a>');
+        });
+      }
+      s = s.replace(/`([^`]+)`/g, function (m, c) { return keep(inLink ? '<code>' + esc(c) + '</code>' : ctx.code(c)); });
+      s = esc(s)
+        .replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>')
+        .replace(/(^|[^*\w])\*([^*\s][^*]*?)\*(?=[^*\w]|$)/g, '$1<i>$2</i>');
+      return s.replace(/\u0000(\d+)\u0000/g, function (m, k) { return toks[+k]; });
+    }
+    function cells(row) {
+      var s = row.trim();
+      if (s.charAt(0) === '|') s = s.slice(1);
+      if (s.charAt(s.length - 1) === '|') s = s.slice(0, -1);
+      return s.split('|').map(function (c) { return c.trim(); });
+    }
+    function starts(line) {
+      return /^```/.test(line) || /^#{1,6}\s/.test(line) || /^\s*\|/.test(line) || /^\s*[-*]\s+/.test(line) || /^\s*$/.test(line);
+    }
+    while (i < L.length) {
+      var line = L[i];
+      if (/^```/.test(line)) {
+        var buf = [];
+        for (i++; i < L.length && !/^```/.test(L[i]); i++) buf.push(L[i]);
+        i++;
+        out.push('<pre><code>' + esc(buf.join('\n')) + '</code></pre>');
+        continue;
+      }
+      var hm = /^(#{1,6})\s+(.*)$/.exec(line);
+      if (hm) {
+        var lv = Math.min(6, hm[1].length + 1);
+        out.push('<h' + lv + '>' + inline(hm[2]) + '</h' + lv + '>');
+        i++;
+        continue;
+      }
+      if (/^\s*\|/.test(line) && i + 1 < L.length && /^\s*\|?\s*:?-{3,}/.test(L[i + 1])) {
+        var hd = cells(line), body = [];
+        for (i += 2; i < L.length && /^\s*\|/.test(L[i]); i++) body.push(cells(L[i]));
+        out.push('<div class="tablewrap"><table><thead><tr>' + hd.map(function (c) { return '<th>' + inline(c) + '</th>'; }).join('') +
+          '</tr></thead><tbody>' + body.map(function (r) {
+            return '<tr>' + r.map(function (c) { return '<td>' + inline(c) + '</td>'; }).join('') + '</tr>';
+          }).join('') + '</tbody></table></div>');
+        continue;
+      }
+      if (/^\s*[-*]\s+/.test(line)) {
+        var items = [];
+        for (; i < L.length && /^\s*[-*]\s+/.test(L[i]); i++) items.push(L[i].replace(/^\s*[-*]\s+/, ''));
+        out.push('<ul>' + items.map(function (x) { return '<li>' + inline(x) + '</li>'; }).join('') + '</ul>');
+        continue;
+      }
+      if (/^\s*$/.test(line)) { i++; continue; }
+      var para = [line];
+      for (i++; i < L.length && !starts(L[i]); i++) para.push(L[i]);
+      out.push('<p>' + inline(para.join(' ')) + '</p>');
+    }
+    return out.join('\n');
+  }
+
+  function showIndex(missing) {
+    document.title = T.indexTitle + ' | ' + T.site;
+    $('title').textContent = T.indexTitle;
+    $('sub').textContent = T.indexSub;
+    $('nav').innerHTML = '<a href="' + ROOT + 'index.html">' + esc(T.home) + '</a>';
+    var h = '';
+    if (missing) h += '<div class="box notice"><p>' + esc(T.notFound) + ' <code>' + esc(missing) + '</code></p></div>';
+    h += '<p>' + esc(T.indexIntro) + '</p>';
+    M.groups.forEach(function (g) {
+      h += '<h2>' + esc(g.label) + '</h2><ul class="index">' + g.items.map(function (p) {
+        return '<li><a href="' + esc(link(p)) + '">' + esc(M.entries[p].title) + '</a> <code>' + esc(p + (M.entries[p].kind === 'folder' ? '/' : '')) + '</code></li>';
+      }).join('') + '</ul>';
+    });
+    main.innerHTML = h;
+  }
+})();
+
+</script>
+</body></html>

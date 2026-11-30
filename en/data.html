@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The data sets of the course | AI with Python for Cardiologists</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>:root{
+  --ink:#231A1A; --paper:#FBF7F6; --panel:#FFFFFF; --steel:#5E5454; --line:#E7D9D7; --grid:#F3E8E6;
+  --accent:#9B1B1B; --accent2:#C0392B; --ok:#2E7D4F; --bad:#B0302A; --band:rgba(155,27,27,.07);
+  --blue:#1F5F8B; --orange:#C76A12; --orangebg:#FFF4E8; --bluebg:#EEF4FA; --casebg:#FCEFEF; --teal:#0E7A78; --tealbg:#EAF5F4;
+  --sans:'Atkinson Hyperlegible',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --head:'Barlow Semi Condensed','Arial Narrow','Segoe UI',sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root{
+  --ink:#EEE6E6; --paper:#141012; --panel:#1D1719; --steel:#B5A9A9; --line:#3A2E30; --grid:#2A2124;
+  --accent:#E5797B; --accent2:#F09A8E; --ok:#6CC08F; --bad:#EF8A80; --band:rgba(229,121,123,.12);
+  --blue:#7DB4DD; --orange:#F0A35A; --orangebg:#2B2016; --bluebg:#16222E; --casebg:#2A1A1C; --teal:#5FC4BE; --tealbg:#122322;
+}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.62 var(--sans)}
+a{color:var(--blue);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:22px 20px 70px}
+header.top{border-bottom:3px solid var(--accent);padding-bottom:14px;margin-bottom:20px;position:relative}
+header.top .course{margin:0;color:var(--steel);font-size:.92rem;padding-right:5.5rem}
+header.top h1{font-family:var(--head);font-weight:600;font-size:clamp(1.7rem,4.2vw,2.5rem);line-height:1.1;margin:.3rem 0 .3rem}
+header.top .sub{margin:0 0 .4rem;font-size:1.02rem;color:var(--steel)}
+header.top .who{margin:0;font-size:.9rem;color:var(--steel)}
+header.top nav{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px 14px}
+header.top nav a{font-size:.95rem}
+header.top .lang{position:absolute;right:0;top:0;font-size:.85rem}
+h2{font-family:var(--head);font-weight:600;font-size:1.6rem;line-height:1.15;margin:2rem 0 .55rem}
+h3{font-family:var(--head);font-weight:600;font-size:1.25rem;margin:1.3rem 0 .4rem}
+h4,h5,h6{font-family:var(--head);font-weight:600;font-size:1.08rem;margin:1.1rem 0 .3rem}
+p,li{max-width:74ch;overflow-wrap:break-word}
+.small{font-size:.86rem;color:var(--steel)}
+code,pre{font-family:var(--mono);font-size:.86em}
+code{background:var(--band);padding:.06em .3em;border-radius:3px;overflow-wrap:anywhere}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.93rem;background:var(--panel)}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:var(--band)}
+.tablewrap{overflow-x:auto}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.box{border-radius:8px;padding:12px 16px;margin:1.1rem 0;border:1px solid var(--line)}
+.box p{margin:.35rem 0}
+.databox{background:var(--tealbg);border:1px solid var(--teal);border-left:6px solid var(--teal)}
+.notice{background:var(--orangebg);border:1px solid var(--orange);border-left:6px solid var(--orange)}
+.box .meta{margin:.55rem 0 .1rem;font-size:.9rem;color:var(--steel);max-width:none}
+.box .meta a{white-space:nowrap}
+.box .meta .sep{color:var(--teal)}
+.after{margin:.5rem 0 0}
+.btn{display:inline-block;border:1px solid currentColor;border-radius:999px;padding:4px 14px;font-size:.92rem;text-decoration:none;color:var(--teal);background:transparent;font-family:var(--sans)}
+.toolbar{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 18px;margin:1.3rem 0 .5rem}
+.toolbar.bottom{margin:.6rem 0 0}
+.toolbar label{display:flex;flex-direction:column;gap:3px;font-size:.85rem;color:var(--steel)}
+.toolbar input,.toolbar select{font:inherit;font-size:.95rem;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:6px 10px}
+.toolbar input{width:min(82vw,300px)}
+.pager{display:flex;align-items:center;gap:6px}
+.pager .pg{min-width:4.5em;text-align:center;font-size:.92rem;color:var(--steel)}
+.pager button{font:inherit;font-size:1rem;line-height:1;min-width:2.4rem;padding:7px 8px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink);cursor:pointer}
+.pager button:disabled{opacity:.35;cursor:default}
+.status{font-size:.9rem;color:var(--steel);margin:.2rem 0 .4rem}
+.grid{max-height:70vh;overflow:auto;border:1px solid var(--line);border-radius:8px;background:var(--panel);-webkit-overflow-scrolling:touch}
+.grid table{border-collapse:separate;border-spacing:0;width:max-content;min-width:100%;margin:0;font-size:.85rem}
+.grid th,.grid td{border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:3px 10px;white-space:nowrap;vertical-align:middle}
+.grid td{font-family:var(--mono);font-size:.8rem}
+.grid thead th{position:sticky;top:0;z-index:2;background-color:var(--panel);background-image:linear-gradient(var(--band),var(--band));padding:0}
+.grid thead th button{all:unset;box-sizing:border-box;display:block;width:100%;cursor:pointer;padding:6px 10px;font-family:var(--mono);font-size:.8rem;font-weight:600;color:var(--ink)}
+.grid thead th button:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
+.grid thead th .ar{color:var(--accent);margin-left:.35em}
+.grid .rn{position:sticky;left:0;z-index:1;background-color:var(--panel);background-image:linear-gradient(var(--band),var(--band));color:var(--steel);text-align:right;font-family:var(--mono);font-size:.78rem}
+.grid thead th.rn{z-index:3;padding:6px 10px}
+.grid td.num,.grid th.num button{text-align:right}
+.grid td.na{background:var(--grid)}
+.grid tbody tr:hover td{background-color:var(--bluebg)}
+pre.file{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px;overflow:auto;max-height:75vh;font-size:.85rem;line-height:1.5}
+table.files td.acts{white-space:nowrap}
+table.files td.acts a+a{margin-left:.9em}
+table.files td.nw{white-space:nowrap}
+.doc pre{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 12px;overflow-x:auto;font-size:.84rem}
+.doc table{font-size:.9rem}
+ul.index{padding-left:1.2rem}
+ul.index li{margin:.35rem 0}
+ul.index li code{margin-left:.3em;font-size:.78em}
+footer{margin-top:3rem;border-top:2px solid var(--line);padding-top:1rem;font-size:.86rem;color:var(--steel);text-align:center}
+footer p{max-width:none;margin:.2rem 0}
+.trbanner{position:sticky;top:0;z-index:20;background:#9B1B1B;color:#fff;text-align:center;padding:9px 14px;font-size:1rem;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.trbanner a{color:#fff;font-weight:700;margin-left:.4rem;white-space:nowrap}
+@media (max-width:480px){body{font-size:16px} .wrap{padding:16px 14px 60px} th,td{padding:5px 6px} .box{padding:10px 12px} .grid{max-height:64vh} .toolbar{gap:10px 12px}}</style></head>
+<body><div class="trbanner"><span>Bu eğitim Türkçe yürütülmektedir.</span> <a data-other href="../tr/veri.html">Bu sayfanın Türkçesine geçiniz →</a></div><div class="wrap">
+<header class="top">
+<a class="lang" data-other href="../tr/veri.html">Türkçe</a>
+<p class="course">Artificial Intelligence with Python · A Hands-on Training Program for Cardiologists · Turkish Society of Cardiology</p>
+<h1 id="title">The data sets of the course</h1>
+<p class="sub" id="sub">The data files in the repository of the course</p>
+<p class="who">Prof. Dr. Utku Kose</p>
+<nav id="nav"><a href="../index.html">Home page of the course</a></nav>
+</header>
+<main id="main"><noscript><p>Viewing the file needs JavaScript in the browser.</p></noscript></main>
+<footer><p><b>Prof. Dr. Utku Kose</b></p>
+<p>Full Professor, Department of Computer Engineering, Süleyman Demirel University, Isparta, Türkiye<br>
+Founding Director, AI Application and Research Center (YAZEM), Süleyman Demirel University<br>
+Head of the Computer Science Division, Department of Computer Engineering, Süleyman Demirel University<br>
+Additional affiliations: University of North Dakota (USA), Universidad Panamericana (Mexico City, Mexico), Vel Tech University (Chennai, India)<br>
+IEEE Senior Member, ACM Professional Member</p>
+<p><a href="https://orcid.org/0000-0002-9652-6415">ORCID 0000-0002-9652-6415</a> | <a href="https://www.utkukose.com">utkukose.com</a> | <a href="https://github.com/utkukose">github.com/utkukose</a></p>
+<p><a href="mailto:utkukose@sdu.edu.tr">utkukose@sdu.edu.tr</a> | <a href="mailto:utku.kose@und.edu">utku.kose@und.edu</a> | <a href="mailto:ukose@up.edu.mx">ukose@up.edu.mx</a> | <a href="mailto:utkukose@gmail.com">utkukose@gmail.com</a></p><p>Artificial Intelligence with Python: A Hands-on Training Program for Cardiologists, Turkish Society of Cardiology. First version: November 2026. Content CC BY 4.0, code MIT.</p></footer>
+</div>
+<script>
+(function () {
+  'use strict';
+  var M = {"self":"data.html","alias":{"data/virtual-clinic":"data/virtual-clinic/README.md"},"entries":{"data/virtual-clinic/registry.csv":{"kind":"table","title":"The patient registry of the virtual clinic","desc":"The file holds the 500 synthetic patients of the virtual cardiology clinic. Each row is one patient, and the 33 columns hold the demographics, the risk factors, the blood pressure, the laboratory values, the ejection fraction, the diagnosis and the ECG measurements of the patient. No value in the file belongs to a real person.","license":"CC BY 4.0","box":"week-01/lecture.html#data-registry","search":"e.g. VC-0317 or HFrEF","readme":"data/virtual-clinic/README.md","bytes":77505,"rows":500,"cols":33},"data/uci-heart-disease/processed.cleveland.data":{"kind":"table","title":"The Cleveland data of the UCI Heart Disease collection","desc":"The file holds the data of 303 real patients referred for coronary angiography. Each row is one patient, without any identifier. The file is an unchanged copy of the original file of the UCI repository.","license":"CC BY 4.0","box":"week-01/lecture.html#data-cleveland","note":"The original file has no header row. The column names in the table are the names that the Python notebook gives when it reads the file. Missing values are written as a question mark (?) in the file.","search":"e.g. 63.0 or ?","source":{"url":"https://doi.org/10.24432/C52P4X","label":"Page of the data set in the UCI repository"},"header":false,"na":"?","columns":["age","sex","cp","trestbps","chol","fbs","restecg","thalach","exang","oldpeak","slope","ca","thal","num"],"bytes":18461,"rows":303,"cols":14},"data/virtual-clinic/ecg":{"kind":"folder","title":"The ECG files of the virtual clinic","desc":"The folder holds one file for each of 24 patients of the virtual clinic. Each file holds a 10-second 12-lead ECG: 5,000 rows (samples) and 12 columns (leads). The files are synthetic ECGs generated for the course from the values of the registry.","license":"CC BY 4.0","box":"week-01/lecture.html#data-ecg","navlabel":"All ECG files of the folder","readme":"data/virtual-clinic/README.md","files":["data/virtual-clinic/ecg/VC-0301.csv","data/virtual-clinic/ecg/VC-0302.csv","data/virtual-clinic/ecg/VC-0303.csv","data/virtual-clinic/ecg/VC-0304.csv","data/virtual-clinic/ecg/VC-0305.csv","data/virtual-clinic/ecg/VC-0306.csv","data/virtual-clinic/ecg/VC-0307.csv","data/virtual-clinic/ecg/VC-0308.csv","data/virtual-clinic/ecg/VC-0309.csv","data/virtual-clinic/ecg/VC-0310.csv","data/virtual-clinic/ecg/VC-0311.csv","data/virtual-clinic/ecg/VC-0312.csv","data/virtual-clinic/ecg/VC-0313.csv","data/virtual-clinic/ecg/VC-0314.csv","data/virtual-clinic/ecg/VC-0315.csv","data/virtual-clinic/ecg/VC-0316.csv","data/virtual-clinic/ecg/VC-0317.csv","data/virtual-clinic/ecg/VC-0318.csv","data/virtual-clinic/ecg/VC-0319.csv","data/virtual-clinic/ecg/VC-0320.csv","data/virtual-clinic/ecg/VC-0321.csv","data/virtual-clinic/ecg/VC-0322.csv","data/virtual-clinic/ecg/VC-0323.csv","data/virtual-clinic/ecg/VC-0324.csv"]},"data/virtual-clinic/ecg/VC-0301.csv":{"kind":"table","title":"The ECG of patient VC-0301","desc":"The file holds the 10-second 12-lead ECG of one of the synthetic patients of the virtual clinic. Each row is a sample and each column a lead. The values are in millivolts (mV) with three decimals, and the sampling frequency is 500 samples per second.","license":"CC BY 4.0","box":"week-01/lecture.html#data-ecg","search":"e.g. 0.289","content":"12-lead ECG, 10 seconds, 500 Hz","readme":"data/virtual-clinic/README.md","folder":"data/virtual-clinic/ecg","bytes":384015,"rows":5000,"cols":12},"data/virtual-clinic/ecg/VC-0302.csv":{"kind":"table","title":"The ECG of patient VC-0302","desc":"The file holds the 10-second 12-lead ECG of one of the synthetic patients of the virtual clinic. Each row is a sample and each column a lead. The values are in millivolts (mV) with three decimals, and the sampling frequency is 500 samples per second.","license":"CC BY 4.0","box":"week-01/lecture.html#data-ecg","search":"e.g. 0.289","content":"12-lead ECG, 10 seconds, 500 Hz","readme":"data/virtual-clinic/README.md","folder":"data/virtual-clinic/ecg","bytes":382694,"rows":5000,"cols":12},"data/virtual-clinic/ecg/VC-0303.csv":{"kind":"table","title":"The ECG of patient VC-0303","desc":"The file holds the 10-second 12-lead ECG of one of the synthetic patients of the virtual clinic. Each row is a sample and each column a lead. The values are in millivolts (mV) with three decimals, and the sampling frequency is 500 samples per second.","license":"CC BY 4.0","box":"week-01/lecture.html#data-ecg","search":"e.g. 0.289","content":"12-lead ECG, 10 seconds, 500 Hz","readme":"data/virtual-clinic/README.md","folder":"data/virtual-clinic/ecg","bytes":381262,"rows":5000,"cols":12},"data/virtual-clinic/ecg/VC-0304.csv":{"kind":"table","title":"The ECG of patient VC-0304","desc":"The file holds the 10-second 12-lead ECG of one of the synthetic patients of the virtual clinic. Each row is a sample and each column a lead. The values are in millivolts (mV) with three decimals, and the sampling frequency is 500 samples per second.","license":"CC BY 4.0","box":"week-01/lecture.html#data-ecg","search":"e.g. 0.289","content":"12-lead ECG, 10 seconds, 500 Hz","readme":"data/virtual-clinic/README.md","folder":"data/virtual-clinic/ecg","bytes":384632,"rows":5000,"cols":12},"data/virtual-clinic/ecg/VC-0305.csv":{"kind":"table","title":"The ECG of patient VC-0305","desc":"The file holds the 10-second 12-lead ECG of one of the synthetic patients of the virtual clinic. Each row is a sample and each column a lead. The values are in millivolts (mV) with three decimals, and the sampling frequency is 500 samples per second.","license":"CC BY 4.0","box":"week-01/lecture.html#data-ecg","search":"e.g. 0.289","content":"12-lead ECG, 10 seconds, 500 Hz","readme":"data/virtual-clinic/README.md","folder":"data/virtual-clinic/ecg","bytes":382338,"rows":5000,"cols":12},"data/virtual-clinic/ecg/VC-0306.csv":{"kind":"table","title":"The ECG of patient VC-0306","desc":"The file holds the 10-second 12-lead ECG of one of the synthetic patients of the virtual clinic. Each row is a sample and each column a lead. The values are in millivolts (mV) with three decimals, and the sampling frequency is 500 samples per second.","license":"CC BY 4.0","box":"week-01/lecture.html#data-ecg","search":"e.g. 0.289","content":"12-lead ECG, 10 seconds, 500 Hz","readme":"data/virtual-clinic/README.md","folder":"data/virtual-clinic/ecg","bytes":381667,"rows":5000,"cols":12},"data/virtual-clinic/ecg/VC-0307.csv":{"kind":"table","title":"The ECG of patient VC-0307","desc":"The file holds the 10-second 12-lead ECG of one of the synthetic patients of the virtual clinic. Each row is a sample and each column a lead. The values are in millivolts (mV) with three decimals, and the sampling frequency is 500 samples per second.","license":"CC BY 4.0","box":"week-01/lecture.html#data-ecg","search":"e.g. 0.289","content":"12-lead ECG, 10 seconds, 500 Hz","readme":"data/virtual-clinic/README.md","folder":"data/virtual-clinic/ecg","bytes":381993,"rows":5000,"cols":12},"data/virtual-clinic/ecg/VC-0308.csv":{"kind":"table","title":"The ECG of patient VC-0308","desc":"The file holds the 10-second 12-lead ECG of one of the synthetic patients of the virtual clinic. Each row is a sample and each column a lead. The values are in millivolts (mV) with three decimals, and the sampling frequency is 500 samples per second.","license":"CC BY 4.0","box":"week-01/lecture.html#data-ecg","search":"e.g. 0.289","content":"12-lead ECG, 10 seconds, 500 Hz","readme":"data/virtual-clinic/README.md","folder":"data/virtual-clinic/ecg","bytes":385433,"rows":5000,"cols":12},"data/virtual-clinic/ecg/VC-0309.csv":{"kind":"table","title":"The ECG of patient VC-0309","desc":"The file holds the 10-second 12-lead ECG of one of the synthetic patients of the virtual clinic. Each row is a sample and each column a lead. The values are in millivolts (mV) with three decimals, and the sampling frequency is 500 samples per second.","license":"CC BY 4.0","box":"week-01/lecture.html#data-ecg","search":"e.g. 0.289","content":"12-lead ECG, 10 seconds, 500 Hz","readme":"data/virtual-clinic/README.md","folder":"data/virtual-clinic/ecg","bytes":381930,"rows":5000,"cols":12},"data/virtual-clinic/ecg/VC-0310.csv":{"kind":"table","title":"The ECG of patient VC-0310","desc":"The file holds the 10-second 12-lead ECG of one of the synthetic patients of the virtual clinic. Each row is a sample and each column a lead. The values are in millivolts (mV) with three decimals, and the sampling frequency is 500 samples per second.","license":"CC BY 4.0","box":"week-01/lecture.html#data-ecg","search":"e.g. 0.289","content":"12-lead ECG, 10 seconds, 500 Hz","readme":"data/virtual-clinic/README.md","folder":"data/virtual-clinic/ecg","bytes":382752,"rows":5000,"cols":12},"data/virtual-clinic/ecg/VC-0311.csv":{"kind":"table","title":"The ECG of patient VC-0311","desc":"The file holds the 10-second 12-lead ECG of one of the synthetic patients of the virtual clinic. Each row is a sample and each column a lead. The values are in millivolts (mV) with three decimals, and the sampling frequency is 500 samples per second.","license":"CC BY 4.0","box":"week-01/lecture.html#data-ecg","search":"e.g. 0.289","content":"12-lead ECG, 10 seconds, 500 Hz","readme":"data/virtual-clinic/README.md","folder":"data/virtual-clinic/ecg","bytes":382720,"rows":5000,"cols":12},"data/virtual-clinic/ecg/VC-0312.csv":{"kind":"table","title":"The ECG of patient VC-0312","desc":"The file holds the 10-second 12-lead ECG of one of the synthetic patients of the virtual clinic. Each row is a sample and each column a lead. The values are in millivolts (mV) with three decimals, and the sampling frequency is 500 samples per second.","license":"CC BY 4.0","box":"week-01/lecture.html#data-ecg","search":"e.g. 0.289","content":"12-lead ECG, 10 seconds, 500 Hz","readme":"data/virtual-clinic/README.md","folder":"data/virtual-clinic/ecg","bytes":381905,"rows":5000,"cols":12},"data/virtual-clinic/ecg/VC-0313.csv":{"kind":"table","title":"The ECG of patient VC-0313","desc":"The file holds the 10-second 12-lead ECG of one of the synthetic patients of the virtual clinic. Each row is a sample and each column a lead. The values are in millivolts (mV) with three decimals, and the sampling frequency is 500 samples per second.","license":"CC BY 4.0","box":"week-01/lecture.html#data-ecg","search":"e.g. 0.289","content":"12-lead ECG, 10 seconds, 500 Hz","readme":"data/virtual-clinic/README.md","folder":"data/virtual-clinic/ecg","bytes":382547,"rows":5000,"cols":12},"data/virtual-clinic/ecg/VC-0314.csv":{"kind":"table","title":"The ECG of patient VC-0314","desc":"The file holds the 10-second 12-lead ECG of one of the synthetic patients of the virtual clinic. Each row is a sample and each column a lead. The values are in millivolts (mV) with three decimals, and the sampling frequency is 500 samples per second.","license":"CC BY 4.0","box":"week-01/lecture.html#data-ecg","search":"e.g. 0.289","content":"12-lead ECG, 10 seconds, 500 Hz","readme":"data/virtual-clinic/README.md","folder":"data/virtual-clinic/ecg","bytes":381478,"rows":5000,"cols":12},"data/virtual-clinic/ecg/VC-0315.csv":{"kind":"table","title":"The ECG of patient VC-0315","desc":"The file holds the 10-second 12-lead ECG of one of the synthetic patients of the virtual clinic. Each row is a sample and each column a lead. The values are in millivolts (mV) with three decimals, and the sampling frequency is 500 samples per second.","license":"CC BY 4.0","box":"week-01/lecture.html#data-ecg","search":"e.g. 0.289","content":"12-lead ECG, 10 seconds, 500 Hz","readme":"data/virtual-clinic/README.md","folder":"data/virtual-clinic/ecg","bytes":383689,"rows":5000,"cols":12},"data/virtual-clinic/ecg/VC-0316.csv":{"kind":"table","title":"The ECG of patient VC-0316","desc":"The file holds the 10-second 12-lead ECG of one of the synthetic patients of the virtual clinic. Each row is a sample and each column a lead. The values are in millivolts (mV) with three decimals, and the sampling frequency is 500 samples per second.","license":"CC BY 4.0","box":"week-01/lecture.html#data-ecg","search":"e.g. 0.289","content":"12-lead ECG, 10 seconds, 500 Hz","readme":"data/virtual-clinic/README.md","folder":"data/virtual-clinic/ecg","bytes":384368,"rows":5000,"cols":12},"data/virtual-clinic/ecg/VC-0317.csv":{"kind":"table","title":"The ECG of patient VC-0317","desc":"The file holds the 10-second 12-lead ECG of one of the synthetic patients of the virtual clinic. Each row is a sample and each column a lead. The values are in millivolts (mV) with three decimals, and the sampling frequency is 500 samples per second.","license":"CC BY 4.0","box":"week-01/lecture.html#data-ecg","search":"e.g. 0.289","content":"12-lead ECG, 10 seconds, 500 Hz","readme":"data/virtual-clinic/README.md","folder":"data/virtual-clinic/ecg","bytes":381985,"rows":5000,"cols":12},"data/virtual-clinic/ecg/VC-0318.csv":{"kind":"table","title":"The ECG of patient VC-0318","desc":"The file holds the 10-second 12-lead ECG of one of the synthetic patients of the virtual clinic. Each row is a sample and each column a lead. The values are in millivolts (mV) with three decimals, and the sampling frequency is 500 samples per second.","license":"CC BY 4.0","box":"week-01/lecture.html#data-ecg","search":"e.g. 0.289","content":"12-lead ECG, 10 seconds, 500 Hz","readme":"data/virtual-clinic/README.md","folder":"data/virtual-clinic/ecg","bytes":381571,"rows":5000,"cols":12},"data/virtual-clinic/ecg/VC-0319.csv":{"kind":"table","title":"The ECG of patient VC-0319","desc":"The file holds the 10-second 12-lead ECG of one of the synthetic patients of the virtual clinic. Each row is a sample and each column a lead. The values are in millivolts (mV) with three decimals, and the sampling frequency is 500 samples per second.","license":"CC BY 4.0","box":"week-01/lecture.html#data-ecg","search":"e.g. 0.289","content":"12-lead ECG, 10 seconds, 500 Hz","readme":"data/virtual-clinic/README.md","folder":"data/virtual-clinic/ecg","bytes":381712,"rows":5000,"cols":12},"data/virtual-clinic/ecg/VC-0320.csv":{"kind":"table","title":"The ECG of patient VC-0320","desc":"The file holds the 10-second 12-lead ECG of one of the synthetic patients of the virtual clinic. Each row is a sample and each column a lead. The values are in millivolts (mV) with three decimals, and the sampling frequency is 500 samples per second.","license":"CC BY 4.0","box":"week-01/lecture.html#data-ecg","search":"e.g. 0.289","content":"12-lead ECG, 10 seconds, 500 Hz","readme":"data/virtual-clinic/README.md","folder":"data/virtual-clinic/ecg","bytes":384248,"rows":5000,"cols":12},"data/virtual-clinic/ecg/VC-0321.csv":{"kind":"table","title":"The ECG of patient VC-0321","desc":"The file holds the 10-second 12-lead ECG of one of the synthetic patients of the virtual clinic. Each row is a sample and each column a lead. The values are in millivolts (mV) with three decimals, and the sampling frequency is 500 samples per second.","license":"CC BY 4.0","box":"week-01/lecture.html#data-ecg","search":"e.g. 0.289","content":"12-lead ECG, 10 seconds, 500 Hz","readme":"data/virtual-clinic/README.md","folder":"data/virtual-clinic/ecg","bytes":381908,"rows":5000,"cols":12},"data/virtual-clinic/ecg/VC-0322.csv":{"kind":"table","title":"The ECG of patient VC-0322","desc":"The file holds the 10-second 12-lead ECG of one of the synthetic patients of the virtual clinic. Each row is a sample and each column a lead. The values are in millivolts (mV) with three decimals, and the sampling frequency is 500 samples per second.","license":"CC BY 4.0","box":"week-01/lecture.html#data-ecg","search":"e.g. 0.289","content":"12-lead ECG, 10 seconds, 500 Hz","readme":"data/virtual-clinic/README.md","folder":"data/virtual-clinic/ecg","bytes":383476,"rows":5000,"cols":12},"data/virtual-clinic/ecg/VC-0323.csv":{"kind":"table","title":"The ECG of patient VC-0323","desc":"The file holds the 10-second 12-lead ECG of one of the synthetic patients of the virtual clinic. Each row is a sample and each column a lead. The values are in millivolts (mV) with three decimals, and the sampling frequency is 500 samples per second.","license":"CC BY 4.0","box":"week-01/lecture.html#data-ecg","search":"e.g. 0.289","content":"12-lead ECG, 10 seconds, 500 Hz","readme":"data/virtual-clinic/README.md","folder":"data/virtual-clinic/ecg","bytes":383207,"rows":5000,"cols":12},"data/virtual-clinic/ecg/VC-0324.csv":{"kind":"table","title":"The ECG of patient VC-0324","desc":"The file holds the 10-second 12-lead ECG of one of the synthetic patients of the virtual clinic. Each row is a sample and each column a lead. The values are in millivolts (mV) with three decimals, and the sampling frequency is 500 samples per second.","license":"CC BY 4.0","box":"week-01/lecture.html#data-ecg","search":"e.g. 0.289","content":"12-lead ECG, 10 seconds, 500 Hz","readme":"data/virtual-clinic/README.md","folder":"data/virtual-clinic/ecg","bytes":386918,"rows":5000,"cols":12},"data/physionet/mitdb":{"kind":"folder","title":"Record 100 of the MIT-BIH Arrhythmia Database","desc":"The record is the recording of a real patient, a 69-year-old man, and consists of three files: The header file 100.hea describes the signals, the signal file 100.dat stores the samples, and the annotation file 100.atr holds the label that the cardiologists gave every beat. The files are unchanged copies of the files on PhysioNet.","license":"Open Data Commons Attribution License (ODC-By) 1.0","box":"week-01/lecture.html#data-mitdb100","navlabel":"All files of the record","source":{"url":"https://doi.org/10.13026/C2F305","label":"Page of the database on PhysioNet"},"files":["data/physionet/mitdb/100.hea","data/physionet/mitdb/100.dat","data/physionet/mitdb/100.atr"]},"data/physionet/mitdb/100.hea":{"kind":"text","title":"The header file of MIT-BIH record 100","desc":"The first line of the header file gives the name of the record, the number of signals, the sampling frequency and the number of samples. The next lines give the file, the format, the gain and the name of each signal, and the lines that start with # are comments.","license":"Open Data Commons Attribution License (ODC-By) 1.0","box":"week-01/lecture.html#data-mitdb100","content":"Header file: the description of the record and its two signals","source":{"url":"https://doi.org/10.13026/C2F305","label":"Page of the database on PhysioNet"},"folder":"data/physionet/mitdb","bytes":138},"data/physionet/mitdb/100.dat":{"kind":"binary","title":"The signal file of MIT-BIH record 100","desc":"The signal file stores the 650,000 samples of each of the channels MLII and V5 at 360 Hz, in format 212.","license":"Open Data Commons Attribution License (ODC-By) 1.0","box":"week-01/lecture.html#data-mitdb100","content":"Signal file: the samples of the channels MLII and V5 at 360 Hz, in format 212","source":{"url":"https://doi.org/10.13026/C2F305","label":"Page of the database on PhysioNet"},"folder":"data/physionet/mitdb","bytes":1950000},"data/physionet/mitdb/100.atr":{"kind":"binary","title":"The annotation file of MIT-BIH record 100","desc":"The annotation file holds 2,274 labels, one for each of the 2,273 beats and one mark of a change of rhythm.","license":"Open Data Commons Attribution License (ODC-By) 1.0","box":"week-01/lecture.html#data-mitdb100","content":"Annotation file: the label of every beat and a mark of the change of rhythm","source":{"url":"https://doi.org/10.13026/C2F305","label":"Page of the database on PhysioNet"},"folder":"data/physionet/mitdb","bytes":4558},"data/physionet/ptbdb/patient001":{"kind":"folder","title":"Record s0010_re of the PTB Diagnostic ECG Database","desc":"Record s0010_re of patient 1 lasts 38.4 seconds at 1,000 Hz and holds the 12 standard leads and the three Frank leads. The record consists of three files: The header file s0010_re.hea describes the record, the file s0010_re.dat stores the 12 standard leads, and the file s0010_re.xyz stores the Frank leads. The files are unchanged copies of the files on PhysioNet.","license":"Open Data Commons Attribution License (ODC-By) 1.0","box":"week-01/lecture.html#data-ptb","navlabel":"All files of the record","source":{"url":"https://doi.org/10.13026/C28C71","label":"Page of the database on PhysioNet"},"files":["data/physionet/ptbdb/patient001/s0010_re.hea","data/physionet/ptbdb/patient001/s0010_re.dat","data/physionet/ptbdb/patient001/s0010_re.xyz"]},"data/physionet/ptbdb/patient001/s0010_re.hea":{"kind":"text","title":"The header file of record s0010_re","desc":"The first line of the header file gives the name of the record, the number of signals, the sampling frequency and the number of samples. The next 15 lines give the file, the format, the gain and the name of each signal, and the lines that start with # give the clinical summary of the patient.","license":"Open Data Commons Attribution License (ODC-By) 1.0","box":"week-01/lecture.html#data-ptb","content":"Header file: the description of the 15 signals and the clinical summary of the patient","source":{"url":"https://doi.org/10.13026/C28C71","label":"Page of the database on PhysioNet"},"folder":"data/physionet/ptbdb/patient001","bytes":2687},"data/physionet/ptbdb/patient001/s0010_re.dat":{"kind":"binary","title":"The standard leads of record s0010_re","desc":"The file stores the 38,400 samples of each of the 12 standard leads at 1,000 Hz, in format 16.","license":"Open Data Commons Attribution License (ODC-By) 1.0","box":"week-01/lecture.html#data-ptb","content":"The samples of the 12 standard leads at 1,000 Hz, in format 16","source":{"url":"https://doi.org/10.13026/C28C71","label":"Page of the database on PhysioNet"},"folder":"data/physionet/ptbdb/patient001","bytes":921600},"data/physionet/ptbdb/patient001/s0010_re.xyz":{"kind":"binary","title":"The Frank leads of record s0010_re","desc":"The file stores the 38,400 samples of each of the Frank leads vx, vy and vz at 1,000 Hz, in format 16.","license":"Open Data Commons Attribution License (ODC-By) 1.0","box":"week-01/lecture.html#data-ptb","content":"The samples of the Frank leads vx, vy and vz at 1,000 Hz, in format 16","source":{"url":"https://doi.org/10.13026/C28C71","label":"Page of the database on PhysioNet"},"folder":"data/physionet/ptbdb/patient001","bytes":230400},"data/examples/example_caliper_measurements.csv":{"kind":"table","title":"Example caliper measurements","desc":"The file holds example caliper measurements of RR, PR, QRS and QT on five patients of the virtual clinic, in the format that Part C of the interactive lab of Week 1 exports. Stop 4 of the Python notebook uses them when no measurements of your own are given.","license":"CC BY 4.0","bytes":332,"rows":20,"cols":3},"data/virtual-clinic/README.md":{"kind":"doc","title":"The data dictionary of the virtual clinic (README)","desc":"This file describes every file and column of the virtual clinic with its unit and gives the rules with which the values were generated.","license":"CC BY 4.0","box":"week-01/lecture.html#data-registry","bytes":7975},"data/virtual-clinic/registry_2000.csv":{"kind":"table","title":"The registry of 2,000 patients","desc":"The file holds the 2,000 synthetic patients of the virtual clinic. Each row is one patient. The first 500 rows are the patients of the registry of Week 1, and six echocardiographic columns follow the 33 columns of the registry. No value in the file belongs to a real person.","license":"CC BY 4.0","box":"week-02/lecture.html#data-registry2000","search":"e.g. VC-1203 or HFpEF","readme":"data/virtual-clinic/README.md","bytes":367180,"rows":2000,"cols":39},"data/virtual-clinic/followup.csv":{"kind":"table","title":"The follow-up of the registry","desc":"The file holds one row for each patient of the registry of 2,000 patients: the number of the patient, the months of follow-up, the event (1 for an event, 0 for a censored patient) and the type of the first event, death or hospitalisation for heart failure. The follow-up is joined to the registry by the number of the patient.","license":"CC BY 4.0","box":"week-02/lecture.html#data-followup","search":"e.g. death","readme":"data/virtual-clinic/README.md","bytes":41477,"rows":2000,"cols":4},"data/virtual-clinic/phenogroups.csv":{"kind":"table","title":"The phenogroups of the patients with heart failure","desc":"The file holds the phenogroup of each of the 407 patients with heart failure in the registry: 206 patients belong to HFrEF, 106 to HFpEF-metabolic and 95 to HFpEF-cardiorenal. The file is kept apart from the registry, so that the clustering does not see it, and only the weekly project uses it.","license":"CC BY 4.0","box":"week-02/lecture.html#data-project","search":"e.g. HFpEF-cardiorenal","readme":"data/virtual-clinic/README.md","bytes":7920,"rows":407,"cols":2},"data/acdc/acdc_files.csv":{"kind":"table","title":"The file list of the ACDC data set","desc":"The images of ACDC are not stored in the repository of the course. This table lists five files for each of the 150 examinations of the data set. Each row holds the group and the set of the patient, the numbers of the end-diastolic (ED) and end-systolic (ES) frames, the name of the file, the number under which the database of the Human Heart Project keeps the file and the size of the file in bytes. The Python notebook downloads the files with this list directly from the database.","license":"CC BY-NC-SA 4.0, as the data set","box":"week-03/lecture.html#data-acdc","search":"e.g. patient101","source":{"url":"https://www.creatis.insa-lyon.fr/Challenge/acdc/databases.html","label":"The page of the data set (CREATIS)"},"bytes":62741,"rows":750,"cols":8},"data/camus/camus_files.csv":{"kind":"table","title":"The file list of the CAMUS data set","desc":"The images of CAMUS are not stored in the repository of the course. This table lists the ten files of each of the 500 patients: the end-diastolic (ED) and end-systolic (ES) frames of the two apical views, the outlines of these frames and two information files. Each row holds the set of the patient in CAMUS, the name of the file, its identity number in the database of the Human Heart Project and its size in bytes. The Python notebook downloads the files with this list.","license":"CC BY-NC-SA 4.0, as the data set","box":"week-04/lecture.html#data-camus","search":"e.g. patient0201","source":{"url":"https://www.creatis.insa-lyon.fr/Challenge/camus/","label":"The page of the data set (CREATIS)"},"bytes":385394,"rows":5000,"cols":5}},"groups":[{"label":"Week 1","items":["data/virtual-clinic/registry.csv","data/uci-heart-disease/processed.cleveland.data","data/virtual-clinic/ecg","data/physionet/mitdb","data/physionet/ptbdb/patient001","data/examples/example_caliper_measurements.csv","data/virtual-clinic/README.md"]},{"label":"Week 2","items":["data/virtual-clinic/registry_2000.csv","data/virtual-clinic/followup.csv","data/virtual-clinic/phenogroups.csv"]},{"label":"Week 3","items":["data/acdc/acdc_files.csv"]},{"label":"Week 4","items":["data/camus/camus_files.csv"]}]};
+  var T = {"site":"AI with Python for Cardiologists","indexTitle":"The data sets of the course","indexSub":"The data files in the repository of the course","indexIntro":"This page shows the data files of the GitHub repository of the course in the browser. Choose the file that you want to see from the list below.","notFound":"The requested file is not among the files that this page shows:","loading":"Loading the file…","loadError":"The file could not be loaded. Check the internet connection and reload the page. You can also download the file with the link below and open it on your own computer.","provenance":"This page shows the file as it is stored in the GitHub repository of the course; the values appear as they are written in the file.","box":"Presentation on the lecture page","readme":"Explanation of the columns (README)","index":"All data sets","home":"Home page of the course","file":"File","folder":"Folder","size":"Size","filesize":"File size","type":"Type","license":"License","files":"Files","language":"Language","rowscols":"{r} rows and {c} columns","nfiles":"{n} files","bytes":"bytes","kinds":{"csv":"CSV (comma-separated values)","data":"Comma-separated values without a header row","hea":"WFDB header file (text)","dat":"WFDB signal file (binary)","xyz":"WFDB signal file (binary)","atr":"WFDB annotation file (binary)","md":"Markdown text"},"short":{"csv":"CSV","data":"text","hea":"text","dat":"binary","xyz":"binary","atr":"binary","md":"Markdown"},"download":"Download the file","search":"Search the rows","searchPh":"Type a value or text","perPage":"Rows per page","all":"All","pages":"Pages","first":"First page","prev":"Previous page","next":"Next page","last":"Last page","pageOf":"{p} / {t}","rowStatus":"Rows {a}–{b} of {n}","matchStatus":"{m} rows match the search · {a}–{b}","noMatch":"No row matches the search.","sortHint":"Click the heading of a column to sort by it. A second click reverses the order, and a third returns to the order of the file. The number on the left gives the position of the row in the file.","gridLabel":"The rows of the file","empty":"Empty value","missingQ":"Missing value (?)","content":"The content of the file","binary":"This file is binary, so its content cannot be shown as text in the browser. The Python notebook reads this record with the library wfdb. You can download the file with the link below.","contentCol":"Content","actions":"Actions","viewAct":"View","downloadAct":"Download"};
+  var LANG = document.documentElement.lang;
+  var ROOT = '../';
+  var GH = 'https://github.com/utkukose/ai-cardiology-tkd-NB-lecture';
+  var LOCALE = LANG === 'tr' ? 'tr-TR' : 'en-US';
+  var nf = new Intl.NumberFormat(LOCALE);
+  var nf1 = new Intl.NumberFormat(LOCALE, { maximumFractionDigits: 1 });
+  var collator = new Intl.Collator(LANG, { numeric: true, sensitivity: 'base' });
+
+  function $(id) { return document.getElementById(id); }
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function fmt(s, o) { return s.replace(/\{(\w+)\}/g, function (m, k) { return o[k]; }); }
+  function size(n) {
+    if (n < 1024) return nf.format(n) + ' ' + T.bytes;
+    if (n < 1048576) return nf.format(Math.round(n / 1024)) + ' KB';
+    return nf1.format(n / 1048576) + ' MB';
+  }
+  function norm(s) { return s.replace(/[İIı]/g, 'i').toLowerCase(); }
+  function link(p) { return M.self + '?f=' + p; }
+  function ext(p) { return p.split('.').pop().toLowerCase(); }
+
+  var params = new URLSearchParams(location.search);
+  var f = (params.get('f') || '').replace(/^\/+|\/+$/g, '');
+  if (M.alias[f]) f = M.alias[f];
+
+  var others = document.querySelectorAll('a[data-other]');
+  for (var o = 0; o < others.length; o++) {
+    others[o].href = others[o].getAttribute('href').split('?')[0] + (f ? '?f=' + f : '');
+  }
+
+  var main = $('main');
+
+  if (!f) { showIndex(''); return; }
+  var e = M.entries[f];
+  if (!e) { showIndex(f); return; }
+  e.path = f;
+  head(e);
+  if (e.kind === 'table') showTable(e);
+  else if (e.kind === 'text') showText(e);
+  else if (e.kind === 'binary') showBinary(e);
+  else if (e.kind === 'folder') showFolder(e);
+  else if (e.kind === 'doc') showDoc(e);
+
+  function head(e) {
+    document.title = e.title + ' | ' + T.site;
+    $('title').textContent = e.title;
+    $('sub').innerHTML = '<code>' + esc(e.path) + '</code>';
+    var nav = [];
+    if (e.box) nav.push([e.box, T.box]);
+    if (e.folder) nav.push([link(e.folder), M.entries[e.folder].navlabel]);
+    if (e.readme) nav.push([link(e.readme), T.readme]);
+    if (e.source) nav.push([e.source.url, e.source.label]);
+    nav.push([M.self, T.index]);
+    nav.push([ROOT + 'index.html', T.home]);
+    $('nav').innerHTML = nav.map(function (n) {
+      return '<a href="' + esc(n[0]) + '">' + esc(n[1]) + '</a>';
+    }).join('');
+  }
+
+  function intro(e, meta) {
+    var h = '<div class="box databox"><p>' + esc(e.desc) + '</p>';
+    if (e.note) h += '<p>' + esc(e.note) + '</p>';
+    h += '<p class="meta">' + meta.join('<span class="sep" aria-hidden="true"> · </span>') + '</p>';
+    return h + '</div>';
+  }
+
+  function fileMeta(e) {
+    var m = [];
+    if (e.rows !== undefined) m.push(esc(fmt(T.rowscols, { r: nf.format(e.rows), c: nf.format(e.cols) })));
+    m.push(esc(T.kinds[ext(e.path)] + ', ' + size(e.bytes)));
+    m.push(esc(T.license + ': ' + e.license));
+    m.push('<a href="' + esc(ROOT + e.path) + '" download>' + esc(T.download) + '</a>');
+    return m;
+  }
+
+  function after(text) { return '<p class="small after">' + esc(text) + '</p>'; }
+
+  function download(e) {
+    return '<p><a class="btn" href="' + esc(ROOT + e.path) + '" download>' +
+      esc(T.download + ' (' + T.short[ext(e.path)] + ', ' + size(e.bytes) + ')') + '</a></p>';
+  }
+
+  function failed(id, e) {
+    var el = $(id);
+    var box = document.createElement('div');
+    box.className = 'box notice';
+    box.innerHTML = '<p>' + esc(T.loadError) + '</p>' + download(e);
+    el.parentNode.replaceChild(box, el);
+  }
+
+  function load(e) {
+    return fetch(ROOT + e.path).then(function (r) {
+      if (!r.ok) throw new Error(String(r.status));
+      return r.text();
+    });
+  }
+
+  function parseCSV(text) {
+    var rows = [], row = [], field = '', q = false, n = text.length;
+    for (var i = 0; i < n; i++) {
+      var c = text[i];
+      if (q) {
+        if (c === '"') {
+          if (text[i + 1] === '"') { field += '"'; i++; } else q = false;
+        } else field += c;
+      } else if (c === '"') q = true;
+      else if (c === ',') { row.push(field); field = ''; }
+      else if (c === '\n') { row.push(field); rows.push(row); row = []; field = ''; }
+      else if (c !== '\r') field += c;
+    }
+    if (field !== '' || row.length) { row.push(field); rows.push(row); }
+    return rows;
+  }
+
+  function showTable(e) {
+    main.innerHTML = intro(e, fileMeta(e)) + '<p class="small" id="loading">' + esc(T.loading) + '</p>';
+    load(e).then(function (text) {
+      var rows = parseCSV(text);
+      var cols = e.header === false ? e.columns : rows.shift();
+      while (rows.length && rows[rows.length - 1].length === 1 && rows[rows.length - 1][0] === '') rows.pop();
+      grid(e, cols, rows);
+    }).catch(function () { failed('loading', e); });
+  }
+
+  function grid(e, cols, rows) {
+    var na = e.na || null;
+    var n = cols.length;
+    function missing(v) { return v === undefined || v === '' || v === na; }
+    var numeric = cols.map(function (c, j) {
+      var any = false;
+      for (var i = 0; i < rows.length; i++) {
+        var v = rows[i][j];
+        if (missing(v)) continue;
+        if (!/^\s*[-+]?(\d+\.?\d*|\.\d+)([eE][-+]?\d+)?\s*$/.test(v)) return false;
+        any = true;
+      }
+      return any;
+    });
+    var keys = rows.map(function (r) { return norm(r.join('\u0001')); });
+    var st = { q: '', sort: -1, dir: 1, page: 0, size: 100, idx: [] };
+
+    var ph = e.search || T.searchPh;
+    var box = document.createElement('div');
+    box.innerHTML =
+      '<div class="toolbar">' +
+      '<label>' + esc(T.search) + '<input type="search" id="q" placeholder="' + esc(ph) + '" autocomplete="off" spellcheck="false"></label>' +
+      '<label>' + esc(T.perPage) + '<select id="ps"><option>50</option><option selected>100</option><option>250</option><option>500</option><option value="0">' + esc(T.all) + '</option></select></label>' +
+      pager('p1') + '</div>' +
+      '<p class="status" id="st" aria-live="polite"></p>' +
+      '<div class="grid" id="grid" tabindex="0" role="region" aria-label="' + esc(T.gridLabel) + '"></div>' +
+      '<div class="toolbar bottom">' + pager('p2') + '</div>' + after(T.sortHint) + after(T.provenance);
+    var old = $('loading');
+    old.parentNode.replaceChild(box, old);
+    var gridEl = $('grid');
+
+    function pager(id) {
+      return '<div class="pager" id="' + id + '" role="group" aria-label="' + esc(T.pages) + '">' +
+        '<button type="button" data-go="first" aria-label="' + esc(T.first) + '">«</button>' +
+        '<button type="button" data-go="prev" aria-label="' + esc(T.prev) + '">‹</button>' +
+        '<span class="pg"></span>' +
+        '<button type="button" data-go="next" aria-label="' + esc(T.next) + '">›</button>' +
+        '<button type="button" data-go="last" aria-label="' + esc(T.last) + '">»</button></div>';
+    }
+
+    function order() {
+      var idx = [], q = st.q;
+      for (var i = 0; i < rows.length; i++) if (!q || keys[i].indexOf(q) !== -1) idx.push(i);
+      if (st.sort >= 0) {
+        var j = st.sort, d = st.dir, num = numeric[j];
+        idx.sort(function (a, b) {
+          var x = rows[a][j], y = rows[b][j], xm = missing(x), ym = missing(y);
+          if (xm || ym) return xm === ym ? a - b : (xm ? 1 : -1);
+          var c = num ? (+x - +y) : collator.compare(x, y);
+          return c !== 0 ? c * d : a - b;
+        });
+      }
+      st.idx = idx;
+    }
+
+    function draw() {
+      var idx = st.idx, total = idx.length;
+      var per = st.size || Math.max(total, 1);
+      var pages = Math.max(1, Math.ceil(total / per));
+      if (st.page > pages - 1) st.page = pages - 1;
+      var a = st.page * per, b = Math.min(total, a + per);
+      var h = ['<table><caption class="vh">' + esc(e.title) + '</caption><thead><tr><th class="rn" scope="col">#</th>'];
+      for (var j = 0; j < n; j++) {
+        var s = st.sort === j ? (st.dir > 0 ? 'ascending' : 'descending') : 'none';
+        h.push('<th scope="col" aria-sort="' + s + '"' + (numeric[j] ? ' class="num"' : '') + '><button type="button" data-j="' + j + '">' +
+          esc(cols[j]) + '<span class="ar" aria-hidden="true">' + (s === 'ascending' ? '▲' : s === 'descending' ? '▼' : '') + '</span></button></th>');
+      }
+      h.push('</tr></thead><tbody>');
+      for (var k = a; k < b; k++) {
+        var i = idx[k], r = rows[i];
+        h.push('<tr><td class="rn">' + nf.format(i + 1) + '</td>');
+        for (var c = 0; c < n; c++) {
+          var v = r[c] === undefined ? '' : r[c];
+          var m = missing(v);
+          h.push('<td' + (numeric[c] || m ? ' class="' + (numeric[c] ? 'num' : '') + (m ? ' na' : '') + '"' : '') +
+            (m ? ' title="' + esc(v === na ? T.missingQ : T.empty) + '"' : '') + '>' + esc(v) + '</td>');
+        }
+        h.push('</tr>');
+      }
+      h.push('</tbody></table>');
+      gridEl.innerHTML = h.join('');
+      if (st.q) {
+        $('st').textContent = total ? fmt(T.matchStatus, { m: nf.format(total), a: nf.format(a + 1), b: nf.format(b) }) : T.noMatch;
+      } else {
+        $('st').textContent = fmt(T.rowStatus, { a: nf.format(total ? a + 1 : 0), b: nf.format(b), n: nf.format(total) });
+      }
+      ['p1', 'p2'].forEach(function (id) {
+        var p = $(id);
+        p.querySelector('.pg').textContent = fmt(T.pageOf, { p: nf.format(st.page + 1), t: nf.format(pages) });
+        p.querySelector('[data-go=first]').disabled = p.querySelector('[data-go=prev]').disabled = st.page === 0;
+        p.querySelector('[data-go=next]').disabled = p.querySelector('[data-go=last]').disabled = st.page >= pages - 1;
+        p.style.visibility = pages > 1 ? 'visible' : 'hidden';
+      });
+    }
+
+    gridEl.addEventListener('click', function (ev) {
+      var btn = ev.target.closest('button[data-j]');
+      if (!btn) return;
+      var j = +btn.getAttribute('data-j');
+      if (st.sort !== j) { st.sort = j; st.dir = 1; }
+      else if (st.dir === 1) st.dir = -1;
+      else st.sort = -1;
+      order(); st.page = 0; draw();
+      var again = gridEl.querySelector('button[data-j="' + j + '"]');
+      if (again) again.focus();
+    });
+    var timer = null;
+    $('q').addEventListener('input', function (ev) {
+      clearTimeout(timer);
+      var v = ev.target.value;
+      timer = setTimeout(function () { st.q = norm(v.trim()); order(); st.page = 0; draw(); gridEl.scrollTop = 0; }, 180);
+    });
+    $('ps').addEventListener('change', function (ev) { st.size = +ev.target.value; st.page = 0; draw(); gridEl.scrollTop = 0; });
+    box.addEventListener('click', function (ev) {
+      var btn = ev.target.closest('button[data-go]');
+      if (!btn) return;
+      var per = st.size || Math.max(st.idx.length, 1);
+      var pages = Math.max(1, Math.ceil(st.idx.length / per));
+      var go = btn.getAttribute('data-go');
+      st.page = go === 'first' ? 0 : go === 'prev' ? st.page - 1 : go === 'next' ? st.page + 1 : pages - 1;
+      st.page = Math.max(0, Math.min(pages - 1, st.page));
+      draw();
+      gridEl.scrollTop = 0;
+      if (btn.closest('#p2')) gridEl.scrollIntoView({ block: 'nearest' });
+    });
+    order(); draw();
+  }
+
+  function showText(e) {
+    main.innerHTML = intro(e, fileMeta(e)) + '<h2>' + esc(T.content) + '</h2><pre class="file" id="loading">' + esc(T.loading) + '</pre>' + after(T.provenance);
+    load(e).then(function (text) { $('loading').textContent = text; }).catch(function () { failed('loading', e); });
+  }
+
+  function showBinary(e) {
+    main.innerHTML = intro(e, fileMeta(e)) + '<div class="box notice"><p>' + esc(T.binary) + '</p>' + download(e) + '</div>';
+  }
+
+  function showFolder(e) {
+    var h = intro(e, [esc(fmt(T.nfiles, { n: nf.format(e.files.length) })), esc(T.license + ': ' + e.license)]);
+    h += '<div class="tablewrap"><table class="files"><thead><tr><th>' + esc(T.file) + '</th><th>' + esc(T.contentCol) + '</th><th>' + esc(T.filesize) + '</th><th><span class="vh">' + esc(T.actions) + '</span></th></tr></thead><tbody>';
+    e.files.forEach(function (p) {
+      var x = M.entries[p];
+      var name = p.split('/').pop();
+      var acts = (x.kind === 'binary' ? '' : '<a href="' + esc(link(p)) + '">' + esc(T.viewAct) + '</a>') +
+        '<a href="' + esc(ROOT + p) + '" download>' + esc(T.downloadAct) + '</a>';
+      h += '<tr><td><code>' + esc(name) + '</code></td><td>' + esc(x.content) + '</td><td class="nw">' + esc(size(x.bytes)) + '</td><td class="acts">' + acts + '</td></tr>';
+    });
+    h += '</tbody></table></div>';
+    main.innerHTML = h;
+  }
+
+  function resolve(base, rel) {
+    var out = [];
+    (base + rel).split('/').forEach(function (p) {
+      if (p === '..') out.pop();
+      else if (p !== '.' && p !== '') out.push(p);
+    });
+    return out.join('/');
+  }
+
+  function showDoc(e) {
+    main.innerHTML = intro(e, fileMeta(e)) + '<div class="doc" id="doc"><p class="small">' + esc(T.loading) + '</p></div>';
+    var base = e.path.slice(0, e.path.lastIndexOf('/') + 1);
+    var ctx = {
+      url: function (u) {
+        if (/^[a-z][a-z0-9+.-]*:/i.test(u) || u.charAt(0) === '#') return u;
+        var p = resolve(base, u);
+        if (M.entries[p]) return link(p);
+        return GH + (/\.[a-z0-9]+$/i.test(p) ? '/blob/main/' : '/tree/main/') + p;
+      },
+      code: function (c) {
+        var p = resolve(base, c);
+        if (M.entries[p] && M.entries[p].kind !== 'doc') return '<a href="' + esc(link(p)) + '"><code>' + esc(c) + '</code></a>';
+        return '<code>' + esc(c) + '</code>';
+      }
+    };
+    load(e).then(function (text) { $('doc').innerHTML = markdown(text, ctx); }).catch(function () { failed('doc', e); });
+  }
+
+  function markdown(src, ctx) {
+    var L = src.replace(/\r\n?/g, '\n').split('\n'), out = [], i = 0;
+    function inline(t, inLink) {
+      var toks = [];
+      function keep(html) { toks.push(html); return '\u0000' + (toks.length - 1) + '\u0000'; }
+      var s = t;
+      if (!inLink) {
+        s = s.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, function (m, txt, url) {
+          return keep('<a href="' + esc(ctx.url(url)) + '">' + inline(txt, true) + '</a>');
+        });
+      }
+      s = s.replace(/`([^`]+)`/g, function (m, c) { return keep(inLink ? '<code>' + esc(c) + '</code>' : ctx.code(c)); });
+      s = esc(s)
+        .replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>')
+        .replace(/(^|[^*\w])\*([^*\s][^*]*?)\*(?=[^*\w]|$)/g, '$1<i>$2</i>');
+      return s.replace(/\u0000(\d+)\u0000/g, function (m, k) { return toks[+k]; });
+    }
+    function cells(row) {
+      var s = row.trim();
+      if (s.charAt(0) === '|') s = s.slice(1);
+      if (s.charAt(s.length - 1) === '|') s = s.slice(0, -1);
+      return s.split('|').map(function (c) { return c.trim(); });
+    }
+    function starts(line) {
+      return /^```/.test(line) || /^#{1,6}\s/.test(line) || /^\s*\|/.test(line) || /^\s*[-*]\s+/.test(line) || /^\s*$/.test(line);
+    }
+    while (i < L.length) {
+      var line = L[i];
+      if (/^```/.test(line)) {
+        var buf = [];
+        for (i++; i < L.length && !/^```/.test(L[i]); i++) buf.push(L[i]);
+        i++;
+        out.push('<pre><code>' + esc(buf.join('\n')) + '</code></pre>');
+        continue;
+      }
+      var hm = /^(#{1,6})\s+(.*)$/.exec(line);
+      if (hm) {
+        var lv = Math.min(6, hm[1].length + 1);
+        out.push('<h' + lv + '>' + inline(hm[2]) + '</h' + lv + '>');
+        i++;
+        continue;
+      }
+      if (/^\s*\|/.test(line) && i + 1 < L.length && /^\s*\|?\s*:?-{3,}/.test(L[i + 1])) {
+        var hd = cells(line), body = [];
+        for (i += 2; i < L.length && /^\s*\|/.test(L[i]); i++) body.push(cells(L[i]));
+        out.push('<div class="tablewrap"><table><thead><tr>' + hd.map(function (c) { return '<th>' + inline(c) + '</th>'; }).join('') +
+          '</tr></thead><tbody>' + body.map(function (r) {
+            return '<tr>' + r.map(function (c) { return '<td>' + inline(c) + '</td>'; }).join('') + '</tr>';
+          }).join('') + '</tbody></table></div>');
+        continue;
+      }
+      if (/^\s*[-*]\s+/.test(line)) {
+        var items = [];
+        for (; i < L.length && /^\s*[-*]\s+/.test(L[i]); i++) items.push(L[i].replace(/^\s*[-*]\s+/, ''));
+        out.push('<ul>' + items.map(function (x) { return '<li>' + inline(x) + '</li>'; }).join('') + '</ul>');
+        continue;
+      }
+      if (/^\s*$/.test(line)) { i++; continue; }
+      var para = [line];
+      for (i++; i < L.length && !starts(L[i]); i++) para.push(L[i]);
+      out.push('<p>' + inline(para.join(' ')) + '</p>');
+    }
+    return out.join('\n');
+  }
+
+  function showIndex(missing) {
+    document.title = T.indexTitle + ' | ' + T.site;
+    $('title').textContent = T.indexTitle;
+    $('sub').textContent = T.indexSub;
+    $('nav').innerHTML = '<a href="' + ROOT + 'index.html">' + esc(T.home) + '</a>';
+    var h = '';
+    if (missing) h += '<div class="box notice"><p>' + esc(T.notFound) + ' <code>' + esc(missing) + '</code></p></div>';
+    h += '<p>' + esc(T.indexIntro) + '</p>';
+    M.groups.forEach(function (g) {
+      h += '<h2>' + esc(g.label) + '</h2><ul class="index">' + g.items.map(function (p) {
+        return '<li><a href="' + esc(link(p)) + '">' + esc(M.entries[p].title) + '</a> <code>' + esc(p + (M.entries[p].kind === 'folder' ? '/' : '')) + '</code></li>';
+      }).join('') + '</ul>';
+    });
+    main.innerHTML = h;
+  }
+})();
+
+</script>
+</body></html>
