@@ -2,7 +2,7 @@
 
 The virtual cardiology clinic is the running project of the course. Its patients are synthetic: No value in these files belongs to a real person, so the files can be shared, downloaded and used in prompts without any risk to privacy. The data are teaching material and are not for clinical use.
 
-The patients were generated once with the code in the folder [`vclinic`](../../vclinic) of this repository (`make_cohort(500, seed=2026)` and `patient_ecg`). The files of Week 2 were generated in the same way, with `make_cohort(2000, seed=2026)` and `add_followup(seed=2026)`. The files of Week 5 come from the same code: The ECGs of the four inpatients from `patient_ecg`, and the Holter recording from `recording(seed=2026)` in [`vclinic/holter.py`](../../vclinic/holter.py). The report archive of Week 6 comes from `archive(seed=2026)` and `angiography_archive(seed=2026)` in [`vclinic/reports.py`](../../vclinic/reports.py). The relations between the variables follow broad clinical patterns, for example older age, smoking or diabetes raise the chance of coronary artery disease, and heart failure raises the natriuretic peptide. The Python notebooks do not run this code: They download the files below.
+The patients were generated once with the code in the folder [`vclinic`](../../vclinic) of this repository (`make_cohort(500, seed=2026)` and `patient_ecg`). The files of Week 2 were generated in the same way, with `make_cohort(2000, seed=2026)` and `add_followup(seed=2026)`. The files of Week 5 come from the same code: The ECGs of the four inpatients from `patient_ecg`, and the Holter recording from `recording(seed=2026)` in [`vclinic/holter.py`](../../vclinic/holter.py). The report archive of Week 6 comes from `archive(seed=2026)` and `angiography_archive(seed=2026)` in [`vclinic/reports.py`](../../vclinic/reports.py), and the synthetic angiograms of Week 7 from `patient_frames` and `patches` in [`vclinic/angiogram.py`](../../vclinic/angiogram.py). The relations between the variables follow broad clinical patterns, for example older age, smoking or diabetes raise the chance of coronary artery disease, and heart failure raises the natriuretic peptide. The Python notebooks do not run this code: They download the files below.
 
 ## Files
 
@@ -24,6 +24,10 @@ The patients were generated once with the code in the folder [`vclinic`](../../v
 | `reports/angiography_reports.csv` | One coronary angiography report for each of the 2,311 patients of the archive with an angiography |
 | `reports/angiography_truth.csv` | The values of the registry for the angiographies: the largest stenosis of each territory, its category and significance, left main disease, the number of diseased vessels and the treatment |
 | `reports/angiography_entities.csv` | The annotated mentions of vessels, segments and stenoses in the angiography reports |
+| `angiograms/lesions.csv` | The catheterisation laboratory of Week 7: every lesion in the registry of the patients with an angiography, 5,253 lesions of 2,064 patients, with the set of Week 6 and the view in which the lesion is drawn |
+| `angiograms/patches_training.npz`, `angiograms/patches_validation.npz` and `angiograms/patches_test.npz` | Patches of 64 × 64 pixels cut from the synthetic angiograms of 300 training, 100 validation and 100 test patients: 5,106, 1,652 and 1,700 patches |
+| `angiograms/VC-2427_left.png` and `angiograms/VC-2427_right.png` | The two synthetic angiograms of patient VC-2427, the case of Week 7: the left and the right coronary artery, 512 × 512 pixels, grey |
+| `angiograms/VC-2427_stenoses.csv` | The three stenoses drawn in the two angiograms of patient VC-2427, with their centres and boxes in pixels |
 
 ## The registry
 
@@ -137,6 +141,24 @@ The archive has four sets. Hospital A wrote 3,000 discharge summaries in full se
 | `label`, `code` | Type of the mention and its code | DIAG, DRUG, PROC, VESSEL, SEGMENT, STENOSIS; for a stenosis its value in percent |
 | `assertion`, `text` | Assertion of a diagnosis and the text of the mention | present, negated, possible, family; text |
 
+## The synthetic angiograms of Week 7
+
+Every patient with an angiography in the report archive of Week 6 has two synthetic X-ray angiograms of 512 × 512 pixels: a view of the left coronary artery, with the left main, the LAD, the circumflex artery and their branches, and a view of the right coronary artery with its posterior descending branch. The lesions drawn are the lesions of the registry, the same lesions that the angiography reports of Week 6 describe. The patches are the training material of Week 7. A positive patch is centred within 6 pixels, in each direction, of a significant stenosis, two for every significant stenosis. The negative patches lie on a vessel at least 48 pixels away from every stenosis: six for every significant stenosis of a view, and six for a view without one.
+
+| File and column | Meaning | Unit or values |
+|---|---|---|
+| `lesions.csv`: `patient_id`, `split` | Patient number and set of Week 6 | VC-0001 to VC-3600; training, validation, test, external |
+| `view`, `vessel` | View of the angiogram in which the lesion is drawn, and the vessel of the lesion | left, right; LM, LAD, LCX, RCA, D1, D2, OM1, OM2, PDA |
+| `territory`, `segment` | Territory of the vessel and segment of the lesion | LM, LAD, LCX, RCA; ostial, proximal, body, mid, distal |
+| `stenosis`, `kind`, `significant` | Degree of the stenosis, kind of the lesion and significant stenosis: 50 percent or more in LM, 70 percent or more elsewhere | percent; de novo, in-stent; 1 yes, 0 no |
+| `patches_*.npz`: `X` | The patches | 64 × 64 pixels, grey values from 0 to 255 |
+| `y` | A significant stenosis near the centre of the patch | 1 yes, 0 no |
+| `patient_id`, `view` | Patient and view of the angiogram from which the patch was cut | VC-0001 to VC-3600; left, right |
+| `vessel`, `stenosis` | Vessel and degree of the stenosis of a positive patch | empty and 0 for a negative patch |
+| `VC-2427_stenoses.csv`: `view`, `vessel`, `territory`, `segment`, `stenosis`, `significant` | The stenosis, as in `lesions.csv` | as in `lesions.csv` |
+| `x`, `y` | Centre of the stenosis in the angiogram | pixels |
+| `box_x`, `box_y`, `box_w`, `box_h` | Box around the stenosis: left edge, top edge, width and height | pixels |
+
 ## How the values were generated
 
 The course set the rules below, so that a model can be compared with the known truth. The exact code is in [`vclinic/cohort.py`](../../vclinic/cohort.py) and [`vclinic/followup.py`](../../vclinic/followup.py).
@@ -182,6 +204,8 @@ The exponent of the last factor is limited to the range from −3 to 4. The base
 **The Holter recording of Week 5.** In sinus rhythm the heart rate follows the time of day, from about 55 beats per minute at 04:00 to about 73 at 16:00, and the hour of walking from 09:30 to 10:30 adds 30 beats per minute. Premature atrial beats come at a rate of 6 per hour, and of 150 per hour between 18:00 and 19:00; each is followed by a pause. Three episodes of AF were set: 165 minutes from 13:20 with a mean heart rate of 118 per minute, 12 minutes from 21:40 with 126 per minute and 45 minutes from 02:10 with 104 per minute. In AF the RR intervals were drawn from a gamma distribution with the coefficients of variation 0.15, 0.24 and 0.20. In the two periods of electrode noise, from 23:30 to 23:36 and from 07:00 to 07:24, the recorder misses 10 percent of the beats and adds a false beat before 8 percent of them. The episodes of AF cover 15.4 percent of the recording.
 
 **The report archive of Week 6.** Every patient of `make_cohort(3600, seed=2026)` received a discharge summary written from the values of the registry: the complaint, the history, the examination, the ECG, the echocardiogram, the laboratory values, the course in hospital and the drugs at discharge. The summaries carry no list of diagnoses: The six chronic diagnoses appear in the narrative as terms, abbreviations, misspellings, negations, family history, drugs and laboratory values, and some appear only as drugs or laboratory values. The two languages of hospital A share every random choice, so that the two texts say the same. Every patient with coronary artery disease and a quarter of the other patients received a coronary angiography; its report names the arteries one by one and gives the degrees of stenosis as numbers, ranges or words. Every mention was annotated with its character positions while the text was written. The truth of the diagnoses and of the stenoses comes from the registry, not from the text.
+
+**The synthetic angiograms of Week 7.** The vessels of each view follow fixed centrelines that are rotated, scaled, shifted and gently bent for every patient. A vessel is a tube whose darkness follows the length of the chord of the X-ray through it, on a background of soft structures with noise and blur; the image is a model, not a simulation of an X-ray system. A stenosis narrows the diameter of the vessel by its percentage over a few millimetres, and an occlusion stops the contrast, so that the distal vessel fills only faintly through collaterals. Each angiogram keeps its truth: the centre, the box, the vessel, the segment and the degree of every stenosis, and the mask of the vessels, from which the negative patches are taken.
 
 ## License
 

@@ -1,683 +1,428 @@
-# Prompt library, Week 7
+# Prompts of Week 7
 
 **Artificial Intelligence with Python: A Hands-on Training Program for Cardiologists**<br>
 Turkish Society of Cardiology · First version: November 2026
 
 [Week 7](README.md) · [Türkçe](../../tr/hafta-07/PROMPTLAR.md)
 
-This library holds every prompt of the practice stops of Week 7, from the parts *Prompt and application* of the Jupyter notebook, written on the prompt card of the course. Each prompt can be copied as it stands into an artificial intelligence (AI) assistant; GitHub shows a copy button in the corner of each box. The code that comes back goes into the Jupyter notebook, into the empty cell under the prompt of the same number, and runs there.
+This file holds every prompt of the Python notebook of Week 7: the prompts of the parts *Prompt and application* of the stops, the prompt of the weekly project and the fix prompt. Each prompt asks an AI tool for a whole application, from the download of the data to the result. On GitHub, every prompt has a copy button in its upper right corner.
 
-No prompt of the course contains patient data, and none should be added. Real patient data never enter a prompt, a cloud notebook or an AI chat.
+The prompts contain no patient data, and no patient data may be added to them. Real patient data are processed only on the computer of the institution; they never go into a prompt, into Google Colab or into an AI tool.
 
 1. [Working with a prompt](#working-with-a-prompt)
-2. [Stop 1: Transfer to echocardiography: A quality gate and the mini project](#stop-1-transfer-to-echocardiography-a-quality-gate-and-the-mini-project)
-3. [Stop 2: Stenoses on synthetic and on real angiograms](#stop-2-stenoses-on-synthetic-and-on-real-angiograms)
-4. [Stop 3: A convolutional network, a vision transformer and a hybrid](#stop-3-a-convolutional-network-a-vision-transformer-and-a-hybrid)
-5. [Prompts for repairing, explaining and reviewing code](#prompts-for-repairing-explaining-and-reviewing-code)
-6. [Prompts of the weekly project](#prompts-of-the-weekly-project)
+2. [Stop 1: The angiograms of the virtual clinic and the receptive field of a convolutional network](#stop-1-the-angiograms-of-the-virtual-clinic-and-the-receptive-field-of-a-convolutional-network)
+3. [Stop 2: Attention by hand: The patches of an angiogram as tokens](#stop-2-attention-by-hand-the-patches-of-an-angiogram-as-tokens)
+4. [Stop 3: Patches and ViT-B/16](#stop-3-patches-and-vit-b16)
+5. [Stop 4: A small vision transformer built with PyTorch and ViT-B/16 from the Hugging Face Hub](#stop-4-a-small-vision-transformer-built-with-pytorch-and-vit-b16-from-the-hugging-face-hub)
+6. [Stop 5: Mini project: A small vision transformer from CIFAR-10 to echocardiography](#stop-5-mini-project-a-small-vision-transformer-from-cifar-10-to-echocardiography)
+7. [Stop 6: A convolutional network, a vision transformer and a hybrid model on the patches of synthetic angiograms](#stop-6-a-convolutional-network-a-vision-transformer-and-a-hybrid-model-on-the-patches-of-synthetic-angiograms)
+8. [Stop 7: Stenoses on the real angiograms of ARCADE](#stop-7-stenoses-on-the-real-angiograms-of-arcade)
+9. [Stop 8: Attention maps](#stop-8-attention-maps)
+10. [Weekly project: Stenosis detection on angiograms and attention maps](#weekly-project-stenosis-detection-on-angiograms-and-attention-maps)
+11. [Fix prompt](#fix-prompt)
 
 ## Working with a prompt
 
 | Step | What to do |
 |---|---|
-| 1. Read | Read the goal of the prompt in the Jupyter notebook. |
-| 2. Prepare the data | Run the start cell of the part once, then the data cell under the prompt. The data cell prepares the table "data" that the prompt describes and shows it. |
-| 3. Copy and send | Copy the prompt and send it to an AI assistant: Gemini in Google Colab, or ChatGPT, Claude, Copilot or Gemini in another browser tab. |
-| 4. Run | Paste the code of the assistant into the cell below the data cell and run it. |
-| 5. Check | Run the check cell. It prints *correct* or *not yet* and the value of the result "answer". |
-| 6. Repair | If the check prints *not yet*, send the repair prompt with the code. If the result is still wrong, run the *Ready code* cell, which gives the correct result. |
-| 7. Explain and log | Ask the assistant to explain the code in plain language, and write the tool, the prompt and what was checked in the AI usage log. |
+| 1. Copy | Copy the prompt and send it to an AI tool: Gemini in Google Colab, or ChatGPT, Claude, Copilot or Gemini in another tab of the browser. |
+| 2. Paste and run | Paste the code of the AI tool into the empty cell below the prompt in the Python notebook and run it. The code downloads its data itself. |
+| 3. Check | Run the check cell. It prints whether the result is right. |
+| 4. Fix | If the code stops with an error or the check cell prints *not yet*, send the fix prompt. If the result is still not right, open and run the *Ready code* cell. |
+| 5. Explain and record | Ask the AI tool to explain the code in plain words, and write the tool, the prompt and what was checked in your AI usage log. |
 
-## Stop 1: Transfer to echocardiography: A quality gate and the mini project
+## Stop 1: The angiograms of the virtual clinic and the receptive field of a convolutional network
 
-*[Lecture page: practice stop 1](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-07/lecture.html#stop-1) · Jupyter notebook: «Stop 1 · Prompt and application», [open in Colab](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-07/NB07_vision_transformers.ipynb#scrollTo=stop-1-prompt)*
+[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-07/NB07_vision_transformers.ipynb#scrollTo=stop-1-prompt) · [Topic 1 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-07/lecture.html#topic-1)
 
-A vision transformer pretrained on photographs, ViT-B/16, turns every echocardiography frame of CAMUS into 768 numbers, and a logistic regression learns from them which frames the experts rated as poor. The same gate is built from four simple image statistics and from the convolutional network of Week 4, EfficientNet-B0, and Prompt 1.4 asks how sure the difference between the two networks is with 50 test patients. Prompt 1.5 is the mini project of the session: A mini vision transformer learns the photographs of CIFAR-10 and then a reduced ejection fraction from pairs of echocardiography frames of EchoNet-Dynamic or CAMUS.
-
-### Prompt 1.1: A gate from four image statistics
-
-**Goal.** Build a first quality gate from four numbers that describe the brightness, the contrast and the sharpness of a frame.
+### Prompt 1.1: The angiograms of the catheterisation laboratory and the receptive field
 
 ```text
-Role: You are helping a cardiologist who does not write code. The code will be pasted into a Jupyter
-notebook and run there.
-Context: The cardiologist wants to flag echocardiography frames of poor quality before an automatic
-measurement of the ejection fraction, and starts with four simple numbers of each frame.
-Data: The notebook holds a table named "data" with 600 apical echocardiography frames of CAMUS, a
-public data set: the end-diastolic frames of the two-chamber and of the four-chamber views of 300
-patients. Each row is a frame: "set" gives the set of the patient ("training", 200 patients;
-"validation", 50 patients; "test", 50 patients), "patient" the patient, "view" the view ("2CH" or
-"4CH") and "quality" the image quality given by the experts of CAMUS ("good", "medium" or "poor").
-Each cell of the column "frame" holds the frame as an image of 224 × 224 pixels with grey values
-from 0 to 1.
-Task: For every frame compute four numbers: the mean of its grey values, their standard deviation,
-the mean absolute difference between vertically neighbouring pixels, and the share of pixels
-brighter than half of the brightest pixel of the frame. The target is 1 for a frame of poor quality
-and 0 otherwise. Standardise the features with the training frames. Fit a logistic regression on the
-training frames with each of the inverse regularisation strengths 0.001, 0.01, 0.1 and 1, keep the
-one with the largest area under the ROC curve (AUC) on the validation frames, and compute the AUC of
-its probabilities on the test frames.
-Constraints: Use only this table. The code must not read files, download anything from the internet
-or install programs.
-Output: Print the chosen strength and the validation and test AUC, and keep the test AUC, with three
-decimals, under the name "answer".
-Test: The AUC must lie between 0 and 1, and the test frames must not be used before the last step.
+Write an application that runs in a single code cell of Python.
+1. Download the angiogram files of the virtual clinic from
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/angiograms/
+: lesions.csv, VC-2427_left.png, VC-2427_right.png and VC-2427_stenoses.csv. Do not download a file
+again
+if it is already there. lesions.csv holds one row per lesion (patient_id, split, view, vessel,
+territory,
+segment, stenosis, kind, significant); the column significant is 1 for a significant stenosis.
+2. Draw the two angiograms of patient VC-2427 (grey PNG of 512 × 512) side by side. For every
+stenosis of
+VC-2427_stenoses.csv, draw a box from the columns box_x, box_y, box_w and box_h: significant
+stenoses in
+red, the others in gold, and write the vessel and the stenosis in percent above the box.
+3. Count the lesions crosswise by the columns split, view and significant and print the table. Keep
+the
+number of different patients of the test set with at least one significant lesion as n_test_sig.
+4. Write a function that computes the receptive field after every layer of a list of layers (name,
+kernel,
+stride): The field starts at 1 and the step at 1; at every layer the field grows by (kernel − 1) ×
+step,
+then the step is multiplied by the stride of the layer. Apply it to a network of four times a
+convolution
+of 3 × 3 (stride 1) and a max pooling of 2 × 2 (stride 2), print the table and keep the last
+receptive field
+as field_last.
 ```
 
-**Expected result:** "answer" = 0.704
+**Expected result.** 314 patients of the test set have a significant stenosis (n_test_sig), and after four layers of convolution and pooling the receptive field of the last position is 46 × 46 pixels (field_last).
 
-### Prompt 1.2: The class token of a vision transformer
+## Stop 2: Attention by hand: The patches of an angiogram as tokens
 
-**Goal.** Describe every frame by the 768 numbers of the class token of ViT-B/16, pretrained on ImageNet, and build the gate on them.
+[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-07/NB07_vision_transformers.ipynb#scrollTo=stop-2-prompt) · [Topic 2 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-07/lecture.html#topic-2)
+
+### Prompt 2.1: Self-attention between the patches of an angiogram
 
 ```text
-Role: You are helping a cardiologist who does not write code. The code will be pasted into a Jupyter
-notebook and run there.
-Context: The cardiologist wants to know whether a vision transformer that learned from millions of
-photographs, and never saw an echocardiogram, can describe frames well enough to flag those of poor
-quality.
-Data: The notebook holds a table named "data" with 600 apical echocardiography frames of CAMUS, a
-public data set: the end-diastolic frames of the two-chamber and of the four-chamber views of 300
-patients. Each row is a frame: "set" gives the set of the patient ("training", 200 patients;
-"validation", 50 patients; "test", 50 patients), "patient" the patient, "view" the view ("2CH" or
-"4CH") and "quality" the image quality given by the experts of CAMUS ("good", "medium" or "poor").
-Each cell of the column "frame" holds the frame as an image of 224 × 224 pixels with grey values
-from 0 to 1.
-Task: Use the vision transformer ViT-B/16 with its ImageNet weights, without its last layer, so that
-it returns the class token of its last layer, 768 numbers for each frame. Give it every frame as an
-image of 224 × 224 pixels with the same grey values in its three colour channels, scaled with the
-mean and the standard deviation of ImageNet: Subtract 0.485, 0.456 and 0.406 from the three channels
-and divide them by 0.229, 0.224 and 0.225. Pass the frames through the network in groups of 16, in
-evaluation mode and without recording gradients. Then use the 768 numbers as the features of the
-gate. The target is 1 for a frame of poor quality and 0 otherwise. Standardise the features with the
-training frames. Fit a logistic regression on the training frames with each of the inverse
-regularisation strengths 0.001, 0.01, 0.1 and 1, keep the one with the largest area under the ROC
-curve (AUC) on the validation frames, and compute the AUC of its probabilities on the test frames.
-Constraints: Use only this table. The code must not read files, download anything from the internet
-or install programs.
-Output: Print the chosen strength and the validation and test AUC, and keep the test AUC, with three
-decimals, under the name "answer".
-Test: Every frame must give 768 numbers, and the AUC must lie between 0 and 1.
+Write an application that runs in a single code cell of Python.
+1. Download
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/angiograms/VC-2427_left.png
+(do not download it again if it is already there), resize it to 224 × 224 pixels with PIL (bilinear)
+and bring
+it to 0 to 1 by dividing by 255.
+2. Cut the image row by row into squares of 16 × 16 pixels; every square becomes a row of 256
+numbers (an
+array of 196 × 256). Take the squares 40, 41, 54, 120 and 190 as five tokens.
+3. With np.random.default_rng and a seed value of 2026, draw three matrices of 256 × 16 named Wq, Wk
+and Wv,
+in this order, from a normal distribution with a mean of 0 and a standard deviation of 0.05. Compute
+Q, K and V
+and find the 5 × 5 weights of scaled dot-product attention with softmax(Q Kᵀ / √16). Print the
+weights with
+three decimals, keep them as weights and draw them as a heat map.
+4. Split the 16 columns of Q, K and V into four heads of four columns and compute the weights of
+every head on
+its own, scaled with √4; print the weights of the first query for every head.
+5. Compute the weights of a transformer block of ViT-B/16 with d = 768 and d_ff = 3072: 4 (d² + d)
+for the
+query, key, value and output maps, d · d_ff + d_ff + d_ff · d + d for the two-layer network and 4d
+for two
+layer normalisations. Keep the sum as block_weights and print it with commas between the thousands.
 ```
 
-**Expected result:** "answer" = 0.862
+**Expected result.** Every row of the table of attention weights (weights, 5 × 5) sums to 1, and one block of ViT-B/16 holds 7,087,872 weights (block_weights).
 
-### Prompt 1.3: The features of a convolutional network
+## Stop 3: Patches and ViT-B/16
 
-**Goal.** Build the same gate on the 1,280 features of EfficientNet-B0, the network of Week 4.
+[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-07/NB07_vision_transformers.ipynb#scrollTo=stop-3-prompt) · [Topic 3 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-07/lecture.html#topic-3)
+
+### Prompt 3.1: The parts of ViT-B/16 and its attention on the angiogram
 
 ```text
-Role: You are helping a cardiologist who does not write code. The code will be pasted into a Jupyter
-notebook and run there.
-Context: The cardiologist wants to compare a vision transformer with the convolutional network used
-in Week 4 as the source of features for a quality gate on echocardiography frames.
-Data: The notebook holds a table named "data" with 600 apical echocardiography frames of CAMUS, a
-public data set: the end-diastolic frames of the two-chamber and of the four-chamber views of 300
-patients. Each row is a frame: "set" gives the set of the patient ("training", 200 patients;
-"validation", 50 patients; "test", 50 patients), "patient" the patient, "view" the view ("2CH" or
-"4CH") and "quality" the image quality given by the experts of CAMUS ("good", "medium" or "poor").
-Each cell of the column "frame" holds the frame as an image of 224 × 224 pixels with grey values
-from 0 to 1.
-Task: Use the convolutional network EfficientNet-B0 with its ImageNet weights, without its last
-layer, so that it returns the output of its average pooling, 1,280 numbers for each frame. Give it
-every frame as an image of 224 × 224 pixels with the same grey values in its three colour channels,
-scaled with the mean and the standard deviation of ImageNet: Subtract 0.485, 0.456 and 0.406 from
-the three channels and divide them by 0.229, 0.224 and 0.225. Pass the frames through the network in
-groups of 16, in evaluation mode and without recording gradients. Then use the 1,280 numbers as the
-features of the gate. The target is 1 for a frame of poor quality and 0 otherwise. Standardise the
-features with the training frames. Fit a logistic regression on the training frames with each of the
-inverse regularisation strengths 0.001, 0.01, 0.1 and 1, keep the one with the largest area under
-the ROC curve (AUC) on the validation frames, and compute the AUC of its probabilities on the test
-frames.
-Constraints: Use only this table. The code must not read files, download anything from the internet
-or install programs.
-Output: Print the chosen strength and the validation and test AUC, and keep the test AUC, with three
-decimals, under the name "answer".
-Test: Every frame must give 1,280 numbers, and the AUC must lie between 0 and 1.
+Write an application that runs in a single code cell of Python.
+1. Build the network vit_b_16 of torchvision with the weights ViT_B_16_Weights.IMAGENET1K_V1 and put
+it into
+evaluation mode. Count the weights by part and print them as a table: the patch embedding
+(conv_proj), the
+class token (class_token), the positions (encoder.pos_embedding), the 12 blocks (encoder.layers),
+the final
+normalisation (encoder.ln) and the last layer (heads). Keep the sum of all weights as vit_params.
+2. Download
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/angiograms/VC-2427_left.png
+(do not download it again if it is already there), resize it to 224 × 224 pixels with PIL (bilinear)
+and bring
+it to 0 to 1 by dividing by 255. Make a tensor of 1 × 3 × 224 × 224 by repeating the grey channel
+three times
+and normalise every channel with the mean (0.485, 0.456, 0.406) and the standard deviation
+(0.229, 0.224, 0.225) of ImageNet.
+3. Print the five most likely classes of ImageNet from the softmax probabilities of the network,
+with the
+names in ViT_B_16_Weights.IMAGENET1K_V1.meta["categories"]; keep the name of the first class as
+top_class.
+4. Take the attention of every block: Run the blocks one after the other (x = the patches of
+conv_proj with the
+class token and the positions added; in every block y = ln_1(x), self_attention(y, y, y,
+need_weights=True,
+average_attn_weights=True), x = x + output, x = x + mlp(ln_2(x))) and collect 12 tables of attention
+of
+197 × 197. Compute the attention rollout: Start with the identity matrix; at every layer make the
+table
+0.5 · A + 0.5 · I, scale its rows to 1 and multiply the result so far from the left by this table.
+Keep the
+result as roll.
+5. Draw the row of the class token (the last 196 values of the first row) of layer 1, of layer 12
+and of the
+rollout as a map of 14 × 14, half transparent over the angiogram.
 ```
 
-**Expected result:** "answer" = 0.782
+**Expected result.** ViT-B/16 holds 86,567,656 weights (vit_params), and the attention rollout is an array of 197 × 197 (roll).
 
-### Prompt 1.4: How sure is the difference?
+## Stop 4: A small vision transformer built with PyTorch and ViT-B/16 from the Hugging Face Hub
 
-**Goal.** Draw the 50 test patients again and again with replacement and see how often the vision transformer wins.
+[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-07/NB07_vision_transformers.ipynb#scrollTo=stop-4-prompt) · [Topic 4 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-07/lecture.html#topic-4)
+
+### Prompt 4.1: A small vision transformer with PyTorch and a ready model from the Hugging Face Hub
 
 ```text
-Role: You are helping a cardiologist who does not write code. The code will be pasted into a Jupyter
-notebook and run there.
-Context: The cardiologist wants to know whether the difference between two quality gates for
-echocardiography, measured on the frames of 50 test patients, would hold on other patients.
-Data: The notebook holds a table named "data" with the 100 test frames of CAMUS, a public data set
-of apical echocardiograms: the end-diastolic frames of the two-chamber and of the four-chamber views
-of 50 patients. Each row is a frame: "patient" gives the patient, "view" the view ("2CH" or "4CH"),
-"poor" is 1 when the experts of CAMUS rated the image quality as poor and 0 otherwise, and the two
-columns "probability, ViT-B/16" and "probability, EfficientNet-B0" give the probability of poor
-quality from two quality gates of the course, logistic regressions on the features of two networks
-pretrained on ImageNet.
-Task: Compute the AUC of both columns of probabilities against the column "poor". Then draw 2,000
-bootstrap samples: Each sample draws 50 patients from the 50 test patients with replacement and
-keeps both frames of every patient drawn. Fix the random seed to 2026 so that the result can be
-repeated. In every sample that contains frames of both kinds, compute the AUC of both gates and the
-difference, ViT-B/16 minus EfficientNet-B0. Report the mean difference, its 95 percent interval from
-the 2.5th to the 97.5th percentile, and the share of samples in which the difference is above 0.
-Constraints: Use only this table. The code must not read files, download anything from the internet
-or install programs.
-Output: Print the two AUCs, the mean difference and its interval, and keep the share, with three
-decimals, under the name "answer".
-Test: The share must lie between 0 and 1, and the two frames of a patient must always be drawn
-together.
+Write an application that runs in a single code cell of Python.
+1. Write three classes with PyTorch. Attention: d numbers per token and h heads; a single
+nn.Linear(d, 3d) makes
+the queries, the keys and the values, the weights are softmax(Q Kᵀ / √(d/h)), and an nn.Linear(d, d)
+gives the
+output. Block: first LayerNorm and Attention, then LayerNorm and a two-layer network with GELU (d →
+2d → d);
+both are added with a residual connection. SmallViT: cuts single-channel patches of 64 × 64 pixels
+into 64
+tokens with nn.Conv2d(1, 64, 8, stride=8), puts a learned class token in front of them, adds 65
+learned
+positions, applies 4 Blocks with 4 heads and, after a final LayerNorm, turns the class token into
+one output
+with nn.Linear(64, 1).
+2. Build a SmallViT with torch.manual_seed(2026), count its weights by part (patch embedding, class
+token,
+positions, 4 blocks, final normalisation, last layer), print the table and keep the total as
+small_params.
+Pass two random patches through the network and print the shapes of the tokens and of the output.
+3. With ViTConfig, ViTImageProcessor and ViTForImageClassification of the package transformers, load
+the
+configuration, the image processor and the weights of the model "google/vit-base-patch16-224" of the
+Hugging
+Face Hub. If the weights cannot be downloaded, build the network with the same configuration and
+random
+weights, and print that. Print the image size, the patch size and the numbers of layers, heads and
+classes;
+keep the sum of the weights as hf_params.
+4. Download
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/angiograms/VC-2427_left.png
+(do not download it again if it is already there), resize it to 224 × 224 pixels, repeat it into
+three
+channels and pass it through the image processor. If the weights came from the Hub, print the
+ImageNet class
+with the highest score with the dictionary id2label of the configuration.
 ```
 
-**Expected result:** "answer" = 0.925
+**Expected result.** The small vision transformer holds 142,465 weights (small_params) and ViT-B/16 of the Hugging Face Hub 86,567,656 (hf_params).
 
-### Prompt 1.5: Mini project: A mini vision transformer from CIFAR-10 to echocardiography
+## Stop 5: Mini project: A small vision transformer from CIFAR-10 to echocardiography
 
-**Goal.** Train a small vision transformer on the photographs of CIFAR-10, then fine-tune it on pairs of echocardiography frames to recognise a reduced ejection fraction, and compare it with the same network trained on the echocardiograms alone.
+[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-07/NB07_vision_transformers.ipynb#scrollTo=stop-5-prompt) · [Topic 5 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-07/lecture.html#topic-5)
+
+### Prompt 5.1: Mini project: A small vision transformer from CIFAR-10 to echocardiography
 
 ```text
-Role: You are helping a cardiologist who does not write code. The code will be pasted into a Jupyter
-notebook and run there.
-Context: The cardiologist wants to know whether a small vision transformer that first learned from
-everyday photographs recognises a reduced ejection fraction on echocardiograms better than the same
-network that learned from the echocardiograms alone.
-Data: The notebook holds a table named "data" with two kinds of rows. The rows whose "source" is
-"CIFAR-10" are the 60,000 colour photographs of CIFAR-10, a public data set of ten everyday classes
-such as airplanes, cats and ships: "set" gives "training" (50,000 photographs) or "test" (10,000),
-each cell of "image" holds a photograph as an array of 32 × 32 × 3 numbers from 0 to 255, and
-"class" gives its class as a number from 0 to 9. The rows whose "source" is "echo" are pairs of
-apical echocardiography frames of EchoNet-Dynamic or of CAMUS, two public data sets: "set" gives
-"training", "validation" or "test", "patient" the patient or the video, each cell of "image" holds
-an array of 32 × 32 × 3 numbers whose three channels are the end-diastolic frame and the
-end-systolic frame, with values from 0 to 1, and their difference, with values from −1 to 1, and
-"reduced EF" is 1 when the ejection fraction is below 50 percent and 0 otherwise.
-Task: Build a small vision transformer for colour images of 32 × 32 pixels. Cut the image into 64
-squares of 4 × 4 pixels and map every square to 64 numbers with the same learned linear map. Put a
-learned class token of 64 numbers before the 64 tokens and add learned positions, one vector of 64
-numbers for each of the 65 places, started from small random numbers with a standard deviation of
-0.02. Pass the tokens through four transformer blocks. In each block, layer normalisation is
-followed by self-attention with four heads, whose output is added to the input of the block; a
-second layer normalisation is followed by a feed-forward network with a hidden layer of 128 units
-and the GELU activation, whose output is added again. At the end, take the class token, apply layer
-normalisation and a linear layer with ten outputs, the scores of the ten classes. Train it on the
-CIFAR-10 rows of the training set: Divide the photographs by 255 and standardise each colour channel
-with the mean and the standard deviation of the training photographs. Train for 5 epochs in shuffled
-groups of 128 photographs with the cross-entropy loss and the AdamW optimiser with a learning rate
-of 0.001 and a weight decay of 0.05. Move every group by a random shift of up to 4 pixels in each
-direction, with the borders filled by reflection, and mirror it from left to right with a
-probability of one half. Fix the random seed to 2026 so that the result can be repeated. Compute the
-accuracy on the 10,000 test photographs. Then make two networks for the echocardiography rows, each
-ending in a linear layer with one output, the logit of a reduced ejection fraction: one with the
-same structure and new random weights, and one as a copy of the network trained on CIFAR-10 whose
-last layer is replaced by a new layer with one output. Use the echocardiography images as they are.
-Train each network for 30 epochs on the training rows in shuffled groups of 32 with the binary
-cross-entropy loss on the logit and the Adam optimiser with a learning rate of 0.0005. After every
-epoch, compute the AUC on the validation rows, and keep the weights of the epoch with the largest
-validation AUC. Fix the random seed to 2026 so that the result can be repeated. Compute the test AUC
-of both networks against the column "reduced EF".
-Constraints: Use only this table. The code must not read files, download anything from the internet
-or install programs.
-Output: Print the accuracy on CIFAR-10 and the test AUC of both networks, and keep the test AUC of
-the network that started from CIFAR-10, with three decimals, under the name "answer".
-Test: The accuracy on CIFAR-10 must lie well above 0.1, which one class in ten gives by chance, and
-the test rows must not be used before the end.
+Write an application that runs in a single code cell of Python.
+1. Download the training and test photographs of CIFAR-10 into the folder cifar10 with
+torchvision.datasets.CIFAR10. Turn the photographs into tensors of n × 3 × 32 × 32 and standardise
+every colour
+channel with the mean and the standard deviation of the training photographs.
+2. Build a small vision transformer: it cuts three-channel images of 32 × 32 pixels into 64 tokens
+with
+nn.Conv2d(3, 64, 4, stride=4), adds a learned class token and 65 learned positions, applies 4
+transformer blocks
+of LayerNorm, attention with 4 heads and a two-layer network with GELU (64 → 128 → 64), and turns
+the class token,
+after a final LayerNorm, into ten classes with nn.Linear(64, 10). Build it with
+torch.manual_seed(2026) and train
+it for 5 epochs with AdamW (learning rate 0.001, weight decay 0.05), shuffled groups of 128
+photographs and the
+cross-entropy. Shift every group by up to 4 pixels in each direction and mirror it from left to
+right half of
+the time. Keep the test accuracy as cifar_accuracy.
+3. Download the file list of CAMUS from
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/camus/camus_files.csv
+(columns: patient, split, file, item_id). Take the first 200 patients of the training split and all
+patients of
+the validation and testing splits; download the ED and ES frames of the 2CH and 4CH views of these
+patients
+(<patient>_<view>_<phase>.nii.gz) and their files Info_2CH.cfg from
+https://humanheart-project.creatis.insa-lyon.fr/database/api/v1/item/<item_id>/download
+into camus/<patient>/<file>; skip the files that are already there. Read the frames with nibabel,
+transpose
+them with .T, resize them to 32 × 32 pixels and divide by 255. For every view, the ED frame, the ES
+frame and the
+difference ES − ED make three channels; the label is an EF below 50 in the file Info_2CH.cfg.
+4. Compare two starts of the network: random weights and a copy of the network trained on CIFAR-10
+whose last
+layer is replaced with nn.Linear(64, 1). Train each for 30 epochs with Adam (learning rate 0.0005),
+groups of 32
+pairs and the binary cross-entropy, and keep the weights of the epoch with the best validation AUC.
+Keep the two
+test AUCs as auc_random and auc_cifar and print them.
 ```
 
-**Expected result:** "answer": a test AUC between 0.5 and 1.0, which varies from computer to computer and with the copy of the echocardiograms
+**Expected result.** The accuracy of the small network on the test photographs of CIFAR-10 is above 40 percent (cifar_accuracy; 0.600 in the code of the course). The test AUCs of the two starts on the echocardiograms are kept as auc_random and auc_cifar (0.783 and 0.816 in the code of the course).
 
-## Stop 2: Stenoses on synthetic and on real angiograms
+## Stop 6: A convolutional network, a vision transformer and a hybrid model on the patches of synthetic angiograms
 
-*[Lecture page: practice stop 2](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-07/lecture.html#stop-2) · Jupyter notebook: «Stop 2 · Prompt and application», [open in Colab](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-07/NB07_vision_transformers.ipynb#scrollTo=stop-2-prompt)*
+[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-07/NB07_vision_transformers.ipynb#scrollTo=stop-6-prompt) · [Topic 7 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-07/lecture.html#topic-7)
 
-A small convolutional network learns to recognise patches of 64 × 64 pixels centred on a significant stenosis, first on the synthetic angiograms of the virtual clinic. The same network is then tested on the real angiograms of ARCADE, without any change, and finally trained again on the training angiograms of ARCADE.
-
-### Prompt 2.1: A small convolutional network on synthetic angiograms
-
-**Goal.** Train a small convolutional network on patches of the synthetic angiograms and measure it on the patches of the test patients.
+### Prompt 6.1: A convolutional network, a vision transformer and a hybrid model on synthetic patches
 
 ```text
-Role: You are helping a cardiologist who does not write code. The code will be pasted into a Jupyter
-notebook and run there.
-Context: The cardiologist wants to know whether a small network can learn from coronary angiograms
-whether a small square of an image is centred on a significant stenosis.
-Data: The notebook holds a table named "data" with patches of 64 × 64 pixels cut from the synthetic
-coronary angiograms of the virtual clinic, two views for each of 500 patients (training 300
-patients, validation 100, test 100). Each row is a patch: "set" gives its set ("training",
-"validation" or "test"), "patient" the patient, and each cell of "patch" holds the patch as an image
-of 64 × 64 pixels with grey values from 0 to 1. "stenosis" is 1 when the patch is centred within 6
-pixels of a significant stenosis (50 percent or more in the left main coronary artery, 70 percent or
-more elsewhere) and 0 when it lies on a vessel at least 48 pixels from every stenosis.
-Task: Standardise every patch on its own: Subtract the mean of its grey values and divide by their
-standard deviation plus 0.02. Build a small convolutional network for one patch of 64 × 64 pixels
-with one channel: four blocks, each a convolution with filters of 3 × 3 pixels and a padding of one
-pixel (16, 32, 64 and 64 filters), batch normalisation, ReLU and max pooling of 2 × 2; then the mean
-of every channel over its positions and a linear layer with one output, the logit of a stenosis.
-Train the network on the training patches for 8 epochs, in shuffled groups of 64 patches, with the
-binary cross-entropy loss on the logit and the Adam optimiser with a learning rate of 0.001. As data
-augmentation, turn every group by a random quarter turn and mirror it from left to right with a
-probability of one half. After every epoch, compute the AUC of the probabilities of the validation
-patches, and at the end keep the weights of the epoch with the largest validation AUC. Fix the
-random seed to 2026 so that the result can be repeated. Then compute the probabilities of the test
-patches and their AUC against the column "stenosis".
-Constraints: Use only this table. The code must not read files, download anything from the internet
-or install programs.
-Output: Print the number of trainable weights and the validation AUC of every epoch, and keep the
-test AUC, with three decimals, under the name "answer".
-Test: The network must have 60,641 trainable weights, and the test patches must not be used before
-the last step.
+Write an application that runs in a single code cell of Python.
+1. Download the patches of the synthetic angiograms of the virtual clinic from
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/angiograms/
+as patches_training.npz, patches_validation.npz and patches_test.npz; do not download a file again
+if it is
+already there. Every file holds the arrays X (n × 64 × 64, 0-255) and y (1 for a patch whose centre
+lies on a
+significant stenosis). Divide X by 255 and standardise every patch on its own: (patch − mean) /
+(standard
+deviation + 0.02).
+2. Build three networks with PyTorch. Convolutional network: four blocks of 16, 32, 64 and 64
+channels, each a
+convolution of 3 × 3, batch normalisation, ReLU and a max pooling of 2 × 2, the mean of every
+channel over the
+positions and a linear layer with one output. Vision transformer: squares of 8 × 8 pixels, 64
+numbers per token,
+a learned class token and positions, 4 transformer blocks with 4 heads (LayerNorm, attention, a
+network
+64 → 128 → 64 with GELU, residual connections) and one output from the class token. Hybrid model:
+three
+convolution blocks of 16, 32 and 64 channels turn the patch into 8 × 8 positions; these positions,
+with a class
+token and learned positions, become the tokens of 2 transformer blocks.
+3. Build every network with torch.manual_seed(2026) and train it for 8 epochs with Adam (learning
+rate 0.001),
+shuffled groups of 64 patches and the binary cross-entropy. Turn every group by a random quarter
+turn and mirror
+it half of the time. After every epoch, compute the validation AUC and keep the weights of the best
+epoch.
+4. Print the number of weights and the test AUC of every network as a table; keep the three test
+AUCs as
+auc_cnn, auc_vit and auc_hybrid.
 ```
 
-**Expected result:** "answer" = 0.965
+**Expected result.** The AUC of the convolutional network on the synthetic test patches is above 0.9 (auc_cnn), and those of the vision transformer and the hybrid model are above 0.7 (auc_vit and auc_hybrid); the code of the course gives 0.965, 0.855 and 0.968.
 
-### Prompt 2.2: The same network on real angiograms
+## Stop 7: Stenoses on the real angiograms of ARCADE
 
-**Goal.** Test a network that learned only from synthetic angiograms on the real angiograms of ARCADE.
+[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-07/NB07_vision_transformers.ipynb#scrollTo=stop-7-prompt) · [Topic 8 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-07/lecture.html#topic-8)
+
+### Prompt 7.1: From synthetic to real angiograms
 
 ```text
-Role: You are helping a cardiologist who does not write code. The code will be pasted into a Jupyter
-notebook and run there.
-Context: The cardiologist wants to know how a network that learned to find stenoses on synthetic
-angiograms does on real X-ray angiograms that it has never seen.
-Data: The notebook holds a table named "data" with the test patches of two sources: 1,700 patches of
-64 × 64 pixels from the synthetic coronary angiograms of the virtual clinic and 3,088 from the real
-X-ray angiograms of ARCADE, a public data set. Each row is a patch: "source" gives its source
-("synthetic" or "ARCADE"), "stenosis" is 1 for a patch centred on a stenosis and 0 for a patch on a
-vessel far from every stenosis, and "probability" is the probability of a stenosis given by a small
-convolutional network of the course that learned from the synthetic training patches only.
-Task: Compute, for each source separately, the area under the ROC curve (AUC) of the column
-"probability" against the column "stenosis", and the difference, synthetic minus ARCADE.
-Constraints: Use only this table. The code must not read files, download anything from the internet
-or install programs.
-Output: Print the two AUCs and their difference, and keep the AUC of the source "ARCADE", with three
-decimals, under the name "answer".
-Test: Each AUC must be computed from the patches of its own source only.
+Write an application that runs in a single code cell of Python.
+1. Download ARCADE from https://zenodo.org/records/10390295/files/arcade.zip?download=1 into the
+folder arcade
+(451.6 MB; do not download it if arcade/stenosis/test/annotations/test.json is already there), check
+that its MD5
+checksum is c5b1973ade06f7dff210f878161e1a76 and unpack only the files that start with
+arcade/stenosis/. For each
+of the sets train, val and test, read stenosis/<set>/annotations/<set>.json (COCO format: images and
+annotations; bbox = x, y, width, height), and read the images from stenosis/<set>/images/ as grey
+values from 0
+to 1.
+2. Cut patches of 64 × 64 pixels from every angiogram (pad the image by 64 pixels with reflection):
+two positive
+patches around the centre of the box of every stenosis, shifted at random by up to 6 pixels in each
+direction;
+for every positive, three negative patches at random points that fall into the top 3 percent of
+skimage.morphology.black_tophat(image, disk(6)), lie at least 48 pixels inside the border and at
+least 48 pixels
+from every stenosis. Use np.random.default_rng(2026). Standardise every patch on its own: (patch −
+mean) /
+(standard deviation + 0.02).
+3. Download the synthetic patches of the virtual clinic from
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/angiograms/
+as patches_training.npz, patches_validation.npz and patches_test.npz (X 0-255, y) and standardise
+them in the
+same way. Train a convolutional network of four convolution blocks of 16, 32, 64 and 64 channels
+(convolution of
+3 × 3, batch normalisation, ReLU, max pooling of 2 × 2), the mean of the channels and one output on
+the synthetic
+patches: torch.manual_seed(2026), Adam (0.001), groups of 64 patches, a random quarter turn and
+mirroring, 8 epochs
+and the weights of the best validation AUC. Compute its test AUC on the synthetic test patches and
+on the test
+patches of ARCADE; keep the second as auc_syn_arcade.
+4. Train the same network in the same way on the training and validation patches of ARCADE and keep
+its test AUC
+as auc_arcade. Choose the threshold that gives a sensitivity of 0.90 on the validation patches;
+print the
+sensitivity, the specificity and the positive predictive value on the test patches at the prevalence
+of the
+patches and at a prevalence of 2 percent. Keep the value at 2 percent as ppv_2.
 ```
 
-**Expected result:** "answer" = 0.538
+**Expected result.** The AUC of the network trained on synthetic patches is below 0.7 on the test patches of ARCADE (auc_syn_arcade; 0.538 in the code of the course), and that of the network trained on ARCADE is above 0.75 (auc_arcade; 0.810). The positive predictive value at a prevalence of 2 percent is below 0.5 (ppv_2; 0.032).
 
-### Prompt 2.3: Training on real angiograms
+## Stop 8: Attention maps
 
-**Goal.** Train the same small network on the patches of the training angiograms of ARCADE.
+[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-07/NB07_vision_transformers.ipynb#scrollTo=stop-8-prompt) · [Topic 9 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-07/lecture.html#topic-9)
+
+### Prompt 8.1: Where does the vision transformer look?
 
 ```text
-Role: You are helping a cardiologist who does not write code. The code will be pasted into a Jupyter
-notebook and run there.
-Context: The cardiologist wants to know how well a small convolutional network finds stenoses on
-real coronary angiograms when it learns from real angiograms.
-Data: The notebook holds a table named "data" with patches of 64 × 64 pixels cut from the 1,500
-X-ray coronary angiograms of the stenosis set of ARCADE, a public data set (training 1,000
-angiograms, validation 200, test 300). Each row is a patch: "set" gives its set ("training",
-"validation" or "test"), "angiogram" the number of its angiogram, and each cell of "patch" holds the
-patch as an image of 64 × 64 pixels with grey values from 0 to 1. "stenosis" is 1 when the patch is
-centred within 6 pixels of the centre of a stenosis outlined by the experts and 0 when it lies on a
-vessel at least 48 pixels from every outlined stenosis and from the border of the image.
-Task: Standardise every patch on its own: Subtract the mean of its grey values and divide by their
-standard deviation plus 0.02. Build a small convolutional network for one patch of 64 × 64 pixels
-with one channel: four blocks, each a convolution with filters of 3 × 3 pixels and a padding of one
-pixel (16, 32, 64 and 64 filters), batch normalisation, ReLU and max pooling of 2 × 2; then the mean
-of every channel over its positions and a linear layer with one output, the logit of a stenosis.
-Train the network on the training patches for 8 epochs, in shuffled groups of 64 patches, with the
-binary cross-entropy loss on the logit and the Adam optimiser with a learning rate of 0.001. As data
-augmentation, turn every group by a random quarter turn and mirror it from left to right with a
-probability of one half. After every epoch, compute the AUC of the probabilities of the validation
-patches, and at the end keep the weights of the epoch with the largest validation AUC. Fix the
-random seed to 2026 so that the result can be repeated. Then compute the probabilities of the test
-patches and their AUC against the column "stenosis".
-Constraints: Use only this table. The code must not read files, download anything from the internet
-or install programs.
-Output: Print the number of trainable weights and the validation AUC of every epoch, and keep the
-test AUC, with three decimals, under the name "answer".
-Test: The network must have 60,641 trainable weights, and no patch of a test angiogram may be used
-for training.
+Write an application that runs in a single code cell of Python.
+1. Prepare the stenosis set of ARCADE as at Stop 7: Download the archive from
+https://zenodo.org/records/10390295/files/arcade.zip?download=1 into the folder arcade (do not
+download it if
+arcade/stenosis/test/annotations/test.json is already there), check its MD5 checksum
+(c5b1973ade06f7dff210f878161e1a76), unpack only the files of arcade/stenosis/ and cut positive and
+negative patches
+of 64 × 64 pixels from the sets train, val and test as at Stop 7 (np.random.default_rng(2026));
+standardise every
+patch with (patch − mean) / (standard deviation + 0.02).
+2. Build a small vision transformer of squares of 8 × 8 pixels, 64 numbers per token, a class token,
+learned
+positions and 4 transformer blocks with 4 heads; let the attention layer keep the weights of its
+last call
+(patch × head × 65 × 65). Build it with torch.manual_seed(2026) and train it with Adam (0.001),
+groups of 64
+patches, a random quarter turn and mirroring, 8 epochs and the weights of the best validation AUC.
+Keep its test
+AUC as auc_vit_arcade.
+3. For every test patch compute the attention rollout: Start with the identity matrix; in every
+block take the
+mean of the heads, make it 0.5 · A + 0.5 · I, scale the rows to 1 and multiply the result so far
+from the left
+by this matrix. Make a map of 8 × 8 from the shares that go from the row of the class token to the
+64 patches.
+4. In every map compute the share of the central 4 × 4 squares (rows and columns 2-5); keep the mean
+over the
+test patches with a stenosis as share_pos and over those without as share_neg. Draw two true
+positive and two
+true negative patches with their maps.
 ```
 
-**Expected result:** "answer" = 0.81
+**Expected result.** The AUC of the small vision transformer on the test patches of ARCADE is above 0.8 (auc_vit_arcade; 0.930 in the code of the course). The share of the 16 central tokens is kept as share_pos for the patches with a stenosis and as share_neg for those without one (0.323 and 0.311).
 
-## Stop 3: A convolutional network, a vision transformer and a hybrid
+## Weekly project: Stenosis detection on angiograms and attention maps
 
-*[Lecture page: practice stop 3](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-07/lecture.html#stop-3) · Jupyter notebook: «Stop 3 · Prompt and application», [open in Colab](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-07/NB07_vision_transformers.ipynb#scrollTo=stop-3-prompt)*
-
-A small vision transformer and a hybrid of convolutions and attention learn the patches of ARCADE in the same way as the convolutional network of Stop 2, so that the three can be compared on the same test angiograms. The last step asks where the vision transformer looks: how much of the attention of its class token falls on the centre of the patch, where the stenosis is.
-
-### Prompt 3.1: A small vision transformer
-
-**Goal.** Train a small vision transformer, which cuts every patch into 64 squares and lets them attend to each other, on the patches of ARCADE.
+[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-07/NB07_vision_transformers.ipynb#scrollTo=project)
 
 ```text
-Role: You are helping a cardiologist who does not write code. The code will be pasted into a Jupyter
-notebook and run there.
-Context: The cardiologist wants to compare a small vision transformer with a small convolutional
-network for finding stenoses on real coronary angiograms, both trained in the same way.
-Data: The notebook holds a table named "data" with patches of 64 × 64 pixels cut from the 1,500
-X-ray coronary angiograms of the stenosis set of ARCADE, a public data set (training 1,000
-angiograms, validation 200, test 300). Each row is a patch: "set" gives its set ("training",
-"validation" or "test"), "angiogram" the number of its angiogram, and each cell of "patch" holds the
-patch as an image of 64 × 64 pixels with grey values from 0 to 1. "stenosis" is 1 when the patch is
-centred within 6 pixels of the centre of a stenosis outlined by the experts and 0 when it lies on a
-vessel at least 48 pixels from every outlined stenosis and from the border of the image.
-Task: Standardise every patch on its own: Subtract the mean of its grey values and divide by their
-standard deviation plus 0.02. Build a small vision transformer for one patch of 64 × 64 pixels with
-one channel. Cut the patch into 64 squares of 8 × 8 pixels and map every square to 64 numbers with
-the same learned linear map. Put a learned class token of 64 numbers before the 64 tokens and add
-learned positions, one vector of 64 numbers for each of the 65 places, started from small random
-numbers with a standard deviation of 0.02. Pass the tokens through four transformer blocks. In each
-block, layer normalisation is followed by self-attention with four heads, whose output is added to
-the input of the block; a second layer normalisation is followed by a feed-forward network with a
-hidden layer of 128 units and the GELU activation, whose output is added again. At the end, take the
-class token, apply layer normalisation and a linear layer with one output, the logit of a stenosis.
-Train the network on the training patches for 8 epochs, in shuffled groups of 64 patches, with the
-binary cross-entropy loss on the logit and the Adam optimiser with a learning rate of 0.001. As data
-augmentation, turn every group by a random quarter turn and mirror it from left to right with a
-probability of one half. After every epoch, compute the AUC of the probabilities of the validation
-patches, and at the end keep the weights of the epoch with the largest validation AUC. Fix the
-random seed to 2026 so that the result can be repeated. Then compute the probabilities of the test
-patches and their AUC against the column "stenosis".
-Constraints: Use only this table. The code must not read files, download anything from the internet
-or install programs.
-Output: Print the number of trainable weights and the validation AUC of every epoch, and keep the
-test AUC, with three decimals, under the name "answer".
-Test: The network must have 142,465 trainable weights, and no patch of a test angiogram may be used
-for training.
+Write an application that runs in a single code cell of Python.
+1. Prepare the stenosis set of ARCADE and its patches as in prompt 7.1. Train the three networks of
+prompt 6.1 (the convolutional network, the vision transformer and the hybrid model) in the same way
+on the training and validation patches of ARCADE.
+2. Compute the test AUC of every network. Make 2,000 bootstrap samples that draw the test angiograms
+with replacement (np.random.default_rng(2026)); compute the AUC of the three networks in every
+sample and print, as a table, the 95 percent interval of every network and the mean and 95 percent
+interval of the difference of the vision transformer and of the hybrid model to the convolutional
+network. Keep the test AUCs in a dictionary named aucs.
+3. For every network, choose the threshold that gives a sensitivity of 0.90 on the validation
+patches and print the sensitivity, the specificity and the positive predictive value on the test
+patches at the prevalence of the patches and at a prevalence of 2 percent.
+4. With the network of the highest test AUC, scan each of the 300 test angiograms with a window of
+64 × 64 pixels every 32 pixels (pad the image by 32 pixels with reflection and standardise every
+window). Count a stenosis as found when a window whose centre lies within 32 pixels of the centre of
+its box reaches the threshold; keep the share of stenoses found as found_share and print the mean
+number of windows above the threshold far from the stenoses per angiogram.
+5. Compute the attention rollout of the vision transformer and of the hybrid model of step 1 for
+every test patch as in prompt 8.1 (start with the identity matrix; in every block take the mean of
+the heads, make 0.5 · A + 0.5 · I, scale the rows to 1 and multiply the result so far from the left
+by this matrix; make the shares of the class token over the 64 tokens a map of 8 × 8). For every
+network, keep the mean share of the central 4 × 4 tokens on the test patches with and without a
+stenosis in a dictionary named att_share. Draw two found stenoses, two missed stenoses and two false
+alarms at the threshold of the vision transformer with their maps.
+6. Train the hybrid model on the synthetic patches of prompt 6.1 and choose its threshold for a
+sensitivity of 0.90 on the synthetic validation patches. Scan the angiograms VC-2427_left.png and
+VC-2427_right.png in the same way, draw the probabilities as a heat map over the angiograms and add
+the boxes of VC-2427_stenoses.csv. For every stenosis, keep whether a window around it reaches the
+threshold in a dictionary named case_found, whose keys are the vessel and the stenosis in percent.
 ```
 
-**Expected result:** "answer" = 0.93
+**Expected result.** The AUCs of the three networks on the test patches of ARCADE are above 0.75 (aucs; in the code of the course 0.810 for the convolutional network, 0.930 for the vision transformer and 0.936 for the hybrid model). When the best network scans the whole test angiograms, more than half of the stenoses are found with at least one alarm window (found_share; 0.997). The shares of attention are in the dictionary att_share, and whether the three stenoses of patient VC-2427 are found is in the dictionary case_found.
 
-### Prompt 3.2: A hybrid of convolutions and attention
+## Fix prompt
 
-**Goal.** Train a hybrid model: three convolution blocks first, then two transformer blocks on the positions of their output.
-
-```text
-Role: You are helping a cardiologist who does not write code. The code will be pasted into a Jupyter
-notebook and run there.
-Context: The cardiologist wants to know whether a network that first looks at small neighbourhoods
-with convolutions and then relates the parts of the patch with attention finds stenoses on real
-angiograms better than either kind alone.
-Data: The notebook holds a table named "data" with patches of 64 × 64 pixels cut from the 1,500
-X-ray coronary angiograms of the stenosis set of ARCADE, a public data set (training 1,000
-angiograms, validation 200, test 300). Each row is a patch: "set" gives its set ("training",
-"validation" or "test"), "angiogram" the number of its angiogram, and each cell of "patch" holds the
-patch as an image of 64 × 64 pixels with grey values from 0 to 1. "stenosis" is 1 when the patch is
-centred within 6 pixels of the centre of a stenosis outlined by the experts and 0 when it lies on a
-vessel at least 48 pixels from every outlined stenosis and from the border of the image.
-Task: Standardise every patch on its own: Subtract the mean of its grey values and divide by their
-standard deviation plus 0.02. Build a hybrid network for one patch of 64 × 64 pixels with one
-channel. Three convolution blocks, each a convolution with filters of 3 × 3 pixels and a padding of
-one pixel (16, 32 and 64 filters), batch normalisation, ReLU and max pooling of 2 × 2, turn the
-patch into 8 × 8 positions of 64 numbers. These 64 positions are the tokens of a small transformer:
-Put a learned class token of 64 numbers before them, add learned positions for the 65 places,
-started from small random numbers with a standard deviation of 0.02, and pass the tokens through two
-transformer blocks. In each block, layer normalisation is followed by self-attention with four
-heads, whose output is added to the input of the block; a second layer normalisation is followed by
-a feed-forward network with a hidden layer of 128 units and the GELU activation, whose output is
-added again. At the end, take the class token, apply layer normalisation and a linear layer with one
-output, the logit of a stenosis. Train the network on the training patches for 8 epochs, in shuffled
-groups of 64 patches, with the binary cross-entropy loss on the logit and the Adam optimiser with a
-learning rate of 0.001. As data augmentation, turn every group by a random quarter turn and mirror
-it from left to right with a probability of one half. After every epoch, compute the AUC of the
-probabilities of the validation patches, and at the end keep the weights of the epoch with the
-largest validation AUC. Fix the random seed to 2026 so that the result can be repeated. Then compute
-the probabilities of the test patches and their AUC against the column "stenosis".
-Constraints: Use only this table. The code must not read files, download anything from the internet
-or install programs.
-Output: Print the number of trainable weights and the validation AUC of every epoch, and keep the
-test AUC, with three decimals, under the name "answer".
-Test: The network must have 94,881 trainable weights, and no patch of a test angiogram may be used
-for training.
-```
-
-**Expected result:** "answer" = 0.934
-
-### Prompt 3.3: Where does the vision transformer look?
-
-**Goal.** Measure how much of the attention of the class token of the vision transformer falls on the centre of the patch, where a stenosis lies.
+If the code of a prompt stops with an error, or if the check cell prints *not yet*, send the text below to the AI tool. Replace the square brackets with the whole error message, or with the text of the check cell.
 
 ```text
-Role: You are helping a cardiologist who does not write code. The code will be pasted into a Jupyter
-notebook and run there.
-Context: The cardiologist wants to know whether the attention of a vision transformer that finds
-stenoses on angiograms falls where the stenosis is, before reading its attention maps as an
-explanation.
-Data: The notebook holds a table named "data" with the 3,088 test patches of 64 × 64 pixels of
-ARCADE, a public data set of X-ray coronary angiograms. Each row is a patch: "angiogram" gives the
-number of its angiogram, "stenosis" is 1 for a patch centred on a stenosis outlined by the experts
-and 0 for a patch on a vessel far from every stenosis, and each cell of "attention" holds a table of
-8 × 8 numbers that add up to 1: the attention that the class token of the small vision transformer
-of the course pays to each of the 64 squares of 8 × 8 pixels of the patch, followed through its four
-layers (attention rollout). The four central squares cover the central 16 × 16 pixels of the patch,
-rows and columns 4 and 5 when they are counted from 1.
-Task: For every patch, add up the attention of the four central squares. Compute the mean of this
-share over the patches with a stenosis and over the others, and compare both with 4/64 = 0.0625, the
-share of the four squares if the attention were spread evenly.
-Constraints: Use only this table. The code must not read files, download anything from the internet
-or install programs.
-Output: Print the two means, and keep the mean of the patches with a stenosis, with three decimals,
-under the name "answer".
-Test: Every share must lie between 0 and 1.
-```
-
-**Expected result:** "answer" = 0.153
-
-## Prompts for repairing, explaining and reviewing code
-
-These prompts work with the code of any step. The parts in square brackets are replaced before the prompt is sent.
-
-### Repair code that runs but does not pass the check
-
-```text
-The code below was written for this task: [paste the Task line of the prompt]. It runs, but the
-check of the course prints "not yet". Find the error, explain it in two sentences and return the
-corrected code. The result must still be kept under the name "answer".
-
-[paste the code here]
-```
-
-### Understand an error message
-
-```text
-Running the code below in a Jupyter notebook gives the error message that follows. Explain the cause
-in plain language and return the corrected code.
-
-[paste the code here]
-
-[paste the error message here]
-```
-
-### Explain the code
-
-```text
-Explain the code below line by line for a physician who does not write code. Then name two ways in
-which it could give a wrong result without an error message.
-
-[paste the code here]
-```
-
-### Ask for a review of an image pipeline
-
-```text
-Review the code below, which trains or tests a network on medical images and reports its accuracy.
-Check six points. Are the sets split by patient, or at least by image, so that no patch or frame of
-one patient or image lies on both sides? Are the normalisation, the thresholds and every other
-choice learned on the training and validation sets only? Does every augmentation keep the meaning of
-the label, for example no mirror when the label depends on the side? Is every image prepared at test
-time exactly as in training, with the same size, range of values and scaling of a pretrained
-network? Is the result reported at the level of the decision and at a realistic prevalence, for
-example the lesion sensitivity and the false detections per image of a detector rather than the AUC
-of curated patches? Could any image or header of a real patient leave the institution? For each
-point, quote the line concerned, say whether it is right, and give the corrected code where it is
-not.
-```
-
-## Prompts of the weekly project
-
-The [weekly project](README.md#weekly-project) can be built with four prompts, one for each step. The section *Weekly project* at the end of the Jupyter notebook prepares the table of each prompt and opens on its own. The project has no check and no ready code, because its results go into the report. The test of a step must hold before the next prompt is sent, and the report lists all four prompts in the AI usage log.
-
-### Project step 1: Three networks, one test
-
-```text
-Role: You are helping a cardiologist who does not write code. The code will be pasted into a Jupyter
-notebook and run there.
-Context: The cardiologist wants to compare a convolutional network, a vision transformer and a
-hybrid for finding stenoses on real coronary angiograms, trained in the same way and tested on the
-same angiograms.
-Data: The notebook holds a table named "data" with patches of 64 × 64 pixels cut from the 1,500
-X-ray coronary angiograms of the stenosis set of ARCADE, a public data set (training 1,000
-angiograms, validation 200, test 300). Each row is a patch: "set" gives its set ("training",
-"validation" or "test"), "angiogram" the number of its angiogram, and each cell of "patch" holds the
-patch as an image of 64 × 64 pixels with grey values from 0 to 1. "stenosis" is 1 when the patch is
-centred within 6 pixels of the centre of a stenosis outlined by the experts and 0 when it lies on a
-vessel at least 48 pixels from every outlined stenosis and from the border of the image.
-Task: Standardise every patch on its own: Subtract the mean of its grey values and divide by their
-standard deviation plus 0.02. Build three networks. First: Build a small convolutional network for
-one patch of 64 × 64 pixels with one channel: four blocks, each a convolution with filters of 3 × 3
-pixels and a padding of one pixel (16, 32, 64 and 64 filters), batch normalisation, ReLU and max
-pooling of 2 × 2; then the mean of every channel over its positions and a linear layer with one
-output, the logit of a stenosis. Second: Build a small vision transformer for one patch of 64 × 64
-pixels with one channel. Cut the patch into 64 squares of 8 × 8 pixels and map every square to 64
-numbers with the same learned linear map. Put a learned class token of 64 numbers before the 64
-tokens and add learned positions, one vector of 64 numbers for each of the 65 places, started from
-small random numbers with a standard deviation of 0.02. Pass the tokens through four transformer
-blocks. In each block, layer normalisation is followed by self-attention with four heads, whose
-output is added to the input of the block; a second layer normalisation is followed by a
-feed-forward network with a hidden layer of 128 units and the GELU activation, whose output is added
-again. At the end, take the class token, apply layer normalisation and a linear layer with one
-output, the logit of a stenosis. Third: Build a hybrid network for one patch of 64 × 64 pixels with
-one channel. Three convolution blocks, each a convolution with filters of 3 × 3 pixels and a padding
-of one pixel (16, 32 and 64 filters), batch normalisation, ReLU and max pooling of 2 × 2, turn the
-patch into 8 × 8 positions of 64 numbers. These 64 positions are the tokens of a small transformer:
-Put a learned class token of 64 numbers before them, add learned positions for the 65 places,
-started from small random numbers with a standard deviation of 0.02, and pass the tokens through two
-transformer blocks. In each block, layer normalisation is followed by self-attention with four
-heads, whose output is added to the input of the block; a second layer normalisation is followed by
-a feed-forward network with a hidden layer of 128 units and the GELU activation, whose output is
-added again. At the end, take the class token, apply layer normalisation and a linear layer with one
-output, the logit of a stenosis. Train each network on the training patches for 8 epochs, in
-shuffled groups of 64 patches, with the binary cross-entropy loss on the logit and the Adam
-optimiser with a learning rate of 0.001. As data augmentation, turn every group by a random quarter
-turn and mirror it from left to right with a probability of one half. After every epoch, compute the
-AUC of the probabilities of the validation patches, and at the end keep the weights of the epoch
-with the largest validation AUC. Fix the random seed to 2026 so that the result can be repeated.
-Then compute the probabilities of the test patches and their AUC against the column "stenosis". Draw
-2,000 bootstrap samples of the 300 test angiograms with replacement, keeping all patches of every
-angiogram drawn, and give every AUC a 95 percent interval from the 2.5th to the 97.5th percentile.
-Fix the random seed to 2026 so that the result can be repeated. In the same samples, compute the
-difference of the AUC of the vision transformer and of the hybrid to that of the convolutional
-network.
-Constraints: Use only this table. The code must not read files, download anything from the internet
-or install programs.
-Output: Show a table with one row for each network, its trainable weights, its training time and its
-test AUC with the interval, and the two differences with their intervals; keep the largest test AUC,
-with three decimals, under the name "answer".
-Test: The three networks must have 60,641, 142,465 and 94,881 trainable weights, and the intervals
-must come from angiograms, not from patches.
-```
-
-### Project step 2: A threshold for the laboratory
-
-```text
-Role: You are helping a cardiologist who does not write code. The code will be pasted into a Jupyter
-notebook and run there.
-Context: The cardiologist wants to know what the networks for stenoses on angiograms would give in
-practice at a fixed threshold, among curated patches and among the windows of a whole angiogram,
-where a stenosis is rare.
-Data: The notebook holds a table named "data" with the 6,336 validation and test patches of 64 × 64
-pixels of ARCADE, a public data set of X-ray coronary angiograms (validation 200 angiograms, test
-300). Each row is a patch: "set" gives its set ("validation" or "test"), "angiogram" the number of
-its angiogram, "stenosis" is 1 for a patch centred on a stenosis outlined by the experts and 0 for a
-patch on a vessel far from every stenosis, and the three columns "convolutional network", "vision
-transformer" and "hybrid" give the probability of a stenosis from the three small networks of the
-course, trained on the training patches.
-Task: For each of the three networks, choose on the patches of the set "validation" the threshold
-that 90 percent of the patches with a stenosis reach. Apply it to the patches of the set "test" and
-compute the sensitivity, the specificity and the positive predictive value. Then compute the
-positive predictive value that the same sensitivity and specificity would give at a prevalence of 2
-percent: the sensitivity times 0.02, divided by itself plus one minus the specificity times 0.98.
-Constraints: Use only this table. The code must not read files, download anything from the internet
-or install programs.
-Output: Show a table with one row for each network, its threshold and the four values, and keep the
-positive predictive value of the hybrid at a prevalence of 2 percent, with three decimals, under the
-name "answer".
-Test: The thresholds must be chosen on the validation patches only, and every value must lie between
-0 and 1.
-```
-
-### Project step 3: A detector for whole angiograms
-
-```text
-Role: You are helping a cardiologist who does not write code. The code will be pasted into a Jupyter
-notebook and run there.
-Context: The cardiologist wants a program that marks the stenoses on whole coronary angiograms, with
-about one false detection per angiogram, and wants to know which share of the stenoses it finds.
-Data: The notebook holds a table named "data" with the 1,500 X-ray coronary angiograms of the
-stenosis set of ARCADE, a public data set (training 1,000, validation 200, test 300). Each row is an
-angiogram: "set" gives its set ("training", "validation" or "test"), "angiogram" its number, each
-cell of "image" holds the angiogram as an image of 512 × 512 pixels with grey values from 0 to 255,
-and "stenoses" lists the centres of the stenoses outlined by the experts, each as (column, row) in
-pixels counted from 0.
-Task: Bring every image to grey values from 0 to 1. From every angiogram cut windows of 64 × 64
-pixels: four for every stenosis, centred on it and shifted at random by up to 16 pixels in each
-direction (label 1); and, for every stenosis, six windows centred on dark thin structures at least
-48 pixels from the border of the image, among the pixels with the largest 3 percent of the values of
-a black top-hat with a disk of radius 6, and six windows at random places, all at least 48 pixels
-from every stenosis (label 0). Standardise every patch on its own: Subtract the mean of its grey
-values and divide by their standard deviation plus 0.02. Build a hybrid network for one patch of 64
-× 64 pixels with one channel. Three convolution blocks, each a convolution with filters of 3 × 3
-pixels and a padding of one pixel (16, 32 and 64 filters), batch normalisation, ReLU and max pooling
-of 2 × 2, turn the patch into 8 × 8 positions of 64 numbers. These 64 positions are the tokens of a
-small transformer: Put a learned class token of 64 numbers before them, add learned positions for
-the 65 places, started from small random numbers with a standard deviation of 0.02, and pass the
-tokens through two transformer blocks. In each block, layer normalisation is followed by
-self-attention with four heads, whose output is added to the input of the block; a second layer
-normalisation is followed by a feed-forward network with a hidden layer of 128 units and the GELU
-activation, whose output is added again. At the end, take the class token, apply layer normalisation
-and a linear layer with one output, the logit of a stenosis. Train the network on the training
-patches for 8 epochs, in shuffled groups of 64 patches, with the binary cross-entropy loss on the
-logit and the Adam optimiser with a learning rate of 0.001. As data augmentation, turn every group
-by a random quarter turn and mirror it from left to right with a probability of one half. After
-every epoch, compute the AUC of the probabilities of the validation patches, and at the end keep the
-weights of the epoch with the largest validation AUC. Fix the random seed to 2026 so that the result
-can be repeated. Then scan every validation and test angiogram with windows of 64 × 64 pixels whose
-centres lie every 16 pixels, starting at 8, with the image extended at its borders by reflection,
-and compute the probability of every window. A detection is a window whose probability is at least
-the threshold and is the largest among the windows of its neighbourhood of 5 × 5 centres. A stenosis
-is found when a detection lies within 32 pixels of it, and every other detection is false. Choose
-the smallest threshold from 0.50 to 0.99 in steps of 0.01 that gives at most one false detection per
-angiogram on the validation angiograms, and apply it to the test angiograms.
-Constraints: Use only this table. The code must not read files, download anything from the internet
-or install programs.
-Output: Print the chosen threshold. Then show a table with one row for each of the thresholds 0.50,
-0.70, 0.90 and the chosen one: the number of stenoses found out of all stenoses of the test
-angiograms and the false detections per test angiogram. Keep the share of the stenoses found at the
-chosen threshold, with three decimals, under the name "answer".
-Test: The threshold must be chosen on the validation angiograms only, and the test angiograms must
-hold 386 stenoses.
-```
-
-### Project step 4: The errors read by a cardiologist
-
-```text
-Role: You are helping a cardiologist who does not write code. The code will be pasted into a Jupyter
-notebook and run there.
-Context: The cardiologist wants to see the stenoses that a detector misses and the places that it
-marks wrongly, to judge what such a tool could do in the catheterisation laboratory.
-Data: The notebook holds a table named "data" with the 300 test angiograms of ARCADE, a public data
-set of X-ray coronary angiograms. Each row is an angiogram: "angiogram" gives its number, each cell
-of "image" holds it as an image of 512 × 512 pixels with grey values from 0 to 255, "stenoses" lists
-the centres of the stenoses outlined by the experts as (column, row) in pixels counted from 0, each
-cell of "probabilities" holds a table of 32 × 32 probabilities of a stenosis from the detector of
-the course, one for every window of 64 × 64 pixels whose centre lies at 8, 24, 40 and so on up to
-504 pixels in each direction, and "threshold" holds the threshold of the detector, chosen on the
-validation angiograms for at most one false detection per angiogram.
-Task: A detection is a window whose probability is at least the threshold and is the largest among
-the windows of its neighbourhood of 5 × 5 centres. A stenosis is found when a detection lies within
-32 pixels of it, and every other detection is false. For every angiogram, list the missed stenoses
-and the false detections with their probability. Then show five missed stenoses and the five false
-detections with the largest probabilities, each as the window of 128 × 128 pixels around it with the
-probabilities drawn over the image, the stenoses of the experts as circles and the detections as
-squares.
-Constraints: Use only this table. The code must not read files, download anything from the internet
-or install programs.
-Output: Show the ten windows, print the number of missed stenoses and of false detections, and keep
-the number of missed stenoses under the name "answer".
-Test: The missed stenoses and the found ones must add up to 386.
+The code you wrote did not give the expected result: [error message or text of the check cell].
+Explain the cause of the problem in two sentences and write the whole code again, corrected.
 ```
 
 ---

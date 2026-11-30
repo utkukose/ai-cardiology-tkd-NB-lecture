@@ -119,7 +119,7 @@ Search PubMed for one study, published in 2020 or later, that extracted diagnose
 
 ## Next week
 
-**[Week 7: Vision Transformer (ViT): the new generation of image processing](../../en/week-07/README.md)**
+**[Week 7: Vision Transformer (ViT): The new generation in image processing](../../en/week-07/README.md)**
 
 ---
 
