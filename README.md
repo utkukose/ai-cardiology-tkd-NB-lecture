@@ -22,7 +22,7 @@
 **Prof. Dr. Utku Kose**
 
 Full Professor, Department of Computer Engineering, Süleyman Demirel University, Isparta, Türkiye<br>
-Founding Director, AI Application and Research Center (YAZEM), Süleyman Demirel University<br>
+Founding Director, Artificial Intelligence Application and Research Center (AIARC / YAZEM), Süleyman Demirel University<br>
 Head of the Computer Science Division, Department of Computer Engineering, Süleyman Demirel University<br>
 Additional affiliations: University of North Dakota (USA), Universidad Panamericana (Mexico City, Mexico), Vel Tech University (Chennai, India)<br>
 IEEE Senior Member, ACM Professional Member
@@ -236,7 +236,7 @@ This course was developed through human-AI collaboration. Human intellectual kno
 **Prof. Dr. Utku Kose**
 
 Full Professor, Department of Computer Engineering, Süleyman Demirel University, Isparta, Türkiye<br>
-Founding Director, AI Application and Research Center (YAZEM), Süleyman Demirel University<br>
+Founding Director, Artificial Intelligence Application and Research Center (AIARC / YAZEM), Süleyman Demirel University<br>
 Head of the Computer Science Division, Department of Computer Engineering, Süleyman Demirel University<br>
 Additional affiliations: University of North Dakota (USA), Universidad Panamericana (Mexico City, Mexico), Vel Tech University (Chennai, India)<br>
 IEEE Senior Member, ACM Professional Member
