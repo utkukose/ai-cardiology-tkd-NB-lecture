@@ -5,18 +5,21 @@ Türk Kardiyoloji Derneği · İlk sürüm: Kasım 2026
 
 [3. hafta](README.md) · [English](../../en/week-03/PROMPTS.md)
 
-Bu dosyada 3. haftanın bütün prompt (istem) metinleri bir arada verilmektedir. Bu metinler, Python Notebook'taki durakların *Prompt ile uygulama* bölümlerinde yer alan promptlar, haftanın projesinin promptu ve düzeltme promptudur. Her prompt, verinin indirilmesinden sonuca kadar uygulamanın tamamını bir YZ aracına yazdırmaktadır. GitHub'da her promptun sağ üst köşesinde bir kopyalama düğmesi bulunmaktadır.
+Bu dosyada 3. haftanın bütün prompt (istem) metinleri bir arada verilmektedir. Bu metinler, Python Notebook'taki uygulamaların *Prompt ile uygulama* bölümlerinde yer alan promptlar, haftanın projesinin promptu ve düzeltme promptudur. Her prompt, verinin indirilmesinden sonuca kadar uygulamanın tamamını bir YZ aracına yazdırmaktadır. GitHub'da her promptun sağ üst köşesinde bir kopyalama düğmesi bulunmaktadır.
 
 Promptlarda hasta verisi bulunmamaktadır ve promptlara hasta verisi eklenmemelidir. Gerçek hasta verileri yalnızca kurumun bilgisayarında işlenmelidir; bu veriler hiçbir zaman bir prompta, Google Colab'a ya da bir YZ aracına konmamalıdır.
 
 1. [Bir promptun kullanımı](#bir-promptun-kullan%C4%B1m%C4%B1)
-2. [Durak 1: ACDC'den ölçümlere](#durak-1-acdcden-%C3%B6l%C3%A7%C3%BCmlere)
-3. [Durak 2: Bir nöron ve küçük bir ağ](#durak-2-bir-n%C3%B6ron-ve-k%C3%BC%C3%A7%C3%BCk-bir-a%C4%9F)
-4. [Durak 3: Görüntüler ve konvolüsyon işlemi](#durak-3-g%C3%B6r%C3%BCnt%C3%BCler-ve-konvol%C3%BCsyon-i%C5%9Flemi)
-5. [Durak 4: Sine MR için bir evrişimli sinir ağı](#durak-4-sine-mr-i%C3%A7in-bir-evri%C5%9Fimli-sinir-a%C4%9F%C4%B1)
-6. [Durak 5: Mini proje: EchoNet-Dynamic (isteğe bağlı)](#durak-5-mini-proje-echonet-dynamic-iste%C4%9Fe-ba%C4%9Fl%C4%B1)
-7. [Haftanın projesi: Görüntüleme laboratuvarı](#haftan%C4%B1n-projesi-g%C3%B6r%C3%BCnt%C3%BCleme-laboratuvar%C4%B1)
-8. [Düzeltme promptu](#d%C3%BCzeltme-promptu)
+2. [Durak 1: ACDC ölçümleri ve bir sinir ağı](#durak-1-acdc-%C3%B6l%C3%A7%C3%BCmleri-ve-bir-sinir-a%C4%9F%C4%B1)
+   - [Uygulama 1.1: ACDC'den ölçümlere](#uygulama-11-acdcden-%C3%B6l%C3%A7%C3%BCmlere)
+   - [Uygulama 1.2: Bir nöron ve küçük bir ağ](#uygulama-12-bir-n%C3%B6ron-ve-k%C3%BC%C3%A7%C3%BCk-bir-a%C4%9F)
+3. [Durak 2: Sine MR görüntüleri ve bir evrişimli sinir ağı](#durak-2-sine-mr-g%C3%B6r%C3%BCnt%C3%BCleri-ve-bir-evri%C5%9Fimli-sinir-a%C4%9F%C4%B1)
+   - [Uygulama 2.1: Görüntüler ve konvolüsyon işlemi](#uygulama-21-g%C3%B6r%C3%BCnt%C3%BCler-ve-konvol%C3%BCsyon-i%C5%9Flemi)
+   - [Uygulama 2.2: Sine MR için bir evrişimli sinir ağı](#uygulama-22-sine-mr-i%C3%A7in-bir-evri%C5%9Fimli-sinir-a%C4%9F%C4%B1)
+4. [Durak 3: Mini proje: EchoNet-Dynamic (isteğe bağlı)](#durak-3-mini-proje-echonet-dynamic-iste%C4%9Fe-ba%C4%9Fl%C4%B1)
+   - [Uygulama 3.1: Mini proje: EchoNet-Dynamic ile normal ve anormal ekokardiyografi (isteğe bağlı)](#uygulama-31-mini-proje-echonet-dynamic-ile-normal-ve-anormal-ekokardiyografi-iste%C4%9Fe-ba%C4%9Fl%C4%B1)
+5. [Haftanın projesi: Görüntüleme laboratuvarı](#haftan%C4%B1n-projesi-g%C3%B6r%C3%BCnt%C3%BCleme-laboratuvar%C4%B1)
+6. [Düzeltme promptu](#d%C3%BCzeltme-promptu)
 
 ## Bir promptun kullanımı
 
@@ -28,11 +31,13 @@ Promptlarda hasta verisi bulunmamaktadır ve promptlara hasta verisi eklenmemeli
 | 4. Düzeltiniz | Kod hata verirse ya da kontrol hücresi *henüz değil* yazarsa düzeltme promptunu gönderiniz. Sonuç yine doğru değilse *Hazır kod* hücresini açıp çalıştırınız. |
 | 5. Açıklatınız ve kaydediniz | YZ aracından kodu sade bir dille açıklamasını isteyiniz; kullandığınız aracı, promptu ve neyi denetlediğinizi YZ kullanım günlüğünüze yazınız. |
 
-## Durak 1: ACDC'den ölçümlere
+## Durak 1: ACDC ölçümleri ve bir sinir ağı
 
-[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-03/NB03_derin_ogrenme_ve_evrisimli_aglar.ipynb#scrollTo=stop-1-prompt) · [Ders sayfasında Konu 1](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-03/ders.html#topic-1)
+### Uygulama 1.1: ACDC'den ölçümlere
 
-### Prompt 1.1: 90 hastanın ölçüm tablosu
+[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-03/NB03_derin_ogrenme_ve_evrisimli_aglar.ipynb#scrollTo=stop-1-1-prompt) · [Ders sayfasında Konu 1](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-03/ders.html#topic-1)
+
+#### Prompt 1.1: 90 hastanın ölçüm tablosu
 
 ```text
 Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
@@ -58,11 +63,11 @@ esv, ef, bsa ve lvedvi olsun. bsa değerini üç, diğer değerleri bir ondalık
 
 **Beklenen sonuç.** measurements tablosunda 90 satır bulunmaktadır; 101 numaralı hastanın EF değeri yaklaşık yüzde 29,9, LVEDVI değeri yaklaşık 115,6 mL/m²'dir.
 
-## Durak 2: Bir nöron ve küçük bir ağ
+### Uygulama 1.2: Bir nöron ve küçük bir ağ
 
-[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-03/NB03_derin_ogrenme_ve_evrisimli_aglar.ipynb#scrollTo=stop-2-prompt) · [Ders sayfasında Konu 2](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-03/ders.html#topic-2)
+[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-03/NB03_derin_ogrenme_ve_evrisimli_aglar.ipynb#scrollTo=stop-1-2-prompt) · [Ders sayfasında Konu 2](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-03/ders.html#topic-2)
 
-### Prompt 2.1: Kardiyomiyopati için bir nöron ve küçük bir ağ
+#### Prompt 1.2: Kardiyomiyopati için bir nöron ve küçük bir ağ
 
 ```text
 Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
@@ -97,11 +102,13 @@ network_accuracy adıyla sakla.
 
 **Beklenen sonuç.** Nöron da ağ da 30 test hastasının en az 27'sini doğru sınıflandırmakta, yani neuron_accuracy ve network_accuracy en az 0,9 olmaktadır.
 
-## Durak 3: Görüntüler ve konvolüsyon işlemi
+## Durak 2: Sine MR görüntüleri ve bir evrişimli sinir ağı
 
-[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-03/NB03_derin_ogrenme_ve_evrisimli_aglar.ipynb#scrollTo=stop-3-prompt) · [Ders sayfasında Konu 3](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-03/ders.html#topic-3)
+### Uygulama 2.1: Görüntüler ve konvolüsyon işlemi
 
-### Prompt 3.1: Bir sine MR kesitinde kenar filtresi
+[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-03/NB03_derin_ogrenme_ve_evrisimli_aglar.ipynb#scrollTo=stop-2-1-prompt) · [Ders sayfasında Konu 3](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-03/ders.html#topic-3)
+
+#### Prompt 2.1: Bir sine MR kesitinde kenar filtresi
 
 ```text
 Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
@@ -130,11 +137,11 @@ feature_map ve pooled. Üç dizinin boyutlarını yazdır.
 
 **Beklenen sonuç.** feature_map pozitif ve negatif değerler içeren 64 × 64'lük, pooled ise 32 × 32'lik bir dizidir.
 
-## Durak 4: Sine MR için bir evrişimli sinir ağı
+### Uygulama 2.2: Sine MR için bir evrişimli sinir ağı
 
-[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-03/NB03_derin_ogrenme_ve_evrisimli_aglar.ipynb#scrollTo=stop-4-prompt) · [Ders sayfasında Konu 4](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-03/ders.html#topic-4)
+[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-03/NB03_derin_ogrenme_ve_evrisimli_aglar.ipynb#scrollTo=stop-2-2-prompt) · [Ders sayfasında Konu 4](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-03/ders.html#topic-4)
 
-### Prompt 4.1: Normal kalp, DKMP ve HKMP için bir evrişimli ağ
+#### Prompt 2.2: Normal kalp, DKMP ve HKMP için bir evrişimli ağ
 
 ```text
 Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
@@ -173,13 +180,15 @@ makro F1 değerini yazdır.
 
 **Beklenen sonuç.** 30 test hastasındaki doğruluk olan patient_accuracy en az 0,8'dir.
 
-## Durak 5: Mini proje: EchoNet-Dynamic (isteğe bağlı)
+## Durak 3: Mini proje: EchoNet-Dynamic (isteğe bağlı)
 
-[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-03/NB03_derin_ogrenme_ve_evrisimli_aglar.ipynb#scrollTo=stop-5-prompt) · [Ders sayfasında Konu 7](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-03/ders.html#topic-7)
+### Uygulama 3.1: Mini proje: EchoNet-Dynamic ile normal ve anormal ekokardiyografi (isteğe bağlı)
+
+[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-03/NB03_derin_ogrenme_ve_evrisimli_aglar.ipynb#scrollTo=stop-3-1-prompt) · [Ders sayfasında Konu 7](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-03/ders.html#topic-7)
 
 Bu durak isteğe bağlıdır, çünkü kişisel kayıtla indirilmiş bir EchoNet-Dynamic kopyası gerektirmektedir.
 
-### Prompt 5.1: İki kareden normal ya da anormal EF
+#### Prompt 3.1: İki kareden normal ya da anormal EF
 
 ```text
 Python ile tek bir kod hücresinde çalışan bir uygulama yaz.

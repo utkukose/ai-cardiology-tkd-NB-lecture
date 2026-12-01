@@ -5,18 +5,21 @@ Turkish Society of Cardiology · First version: November 2026
 
 [Week 3](README.md) · [Türkçe](../../tr/hafta-03/PROMPTLAR.md)
 
-This file holds every prompt of the Python notebook of Week 3: the prompts of the parts *Prompt and application* of the stops, the prompt of the weekly project and the fix prompt. Each prompt asks an AI tool for a whole application, from the download of the data to the result. On GitHub, every prompt has a copy button in its upper right corner.
+This file holds every prompt of the Python notebook of Week 3: the prompts of the parts *Prompt and application* of the applications, the prompt of the weekly project and the fix prompt. Each prompt asks an AI tool for a whole application, from the download of the data to the result. On GitHub, every prompt has a copy button in its upper right corner.
 
 The prompts contain no patient data, and no patient data may be added to them. Real patient data are processed only on the computer of the institution; they never go into a prompt, into Google Colab or into an AI tool.
 
 1. [Working with a prompt](#working-with-a-prompt)
-2. [Stop 1: From ACDC to measurements](#stop-1-from-acdc-to-measurements)
-3. [Stop 2: A neuron and a small network](#stop-2-a-neuron-and-a-small-network)
-4. [Stop 3: Images and the convolution operation](#stop-3-images-and-the-convolution-operation)
-5. [Stop 4: A convolutional neural network for cine MR](#stop-4-a-convolutional-neural-network-for-cine-mr)
-6. [Stop 5: Mini project: EchoNet-Dynamic (optional)](#stop-5-mini-project-echonet-dynamic-optional)
-7. [Weekly project: The imaging laboratory](#weekly-project-the-imaging-laboratory)
-8. [Fix prompt](#fix-prompt)
+2. [Stop 1: The ACDC measurements and a neural network](#stop-1-the-acdc-measurements-and-a-neural-network)
+   - [Application 1.1: From ACDC to measurements](#application-11-from-acdc-to-measurements)
+   - [Application 1.2: A neuron and a small network](#application-12-a-neuron-and-a-small-network)
+3. [Stop 2: Cine MR images and a convolutional neural network](#stop-2-cine-mr-images-and-a-convolutional-neural-network)
+   - [Application 2.1: Images and the convolution operation](#application-21-images-and-the-convolution-operation)
+   - [Application 2.2: A convolutional neural network for cine MR](#application-22-a-convolutional-neural-network-for-cine-mr)
+4. [Stop 3: Mini project: EchoNet-Dynamic (optional)](#stop-3-mini-project-echonet-dynamic-optional)
+   - [Application 3.1: Mini project: Normal and abnormal echocardiograms of EchoNet-Dynamic (optional)](#application-31-mini-project-normal-and-abnormal-echocardiograms-of-echonet-dynamic-optional)
+5. [Weekly project: The imaging laboratory](#weekly-project-the-imaging-laboratory)
+6. [Fix prompt](#fix-prompt)
 
 ## Working with a prompt
 
@@ -28,11 +31,13 @@ The prompts contain no patient data, and no patient data may be added to them. R
 | 4. Fix | If the code stops with an error or the check cell prints *not yet*, send the fix prompt. If the result is still not right, open and run the *Ready code* cell. |
 | 5. Explain and record | Ask the AI tool to explain the code in plain words, and write the tool, the prompt and what was checked in your AI usage log. |
 
-## Stop 1: From ACDC to measurements
+## Stop 1: The ACDC measurements and a neural network
 
-[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-03/NB03_deep_learning_and_cnns.ipynb#scrollTo=stop-1-prompt) · [Topic 1 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-03/lecture.html#topic-1)
+### Application 1.1: From ACDC to measurements
 
-### Prompt 1.1: The measurement table of 90 patients
+[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-03/NB03_deep_learning_and_cnns.ipynb#scrollTo=stop-1-1-prompt) · [Topic 1 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-03/lecture.html#topic-1)
+
+#### Prompt 1.1: The measurement table of 90 patients
 
 ```text
 Write an application in Python that runs in a single code cell.
@@ -57,11 +62,11 @@ edv, esv, ef, bsa and lvedvi; round bsa to three decimals and the other values t
 
 **Expected result.** The table measurements has 90 rows; patient 101 has an EF of about 29.9 percent and an LVEDVI of about 115.6 mL/m².
 
-## Stop 2: A neuron and a small network
+### Application 1.2: A neuron and a small network
 
-[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-03/NB03_deep_learning_and_cnns.ipynb#scrollTo=stop-2-prompt) · [Topic 2 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-03/lecture.html#topic-2)
+[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-03/NB03_deep_learning_and_cnns.ipynb#scrollTo=stop-1-2-prompt) · [Topic 2 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-03/lecture.html#topic-2)
 
-### Prompt 2.1: A neuron and a small network for cardiomyopathy
+#### Prompt 1.2: A neuron and a small network for cardiomyopathy
 
 ```text
 Write an application in Python that runs in a single code cell.
@@ -96,11 +101,13 @@ network_accuracy.
 
 **Expected result.** The neuron and the network both recognise at least 27 of the 30 test patients: neuron_accuracy and network_accuracy are at least 0.9.
 
-## Stop 3: Images and the convolution operation
+## Stop 2: Cine MR images and a convolutional neural network
 
-[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-03/NB03_deep_learning_and_cnns.ipynb#scrollTo=stop-3-prompt) · [Topic 3 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-03/lecture.html#topic-3)
+### Application 2.1: Images and the convolution operation
 
-### Prompt 3.1: A filter for edges on a cine MR slice
+[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-03/NB03_deep_learning_and_cnns.ipynb#scrollTo=stop-2-1-prompt) · [Topic 3 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-03/lecture.html#topic-3)
+
+#### Prompt 2.1: A filter for edges on a cine MR slice
 
 ```text
 Write an application in Python that runs in a single code cell.
@@ -128,11 +135,11 @@ centred on 0, and pooled. Print the shapes of the three arrays.
 
 **Expected result.** feature_map is an array of 64 × 64 with positive and negative values, and pooled an array of 32 × 32.
 
-## Stop 4: A convolutional neural network for cine MR
+### Application 2.2: A convolutional neural network for cine MR
 
-[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-03/NB03_deep_learning_and_cnns.ipynb#scrollTo=stop-4-prompt) · [Topic 4 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-03/lecture.html#topic-4)
+[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-03/NB03_deep_learning_and_cnns.ipynb#scrollTo=stop-2-2-prompt) · [Topic 4 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-03/lecture.html#topic-4)
 
-### Prompt 4.1: A convolutional network for normal hearts, DCM and HCM
+#### Prompt 2.2: A convolutional network for normal hearts, DCM and HCM
 
 ```text
 Write an application in Python that runs in a single code cell.
@@ -171,13 +178,15 @@ group and the macro F1.
 
 **Expected result.** patient_accuracy, the accuracy on the 30 test patients, is at least 0.8.
 
-## Stop 5: Mini project: EchoNet-Dynamic (optional)
+## Stop 3: Mini project: EchoNet-Dynamic (optional)
 
-[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-03/NB03_deep_learning_and_cnns.ipynb#scrollTo=stop-5-prompt) · [Topic 7 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-03/lecture.html#topic-7)
+### Application 3.1: Mini project: Normal and abnormal echocardiograms of EchoNet-Dynamic (optional)
+
+[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-03/NB03_deep_learning_and_cnns.ipynb#scrollTo=stop-3-1-prompt) · [Topic 7 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-03/lecture.html#topic-7)
 
 This stop is optional: It needs a copy of EchoNet-Dynamic of your own, obtained through a personal registration.
 
-### Prompt 5.1: Normal or abnormal EF from two frames
+#### Prompt 3.1: Normal or abnormal EF from two frames
 
 ```text
 Write an application in Python that runs in a single code cell.
