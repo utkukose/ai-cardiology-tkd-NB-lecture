@@ -5,20 +5,23 @@ Türk Kardiyoloji Derneği · İlk sürüm: Kasım 2026
 
 [4. hafta](README.md) · [English](../../en/week-04/PROMPTS.md)
 
-Bu dosyada 4. haftanın bütün prompt (istem) metinleri bir arada verilmektedir. Bu metinler, Python Notebook'taki durakların *Prompt ile uygulama* bölümlerinde yer alan promptlar, haftanın projesinin promptu ve düzeltme promptudur. Her prompt, verinin indirilmesinden sonuca kadar uygulamanın tamamını bir YZ aracına yazdırmaktadır. GitHub'da her promptun sağ üst köşesinde bir kopyalama düğmesi bulunmaktadır.
+Bu dosyada 4. haftanın bütün prompt (istem) metinleri bir arada verilmektedir. Bu metinler, Python Notebook'taki uygulamaların *Prompt ile uygulama* bölümlerinde yer alan promptlar, haftanın projesinin promptu ve düzeltme promptudur. Her prompt, verinin indirilmesinden sonuca kadar uygulamanın tamamını bir YZ aracına yazdırmaktadır. GitHub'da her promptun sağ üst köşesinde bir kopyalama düğmesi bulunmaktadır.
 
 Promptlarda hasta verisi bulunmamaktadır ve promptlara hasta verisi eklenmemelidir. Gerçek hasta verileri yalnızca kurumun bilgisayarında işlenmelidir; bu veriler hiçbir zaman bir prompta, Google Colab'a ya da bir YZ aracına konmamalıdır.
 
 1. [Bir promptun kullanımı](#bir-promptun-kullan%C4%B1m%C4%B1)
-2. [Durak 1: ImageNet'ten EfficientNet-B0 ve DenseNet-121](#durak-1-imagenetten-efficientnet-b0-ve-densenet-121)
-3. [Durak 2: ACDC için dondurulmuş öznitelikler ve yeni bir son katman](#durak-2-acdc-i%C3%A7in-dondurulmu%C5%9F-%C3%B6znitelikler-ve-yeni-bir-son-katman)
-4. [Durak 3: Az hasta: Dondurulmuş özniteliklere karşı ince ayar](#durak-3-az-hasta-dondurulmu%C5%9F-%C3%B6zniteliklere-kar%C5%9F%C4%B1-ince-ayar)
-5. [Durak 4: Mini proje: CAMUS ekokardiyogramlarında düşük EF](#durak-4-mini-proje-camus-ekokardiyogramlar%C4%B1nda-d%C3%BC%C5%9F%C3%BCk-ef)
-6. [Durak 5: CAMUS ekokardiyogramları için bir U-Net](#durak-5-camus-ekokardiyogramlar%C4%B1-i%C3%A7in-bir-u-net)
-7. [Durak 6: Biplan disk yöntemiyle EF](#durak-6-biplan-disk-y%C3%B6ntemiyle-ef)
-8. [Durak 7: Uzmanla uyum: Bland-Altman](#durak-7-uzmanla-uyum-bland-altman)
-9. [Haftanın projesi: Otomatik ejeksiyon fraksiyonu](#haftan%C4%B1n-projesi-otomatik-ejeksiyon-fraksiyonu)
-10. [Düzeltme promptu](#d%C3%BCzeltme-promptu)
+2. [Durak 1: Önceden eğitilmiş bir ağ ve yeni bir son katman](#durak-1-%C3%B6nceden-e%C4%9Fitilmi%C5%9F-bir-a%C4%9F-ve-yeni-bir-son-katman)
+   - [Uygulama 1.1: ImageNet'ten EfficientNet-B0 ve DenseNet-121](#uygulama-11-imagenetten-efficientnet-b0-ve-densenet-121)
+   - [Uygulama 1.2: ACDC için dondurulmuş öznitelikler ve yeni bir son katman](#uygulama-12-acdc-i%C3%A7in-dondurulmu%C5%9F-%C3%B6znitelikler-ve-yeni-bir-son-katman)
+3. [Durak 2: Az sayıda etiketli hastayla öğrenme](#durak-2-az-say%C4%B1da-etiketli-hastayla-%C3%B6%C4%9Frenme)
+   - [Uygulama 2.1: Az hasta: Dondurulmuş özniteliklere karşı ince ayar](#uygulama-21-az-hasta-dondurulmu%C5%9F-%C3%B6zniteliklere-kar%C5%9F%C4%B1-ince-ayar)
+   - [Uygulama 2.2: Mini proje: CAMUS ekokardiyogramlarında düşük EF](#uygulama-22-mini-proje-camus-ekokardiyogramlar%C4%B1nda-d%C3%BC%C5%9F%C3%BCk-ef)
+4. [Durak 3: U-Net, otomatik EF ve klinik doğrulama](#durak-3-u-net-otomatik-ef-ve-klinik-do%C4%9Frulama)
+   - [Uygulama 3.1: CAMUS ekokardiyogramları için bir U-Net](#uygulama-31-camus-ekokardiyogramlar%C4%B1-i%C3%A7in-bir-u-net)
+   - [Uygulama 3.2: Biplan disk yöntemiyle EF](#uygulama-32-biplan-disk-y%C3%B6ntemiyle-ef)
+   - [Uygulama 3.3: Uzmanla uyum: Bland-Altman](#uygulama-33-uzmanla-uyum-bland-altman)
+5. [Haftanın projesi: Otomatik ejeksiyon fraksiyonu](#haftan%C4%B1n-projesi-otomatik-ejeksiyon-fraksiyonu)
+6. [Düzeltme promptu](#d%C3%BCzeltme-promptu)
 
 ## Bir promptun kullanımı
 
@@ -30,11 +33,13 @@ Promptlarda hasta verisi bulunmamaktadır ve promptlara hasta verisi eklenmemeli
 | 4. Düzeltiniz | Kod hata verirse ya da kontrol hücresi *henüz değil* yazarsa düzeltme promptunu gönderiniz. Sonuç yine doğru değilse *Hazır kod* hücresini açıp çalıştırınız. |
 | 5. Açıklatınız ve kaydediniz | YZ aracından kodu sade bir dille açıklamasını isteyiniz; kullandığınız aracı, promptu ve neyi denetlediğinizi YZ kullanım günlüğünüze yazınız. |
 
-## Durak 1: ImageNet'ten EfficientNet-B0 ve DenseNet-121
+## Durak 1: Önceden eğitilmiş bir ağ ve yeni bir son katman
 
-[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-04/NB04_transfer_ogrenme.ipynb#scrollTo=stop-1-prompt) · [Ders sayfasında Konu 1](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-04/ders.html#topic-1)
+### Uygulama 1.1: ImageNet'ten EfficientNet-B0 ve DenseNet-121
 
-### Prompt 1.1: ImageNet'in iki ağı ve gördükleri
+[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-04/NB04_transfer_ogrenme.ipynb#scrollTo=stop-1-1-prompt) · [Ders sayfasında Konu 1](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-04/ders.html#topic-1)
+
+#### Prompt 1.1: ImageNet'in iki ağı ve gördükleri
 
 ```text
 Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
@@ -62,11 +67,11 @@ ayırarak yazdır.
 
 **Beklenen sonuç.** effnet_params 5.288.548, classifier_params 1.281.000 ve densenet_params 7.978.856'dır.
 
-## Durak 2: ACDC için dondurulmuş öznitelikler ve yeni bir son katman
+### Uygulama 1.2: ACDC için dondurulmuş öznitelikler ve yeni bir son katman
 
-[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-04/NB04_transfer_ogrenme.ipynb#scrollTo=stop-2-prompt) · [Ders sayfasında Konu 3](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-04/ders.html#topic-3)
+[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-04/NB04_transfer_ogrenme.ipynb#scrollTo=stop-1-2-prompt) · [Ders sayfasında Konu 3](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-04/ders.html#topic-3)
 
-### Prompt 2.1: Normal kalp, DKMP ve HKMP için EfficientNet-B0'ın dondurulmuş öznitelikleri
+#### Prompt 1.2: Normal kalp, DKMP ve HKMP için EfficientNet-B0'ın dondurulmuş öznitelikleri
 
 ```text
 Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
@@ -103,11 +108,13 @@ değerleri dâhil, head_weights adıyla sakla; frozen_accuracy ve head_weights d
 
 **Beklenen sonuç.** Dondurulmuş özniteliklerin 30 test hastasındaki doğruluğu olan frozen_accuracy en az 0,8, head_weights ise 3.843'tür.
 
-## Durak 3: Az hasta: Dondurulmuş özniteliklere karşı ince ayar
+## Durak 2: Az sayıda etiketli hastayla öğrenme
 
-[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-04/NB04_transfer_ogrenme.ipynb#scrollTo=stop-3-prompt) · [Ders sayfasında Konu 4](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-04/ders.html#topic-4)
+### Uygulama 2.1: Az hasta: Dondurulmuş özniteliklere karşı ince ayar
 
-### Prompt 3.1: Dondurulmuş özniteliklerin öğrenme eğrisi
+[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-04/NB04_transfer_ogrenme.ipynb#scrollTo=stop-2-1-prompt) · [Ders sayfasında Konu 4](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-04/ders.html#topic-4)
+
+#### Prompt 2.1: Dondurulmuş özniteliklerin öğrenme eğrisi
 
 ```text
 Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
@@ -134,11 +141,11 @@ aralıkla birlikte çiz.
 
 **Beklenen sonuç.** few_table tablosunda grup başına 15 hasta için ortalama doğruluk en az 0,8, grup başına tek hasta için ise daha düşüktür.
 
-## Durak 4: Mini proje: CAMUS ekokardiyogramlarında düşük EF
+### Uygulama 2.2: Mini proje: CAMUS ekokardiyogramlarında düşük EF
 
-[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-04/NB04_transfer_ogrenme.ipynb#scrollTo=stop-4-prompt) · [Ders sayfasında Konu 5](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-04/ders.html#topic-5)
+[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-04/NB04_transfer_ogrenme.ipynb#scrollTo=stop-2-2-prompt) · [Ders sayfasında Konu 5](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-04/ders.html#topic-5)
 
-### Prompt 4.1: İki apikal görüntünün dondurulmuş özniteliklerinden düşük EF
+#### Prompt 2.2: İki apikal görüntünün dondurulmuş özniteliklerinden düşük EF
 
 ```text
 Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
@@ -170,11 +177,13 @@ mini_auc ve mini_auc_20 değerlerini yazdır ve 5. adımdaki modelin ROC eğrisi
 
 **Beklenen sonuç.** 200 eğitim hastasının hepsiyle yüzde 50'nin altındaki EF için hesaplanan mini_auc en az 0,75, sınıf başına 20 hastayla elde edilen ortalama AUC olan mini_auc_20 ise daha düşüktür.
 
-## Durak 5: CAMUS ekokardiyogramları için bir U-Net
+## Durak 3: U-Net, otomatik EF ve klinik doğrulama
 
-[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-04/NB04_transfer_ogrenme.ipynb#scrollTo=stop-5-prompt) · [Ders sayfasında Konu 7](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-04/ders.html#topic-7)
+### Uygulama 3.1: CAMUS ekokardiyogramları için bir U-Net
 
-### Prompt 5.1: SV boşluğu, miyokard ve sol atriyum için bir U-Net
+[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-04/NB04_transfer_ogrenme.ipynb#scrollTo=stop-3-1-prompt) · [Ders sayfasında Konu 7](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-04/ders.html#topic-7)
+
+#### Prompt 3.1: SV boşluğu, miyokard ve sol atriyum için bir U-Net
 
 ```text
 Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
@@ -208,11 +217,11 @@ ağın ağırlıklarını unet_camus.pt adıyla kaydet.
 
 **Beklenen sonuç.** SV boşluğunun 200 test karesindeki ortalama Dice katsayısı olan unet_test_dice en az 0,88'dir.
 
-## Durak 6: Biplan disk yöntemiyle EF
+### Uygulama 3.2: Biplan disk yöntemiyle EF
 
-[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-04/NB04_transfer_ogrenme.ipynb#scrollTo=stop-6-prompt) · [Ders sayfasında Konu 8](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-04/ders.html#topic-8)
+[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-04/NB04_transfer_ogrenme.ipynb#scrollTo=stop-3-2-prompt) · [Ders sayfasında Konu 8](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-04/ders.html#topic-8)
 
-### Prompt 6.1: CAMUS test hastalarında disk yöntemiyle EF
+#### Prompt 3.2: CAMUS test hastalarında disk yöntemiyle EF
 
 ```text
 Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
@@ -243,11 +252,11 @@ disc_mae, patient0201 hastasının EF'sini case_ef adıyla sakla ve ikisini de y
 
 **Beklenen sonuç.** 50 test hastasında CAMUS'un EF'sinden ortalama mutlak fark olan disc_mae en çok 2 puan, 201 numaralı hastanın EF'si olan case_ef ise yaklaşık yüzde 42'dir.
 
-## Durak 7: Uzmanla uyum: Bland-Altman
+### Uygulama 3.3: Uzmanla uyum: Bland-Altman
 
-[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-04/NB04_transfer_ogrenme.ipynb#scrollTo=stop-7-prompt) · [Ders sayfasında Konu 9](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-04/ders.html#topic-9)
+[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-04/NB04_transfer_ogrenme.ipynb#scrollTo=stop-3-3-prompt) · [Ders sayfasında Konu 9](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-04/ders.html#topic-9)
 
-### Prompt 7.1: Uzmana karşı otomatik EF
+#### Prompt 3.3: Uzmana karşı otomatik EF
 
 ```text
 Python ile tek bir kod hücresinde çalışan bir uygulama yaz.

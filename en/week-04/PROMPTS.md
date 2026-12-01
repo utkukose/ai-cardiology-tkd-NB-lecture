@@ -5,20 +5,23 @@ Turkish Society of Cardiology · First version: November 2026
 
 [Week 4](README.md) · [Türkçe](../../tr/hafta-04/PROMPTLAR.md)
 
-This file holds every prompt of the Python notebook of Week 4: the prompts of the parts *Prompt and application* of the stops, the prompt of the weekly project and the fix prompt. Each prompt asks an AI tool for a whole application, from the download of the data to the result. On GitHub, every prompt has a copy button in its upper right corner.
+This file holds every prompt of the Python notebook of Week 4: the prompts of the parts *Prompt and application* of the applications, the prompt of the weekly project and the fix prompt. Each prompt asks an AI tool for a whole application, from the download of the data to the result. On GitHub, every prompt has a copy button in its upper right corner.
 
 The prompts contain no patient data, and no patient data may be added to them. Real patient data are processed only on the computer of the institution; they never go into a prompt, into Google Colab or into an AI tool.
 
 1. [Working with a prompt](#working-with-a-prompt)
-2. [Stop 1: EfficientNet-B0 and DenseNet-121 from ImageNet](#stop-1-efficientnet-b0-and-densenet-121-from-imagenet)
-3. [Stop 2: Frozen features and a new last layer for ACDC](#stop-2-frozen-features-and-a-new-last-layer-for-acdc)
-4. [Stop 3: Few patients: Frozen features against fine-tuning](#stop-3-few-patients-frozen-features-against-fine-tuning)
-5. [Stop 4: Mini project: Reduced EF on the echocardiograms of CAMUS](#stop-4-mini-project-reduced-ef-on-the-echocardiograms-of-camus)
-6. [Stop 5: A U-Net for the echocardiograms of CAMUS](#stop-5-a-u-net-for-the-echocardiograms-of-camus)
-7. [Stop 6: The EF by the biplane method of discs](#stop-6-the-ef-by-the-biplane-method-of-discs)
-8. [Stop 7: Agreement with the expert: Bland-Altman](#stop-7-agreement-with-the-expert-bland-altman)
-9. [Weekly project: Automatic ejection fraction](#weekly-project-automatic-ejection-fraction)
-10. [Fix prompt](#fix-prompt)
+2. [Stop 1: A pretrained network and a new last layer](#stop-1-a-pretrained-network-and-a-new-last-layer)
+   - [Application 1.1: EfficientNet-B0 and DenseNet-121 from ImageNet](#application-11-efficientnet-b0-and-densenet-121-from-imagenet)
+   - [Application 1.2: Frozen features and a new last layer for ACDC](#application-12-frozen-features-and-a-new-last-layer-for-acdc)
+3. [Stop 2: Learning from few labelled patients](#stop-2-learning-from-few-labelled-patients)
+   - [Application 2.1: Few patients: Frozen features against fine-tuning](#application-21-few-patients-frozen-features-against-fine-tuning)
+   - [Application 2.2: Mini project: Reduced EF on the echocardiograms of CAMUS](#application-22-mini-project-reduced-ef-on-the-echocardiograms-of-camus)
+4. [Stop 3: The U-Net, automatic EF and clinical validation](#stop-3-the-u-net-automatic-ef-and-clinical-validation)
+   - [Application 3.1: A U-Net for the echocardiograms of CAMUS](#application-31-a-u-net-for-the-echocardiograms-of-camus)
+   - [Application 3.2: The EF by the biplane method of discs](#application-32-the-ef-by-the-biplane-method-of-discs)
+   - [Application 3.3: Agreement with the expert: Bland-Altman](#application-33-agreement-with-the-expert-bland-altman)
+5. [Weekly project: Automatic ejection fraction](#weekly-project-automatic-ejection-fraction)
+6. [Fix prompt](#fix-prompt)
 
 ## Working with a prompt
 
@@ -30,11 +33,13 @@ The prompts contain no patient data, and no patient data may be added to them. R
 | 4. Fix | If the code stops with an error or the check cell prints *not yet*, send the fix prompt. If the result is still not right, open and run the *Ready code* cell. |
 | 5. Explain and record | Ask the AI tool to explain the code in plain words, and write the tool, the prompt and what was checked in your AI usage log. |
 
-## Stop 1: EfficientNet-B0 and DenseNet-121 from ImageNet
+## Stop 1: A pretrained network and a new last layer
 
-[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-04/NB04_transfer_learning.ipynb#scrollTo=stop-1-prompt) · [Topic 1 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-04/lecture.html#topic-1)
+### Application 1.1: EfficientNet-B0 and DenseNet-121 from ImageNet
 
-### Prompt 1.1: Two networks of ImageNet and what they see
+[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-04/NB04_transfer_learning.ipynb#scrollTo=stop-1-1-prompt) · [Topic 1 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-04/lecture.html#topic-1)
+
+#### Prompt 1.1: Two networks of ImageNet and what they see
 
 ```text
 Write an application in Python that runs in a single code cell.
@@ -61,11 +66,11 @@ using the names in EfficientNet_B0_Weights.IMAGENET1K_V1.meta["categories"].
 
 **Expected result.** effnet_params is 5,288,548, classifier_params 1,281,000 and densenet_params 7,978,856.
 
-## Stop 2: Frozen features and a new last layer for ACDC
+### Application 1.2: Frozen features and a new last layer for ACDC
 
-[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-04/NB04_transfer_learning.ipynb#scrollTo=stop-2-prompt) · [Topic 3 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-04/lecture.html#topic-3)
+[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-04/NB04_transfer_learning.ipynb#scrollTo=stop-1-2-prompt) · [Topic 3 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-04/lecture.html#topic-3)
 
-### Prompt 2.1: Frozen features of EfficientNet-B0 for normal hearts, DCM and HCM
+#### Prompt 1.2: Frozen features of EfficientNet-B0 for normal hearts, DCM and HCM
 
 ```text
 Write an application in Python that runs in a single code cell.
@@ -102,11 +107,13 @@ into the three groups (weights and biases), and print frozen_accuracy and head_w
 
 **Expected result.** frozen_accuracy, the accuracy of the frozen features on the 30 test patients, is at least 0.8, and head_weights is 3,843.
 
-## Stop 3: Few patients: Frozen features against fine-tuning
+## Stop 2: Learning from few labelled patients
 
-[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-04/NB04_transfer_learning.ipynb#scrollTo=stop-3-prompt) · [Topic 4 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-04/lecture.html#topic-4)
+### Application 2.1: Few patients: Frozen features against fine-tuning
 
-### Prompt 3.1: A learning curve of the frozen features
+[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-04/NB04_transfer_learning.ipynb#scrollTo=stop-2-1-prompt) · [Topic 4 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-04/lecture.html#topic-4)
+
+#### Prompt 2.1: A learning curve of the frozen features
 
 ```text
 Write an application in Python that runs in a single code cell.
@@ -132,11 +139,11 @@ the accuracies, print it and draw the mean against k with the range from min to 
 
 **Expected result.** The table few_table has a mean accuracy of at least 0.8 for 15 patients per group and a lower mean for one patient per group.
 
-## Stop 4: Mini project: Reduced EF on the echocardiograms of CAMUS
+### Application 2.2: Mini project: Reduced EF on the echocardiograms of CAMUS
 
-[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-04/NB04_transfer_learning.ipynb#scrollTo=stop-4-prompt) · [Topic 5 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-04/lecture.html#topic-5)
+[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-04/NB04_transfer_learning.ipynb#scrollTo=stop-2-2-prompt) · [Topic 5 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-04/lecture.html#topic-5)
 
-### Prompt 4.1: A reduced EF from the frozen features of the two apical views
+#### Prompt 2.2: A reduced EF from the frozen features of the two apical views
 
 ```text
 Write an application in Python that runs in a single code cell.
@@ -166,11 +173,13 @@ mini_auc_20. Print mini_auc and mini_auc_20 and draw the ROC curve of the model 
 
 **Expected result.** mini_auc, the AUC of all 200 training patients for an EF below 50 percent, is at least 0.75, and mini_auc_20, the mean AUC with 20 patients per class, is lower.
 
-## Stop 5: A U-Net for the echocardiograms of CAMUS
+## Stop 3: The U-Net, automatic EF and clinical validation
 
-[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-04/NB04_transfer_learning.ipynb#scrollTo=stop-5-prompt) · [Topic 7 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-04/lecture.html#topic-7)
+### Application 3.1: A U-Net for the echocardiograms of CAMUS
 
-### Prompt 5.1: A U-Net for the LV cavity, the myocardium and the left atrium
+[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-04/NB04_transfer_learning.ipynb#scrollTo=stop-3-1-prompt) · [Topic 7 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-04/lecture.html#topic-7)
+
+#### Prompt 3.1: A U-Net for the LV cavity, the myocardium and the left atrium
 
 ```text
 Write an application in Python that runs in a single code cell.
@@ -202,11 +211,11 @@ save the weights of the network as unet_camus.pt.
 
 **Expected result.** unet_test_dice, the mean Dice coefficient of the LV cavity on the 200 test frames, is at least 0.88.
 
-## Stop 6: The EF by the biplane method of discs
+### Application 3.2: The EF by the biplane method of discs
 
-[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-04/NB04_transfer_learning.ipynb#scrollTo=stop-6-prompt) · [Topic 8 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-04/lecture.html#topic-8)
+[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-04/NB04_transfer_learning.ipynb#scrollTo=stop-3-2-prompt) · [Topic 8 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-04/lecture.html#topic-8)
 
-### Prompt 6.1: The EF of the test patients of CAMUS by the method of discs
+#### Prompt 3.2: The EF of the test patients of CAMUS by the method of discs
 
 ```text
 Write an application in Python that runs in a single code cell.
@@ -236,11 +245,11 @@ test patients, and as case_ef the EF of patient0201; print both.
 
 **Expected result.** disc_mae, the mean absolute difference from the EF of CAMUS on the 50 test patients, is at most 2 points, and case_ef, the EF of patient 201, is about 42 percent.
 
-## Stop 7: Agreement with the expert: Bland-Altman
+### Application 3.3: Agreement with the expert: Bland-Altman
 
-[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-04/NB04_transfer_learning.ipynb#scrollTo=stop-7-prompt) · [Topic 9 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-04/lecture.html#topic-9)
+[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-04/NB04_transfer_learning.ipynb#scrollTo=stop-3-3-prompt) · [Topic 9 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-04/lecture.html#topic-9)
 
-### Prompt 7.1: The automatic EF against the expert
+#### Prompt 3.3: The automatic EF against the expert
 
 ```text
 Write an application in Python that runs in a single code cell.
