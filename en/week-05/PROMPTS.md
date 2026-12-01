@@ -5,21 +5,24 @@ Turkish Society of Cardiology · First version: November 2026
 
 [Week 5](README.md) · [Türkçe](../../tr/hafta-05/PROMPTLAR.md)
 
-This file holds every prompt of the Python notebook of Week 5: the prompts of the parts *Prompt and application* of the stops, the prompt of the weekly project and the fix prompt. Each prompt asks an AI tool for a whole application, from the download of the data to the result. On GitHub, every prompt has a copy button in its upper right corner.
+This file holds every prompt of the Python notebook of Week 5: the prompts of the parts *Prompt and application* of the applications, the prompt of the weekly project and the fix prompt. Each prompt asks an AI tool for a whole application, from the download of the data to the result. On GitHub, every prompt has a copy button in its upper right corner.
 
 The prompts contain no patient data, and no patient data may be added to them. Real patient data are processed only on the computer of the institution; they never go into a prompt, into Google Colab or into an AI tool.
 
 1. [Working with a prompt](#working-with-a-prompt)
-2. [Stop 1: The 12-lead ECGs of PTB-XL](#stop-1-the-12-lead-ecgs-of-ptb-xl)
-3. [Stop 2: The RR rule and a one-dimensional convolutional network for six labels](#stop-2-the-rr-rule-and-a-one-dimensional-convolutional-network-for-six-labels)
-4. [Stop 3: GRU and LSTM on the RR intervals](#stop-3-gru-and-lstm-on-the-rr-intervals)
-5. [Stop 4: Label by label, AUC and thresholds](#stop-4-label-by-label-auc-and-thresholds)
-6. [Stop 5: Mini project: The nine classes of the PhysioNet 2020 Challenge](#stop-5-mini-project-the-nine-classes-of-the-physionet-2020-challenge)
-7. [Stop 6: The median beat, the J point and the STEMI alarm](#stop-6-the-median-beat-the-j-point-and-the-stemi-alarm)
-8. [Stop 7: The QT interval and a risk score for QTc prolongation](#stop-7-the-qt-interval-and-a-risk-score-for-qtc-prolongation)
-9. [Stop 8: A 24-hour Holter recording: Windows, AF burden and false alarms](#stop-8-a-24-hour-holter-recording-windows-af-burden-and-false-alarms)
-10. [Weekly project: Rhythm and STEMI alarm](#weekly-project-rhythm-and-stemi-alarm)
-11. [Fix prompt](#fix-prompt)
+2. [Stop 1: Rhythm on PTB-XL: A rule, a 1D CNN and an LSTM](#stop-1-rhythm-on-ptb-xl-a-rule-a-1d-cnn-and-an-lstm)
+   - [Application 1.1: The 12-lead ECGs of PTB-XL](#application-11-the-12-lead-ecgs-of-ptb-xl)
+   - [Application 1.2: The RR rule and a one-dimensional convolutional network for six labels](#application-12-the-rr-rule-and-a-one-dimensional-convolutional-network-for-six-labels)
+   - [Application 1.3: GRU and LSTM on the RR intervals](#application-13-gru-and-lstm-on-the-rr-intervals)
+3. [Stop 2: Multi-label classification and nine rhythm classes](#stop-2-multi-label-classification-and-nine-rhythm-classes)
+   - [Application 2.1: Label by label, AUC and thresholds](#application-21-label-by-label-auc-and-thresholds)
+   - [Application 2.2: Mini project: The nine classes of the PhysioNet 2020 Challenge](#application-22-mini-project-the-nine-classes-of-the-physionet-2020-challenge)
+4. [Stop 3: Clinical measurements and alarms: ST, QTc and Holter](#stop-3-clinical-measurements-and-alarms-st-qtc-and-holter)
+   - [Application 3.1: The median beat, the J point and the STEMI alarm](#application-31-the-median-beat-the-j-point-and-the-stemi-alarm)
+   - [Application 3.2: The QT interval and a risk score for QTc prolongation](#application-32-the-qt-interval-and-a-risk-score-for-qtc-prolongation)
+   - [Application 3.3: A 24-hour Holter recording: Windows, AF burden and false alarms](#application-33-a-24-hour-holter-recording-windows-af-burden-and-false-alarms)
+5. [Weekly project: Rhythm and STEMI alarm](#weekly-project-rhythm-and-stemi-alarm)
+6. [Fix prompt](#fix-prompt)
 
 ## Working with a prompt
 
@@ -31,11 +34,13 @@ The prompts contain no patient data, and no patient data may be added to them. R
 | 4. Fix | If the code stops with an error or the check cell prints *not yet*, send the fix prompt. If the result is still not right, open and run the *Ready code* cell. |
 | 5. Explain and record | Ask the AI tool to explain the code in plain words, and write the tool, the prompt and what was checked in your AI usage log. |
 
-## Stop 1: The 12-lead ECGs of PTB-XL
+## Stop 1: Rhythm on PTB-XL: A rule, a 1D CNN and an LSTM
 
-[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-05/NB05_time_series_and_ecg_ai.ipynb#scrollTo=stop-1-prompt) · [Topic 1 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-05/lecture.html#topic-1)
+### Application 1.1: The 12-lead ECGs of PTB-XL
 
-### Prompt 1.1: The records of PTB-XL and the 12 leads of one record
+[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-05/NB05_time_series_and_ecg_ai.ipynb#scrollTo=stop-1-1-prompt) · [Topic 1 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-05/lecture.html#topic-1)
+
+#### Prompt 1.1: The records of PTB-XL and the 12 leads of one record
 
 ```text
 Write an application in Python that runs in a single code cell.
@@ -61,11 +66,11 @@ and print the age, the sex and the report of the record.
 
 **Expected result.** n_records holds 4,356 records for training, 2,183 for validation and 2,198 for the test, and case_ecg has the size 12 × 1000.
 
-## Stop 2: The RR rule and a one-dimensional convolutional network for six labels
+### Application 1.2: The RR rule and a one-dimensional convolutional network for six labels
 
-[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-05/NB05_time_series_and_ecg_ai.ipynb#scrollTo=stop-2-prompt) · [Topic 2 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-05/lecture.html#topic-2)
+[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-05/NB05_time_series_and_ecg_ai.ipynb#scrollTo=stop-1-2-prompt) · [Topic 2 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-05/lecture.html#topic-2)
 
-### Prompt 2.1: A one-dimensional convolutional network for six rhythm labels
+#### Prompt 1.2: A one-dimensional convolutional network for six rhythm labels
 
 ```text
 Write an application in Python that runs in a single code cell.
@@ -97,11 +102,11 @@ as best_auc and its epoch as best_epoch.
 
 **Expected result.** The network has 59,622 parameters (n_params), and the best mean AUC on the validation set (best_auc) lies between 0.80 and 0.97.
 
-## Stop 3: GRU and LSTM on the RR intervals
+### Application 1.3: GRU and LSTM on the RR intervals
 
-[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-05/NB05_time_series_and_ecg_ai.ipynb#scrollTo=stop-3-prompt) · [Topic 3 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-05/lecture.html#topic-3)
+[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-05/NB05_time_series_and_ecg_ai.ipynb#scrollTo=stop-1-3-prompt) · [Topic 3 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-05/lecture.html#topic-3)
 
-### Prompt 3.1: A GRU that reads the RR intervals
+#### Prompt 1.3: A GRU that reads the RR intervals
 
 ```text
 Write an application in Python that runs in a single code cell.
@@ -136,15 +141,17 @@ the AUC of the label AFIB as auc_af.
 
 **Expected result.** The GRU has 1,014 parameters (n_params), and the AUC of AF on the test set (auc_af) is at least 0.90.
 
-## Stop 4: Label by label, AUC and thresholds
+## Stop 2: Multi-label classification and nine rhythm classes
 
-[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-05/NB05_time_series_and_ecg_ai.ipynb#scrollTo=stop-4-prompt) · [Topic 4 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-05/lecture.html#topic-4)
+### Application 2.1: Label by label, AUC and thresholds
 
-### Prompt 4.1: Each label on the test split and the thresholds chosen on fold 9
+[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-05/NB05_time_series_and_ecg_ai.ipynb#scrollTo=stop-2-1-prompt) · [Topic 4 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-05/lecture.html#topic-4)
+
+#### Prompt 2.1: Each label on the test split and the thresholds chosen on fold 9
 
 ```text
 Write an application in Python that runs in a single code cell.
-1. Build and train the network of Prompt 2.1 as in its steps 1-5, but also keep and download the
+1. Build and train the network of Prompt 1.2 as in its steps 1-5, but also keep and download the
 test records whose strat_fold is 10. After the training, load the weights of the best epoch back
 into the network.
 2. Compute the probabilities of the six labels with the sigmoid function for the validation (fold 9)
@@ -161,21 +168,21 @@ in its legend.
 
 **Expected result.** label_table holds one row for each of the six labels. The AUC of AFIB on the test set is at least 0.93, and every threshold lies between 0 and 1.
 
-## Stop 5: Mini project: The nine classes of the PhysioNet 2020 Challenge
+### Application 2.2: Mini project: The nine classes of the PhysioNet 2020 Challenge
 
-[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-05/NB05_time_series_and_ecg_ai.ipynb#scrollTo=stop-5-prompt) · [Topic 5 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-05/lecture.html#topic-5)
+[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-05/NB05_time_series_and_ecg_ai.ipynb#scrollTo=stop-2-2-prompt) · [Topic 5 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-05/lecture.html#topic-5)
 
-### Prompt 5.1: The nine classes of the PhysioNet 2020 Challenge
+#### Prompt 2.2: The nine classes of the PhysioNet 2020 Challenge
 
 ```text
 Write an application in Python that runs in a single code cell.
-1. Download and read the records of Prompt 2.1 as in its steps 1 and 2, but also keep and download
+1. Download and read the records of Prompt 1.2 as in its steps 1 and 2, but also keep and download
 the test records whose strat_fold is 10.
 2. Give each record nine labels for the nine classes of CPSC 2018, one of the databases of the
 PhysioNet 2020 Challenge: 1 when the statement NORM for Normal, AFIB for AF, 1AVB for I-AVB, CLBBB
 for LBBB, CRBBB for RBBB, PAC for PAC, PVC for PVC, STD_ for STD and STE_ for STE is in the
 dictionary of the record, and otherwise 0.
-3. Build the network of Prompt 2.1 with nine outputs and train it as in its step 5; load the weights
+3. Build the network of Prompt 1.2 with nine outputs and train it as in its step 5; load the weights
 of the epoch with the highest mean AUC of the nine classes on the validation split back into the
 network.
 4. Keep the number of records and the AUC of each class on the test split in a table class_table
@@ -187,11 +194,13 @@ nine AUCs as a horizontal bar chart sorted from the lowest to the highest, with 
 
 **Expected result.** class_table holds one row for each of the nine classes. The mean AUC (mean_auc) lies between 0.75 and 0.95, and the AUC of left bundle branch block (LBBB) is at least 0.95.
 
-## Stop 6: The median beat, the J point and the STEMI alarm
+## Stop 3: Clinical measurements and alarms: ST, QTc and Holter
 
-[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-05/NB05_time_series_and_ecg_ai.ipynb#scrollTo=stop-6-prompt) · [Topic 6 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-05/lecture.html#topic-6)
+### Application 3.1: The median beat, the J point and the STEMI alarm
 
-### Prompt 6.1: ST deviation in the median beat and the STEMI alarm
+[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-05/NB05_time_series_and_ecg_ai.ipynb#scrollTo=stop-3-1-prompt) · [Topic 6 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-05/lecture.html#topic-6)
+
+#### Prompt 3.1: ST deviation in the median beat and the STEMI alarm
 
 ```text
 Write an application in Python that runs in a single code cell.
@@ -206,7 +215,7 @@ threads; the address of a file is https://physionet.org/files/ptb-xl/1.0.3/ foll
 the column filename_lr and the extension ".dat". Skip the files that are already there. Each file
 consists of little-endian signed 16-bit integers: For each of the 1,000 samples, the leads I, II,
 III, aVR, aVL, aVF, V1-V6 follow one after the other, and the values divided by 1000 give mV.
-3. Find the R peaks of each record with the method of step 3 of Prompt 3.1. Build the median beat
+3. Find the R peaks of each record with the method of step 3 of Prompt 1.3. Build the median beat
 (12 × 86) as the sample-by-sample median of all windows from 30 samples before to 55 samples after
 an R peak that lie inside the record.
 4. Find the QRS onset and the J point of the median beat: Filter each lead with a second-order
@@ -229,11 +238,11 @@ infarctions, and keep the alarm of record 13913 as case_alarm.
 
 **Expected result.** st_table holds close to 4,381 rows for the records of folds 9 and 10. The alarm fires a few hundred times, finds at least 30 percent of the acute infarctions and also fires on record 13913 (case_alarm).
 
-## Stop 7: The QT interval and a risk score for QTc prolongation
+### Application 3.2: The QT interval and a risk score for QTc prolongation
 
-[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-05/NB05_time_series_and_ecg_ai.ipynb#scrollTo=stop-7-prompt) · [Topic 7 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-05/lecture.html#topic-7)
+[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-05/NB05_time_series_and_ecg_ai.ipynb#scrollTo=stop-3-2-prompt) · [Topic 7 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-05/lecture.html#topic-7)
 
-### Prompt 7.1: QTc and the risk score for four inpatients
+#### Prompt 3.2: QTc and the risk score for four inpatients
 
 ```text
 Write an application in Python that runs in a single code cell.
@@ -244,11 +253,11 @@ loop_diuretic (1 or 0), potassium (mmol/L), qt_drugs (number of drugs that prolo
 (1 or 0)). Download the ECG of each patient from the file ecg/<patient_id>.csv at the same address:
 The file has 12 columns named I, II, III, aVR, aVL, aVF, V1-V6 and 5,000 rows of 10 seconds at 500
 Hz; the values are in mV.
-2. Find the R peaks of each ECG with the method of step 3 of Prompt 3.1, scaling the numbers to 500
+2. Find the R peaks of each ECG with the method of step 3 of Prompt 1.3, scaling the numbers to 500
 Hz (a moving average of 75 samples, at least 125 samples between peaks), and compute the mean RR
 interval in seconds. Build the median beat as the median of the windows from 0.30 s before to 0.55 s
 after an R peak.
-3. Find the QRS onset as in step 4 of Prompt 6.1, with the times turned into 500 Hz (the global
+3. Find the QRS onset as in step 4 of Prompt 3.1, with the times turned into 500 Hz (the global
 slope between 60 ms before and 70 ms after the R peak, smoothed over 10 ms). Find the end of the T
 wave in lead V5 with the tangent method: Take the point farthest from the baseline in the range that
 starts 80 ms after the J point and ends at 70 percent of the way to the next R peak as the peak of
@@ -265,11 +274,11 @@ risk.
 
 **Expected result.** ward_table holds the four patients. Their QTc values lie between 350 and 550 ms, and patient VC-0335 has at least 10 points.
 
-## Stop 8: A 24-hour Holter recording: Windows, AF burden and false alarms
+### Application 3.3: A 24-hour Holter recording: Windows, AF burden and false alarms
 
-[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-05/NB05_time_series_and_ecg_ai.ipynb#scrollTo=stop-8-prompt) · [Topic 8 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-05/lecture.html#topic-8)
+[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-05/NB05_time_series_and_ecg_ai.ipynb#scrollTo=stop-3-3-prompt) · [Topic 8 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-05/lecture.html#topic-8)
 
-### Prompt 8.1: Windows and AF burden in the Holter recording
+#### Prompt 3.3: Windows and AF burden in the Holter recording
 
 ```text
 Write an application in Python that runs in a single code cell.

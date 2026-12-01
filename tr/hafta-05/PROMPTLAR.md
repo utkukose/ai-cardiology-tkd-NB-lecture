@@ -5,21 +5,24 @@ Türk Kardiyoloji Derneği · İlk sürüm: Kasım 2026
 
 [5. hafta](README.md) · [English](../../en/week-05/PROMPTS.md)
 
-Bu dosyada 5. haftanın bütün prompt (istem) metinleri bir arada verilmektedir. Bu metinler, Python Notebook'taki durakların *Prompt ile uygulama* bölümlerinde yer alan promptlar, haftanın projesinin promptu ve düzeltme promptudur. Her prompt, verinin indirilmesinden sonuca kadar uygulamanın tamamını bir YZ aracına yazdırmaktadır. GitHub'da her promptun sağ üst köşesinde bir kopyalama düğmesi bulunmaktadır.
+Bu dosyada 5. haftanın bütün prompt (istem) metinleri bir arada verilmektedir. Bu metinler, Python Notebook'taki uygulamaların *Prompt ile uygulama* bölümlerinde yer alan promptlar, haftanın projesinin promptu ve düzeltme promptudur. Her prompt, verinin indirilmesinden sonuca kadar uygulamanın tamamını bir YZ aracına yazdırmaktadır. GitHub'da her promptun sağ üst köşesinde bir kopyalama düğmesi bulunmaktadır.
 
 Promptlarda hasta verisi bulunmamaktadır ve promptlara hasta verisi eklenmemelidir. Gerçek hasta verileri yalnızca kurumun bilgisayarında işlenmelidir; bu veriler hiçbir zaman bir prompta, Google Colab'a ya da bir YZ aracına konmamalıdır.
 
 1. [Bir promptun kullanımı](#bir-promptun-kullan%C4%B1m%C4%B1)
-2. [Durak 1: PTB-XL'in 12 derivasyonlu EKG'leri](#durak-1-ptb-xlin-12-derivasyonlu-ekgleri)
-3. [Durak 2: RR kuralı ve altı etiket için tek boyutlu bir evrişimli ağ](#durak-2-rr-kural%C4%B1-ve-alt%C4%B1-etiket-i%C3%A7in-tek-boyutlu-bir-evri%C5%9Fimli-a%C4%9F)
-4. [Durak 3: RR aralıkları üzerinde GRU ve LSTM](#durak-3-rr-aral%C4%B1klar%C4%B1-%C3%BCzerinde-gru-ve-lstm)
-5. [Durak 4: Etiket etiket AUC ve eşikler](#durak-4-etiket-etiket-auc-ve-e%C5%9Fikler)
-6. [Durak 5: Mini proje: PhysioNet 2020 Challenge'ın dokuz sınıfı](#durak-5-mini-proje-physionet-2020-challenge%C4%B1n-dokuz-s%C4%B1n%C4%B1f%C4%B1)
-7. [Durak 6: Medyan atım, J noktası ve STEMI alarmı](#durak-6-medyan-at%C4%B1m-j-noktas%C4%B1-ve-stemi-alarm%C4%B1)
-8. [Durak 7: QT aralığı ve QTc uzaması için bir risk skoru](#durak-7-qt-aral%C4%B1%C4%9F%C4%B1-ve-qtc-uzamas%C4%B1-i%C3%A7in-bir-risk-skoru)
-9. [Durak 8: 24 saatlik bir Holter kaydı: Pencereler, AF yükü ve yanlış alarmlar](#durak-8-24-saatlik-bir-holter-kayd%C4%B1-pencereler-af-y%C3%BCk%C3%BC-ve-yanl%C4%B1%C5%9F-alarmlar)
-10. [Haftanın projesi: Ritim ve STEMI alarmı](#haftan%C4%B1n-projesi-ritim-ve-stemi-alarm%C4%B1)
-11. [Düzeltme promptu](#d%C3%BCzeltme-promptu)
+2. [Durak 1: PTB-XL'de ritim: Kural, 1D CNN ve LSTM](#durak-1-ptb-xlde-ritim-kural-1d-cnn-ve-lstm)
+   - [Uygulama 1.1: PTB-XL'in 12 derivasyonlu EKG'leri](#uygulama-11-ptb-xlin-12-derivasyonlu-ekgleri)
+   - [Uygulama 1.2: RR kuralı ve altı etiket için tek boyutlu bir evrişimli ağ](#uygulama-12-rr-kural%C4%B1-ve-alt%C4%B1-etiket-i%C3%A7in-tek-boyutlu-bir-evri%C5%9Fimli-a%C4%9F)
+   - [Uygulama 1.3: RR aralıkları üzerinde GRU ve LSTM](#uygulama-13-rr-aral%C4%B1klar%C4%B1-%C3%BCzerinde-gru-ve-lstm)
+3. [Durak 2: Çok etiketli sınıflandırma ve dokuz ritim sınıfı](#durak-2-%C3%A7ok-etiketli-s%C4%B1n%C4%B1fland%C4%B1rma-ve-dokuz-ritim-s%C4%B1n%C4%B1f%C4%B1)
+   - [Uygulama 2.1: Etiket etiket AUC ve eşikler](#uygulama-21-etiket-etiket-auc-ve-e%C5%9Fikler)
+   - [Uygulama 2.2: Mini proje: PhysioNet 2020 Challenge'ın dokuz sınıfı](#uygulama-22-mini-proje-physionet-2020-challenge%C4%B1n-dokuz-s%C4%B1n%C4%B1f%C4%B1)
+4. [Durak 3: Klinik ölçümler ve alarmlar: ST, QTc ve Holter](#durak-3-klinik-%C3%B6l%C3%A7%C3%BCmler-ve-alarmlar-st-qtc-ve-holter)
+   - [Uygulama 3.1: Medyan atım, J noktası ve STEMI alarmı](#uygulama-31-medyan-at%C4%B1m-j-noktas%C4%B1-ve-stemi-alarm%C4%B1)
+   - [Uygulama 3.2: QT aralığı ve QTc uzaması için bir risk skoru](#uygulama-32-qt-aral%C4%B1%C4%9F%C4%B1-ve-qtc-uzamas%C4%B1-i%C3%A7in-bir-risk-skoru)
+   - [Uygulama 3.3: 24 saatlik bir Holter kaydı: Pencereler, AF yükü ve yanlış alarmlar](#uygulama-33-24-saatlik-bir-holter-kayd%C4%B1-pencereler-af-y%C3%BCk%C3%BC-ve-yanl%C4%B1%C5%9F-alarmlar)
+5. [Haftanın projesi: Ritim ve STEMI alarmı](#haftan%C4%B1n-projesi-ritim-ve-stemi-alarm%C4%B1)
+6. [Düzeltme promptu](#d%C3%BCzeltme-promptu)
 
 ## Bir promptun kullanımı
 
@@ -31,11 +34,13 @@ Promptlarda hasta verisi bulunmamaktadır ve promptlara hasta verisi eklenmemeli
 | 4. Düzeltiniz | Kod hata verirse ya da kontrol hücresi *henüz değil* yazarsa düzeltme promptunu gönderiniz. Sonuç yine doğru değilse *Hazır kod* hücresini açıp çalıştırınız. |
 | 5. Açıklatınız ve kaydediniz | YZ aracından kodu sade bir dille açıklamasını isteyiniz; kullandığınız aracı, promptu ve neyi denetlediğinizi YZ kullanım günlüğünüze yazınız. |
 
-## Durak 1: PTB-XL'in 12 derivasyonlu EKG'leri
+## Durak 1: PTB-XL'de ritim: Kural, 1D CNN ve LSTM
 
-[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-05/NB05_zaman_serisi_ve_ekg_yapay_zekasi.ipynb#scrollTo=stop-1-prompt) · [Ders sayfasında Konu 1](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-05/ders.html#topic-1)
+### Uygulama 1.1: PTB-XL'in 12 derivasyonlu EKG'leri
 
-### Prompt 1.1: PTB-XL'in kayıtları ve bir kaydın 12 derivasyonu
+[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-05/NB05_zaman_serisi_ve_ekg_yapay_zekasi.ipynb#scrollTo=stop-1-1-prompt) · [Ders sayfasında Konu 1](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-05/ders.html#topic-1)
+
+#### Prompt 1.1: PTB-XL'in kayıtları ve bir kaydın 12 derivasyonu
 
 ```text
 Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
@@ -60,11 +65,11 @@ case_ecg adıyla sakla.
 
 **Beklenen sonuç.** n_records sözlüğünde eğitim kümesi için 4.356, doğrulama kümesi için 2.183, test kümesi için 2.198 kayıt bulunmaktadır ve case_ecg 12 × 1000 boyutundadır.
 
-## Durak 2: RR kuralı ve altı etiket için tek boyutlu bir evrişimli ağ
+### Uygulama 1.2: RR kuralı ve altı etiket için tek boyutlu bir evrişimli ağ
 
-[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-05/NB05_zaman_serisi_ve_ekg_yapay_zekasi.ipynb#scrollTo=stop-2-prompt) · [Ders sayfasında Konu 2](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-05/ders.html#topic-2)
+[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-05/NB05_zaman_serisi_ve_ekg_yapay_zekasi.ipynb#scrollTo=stop-1-2-prompt) · [Ders sayfasında Konu 2](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-05/ders.html#topic-2)
 
-### Prompt 2.1: Altı ritim etiketi için tek boyutlu bir evrişimli ağ
+#### Prompt 1.2: Altı ritim etiketi için tek boyutlu bir evrişimli ağ
 
 ```text
 Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
@@ -94,11 +99,11 @@ epoch'unu best_epoch adıyla sakla.
 
 **Beklenen sonuç.** Ağın parametre sayısı (n_params) 59.622'dir ve doğrulama kümesindeki en iyi ortalama AUC (best_auc) 0,80 ile 0,97 arasındadır.
 
-## Durak 3: RR aralıkları üzerinde GRU ve LSTM
+### Uygulama 1.3: RR aralıkları üzerinde GRU ve LSTM
 
-[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-05/NB05_zaman_serisi_ve_ekg_yapay_zekasi.ipynb#scrollTo=stop-3-prompt) · [Ders sayfasında Konu 3](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-05/ders.html#topic-3)
+[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-05/NB05_zaman_serisi_ve_ekg_yapay_zekasi.ipynb#scrollTo=stop-1-3-prompt) · [Ders sayfasında Konu 3](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-05/ders.html#topic-3)
 
-### Prompt 3.1: RR aralıklarını okuyan bir GRU
+#### Prompt 1.3: RR aralıklarını okuyan bir GRU
 
 ```text
 Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
@@ -130,15 +135,17 @@ etiketinin AUC değerini auc_af adıyla sakla.
 
 **Beklenen sonuç.** GRU'nun parametre sayısı (n_params) 1.014'tür ve test kümesinde AF'nin AUC değeri (auc_af) en az 0,90'dır.
 
-## Durak 4: Etiket etiket AUC ve eşikler
+## Durak 2: Çok etiketli sınıflandırma ve dokuz ritim sınıfı
 
-[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-05/NB05_zaman_serisi_ve_ekg_yapay_zekasi.ipynb#scrollTo=stop-4-prompt) · [Ders sayfasında Konu 4](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-05/ders.html#topic-4)
+### Uygulama 2.1: Etiket etiket AUC ve eşikler
 
-### Prompt 4.1: Test kümesinde her etiket ve 9. katta seçilen eşikler
+[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-05/NB05_zaman_serisi_ve_ekg_yapay_zekasi.ipynb#scrollTo=stop-2-1-prompt) · [Ders sayfasında Konu 4](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-05/ders.html#topic-4)
+
+#### Prompt 2.1: Test kümesinde her etiket ve 9. katta seçilen eşikler
 
 ```text
 Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
-1. Prompt 2.1'deki ağı 1-5. adımlardaki gibi kur ve eğit; ancak strat_fold değeri 10 olan test
+1. Prompt 1.2'deki ağı 1-5. adımlardaki gibi kur ve eğit; ancak strat_fold değeri 10 olan test
 kayıtlarını da tut ve indir. Eğitimden sonra en iyi epoch'un ağırlıklarını ağa geri yükle.
 2. Ağın doğrulama (9. kat) ve test (10. kat) kayıtları için altı etiketin olasılıklarını sigmoid
 fonksiyonuyla hesapla.
@@ -154,21 +161,21 @@ etiketin AUC değeriyle çiz.
 
 **Beklenen sonuç.** label_table tablosunda altı etiketin her biri için bir satır bulunmaktadır. AFIB'in test kümesindeki AUC değeri en az 0,93'tür ve bütün eşikler 0 ile 1 arasındadır.
 
-## Durak 5: Mini proje: PhysioNet 2020 Challenge'ın dokuz sınıfı
+### Uygulama 2.2: Mini proje: PhysioNet 2020 Challenge'ın dokuz sınıfı
 
-[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-05/NB05_zaman_serisi_ve_ekg_yapay_zekasi.ipynb#scrollTo=stop-5-prompt) · [Ders sayfasında Konu 5](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-05/ders.html#topic-5)
+[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-05/NB05_zaman_serisi_ve_ekg_yapay_zekasi.ipynb#scrollTo=stop-2-2-prompt) · [Ders sayfasında Konu 5](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-05/ders.html#topic-5)
 
-### Prompt 5.1: PhysioNet 2020 Challenge'ın dokuz sınıfı
+#### Prompt 2.2: PhysioNet 2020 Challenge'ın dokuz sınıfı
 
 ```text
 Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
-1. Prompt 2.1'deki kayıtları 1. ve 2. adımlardaki gibi indir ve oku; ancak strat_fold değeri 10 olan
+1. Prompt 1.2'deki kayıtları 1. ve 2. adımlardaki gibi indir ve oku; ancak strat_fold değeri 10 olan
 test kayıtlarını da tut ve indir.
 2. PhysioNet 2020 Challenge'ın veri tabanlarından biri olan CPSC 2018'in dokuz sınıfı için her kayda
 dokuz etiket ver: Normal için NORM, AF için AFIB, I-AVB için 1AVB, LBBB için CLBBB, RBBB için CRBBB,
 PAC için PAC, PVC için PVC, STD için STD_ ve STE için STE_ ifadesi kaydın sözlüğünde varsa 1, yoksa
 0.
-3. Prompt 2.1'deki ağı dokuz çıktıyla kur ve 5. adımdaki gibi eğit; doğrulama kümesinde dokuz
+3. Prompt 1.2'deki ağı dokuz çıktıyla kur ve 5. adımdaki gibi eğit; doğrulama kümesinde dokuz
 sınıfın ortalama AUC'si en yüksek epoch'un ağırlıklarını ağa geri yükle.
 4. Test kümesinde her sınıfın kayıt sayısını ve AUC değerini, indeksi sınıfın adı olan ve records
 ile auc sütunlarını içeren class_table tablosunda sakla ve yazdır. Dokuz AUC değerini en düşükten en
@@ -178,11 +185,13 @@ yükseğe sıralanmış yatay bir çubuk grafikle çiz ve 0,5 düzeyine kesikli 
 
 **Beklenen sonuç.** class_table tablosunda dokuz sınıfın her biri için bir satır bulunmaktadır. Ortalama AUC (mean_auc) 0,75 ile 0,95 arasındadır ve sol dal bloğunun (LBBB) AUC değeri en az 0,95'tir.
 
-## Durak 6: Medyan atım, J noktası ve STEMI alarmı
+## Durak 3: Klinik ölçümler ve alarmlar: ST, QTc ve Holter
 
-[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-05/NB05_zaman_serisi_ve_ekg_yapay_zekasi.ipynb#scrollTo=stop-6-prompt) · [Ders sayfasında Konu 6](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-05/ders.html#topic-6)
+### Uygulama 3.1: Medyan atım, J noktası ve STEMI alarmı
 
-### Prompt 6.1: Medyan atımda ST sapması ve STEMI alarmı
+[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-05/NB05_zaman_serisi_ve_ekg_yapay_zekasi.ipynb#scrollTo=stop-3-1-prompt) · [Ders sayfasında Konu 6](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-05/ders.html#topic-6)
+
+#### Prompt 3.1: Medyan atımda ST sapması ve STEMI alarmı
 
 ```text
 Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
@@ -219,11 +228,11 @@ st_table tablosunu sakla. Alarmın akut enfarktüslere göre duyarlılığını,
 
 **Beklenen sonuç.** st_table tablosunda 9. ve 10. katlardaki 4.381 kayda yakın sayıda satır bulunmaktadır. Alarm birkaç yüz kez çalmakta, akut enfarktüslerin en az yüzde 30'unu bulmakta ve 13913 numaralı kayıtta da çalmaktadır (case_alarm).
 
-## Durak 7: QT aralığı ve QTc uzaması için bir risk skoru
+### Uygulama 3.2: QT aralığı ve QTc uzaması için bir risk skoru
 
-[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-05/NB05_zaman_serisi_ve_ekg_yapay_zekasi.ipynb#scrollTo=stop-7-prompt) · [Ders sayfasında Konu 7](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-05/ders.html#topic-7)
+[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-05/NB05_zaman_serisi_ve_ekg_yapay_zekasi.ipynb#scrollTo=stop-3-2-prompt) · [Ders sayfasında Konu 7](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-05/ders.html#topic-7)
 
-### Prompt 7.1: Yatan dört hasta için QTc ve risk skoru
+#### Prompt 3.2: Yatan dört hasta için QTc ve risk skoru
 
 ```text
 Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
@@ -255,11 +264,11 @@ yazdır.
 
 **Beklenen sonuç.** ward_table tablosunda dört hasta bulunmaktadır. QTc değerleri 350 ile 550 ms arasındadır ve VC-0335 numaralı hastanın puanı en az 10'dur.
 
-## Durak 8: 24 saatlik bir Holter kaydı: Pencereler, AF yükü ve yanlış alarmlar
+### Uygulama 3.3: 24 saatlik bir Holter kaydı: Pencereler, AF yükü ve yanlış alarmlar
 
-[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-05/NB05_zaman_serisi_ve_ekg_yapay_zekasi.ipynb#scrollTo=stop-8-prompt) · [Ders sayfasında Konu 8](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-05/ders.html#topic-8)
+[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-05/NB05_zaman_serisi_ve_ekg_yapay_zekasi.ipynb#scrollTo=stop-3-3-prompt) · [Ders sayfasında Konu 8](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-05/ders.html#topic-8)
 
-### Prompt 8.1: Holter kaydında pencereler ve AF yükü
+#### Prompt 3.3: Holter kaydında pencereler ve AF yükü
 
 ```text
 Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
