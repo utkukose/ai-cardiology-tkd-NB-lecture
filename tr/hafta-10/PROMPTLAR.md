@@ -310,7 +310,7 @@ metnini de aynı fonksiyonla denetleyip iki sonucu yan yana göster.
 
 ```text
 Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
-1. AFDB'nin 25 kaydının notasyon dosyalarını 1. duraktaki gibi indir, dakikaları ve dört sayıyı
+1. AFDB'nin 25 kaydının notasyon dosyalarını 1.1 uygulamasındaki gibi indir, dakikaları ve dört sayıyı
 hesapla, her dakikanın örnek entropisini (m = 1, r = 0,03 s) ekle. Sürüm 1.0'ı (hr, cv, rmssd,
 pnn50) ve sürüm 1.1'i (aynı dört sayı ve sampen) eğitim kayıtlarında kur; eşiklerini doğrulama
 kayıtlarında, AF dakikalarının en az yüzde 95'ini bulan en yüksek eşik olarak seç; iki modeli JSON
@@ -324,9 +324,9 @@ zamanlarından gelsin.
 ataklarını ve yanlış alarm dakikalarını workload tablosunda topla. Her alarm atağı için bir karar
 satırı yaz: Atakta AF dakikası varsa confirmed, yoksa rejected; reddin nedeni hastanın tanısıdır
 (VC-0347 atriyal erken vurular, VC-0733 elektrot gürültüsü).
-4. VC-0128_ecg_1300.csv dosyasındaki 13:00-14:00 EKG'sinde (250 Hz, mV sütunu) R tepelerini 5.
-duraktaki dedektörle bul, kayıt cihazının vurularıyla karşılaştır ve sürüm 1.1 ile ilk alarm
-dakikasının saatini yazdır. VC-0128'in 24 saatlik sonucunu 3. duraktaki gibi HL7 FHIR raporu olarak,
+4. VC-0128_ecg_1300.csv dosyasındaki 13:00-14:00 EKG'sinde (250 Hz, mV sütunu) R tepelerini 2.3
+uygulamasındaki dedektörle bul, kayıt cihazının vurularıyla karşılaştır ve sürüm 1.1 ile ilk alarm
+dakikasının saatini yazdır. VC-0128'in 24 saatlik sonucunu 2.1 uygulamasındaki gibi HL7 FHIR raporu olarak,
 kardiyoloğun onayıyla final durumunda case_report adıyla oluştur.
 5. İyileştirme: Aralarında en fazla iki alarmsız dakika olan alarm ataklarını tek atak olarak göster
 (sürüm 1.2). Sürüm 1.1 ve 1.2'nin alarm ataklarını, yanlış alarm ataklarını ve gösterilen

@@ -376,7 +376,7 @@ yamayı haritalarıyla birlikte çiz.
 
 ```text
 Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
-1. ARCADE'in darlık kümesini ve yamalarını Prompt 7.1'deki gibi hazırla. Prompt 6.1'deki üç ağı
+1. ARCADE'in darlık kümesini ve yamalarını Prompt 3.2'deki gibi hazırla. Prompt 3.1'deki üç ağı
 (evrişimli ağ, Vision Transformer ve hibrit model) ARCADE'in eğitim ve doğrulama yamalarıyla aynı
 biçimde eğit.
 2. Her ağın test AUC değerini hesapla. Test anjiyogramlarını yerine koyarak çeken 2.000 bootstrap
@@ -393,13 +393,13 @@ Merkezi bir darlığın kutu merkezine 32 pikselden yakın bir pencere eşiğe u
 bulunmuş say; bulunan darlıkların oranını found_share adıyla sakla ve darlıklardan uzak, eşiği aşan
 pencerelerin anjiyogram başına ortalamasını yazdır.
 5. 1. adımdaki Vision Transformer'ın ve hibrit modelin her test yaması için dikkat aktarımını Prompt
-8.1'deki gibi hesapla (birim matrisle başla; her blokta başların ortalamasını al, 0,5 · A + 0,5 · I
+3.3'teki gibi hesapla (birim matrisle başla; her blokta başların ortalamasını al, 0,5 · A + 0,5 · I
 yap, satırları 1'e ölçekle ve önceki sonucu soldan bu matrisle çarp; sınıf token'ının 64 token'a
 giden paylarını 8 × 8 boyutlu bir harita yap). Her ağ için ortadaki 4 × 4 token'ın payının darlık
 içeren ve içermeyen test yamalarındaki ortalamasını att_share adlı bir sözlükte sakla. Vision
 Transformer'ın eşiğine göre iki bulunan darlığı, iki kaçırılan darlığı ve iki yanlış alarmı
 haritalarıyla birlikte çiz.
-6. Hibrit modeli Prompt 6.1'deki sentetik yamalarla eğit ve eşiğini sentetik doğrulama yamalarında
+6. Hibrit modeli Prompt 3.1'deki sentetik yamalarla eğit ve eşiğini sentetik doğrulama yamalarında
 0,90 duyarlılığa göre seç. VC-2427_left.png ve VC-2427_right.png anjiyogramlarını aynı biçimde tara,
 olasılıkları ısı haritası olarak anjiyogramların üzerine çiz ve VC-2427_stenoses.csv dosyasındaki
 kutuları ekle. Her darlık için çevresinde eşiğe ulaşan bir pencere olup olmadığını, anahtarı damar

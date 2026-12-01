@@ -125,7 +125,7 @@ split, ed_frame, es_frame, file, item_id). group değeri NOR, DCM ya da HCM olan
 dosyalarını https://humanheart-project.creatis.insa-lyon.fr/database/api/v1/item/<item_id>/download
 adresinden acdc/<patient>/<file> yoluna indir; var olan dosyaları atla.
 2. Her hastanın üç kesitini, test kümesini (split değeri testing) ve grup başına 5 doğrulama
-hastasını prompt 2.1'deki gibi hazırla; her kesitin ED, ES ve bunların ortalamasından oluşan, 128 ×
+hastasını prompt 1.2'deki gibi hazırla; her kesitin ED, ES ve bunların ortalamasından oluşan, 128 ×
 128 boyutundaki ve ImageNet gibi normalleştirilmiş üç kanalından EfficientNet-B0'ın (IMAGENET1K_V1)
 1280 dondurulmuş özniteliğini hesapla.
 3. rng = np.random.default_rng(2026) ile, k değerleri 1, 2, 5, 10 ve 15 için beşer çekilişte (k = 15
@@ -260,15 +260,15 @@ disc_mae, patient0201 hastasının EF'sini case_ef adıyla sakla ve ikisini de y
 
 ```text
 Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
-1. CAMUS'un eğitimde kullanılan 300 hastasını indir ve dört karelerini prompt 5.1'deki gibi (1-3.
+1. CAMUS'un eğitimde kullanılan 300 hastasını indir ve dört karelerini prompt 3.1'deki gibi (1-3.
 adımlar) 96 × 96 boyutunda hazırla. Her karenin özgün sınırlarını ve bir pikselin mm cinsinden
 boyutunu (satır, sütun) = (zooms[1], zooms[0]) sakla.
-2. torch.manual_seed(2026) satırından sonra prompt 5.1'deki U-Net'i kur. unet_camus.pt dosyası varsa
-ağırlıklarını yükle; yoksa ağı prompt 5.1'deki gibi eğit ve ağırlıkları unet_camus.pt adıyla kaydet.
+2. torch.manual_seed(2026) satırından sonra prompt 3.1'deki U-Net'i kur. unet_camus.pt dosyası varsa
+ağırlıklarını yükle; yoksa ağı prompt 3.1'deki gibi eğit ve ağırlıkları unet_camus.pt adıyla kaydet.
 3. 50 test hastası için ağın softmax olasılıklarını hesapla, bir karenin dört olasılık haritasının
 her birini PIL ile karenin özgün boyutuna getir (bilinear) ve olasılığı en büyük sınıfı ağın sınırı
 olarak al.
-4. Uzmanın ve ağın sınırlarından EDV, ESV ve EF değerlerini prompt 6.1'deki gibi (3-5. adımlar)
+4. Uzmanın ve ağın sınırlarından EDV, ESV ve EF değerlerini prompt 3.2'deki gibi (3-5. adımlar)
 biplan disk yöntemiyle hesapla.
 5. EF için ağ − uzman farklarını, bunların ortalamasını (bias) ve bias ± 1,96 × SS (SS, ddof=1 ile)
 uyum sınırlarını hesapla. Bunları ef_bias, ef_low ve ef_high adlarıyla sakla, yazdır ve EF için bir
@@ -285,11 +285,11 @@ aralıktaki çapraz tablosunu yazdır.
 
 ```text
 Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
-1. CAMUS'un eğitimde kullanılan 300 hastasını indir, karelerini hazırla ve U-Net'i prompt 7.1'deki
+1. CAMUS'un eğitimde kullanılan 300 hastasını indir, karelerini hazırla ve U-Net'i prompt 3.3'teki
 gibi (1. ve 2. adımlar) kur, yükle ya da eğit. Her hastanın cinsiyetini, yaşını ve iki görüntünün
 kalitesini Info_2CH.cfg ve Info_4CH.cfg dosyalarından oku.
 2. 50 test hastası için ağın sınırlarını özgün boyutta, uzmanın ve ağın sınırlarından EDV, ESV ve EF
-değerlerini prompt 7.1'deki gibi (3. ve 4. adımlar) ve her hastanın dört karesinde etiket 1'in
+değerlerini prompt 3.3'teki gibi (3. ve 4. adımlar) ve her hastanın dört karesinde etiket 1'in
 ortalama Dice katsayısını hesapla.
 3. Her test hastası için bir satır (indeksi patient) ve sex, age, quality, dice, edv_expert,
 esv_expert, ef_expert, edv_network, esv_network, ef_network sütunları ile iki EF'nin aralıklarını

@@ -393,8 +393,8 @@ true negative patches with their maps.
 
 ```text
 Write an application that runs in a single code cell of Python.
-1. Prepare the stenosis set of ARCADE and its patches as in prompt 7.1. Train the three networks of
-prompt 6.1 (the convolutional network, the vision transformer and the hybrid model) in the same way
+1. Prepare the stenosis set of ARCADE and its patches as in prompt 3.2. Train the three networks of
+prompt 3.1 (the convolutional network, the vision transformer and the hybrid model) in the same way
 on the training and validation patches of ARCADE.
 2. Compute the test AUC of every network. Make 2,000 bootstrap samples that draw the test angiograms
 with replacement (np.random.default_rng(2026)); compute the AUC of the three networks in every
@@ -410,13 +410,13 @@ window). Count a stenosis as found when a window whose centre lies within 32 pix
 its box reaches the threshold; keep the share of stenoses found as found_share and print the mean
 number of windows above the threshold far from the stenoses per angiogram.
 5. Compute the attention rollout of the vision transformer and of the hybrid model of step 1 for
-every test patch as in prompt 8.1 (start with the identity matrix; in every block take the mean of
+every test patch as in prompt 3.3 (start with the identity matrix; in every block take the mean of
 the heads, make 0.5 · A + 0.5 · I, scale the rows to 1 and multiply the result so far from the left
 by this matrix; make the shares of the class token over the 64 tokens a map of 8 × 8). For every
 network, keep the mean share of the central 4 × 4 tokens on the test patches with and without a
 stenosis in a dictionary named att_share. Draw two found stenoses, two missed stenoses and two false
 alarms at the threshold of the vision transformer with their maps.
-6. Train the hybrid model on the synthetic patches of prompt 6.1 and choose its threshold for a
+6. Train the hybrid model on the synthetic patches of prompt 3.1 and choose its threshold for a
 sensitivity of 0.90 on the synthetic validation patches. Scan the angiograms VC-2427_left.png and
 VC-2427_right.png in the same way, draw the probabilities as a heat map over the angiograms and add
 the boxes of VC-2427_stenoses.csv. For every stenosis, keep whether a window around it reaches the

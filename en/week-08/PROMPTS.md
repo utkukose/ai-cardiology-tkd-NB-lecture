@@ -207,7 +207,7 @@ lavi,
 e_e_prime, tapse_mm, lv_mass_index) and one for the laboratory (the log of ntprobnp, egfr, the log
 of troponin);
 choose C among 0.01, 0.1, 1 and 10 by the validation AUC.
-4. For the ECG, train the one-dimensional convolutional network of prompt 2.1 on the median beats
+4. For the ECG, train the one-dimensional convolutional network of prompt 1.2 on the median beats
 for 30 epochs.
 5. Early fusion: add the logit of the probability of the ECG network to the columns of the
 echocardiogram and
@@ -316,7 +316,7 @@ score and the AUC before and after the update.
 ```text
 Write an application that runs in a single code cell of Python.
 1. Download the presentations of hospitals A and B of the chest pain unit and the median beats of
-their ECGs as in prompts 1.1 and 2.1. Fit the five single-modality models of prompts 1.1 and 2.1 for
+their ECGs as in prompts 1.1 and 1.2. Fit the five single-modality models of prompts 1.1 and 1.2 for
 the clinical table, troponin (both values), the echocardiogram, the ECG network and the triage note
 on the training set of A.
 2. The model at arrival: a logistic regression, fitted on the validation set, on the logits of the

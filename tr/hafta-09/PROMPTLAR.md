@@ -297,9 +297,9 @@ Tabloyu subgroups adıyla, grup adları satır adı olacak biçimde sakla ve yaz
 
 ```text
 Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
-1. CAMUS'un 300 hastasının görüntülerini, uzman sınırlarını ve bilgi dosyalarını 4. duraktaki gibi
+1. CAMUS'un 300 hastasının görüntülerini, uzman sınırlarını ve bilgi dosyalarını 2.1 uygulamasındaki gibi
 indir ve echo_x, echo_y, outline, echo_set, views (hasta, görüntü) ve info (EF ve ImageQuality
-sütunlarıyla) dizilerini oluştur. 4. duraktaki küçük ağı Prompt 4.1'deki gibi eğit.
+sütunlarıyla) dizilerini oluştur. 2.1 uygulamasındaki küçük ağı Prompt 2.1'deki gibi eğit.
 2. Test AUC değerini 100 görüntüde ve iki görüntünün olasılıkları ortalanarak 50 hastada hesapla;
 hastaları yerine koyarak çeken 2.000 bootstrap örneğinden yüzde 95 aralıklarını yazdır.
 3. 100 test görüntüsünün son bloğun ReLU katmanı için Grad-CAM haritalarını hesapla. Her harita için

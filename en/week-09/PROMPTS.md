@@ -310,8 +310,8 @@ print it.
 ```text
 Write an application that runs in a single code cell of Python.
 1. Download the views, the expert outlines and the information files of the 300 patients of CAMUS as
-at Stop 4 and build the arrays echo_x, echo_y, outline, echo_set, views (patient, view) and info
-(with the columns EF and ImageQuality). Train the small network of Stop 4 as in prompt 4.1.
+in Application 2.1 and build the arrays echo_x, echo_y, outline, echo_set, views (patient, view) and info
+(with the columns EF and ImageQuality). Train the small network of Application 2.1 as in prompt 2.1.
 2. Compute the test AUC on the 100 views and on the 50 patients, with the probabilities of the two
 views averaged; print 95 percent intervals from 2,000 bootstrap samples that draw patients with
 replacement.

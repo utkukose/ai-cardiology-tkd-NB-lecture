@@ -310,10 +310,10 @@ and write the clock times on the horizontal axis starting from 08:00.
 
 ```text
 Write an application in Python that runs in a single code cell.
-1. Build the STEMI alarm of Prompt 6.1 as in its steps 1-5 for the records of folds 9 and 10 of
+1. Build the STEMI alarm of Prompt 3.1 as in its steps 1-5 for the records of folds 9 and 10 of
 PTB-XL; keep for each record the 12 ST deviations at the J point, the QRS onset, the J point, the
 alarm and the groups that give the alarm.
-2. Build and train the network of Prompt 2.1 as in its steps 1-5 (download folds 1 and 2 as well for
+2. Build and train the network of Prompt 1.2 as in its steps 1-5 (download folds 1 and 2 as well for
 the training). Compute the AF probability of each record and choose on fold 9 the threshold of AF at
 which the sum of sensitivity and specificity is largest.
 3. Keep a table report whose index is ecg_id and whose columns are split, sex, age, acute, the 12 ST

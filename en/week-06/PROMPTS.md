@@ -205,7 +205,7 @@ ner_f1_b.
 
 ```text
 Write an application in Python that runs in a single code cell.
-1. Build and train the model of prompt 5.1 as in steps 1 to 4; with the model, find the entities
+1. Build and train the model of prompt 2.2 as in steps 1 to 4; with the model, find the entities
 (start, end, type) of the summaries of the sets test and external. Also download
 https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/reports/discharge_truth.csv
 and join it with the summaries on patient_id; the columns STEMI, AF and HF give the diagnoses of the
@@ -307,9 +307,9 @@ sensitivities as se_a and se_b and the positive predictive values as ppv_a and p
 
 ```text
 Write an application in Python that runs in a single code cell.
-1. Build the pipeline of prompt 7.1 as in its steps 1 to 4 and apply it to every report of the sets
+1. Build the pipeline of prompt 3.1 as in its steps 1 to 4 and apply it to every report of the sets
 test and external; keep for each report the largest stenosis of the four territories, the number of
-diseased vessels and the conclusion of prompt 7.1.
+diseased vessels and the conclusion of prompt 3.1.
 2. Print a table with the rate of agreement of the categories with the registry for each set and
 territory, and the rate of correct numbers of diseased vessels.
 3. Compare left main disease (a stenosis of 50 percent or more in LM) with the column left_main of

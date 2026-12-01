@@ -124,7 +124,7 @@ es_frame, file, item_id). For the 90 patients whose group is NOR, DCM or HCM, do
 from https://humanheart-project.creatis.insa-lyon.fr/database/api/v1/item/<item_id>/download into
 acdc/<patient>/<file>; skip files that already exist.
 2. Prepare three slices of every patient, the test set (split testing) and 5 validation patients per
-group exactly as in prompt 2.1, and compute the 1280 frozen features of EfficientNet-B0
+group exactly as in prompt 1.2, and compute the 1280 frozen features of EfficientNet-B0
 (IMAGENET1K_V1) of every slice from its three channels ED, ES and their mean at 128 × 128,
 normalised like ImageNet.
 3. With rng = np.random.default_rng(2026), for k in 1, 2, 5, 10 and 15 and for five draws (one draw
@@ -254,16 +254,16 @@ test patients, and as case_ef the EF of patient0201; print both.
 ```text
 Write an application in Python that runs in a single code cell.
 1. Download the 300 patients of CAMUS of the course and prepare their four frames at 96 × 96 exactly
-as in prompt 5.1 (steps 1 to 3). Keep the original outlines and the size of a pixel in mm (row,
+as in prompt 3.1 (steps 1 to 3). Keep the original outlines and the size of a pixel in mm (row,
 column) = (zooms[1], zooms[0]) of each frame.
-2. Build the U-Net of prompt 5.1 after torch.manual_seed(2026). If the file unet_camus.pt exists,
-load its weights; otherwise train the network as in prompt 5.1 and save the weights as
+2. Build the U-Net of prompt 3.1 after torch.manual_seed(2026). If the file unet_camus.pt exists,
+load its weights; otherwise train the network as in prompt 3.1 and save the weights as
 unet_camus.pt.
 3. For the 50 test patients, compute the softmax probabilities of the network, resize each of the
 four probability maps of a frame to the original size of the frame with PIL (bilinear) and take the
 class with the largest probability as the outline of the network.
 4. Compute EDV, ESV and EF from the outlines of the expert and from those of the network with the
-biplane method of discs exactly as in prompt 6.1 (steps 3 to 5).
+biplane method of discs exactly as in prompt 3.2 (steps 3 to 5).
 5. For the EF, compute the differences network − expert, their mean (the bias) and the limits of
 agreement bias ± 1.96 × SD (SD with ddof=1). Store them as ef_bias, ef_low and ef_high, print them
 and draw a Bland-Altman plot of the EF.
@@ -280,10 +280,10 @@ or less, 41 to 49 percent and 50 percent or more.
 ```text
 Write an application in Python that runs in a single code cell.
 1. Download the 300 patients of CAMUS of the course, prepare their frames and build, load or train
-the U-Net exactly as in prompt 7.1 (steps 1 and 2). Read for each patient its sex, age and the image
+the U-Net exactly as in prompt 3.3 (steps 1 and 2). Read for each patient its sex, age and the image
 quality of both views from Info_2CH.cfg and Info_4CH.cfg.
 2. Compute the outlines of the network at the original size and EDV, ESV and EF from the outlines of
-the expert and of the network for the 50 test patients, exactly as in prompt 7.1 (steps 3 and 4),
+the expert and of the network for the 50 test patients, exactly as in prompt 3.3 (steps 3 and 4),
 and the mean Dice coefficient of label 1 of the four frames of each patient.
 3. Store a table report with one row per test patient (index patient) and the columns sex, age,
 quality, dice, edv_expert, esv_expert, ef_expert, edv_network, esv_network, ef_network and the

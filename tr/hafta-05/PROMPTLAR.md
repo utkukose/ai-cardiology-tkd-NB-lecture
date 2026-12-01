@@ -205,7 +205,7 @@ filename_lr sütunundaki yolu ve ".dat" ekini ekleyerek ptbxl klasöründeki ayn
 parçacığıyla indir; var olan dosyaları atla. Her dosya küçük sonlu 16 bitlik işaretli tamsayılardan
 oluşmaktadır: 1.000 örneğin her biri için I, II, III, aVR, aVL, aVF, V1-V6 derivasyonları art arda
 yer almaktadır ve değerler 1000'e bölündüğünde mV vermektedir.
-3. Her kaydın R tepelerini prompt 3.1'in 3. adımındaki yöntemle bul. R tepesinden 30 örnek önceden
+3. Her kaydın R tepelerini prompt 1.3'ün 3. adımındaki yöntemle bul. R tepesinden 30 örnek önceden
 55 örnek sonrasına kadar uzanan ve kaydın içinde kalan bütün pencerelerin örnek örnek medyanını
 alarak medyan atımı (12 × 86) oluştur.
 4. Medyan atımda QRS başlangıcını ve J noktasını bul: Her derivasyonu 1-40 Hz'lik 2. dereceden
@@ -243,11 +243,11 @@ HFpEF), loop_diuretic (1 ya da 0), potassium (mmol/L), qt_drugs (QT'yi uzatan il
 (1 ya da 0)). Her hastanın EKG'sini aynı adresteki ecg/<patient_id>.csv dosyasından indir: Dosyada
 I, II, III, aVR, aVL, aVF, V1-V6 adlı 12 sütun ve 500 Hz'de 10 saniyelik 5.000 satır vardır;
 değerler mV cinsindendir.
-2. Her EKG'nin R tepelerini prompt 3.1'in 3. adımındaki yöntemle, sayıları 500 Hz'e göre
+2. Her EKG'nin R tepelerini prompt 1.3'ün 3. adımındaki yöntemle, sayıları 500 Hz'e göre
 ölçekleyerek bul (hareketli ortalama 75 örnek, tepeler arasında en az 125 örnek) ve ortalama RR
 aralığını saniye cinsinden hesapla. Medyan atımı, R tepesinden 0,30 s önceden 0,55 s sonrasına kadar
 uzanan pencerelerin medyanı olarak oluştur.
-3. QRS başlangıcını prompt 6.1'in 4. adımındaki gibi bul (süreleri 500 Hz'e çevirerek: R tepesinden
+3. QRS başlangıcını prompt 3.1'in 4. adımındaki gibi bul (süreleri 500 Hz'e çevirerek: R tepesinden
 60 ms önce ile 70 ms sonra arasındaki toplam eğim ve 10 ms'lik bir düzleştirme). T dalgasının sonunu
 V5 derivasyonunda teğet yöntemiyle bul: J noktasından 80 ms sonra başlayan ve bir sonraki R tepesine
 kalan yolun yüzde 70'inde biten aralıkta taban çizgisinden en uzak noktayı T tepesi say; tepeden
@@ -299,10 +299,10 @@ yatay eksende saatleri 08:00'den başlayarak yaz.
 
 ```text
 Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
-1. Prompt 6.1'deki STEMI alarmını 1-5. adımlardaki gibi PTB-XL'in 9. ve 10. katlarındaki kayıtlar
+1. Prompt 3.1'deki STEMI alarmını 1-5. adımlardaki gibi PTB-XL'in 9. ve 10. katlarındaki kayıtlar
 için kur; her kayıt için J noktasındaki 12 ST sapmasını, QRS başlangıcını, J noktasını, alarmı ve
 alarm veren grupları sakla.
-2. Prompt 2.1'deki ağı 1-5. adımlardaki gibi kur ve eğit (eğitim için 1. ve 2. katları da indir).
+2. Prompt 1.2'deki ağı 1-5. adımlardaki gibi kur ve eğit (eğitim için 1. ve 2. katları da indir).
 Her kaydın AF olasılığını hesapla ve 9. katta duyarlılık ile özgüllüğün toplamının en yüksek olduğu
 AF eşiğini seç.
 3. İndeksi ecg_id olan ve split, sex, age, acute, I-V6 arasındaki 12 ST sütunu, alarm, groups,

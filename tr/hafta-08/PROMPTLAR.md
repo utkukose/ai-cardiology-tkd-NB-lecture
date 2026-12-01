@@ -303,8 +303,8 @@ Brier skorunu ve AUC değerini yazdır.
 ```text
 Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
 1. Göğüs ağrısı ünitesinin A ve B hastanelerindeki başvurularını ve EKG'lerin medyan atımlarını
-Prompt 1.1 ve Prompt 2.1'deki gibi indir. Klinik tablo, troponin (iki değer), ekokardiyogram, EKG
-ağı ve triyaj notu için Prompt 1.1 ve Prompt 2.1'deki beş tek modaliteli modeli A'nın eğitim
+Prompt 1.1 ve Prompt 1.2'deki gibi indir. Klinik tablo, troponin (iki değer), ekokardiyogram, EKG
+ağı ve triyaj notu için Prompt 1.1 ve Prompt 1.2'deki beş tek modaliteli modeli A'nın eğitim
 kümesinde kur.
 2. Gelişteki model: Klinik tablonun, yalnızca log(troponin_0h / troponin_url) değeriyle kurulan bir
 troponin modelinin, EKG ağının ve triyaj notunun olasılıklarının logitleri üzerinde doğrulama

@@ -300,9 +300,9 @@ değerlerini ppv_a ve ppv_b adlarıyla sakla.
 
 ```text
 Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
-1. Prompt 7.1'deki işlem hattını 1-4. adımlardaki gibi kur ve test ile external kümelerindeki her
+1. Prompt 3.1'deki işlem hattını 1-4. adımlardaki gibi kur ve test ile external kümelerindeki her
 rapora uygula; her rapor için dört bölgenin en büyük darlığını, hastalıklı damar sayısını ve Prompt
-7.1'deki sonuç cümlesini sakla.
+3.1'deki sonuç cümlesini sakla.
 2. Her küme ve bölge için kategorilerin kayıt sistemiyle uyum oranını ve hastalıklı damar sayısının
 doğru oranını bir tablo olarak yazdır.
 3. Sol ana koroner arter hastalığını (LM'de yüzde 50 ya da daha fazla darlık) iki küme için kayıt

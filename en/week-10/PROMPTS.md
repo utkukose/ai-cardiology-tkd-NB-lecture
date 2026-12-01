@@ -323,7 +323,7 @@ fields of the export with the same function and show the two results side by sid
 
 ```text
 Write an application that runs in a single code cell of Python.
-1. Download the annotation files of the 25 records of the AFDB as at Stop 1, compute the minutes and
+1. Download the annotation files of the 25 records of the AFDB as in Application 1.1, compute the minutes and
 the four numbers, and add the sample entropy of every minute (m = 1, r = 0.03 s). Fit version 1.0
 (hr, cv, rmssd, pnn50) and version 1.1 (the same four numbers and sampen) on the training records;
 choose their thresholds on the validation records as the highest threshold that still finds at least
@@ -339,8 +339,8 @@ row for every alarm episode: confirmed when the episode holds an AF minute, reje
 reason of a rejection is the diagnosis of the patient (VC-0347 premature atrial beats, VC-0733
 electrode noise).
 4. Find the R peaks of the ECG from 13:00 to 14:00 in VC-0128_ecg_1300.csv (250 Hz, column mV) with
-the detector of Stop 5, compare them with the beats of the recorder, and print the time of the first
-alarm minute of version 1.1. Build the 24-hour result of VC-0128 as an HL7 FHIR report as at Stop 3,
+the detector of Application 2.3, compare them with the beats of the recorder, and print the time of the first
+alarm minute of version 1.1. Build the 24-hour result of VC-0128 as an HL7 FHIR report as in Application 2.1,
 final with the confirmation of the cardiologist, and keep it as case_report.
 5. Improvement: Show alarm episodes separated by at most two minutes without an alarm as one episode
 (version 1.2). Compare the alarm episodes, the false alarm episodes and the share of AF minutes
