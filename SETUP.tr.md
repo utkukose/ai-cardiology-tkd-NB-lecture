@@ -5,7 +5,7 @@ Türk Kardiyoloji Derneği · İlk sürüm: Kasım 2026
 
 [Eğitimin ana sayfası](README.tr.md) · [English](SETUP.md)
 
-Eğitimin her Python Notebook'u, aynı verilerle ve aynı sonuçlarla iki ortamda çalışabilmektedir. Bu ortamlardan tercih ettiğinizi kullanabilirsiniz; ortamı haftadan haftaya değiştirmek de mümkündür. Python Notebook'taki her uygulama durağında kodu, hazır bir prompt (istem) yardımıyla bir yapay zekâ (YZ) aracı yazabilir. Durağın Python temelleri bölümünde bu kodun nasıl yazılacağı öğretilir; hazır uygulama bölümünde ise eksiksiz program yer alır.
+Eğitimin her Python Notebook'u, aynı verilerle ve aynı sonuçlarla iki ortamda çalışabilmektedir. Bu ortamlardan tercih ettiğinizi kullanabilirsiniz; ortamı haftadan haftaya değiştirmek de mümkündür. Python Notebook'taki uygulama duraklarının her uygulamasında kodu, hazır bir prompt (istem) yardımıyla bir yapay zekâ (YZ) aracı yazabilir. Uygulamanın Python temelleri bölümünde bu kodun nasıl yazılacağı öğretilir; hazır uygulama bölümünde ise eksiksiz program yer alır.
 
 | | Google Colab | Kendi bilgisayarınızda Jupyter (Anaconda) |
 |---|---|---|
@@ -17,10 +17,10 @@ Eğitimin her Python Notebook'u, aynı verilerle ve aynı sonuçlarla iki ortamd
 
 ## A seçeneği: Google Colab
 
-1. Haftanın ders sayfasında bir uygulama durağının üç düğmesinden birine basınız; her düğme Python Notebook'u Colab'da durağın ilgili bölümünden açmaktadır. Hafta sayfasında da Python Notebook'u Colab'da açan bir bağlantı bulunmaktadır.
+1. Haftanın ders sayfasında bir uygulama durağında bir uygulamanın üç düğmesinden birine basınız; her düğme Python Notebook'u Colab'da uygulamanın ilgili bölümünden açmaktadır. Hafta sayfasında da Python Notebook'u Colab'da açan bir bağlantı bulunmaktadır.
 2. Bir Google hesabıyla giriş yapınız ve değişikliklerinizin kaybolmaması için **Dosya → Drive'a kopya kaydet** (**File → Save a copy in Drive**) komutuyla kendi kopyanızı kaydediniz.
 3. Kurulum hücresini, yani **0. bölümü** çalıştırınız. 1-4. haftalarda Python Notebook'un her bölümü kendi verisini ilk hücresinde indirip okumaktadır. Diğer haftalarda ise başlangıç hücresi `vclinic` ders paketini birkaç saniye içinde GitHub'dan indirmekte, haftanın veri dosyaları da bir hücre bu dosyalara ilk kez ihtiyaç duyduğunda indirilmektedir. Python Notebook'un her bölümü verisini hazırlayan kendi hücresiyle açıldığı için bir bölüme doğrudan da başlanabilmektedir.
-4. Her uygulama durağının **Python temelleri**, **Prompt ile uygulama** ve **Hazır uygulama** bölümlerini sırayla çalışınız. Colab'ın YZ aracı Gemini, pencerenin üstündeki düğmesiyle açılmaktadır.
+4. Her uygulamanın **Python temelleri**, **Prompt ile uygulama** ve **Hazır uygulama** bölümlerini sırayla çalışınız. Colab'ın YZ aracı Gemini, pencerenin üstündeki düğmesiyle açılmaktadır.
 
 Colab oturumları geçicidir; bir oturumda oluşturulan dosyalar oturum sona erdiğinde silinmekte, Drive'a kaydedilen Python Notebook ise korunmaktadır. Colab'da PyTorch dâhil eğitimin paketlerinin çoğu hazır olarak bulunmaktadır. İki EKG paketi, `wfdb` ve `neurokit2`, 1. haftanın Python Notebook'unun 0. bölümünde kurulmaktadır. 2. haftanın Python Notebook'unun 0. bölümü ise lifelines, imbalanced-learn ve umap-learn paketlerinden Colab'da bulunmayanları kurmaktadır.
 

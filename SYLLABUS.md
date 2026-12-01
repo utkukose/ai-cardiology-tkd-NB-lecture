@@ -15,7 +15,7 @@ Turkish Society of Cardiology · First version: November 2026
 | Format | 11 weeks, one session of 4 hours per week, 44 hours in total; about 80 percent hands-on work |
 | Languages of the materials | English and Turkish |
 | Environment | Google Colab, with nothing to install, or Jupyter in Anaconda on the participant's own computer, as the participant prefers |
-| Practice in the Python notebook | Every practice stop has three parts: Python basics for writing the code, ready prompts with which an artificial intelligence (AI) tool writes it, and the complete ready application |
+| Practice in the Python notebook | Every application of a practice stop has three parts: Python basics for writing the code, ready prompts with which an artificial intelligence (AI) tool writes it, and the complete ready application |
 | Prerequisites | No programming experience and no previous knowledge of AI. A Google account for Colab, or Anaconda installed before Week 1 ([SETUP.md](SETUP.md)) |
 | Contact | utkukose@sdu.edu.tr, utkukose@gmail.com |
 

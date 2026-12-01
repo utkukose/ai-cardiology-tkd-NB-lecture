@@ -5,7 +5,7 @@ Turkish Society of Cardiology · First version: November 2026
 
 [Course home](README.md) · [Türkçe](SETUP.tr.md)
 
-Every Python notebook of the course runs in two places, with the same data and the same results. Choose the one you prefer; switching from one week to the next is possible. At every practice stop of a notebook, an artificial intelligence (AI) tool can write the code from ready prompts, the Python basics teach how to write it, and the ready application gives the complete program.
+Every Python notebook of the course runs in two places, with the same data and the same results. Choose the one you prefer; switching from one week to the next is possible. In every application at the practice stops of a notebook, an artificial intelligence (AI) tool can write the code from ready prompts, the Python basics teach how to write it, and the ready application gives the complete program.
 
 | | Google Colab | Jupyter on your own computer (Anaconda) |
 |---|---|---|
@@ -17,10 +17,10 @@ Every Python notebook of the course runs in two places, with the same data and t
 
 ## Option A: Google Colab
 
-1. On the lecture page of the week, press one of the three buttons of a practice stop; each opens the Python notebook in Colab at its part of the stop. The week page also has a link that opens the Python notebook in Colab.
+1. On the lecture page of the week, press one of the three buttons of an application in a practice stop; each opens the Python notebook in Colab at its part of the application. The week page also has a link that opens the Python notebook in Colab.
 2. Sign in with a Google account and keep your own copy with **File → Save a copy in Drive**, so that your changes are not lost.
 3. Run **Section 0**, the setup cell. In Weeks 1 to 4, every part of the notebook then downloads and reads its own data in its first cell. In the other weeks, the start cell downloads the course package `vclinic` from GitHub in a few seconds, and the data files of the week follow when a cell first needs them. Every part of a notebook opens with a cell of its own that prepares its data, so a part can also be started directly.
-4. Work through the three parts of each practice stop: **Python basics**, **Prompt and application** and **Ready application**. Gemini, the AI tool of Colab, opens with its button at the top of the window.
+4. Work through the three parts of each application: **Python basics**, **Prompt and application** and **Ready application**. Gemini, the AI tool of Colab, opens with its button at the top of the window.
 
 Colab sessions are temporary: Files created in a session disappear when it ends, while the notebook saved in Drive stays. Colab already includes most packages of the course, PyTorch among them. The two ECG packages `wfdb` and `neurokit2` are installed by Section 0 of the Week 1 notebook, and lifelines, imbalanced-learn and umap-learn by Section 0 of the Week 2 notebook when Colab lacks them.
 

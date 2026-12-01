@@ -15,7 +15,7 @@ Türk Kardiyoloji Derneği · İlk sürüm: Kasım 2026
 | Biçim | 11 hafta, haftada bir 4 saatlik oturum, toplam 44 saat; sürenin yaklaşık yüzde 80'i uygulamaya ayrılır |
 | Malzemelerin dili | İngilizce ve Türkçe |
 | Ortam | Katılımcının tercihine göre kurulum gerektirmeyen Google Colab ya da katılımcının kendi bilgisayarında Anaconda içinde çalışan Jupyter |
-| Python Notebook'ta uygulama | Her uygulama durağı, kodu yazmayı öğreten Python temelleri, kodu hazır prompt (istem) metinleriyle bir yapay zekâ (YZ) aracının yazdığı Prompt ile uygulama ve eksiksiz Hazır uygulama olmak üzere üç bölümden oluşmaktadır |
+| Python Notebook'ta uygulama | Uygulama duraklarındaki her uygulama, kodu yazmayı öğreten Python temelleri, kodu hazır prompt (istem) metinleriyle bir yapay zekâ (YZ) aracının yazdığı Prompt ile uygulama ve eksiksiz Hazır uygulama olmak üzere üç bölümden oluşmaktadır |
 | Ön koşullar | Programlama deneyimi ve YZ konusunda ön bilgi gerekmez. Colab için bir Google hesabı ya da 1. haftadan önce kurulmuş bir Anaconda yeterlidir ([SETUP.tr.md](SETUP.tr.md)) |
 | İletişim | utkukose@sdu.edu.tr, utkukose@gmail.com |
 

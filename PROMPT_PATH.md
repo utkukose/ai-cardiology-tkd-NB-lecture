@@ -5,15 +5,15 @@ Turkish Society of Cardiology · First version: November 2026
 
 [Course home](README.md) · [Python basics](PYTHON_PATH.md) · [Your own data](OWN_DATA.md) · [Türkçe](PROMPT_PATH.tr.md)
 
-The topics of each week are taught on the lecture page and applied at the stops of the Python notebook of the week. Every stop has three parts: **Python basics**, **Prompt and application** and **Ready application**. This guide is about the part «Prompt and application», which is meant for participants who do not write code and who may never have used an artificial intelligence (AI) tool. In this part, a ready prompt, a written instruction, has an AI tool write the code of the application, and the participant runs the code and checks the result. The Python basics of the same stop teach how such code is written ([PYTHON_PATH.md](PYTHON_PATH.md)), and the Ready application gives the complete code of the application step by step.
+The topics of each week are taught on the lecture page and applied in the applications at the stops of the Python notebook of the week. Every application has three parts: **Python basics**, **Prompt and application** and **Ready application**. This guide is about the part «Prompt and application», which is meant for participants who do not write code and who may never have used an artificial intelligence (AI) tool. In this part, a ready prompt, a written instruction, has an AI tool write the code of the application, and the participant runs the code and checks the result. The Python basics of the same application teach how such code is written ([PYTHON_PATH.md](PYTHON_PATH.md)), and the Ready application gives the complete code of the application step by step.
 
 ## Working with a prompt
 
-Every stop box of the lecture page has three buttons that open the parts of the stop in Google Colab; the button **2 · Prompt and application** opens the Python notebook at the start of this part. In Jupyter on your own computer, the heading «Stop N · Prompt and application» is in the table of contents. Every prompt is worked in the same way.
+Every stop box of the lecture page has three buttons for each of its applications, which open the parts of the application in Google Colab; the button **2 · Prompt and application** opens the Python notebook at the start of this part. In Jupyter on your own computer, the heading «N.M · Prompt and application» of the application is in the table of contents. Every prompt is worked in the same way.
 
 | Step | What to do |
 |---|---|
-| 1. Read | Open the part «Prompt and application» of the stop in the Python notebook and read what the prompt asks for. |
+| 1. Read | Open the part «Prompt and application» of the application in the Python notebook and read what the prompt asks for. |
 | 2. Copy and send | Copy the prompt and send it to an AI tool, for example Gemini in Google Colab or ChatGPT, Claude, Copilot or Gemini in another browser tab. |
 | 3. Run | Paste the code of the AI tool into the empty cell under the prompt and run it. The code downloads and reads the data that the prompt names by itself. |
 | 4. Check | Run the check cell. It compares the results named in the prompt with the expected values and prints *Correct* or *Not yet*. |
@@ -45,7 +45,7 @@ An AI tool can write code that runs without an error and still gives a wrong num
 
 | Week | Prompt file | Prompts in the Python notebook |
 |---|---|---|
-| 1 | [PROMPTS.md](en/week-01/PROMPTS.md) | One prompt at each of the 6 stops and the prompt of the weekly project |
+| 1 | [PROMPTS.md](en/week-01/PROMPTS.md) | One prompt in each of the 6 applications of the 3 stops and the prompt of the weekly project |
 | 2 | [PROMPTS.md](en/week-02/PROMPTS.md) | One prompt at each of the 8 stops and the prompt of the weekly project |
 | 3 | [PROMPTS.md](en/week-03/PROMPTS.md) | One prompt at each of the 5 stops and the prompt of the weekly project |
 | 4 | [PROMPTS.md](en/week-04/PROMPTS.md) | One prompt at each of the 7 stops and the prompt of the weekly project |
@@ -57,7 +57,7 @@ An AI tool can write code that runs without an error and still gives a wrong num
 | 10 | [PROMPTS.md](en/week-10/PROMPTS.md) | One prompt at each of the 8 stops and the prompt of the weekly project |
 | 11 | [PROMPTS.md](en/week-11/PROMPTS.md) | One prompt at each of the 8 stops and the prompt of the weekly project |
 
-The prompt file of a week holds the prompts of all its stops with a copy button on GitHub, the prompt of the weekly project and the fix prompt.
+The prompt file of a week holds the prompts of all its applications with a copy button on GitHub, the prompt of the weekly project and the fix prompt.
 
 ## Privacy
 

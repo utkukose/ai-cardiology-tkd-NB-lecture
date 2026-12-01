@@ -5,15 +5,15 @@ Türk Kardiyoloji Derneği · İlk sürüm: Kasım 2026
 
 [Eğitimin ana sayfası](README.tr.md) · [Python temelleri](PYTHON_PATH.tr.md) · [Kendi verileriniz](OWN_DATA.tr.md) · [English](PROMPT_PATH.md)
 
-Her haftanın konuları ders sayfasında anlatılmakta ve haftanın Python Notebook'undaki duraklarda uygulanmaktadır. Duraklarda uygulamanın kodu ya doğrudan Python ile yazılmakta ya da hazır bir prompt (istem), yani yazılı bir talimat yardımıyla bir yapay zekâ (YZ) aracına yazdırılmaktadır. Her durak **Python temelleri**, **Prompt ile uygulama** ve **Hazır uygulama** olmak üzere üç bölümden oluşmaktadır. Bu rehberde, kod yazmayan ve belki de daha önce hiç YZ aracı kullanmamış katılımcılar için hazırlanan «Prompt ile uygulama» bölümü anlatılmaktadır. Bu bölümde kod bir YZ aracına yazdırılmakta, katılımcı da kodu çalıştırıp sonucu denetlemektedir. Aynı durağın Python temelleri bölümünde böyle bir kodun nasıl yazıldığı öğretilmekte ([PYTHON_PATH.tr.md](PYTHON_PATH.tr.md)), Hazır uygulama bölümünde ise uygulamanın tam kodu adım adım verilmektedir.
+Her haftanın konuları ders sayfasında anlatılmakta ve konuların uygulamaları haftanın Python Notebook'undaki duraklarda yapılmaktadır. Uygulamalarda kod ya doğrudan Python ile yazılmakta ya da hazır bir prompt (istem), yani yazılı bir talimat yardımıyla bir yapay zekâ (YZ) aracına yazdırılmaktadır. Her uygulama **Python temelleri**, **Prompt ile uygulama** ve **Hazır uygulama** olmak üzere üç bölümden oluşmaktadır. Bu rehberde, kod yazmayan ve belki de daha önce hiç YZ aracı kullanmamış katılımcılar için hazırlanan «Prompt ile uygulama» bölümü anlatılmaktadır. Bu bölümde kod bir YZ aracına yazdırılmakta, katılımcı da kodu çalıştırıp sonucu denetlemektedir. Aynı uygulamanın Python temelleri bölümünde böyle bir kodun nasıl yazıldığı öğretilmekte ([PYTHON_PATH.tr.md](PYTHON_PATH.tr.md)), Hazır uygulama bölümünde ise uygulamanın tam kodu adım adım verilmektedir.
 
 ## Bir promptun kullanımı
 
-Ders sayfasındaki her durak kutusunda, durağın üç bölümünü Google Colab'da açan üç düğme bulunmaktadır; **2 · Prompt ile uygulama** düğmesi Python Notebook'u bu bölümün başından açmaktadır. Kendi bilgisayarınızdaki Jupyter'de ise «Durak N · Prompt ile uygulama» başlığını içindekiler panelinde bulabilirsiniz. Her promptla aynı biçimde çalışılmaktadır.
+Ders sayfasındaki her durak kutusunda, durağın her uygulaması için uygulamanın üç bölümünü Google Colab'da açan üç düğme bulunmaktadır; **2 · Prompt ile uygulama** düğmesi Python Notebook'u bu bölümün başından açmaktadır. Kendi bilgisayarınızdaki Jupyter'de ise uygulamanın «N.M · Prompt ile uygulama» başlığını içindekiler panelinde bulabilirsiniz. Her promptla aynı biçimde çalışılmaktadır.
 
 | Adım | Ne yapılır? |
 |---|---|
-| 1. Okuyunuz | Python Notebook'ta durağın «Prompt ile uygulama» bölümünü açınız ve promptun neyi istediğini okuyunuz. |
+| 1. Okuyunuz | Python Notebook'ta uygulamanın «Prompt ile uygulama» bölümünü açınız ve promptun neyi istediğini okuyunuz. |
 | 2. Kopyalayınız ve gönderiniz | Promptu kopyalayınız ve Google Colab'daki Gemini ya da başka bir tarayıcı sekmesindeki ChatGPT, Claude, Copilot veya Gemini gibi bir YZ aracına gönderiniz. |
 | 3. Çalıştırınız | YZ aracının verdiği kodu promptun altındaki boş hücreye yapıştırınız ve çalıştırınız. Kod, promptta adı geçen veriyi kendisi indirip okumaktadır. |
 | 4. Denetleyiniz | Kontrol hücresini çalıştırınız. Hücre, promptta adı verilen sonuçları beklenen değerlerle karşılaştırmakta ve *Doğru* ya da *Henüz değil* yazmaktadır. |
@@ -45,7 +45,7 @@ Bir YZ aracı, hata vermeden çalışan ama yanlış bir sayı üreten kod yazab
 
 | Hafta | Prompt dosyası | Python Notebook'taki promptlar |
 |---|---|---|
-| 1 | [PROMPTLAR.md](tr/hafta-01/PROMPTLAR.md) | 6 durağın her birinde bir prompt ve haftanın projesinin promptu |
+| 1 | [PROMPTLAR.md](tr/hafta-01/PROMPTLAR.md) | 3 durağın 6 uygulamasının her birinde bir prompt ve haftanın projesinin promptu |
 | 2 | [PROMPTLAR.md](tr/hafta-02/PROMPTLAR.md) | 8 durağın her birinde bir prompt ve haftanın projesinin promptu |
 | 3 | [PROMPTLAR.md](tr/hafta-03/PROMPTLAR.md) | 5 durağın her birinde bir prompt ve haftanın projesinin promptu |
 | 4 | [PROMPTLAR.md](tr/hafta-04/PROMPTLAR.md) | 7 durağın her birinde bir prompt ve haftanın projesinin promptu |
@@ -57,7 +57,7 @@ Bir YZ aracı, hata vermeden çalışan ama yanlış bir sayı üreten kod yazab
 | 10 | [PROMPTLAR.md](tr/hafta-10/PROMPTLAR.md) | 8 durağın her birinde bir prompt ve haftanın projesinin promptu |
 | 11 | [PROMPTLAR.md](tr/hafta-11/PROMPTLAR.md) | 8 durağın her birinde bir prompt ve haftanın projesinin promptu |
 
-Bir haftanın prompt dosyasında, bütün durakların promptları GitHub'da her birinin yanında bir kopyalama düğmesiyle birlikte yer almaktadır. Dosyada ayrıca haftanın projesinin promptu ve düzeltme promptu bulunmaktadır.
+Bir haftanın prompt dosyasında, bütün uygulamaların promptları GitHub'da her birinin yanında bir kopyalama düğmesiyle birlikte yer almaktadır. Dosyada ayrıca haftanın projesinin promptu ve düzeltme promptu bulunmaktadır.
 
 ## Mahremiyet
 

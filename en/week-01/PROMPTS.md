@@ -5,19 +5,22 @@ Turkish Society of Cardiology · First version: November 2026
 
 [Week 1](README.md) · [Türkçe](../../tr/hafta-01/PROMPTLAR.md)
 
-This file holds every prompt of the Python notebook of Week 1: the prompts of the parts *Prompt and application* of the stops, the prompt of the weekly project and the fix prompt. Each prompt asks an AI tool for a whole application, from the download of the data to the result. On GitHub, every prompt has a copy button in its upper right corner.
+This file holds every prompt of the Python notebook of Week 1: the prompts of the parts *Prompt and application* of the applications, the prompt of the weekly project and the fix prompt. Each prompt asks an AI tool for a whole application, from the download of the data to the result. On GitHub, every prompt has a copy button in its upper right corner.
 
 The prompts contain no patient data, and no patient data may be added to them. Real patient data are processed only on the computer of the institution; they never go into a prompt, into Google Colab or into an AI tool.
 
 1. [Working with a prompt](#working-with-a-prompt)
-2. [Stop 1: The first lines of Python](#stop-1-the-first-lines-of-python)
-3. [Stop 2: The patient registry of the virtual clinic](#stop-2-the-patient-registry-of-the-virtual-clinic)
-4. [Stop 3: Mini project with the Cleveland data](#stop-3-mini-project-with-the-cleveland-data)
-5. [Stop 4: The ECG of patient VC-0317](#stop-4-the-ecg-of-patient-vc-0317)
-6. [Stop 5: Record 100 of MIT-BIH](#stop-5-record-100-of-mit-bih)
-7. [Stop 6: The 12 leads and the automatic measurement](#stop-6-the-12-leads-and-the-automatic-measurement)
-8. [Weekly project: The ECG laboratory](#weekly-project-the-ecg-laboratory)
-9. [Fix prompt](#fix-prompt)
+2. [Stop 1: Mini project: The Kaggle Heart Disease data set](#stop-1-mini-project-the-kaggle-heart-disease-data-set)
+   - [Application 1.1: The first lines of Python](#application-11-the-first-lines-of-python)
+   - [Application 1.2: The patient registry of the virtual clinic](#application-12-the-patient-registry-of-the-virtual-clinic)
+   - [Application 1.3: Mini project with the Cleveland data](#application-13-mini-project-with-the-cleveland-data)
+3. [Stop 2: The ECG as data](#stop-2-the-ecg-as-data)
+   - [Application 2.1: The ECG of patient VC-0317](#application-21-the-ecg-of-patient-vc-0317)
+4. [Stop 3: Real records](#stop-3-real-records)
+   - [Application 3.1: Record 100 of MIT-BIH](#application-31-record-100-of-mit-bih)
+   - [Application 3.2: The 12 leads and the automatic measurement](#application-32-the-12-leads-and-the-automatic-measurement)
+5. [Weekly project: The ECG laboratory](#weekly-project-the-ecg-laboratory)
+6. [Fix prompt](#fix-prompt)
 
 ## Working with a prompt
 
@@ -29,11 +32,13 @@ The prompts contain no patient data, and no patient data may be added to them. R
 | 4. Fix | If the code stops with an error or the check cell prints *not yet*, send the fix prompt. If the result is still not right, open and run the *Ready code* cell. |
 | 5. Explain and record | Ask the AI tool to explain the code in plain words, and write the tool, the prompt and what was checked in your AI usage log. |
 
-## Stop 1: The first lines of Python
+## Stop 1: Mini project: The Kaggle Heart Disease data set
 
-[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-01/NB01_python_and_ecg_basics.ipynb#scrollTo=stop-1-prompt) · [Topic 1 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-01/lecture.html#topic-1)
+### Application 1.1: The first lines of Python
 
-### Prompt 1.1: Heart rates of two ECG strips
+[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-01/NB01_python_and_ecg_basics.ipynb#scrollTo=stop-1-1-prompt) · [Topic 1 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-01/lecture.html#topic-1)
+
+#### Prompt 1.1: Heart rates of two ECG strips
 
 ```text
 Write an application in Python that runs in a single code cell.
@@ -57,11 +62,11 @@ body surface area under the name bsa.
 
 **Expected result.** mean_hr_case is 84.9 bpm, tachycardia_af is 4 and bsa is 1.71 m².
 
-## Stop 2: The patient registry of the virtual clinic
+### Application 1.2: The patient registry of the virtual clinic
 
-[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-01/NB01_python_and_ecg_basics.ipynb#scrollTo=stop-2-prompt) · [Topic 2 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-01/lecture.html#topic-2)
+[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-01/NB01_python_and_ecg_basics.ipynb#scrollTo=stop-1-2-prompt) · [Topic 2 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-01/lecture.html#topic-2)
 
-### Prompt 2.1: The registry of the virtual clinic by diagnosis
+#### Prompt 1.2: The registry of the virtual clinic by diagnosis
 
 ```text
 Write an application in Python that runs in a single code cell.
@@ -83,11 +88,11 @@ on the right box plots of the LVEF for each main diagnosis. Label the axes with 
 
 **Expected result.** The row HFrEF of the table summary has n = 47 and lvef_mean = 30.0.
 
-## Stop 3: Mini project with the Cleveland data
+### Application 1.3: Mini project with the Cleveland data
 
-[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-01/NB01_python_and_ecg_basics.ipynb#scrollTo=stop-3-prompt) · [Topic 3 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-01/lecture.html#topic-3)
+[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-01/NB01_python_and_ecg_basics.ipynb#scrollTo=stop-1-3-prompt) · [Topic 3 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-01/lecture.html#topic-3)
 
-### Prompt 3.1: The Cleveland data in one application
+#### Prompt 1.3: The Cleveland data in one application
 
 ```text
 Write an application in Python that runs in a single code cell.
@@ -111,11 +116,13 @@ panel, on the right box plots of thalach for the two groups. Label the axes with
 
 **Expected result.** disease_count is 139, and asymptomatic_share is 72.9 percent.
 
-## Stop 4: The ECG of patient VC-0317
+## Stop 2: The ECG as data
 
-[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-01/NB01_python_and_ecg_basics.ipynb#scrollTo=stop-4-prompt) · [Topic 4 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-01/lecture.html#topic-4)
+### Application 2.1: The ECG of patient VC-0317
 
-### Prompt 4.1: The ECG of VC-0317 as data
+[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-01/NB01_python_and_ecg_basics.ipynb#scrollTo=stop-2-1-prompt) · [Topic 4 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-01/lecture.html#topic-4)
+
+#### Prompt 2.1: The ECG of VC-0317 as data
 
 ```text
 Write an application in Python that runs in a single code cell.
@@ -141,11 +148,13 @@ and qtc_fridericia and print them with one decimal.
 
 **Expected result.** hr is 84.9 bpm, einthoven_max is at most 0.001 mV, qtc_bazett is 465.1 ms and qtc_fridericia is 439.0 ms.
 
-## Stop 5: Record 100 of MIT-BIH
+## Stop 3: Real records
 
-[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-01/NB01_python_and_ecg_basics.ipynb#scrollTo=stop-5-prompt) · [Topic 6 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-01/lecture.html#topic-6)
+### Application 3.1: Record 100 of MIT-BIH
 
-### Prompt 5.1: Beat detection and heart rate variability on MIT-BIH record 100
+[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-01/NB01_python_and_ecg_basics.ipynb#scrollTo=stop-3-1-prompt) · [Topic 6 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-01/lecture.html#topic-6)
+
+#### Prompt 3.1: Beat detection and heart rate variability on MIT-BIH record 100
 
 ```text
 Write an application in Python that runs in a single code cell.
@@ -170,11 +179,11 @@ these intervals.
 
 **Expected result.** se_pct and ppv_pct are above 99.5 percent, sdnn_ms is 25.4 ms and rmssd_ms is 26.0 ms.
 
-## Stop 6: The 12 leads and the automatic measurement
+### Application 3.2: The 12 leads and the automatic measurement
 
-[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-01/NB01_python_and_ecg_basics.ipynb#scrollTo=stop-6-prompt) · [Topic 7 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-01/lecture.html#topic-7)
+[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-01/NB01_python_and_ecg_basics.ipynb#scrollTo=stop-3-2-prompt) · [Topic 7 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-01/lecture.html#topic-7)
 
-### Prompt 6.1: The 12 leads and the automatic intervals
+#### Prompt 3.2: The 12 leads and the automatic intervals
 
 ```text
 Write an application in Python that runs in a single code cell.

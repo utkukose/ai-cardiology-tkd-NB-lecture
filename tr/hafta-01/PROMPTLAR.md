@@ -5,19 +5,22 @@ Türk Kardiyoloji Derneği · İlk sürüm: Kasım 2026
 
 [1. hafta](README.md) · [English](../../en/week-01/PROMPTS.md)
 
-Bu dosyada 1. haftanın bütün prompt (istem) metinleri bir arada verilmektedir. Bu metinler, Python Notebook'taki durakların *Prompt ile uygulama* bölümlerinde yer alan promptlar, haftanın projesinin promptu ve düzeltme promptudur. Her prompt, verinin indirilmesinden sonuca kadar uygulamanın tamamını bir YZ aracına yazdırmaktadır. GitHub'da her promptun sağ üst köşesinde bir kopyalama düğmesi bulunmaktadır.
+Bu dosyada 1. haftanın bütün prompt (istem) metinleri bir arada verilmektedir. Bu metinler, Python Notebook'taki uygulamaların *Prompt ile uygulama* bölümlerinde yer alan promptlar, haftanın projesinin promptu ve düzeltme promptudur. Her prompt, verinin indirilmesinden sonuca kadar uygulamanın tamamını bir YZ aracına yazdırmaktadır. GitHub'da her promptun sağ üst köşesinde bir kopyalama düğmesi bulunmaktadır.
 
 Promptlarda hasta verisi bulunmamaktadır ve promptlara hasta verisi eklenmemelidir. Gerçek hasta verileri yalnızca kurumun bilgisayarında işlenmelidir; bu veriler hiçbir zaman bir prompta, Google Colab'a ya da bir YZ aracına konmamalıdır.
 
 1. [Bir promptun kullanımı](#bir-promptun-kullan%C4%B1m%C4%B1)
-2. [Durak 1: Python'a ilk adımlar](#durak-1-pythona-ilk-ad%C4%B1mlar)
-3. [Durak 2: Sanal kliniğin hasta kaydı](#durak-2-sanal-klini%C4%9Fin-hasta-kayd%C4%B1)
-4. [Durak 3: Cleveland verisiyle mini proje](#durak-3-cleveland-verisiyle-mini-proje)
-5. [Durak 4: VC-0317 numaralı hastanın EKG'si](#durak-4-vc-0317-numaral%C4%B1-hastan%C4%B1n-ekgsi)
-6. [Durak 5: MIT-BIH'nin 100 numaralı kaydı](#durak-5-mit-bihnin-100-numaral%C4%B1-kayd%C4%B1)
-7. [Durak 6: 12 derivasyon ve otomatik ölçüm](#durak-6-12-derivasyon-ve-otomatik-%C3%B6l%C3%A7%C3%BCm)
-8. [Haftanın projesi: EKG laboratuvarı](#haftan%C4%B1n-projesi-ekg-laboratuvar%C4%B1)
-9. [Düzeltme promptu](#d%C3%BCzeltme-promptu)
+2. [Durak 1: Mini proje: Kaggle Heart Disease veri seti](#durak-1-mini-proje-kaggle-heart-disease-veri-seti)
+   - [Uygulama 1.1: Python'a ilk adımlar](#uygulama-11-pythona-ilk-ad%C4%B1mlar)
+   - [Uygulama 1.2: Sanal kliniğin hasta kaydı](#uygulama-12-sanal-klini%C4%9Fin-hasta-kayd%C4%B1)
+   - [Uygulama 1.3: Cleveland verisiyle mini proje](#uygulama-13-cleveland-verisiyle-mini-proje)
+3. [Durak 2: Veri olarak EKG](#durak-2-veri-olarak-ekg)
+   - [Uygulama 2.1: VC-0317 numaralı hastanın EKG'si](#uygulama-21-vc-0317-numaral%C4%B1-hastan%C4%B1n-ekgsi)
+4. [Durak 3: Gerçek kayıtlar](#durak-3-ger%C3%A7ek-kay%C4%B1tlar)
+   - [Uygulama 3.1: MIT-BIH'nin 100 numaralı kaydı](#uygulama-31-mit-bihnin-100-numaral%C4%B1-kayd%C4%B1)
+   - [Uygulama 3.2: 12 derivasyon ve otomatik ölçüm](#uygulama-32-12-derivasyon-ve-otomatik-%C3%B6l%C3%A7%C3%BCm)
+5. [Haftanın projesi: EKG laboratuvarı](#haftan%C4%B1n-projesi-ekg-laboratuvar%C4%B1)
+6. [Düzeltme promptu](#d%C3%BCzeltme-promptu)
 
 ## Bir promptun kullanımı
 
@@ -29,11 +32,13 @@ Promptlarda hasta verisi bulunmamaktadır ve promptlara hasta verisi eklenmemeli
 | 4. Düzeltiniz | Kod hata verirse ya da kontrol hücresi *henüz değil* yazarsa düzeltme promptunu gönderiniz. Sonuç yine doğru değilse *Hazır kod* hücresini açıp çalıştırınız. |
 | 5. Açıklatınız ve kaydediniz | YZ aracından kodu sade bir dille açıklamasını isteyiniz; kullandığınız aracı, promptu ve neyi denetlediğinizi YZ kullanım günlüğünüze yazınız. |
 
-## Durak 1: Python'a ilk adımlar
+## Durak 1: Mini proje: Kaggle Heart Disease veri seti
 
-[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-01/NB01_python_ve_ekg_temelleri.ipynb#scrollTo=stop-1-prompt) · [Ders sayfasında Konu 1](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-01/ders.html#topic-1)
+### Uygulama 1.1: Python'a ilk adımlar
 
-### Prompt 1.1: İki EKG şeridinin kalp hızları
+[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-01/NB01_python_ve_ekg_temelleri.ipynb#scrollTo=stop-1-1-prompt) · [Ders sayfasında Konu 1](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-01/ders.html#topic-1)
+
+#### Prompt 1.1: İki EKG şeridinin kalp hızları
 
 ```text
 Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
@@ -57,11 +62,11 @@ iki ondalık basamakla yazdır ve vücut yüzey alanını bsa adıyla sakla.
 
 **Beklenen sonuç.** mean_hr_case 84,9 atım/dk, tachycardia_af 4 ve bsa 1,71 m²'dir.
 
-## Durak 2: Sanal kliniğin hasta kaydı
+### Uygulama 1.2: Sanal kliniğin hasta kaydı
 
-[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-01/NB01_python_ve_ekg_temelleri.ipynb#scrollTo=stop-2-prompt) · [Ders sayfasında Konu 2](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-01/ders.html#topic-2)
+[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-01/NB01_python_ve_ekg_temelleri.ipynb#scrollTo=stop-1-2-prompt) · [Ders sayfasında Konu 2](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-01/ders.html#topic-2)
 
-### Prompt 2.1: Tanıya göre sanal kliniğin hasta kaydı
+#### Prompt 1.2: Tanıya göre sanal kliniğin hasta kaydı
 
 ```text
 Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
@@ -83,11 +88,11 @@ her ana tanı için LVEF kutu grafikleri yer alsın. Eksenleri birimleriyle adla
 
 **Beklenen sonuç.** summary tablosunun HFrEF satırında n = 47 ve lvef_mean = 30,0'dır.
 
-## Durak 3: Cleveland verisiyle mini proje
+### Uygulama 1.3: Cleveland verisiyle mini proje
 
-[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-01/NB01_python_ve_ekg_temelleri.ipynb#scrollTo=stop-3-prompt) · [Ders sayfasında Konu 3](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-01/ders.html#topic-3)
+[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-01/NB01_python_ve_ekg_temelleri.ipynb#scrollTo=stop-1-3-prompt) · [Ders sayfasında Konu 3](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-01/ders.html#topic-3)
 
-### Prompt 3.1: Tek uygulamada Cleveland verisi
+#### Prompt 1.3: Tek uygulamada Cleveland verisi
 
 ```text
 Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
@@ -110,11 +115,13 @@ thalach kutu grafikleri yer alsın. Eksenleri birimleriyle adlandır.
 
 **Beklenen sonuç.** disease_count 139, asymptomatic_share ise yüzde 72,9'dur.
 
-## Durak 4: VC-0317 numaralı hastanın EKG'si
+## Durak 2: Veri olarak EKG
 
-[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-01/NB01_python_ve_ekg_temelleri.ipynb#scrollTo=stop-4-prompt) · [Ders sayfasında Konu 4](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-01/ders.html#topic-4)
+### Uygulama 2.1: VC-0317 numaralı hastanın EKG'si
 
-### Prompt 4.1: Veri olarak VC-0317'nin EKG'si
+[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-01/NB01_python_ve_ekg_temelleri.ipynb#scrollTo=stop-2-1-prompt) · [Ders sayfasında Konu 4](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-01/ders.html#topic-4)
+
+#### Prompt 2.1: Veri olarak VC-0317'nin EKG'si
 
 ```text
 Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
@@ -141,11 +148,13 @@ sakla ve bir ondalık basamakla yazdır.
 
 **Beklenen sonuç.** hr 84,9 atım/dk, einthoven_max en çok 0,001 mV, qtc_bazett 465,1 ms ve qtc_fridericia 439,0 ms'dir.
 
-## Durak 5: MIT-BIH'nin 100 numaralı kaydı
+## Durak 3: Gerçek kayıtlar
 
-[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-01/NB01_python_ve_ekg_temelleri.ipynb#scrollTo=stop-5-prompt) · [Ders sayfasında Konu 6](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-01/ders.html#topic-6)
+### Uygulama 3.1: MIT-BIH'nin 100 numaralı kaydı
 
-### Prompt 5.1: MIT-BIH'nin 100 numaralı kaydında atım tespiti ve kalp hızı değişkenliği
+[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-01/NB01_python_ve_ekg_temelleri.ipynb#scrollTo=stop-3-1-prompt) · [Ders sayfasında Konu 6](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-01/ders.html#topic-6)
+
+#### Prompt 3.1: MIT-BIH'nin 100 numaralı kaydında atım tespiti ve kalp hızı değişkenliği
 
 ```text
 Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
@@ -169,11 +178,11 @@ adlarıyla sakla ve bir ondalık basamakla yazdır. Bu aralıkların takogramın
 
 **Beklenen sonuç.** se_pct ve ppv_pct yüzde 99,5'in üzerindedir, sdnn_ms 25,4 ms ve rmssd_ms 26,0 ms'dir.
 
-## Durak 6: 12 derivasyon ve otomatik ölçüm
+### Uygulama 3.2: 12 derivasyon ve otomatik ölçüm
 
-[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-01/NB01_python_ve_ekg_temelleri.ipynb#scrollTo=stop-6-prompt) · [Ders sayfasında Konu 7](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-01/ders.html#topic-7)
+[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-01/NB01_python_ve_ekg_temelleri.ipynb#scrollTo=stop-3-2-prompt) · [Ders sayfasında Konu 7](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-01/ders.html#topic-7)
 
-### Prompt 6.1: 12 derivasyon ve otomatik aralıklar
+#### Prompt 3.2: 12 derivasyon ve otomatik aralıklar
 
 ```text
 Python ile tek bir kod hücresinde çalışan bir uygulama yaz.

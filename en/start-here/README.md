@@ -16,7 +16,7 @@ The Python notebook [NB00_start_here.ipynb](NB00_start_here.ipynb) prepares you 
 | Part 2: First steps in Python | Everyone who wants to learn Python | The first lines of Python are written with clinical numbers. | 10 min |
 | Part 3: A file from your computer | Everyone who will work with a file of their own | How a file is opened in Python by its name or its path is shown, and CSV and Excel files are read and checked. The data sets of the course are not used. | 10 min |
 
-Parts 1 and 2 prepare you for the practice stops of the weeks, each of which has three parts in the Python notebook: Python basics, Prompt and application, and Ready application. Part 3 is a guide to return to when you work with a file of your own. When everything works, the last cell prints **Ready for Week 1**.
+Parts 1 and 2 prepare you for the applications at the practice stops of the weeks, each of which has three parts in the Python notebook: Python basics, Prompt and application, and Ready application. Part 3 is a guide to return to when you work with a file of your own. When everything works, the last cell prints **Ready for Week 1**.
 
 | Google Colab | Jupyter (Anaconda) |
 |---|---|

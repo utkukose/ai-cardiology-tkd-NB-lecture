@@ -14,7 +14,7 @@ Türk Kardiyoloji Derneği
 | Kısım 2: Python'a ilk adımlar | Python öğrenmek isteyen herkes | Klinik sayılarla ilk Python kodları yazılmaktadır. | 10 dk |
 | Kısım 3: Bilgisayarınızdaki bir dosya | Kendi dosyasıyla çalışacak herkes | Bir dosyanın Python'da adıyla ya da yoluyla nasıl açıldığı gösterilmekte, CSV ve Excel dosyaları okunup denetlenmektedir. Eğitimin veri setleri kullanılmamaktadır. | 10 dk |
 
-Kısım 1 ve Kısım 2 sizi, Python Notebook'ta Python temelleri, Prompt ile uygulama ve Hazır uygulama olmak üzere üç bölümden oluşan haftalık uygulama duraklarına hazırlamaktadır. Kısım 3 ise kendi dosyanızla çalışırken başvurabileceğiniz bir rehberdir. Her şey çalışıyorsa son hücre **1. haftaya hazırsınız** yazmaktadır.
+Kısım 1 ve Kısım 2 sizi, Python Notebook'ta Python temelleri, Prompt ile uygulama ve Hazır uygulama olmak üzere üç bölümden oluşan, haftaların uygulama duraklarındaki uygulamalara hazırlamaktadır. Kısım 3 ise kendi dosyanızla çalışırken başvurabileceğiniz bir rehberdir. Her şey çalışıyorsa son hücre **1. haftaya hazırsınız** yazmaktadır.
 
 | Google Colab | Jupyter (Anaconda) |
 |---|---|
