@@ -5,21 +5,24 @@ Türk Kardiyoloji Derneği · İlk sürüm: Kasım 2026
 
 [8. hafta](README.md) · [English](../../en/week-08/PROMPTS.md)
 
-Bu dosyada 8. haftanın bütün prompt (istem) metinleri bir arada verilmektedir. Bu metinler, Python Notebook'taki durakların *Prompt ile uygulama* bölümlerinde yer alan promptlar, haftanın projesinin promptu ve düzeltme promptudur. Her prompt, verinin indirilmesinden sonuca kadar uygulamanın tamamını bir YZ aracına yazdırmaktadır. GitHub'da her promptun sağ üst köşesinde bir kopyalama düğmesi bulunmaktadır.
+Bu dosyada 8. haftanın bütün prompt (istem) metinleri bir arada verilmektedir. Bu metinler, Python Notebook'taki uygulamaların *Prompt ile uygulama* bölümlerinde yer alan promptlar, haftanın projesinin promptu ve düzeltme promptudur. Her prompt, verinin indirilmesinden sonuca kadar uygulamanın tamamını bir YZ aracına yazdırmaktadır. GitHub'da her promptun sağ üst köşesinde bir kopyalama düğmesi bulunmaktadır.
 
 Promptlarda hasta verisi bulunmamaktadır ve promptlara hasta verisi eklenmemelidir. Gerçek hasta verileri yalnızca kurumun bilgisayarında işlenmelidir; bu veriler hiçbir zaman bir prompta, Google Colab'a ya da bir YZ aracına konmamalıdır.
 
 1. [Bir promptun kullanımı](#bir-promptun-kullan%C4%B1m%C4%B1)
-2. [Durak 1: Göğüs ağrısı ünitesi ve üç modalitenin erken ve geç füzyonu](#durak-1-g%C3%B6%C4%9F%C3%BCs-a%C4%9Fr%C4%B1s%C4%B1-%C3%BCnitesi-ve-%C3%BC%C3%A7-modalitenin-erken-ve-ge%C3%A7-f%C3%BCzyonu)
-3. [Durak 2: Beş veri türü, beş model: Tablo, sayılar, metin ve EKG sinyali](#durak-2-be%C5%9F-veri-t%C3%BCr%C3%BC-be%C5%9F-model-tablo-say%C4%B1lar-metin-ve-ekg-sinyali)
-4. [Durak 3: Dikkat tabanlı füzyon: Modaliteler token olarak](#durak-3-dikkat-tabanl%C4%B1-f%C3%BCzyon-modaliteler-token-olarak)
-5. [Durak 4: Eksik modaliteler: İkinci troponin ve yatak başı ekokardiyogram](#durak-4-eksik-modaliteler-ikinci-troponin-ve-yatak-ba%C5%9F%C4%B1-ekokardiyogram)
-6. [Durak 5: Mini proje: EKG sinyali, ekokardiyogram ve laboratuvarla kalp yetersizliği riski](#durak-5-mini-proje-ekg-sinyali-ekokardiyogram-ve-laboratuvarla-kalp-yetersizli%C4%9Fi-riski)
-7. [Durak 6: HEART skoru ve gelişteki erken uyarı modeli](#durak-6-heart-skoru-ve-geli%C5%9Fteki-erken-uyar%C4%B1-modeli)
-8. [Durak 7: Biyobelirteç, klinik tablo ve görüntüleme: Füzyon HEART skoruna karşı](#durak-7-biyobelirte%C3%A7-klinik-tablo-ve-g%C3%B6r%C3%BCnt%C3%BCleme-f%C3%BCzyon-heart-skoruna-kar%C5%9F%C4%B1)
-9. [Durak 8: Kalibrasyon, aralıklar ve başka bir hastane](#durak-8-kalibrasyon-aral%C4%B1klar-ve-ba%C5%9Fka-bir-hastane)
-10. [Haftanın projesi: Gerçek zamanlı MACE tahmini: Triyaj senaryosu simülasyonu](#haftan%C4%B1n-projesi-ger%C3%A7ek-zamanl%C4%B1-mace-tahmini-triyaj-senaryosu-sim%C3%BClasyonu)
-11. [Düzeltme promptu](#d%C3%BCzeltme-promptu)
+2. [Durak 1: Füzyonun üç yolu: Erken, geç ve dikkat tabanlı](#durak-1-f%C3%BCzyonun-%C3%BC%C3%A7-yolu-erken-ge%C3%A7-ve-dikkat-tabanl%C4%B1)
+   - [Uygulama 1.1: Göğüs ağrısı ünitesi ve üç modalitenin erken ve geç füzyonu](#uygulama-11-g%C3%B6%C4%9F%C3%BCs-a%C4%9Fr%C4%B1s%C4%B1-%C3%BCnitesi-ve-%C3%BC%C3%A7-modalitenin-erken-ve-ge%C3%A7-f%C3%BCzyonu)
+   - [Uygulama 1.2: Beş veri türü, beş model: Tablo, sayılar, metin ve EKG sinyali](#uygulama-12-be%C5%9F-veri-t%C3%BCr%C3%BC-be%C5%9F-model-tablo-say%C4%B1lar-metin-ve-ekg-sinyali)
+   - [Uygulama 1.3: Dikkat tabanlı füzyon: Modaliteler token olarak](#uygulama-13-dikkat-tabanl%C4%B1-f%C3%BCzyon-modaliteler-token-olarak)
+3. [Durak 2: Eksik modaliteler ve kalp yetersizliği riski](#durak-2-eksik-modaliteler-ve-kalp-yetersizli%C4%9Fi-riski)
+   - [Uygulama 2.1: Eksik modaliteler: İkinci troponin ve yatak başı ekokardiyogram](#uygulama-21-eksik-modaliteler-ikinci-troponin-ve-yatak-ba%C5%9F%C4%B1-ekokardiyogram)
+   - [Uygulama 2.2: Mini proje: EKG sinyali, ekokardiyogram ve laboratuvarla kalp yetersizliği riski](#uygulama-22-mini-proje-ekg-sinyali-ekokardiyogram-ve-laboratuvarla-kalp-yetersizli%C4%9Fi-riski)
+4. [Durak 3: Göğüs ağrısında füzyon: HEART skoru, biyobelirteçler ve kalibrasyon](#durak-3-g%C3%B6%C4%9F%C3%BCs-a%C4%9Fr%C4%B1s%C4%B1nda-f%C3%BCzyon-heart-skoru-biyobelirte%C3%A7ler-ve-kalibrasyon)
+   - [Uygulama 3.1: HEART skoru ve gelişteki erken uyarı modeli](#uygulama-31-heart-skoru-ve-geli%C5%9Fteki-erken-uyar%C4%B1-modeli)
+   - [Uygulama 3.2: Biyobelirteç, klinik tablo ve görüntüleme: Füzyon HEART skoruna karşı](#uygulama-32-biyobelirte%C3%A7-klinik-tablo-ve-g%C3%B6r%C3%BCnt%C3%BCleme-f%C3%BCzyon-heart-skoruna-kar%C5%9F%C4%B1)
+   - [Uygulama 3.3: Kalibrasyon, aralıklar ve başka bir hastane](#uygulama-33-kalibrasyon-aral%C4%B1klar-ve-ba%C5%9Fka-bir-hastane)
+5. [Haftanın projesi: Gerçek zamanlı MACE tahmini: Triyaj senaryosu simülasyonu](#haftan%C4%B1n-projesi-ger%C3%A7ek-zamanl%C4%B1-mace-tahmini-triyaj-senaryosu-sim%C3%BClasyonu)
+6. [Düzeltme promptu](#d%C3%BCzeltme-promptu)
 
 ## Bir promptun kullanımı
 
@@ -31,11 +34,13 @@ Promptlarda hasta verisi bulunmamaktadır ve promptlara hasta verisi eklenmemeli
 | 4. Düzeltiniz | Kod hata verirse ya da kontrol hücresi *henüz değil* yazarsa düzeltme promptunu gönderiniz. Sonuç yine doğru değilse *Hazır kod* hücresini açıp çalıştırınız. |
 | 5. Açıklatınız ve kaydediniz | YZ aracından kodu sade bir dille açıklamasını isteyiniz; kullandığınız aracı, promptu ve neyi denetlediğinizi YZ kullanım günlüğünüze yazınız. |
 
-## Durak 1: Göğüs ağrısı ünitesi ve üç modalitenin erken ve geç füzyonu
+## Durak 1: Füzyonun üç yolu: Erken, geç ve dikkat tabanlı
 
-[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-08/NB08_cok_modlu_yapay_zeka_ve_veri_fuzyonu.ipynb#scrollTo=stop-1-prompt) · [Ders sayfasında Konu 1](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-08/ders.html#topic-1)
+### Uygulama 1.1: Göğüs ağrısı ünitesi ve üç modalitenin erken ve geç füzyonu
 
-### Prompt 1.1: Üç modalitenin erken ve geç füzyonu
+[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-08/NB08_cok_modlu_yapay_zeka_ve_veri_fuzyonu.ipynb#scrollTo=stop-1-1-prompt) · [Ders sayfasında Konu 1](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-08/ders.html#topic-1)
+
+#### Prompt 1.1: Üç modalitenin erken ve geç füzyonu
 
 ```text
 Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
@@ -65,11 +70,11 @@ adıyla sakla.
 
 **Beklenen sonuç.** Üç modalitenin erken füzyonunun ve geç füzyonunun test AUC değerleri 0,85 ile 0,95 arasındadır (auc_early ve auc_late; eğitimin kodunda 0,900 ve 0,904).
 
-## Durak 2: Beş veri türü, beş model: Tablo, sayılar, metin ve EKG sinyali
+### Uygulama 1.2: Beş veri türü, beş model: Tablo, sayılar, metin ve EKG sinyali
 
-[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-08/NB08_cok_modlu_yapay_zeka_ve_veri_fuzyonu.ipynb#scrollTo=stop-2-prompt) · [Ders sayfasında Konu 2](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-08/ders.html#topic-2)
+[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-08/NB08_cok_modlu_yapay_zeka_ve_veri_fuzyonu.ipynb#scrollTo=stop-1-2-prompt) · [Ders sayfasında Konu 2](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-08/ders.html#topic-2)
 
-### Prompt 2.1: Triyaj notu ve EKG sinyali
+#### Prompt 1.2: Triyaj notu ve EKG sinyali
 
 ```text
 Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
@@ -103,11 +108,11 @@ ağırlıklarını tut. Test AUC değerini auc_ecg adıyla sakla.
 
 **Beklenen sonuç.** Triyaj notunun test AUC değeri 0,70 ile 0,85 arasında (auc_note; eğitimin kodunda 0,783), EKG ağınınki 0,65 ile 0,85 arasındadır (auc_ecg; 0,740).
 
-## Durak 3: Dikkat tabanlı füzyon: Modaliteler token olarak
+### Uygulama 1.3: Dikkat tabanlı füzyon: Modaliteler token olarak
 
-[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-08/NB08_cok_modlu_yapay_zeka_ve_veri_fuzyonu.ipynb#scrollTo=stop-3-prompt) · [Ders sayfasında Konu 3](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-08/ders.html#topic-3)
+[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-08/NB08_cok_modlu_yapay_zeka_ve_veri_fuzyonu.ipynb#scrollTo=stop-1-3-prompt) · [Ders sayfasında Konu 3](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-08/ders.html#topic-3)
 
-### Prompt 3.1: Modaliteler token olarak
+#### Prompt 1.3: Modaliteler token olarak
 
 ```text
 Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
@@ -140,11 +145,13 @@ payını attention_share adlı bir sözlükte sakla.
 
 **Beklenen sonuç.** Dikkat tabanlı füzyonun test AUC değeri 0,85 ile 0,95 arasındadır (auc_attention; eğitimin kodunda 0,901). Modalitelerin dikkat payları toplamı 1 olan bir sözlükte yer almaktadır (attention_share; klinik tablo 0,51, troponin 0,30, ekokardiyogram 0,19).
 
-## Durak 4: Eksik modaliteler: İkinci troponin ve yatak başı ekokardiyogram
+## Durak 2: Eksik modaliteler ve kalp yetersizliği riski
 
-[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-08/NB08_cok_modlu_yapay_zeka_ve_veri_fuzyonu.ipynb#scrollTo=stop-4-prompt) · [Ders sayfasında Konu 4](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-08/ders.html#topic-4)
+### Uygulama 2.1: Eksik modaliteler: İkinci troponin ve yatak başı ekokardiyogram
 
-### Prompt 4.1: Test anında bir modalite eksik olduğunda
+[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-08/NB08_cok_modlu_yapay_zeka_ve_veri_fuzyonu.ipynb#scrollTo=stop-2-1-prompt) · [Ders sayfasında Konu 4](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-08/ders.html#topic-4)
+
+#### Prompt 2.1: Test anında bir modalite eksik olduğunda
 
 ```text
 Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
@@ -164,11 +171,11 @@ adıyla koy. Sözlüğü üç ondalık basamakla yazdır.
 
 **Beklenen sonuç.** Erken füzyonun test AUC değeri bir modalite gizlendiğinde düşmektedir (hidden_auc; eğitimin kodunda hiçbiri gizlenmediğinde 0,900, klinik tablo gizlendiğinde 0,888, troponin gizlendiğinde 0,817, ekokardiyogram gizlendiğinde 0,893).
 
-## Durak 5: Mini proje: EKG sinyali, ekokardiyogram ve laboratuvarla kalp yetersizliği riski
+### Uygulama 2.2: Mini proje: EKG sinyali, ekokardiyogram ve laboratuvarla kalp yetersizliği riski
 
-[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-08/NB08_cok_modlu_yapay_zeka_ve_veri_fuzyonu.ipynb#scrollTo=stop-5-prompt) · [Ders sayfasında Konu 5](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-08/ders.html#topic-5)
+[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-08/NB08_cok_modlu_yapay_zeka_ve_veri_fuzyonu.ipynb#scrollTo=stop-2-2-prompt) · [Ders sayfasında Konu 5](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-08/ders.html#topic-5)
 
-### Prompt 5.1: Kalp yetersizliği riski için üç modalite
+#### Prompt 2.2: Kalp yetersizliği riski için üç modalite
 
 ```text
 Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
@@ -188,7 +195,7 @@ hastalar 0; olaysız 36 aydan kısa izlenen hastaları tablodan ve diziden çık
 logaritması, egfr, troponin'in logaritması) için sütunları standartlaştıran birer lojistik regresyon
 kur; C'yi
 0,01, 0,1, 1 ve 10 arasından doğrulama AUC değerine göre seç.
-4. EKG için Prompt 2.1'deki tek boyutlu evrişimli ağı medyan atımlarla 30 epoch eğit.
+4. EKG için Prompt 1.2'deki tek boyutlu evrişimli ağı medyan atımlarla 30 epoch eğit.
 5. Erken füzyon: Ekokardiyogramın ve laboratuvarın sütunlarına EKG ağının olasılığının logitini
 ekleyip bir
 lojistik regresyon kur. Geç füzyon: Üç modelin logitlerinin ortalaması. İstifleme: Üç logit üzerinde
@@ -198,11 +205,13 @@ doğrulama kümesinde kurulan bir lojistik regresyon.
 
 **Beklenen sonuç.** Altı modelin test AUC değerleri 0,55 ile 0,95 arasındadır (auc_hf; eğitimin kodunda ekokardiyogram 0,828, laboratuvar 0,848, EKG ağı 0,636, erken füzyon 0,854, geç füzyon 0,856, istifleme 0,855).
 
-## Durak 6: HEART skoru ve gelişteki erken uyarı modeli
+## Durak 3: Göğüs ağrısında füzyon: HEART skoru, biyobelirteçler ve kalibrasyon
 
-[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-08/NB08_cok_modlu_yapay_zeka_ve_veri_fuzyonu.ipynb#scrollTo=stop-6-prompt) · [Ders sayfasında Konu 7](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-08/ders.html#topic-7)
+### Uygulama 3.1: HEART skoru ve gelişteki erken uyarı modeli
 
-### Prompt 6.1: HEART skoru ve gelişteki model
+[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-08/NB08_cok_modlu_yapay_zeka_ve_veri_fuzyonu.ipynb#scrollTo=stop-3-1-prompt) · [Ders sayfasında Konu 7](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-08/ders.html#topic-7)
+
+#### Prompt 3.1: HEART skoru ve gelişteki model
 
 ```text
 Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
@@ -233,11 +242,11 @@ Prompt
 
 **Beklenen sonuç.** HEART skorunun test AUC değeri 0,903'tür (auc_heart); gelişteki modelinki 0,85 ile 0,95 arasındadır (auc_arrival; eğitimin kodunda 0,913).
 
-## Durak 7: Biyobelirteç, klinik tablo ve görüntüleme: Füzyon HEART skoruna karşı
+### Uygulama 3.2: Biyobelirteç, klinik tablo ve görüntüleme: Füzyon HEART skoruna karşı
 
-[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-08/NB08_cok_modlu_yapay_zeka_ve_veri_fuzyonu.ipynb#scrollTo=stop-7-prompt) · [Ders sayfasında Konu 8](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-08/ders.html#topic-8)
+[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-08/NB08_cok_modlu_yapay_zeka_ve_veri_fuzyonu.ipynb#scrollTo=stop-3-2-prompt) · [Ders sayfasında Konu 8](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-08/ders.html#topic-8)
 
-### Prompt 7.1: Füzyon HEART skoruna ve troponine karşı
+#### Prompt 3.2: Füzyon HEART skoruna ve troponine karşı
 
 ```text
 Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
@@ -257,11 +266,11 @@ sözlükte
 
 **Beklenen sonuç.** Füzyonun HEART skoruna ve troponine göre farkları, ortalamaları ve yüzde 95 aralıklarıyla bir sözlükte yer almaktadır (diffs; eğitimin kodunda HEART'a göre −0,002, −0,026 ile 0,020 arası; troponine göre +0,018, 0,002 ile 0,035 arası).
 
-## Durak 8: Kalibrasyon, aralıklar ve başka bir hastane
+### Uygulama 3.3: Kalibrasyon, aralıklar ve başka bir hastane
 
-[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-08/NB08_cok_modlu_yapay_zeka_ve_veri_fuzyonu.ipynb#scrollTo=stop-8-prompt) · [Ders sayfasında Konu 9](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-08/ders.html#topic-9)
+[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-08/NB08_cok_modlu_yapay_zeka_ve_veri_fuzyonu.ipynb#scrollTo=stop-3-3-prompt) · [Ders sayfasında Konu 9](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-08/ders.html#topic-9)
 
-### Prompt 8.1: Kalibrasyon ve B hastanesi için bir güncelleme
+#### Prompt 3.3: Kalibrasyon ve B hastanesi için bir güncelleme
 
 ```text
 Python ile tek bir kod hücresinde çalışan bir uygulama yaz.

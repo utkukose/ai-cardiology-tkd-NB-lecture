@@ -5,21 +5,24 @@ Turkish Society of Cardiology · First version: November 2026
 
 [Week 8](README.md) · [Türkçe](../../tr/hafta-08/PROMPTLAR.md)
 
-This file holds every prompt of the Python notebook of Week 8: the prompts of the parts *Prompt and application* of the stops, the prompt of the weekly project and the fix prompt. Each prompt asks an AI tool for a whole application, from the download of the data to the result. On GitHub, every prompt has a copy button in its upper right corner.
+This file holds every prompt of the Python notebook of Week 8: the prompts of the parts *Prompt and application* of the applications, the prompt of the weekly project and the fix prompt. Each prompt asks an AI tool for a whole application, from the download of the data to the result. On GitHub, every prompt has a copy button in its upper right corner.
 
 The prompts contain no patient data, and no patient data may be added to them. Real patient data are processed only on the computer of the institution; they never go into a prompt, into Google Colab or into an AI tool.
 
 1. [Working with a prompt](#working-with-a-prompt)
-2. [Stop 1: The chest pain unit and early and late fusion of three modalities](#stop-1-the-chest-pain-unit-and-early-and-late-fusion-of-three-modalities)
-3. [Stop 2: Five kinds of data, five models: Tables, numbers, text and the ECG signal](#stop-2-five-kinds-of-data-five-models-tables-numbers-text-and-the-ecg-signal)
-4. [Stop 3: Attention-based fusion: Modalities as tokens](#stop-3-attention-based-fusion-modalities-as-tokens)
-5. [Stop 4: Missing modalities: The second troponin and the bedside echocardiogram](#stop-4-missing-modalities-the-second-troponin-and-the-bedside-echocardiogram)
-6. [Stop 5: Mini project: Heart failure risk from the ECG signal, the echocardiogram and the laboratory](#stop-5-mini-project-heart-failure-risk-from-the-ecg-signal-the-echocardiogram-and-the-laboratory)
-7. [Stop 6: The HEART score and the early warning model at arrival](#stop-6-the-heart-score-and-the-early-warning-model-at-arrival)
-8. [Stop 7: Biomarker, clinical table and imaging: Fusion against the HEART score](#stop-7-biomarker-clinical-table-and-imaging-fusion-against-the-heart-score)
-9. [Stop 8: Calibration, intervals and another hospital](#stop-8-calibration-intervals-and-another-hospital)
-10. [Weekly project: Real-time MACE prediction: A triage scenario simulation](#weekly-project-real-time-mace-prediction-a-triage-scenario-simulation)
-11. [Fix prompt](#fix-prompt)
+2. [Stop 1: Three ways of fusion: Early, late and attention-based](#stop-1-three-ways-of-fusion-early-late-and-attention-based)
+   - [Application 1.1: The chest pain unit and early and late fusion of three modalities](#application-11-the-chest-pain-unit-and-early-and-late-fusion-of-three-modalities)
+   - [Application 1.2: Five kinds of data, five models: Tables, numbers, text and the ECG signal](#application-12-five-kinds-of-data-five-models-tables-numbers-text-and-the-ecg-signal)
+   - [Application 1.3: Attention-based fusion: Modalities as tokens](#application-13-attention-based-fusion-modalities-as-tokens)
+3. [Stop 2: Missing modalities and the risk of heart failure](#stop-2-missing-modalities-and-the-risk-of-heart-failure)
+   - [Application 2.1: Missing modalities: The second troponin and the bedside echocardiogram](#application-21-missing-modalities-the-second-troponin-and-the-bedside-echocardiogram)
+   - [Application 2.2: Mini project: Heart failure risk from the ECG signal, the echocardiogram and the laboratory](#application-22-mini-project-heart-failure-risk-from-the-ecg-signal-the-echocardiogram-and-the-laboratory)
+4. [Stop 3: Fusion in chest pain: The HEART score, biomarkers and calibration](#stop-3-fusion-in-chest-pain-the-heart-score-biomarkers-and-calibration)
+   - [Application 3.1: The HEART score and the early warning model at arrival](#application-31-the-heart-score-and-the-early-warning-model-at-arrival)
+   - [Application 3.2: Biomarker, clinical table and imaging: Fusion against the HEART score](#application-32-biomarker-clinical-table-and-imaging-fusion-against-the-heart-score)
+   - [Application 3.3: Calibration, intervals and another hospital](#application-33-calibration-intervals-and-another-hospital)
+5. [Weekly project: Real-time MACE prediction: A triage scenario simulation](#weekly-project-real-time-mace-prediction-a-triage-scenario-simulation)
+6. [Fix prompt](#fix-prompt)
 
 ## Working with a prompt
 
@@ -31,11 +34,13 @@ The prompts contain no patient data, and no patient data may be added to them. R
 | 4. Fix | If the code stops with an error or the check cell prints *not yet*, send the fix prompt. If the result is still not right, open and run the *Ready code* cell. |
 | 5. Explain and record | Ask the AI tool to explain the code in plain words, and write the tool, the prompt and what was checked in your AI usage log. |
 
-## Stop 1: The chest pain unit and early and late fusion of three modalities
+## Stop 1: Three ways of fusion: Early, late and attention-based
 
-[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-08/NB08_multimodal_ai_and_data_fusion.ipynb#scrollTo=stop-1-prompt) · [Topic 1 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-08/lecture.html#topic-1)
+### Application 1.1: The chest pain unit and early and late fusion of three modalities
 
-### Prompt 1.1: Early and late fusion of three modalities
+[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-08/NB08_multimodal_ai_and_data_fusion.ipynb#scrollTo=stop-1-1-prompt) · [Topic 1 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-08/lecture.html#topic-1)
+
+#### Prompt 1.1: Early and late fusion of three modalities
 
 ```text
 Write an application that runs in a single code cell of Python.
@@ -70,11 +75,11 @@ as auc_late.
 
 **Expected result.** The test AUCs of early fusion and late fusion of the three modalities lie between 0.85 and 0.95 (auc_early and auc_late; 0.900 and 0.904 in the code of the course).
 
-## Stop 2: Five kinds of data, five models: Tables, numbers, text and the ECG signal
+### Application 1.2: Five kinds of data, five models: Tables, numbers, text and the ECG signal
 
-[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-08/NB08_multimodal_ai_and_data_fusion.ipynb#scrollTo=stop-2-prompt) · [Topic 2 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-08/lecture.html#topic-2)
+[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-08/NB08_multimodal_ai_and_data_fusion.ipynb#scrollTo=stop-1-2-prompt) · [Topic 2 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-08/lecture.html#topic-2)
 
-### Prompt 2.1: The triage note and the ECG signal
+#### Prompt 1.2: The triage note and the ECG signal
 
 ```text
 Write an application that runs in a single code cell of Python.
@@ -108,11 +113,11 @@ epoch with the best validation AUC. Keep the test AUC as auc_ecg.
 
 **Expected result.** The test AUC of the triage note lies between 0.70 and 0.85 (auc_note; 0.775 in the code of the course), and that of the ECG network between 0.65 and 0.85 (auc_ecg; 0.740).
 
-## Stop 3: Attention-based fusion: Modalities as tokens
+### Application 1.3: Attention-based fusion: Modalities as tokens
 
-[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-08/NB08_multimodal_ai_and_data_fusion.ipynb#scrollTo=stop-3-prompt) · [Topic 3 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-08/lecture.html#topic-3)
+[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-08/NB08_multimodal_ai_and_data_fusion.ipynb#scrollTo=stop-1-3-prompt) · [Topic 3 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-08/lecture.html#topic-3)
 
-### Prompt 3.1: Modalities as tokens
+#### Prompt 1.3: Modalities as tokens
 
 ```text
 Write an application that runs in a single code cell of Python.
@@ -148,11 +153,13 @@ of every modality in a dictionary named attention_share.
 
 **Expected result.** The test AUC of attention-based fusion lies between 0.85 and 0.95 (auc_attention; 0.901 in the code of the course). The shares of the modalities in the attention are in a dictionary that sums to 1 (attention_share; clinical table 0.51, troponin 0.30, echocardiogram 0.19).
 
-## Stop 4: Missing modalities: The second troponin and the bedside echocardiogram
+## Stop 2: Missing modalities and the risk of heart failure
 
-[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-08/NB08_multimodal_ai_and_data_fusion.ipynb#scrollTo=stop-4-prompt) · [Topic 4 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-08/lecture.html#topic-4)
+### Application 2.1: Missing modalities: The second troponin and the bedside echocardiogram
 
-### Prompt 4.1: When a modality is missing at test time
+[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-08/NB08_multimodal_ai_and_data_fusion.ipynb#scrollTo=stop-2-1-prompt) · [Topic 4 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-08/lecture.html#topic-4)
+
+#### Prompt 2.1: When a modality is missing at test time
 
 ```text
 Write an application that runs in a single code cell of Python.
@@ -173,11 +180,11 @@ modality. Print the dictionary with three decimals.
 
 **Expected result.** The test AUC of early fusion drops when a modality is hidden (hidden_auc; in the code of the course 0.900 with nothing hidden, 0.888 without the clinical table, 0.817 without troponin and 0.893 without the echocardiogram).
 
-## Stop 5: Mini project: Heart failure risk from the ECG signal, the echocardiogram and the laboratory
+### Application 2.2: Mini project: Heart failure risk from the ECG signal, the echocardiogram and the laboratory
 
-[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-08/NB08_multimodal_ai_and_data_fusion.ipynb#scrollTo=stop-5-prompt) · [Topic 5 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-08/lecture.html#topic-5)
+[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-08/NB08_multimodal_ai_and_data_fusion.ipynb#scrollTo=stop-2-2-prompt) · [Topic 5 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-08/lecture.html#topic-5)
 
-### Prompt 5.1: Three modalities for the risk of heart failure
+#### Prompt 2.2: Three modalities for the risk of heart failure
 
 ```text
 Write an application that runs in a single code cell of Python.
@@ -212,11 +219,13 @@ Stacking: a logistic regression on the three logits, fitted on the validation se
 
 **Expected result.** The test AUCs of the six models lie between 0.55 and 0.95 (auc_hf; in the code of the course echocardiogram 0.828, laboratory 0.848, ECG network 0.636, early fusion 0.854, late fusion 0.856, stacking 0.855).
 
-## Stop 6: The HEART score and the early warning model at arrival
+## Stop 3: Fusion in chest pain: The HEART score, biomarkers and calibration
 
-[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-08/NB08_multimodal_ai_and_data_fusion.ipynb#scrollTo=stop-6-prompt) · [Topic 7 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-08/lecture.html#topic-7)
+### Application 3.1: The HEART score and the early warning model at arrival
 
-### Prompt 6.1: The HEART score and the model at arrival
+[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-08/NB08_multimodal_ai_and_data_fusion.ipynb#scrollTo=stop-3-1-prompt) · [Topic 7 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-08/lecture.html#topic-7)
+
+#### Prompt 3.1: The HEART score and the model at arrival
 
 ```text
 Write an application that runs in a single code cell of Python.
@@ -246,11 +255,11 @@ table of prompt
 
 **Expected result.** The test AUC of the HEART score is 0.903 (auc_heart), and that of the model at arrival lies between 0.85 and 0.95 (auc_arrival; 0.913 in the code of the course).
 
-## Stop 7: Biomarker, clinical table and imaging: Fusion against the HEART score
+### Application 3.2: Biomarker, clinical table and imaging: Fusion against the HEART score
 
-[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-08/NB08_multimodal_ai_and_data_fusion.ipynb#scrollTo=stop-7-prompt) · [Topic 8 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-08/lecture.html#topic-8)
+[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-08/NB08_multimodal_ai_and_data_fusion.ipynb#scrollTo=stop-3-2-prompt) · [Topic 8 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-08/lecture.html#topic-8)
 
-### Prompt 7.1: Fusion against the HEART score and troponin
+#### Prompt 3.2: Fusion against the HEART score and troponin
 
 ```text
 Write an application that runs in a single code cell of Python.
@@ -270,11 +279,11 @@ diffs under the keys "HEART" and "troponin", and print it.
 
 **Expected result.** The differences of fusion to the HEART score and to troponin are in a dictionary with their means and 95 percent intervals (diffs; in the code of the course −0.002, from −0.026 to 0.020, against HEART and +0.018, from 0.002 to 0.035, against troponin).
 
-## Stop 8: Calibration, intervals and another hospital
+### Application 3.3: Calibration, intervals and another hospital
 
-[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-08/NB08_multimodal_ai_and_data_fusion.ipynb#scrollTo=stop-8-prompt) · [Topic 9 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-08/lecture.html#topic-9)
+[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-08/NB08_multimodal_ai_and_data_fusion.ipynb#scrollTo=stop-3-3-prompt) · [Topic 9 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-08/lecture.html#topic-9)
 
-### Prompt 8.1: Calibration and an update for hospital B
+#### Prompt 3.3: Calibration and an update for hospital B
 
 ```text
 Write an application that runs in a single code cell of Python.
