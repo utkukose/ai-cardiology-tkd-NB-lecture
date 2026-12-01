@@ -55,7 +55,7 @@ An AI tool can write code that runs without an error and still gives a wrong num
 | 8 | [PROMPTS.md](en/week-08/PROMPTS.md) | One prompt in each of the 8 applications of the 3 stops and the prompt of the weekly project |
 | 9 | [PROMPTS.md](en/week-09/PROMPTS.md) | One prompt in each of the 8 applications of the 3 stops and the prompt of the weekly project |
 | 10 | [PROMPTS.md](en/week-10/PROMPTS.md) | One prompt in each of the 8 applications of the 3 stops and the prompt of the weekly project |
-| 11 | [PROMPTS.md](en/week-11/PROMPTS.md) | One prompt at each of the 8 stops and the prompt of the weekly project |
+| 11 | [PROMPTS.md](en/week-11/PROMPTS.md) | One prompt in each of the 8 applications of the 3 stops and the prompt of the weekly project |
 
 The prompt file of a week holds the prompts of all its applications with a copy button on GitHub, the prompt of the weekly project and the fix prompt.
 

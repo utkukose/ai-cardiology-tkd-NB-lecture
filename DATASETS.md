@@ -119,7 +119,7 @@ Week 11 adds no data to the repository. The Python notebook and the worked final
 
 | Data set | Access | Source and license | Used in |
 |---|---|---|---|
-| UCI Heart Disease, Cleveland data [1, 2]: 303 patients referred for coronary angiography after an exercise test, with the split of Week 2 into 227 training and 76 test patients | In the repository, as in Week 1 | UCI Machine Learning Repository; CC BY 4.0 | Week 11, Stops 1 to 6, the weekly project and Part C of the interactive lab |
+| UCI Heart Disease, Cleveland data [1, 2]: 303 patients referred for coronary angiography after an exercise test, with the split of Week 2 into 227 training and 76 test patients | In the repository, as in Week 1 | UCI Machine Learning Repository; CC BY 4.0 | Week 11, Stops 1 and 2, Application 3.1, the weekly project and Part C of the interactive lab |
 
 ## Data sets of the final projects
 

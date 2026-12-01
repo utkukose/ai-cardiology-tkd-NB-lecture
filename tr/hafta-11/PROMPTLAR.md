@@ -5,21 +5,24 @@ Türk Kardiyoloji Derneği · İlk sürüm: Kasım 2026
 
 [11. hafta](README.md) · [English](../../en/week-11/PROMPTS.md)
 
-Bu dosyada 11. haftanın bütün prompt (istem) metinleri bir arada verilmektedir. Bu metinler, Python Notebook'taki durakların *Prompt ile uygulama* bölümlerinde yer alan promptlar, haftanın projesinin promptu ve düzeltme promptudur. Her prompt, verinin indirilmesinden sonuca kadar uygulamanın tamamını bir YZ aracına yazdırmaktadır. GitHub'da her promptun sağ üst köşesinde bir kopyalama düğmesi bulunmaktadır.
+Bu dosyada 11. haftanın bütün prompt (istem) metinleri bir arada verilmektedir. Bu metinler, Python Notebook'taki uygulamaların *Prompt ile uygulama* bölümlerinde yer alan promptlar, haftanın projesinin promptu ve düzeltme promptudur. Her prompt, verinin indirilmesinden sonuca kadar uygulamanın tamamını bir YZ aracına yazdırmaktadır. GitHub'da her promptun sağ üst köşesinde bir kopyalama düğmesi bulunmaktadır.
 
 Promptlarda hasta verisi bulunmamaktadır ve promptlara hasta verisi eklenmemelidir. Gerçek hasta verileri yalnızca kurumun bilgisayarında işlenmelidir; bu veriler hiçbir zaman bir prompta, Google Colab'a ya da bir YZ aracına konmamalıdır.
 
 1. [Bir promptun kullanımı](#bir-promptun-kullan%C4%B1m%C4%B1)
-2. [Durak 1: Soru ve veri: Yapılandırılmış bir soru ve Cleveland verisi](#durak-1-soru-ve-veri-yap%C4%B1land%C4%B1r%C4%B1lm%C4%B1%C5%9F-bir-soru-ve-cleveland-verisi)
-3. [Durak 2: Verinin hazırlanması ve modelin seçimi: Denetim, ayırma, örneklem büyüklüğü ve referans](#durak-2-verinin-haz%C4%B1rlanmas%C4%B1-ve-modelin-se%C3%A7imi-denetim-ay%C4%B1rma-%C3%B6rneklem-b%C3%BCy%C3%BCkl%C3%BC%C4%9F%C3%BC-ve-referans)
-4. [Durak 3: Modelin eğitimi, optimizasyonu ve açıklaması: Ayar, bootstrap ve katkılar](#durak-3-modelin-e%C4%9Fitimi-optimizasyonu-ve-a%C3%A7%C4%B1klamas%C4%B1-ayar-bootstrap-ve-katk%C4%B1lar)
-5. [Durak 4: Klinik geçerliliğin değerlendirilmesi: Kalibrasyon, dışlama eşiği ve bir dış doğrulamanın büyüklüğü](#durak-4-klinik-ge%C3%A7erlili%C4%9Fin-de%C4%9Ferlendirilmesi-kalibrasyon-d%C4%B1%C5%9Flama-e%C5%9Fi%C4%9Fi-ve-bir-d%C4%B1%C5%9F-do%C4%9Frulaman%C4%B1n-b%C3%BCy%C3%BCkl%C3%BC%C4%9F%C3%BC)
-6. [Durak 5: Mini proje: Kişisel/grup final projesi: Gerçek kardiyoloji problemi üzerinde uçtan uca AI pipeline](#durak-5-mini-proje-ki%C5%9Fiselgrup-final-projesi-ger%C3%A7ek-kardiyoloji-problemi-%C3%BCzerinde-u%C3%A7tan-uca-ai-pipeline)
-7. [Durak 6: Final projesinin sunumu: Tek sayfalık şekil ve yedi slayt](#durak-6-final-projesinin-sunumu-tek-sayfal%C4%B1k-%C5%9Fekil-ve-yedi-slayt)
-8. [Durak 7: Jürinin ve katılımcıların değerlendirmesi: Rubrik puanları ve değerlendiriciler arasındaki uyum](#durak-7-j%C3%BCrinin-ve-kat%C4%B1l%C4%B1mc%C4%B1lar%C4%B1n-de%C4%9Ferlendirmesi-rubrik-puanlar%C4%B1-ve-de%C4%9Ferlendiriciler-aras%C4%B1ndaki-uyum)
-9. [Durak 8: Sertifika: Notların ve koşulların hesaplanması](#durak-8-sertifika-notlar%C4%B1n-ve-ko%C5%9Fullar%C4%B1n-hesaplanmas%C4%B1)
-10. [Haftanın projesi: Final proje sunumu ve 'Klinik Pratiğimde AI Nasıl Kullanacağım?' kişisel eylem planı](#haftan%C4%B1n-projesi-final-proje-sunumu-ve-klinik-prati%C4%9Fimde-ai-nas%C4%B1l-kullanaca%C4%9F%C4%B1m-ki%C5%9Fisel-eylem-plan%C4%B1)
-11. [Düzeltme promptu](#d%C3%BCzeltme-promptu)
+2. [Durak 1: Soru, veri ve model: Örnek final projesinin ilk üç adımı](#durak-1-soru-veri-ve-model-%C3%B6rnek-final-projesinin-ilk-%C3%BC%C3%A7-ad%C4%B1m%C4%B1)
+   - [Uygulama 1.1: Soru ve veri: Yapılandırılmış bir soru ve Cleveland verisi](#uygulama-11-soru-ve-veri-yap%C4%B1land%C4%B1r%C4%B1lm%C4%B1%C5%9F-bir-soru-ve-cleveland-verisi)
+   - [Uygulama 1.2: Verinin hazırlanması ve modelin seçimi: Denetim, ayırma, örneklem büyüklüğü ve referans](#uygulama-12-verinin-haz%C4%B1rlanmas%C4%B1-ve-modelin-se%C3%A7imi-denetim-ay%C4%B1rma-%C3%B6rneklem-b%C3%BCy%C3%BCkl%C3%BC%C4%9F%C3%BC-ve-referans)
+   - [Uygulama 1.3: Modelin eğitimi, optimizasyonu ve açıklaması: Ayar, bootstrap ve katkılar](#uygulama-13-modelin-e%C4%9Fitimi-optimizasyonu-ve-a%C3%A7%C4%B1klamas%C4%B1-ayar-bootstrap-ve-katk%C4%B1lar)
+3. [Durak 2: Klinik geçerlilik ve tekrar üretilebilir pipeline](#durak-2-klinik-ge%C3%A7erlilik-ve-tekrar-%C3%BCretilebilir-pipeline)
+   - [Uygulama 2.1: Klinik geçerliliğin değerlendirilmesi: Kalibrasyon, dışlama eşiği ve bir dış doğrulamanın büyüklüğü](#uygulama-21-klinik-ge%C3%A7erlili%C4%9Fin-de%C4%9Ferlendirilmesi-kalibrasyon-d%C4%B1%C5%9Flama-e%C5%9Fi%C4%9Fi-ve-bir-d%C4%B1%C5%9F-do%C4%9Frulaman%C4%B1n-b%C3%BCy%C3%BCkl%C3%BC%C4%9F%C3%BC)
+   - [Uygulama 2.2: Mini proje: Kişisel/grup final projesi: Gerçek kardiyoloji problemi üzerinde uçtan uca AI pipeline](#uygulama-22-mini-proje-ki%C5%9Fiselgrup-final-projesi-ger%C3%A7ek-kardiyoloji-problemi-%C3%BCzerinde-u%C3%A7tan-uca-ai-pipeline)
+4. [Durak 3: Sunum, değerlendirme ve sertifika](#durak-3-sunum-de%C4%9Ferlendirme-ve-sertifika)
+   - [Uygulama 3.1: Final projesinin sunumu: Tek sayfalık şekil ve yedi slayt](#uygulama-31-final-projesinin-sunumu-tek-sayfal%C4%B1k-%C5%9Fekil-ve-yedi-slayt)
+   - [Uygulama 3.2: Jürinin ve katılımcıların değerlendirmesi: Rubrik puanları ve değerlendiriciler arasındaki uyum](#uygulama-32-j%C3%BCrinin-ve-kat%C4%B1l%C4%B1mc%C4%B1lar%C4%B1n-de%C4%9Ferlendirmesi-rubrik-puanlar%C4%B1-ve-de%C4%9Ferlendiriciler-aras%C4%B1ndaki-uyum)
+   - [Uygulama 3.3: Sertifika: Notların ve koşulların hesaplanması](#uygulama-33-sertifika-notlar%C4%B1n-ve-ko%C5%9Fullar%C4%B1n-hesaplanmas%C4%B1)
+5. [Haftanın projesi: Final proje sunumu ve 'Klinik Pratiğimde AI Nasıl Kullanacağım?' kişisel eylem planı](#haftan%C4%B1n-projesi-final-proje-sunumu-ve-klinik-prati%C4%9Fimde-ai-nas%C4%B1l-kullanaca%C4%9F%C4%B1m-ki%C5%9Fisel-eylem-plan%C4%B1)
+6. [Düzeltme promptu](#d%C3%BCzeltme-promptu)
 
 ## Bir promptun kullanımı
 
@@ -31,11 +34,13 @@ Promptlarda hasta verisi bulunmamaktadır ve promptlara hasta verisi eklenmemeli
 | 4. Düzeltiniz | Kod hata verirse ya da kontrol hücresi *henüz değil* yazarsa düzeltme promptunu gönderiniz. Sonuç yine doğru değilse *Hazır kod* hücresini açıp çalıştırınız. |
 | 5. Açıklatınız ve kaydediniz | YZ aracından kodu sade bir dille açıklamasını isteyiniz; kullandığınız aracı, promptu ve neyi denetlediğinizi YZ kullanım günlüğünüze yazınız. |
 
-## Durak 1: Soru ve veri: Yapılandırılmış bir soru ve Cleveland verisi
+## Durak 1: Soru, veri ve model: Örnek final projesinin ilk üç adımı
 
-[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-11/NB11_final_projesi_atolyesi.ipynb#scrollTo=stop-1-prompt) · [Ders sayfasında Konu 1](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-11/ders.html#topic-1)
+### Uygulama 1.1: Soru ve veri: Yapılandırılmış bir soru ve Cleveland verisi
 
-### Prompt 1.1: Projenin sorusu ve verisi
+[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-11/NB11_final_projesi_atolyesi.ipynb#scrollTo=stop-1-1-prompt) · [Ders sayfasında Konu 1](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-11/ders.html#topic-1)
+
+#### Prompt 1.1: Projenin sorusu ve verisi
 
 ```text
 Python ile tek bir kod hücresinde çalışacak bir kod yaz. Bir değişkenin değerini kendin uydurma; kod
@@ -57,11 +62,11 @@ sayısını ve hastalığın payını
 
 **Beklenen sonuç.** Hastalığın payı 139/303, yani 0,459'dur, soru altı parçasıyla yazılmıştır ve asemptomatik hastalarda pay 105/144, yani 0,729'dur (prevalence, question ve by_chest_pain).
 
-## Durak 2: Verinin hazırlanması ve modelin seçimi: Denetim, ayırma, örneklem büyüklüğü ve referans
+### Uygulama 1.2: Verinin hazırlanması ve modelin seçimi: Denetim, ayırma, örneklem büyüklüğü ve referans
 
-[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-11/NB11_final_projesi_atolyesi.ipynb#scrollTo=stop-2-prompt) · [Ders sayfasında Konu 2](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-11/ders.html#topic-2)
+[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-11/NB11_final_projesi_atolyesi.ipynb#scrollTo=stop-1-2-prompt) · [Ders sayfasında Konu 2](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-11/ders.html#topic-2)
 
-### Prompt 2.1: Denetim, ayırma ve model ailesinin seçimi
+#### Prompt 1.2: Denetim, ayırma ve model ailesinin seçimi
 
 ```text
 Python ile tek bir kod hücresinde çalışacak bir kod yaz. Bir değişkenin değerini kendin uydurma; kod
@@ -86,11 +91,11 @@ sözlükte reference, logistic ve forest anahtarlarıyla tut ve yazdır.
 
 **Beklenen sonuç.** Hastalar 227 eğitim ve 76 test hastasına ayrılmıştır; lojistik regresyonun çapraz doğrulanmış AUC değeri 0,84 ile 0,90 arasındadır ve referansınkinden yüksektir (cv_auc; eğitimin kodunda referans 0,822, lojistik regresyon 0,869, rastgele orman 0,848).
 
-## Durak 3: Modelin eğitimi, optimizasyonu ve açıklaması: Ayar, bootstrap ve katkılar
+### Uygulama 1.3: Modelin eğitimi, optimizasyonu ve açıklaması: Ayar, bootstrap ve katkılar
 
-[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-11/NB11_final_projesi_atolyesi.ipynb#scrollTo=stop-3-prompt) · [Ders sayfasında Konu 3](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-11/ders.html#topic-3)
+[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-11/NB11_final_projesi_atolyesi.ipynb#scrollTo=stop-1-3-prompt) · [Ders sayfasında Konu 3](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-11/ders.html#topic-3)
 
-### Prompt 3.1: Son model, kazancın aralığı ve bir hastanın katkıları
+#### Prompt 1.3: Son model, kazancın aralığı ve bir hastanın katkıları
 
 ```text
 Python ile tek bir kod hücresinde çalışacak bir kod yaz. Bir değişkenin değerini kendin uydurma; kod
@@ -116,11 +121,13 @@ ortalaması ve standart sapmasıyla bulunan z-skoru çarpı katsayı olarak
 
 **Beklenen sonuç.** Modelin test AUC değeri 0,92 ile 0,94 arasındadır, kazancın bootstrap aralığı sıfırı içermektedir ve katkılar sabit terimle birlikte 172 numaralı hastanın log-odds değerini vermektedir (auc_model, gain_interval ve contrib_172; eğitimin kodunda 0,900 ve 0,931, [−0,020; 0,094] ve 0,212).
 
-## Durak 4: Klinik geçerliliğin değerlendirilmesi: Kalibrasyon, dışlama eşiği ve bir dış doğrulamanın büyüklüğü
+## Durak 2: Klinik geçerlilik ve tekrar üretilebilir pipeline
 
-[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-11/NB11_final_projesi_atolyesi.ipynb#scrollTo=stop-4-prompt) · [Ders sayfasında Konu 4](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-11/ders.html#topic-4)
+### Uygulama 2.1: Klinik geçerliliğin değerlendirilmesi: Kalibrasyon, dışlama eşiği ve bir dış doğrulamanın büyüklüğü
 
-### Prompt 4.1: Eğitim hastalarında seçilen dışlama eşiği ve test sonuçları
+[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-11/NB11_final_projesi_atolyesi.ipynb#scrollTo=stop-2-1-prompt) · [Ders sayfasında Konu 4](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-11/ders.html#topic-4)
+
+#### Prompt 2.1: Eğitim hastalarında seçilen dışlama eşiği ve test sonuçları
 
 ```text
 Python ile tek bir kod hücresinde çalışacak bir kod yaz. Bir değişkenin değerini kendin uydurma; kod
@@ -147,11 +154,11 @@ npv_interval adıyla hesapla ve yazdır.
 
 **Beklenen sonuç.** Eşik 0,10 ile 0,30 arasındadır, en fazla 2 hasta kaçırılmaktadır, dörtlü tablo 76 hastayı içermektedir ve negatif öngörü değerinin alt sınırı 1'in altındadır (threshold ve counts; eğitimin kodunda 0,18, TP 35, FN 0, TN 27, FP 14).
 
-## Durak 5: Mini proje: Kişisel/grup final projesi: Gerçek kardiyoloji problemi üzerinde uçtan uca AI pipeline
+### Uygulama 2.2: Mini proje: Kişisel/grup final projesi: Gerçek kardiyoloji problemi üzerinde uçtan uca AI pipeline
 
-[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-11/NB11_final_projesi_atolyesi.ipynb#scrollTo=stop-5-prompt) · [Ders sayfasında Konu 5](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-11/ders.html#topic-5)
+[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-11/NB11_final_projesi_atolyesi.ipynb#scrollTo=stop-2-2-prompt) · [Ders sayfasında Konu 5](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-11/ders.html#topic-5)
 
-### Prompt 5.1: Tek fonksiyonda bütün proje
+#### Prompt 2.2: Tek fonksiyonda bütün proje
 
 ```text
 Python ile tek bir kod hücresinde çalışacak bir kod yaz. Bir değişkenin değerini kendin uydurma; kod
@@ -178,11 +185,13 @@ dosyasına seed değeri ve numpy, pandas ve scikit-learn sürümleriyle birlikte
 
 **Beklenen sonuç.** Pipeline'ın modeli 0,92 ile 0,94 arasında bir AUC değerine ulaşmaktadır, ikinci çalıştırma aynı sonucu vermektedir ve results.json seed değerini içermektedir (results ve same; eğitimin kodunda 0,931, 0,900 ve 0,18).
 
-## Durak 6: Final projesinin sunumu: Tek sayfalık şekil ve yedi slayt
+## Durak 3: Sunum, değerlendirme ve sertifika
 
-[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-11/NB11_final_projesi_atolyesi.ipynb#scrollTo=stop-6-prompt) · [Ders sayfasında Konu 6](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-11/ders.html#topic-6)
+### Uygulama 3.1: Final projesinin sunumu: Tek sayfalık şekil ve yedi slayt
 
-### Prompt 6.1: Projenin tek sayfalık şekli
+[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-11/NB11_final_projesi_atolyesi.ipynb#scrollTo=stop-3-1-prompt) · [Ders sayfasında Konu 6](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-11/ders.html#topic-6)
+
+#### Prompt 3.1: Projenin tek sayfalık şekli
 
 ```text
 Python ile tek bir kod hücresinde çalışacak bir kod yaz. Bir değişkenin değerini kendin uydurma; kod
@@ -203,11 +212,11 @@ oluştur) ve kaydedilen dosyanın piksel genişliğini width adıyla yazdır.
 
 **Beklenen sonuç.** project_one_page.png dosyası en az 2.400 piksel genişliğindedir (width; eğitimin kodunda 3.000 piksel).
 
-## Durak 7: Jürinin ve katılımcıların değerlendirmesi: Rubrik puanları ve değerlendiriciler arasındaki uyum
+### Uygulama 3.2: Jürinin ve katılımcıların değerlendirmesi: Rubrik puanları ve değerlendiriciler arasındaki uyum
 
-[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-11/NB11_final_projesi_atolyesi.ipynb#scrollTo=stop-7-prompt) · [Ders sayfasında Konu 7](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-11/ders.html#topic-7)
+[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-11/NB11_final_projesi_atolyesi.ipynb#scrollTo=stop-3-2-prompt) · [Ders sayfasında Konu 7](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-11/ders.html#topic-7)
 
-### Prompt 7.1: Bir sunumun puanları
+#### Prompt 3.2: Bir sunumun puanları
 
 ```text
 Python ile tek bir kod hücresinde çalışacak bir kod yaz. Bir değişkenin değerini kendin uydurma; kod
@@ -226,11 +235,11 @@ ortancalarını participant_median adıyla hesapla. Bütün sonuçları yazdır.
 
 **Beklenen sonuç.** Jürinin ortalaması 87,33'tür, jüri yalnızca bir ölçütte 2 puandan fazla ayrışmaktadır ve katılımcıların ortancası 85,5'tir (jury_mean, disagreement ve participant_median; eğitimin kodunda ayrışılan ölçüt yöntemlerdir).
 
-## Durak 8: Sertifika: Notların ve koşulların hesaplanması
+### Uygulama 3.3: Sertifika: Notların ve koşulların hesaplanması
 
-[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-11/NB11_final_projesi_atolyesi.ipynb#scrollTo=stop-8-prompt) · [Ders sayfasında Konu 8](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-11/ders.html#topic-8)
+[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-11/NB11_final_projesi_atolyesi.ipynb#scrollTo=stop-3-3-prompt) · [Ders sayfasında Konu 8](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-11/ders.html#topic-8)
 
-### Prompt 8.1: Üç katılımcının sertifika durumu
+#### Prompt 3.3: Üç katılımcının sertifika durumu
 
 ```text
 Python ile tek bir kod hücresinde çalışacak bir kod yaz. Bir değişkenin değerini kendin uydurma; kod

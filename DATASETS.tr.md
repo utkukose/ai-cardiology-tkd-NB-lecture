@@ -119,7 +119,7 @@ Sanal kliniğin göğüs ağrısı ünitesindeki başvurular ve bu başvuruları
 
 | Veri seti | Erişim | Kaynak ve lisans | Kullanıldığı yer |
 |---|---|---|---|
-| UCI Heart Disease, Cleveland verisi [1, 2]: Bir egzersiz testinden sonra koroner anjiyografiye gönderilmiş 303 hasta; 2. haftadaki ayırmayla 227 eğitim ve 76 test hastası | 1. haftadaki gibi depoda | UCI Machine Learning Repository; CC BY 4.0 | 11. hafta, 1-6. duraklar, haftanın projesi ve etkileşimli labın C bölümü |
+| UCI Heart Disease, Cleveland verisi [1, 2]: Bir egzersiz testinden sonra koroner anjiyografiye gönderilmiş 303 hasta; 2. haftadaki ayırmayla 227 eğitim ve 76 test hastası | 1. haftadaki gibi depoda | UCI Machine Learning Repository; CC BY 4.0 | 11. hafta, 1. ve 2. duraklar, 3.1 uygulaması, haftanın projesi ve etkileşimli labın C bölümü |
 
 ## Final projelerinin veri setleri
 
