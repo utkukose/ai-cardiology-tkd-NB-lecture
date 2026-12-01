@@ -5,21 +5,24 @@ Turkish Society of Cardiology · First version: November 2026
 
 [Week 10](README.md) · [Türkçe](../../tr/hafta-10/PROMPTLAR.md)
 
-This file holds every prompt of the Python notebook of Week 10: the prompts of the parts *Prompt and application* of the stops, the prompt of the weekly project and the fix prompt. Each prompt asks an AI tool for a whole application, from the download of the data to the result. On GitHub, every prompt has a copy button in its upper right corner.
+This file holds every prompt of the Python notebook of Week 10: the prompts of the parts *Prompt and application* of the applications, the prompt of the weekly project and the fix prompt. Each prompt asks an AI tool for a whole application, from the download of the data to the result. On GitHub, every prompt has a copy button in its upper right corner.
 
 The prompts contain no patient data, and no patient data may be added to them. Real patient data are processed only on the computer of the institution; they never go into a prompt, into Google Colab or into an AI tool.
 
 1. [Working with a prompt](#working-with-a-prompt)
-2. [Stop 1: The AF model of the prototype: AF minute by minute from RR intervals](#stop-1-the-af-model-of-the-prototype-af-minute-by-minute-from-rr-intervals)
-3. [Stop 2: The model file, its fingerprint and a web interface with Streamlit](#stop-2-the-model-file-its-fingerprint-and-a-web-interface-with-streamlit)
-4. [Stop 3: The report as HL7 FHIR resources](#stop-3-the-report-as-hl7-fhir-resources)
-5. [Stop 4: A real-time prediction service](#stop-4-a-real-time-prediction-service)
-6. [Stop 5: Mini project: AF detection CDSS: Upload an ECG → the model predicts → SHAP shows the explanation → a report is produced](#stop-5-mini-project-af-detection-cdss-upload-an-ecg--the-model-predicts--shap-shows-the-explanation--a-report-is-produced)
-7. [Stop 6: Versions: The sample entropy and version 1.1](#stop-6-versions-the-sample-entropy-and-version-11)
-8. [Stop 7: The physician decides: Alarm episodes, automation bias and the decision log](#stop-7-the-physician-decides-alarm-episodes-automation-bias-and-the-decision-log)
-9. [Stop 8: Pseudonyms, data minimisation and the access log](#stop-8-pseudonyms-data-minimisation-and-the-access-log)
-10. [Weekly project: User test session: Improving the CDSS prototype with feedback](#weekly-project-user-test-session-improving-the-cdss-prototype-with-feedback)
-11. [Fix prompt](#fix-prompt)
+2. [Stop 1: The AF model of the prototype and its web interface](#stop-1-the-af-model-of-the-prototype-and-its-web-interface)
+   - [Application 1.1: The AF model of the prototype: AF minute by minute from RR intervals](#application-11-the-af-model-of-the-prototype-af-minute-by-minute-from-rr-intervals)
+   - [Application 1.2: The model file, its fingerprint and a web interface with Streamlit](#application-12-the-model-file-its-fingerprint-and-a-web-interface-with-streamlit)
+3. [Stop 2: Linking the prototype to the workflow: The FHIR report, the prediction service and the mini project](#stop-2-linking-the-prototype-to-the-workflow-the-fhir-report-the-prediction-service-and-the-mini-project)
+   - [Application 2.1: The report as HL7 FHIR resources](#application-21-the-report-as-hl7-fhir-resources)
+   - [Application 2.2: A real-time prediction service](#application-22-a-real-time-prediction-service)
+   - [Application 2.3: Mini project: AF detection CDSS: Upload an ECG → the model predicts → SHAP shows the explanation → a report is produced](#application-23-mini-project-af-detection-cdss-upload-an-ecg--the-model-predicts--shap-shows-the-explanation--a-report-is-produced)
+4. [Stop 3: Versions, the decision of the physician and data privacy](#stop-3-versions-the-decision-of-the-physician-and-data-privacy)
+   - [Application 3.1: Versions: The sample entropy and version 1.1](#application-31-versions-the-sample-entropy-and-version-11)
+   - [Application 3.2: The physician decides: Alarm episodes, automation bias and the decision log](#application-32-the-physician-decides-alarm-episodes-automation-bias-and-the-decision-log)
+   - [Application 3.3: Pseudonyms, data minimisation and the access log](#application-33-pseudonyms-data-minimisation-and-the-access-log)
+5. [Weekly project: User test session: Improving the CDSS prototype with feedback](#weekly-project-user-test-session-improving-the-cdss-prototype-with-feedback)
+6. [Fix prompt](#fix-prompt)
 
 ## Working with a prompt
 
@@ -31,11 +34,13 @@ The prompts contain no patient data, and no patient data may be added to them. R
 | 4. Fix | If the code stops with an error or the check cell prints *not yet*, send the fix prompt. If the result is still not right, open and run the *Ready code* cell. |
 | 5. Explain and record | Ask the AI tool to explain the code in plain words, and write the tool, the prompt and what was checked in your AI usage log. |
 
-## Stop 1: The AF model of the prototype: AF minute by minute from RR intervals
+## Stop 1: The AF model of the prototype and its web interface
 
-[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-10/NB10_clinical_decision_support.ipynb#scrollTo=stop-1-prompt) · [Topic 1 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-10/lecture.html#topic-1)
+### Application 1.1: The AF model of the prototype: AF minute by minute from RR intervals
 
-### Prompt 1.1: Four numbers, a model and a threshold
+[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-10/NB10_clinical_decision_support.ipynb#scrollTo=stop-1-1-prompt) · [Topic 1 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-10/lecture.html#topic-1)
+
+#### Prompt 1.1: Four numbers, a model and a threshold
 
 ```text
 Write an application that runs in a single code cell of Python.
@@ -71,11 +76,11 @@ row per record.
 
 **Expected result.** The threshold lies between 0.30 and 0.45, and the AUC on the validation records between 0.93 and 0.96 (threshold and auc_validation; 0.37 and 0.945 in the code of the course).
 
-## Stop 2: The model file, its fingerprint and a web interface with Streamlit
+### Application 1.2: The model file, its fingerprint and a web interface with Streamlit
 
-[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-10/NB10_clinical_decision_support.ipynb#scrollTo=stop-2-prompt) · [Topic 2 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-10/lecture.html#topic-2)
+[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-10/NB10_clinical_decision_support.ipynb#scrollTo=stop-1-2-prompt) · [Topic 2 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-10/lecture.html#topic-2)
 
-### Prompt 2.1: A web interface that reads the model file
+#### Prompt 1.2: A web interface that reads the model file
 
 ```text
 Write a single code cell that writes a web interface with Streamlit; the cell starts with the line
@@ -114,11 +119,13 @@ and the alarm episodes as a table.
 
 **Expected result.** The page runs without an error, and when record 08219 is chosen in the side bar, its first metric shows an AF burden of 62.4 percent (app_af.py; 62.4 percent in the code of the course as well).
 
-## Stop 3: The report as HL7 FHIR resources
+## Stop 2: Linking the prototype to the workflow: The FHIR report, the prediction service and the mini project
 
-[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-10/NB10_clinical_decision_support.ipynb#scrollTo=stop-3-prompt) · [Topic 3 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-10/lecture.html#topic-3)
+### Application 2.1: The report as HL7 FHIR resources
 
-### Prompt 3.1: The four resources of the report
+[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-10/NB10_clinical_decision_support.ipynb#scrollTo=stop-2-1-prompt) · [Topic 3 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-10/lecture.html#topic-3)
+
+#### Prompt 2.1: The four resources of the report
 
 ```text
 Write an application that runs in a single code cell of Python.
@@ -150,11 +157,11 @@ indented with json.dumps.
 
 **Expected result.** The Bundle consists of a Device, an Observation, a DiagnosticReport and a Provenance, every reference resolves, and the preliminary Observation carries the AF burden with a UCUM unit (bundle; 13.7 percent in the code of the course).
 
-## Stop 4: A real-time prediction service
+### Application 2.2: A real-time prediction service
 
-[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-10/NB10_clinical_decision_support.ipynb#scrollTo=stop-4-prompt) · [Topic 4 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-10/lecture.html#topic-4)
+[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-10/NB10_clinical_decision_support.ipynb#scrollTo=stop-2-2-prompt) · [Topic 4 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-10/lecture.html#topic-4)
 
-### Prompt 4.1: A prediction service and its first request
+#### Prompt 2.2: A prediction service and its first request
 
 ```text
 Write an application that runs in a single code cell of Python.
@@ -181,11 +188,11 @@ server.shutdown().
 
 **Expected result.** The service returns an AF burden of 13.7 percent, 3 alarm episodes and the fingerprint of the model for record 07910 (service_answer; episodes of 4, 29 and 49 minutes in the code of the course).
 
-## Stop 5: Mini project: AF detection CDSS: Upload an ECG → the model predicts → SHAP shows the explanation → a report is produced
+### Application 2.3: Mini project: AF detection CDSS: Upload an ECG → the model predicts → SHAP shows the explanation → a report is produced
 
-[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-10/NB10_clinical_decision_support.ipynb#scrollTo=stop-5-prompt) · [Topic 5 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-10/lecture.html#topic-5)
+[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-10/NB10_clinical_decision_support.ipynb#scrollTo=stop-2-3-prompt) · [Topic 5 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-10/lecture.html#topic-5)
 
-### Prompt 5.1: From an uploaded ECG to the alarm episodes and the explanation
+#### Prompt 2.3: From an uploaded ECG to the alarm episodes and the explanation
 
 ```text
 Write an application that runs in a single code cell of Python.
@@ -217,11 +224,13 @@ probability of the minute.
 
 **Expected result.** Between 50 and 60 minutes of the uploaded hour are analysed, and the contributions with the intercept give the log-odds of a minute (upload_minutes and contributions; 56 minutes, and for the minute at 3.38 hours a log-odds of 4.02 and a probability of 0.982 in the code of the course).
 
-## Stop 6: Versions: The sample entropy and version 1.1
+## Stop 3: Versions, the decision of the physician and data privacy
 
-[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-10/NB10_clinical_decision_support.ipynb#scrollTo=stop-6-prompt) · [Topic 6 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-10/lecture.html#topic-6)
+### Application 3.1: Versions: The sample entropy and version 1.1
 
-### Prompt 6.1: Version 1.1 and the comparison of the two versions
+[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-10/NB10_clinical_decision_support.ipynb#scrollTo=stop-3-1-prompt) · [Topic 6 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-10/lecture.html#topic-6)
+
+#### Prompt 3.1: Version 1.1 and the comparison of the two versions
 
 ```text
 Write an application that runs in a single code cell of Python.
@@ -249,11 +258,11 @@ false_11.
 
 **Expected result.** The threshold of version 1.1 lies between 0.20 and 0.35, and the false alarm episodes of the validation records fall below 99 (threshold_11 and false_11; 0.28 and 69 in the code of the course).
 
-## Stop 7: The physician decides: Alarm episodes, automation bias and the decision log
+### Application 3.2: The physician decides: Alarm episodes, automation bias and the decision log
 
-[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-10/NB10_clinical_decision_support.ipynb#scrollTo=stop-7-prompt) · [Topic 7 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-10/lecture.html#topic-7)
+[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-10/NB10_clinical_decision_support.ipynb#scrollTo=stop-3-2-prompt) · [Topic 7 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-10/lecture.html#topic-7)
 
-### Prompt 7.1: The decision log and confirmations without the strip
+#### Prompt 3.2: The decision log and confirmations without the strip
 
 ```text
 Write an application that runs in a single code cell of Python.
@@ -280,11 +289,11 @@ would be confirmed? Keep the number as blind_confirmed and print it.
 
 **Expected result.** The decision log holds one row for every alarm episode, the rejected episodes are as many as the false ones, and the false episodes confirmed without the strip are counted correctly (decision_log and blind_confirmed; 178 decisions, 99 rejections and 32 episodes in the code of the course).
 
-## Stop 8: Pseudonyms, data minimisation and the access log
+### Application 3.3: Pseudonyms, data minimisation and the access log
 
-[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-10/NB10_clinical_decision_support.ipynb#scrollTo=stop-8-prompt) · [Topic 9 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-10/lecture.html#topic-9)
+[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-10/NB10_clinical_decision_support.ipynb#scrollTo=stop-3-3-prompt) · [Topic 9 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-10/lecture.html#topic-9)
 
-### Prompt 8.1: The pseudonymous and minimised request
+#### Prompt 3.3: The pseudonymous and minimised request
 
 ```text
 Write an application that runs in a single code cell of Python.

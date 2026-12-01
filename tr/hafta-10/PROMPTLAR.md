@@ -5,21 +5,24 @@ Türk Kardiyoloji Derneği · İlk sürüm: Kasım 2026
 
 [10. hafta](README.md) · [English](../../en/week-10/PROMPTS.md)
 
-Bu dosyada 10. haftanın bütün prompt (istem) metinleri bir arada verilmektedir. Bu metinler, Python Notebook'taki durakların *Prompt ile uygulama* bölümlerinde yer alan promptlar, haftanın projesinin promptu ve düzeltme promptudur. Her prompt, verinin indirilmesinden sonuca kadar uygulamanın tamamını bir YZ aracına yazdırmaktadır. GitHub'da her promptun sağ üst köşesinde bir kopyalama düğmesi bulunmaktadır.
+Bu dosyada 10. haftanın bütün prompt (istem) metinleri bir arada verilmektedir. Bu metinler, Python Notebook'taki uygulamaların *Prompt ile uygulama* bölümlerinde yer alan promptlar, haftanın projesinin promptu ve düzeltme promptudur. Her prompt, verinin indirilmesinden sonuca kadar uygulamanın tamamını bir YZ aracına yazdırmaktadır. GitHub'da her promptun sağ üst köşesinde bir kopyalama düğmesi bulunmaktadır.
 
 Promptlarda hasta verisi bulunmamaktadır ve promptlara hasta verisi eklenmemelidir. Gerçek hasta verileri yalnızca kurumun bilgisayarında işlenmelidir; bu veriler hiçbir zaman bir prompta, Google Colab'a ya da bir YZ aracına konmamalıdır.
 
 1. [Bir promptun kullanımı](#bir-promptun-kullan%C4%B1m%C4%B1)
-2. [Durak 1: Prototipin AF modeli: RR aralıklarından dakika dakika AF](#durak-1-prototipin-af-modeli-rr-aral%C4%B1klar%C4%B1ndan-dakika-dakika-af)
-3. [Durak 2: Model dosyası, parmak izi ve Streamlit ile web arayüzü](#durak-2-model-dosyas%C4%B1-parmak-izi-ve-streamlit-ile-web-aray%C3%BCz%C3%BC)
-4. [Durak 3: Raporun HL7 FHIR kaynakları olarak yazılması](#durak-3-raporun-hl7-fhir-kaynaklar%C4%B1-olarak-yaz%C4%B1lmas%C4%B1)
-5. [Durak 4: Gerçek zamanlı tahmin servisi](#durak-4-ger%C3%A7ek-zamanl%C4%B1-tahmin-servisi)
-6. [Durak 5: Mini proje: AF tespit CDSS: EKG yükle → model tahmin eder → SHAP açıklama gösterir → rapor üretir](#durak-5-mini-proje-af-tespit-cdss-ekg-y%C3%BCkle--model-tahmin-eder--shap-a%C3%A7%C4%B1klama-g%C3%B6sterir--rapor-%C3%BCretir)
-7. [Durak 6: Sürümler: Örnek entropisi ve 1.1 sürümü](#durak-6-s%C3%BCr%C3%BCmler-%C3%B6rnek-entropisi-ve-11-s%C3%BCr%C3%BCm%C3%BC)
-8. [Durak 7: Hekimin kararı: Alarm atakları, otomasyon yanlılığı ve karar günlüğü](#durak-7-hekimin-karar%C4%B1-alarm-ataklar%C4%B1-otomasyon-yanl%C4%B1l%C4%B1%C4%9F%C4%B1-ve-karar-g%C3%BCnl%C3%BC%C4%9F%C3%BC)
-9. [Durak 8: Takma adlar, verilerin en aza indirilmesi ve erişim kaydı](#durak-8-takma-adlar-verilerin-en-aza-indirilmesi-ve-eri%C5%9Fim-kayd%C4%B1)
-10. [Haftanın projesi: Kullanıcı test oturumu: Geri bildirimlerle CDSS prototipini iyileştirme](#haftan%C4%B1n-projesi-kullan%C4%B1c%C4%B1-test-oturumu-geri-bildirimlerle-cdss-prototipini-iyile%C5%9Ftirme)
-11. [Düzeltme promptu](#d%C3%BCzeltme-promptu)
+2. [Durak 1: Prototipin AF modeli ve web arayüzü](#durak-1-prototipin-af-modeli-ve-web-aray%C3%BCz%C3%BC)
+   - [Uygulama 1.1: Prototipin AF modeli: RR aralıklarından dakika dakika AF](#uygulama-11-prototipin-af-modeli-rr-aral%C4%B1klar%C4%B1ndan-dakika-dakika-af)
+   - [Uygulama 1.2: Model dosyası, parmak izi ve Streamlit ile web arayüzü](#uygulama-12-model-dosyas%C4%B1-parmak-izi-ve-streamlit-ile-web-aray%C3%BCz%C3%BC)
+3. [Durak 2: Prototipin iş akışına bağlanması: FHIR raporu, tahmin servisi ve mini proje](#durak-2-prototipin-i%C5%9F-ak%C4%B1%C5%9F%C4%B1na-ba%C4%9Flanmas%C4%B1-fhir-raporu-tahmin-servisi-ve-mini-proje)
+   - [Uygulama 2.1: Raporun HL7 FHIR kaynakları olarak yazılması](#uygulama-21-raporun-hl7-fhir-kaynaklar%C4%B1-olarak-yaz%C4%B1lmas%C4%B1)
+   - [Uygulama 2.2: Gerçek zamanlı tahmin servisi](#uygulama-22-ger%C3%A7ek-zamanl%C4%B1-tahmin-servisi)
+   - [Uygulama 2.3: Mini proje: AF tespit CDSS: EKG yükle → model tahmin eder → SHAP açıklama gösterir → rapor üretir](#uygulama-23-mini-proje-af-tespit-cdss-ekg-y%C3%BCkle--model-tahmin-eder--shap-a%C3%A7%C4%B1klama-g%C3%B6sterir--rapor-%C3%BCretir)
+4. [Durak 3: Sürümler, hekimin kararı ve veri gizliliği](#durak-3-s%C3%BCr%C3%BCmler-hekimin-karar%C4%B1-ve-veri-gizlili%C4%9Fi)
+   - [Uygulama 3.1: Sürümler: Örnek entropisi ve 1.1 sürümü](#uygulama-31-s%C3%BCr%C3%BCmler-%C3%B6rnek-entropisi-ve-11-s%C3%BCr%C3%BCm%C3%BC)
+   - [Uygulama 3.2: Hekimin kararı: Alarm atakları, otomasyon yanlılığı ve karar günlüğü](#uygulama-32-hekimin-karar%C4%B1-alarm-ataklar%C4%B1-otomasyon-yanl%C4%B1l%C4%B1%C4%9F%C4%B1-ve-karar-g%C3%BCnl%C3%BC%C4%9F%C3%BC)
+   - [Uygulama 3.3: Takma adlar, verilerin en aza indirilmesi ve erişim kaydı](#uygulama-33-takma-adlar-verilerin-en-aza-indirilmesi-ve-eri%C5%9Fim-kayd%C4%B1)
+5. [Haftanın projesi: Kullanıcı test oturumu: Geri bildirimlerle CDSS prototipini iyileştirme](#haftan%C4%B1n-projesi-kullan%C4%B1c%C4%B1-test-oturumu-geri-bildirimlerle-cdss-prototipini-iyile%C5%9Ftirme)
+6. [Düzeltme promptu](#d%C3%BCzeltme-promptu)
 
 ## Bir promptun kullanımı
 
@@ -31,11 +34,13 @@ Promptlarda hasta verisi bulunmamaktadır ve promptlara hasta verisi eklenmemeli
 | 4. Düzeltiniz | Kod hata verirse ya da kontrol hücresi *henüz değil* yazarsa düzeltme promptunu gönderiniz. Sonuç yine doğru değilse *Hazır kod* hücresini açıp çalıştırınız. |
 | 5. Açıklatınız ve kaydediniz | YZ aracından kodu sade bir dille açıklamasını isteyiniz; kullandığınız aracı, promptu ve neyi denetlediğinizi YZ kullanım günlüğünüze yazınız. |
 
-## Durak 1: Prototipin AF modeli: RR aralıklarından dakika dakika AF
+## Durak 1: Prototipin AF modeli ve web arayüzü
 
-[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-10/NB10_klinik_karar_destegi.ipynb#scrollTo=stop-1-prompt) · [Ders sayfasında Konu 1](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-10/ders.html#topic-1)
+### Uygulama 1.1: Prototipin AF modeli: RR aralıklarından dakika dakika AF
 
-### Prompt 1.1: Dört sayı, bir model ve bir eşik
+[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-10/NB10_klinik_karar_destegi.ipynb#scrollTo=stop-1-1-prompt) · [Ders sayfasında Konu 1](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-10/ders.html#topic-1)
+
+#### Prompt 1.1: Dört sayı, bir model ve bir eşik
 
 ```text
 Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
@@ -68,11 +73,11 @@ dakikası olmayan atakları yanlış alarm atağı olarak ayrıca say ve kayıt 
 
 **Beklenen sonuç.** Eşik 0,30 ile 0,45 arasındadır ve doğrulama kayıtlarındaki AUC değeri 0,93 ile 0,96 arasındadır (threshold ve auc_validation; eğitimin kodunda 0,37 ve 0,945).
 
-## Durak 2: Model dosyası, parmak izi ve Streamlit ile web arayüzü
+### Uygulama 1.2: Model dosyası, parmak izi ve Streamlit ile web arayüzü
 
-[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-10/NB10_klinik_karar_destegi.ipynb#scrollTo=stop-2-prompt) · [Ders sayfasında Konu 2](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-10/ders.html#topic-2)
+[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-10/NB10_klinik_karar_destegi.ipynb#scrollTo=stop-1-2-prompt) · [Ders sayfasında Konu 2](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-10/ders.html#topic-2)
 
-### Prompt 2.1: Model dosyasını okuyan bir web arayüzü
+#### Prompt 1.2: Model dosyasını okuyan bir web arayüzü
 
 ```text
 Streamlit ile bir web arayüzü yazan tek bir kod hücresi yaz; hücre %%writefile app_af.py satırıyla
@@ -108,11 +113,13 @@ tablo olarak göster.
 
 **Beklenen sonuç.** Sayfa hatasız çalışmaktadır ve kenar çubuğunda 08219 kaydı seçildiğinde ilk metrik AF yükünü yüzde 62,4 olarak göstermektedir (app_af.py; eğitimin kodunda da yüzde 62,4).
 
-## Durak 3: Raporun HL7 FHIR kaynakları olarak yazılması
+## Durak 2: Prototipin iş akışına bağlanması: FHIR raporu, tahmin servisi ve mini proje
 
-[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-10/NB10_klinik_karar_destegi.ipynb#scrollTo=stop-3-prompt) · [Ders sayfasında Konu 3](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-10/ders.html#topic-3)
+### Uygulama 2.1: Raporun HL7 FHIR kaynakları olarak yazılması
 
-### Prompt 3.1: Raporun dört kaynağı
+[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-10/NB10_klinik_karar_destegi.ipynb#scrollTo=stop-2-1-prompt) · [Ders sayfasında Konu 3](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-10/ders.html#topic-3)
+
+#### Prompt 2.1: Raporun dört kaynağı
 
 ```text
 Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
@@ -143,11 +150,11 @@ yazdır.
 
 **Beklenen sonuç.** Bundle Device, Observation, DiagnosticReport ve Provenance kaynaklarından oluşmaktadır, bütün referanslar çözülmektedir ve preliminary durumundaki Observation AF yükünü UCUM birimiyle taşımaktadır (bundle; eğitimin kodunda yüzde 13,7).
 
-## Durak 4: Gerçek zamanlı tahmin servisi
+### Uygulama 2.2: Gerçek zamanlı tahmin servisi
 
-[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-10/NB10_klinik_karar_destegi.ipynb#scrollTo=stop-4-prompt) · [Ders sayfasında Konu 4](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-10/ders.html#topic-4)
+[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-10/NB10_klinik_karar_destegi.ipynb#scrollTo=stop-2-2-prompt) · [Ders sayfasında Konu 4](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-10/ders.html#topic-4)
 
-### Prompt 4.1: Bir tahmin servisi ve ilk isteği
+#### Prompt 2.2: Bir tahmin servisi ve ilk isteği
 
 ```text
 Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
@@ -173,11 +180,11 @@ server.shutdown() ile durdur.
 
 **Beklenen sonuç.** Servis 07910 kaydı için yüzde 13,7 AF yükü, 3 alarm atağı ve modelin parmak izini döndürmektedir (service_answer; eğitimin kodunda 4, 29 ve 49 dakikalık ataklar).
 
-## Durak 5: Mini proje: AF tespit CDSS: EKG yükle → model tahmin eder → SHAP açıklama gösterir → rapor üretir
+### Uygulama 2.3: Mini proje: AF tespit CDSS: EKG yükle → model tahmin eder → SHAP açıklama gösterir → rapor üretir
 
-[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-10/NB10_klinik_karar_destegi.ipynb#scrollTo=stop-5-prompt) · [Ders sayfasında Konu 5](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-10/ders.html#topic-5)
+[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-10/NB10_klinik_karar_destegi.ipynb#scrollTo=stop-2-3-prompt) · [Ders sayfasında Konu 5](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-10/ders.html#topic-5)
 
-### Prompt 5.1: Yüklenen bir EKG'den alarm ataklarına ve açıklamaya
+#### Prompt 2.3: Yüklenen bir EKG'den alarm ataklarına ve açıklamaya
 
 ```text
 Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
@@ -206,11 +213,13 @@ sabit terimle toplamlarını ve dakikanın olasılığını yazdır.
 
 **Beklenen sonuç.** Yüklenen saatte 50 ile 60 arasında dakika incelenmektedir ve katkılar sabit terimle birlikte dakikanın log-odds değerini vermektedir (upload_minutes ve contributions; eğitimin kodunda 56 dakika, 3,38. saatteki dakika için 4,02 log-odds değeri ve 0,982 olasılık).
 
-## Durak 6: Sürümler: Örnek entropisi ve 1.1 sürümü
+## Durak 3: Sürümler, hekimin kararı ve veri gizliliği
 
-[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-10/NB10_klinik_karar_destegi.ipynb#scrollTo=stop-6-prompt) · [Ders sayfasında Konu 6](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-10/ders.html#topic-6)
+### Uygulama 3.1: Sürümler: Örnek entropisi ve 1.1 sürümü
 
-### Prompt 6.1: Sürüm 1.1 ve iki sürümün karşılaştırması
+[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-10/NB10_klinik_karar_destegi.ipynb#scrollTo=stop-3-1-prompt) · [Ders sayfasında Konu 6](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-10/ders.html#topic-6)
+
+#### Prompt 3.1: Sürüm 1.1 ve iki sürümün karşılaştırması
 
 ```text
 Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
@@ -236,11 +245,11 @@ alarm atağı sayısını false_11 adıyla sakla.
 
 **Beklenen sonuç.** 1.1 sürümünün eşiği 0,20 ile 0,35 arasındadır ve doğrulama kayıtlarındaki yanlış alarm atakları 99'un altına inmektedir (threshold_11 ve false_11; eğitimin kodunda 0,28 ve 69).
 
-## Durak 7: Hekimin kararı: Alarm atakları, otomasyon yanlılığı ve karar günlüğü
+### Uygulama 3.2: Hekimin kararı: Alarm atakları, otomasyon yanlılığı ve karar günlüğü
 
-[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-10/NB10_klinik_karar_destegi.ipynb#scrollTo=stop-7-prompt) · [Ders sayfasında Konu 7](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-10/ders.html#topic-7)
+[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-10/NB10_klinik_karar_destegi.ipynb#scrollTo=stop-3-2-prompt) · [Ders sayfasında Konu 7](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-10/ders.html#topic-7)
 
-### Prompt 7.1: Karar günlüğü ve şeritsiz onaylar
+#### Prompt 3.2: Karar günlüğü ve şeritsiz onaylar
 
 ```text
 Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
@@ -267,11 +276,11 @@ adıyla sakla ve yazdır.
 
 **Beklenen sonuç.** Karar günlüğünde her alarm atağı için bir satır bulunmaktadır, reddedilen ataklar yanlış ataklarla aynı sayıdadır ve şeritsiz onaylanan yanlış ataklar doğru sayılmıştır (decision_log ve blind_confirmed; eğitimin kodunda 178 karar, 99 ret ve 32 atak).
 
-## Durak 8: Takma adlar, verilerin en aza indirilmesi ve erişim kaydı
+### Uygulama 3.3: Takma adlar, verilerin en aza indirilmesi ve erişim kaydı
 
-[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-10/NB10_klinik_karar_destegi.ipynb#scrollTo=stop-8-prompt) · [Ders sayfasında Konu 9](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-10/ders.html#topic-9)
+[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-10/NB10_klinik_karar_destegi.ipynb#scrollTo=stop-3-3-prompt) · [Ders sayfasında Konu 9](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-10/ders.html#topic-9)
 
-### Prompt 8.1: Takma adlı ve en aza indirilmiş istek
+#### Prompt 3.3: Takma adlı ve en aza indirilmiş istek
 
 ```text
 Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
