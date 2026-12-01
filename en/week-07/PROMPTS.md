@@ -5,21 +5,24 @@ Turkish Society of Cardiology · First version: November 2026
 
 [Week 7](README.md) · [Türkçe](../../tr/hafta-07/PROMPTLAR.md)
 
-This file holds every prompt of the Python notebook of Week 7: the prompts of the parts *Prompt and application* of the stops, the prompt of the weekly project and the fix prompt. Each prompt asks an AI tool for a whole application, from the download of the data to the result. On GitHub, every prompt has a copy button in its upper right corner.
+This file holds every prompt of the Python notebook of Week 7: the prompts of the parts *Prompt and application* of the applications, the prompt of the weekly project and the fix prompt. Each prompt asks an AI tool for a whole application, from the download of the data to the result. On GitHub, every prompt has a copy button in its upper right corner.
 
 The prompts contain no patient data, and no patient data may be added to them. Real patient data are processed only on the computer of the institution; they never go into a prompt, into Google Colab or into an AI tool.
 
 1. [Working with a prompt](#working-with-a-prompt)
-2. [Stop 1: The angiograms of the virtual clinic and the receptive field of a convolutional network](#stop-1-the-angiograms-of-the-virtual-clinic-and-the-receptive-field-of-a-convolutional-network)
-3. [Stop 2: Attention by hand: The patches of an angiogram as tokens](#stop-2-attention-by-hand-the-patches-of-an-angiogram-as-tokens)
-4. [Stop 3: Patches and ViT-B/16](#stop-3-patches-and-vit-b16)
-5. [Stop 4: A small vision transformer built with PyTorch and ViT-B/16 from the Hugging Face Hub](#stop-4-a-small-vision-transformer-built-with-pytorch-and-vit-b16-from-the-hugging-face-hub)
-6. [Stop 5: Mini project: A small vision transformer from CIFAR-10 to echocardiography](#stop-5-mini-project-a-small-vision-transformer-from-cifar-10-to-echocardiography)
-7. [Stop 6: A convolutional network, a vision transformer and a hybrid model on the patches of synthetic angiograms](#stop-6-a-convolutional-network-a-vision-transformer-and-a-hybrid-model-on-the-patches-of-synthetic-angiograms)
-8. [Stop 7: Stenoses on the real angiograms of ARCADE](#stop-7-stenoses-on-the-real-angiograms-of-arcade)
-9. [Stop 8: Attention maps](#stop-8-attention-maps)
-10. [Weekly project: Stenosis detection on angiograms and attention maps](#weekly-project-stenosis-detection-on-angiograms-and-attention-maps)
-11. [Fix prompt](#fix-prompt)
+2. [Stop 1: From the receptive field to attention](#stop-1-from-the-receptive-field-to-attention)
+   - [Application 1.1: The angiograms of the virtual clinic and the receptive field of a convolutional network](#application-11-the-angiograms-of-the-virtual-clinic-and-the-receptive-field-of-a-convolutional-network)
+   - [Application 1.2: Attention by hand: The patches of an angiogram as tokens](#application-12-attention-by-hand-the-patches-of-an-angiogram-as-tokens)
+3. [Stop 2: Building a vision transformer and the mini project](#stop-2-building-a-vision-transformer-and-the-mini-project)
+   - [Application 2.1: Patches and ViT-B/16](#application-21-patches-and-vit-b16)
+   - [Application 2.2: A small vision transformer built with PyTorch and ViT-B/16 from the Hugging Face Hub](#application-22-a-small-vision-transformer-built-with-pytorch-and-vit-b16-from-the-hugging-face-hub)
+   - [Application 2.3: Mini project: A small vision transformer from CIFAR-10 to echocardiography](#application-23-mini-project-a-small-vision-transformer-from-cifar-10-to-echocardiography)
+4. [Stop 3: Stenosis detection: From synthetic patches to real angiograms](#stop-3-stenosis-detection-from-synthetic-patches-to-real-angiograms)
+   - [Application 3.1: A convolutional network, a vision transformer and a hybrid model on the patches of synthetic angiograms](#application-31-a-convolutional-network-a-vision-transformer-and-a-hybrid-model-on-the-patches-of-synthetic-angiograms)
+   - [Application 3.2: Stenoses on the real angiograms of ARCADE](#application-32-stenoses-on-the-real-angiograms-of-arcade)
+   - [Application 3.3: Attention maps](#application-33-attention-maps)
+5. [Weekly project: Stenosis detection on angiograms and attention maps](#weekly-project-stenosis-detection-on-angiograms-and-attention-maps)
+6. [Fix prompt](#fix-prompt)
 
 ## Working with a prompt
 
@@ -31,11 +34,13 @@ The prompts contain no patient data, and no patient data may be added to them. R
 | 4. Fix | If the code stops with an error or the check cell prints *not yet*, send the fix prompt. If the result is still not right, open and run the *Ready code* cell. |
 | 5. Explain and record | Ask the AI tool to explain the code in plain words, and write the tool, the prompt and what was checked in your AI usage log. |
 
-## Stop 1: The angiograms of the virtual clinic and the receptive field of a convolutional network
+## Stop 1: From the receptive field to attention
 
-[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-07/NB07_vision_transformers.ipynb#scrollTo=stop-1-prompt) · [Topic 1 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-07/lecture.html#topic-1)
+### Application 1.1: The angiograms of the virtual clinic and the receptive field of a convolutional network
 
-### Prompt 1.1: The angiograms of the catheterisation laboratory and the receptive field
+[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-07/NB07_vision_transformers.ipynb#scrollTo=stop-1-1-prompt) · [Topic 1 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-07/lecture.html#topic-1)
+
+#### Prompt 1.1: The angiograms of the catheterisation laboratory and the receptive field
 
 ```text
 Write an application that runs in a single code cell of Python.
@@ -67,11 +72,11 @@ as field_last.
 
 **Expected result.** 314 patients of the test set have a significant stenosis (n_test_sig), and after four layers of convolution and pooling the receptive field of the last position is 46 × 46 pixels (field_last).
 
-## Stop 2: Attention by hand: The patches of an angiogram as tokens
+### Application 1.2: Attention by hand: The patches of an angiogram as tokens
 
-[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-07/NB07_vision_transformers.ipynb#scrollTo=stop-2-prompt) · [Topic 2 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-07/lecture.html#topic-2)
+[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-07/NB07_vision_transformers.ipynb#scrollTo=stop-1-2-prompt) · [Topic 2 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-07/lecture.html#topic-2)
 
-### Prompt 2.1: Self-attention between the patches of an angiogram
+#### Prompt 1.2: Self-attention between the patches of an angiogram
 
 ```text
 Write an application that runs in a single code cell of Python.
@@ -102,11 +107,13 @@ layer normalisations. Keep the sum as block_weights and print it with commas bet
 
 **Expected result.** Every row of the table of attention weights (weights, 5 × 5) sums to 1, and one block of ViT-B/16 holds 7,087,872 weights (block_weights).
 
-## Stop 3: Patches and ViT-B/16
+## Stop 2: Building a vision transformer and the mini project
 
-[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-07/NB07_vision_transformers.ipynb#scrollTo=stop-3-prompt) · [Topic 3 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-07/lecture.html#topic-3)
+### Application 2.1: Patches and ViT-B/16
 
-### Prompt 3.1: The parts of ViT-B/16 and its attention on the angiogram
+[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-07/NB07_vision_transformers.ipynb#scrollTo=stop-2-1-prompt) · [Topic 3 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-07/lecture.html#topic-3)
+
+#### Prompt 2.1: The parts of ViT-B/16 and its attention on the angiogram
 
 ```text
 Write an application that runs in a single code cell of Python.
@@ -147,11 +154,11 @@ rollout as a map of 14 × 14, half transparent over the angiogram.
 
 **Expected result.** ViT-B/16 holds 86,567,656 weights (vit_params), and the attention rollout is an array of 197 × 197 (roll).
 
-## Stop 4: A small vision transformer built with PyTorch and ViT-B/16 from the Hugging Face Hub
+### Application 2.2: A small vision transformer built with PyTorch and ViT-B/16 from the Hugging Face Hub
 
-[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-07/NB07_vision_transformers.ipynb#scrollTo=stop-4-prompt) · [Topic 4 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-07/lecture.html#topic-4)
+[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-07/NB07_vision_transformers.ipynb#scrollTo=stop-2-2-prompt) · [Topic 4 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-07/lecture.html#topic-4)
 
-### Prompt 4.1: A small vision transformer with PyTorch and a ready model from the Hugging Face Hub
+#### Prompt 2.2: A small vision transformer with PyTorch and a ready model from the Hugging Face Hub
 
 ```text
 Write an application that runs in a single code cell of Python.
@@ -193,11 +200,11 @@ with the highest score with the dictionary id2label of the configuration.
 
 **Expected result.** The small vision transformer holds 142,465 weights (small_params) and ViT-B/16 of the Hugging Face Hub 86,567,656 (hf_params).
 
-## Stop 5: Mini project: A small vision transformer from CIFAR-10 to echocardiography
+### Application 2.3: Mini project: A small vision transformer from CIFAR-10 to echocardiography
 
-[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-07/NB07_vision_transformers.ipynb#scrollTo=stop-5-prompt) · [Topic 5 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-07/lecture.html#topic-5)
+[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-07/NB07_vision_transformers.ipynb#scrollTo=stop-2-3-prompt) · [Topic 5 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-07/lecture.html#topic-5)
 
-### Prompt 5.1: Mini project: A small vision transformer from CIFAR-10 to echocardiography
+#### Prompt 2.3: Mini project: A small vision transformer from CIFAR-10 to echocardiography
 
 ```text
 Write an application that runs in a single code cell of Python.
@@ -242,11 +249,13 @@ test AUCs as auc_random and auc_cifar and print them.
 
 **Expected result.** The accuracy of the small network on the test photographs of CIFAR-10 is above 40 percent (cifar_accuracy; 0.600 in the code of the course). The test AUCs of the two starts on the echocardiograms are kept as auc_random and auc_cifar (0.783 and 0.816 in the code of the course).
 
-## Stop 6: A convolutional network, a vision transformer and a hybrid model on the patches of synthetic angiograms
+## Stop 3: Stenosis detection: From synthetic patches to real angiograms
 
-[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-07/NB07_vision_transformers.ipynb#scrollTo=stop-6-prompt) · [Topic 7 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-07/lecture.html#topic-7)
+### Application 3.1: A convolutional network, a vision transformer and a hybrid model on the patches of synthetic angiograms
 
-### Prompt 6.1: A convolutional network, a vision transformer and a hybrid model on synthetic patches
+[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-07/NB07_vision_transformers.ipynb#scrollTo=stop-3-1-prompt) · [Topic 7 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-07/lecture.html#topic-7)
+
+#### Prompt 3.1: A convolutional network, a vision transformer and a hybrid model on synthetic patches
 
 ```text
 Write an application that runs in a single code cell of Python.
@@ -285,11 +294,11 @@ auc_cnn, auc_vit and auc_hybrid.
 
 **Expected result.** The AUC of the convolutional network on the synthetic test patches is above 0.9 (auc_cnn), and those of the vision transformer and the hybrid model are above 0.7 (auc_vit and auc_hybrid); the code of the course gives 0.965, 0.855 and 0.968.
 
-## Stop 7: Stenoses on the real angiograms of ARCADE
+### Application 3.2: Stenoses on the real angiograms of ARCADE
 
-[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-07/NB07_vision_transformers.ipynb#scrollTo=stop-7-prompt) · [Topic 8 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-07/lecture.html#topic-8)
+[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-07/NB07_vision_transformers.ipynb#scrollTo=stop-3-2-prompt) · [Topic 8 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-07/lecture.html#topic-8)
 
-### Prompt 7.1: From synthetic to real angiograms
+#### Prompt 3.2: From synthetic to real angiograms
 
 ```text
 Write an application that runs in a single code cell of Python.
@@ -337,21 +346,21 @@ patches and at a prevalence of 2 percent. Keep the value at 2 percent as ppv_2.
 
 **Expected result.** The AUC of the network trained on synthetic patches is below 0.7 on the test patches of ARCADE (auc_syn_arcade; 0.538 in the code of the course), and that of the network trained on ARCADE is above 0.75 (auc_arcade; 0.810). The positive predictive value at a prevalence of 2 percent is below 0.5 (ppv_2; 0.032).
 
-## Stop 8: Attention maps
+### Application 3.3: Attention maps
 
-[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-07/NB07_vision_transformers.ipynb#scrollTo=stop-8-prompt) · [Topic 9 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-07/lecture.html#topic-9)
+[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-07/NB07_vision_transformers.ipynb#scrollTo=stop-3-3-prompt) · [Topic 9 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-07/lecture.html#topic-9)
 
-### Prompt 8.1: Where does the vision transformer look?
+#### Prompt 3.3: Where does the vision transformer look?
 
 ```text
 Write an application that runs in a single code cell of Python.
-1. Prepare the stenosis set of ARCADE as at Stop 7: Download the archive from
+1. Prepare the stenosis set of ARCADE as at Application 3.2: Download the archive from
 https://zenodo.org/records/10390295/files/arcade.zip?download=1 into the folder arcade (do not
 download it if
 arcade/stenosis/test/annotations/test.json is already there), check its MD5 checksum
 (c5b1973ade06f7dff210f878161e1a76), unpack only the files of arcade/stenosis/ and cut positive and
 negative patches
-of 64 × 64 pixels from the sets train, val and test as at Stop 7 (np.random.default_rng(2026));
+of 64 × 64 pixels from the sets train, val and test as at Application 3.2 (np.random.default_rng(2026));
 standardise every
 patch with (patch − mean) / (standard deviation + 0.02).
 2. Build a small vision transformer of squares of 8 × 8 pixels, 64 numbers per token, a class token,

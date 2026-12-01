@@ -5,21 +5,24 @@ Türk Kardiyoloji Derneği · İlk sürüm: Kasım 2026
 
 [7. hafta](README.md) · [English](../../en/week-07/PROMPTS.md)
 
-Bu dosyada 7. haftanın bütün prompt (istem) metinleri bir arada verilmektedir. Bu metinler, Python Notebook'taki durakların *Prompt ile uygulama* bölümlerinde yer alan promptlar, haftanın projesinin promptu ve düzeltme promptudur. Her prompt, verinin indirilmesinden sonuca kadar uygulamanın tamamını bir YZ aracına yazdırmaktadır. GitHub'da her promptun sağ üst köşesinde bir kopyalama düğmesi bulunmaktadır.
+Bu dosyada 7. haftanın bütün prompt (istem) metinleri bir arada verilmektedir. Bu metinler, Python Notebook'taki uygulamaların *Prompt ile uygulama* bölümlerinde yer alan promptlar, haftanın projesinin promptu ve düzeltme promptudur. Her prompt, verinin indirilmesinden sonuca kadar uygulamanın tamamını bir YZ aracına yazdırmaktadır. GitHub'da her promptun sağ üst köşesinde bir kopyalama düğmesi bulunmaktadır.
 
 Promptlarda hasta verisi bulunmamaktadır ve promptlara hasta verisi eklenmemelidir. Gerçek hasta verileri yalnızca kurumun bilgisayarında işlenmelidir; bu veriler hiçbir zaman bir prompta, Google Colab'a ya da bir YZ aracına konmamalıdır.
 
 1. [Bir promptun kullanımı](#bir-promptun-kullan%C4%B1m%C4%B1)
-2. [Durak 1: Sanal kliniğin anjiyogramları ve bir evrişimli ağın alıcı alanı](#durak-1-sanal-klini%C4%9Fin-anjiyogramlar%C4%B1-ve-bir-evri%C5%9Fimli-a%C4%9F%C4%B1n-al%C4%B1c%C4%B1-alan%C4%B1)
-3. [Durak 2: Elle dikkat: Bir anjiyogramın yamaları token olarak](#durak-2-elle-dikkat-bir-anjiyogram%C4%B1n-yamalar%C4%B1-token-olarak)
-4. [Durak 3: Yamalar ve ViT-B/16](#durak-3-yamalar-ve-vit-b16)
-5. [Durak 4: PyTorch ile küçük bir Vision Transformer ve Hugging Face Hub'dan ViT-B/16](#durak-4-pytorch-ile-k%C3%BC%C3%A7%C3%BCk-bir-vision-transformer-ve-hugging-face-hubdan-vit-b16)
-6. [Durak 5: Mini proje: CIFAR-10'dan ekokardiyografiye küçük bir Vision Transformer](#durak-5-mini-proje-cifar-10dan-ekokardiyografiye-k%C3%BC%C3%A7%C3%BCk-bir-vision-transformer)
-7. [Durak 6: Sentetik anjiyogram yamalarında evrişimli ağ, Vision Transformer ve hibrit model](#durak-6-sentetik-anjiyogram-yamalar%C4%B1nda-evri%C5%9Fimli-a%C4%9F-vision-transformer-ve-hibrit-model)
-8. [Durak 7: ARCADE'in gerçek anjiyogramlarında darlıklar](#durak-7-arcadein-ger%C3%A7ek-anjiyogramlar%C4%B1nda-darl%C4%B1klar)
-9. [Durak 8: Dikkat haritaları](#durak-8-dikkat-haritalar%C4%B1)
-10. [Haftanın projesi: Anjiyogramlarda darlık tespiti ve dikkat haritaları](#haftan%C4%B1n-projesi-anjiyogramlarda-darl%C4%B1k-tespiti-ve-dikkat-haritalar%C4%B1)
-11. [Düzeltme promptu](#d%C3%BCzeltme-promptu)
+2. [Durak 1: Alıcı alandan dikkate](#durak-1-al%C4%B1c%C4%B1-alandan-dikkate)
+   - [Uygulama 1.1: Sanal kliniğin anjiyogramları ve bir evrişimli ağın alıcı alanı](#uygulama-11-sanal-klini%C4%9Fin-anjiyogramlar%C4%B1-ve-bir-evri%C5%9Fimli-a%C4%9F%C4%B1n-al%C4%B1c%C4%B1-alan%C4%B1)
+   - [Uygulama 1.2: Elle dikkat: Bir anjiyogramın yamaları token olarak](#uygulama-12-elle-dikkat-bir-anjiyogram%C4%B1n-yamalar%C4%B1-token-olarak)
+3. [Durak 2: Vision Transformer'ın kurulması ve mini proje](#durak-2-vision-transformer%C4%B1n-kurulmas%C4%B1-ve-mini-proje)
+   - [Uygulama 2.1: Yamalar ve ViT-B/16](#uygulama-21-yamalar-ve-vit-b16)
+   - [Uygulama 2.2: PyTorch ile küçük bir Vision Transformer ve Hugging Face Hub'dan ViT-B/16](#uygulama-22-pytorch-ile-k%C3%BC%C3%A7%C3%BCk-bir-vision-transformer-ve-hugging-face-hubdan-vit-b16)
+   - [Uygulama 2.3: Mini proje: CIFAR-10'dan ekokardiyografiye küçük bir Vision Transformer](#uygulama-23-mini-proje-cifar-10dan-ekokardiyografiye-k%C3%BC%C3%A7%C3%BCk-bir-vision-transformer)
+4. [Durak 3: Darlık tespiti: Sentetik yamalardan gerçek anjiyogramlara](#durak-3-darl%C4%B1k-tespiti-sentetik-yamalardan-ger%C3%A7ek-anjiyogramlara)
+   - [Uygulama 3.1: Sentetik anjiyogram yamalarında evrişimli ağ, Vision Transformer ve hibrit model](#uygulama-31-sentetik-anjiyogram-yamalar%C4%B1nda-evri%C5%9Fimli-a%C4%9F-vision-transformer-ve-hibrit-model)
+   - [Uygulama 3.2: ARCADE'in gerçek anjiyogramlarında darlıklar](#uygulama-32-arcadein-ger%C3%A7ek-anjiyogramlar%C4%B1nda-darl%C4%B1klar)
+   - [Uygulama 3.3: Dikkat haritaları](#uygulama-33-dikkat-haritalar%C4%B1)
+5. [Haftanın projesi: Anjiyogramlarda darlık tespiti ve dikkat haritaları](#haftan%C4%B1n-projesi-anjiyogramlarda-darl%C4%B1k-tespiti-ve-dikkat-haritalar%C4%B1)
+6. [Düzeltme promptu](#d%C3%BCzeltme-promptu)
 
 ## Bir promptun kullanımı
 
@@ -31,11 +34,13 @@ Promptlarda hasta verisi bulunmamaktadır ve promptlara hasta verisi eklenmemeli
 | 4. Düzeltiniz | Kod hata verirse ya da kontrol hücresi *henüz değil* yazarsa düzeltme promptunu gönderiniz. Sonuç yine doğru değilse *Hazır kod* hücresini açıp çalıştırınız. |
 | 5. Açıklatınız ve kaydediniz | YZ aracından kodu sade bir dille açıklamasını isteyiniz; kullandığınız aracı, promptu ve neyi denetlediğinizi YZ kullanım günlüğünüze yazınız. |
 
-## Durak 1: Sanal kliniğin anjiyogramları ve bir evrişimli ağın alıcı alanı
+## Durak 1: Alıcı alandan dikkate
 
-[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-07/NB07_vision_transformer.ipynb#scrollTo=stop-1-prompt) · [Ders sayfasında Konu 1](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-07/ders.html#topic-1)
+### Uygulama 1.1: Sanal kliniğin anjiyogramları ve bir evrişimli ağın alıcı alanı
 
-### Prompt 1.1: Kateter laboratuvarının anjiyogramları ve alıcı alan
+[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-07/NB07_vision_transformer.ipynb#scrollTo=stop-1-1-prompt) · [Ders sayfasında Konu 1](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-07/ders.html#topic-1)
+
+#### Prompt 1.1: Kateter laboratuvarının anjiyogramları ve alıcı alan
 
 ```text
 Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
@@ -66,11 +71,11 @@ sakla.
 
 **Beklenen sonuç.** Test kümesinin 314 hastasında anlamlı bir darlık bulunmaktadır (n_test_sig) ve dört evrişim ve havuzlama katmanından sonra son konumun alıcı alanı 46 × 46 pikseldir (field_last).
 
-## Durak 2: Elle dikkat: Bir anjiyogramın yamaları token olarak
+### Uygulama 1.2: Elle dikkat: Bir anjiyogramın yamaları token olarak
 
-[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-07/NB07_vision_transformer.ipynb#scrollTo=stop-2-prompt) · [Ders sayfasında Konu 2](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-07/ders.html#topic-2)
+[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-07/NB07_vision_transformer.ipynb#scrollTo=stop-1-2-prompt) · [Ders sayfasında Konu 2](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-07/ders.html#topic-2)
 
-### Prompt 2.1: Bir anjiyogramın yamaları arasında öz dikkat
+#### Prompt 1.2: Bir anjiyogramın yamaları arasında öz dikkat
 
 ```text
 Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
@@ -101,11 +106,13 @@ için 4d. Toplamı block_weights adıyla sakla ve binlik basamakları virgülle 
 
 **Beklenen sonuç.** Dikkat ağırlıkları tablosunun (weights, 5 × 5) her satırının toplamı 1'dir ve ViT-B/16'nın bir bloğu 7.087.872 ağırlık taşımaktadır (block_weights).
 
-## Durak 3: Yamalar ve ViT-B/16
+## Durak 2: Vision Transformer'ın kurulması ve mini proje
 
-[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-07/NB07_vision_transformer.ipynb#scrollTo=stop-3-prompt) · [Ders sayfasında Konu 3](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-07/ders.html#topic-3)
+### Uygulama 2.1: Yamalar ve ViT-B/16
 
-### Prompt 3.1: ViT-B/16'nın parçaları ve anjiyogramdaki dikkati
+[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-07/NB07_vision_transformer.ipynb#scrollTo=stop-2-1-prompt) · [Ders sayfasında Konu 3](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-07/ders.html#topic-3)
+
+#### Prompt 2.1: ViT-B/16'nın parçaları ve anjiyogramdaki dikkati
 
 ```text
 Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
@@ -143,11 +150,11 @@ bir harita olarak anjiyogramın üzerine yarı saydam çiz.
 
 **Beklenen sonuç.** ViT-B/16 86.567.656 ağırlık taşımaktadır (vit_params) ve dikkat aktarımı 197 × 197 boyutlu bir dizidir (roll).
 
-## Durak 4: PyTorch ile küçük bir Vision Transformer ve Hugging Face Hub'dan ViT-B/16
+### Uygulama 2.2: PyTorch ile küçük bir Vision Transformer ve Hugging Face Hub'dan ViT-B/16
 
-[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-07/NB07_vision_transformer.ipynb#scrollTo=stop-4-prompt) · [Ders sayfasında Konu 4](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-07/ders.html#topic-4)
+[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-07/NB07_vision_transformer.ipynb#scrollTo=stop-2-2-prompt) · [Ders sayfasında Konu 4](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-07/ders.html#topic-4)
 
-### Prompt 4.1: PyTorch ile küçük bir Vision Transformer ve Hugging Face Hub'dan hazır model
+#### Prompt 2.2: PyTorch ile küçük bir Vision Transformer ve Hugging Face Hub'dan hazır model
 
 ```text
 Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
@@ -185,11 +192,11 @@ id2label sözlüğüyle yazdır.
 
 **Beklenen sonuç.** Küçük Vision Transformer 142.465 ağırlık (small_params), Hugging Face Hub'daki ViT-B/16 ise 86.567.656 ağırlık taşımaktadır (hf_params).
 
-## Durak 5: Mini proje: CIFAR-10'dan ekokardiyografiye küçük bir Vision Transformer
+### Uygulama 2.3: Mini proje: CIFAR-10'dan ekokardiyografiye küçük bir Vision Transformer
 
-[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-07/NB07_vision_transformer.ipynb#scrollTo=stop-5-prompt) · [Ders sayfasında Konu 5](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-07/ders.html#topic-5)
+[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-07/NB07_vision_transformer.ipynb#scrollTo=stop-2-3-prompt) · [Ders sayfasında Konu 5](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-07/ders.html#topic-5)
 
-### Prompt 5.1: Mini proje: CIFAR-10'dan ekokardiyografiye küçük bir Vision Transformer
+#### Prompt 2.3: Mini proje: CIFAR-10'dan ekokardiyografiye küçük bir Vision Transformer
 
 ```text
 Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
@@ -234,11 +241,13 @@ değerini auc_random ve auc_cifar adlarıyla sakla ve yazdır.
 
 **Beklenen sonuç.** Küçük ağın CIFAR-10'un test fotoğraflarındaki doğruluğu yüzde 40'ın üzerindedir (cifar_accuracy; eğitimin kodunda 0,600). İki başlangıcın ekokardiyogramlardaki test AUC değerleri auc_random ve auc_cifar adlarıyla saklanmaktadır (eğitimin kodunda 0,783 ve 0,816).
 
-## Durak 6: Sentetik anjiyogram yamalarında evrişimli ağ, Vision Transformer ve hibrit model
+## Durak 3: Darlık tespiti: Sentetik yamalardan gerçek anjiyogramlara
 
-[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-07/NB07_vision_transformer.ipynb#scrollTo=stop-6-prompt) · [Ders sayfasında Konu 7](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-07/ders.html#topic-7)
+### Uygulama 3.1: Sentetik anjiyogram yamalarında evrişimli ağ, Vision Transformer ve hibrit model
 
-### Prompt 6.1: Sentetik yamalarda evrişimli ağ, Vision Transformer ve hibrit model
+[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-07/NB07_vision_transformer.ipynb#scrollTo=stop-3-1-prompt) · [Ders sayfasında Konu 7](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-07/ders.html#topic-7)
+
+#### Prompt 3.1: Sentetik yamalarda evrişimli ağ, Vision Transformer ve hibrit model
 
 ```text
 Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
@@ -273,11 +282,11 @@ auc_hybrid adlarıyla sakla.
 
 **Beklenen sonuç.** Evrişimli ağın sentetik test yamalarındaki AUC değeri 0,9'un (auc_cnn), Vision Transformer'ınki ve hibrit modelinki 0,7'nin üzerindedir (auc_vit ve auc_hybrid); eğitimin kodunda bu değerler 0,965, 0,855 ve 0,968 olmaktadır.
 
-## Durak 7: ARCADE'in gerçek anjiyogramlarında darlıklar
+### Uygulama 3.2: ARCADE'in gerçek anjiyogramlarında darlıklar
 
-[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-07/NB07_vision_transformer.ipynb#scrollTo=stop-7-prompt) · [Ders sayfasında Konu 8](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-07/ders.html#topic-8)
+[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-07/NB07_vision_transformer.ipynb#scrollTo=stop-3-2-prompt) · [Ders sayfasında Konu 8](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-07/ders.html#topic-8)
 
-### Prompt 7.1: Sentetik anjiyogramlardan gerçek anjiyogramlara
+#### Prompt 3.2: Sentetik anjiyogramlardan gerçek anjiyogramlara
 
 ```text
 Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
@@ -322,21 +331,21 @@ adıyla sakla.
 
 **Beklenen sonuç.** Sentetik yamalarla eğitilen ağın ARCADE test yamalarındaki AUC değeri 0,7'nin altındadır (auc_syn_arcade; eğitimin kodunda 0,538), ARCADE ile eğitilen ağınki ise 0,75'in üzerindedir (auc_arcade; 0,810). Yüzde 2 prevalanstaki pozitif öngörü değeri 0,5'in altındadır (ppv_2; 0,032).
 
-## Durak 8: Dikkat haritaları
+### Uygulama 3.3: Dikkat haritaları
 
-[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-07/NB07_vision_transformer.ipynb#scrollTo=stop-8-prompt) · [Ders sayfasında Konu 9](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-07/ders.html#topic-9)
+[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-07/NB07_vision_transformer.ipynb#scrollTo=stop-3-3-prompt) · [Ders sayfasında Konu 9](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-07/ders.html#topic-9)
 
-### Prompt 8.1: Vision Transformer nereye bakıyor?
+#### Prompt 3.3: Vision Transformer nereye bakıyor?
 
 ```text
 Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
-1. ARCADE'in darlık kümesini 7. duraktaki gibi hazırla: Arşivi
+1. ARCADE'in darlık kümesini 3.2 uygulamasındaki gibi hazırla: Arşivi
 https://zenodo.org/records/10390295/files/arcade.zip?download=1
 adresinden arcade klasörüne indir (arcade/stenosis/test/annotations/test.json zaten varsa indirme),
 MD5 özetini
 (c5b1973ade06f7dff210f878161e1a76) denetle, yalnızca arcade/stenosis/ dosyalarını aç ve train, val
 ve test
-kümelerinden 7. duraktaki gibi 64 × 64 piksellik pozitif ve negatif yamalar kes
+kümelerinden 3.2 uygulamasındaki gibi 64 × 64 piksellik pozitif ve negatif yamalar kes
 (np.random.default_rng(2026)); her
 yamayı (yama − ortalama) / (standart sapma + 0,02) ile standartlaştır.
 2. 8 × 8 piksellik karelerden, token başına 64 sayıdan, sınıf token'ından, öğrenilen konumlardan ve

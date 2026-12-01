@@ -51,7 +51,7 @@ Bir YZ aracı, hata vermeden çalışan ama yanlış bir sayı üreten kod yazab
 | 4 | [PROMPTLAR.md](tr/hafta-04/PROMPTLAR.md) | 3 durağın 7 uygulamasının her birinde bir prompt ve haftanın projesinin promptu |
 | 5 | [PROMPTLAR.md](tr/hafta-05/PROMPTLAR.md) | 3 durağın 8 uygulamasının her birinde bir prompt ve haftanın projesinin promptu |
 | 6 | [PROMPTLAR.md](tr/hafta-06/PROMPTLAR.md) | 3 durağın 8 uygulamasının her birinde bir prompt ve haftanın projesinin promptu |
-| 7 | [PROMPTLAR.md](tr/hafta-07/PROMPTLAR.md) | 8 durağın her birinde bir prompt ve haftanın projesinin promptu |
+| 7 | [PROMPTLAR.md](tr/hafta-07/PROMPTLAR.md) | 3 durağın 8 uygulamasının her birinde bir prompt ve haftanın projesinin promptu |
 | 8 | [PROMPTLAR.md](tr/hafta-08/PROMPTLAR.md) | 8 durağın her birinde bir prompt ve haftanın projesinin promptu |
 | 9 | [PROMPTLAR.md](tr/hafta-09/PROMPTLAR.md) | 8 durağın her birinde bir prompt ve haftanın projesinin promptu |
 | 10 | [PROMPTLAR.md](tr/hafta-10/PROMPTLAR.md) | 8 durağın her birinde bir prompt ve haftanın projesinin promptu |
