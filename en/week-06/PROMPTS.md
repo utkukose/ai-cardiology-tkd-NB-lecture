@@ -5,21 +5,24 @@ Turkish Society of Cardiology · First version: November 2026
 
 [Week 6](README.md) · [Türkçe](../../tr/hafta-06/PROMPTLAR.md)
 
-This file holds every prompt of the Python notebook of Week 6: the prompts of the parts *Prompt and application* of the stops, the prompt of the weekly project and the fix prompt. Each prompt asks an AI tool for a whole application, from the download of the data to the result. On GitHub, every prompt has a copy button in its upper right corner.
+This file holds every prompt of the Python notebook of Week 6: the prompts of the parts *Prompt and application* of the applications, the prompt of the weekly project and the fix prompt. Each prompt asks an AI tool for a whole application, from the download of the data to the result. On GitHub, every prompt has a copy button in its upper right corner.
 
 The prompts contain no patient data, and no patient data may be added to them. Real patient data are processed only on the computer of the institution; they never go into a prompt, into Google Colab or into an AI tool.
 
 1. [Working with a prompt](#working-with-a-prompt)
-2. [Stop 1: The words of the discharge summaries and a rule for six diagnoses](#stop-1-the-words-of-the-discharge-summaries-and-a-rule-for-six-diagnoses)
-3. [Stop 2: TF-IDF, logistic regression and word vectors](#stop-2-tf-idf-logistic-regression-and-word-vectors)
-4. [Stop 3: BERT and BioBERT from the Hugging Face Hub](#stop-3-bert-and-biobert-from-the-hugging-face-hub)
-5. [Stop 4: A Turkish language model: Tokens and the masked language model](#stop-4-a-turkish-language-model-tokens-and-the-masked-language-model)
-6. [Stop 5: Fine-tuning for entities: Diagnosis, drug and procedure](#stop-5-fine-tuning-for-entities-diagnosis-drug-and-procedure)
-7. [Stop 6: Mini project: STEMI, AF and heart failure with an NER pipeline](#stop-6-mini-project-stemi-af-and-heart-failure-with-an-ner-pipeline)
-8. [Stop 7: Summarising angiography reports: Vessel, stenosis and conclusion](#stop-7-summarising-angiography-reports-vessel-stenosis-and-conclusion)
-9. [Stop 8: Screening the archive for a course trial](#stop-8-screening-the-archive-for-a-course-trial)
-10. [Weekly project: Stenosis and vessel in angiography reports](#weekly-project-stenosis-and-vessel-in-angiography-reports)
-11. [Fix prompt](#fix-prompt)
+2. [Stop 1: From words to language models](#stop-1-from-words-to-language-models)
+   - [Application 1.1: The words of the discharge summaries and a rule for six diagnoses](#application-11-the-words-of-the-discharge-summaries-and-a-rule-for-six-diagnoses)
+   - [Application 1.2: TF-IDF, logistic regression and word vectors](#application-12-tf-idf-logistic-regression-and-word-vectors)
+   - [Application 1.3: BERT and BioBERT from the Hugging Face Hub](#application-13-bert-and-biobert-from-the-hugging-face-hub)
+3. [Stop 2: A Turkish language model, NER and the extraction of diagnoses](#stop-2-a-turkish-language-model-ner-and-the-extraction-of-diagnoses)
+   - [Application 2.1: A Turkish language model: Tokens and the masked language model](#application-21-a-turkish-language-model-tokens-and-the-masked-language-model)
+   - [Application 2.2: Fine-tuning for entities: Diagnosis, drug and procedure](#application-22-fine-tuning-for-entities-diagnosis-drug-and-procedure)
+   - [Application 2.3: Mini project: STEMI, AF and heart failure with an NER pipeline](#application-23-mini-project-stemi-af-and-heart-failure-with-an-ner-pipeline)
+4. [Stop 3: Summarising reports and screening for trials](#stop-3-summarising-reports-and-screening-for-trials)
+   - [Application 3.1: Summarising angiography reports: Vessel, stenosis and conclusion](#application-31-summarising-angiography-reports-vessel-stenosis-and-conclusion)
+   - [Application 3.2: Screening the archive for a course trial](#application-32-screening-the-archive-for-a-course-trial)
+5. [Weekly project: Stenosis and vessel in angiography reports](#weekly-project-stenosis-and-vessel-in-angiography-reports)
+6. [Fix prompt](#fix-prompt)
 
 ## Working with a prompt
 
@@ -31,11 +34,13 @@ The prompts contain no patient data, and no patient data may be added to them. R
 | 4. Fix | If the code stops with an error or the check cell prints *not yet*, send the fix prompt. If the result is still not right, open and run the *Ready code* cell. |
 | 5. Explain and record | Ask the AI tool to explain the code in plain words, and write the tool, the prompt and what was checked in your AI usage log. |
 
-## Stop 1: The words of the discharge summaries and a rule for six diagnoses
+## Stop 1: From words to language models
 
-[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-06/NB06_clinical_text_mining.ipynb#scrollTo=stop-1-prompt) · [Topic 1 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-06/lecture.html#topic-1)
+### Application 1.1: The words of the discharge summaries and a rule for six diagnoses
 
-### Prompt 1.1: A rule for six diagnoses: Assertion, drugs and laboratory values
+[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-06/NB06_clinical_text_mining.ipynb#scrollTo=stop-1-1-prompt) · [Topic 1 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-06/lecture.html#topic-1)
+
+#### Prompt 1.1: A rule for six diagnoses: Assertion, drugs and laboratory values
 
 ```text
 Write an application in Python that runs in a single code cell.
@@ -71,11 +76,11 @@ macro_f1_a (test, hospital A) and macro_f1_b (external, hospital B).
 
 **Expected result.** The macro F1 of the six diagnoses is at least 0.95 on the test set of hospital A (macro_f1_a) and in hospital B (macro_f1_b); the rule of the course reaches 0.980 and 0.985.
 
-## Stop 2: TF-IDF, logistic regression and word vectors
+### Application 1.2: TF-IDF, logistic regression and word vectors
 
-[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-06/NB06_clinical_text_mining.ipynb#scrollTo=stop-2-prompt) · [Topic 2 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-06/lecture.html#topic-2)
+[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-06/NB06_clinical_text_mining.ipynb#scrollTo=stop-1-2-prompt) · [Topic 2 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-06/lecture.html#topic-2)
 
-### Prompt 2.1: A model that learns from the summaries: TF-IDF and logistic regression
+#### Prompt 1.2: A model that learns from the summaries: TF-IDF and logistic regression
 
 ```text
 Write an application in Python that runs in a single code cell.
@@ -99,11 +104,11 @@ charts.
 
 **Expected result.** The vectorizer keeps between 3,500 and 4,200 terms (n_terms; 3,887 in the code of the course). The macro F1 is at least 0.95 in hospital A and at least 0.1 lower in hospital B (0.990 and 0.708 in the code of the course).
 
-## Stop 3: BERT and BioBERT from the Hugging Face Hub
+### Application 1.3: BERT and BioBERT from the Hugging Face Hub
 
-[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-06/NB06_clinical_text_mining.ipynb#scrollTo=stop-3-prompt) · [Topic 3 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-06/lecture.html#topic-3)
+[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-06/NB06_clinical_text_mining.ipynb#scrollTo=stop-1-3-prompt) · [Topic 3 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-06/lecture.html#topic-3)
 
-### Prompt 3.1: The configurations and tokens of two language models
+#### Prompt 1.3: The configurations and tokens of two language models
 
 ```text
 Write an application in Python that runs in a single code cell.
@@ -130,11 +135,13 @@ of the two models.
 
 **Expected result.** BioBERT has 108,310,272 parameters and the Turkish model 4,575,104 (n_params_bio, n_params_tr). BioBERT cuts a Turkish word into more pieces than the Turkish model (pieces_bio_tr and pieces_tr_tr; about 3.4 and 2.1).
 
-## Stop 4: A Turkish language model: Tokens and the masked language model
+## Stop 2: A Turkish language model, NER and the extraction of diagnoses
 
-[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-06/NB06_clinical_text_mining.ipynb#scrollTo=stop-4-prompt) · [Topic 4 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-06/lecture.html#topic-4)
+### Application 2.1: A Turkish language model: Tokens and the masked language model
 
-### Prompt 4.1: The tokens of the Turkish model and its masked language model
+[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-06/NB06_clinical_text_mining.ipynb#scrollTo=stop-2-1-prompt) · [Topic 4 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-06/lecture.html#topic-4)
+
+#### Prompt 2.1: The tokens of the Turkish model and its masked language model
 
 ```text
 Write an application in Python that runs in a single code cell.
@@ -157,11 +164,11 @@ likely tokens with their probabilities for the sentences "hastanın kan [MASK] y
 
 **Expected result.** With the Turkish lower case, no unknown token is left in either hospital (unk_tr_a and unk_tr_b are zero). With the text as written, the share of unknown tokens is at least 5 percent in hospital A and higher in hospital B (unk_raw_a and unk_raw_b; about 12.6 and 19.5 percent).
 
-## Stop 5: Fine-tuning for entities: Diagnosis, drug and procedure
+### Application 2.2: Fine-tuning for entities: Diagnosis, drug and procedure
 
-[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-06/NB06_clinical_text_mining.ipynb#scrollTo=stop-5-prompt) · [Topic 5 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-06/lecture.html#topic-5)
+[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-06/NB06_clinical_text_mining.ipynb#scrollTo=stop-2-2-prompt) · [Topic 5 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-06/lecture.html#topic-5)
 
-### Prompt 5.1: Fine-tuning the model for entities
+#### Prompt 2.2: Fine-tuning the model for entities
 
 ```text
 Write an application in Python that runs in a single code cell.
@@ -190,11 +197,11 @@ ner_f1_b.
 
 **Expected result.** The entity F1 of the fine-tuned model on the test set of hospital A (ner_f1_a) is at least 0.90, and the value in hospital B (ner_f1_b) is lower.
 
-## Stop 6: Mini project: STEMI, AF and heart failure with an NER pipeline
+### Application 2.3: Mini project: STEMI, AF and heart failure with an NER pipeline
 
-[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-06/NB06_clinical_text_mining.ipynb#scrollTo=stop-6-prompt) · [Topic 6 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-06/lecture.html#topic-6)
+[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-06/NB06_clinical_text_mining.ipynb#scrollTo=stop-2-3-prompt) · [Topic 6 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-06/lecture.html#topic-6)
 
-### Prompt 6.1: STEMI, AF and heart failure from the entities
+#### Prompt 2.3: STEMI, AF and heart failure from the entities
 
 ```text
 Write an application in Python that runs in a single code cell.
@@ -220,11 +227,13 @@ F1 of AF on the set external as f1_af_b.
 
 **Expected result.** The F1 of STEMI in hospital A (f1_stemi_a) and the F1 of AF in hospital B (f1_af_b) are at least 0.90; the F1 of STEMI in hospital B (f1_stemi_b) is below 0.5.
 
-## Stop 7: Summarising angiography reports: Vessel, stenosis and conclusion
+## Stop 3: Summarising reports and screening for trials
 
-[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-06/NB06_clinical_text_mining.ipynb#scrollTo=stop-7-prompt) · [Topic 7 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-06/lecture.html#topic-7)
+### Application 3.1: Summarising angiography reports: Vessel, stenosis and conclusion
 
-### Prompt 7.1: A table of territories and a conclusion from the angiography reports
+[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-06/NB06_clinical_text_mining.ipynb#scrollTo=stop-3-1-prompt) · [Topic 7 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-06/lecture.html#topic-7)
+
+#### Prompt 3.1: A table of territories and a conclusion from the angiography reports
 
 ```text
 Write an application in Python that runs in a single code cell.
@@ -260,11 +269,11 @@ with "Sol ana koroner hastalığı".
 
 **Expected result.** The number of diseased vessels is right in at least 90 percent of the test reports of hospital A (nv_acc_a; 95.9 percent in the code of the course), and the conclusion of patient VC-2464 (conclusion_case) contains LAD and RCA.
 
-## Stop 8: Screening the archive for a course trial
+### Application 3.2: Screening the archive for a course trial
 
-[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-06/NB06_clinical_text_mining.ipynb#scrollTo=stop-8-prompt) · [Topic 8 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-06/lecture.html#topic-8)
+[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-06/NB06_clinical_text_mining.ipynb#scrollTo=stop-3-2-prompt) · [Topic 8 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-06/lecture.html#topic-8)
 
-### Prompt 8.1: The five criteria of a course trial
+#### Prompt 3.2: The five criteria of a course trial
 
 ```text
 Write an application in Python that runs in a single code cell.

@@ -5,21 +5,24 @@ Türk Kardiyoloji Derneği · İlk sürüm: Kasım 2026
 
 [6. hafta](README.md) · [English](../../en/week-06/PROMPTS.md)
 
-Bu dosyada 6. haftanın bütün prompt (istem) metinleri bir arada verilmektedir. Bu metinler, Python Notebook'taki durakların *Prompt ile uygulama* bölümlerinde yer alan promptlar, haftanın projesinin promptu ve düzeltme promptudur. Her prompt, verinin indirilmesinden sonuca kadar uygulamanın tamamını bir YZ aracına yazdırmaktadır. GitHub'da her promptun sağ üst köşesinde bir kopyalama düğmesi bulunmaktadır.
+Bu dosyada 6. haftanın bütün prompt (istem) metinleri bir arada verilmektedir. Bu metinler, Python Notebook'taki uygulamaların *Prompt ile uygulama* bölümlerinde yer alan promptlar, haftanın projesinin promptu ve düzeltme promptudur. Her prompt, verinin indirilmesinden sonuca kadar uygulamanın tamamını bir YZ aracına yazdırmaktadır. GitHub'da her promptun sağ üst köşesinde bir kopyalama düğmesi bulunmaktadır.
 
 Promptlarda hasta verisi bulunmamaktadır ve promptlara hasta verisi eklenmemelidir. Gerçek hasta verileri yalnızca kurumun bilgisayarında işlenmelidir; bu veriler hiçbir zaman bir prompta, Google Colab'a ya da bir YZ aracına konmamalıdır.
 
 1. [Bir promptun kullanımı](#bir-promptun-kullan%C4%B1m%C4%B1)
-2. [Durak 1: Epikrizlerin kelimeleri ve altı tanı için bir kural](#durak-1-epikrizlerin-kelimeleri-ve-alt%C4%B1-tan%C4%B1-i%C3%A7in-bir-kural)
-3. [Durak 2: TF-IDF, lojistik regresyon ve kelime vektörleri](#durak-2-tf-idf-lojistik-regresyon-ve-kelime-vekt%C3%B6rleri)
-4. [Durak 3: Hugging Face Hub'dan BERT ve BioBERT](#durak-3-hugging-face-hubdan-bert-ve-biobert)
-5. [Durak 4: Türkçe bir dil modeli: Token'lar ve maskeli dil modeli](#durak-4-t%C3%BCrk%C3%A7e-bir-dil-modeli-tokenlar-ve-maskeli-dil-modeli)
-6. [Durak 5: Varlıklar için ince ayar: Tanı, ilaç ve işlem](#durak-5-varl%C4%B1klar-i%C3%A7in-ince-ayar-tan%C4%B1-ila%C3%A7-ve-i%C5%9Flem)
-7. [Durak 6: Mini proje: NER işlem hattıyla STEMI, AF ve kalp yetersizliği](#durak-6-mini-proje-ner-i%C5%9Flem-hatt%C4%B1yla-stemi-af-ve-kalp-yetersizli%C4%9Fi)
-8. [Durak 7: Anjiyografi raporlarının özeti: Damar, darlık ve sonuç](#durak-7-anjiyografi-raporlar%C4%B1n%C4%B1n-%C3%B6zeti-damar-darl%C4%B1k-ve-sonu%C3%A7)
-9. [Durak 8: Bir eğitim çalışması için arşivin taranması](#durak-8-bir-e%C4%9Fitim-%C3%A7al%C4%B1%C5%9Fmas%C4%B1-i%C3%A7in-ar%C5%9Fivin-taranmas%C4%B1)
-10. [Haftanın projesi: Anjiyografi raporlarında darlık ve damar](#haftan%C4%B1n-projesi-anjiyografi-raporlar%C4%B1nda-darl%C4%B1k-ve-damar)
-11. [Düzeltme promptu](#d%C3%BCzeltme-promptu)
+2. [Durak 1: Kelimelerden dil modellerine](#durak-1-kelimelerden-dil-modellerine)
+   - [Uygulama 1.1: Epikrizlerin kelimeleri ve altı tanı için bir kural](#uygulama-11-epikrizlerin-kelimeleri-ve-alt%C4%B1-tan%C4%B1-i%C3%A7in-bir-kural)
+   - [Uygulama 1.2: TF-IDF, lojistik regresyon ve kelime vektörleri](#uygulama-12-tf-idf-lojistik-regresyon-ve-kelime-vekt%C3%B6rleri)
+   - [Uygulama 1.3: Hugging Face Hub'dan BERT ve BioBERT](#uygulama-13-hugging-face-hubdan-bert-ve-biobert)
+3. [Durak 2: Türkçe dil modeli, NER ve tanı çıkarımı](#durak-2-t%C3%BCrk%C3%A7e-dil-modeli-ner-ve-tan%C4%B1-%C3%A7%C4%B1kar%C4%B1m%C4%B1)
+   - [Uygulama 2.1: Türkçe bir dil modeli: Token'lar ve maskeli dil modeli](#uygulama-21-t%C3%BCrk%C3%A7e-bir-dil-modeli-tokenlar-ve-maskeli-dil-modeli)
+   - [Uygulama 2.2: Varlıklar için ince ayar: Tanı, ilaç ve işlem](#uygulama-22-varl%C4%B1klar-i%C3%A7in-ince-ayar-tan%C4%B1-ila%C3%A7-ve-i%C5%9Flem)
+   - [Uygulama 2.3: Mini proje: NER işlem hattıyla STEMI, AF ve kalp yetersizliği](#uygulama-23-mini-proje-ner-i%C5%9Flem-hatt%C4%B1yla-stemi-af-ve-kalp-yetersizli%C4%9Fi)
+4. [Durak 3: Raporların özetlenmesi ve çalışma uygunluğu](#durak-3-raporlar%C4%B1n-%C3%B6zetlenmesi-ve-%C3%A7al%C4%B1%C5%9Fma-uygunlu%C4%9Fu)
+   - [Uygulama 3.1: Anjiyografi raporlarının özeti: Damar, darlık ve sonuç](#uygulama-31-anjiyografi-raporlar%C4%B1n%C4%B1n-%C3%B6zeti-damar-darl%C4%B1k-ve-sonu%C3%A7)
+   - [Uygulama 3.2: Bir eğitim çalışması için arşivin taranması](#uygulama-32-bir-e%C4%9Fitim-%C3%A7al%C4%B1%C5%9Fmas%C4%B1-i%C3%A7in-ar%C5%9Fivin-taranmas%C4%B1)
+5. [Haftanın projesi: Anjiyografi raporlarında darlık ve damar](#haftan%C4%B1n-projesi-anjiyografi-raporlar%C4%B1nda-darl%C4%B1k-ve-damar)
+6. [Düzeltme promptu](#d%C3%BCzeltme-promptu)
 
 ## Bir promptun kullanımı
 
@@ -31,11 +34,13 @@ Promptlarda hasta verisi bulunmamaktadır ve promptlara hasta verisi eklenmemeli
 | 4. Düzeltiniz | Kod hata verirse ya da kontrol hücresi *henüz değil* yazarsa düzeltme promptunu gönderiniz. Sonuç yine doğru değilse *Hazır kod* hücresini açıp çalıştırınız. |
 | 5. Açıklatınız ve kaydediniz | YZ aracından kodu sade bir dille açıklamasını isteyiniz; kullandığınız aracı, promptu ve neyi denetlediğinizi YZ kullanım günlüğünüze yazınız. |
 
-## Durak 1: Epikrizlerin kelimeleri ve altı tanı için bir kural
+## Durak 1: Kelimelerden dil modellerine
 
-[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-06/NB06_klinik_metin_madenciligi.ipynb#scrollTo=stop-1-prompt) · [Ders sayfasında Konu 1](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-06/ders.html#topic-1)
+### Uygulama 1.1: Epikrizlerin kelimeleri ve altı tanı için bir kural
 
-### Prompt 1.1: Altı tanı için bir kural: Durum, ilaçlar ve laboratuvar değerleri
+[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-06/NB06_klinik_metin_madenciligi.ipynb#scrollTo=stop-1-1-prompt) · [Ders sayfasında Konu 1](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-06/ders.html#topic-1)
+
+#### Prompt 1.1: Altı tanı için bir kural: Durum, ilaçlar ve laboratuvar değerleri
 
 ```text
 Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
@@ -70,11 +75,11 @@ hidroklorotiyazid HT'yi; metformin, gliklazid, insülin ya da sitagliptin DM'yi 
 
 **Beklenen sonuç.** Altı tanının makro F1 değeri A hastanesinin test kümesinde (macro_f1_a) ve B hastanesinde (macro_f1_b) en az 0,95'tir; dersin kuralı 0,980 ve 0,985 değerlerine ulaşmaktadır.
 
-## Durak 2: TF-IDF, lojistik regresyon ve kelime vektörleri
+### Uygulama 1.2: TF-IDF, lojistik regresyon ve kelime vektörleri
 
-[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-06/NB06_klinik_metin_madenciligi.ipynb#scrollTo=stop-2-prompt) · [Ders sayfasında Konu 2](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-06/ders.html#topic-2)
+[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-06/NB06_klinik_metin_madenciligi.ipynb#scrollTo=stop-1-2-prompt) · [Ders sayfasında Konu 2](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-06/ders.html#topic-2)
 
-### Prompt 2.1: Epikrizlerden öğrenen bir model: TF-IDF ve lojistik regresyon
+#### Prompt 1.2: Epikrizlerden öğrenen bir model: TF-IDF ve lojistik regresyon
 
 ```text
 Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
@@ -96,11 +101,11 @@ sayısını n_terms adıyla sakla.
 
 **Beklenen sonuç.** Vektörleştirici 3.500 ile 4.200 arasında terim tutmaktadır (n_terms; dersin kodunda 3.887). Makro F1 değeri A hastanesinde en az 0,95'tir, B hastanesinde ise bundan en az 0,1 düşüktür (dersin kodunda 0,990 ve 0,708).
 
-## Durak 3: Hugging Face Hub'dan BERT ve BioBERT
+### Uygulama 1.3: Hugging Face Hub'dan BERT ve BioBERT
 
-[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-06/NB06_klinik_metin_madenciligi.ipynb#scrollTo=stop-3-prompt) · [Ders sayfasında Konu 3](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-06/ders.html#topic-3)
+[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-06/NB06_klinik_metin_madenciligi.ipynb#scrollTo=stop-1-3-prompt) · [Ders sayfasında Konu 3](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-06/ders.html#topic-3)
 
-### Prompt 3.1: İki dil modelinin yapılandırması ve token'ları
+#### Prompt 1.3: İki dil modelinin yapılandırması ve token'ları
 
 ```text
 Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
@@ -125,11 +130,13 @@ bölünmüş hâlini yazdır.
 
 **Beklenen sonuç.** BioBERT'in 108.310.272, Türkçe modelin 4.575.104 parametresi bulunmaktadır (n_params_bio, n_params_tr). BioBERT Türkçe bir kelimeyi Türkçe modelden daha çok parçaya bölmektedir (pieces_bio_tr ve pieces_tr_tr; yaklaşık 3,4 ve 2,1).
 
-## Durak 4: Türkçe bir dil modeli: Token'lar ve maskeli dil modeli
+## Durak 2: Türkçe dil modeli, NER ve tanı çıkarımı
 
-[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-06/NB06_klinik_metin_madenciligi.ipynb#scrollTo=stop-4-prompt) · [Ders sayfasında Konu 4](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-06/ders.html#topic-4)
+### Uygulama 2.1: Türkçe bir dil modeli: Token'lar ve maskeli dil modeli
 
-### Prompt 4.1: Türkçe modelin token'ları ve maskeli dil modeli
+[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-06/NB06_klinik_metin_madenciligi.ipynb#scrollTo=stop-2-1-prompt) · [Ders sayfasında Konu 4](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-06/ders.html#topic-4)
+
+#### Prompt 2.1: Türkçe modelin token'ları ve maskeli dil modeli
 
 ```text
 Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
@@ -150,11 +157,11 @@ cümleleri için en olası beş token'ı olasılıklarıyla yazdır.
 
 **Beklenen sonuç.** Türkçe küçük harfle iki hastanede de bilinmeyen token kalmamaktadır (unk_tr_a ve unk_tr_b sıfırdır). Metin yazıldığı gibi verildiğinde bilinmeyen token'ların oranı A hastanesinde en az yüzde 5'tir ve B hastanesinde daha yüksektir (unk_raw_a ve unk_raw_b; yaklaşık yüzde 12,6 ve 19,5).
 
-## Durak 5: Varlıklar için ince ayar: Tanı, ilaç ve işlem
+### Uygulama 2.2: Varlıklar için ince ayar: Tanı, ilaç ve işlem
 
-[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-06/NB06_klinik_metin_madenciligi.ipynb#scrollTo=stop-5-prompt) · [Ders sayfasında Konu 5](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-06/ders.html#topic-5)
+[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-06/NB06_klinik_metin_madenciligi.ipynb#scrollTo=stop-2-2-prompt) · [Ders sayfasında Konu 5](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-06/ders.html#topic-5)
 
-### Prompt 5.1: Varlıklar için modele ince ayar
+#### Prompt 2.2: Varlıklar için modele ince ayar
 
 ```text
 Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
@@ -183,15 +190,15 @@ varlıkların F1 değerlerini ner_f1_a ve ner_f1_b adlarıyla sakla.
 
 **Beklenen sonuç.** İnce ayar yapılmış modelin varlık F1 değeri A hastanesinin test kümesinde (ner_f1_a) en az 0,90'dır ve B hastanesindeki değer (ner_f1_b) bundan düşüktür.
 
-## Durak 6: Mini proje: NER işlem hattıyla STEMI, AF ve kalp yetersizliği
+### Uygulama 2.3: Mini proje: NER işlem hattıyla STEMI, AF ve kalp yetersizliği
 
-[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-06/NB06_klinik_metin_madenciligi.ipynb#scrollTo=stop-6-prompt) · [Ders sayfasında Konu 6](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-06/ders.html#topic-6)
+[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-06/NB06_klinik_metin_madenciligi.ipynb#scrollTo=stop-2-3-prompt) · [Ders sayfasında Konu 6](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-06/ders.html#topic-6)
 
-### Prompt 6.1: Varlıklardan STEMI, AF ve kalp yetersizliği
+#### Prompt 2.3: Varlıklardan STEMI, AF ve kalp yetersizliği
 
 ```text
 Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
-1. Prompt 5.1'deki modeli 1-4. adımlardaki gibi kur ve eğit; modelle test ve external kümelerinin
+1. Prompt 2.2'deki modeli 1-4. adımlardaki gibi kur ve eğit; modelle test ve external kümelerinin
 epikrizlerindeki varlıkları (başlangıç, bitiş, tür) bul. Ayrıca
 https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/reports/discharge_truth.csv
 dosyasını indir ve patient_id üzerinden epikrizlerle birleştir; STEMI, AF ve HF sütunları kayıt
@@ -213,11 +220,13 @@ f1_af_b adıyla sakla.
 
 **Beklenen sonuç.** STEMI'nin F1 değeri A hastanesinde (f1_stemi_a) ve AF'nin F1 değeri B hastanesinde (f1_af_b) en az 0,90'dır; B hastanesinde STEMI'nin F1 değeri (f1_stemi_b) 0,5'in altındadır.
 
-## Durak 7: Anjiyografi raporlarının özeti: Damar, darlık ve sonuç
+## Durak 3: Raporların özetlenmesi ve çalışma uygunluğu
 
-[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-06/NB06_klinik_metin_madenciligi.ipynb#scrollTo=stop-7-prompt) · [Ders sayfasında Konu 7](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-06/ders.html#topic-7)
+### Uygulama 3.1: Anjiyografi raporlarının özeti: Damar, darlık ve sonuç
 
-### Prompt 7.1: Anjiyografi raporlarından bölge tablosu ve sonuç
+[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-06/NB06_klinik_metin_madenciligi.ipynb#scrollTo=stop-3-1-prompt) · [Ders sayfasında Konu 7](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-06/ders.html#topic-7)
+
+#### Prompt 3.1: Anjiyografi raporlarından bölge tablosu ve sonuç
 
 ```text
 Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
@@ -252,11 +261,11 @@ hastalığı" ile başlamalıdır.
 
 **Beklenen sonuç.** Hastalıklı damar sayısı A hastanesinin test raporlarının en az yüzde 90'ında doğrudur (nv_acc_a; dersin kodunda yüzde 95,9) ve VC-2464 numaralı hastanın sonucu (conclusion_case) LAD ve RCA'yı içermektedir.
 
-## Durak 8: Bir eğitim çalışması için arşivin taranması
+### Uygulama 3.2: Bir eğitim çalışması için arşivin taranması
 
-[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-06/NB06_klinik_metin_madenciligi.ipynb#scrollTo=stop-8-prompt) · [Ders sayfasında Konu 8](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-06/ders.html#topic-8)
+[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-06/NB06_klinik_metin_madenciligi.ipynb#scrollTo=stop-3-2-prompt) · [Ders sayfasında Konu 8](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-06/ders.html#topic-8)
 
-### Prompt 8.1: Bir eğitim çalışmasının beş ölçütü
+#### Prompt 3.2: Bir eğitim çalışmasının beş ölçütü
 
 ```text
 Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
