@@ -5,21 +5,24 @@ Türk Kardiyoloji Derneği · İlk sürüm: Kasım 2026
 
 [2. hafta](README.md) · [English](../../en/week-02/PROMPTS.md)
 
-Bu dosyada 2. haftanın bütün prompt (istem) metinleri bir arada verilmektedir. Bu metinler, Python Notebook'taki durakların *Prompt ile uygulama* bölümlerinde yer alan promptlar, haftanın projesinin promptu ve düzeltme promptudur. Her prompt, verinin indirilmesinden sonuca kadar uygulamanın tamamını bir YZ aracına yazdırmaktadır. GitHub'da her promptun sağ üst köşesinde bir kopyalama düğmesi bulunmaktadır.
+Bu dosyada 2. haftanın bütün prompt (istem) metinleri bir arada verilmektedir. Bu metinler, Python Notebook'taki uygulamaların *Prompt ile uygulama* bölümlerinde yer alan promptlar, haftanın projesinin promptu ve düzeltme promptudur. Her prompt, verinin indirilmesinden sonuca kadar uygulamanın tamamını bir YZ aracına yazdırmaktadır. GitHub'da her promptun sağ üst köşesinde bir kopyalama düğmesi bulunmaktadır.
 
 Promptlarda hasta verisi bulunmamaktadır ve promptlara hasta verisi eklenmemelidir. Gerçek hasta verileri yalnızca kurumun bilgisayarında işlenmelidir; bu veriler hiçbir zaman bir prompta, Google Colab'a ya da bir YZ aracına konmamalıdır.
 
 1. [Bir promptun kullanımı](#bir-promptun-kullan%C4%B1m%C4%B1)
-2. [Durak 1: Modele hazır Cleveland verisi](#durak-1-modele-haz%C4%B1r-cleveland-verisi)
-3. [Durak 2: Kayıt verisiyle KAH modeli](#durak-2-kay%C4%B1t-verisiyle-kah-modeli)
-4. [Durak 3: KAH modelinin ölçülmesi](#durak-3-kah-modelinin-%C3%B6l%C3%A7%C3%BClmesi)
-5. [Durak 4: Bir karar ağacı ve bir random forest](#durak-4-bir-karar-a%C4%9Fac%C4%B1-ve-bir-random-forest)
-6. [Durak 5: Mini proje: Cleveland verisiyle KAH modeli](#durak-5-mini-proje-cleveland-verisiyle-kah-modeli)
-7. [Durak 6: Kalp yetersizliğinin alt grupları ve haritaları](#durak-6-kalp-yetersizli%C4%9Finin-alt-gruplar%C4%B1-ve-haritalar%C4%B1)
-8. [Durak 7: Kalp yetersizliğinin Kaplan-Meier eğrileri](#durak-7-kalp-yetersizli%C4%9Finin-kaplan-meier-e%C4%9Frileri)
-9. [Durak 8: Nadir bir sonuç: 12 ay içindeki olay](#durak-8-nadir-bir-sonu%C3%A7-12-ay-i%C3%A7indeki-olay)
-10. [Haftanın projesi: Risk polikliniği](#haftan%C4%B1n-projesi-risk-poliklini%C4%9Fi)
-11. [Düzeltme promptu](#d%C3%BCzeltme-promptu)
+2. [Durak 1: Mini proje: KAH tahmin modeli, ROC eğrisi ve AUC](#durak-1-mini-proje-kah-tahmin-modeli-roc-e%C4%9Frisi-ve-auc)
+   - [Uygulama 1.1: Modele hazır Cleveland verisi](#uygulama-11-modele-haz%C4%B1r-cleveland-verisi)
+   - [Uygulama 1.2: Kayıt verisiyle KAH modeli](#uygulama-12-kay%C4%B1t-verisiyle-kah-modeli)
+   - [Uygulama 1.3: KAH modelinin ölçülmesi](#uygulama-13-kah-modelinin-%C3%B6l%C3%A7%C3%BClmesi)
+   - [Uygulama 1.4: Mini proje: Cleveland verisiyle KAH modeli](#uygulama-14-mini-proje-cleveland-verisiyle-kah-modeli)
+3. [Durak 2: Bir modeli dürüstçe sınamak](#durak-2-bir-modeli-d%C3%BCr%C3%BCst%C3%A7e-s%C4%B1namak)
+   - [Uygulama 2.1: Bir karar ağacı ve bir random forest](#uygulama-21-bir-karar-a%C4%9Fac%C4%B1-ve-bir-random-forest)
+   - [Uygulama 2.2: Nadir bir sonuç: 12 ay içindeki olay](#uygulama-22-nadir-bir-sonu%C3%A7-12-ay-i%C3%A7indeki-olay)
+4. [Durak 3: Alt gruplar ve sağkalım](#durak-3-alt-gruplar-ve-sa%C4%9Fkal%C4%B1m)
+   - [Uygulama 3.1: Kalp yetersizliğinin alt grupları ve haritaları](#uygulama-31-kalp-yetersizli%C4%9Finin-alt-gruplar%C4%B1-ve-haritalar%C4%B1)
+   - [Uygulama 3.2: Kalp yetersizliğinin Kaplan-Meier eğrileri](#uygulama-32-kalp-yetersizli%C4%9Finin-kaplan-meier-e%C4%9Frileri)
+5. [Haftanın projesi: Risk polikliniği](#haftan%C4%B1n-projesi-risk-poliklini%C4%9Fi)
+6. [Düzeltme promptu](#d%C3%BCzeltme-promptu)
 
 ## Bir promptun kullanımı
 
@@ -31,11 +34,13 @@ Promptlarda hasta verisi bulunmamaktadır ve promptlara hasta verisi eklenmemeli
 | 4. Düzeltiniz | Kod hata verirse ya da kontrol hücresi *henüz değil* yazarsa düzeltme promptunu gönderiniz. Sonuç yine doğru değilse *Hazır kod* hücresini açıp çalıştırınız. |
 | 5. Açıklatınız ve kaydediniz | YZ aracından kodu sade bir dille açıklamasını isteyiniz; kullandığınız aracı, promptu ve neyi denetlediğinizi YZ kullanım günlüğünüze yazınız. |
 
-## Durak 1: Modele hazır Cleveland verisi
+## Durak 1: Mini proje: KAH tahmin modeli, ROC eğrisi ve AUC
 
-[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-02/NB02_makine_ogrenmesi_temelleri.ipynb#scrollTo=stop-1-prompt) · [Ders sayfasında Konu 1](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-02/ders.html#topic-1)
+### Uygulama 1.1: Modele hazır Cleveland verisi
 
-### Prompt 1.1: Cleveland verisi, bir regresyon doğrusu ve bir pipeline
+[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-02/NB02_makine_ogrenmesi_temelleri.ipynb#scrollTo=stop-1-1-prompt) · [Ders sayfasında Konu 1](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-02/ders.html#topic-1)
+
+#### Prompt 1.1: Cleveland verisi, bir regresyon doğrusu ve bir pipeline
 
 ```text
 Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
@@ -62,11 +67,11 @@ birlikte çiz.
 
 **Beklenen sonuç.** line_slope yıl başına -0,964 atım/dk, line_r2 0,164 ve pipeline_r2 0,314'tür.
 
-## Durak 2: Kayıt verisiyle KAH modeli
+### Uygulama 1.2: Kayıt verisiyle KAH modeli
 
-[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-02/NB02_makine_ogrenmesi_temelleri.ipynb#scrollTo=stop-2-prompt) · [Ders sayfasında Konu 2](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-02/ders.html#topic-2)
+[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-02/NB02_makine_ogrenmesi_temelleri.ipynb#scrollTo=stop-1-2-prompt) · [Ders sayfasında Konu 2](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-02/ders.html#topic-2)
 
-### Prompt 2.1: Kayıt verisiyle KAH modeli
+#### Prompt 1.2: Kayıt verisiyle KAH modeli
 
 ```text
 Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
@@ -93,11 +98,11 @@ hesaplanan olasılık ve bu hastanın cad değeriyle birlikte yazdır.
 
 **Beklenen sonuç.** Modelin VC-0246 için verdiği olasılık olan p_case 0,779, model'in sabit terimi ise -1,153'tür.
 
-## Durak 3: KAH modelinin ölçülmesi
+### Uygulama 1.3: KAH modelinin ölçülmesi
 
-[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-02/NB02_makine_ogrenmesi_temelleri.ipynb#scrollTo=stop-3-prompt) · [Ders sayfasında Konu 3](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-02/ders.html#topic-3)
+[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-02/NB02_makine_ogrenmesi_temelleri.ipynb#scrollTo=stop-1-3-prompt) · [Ders sayfasında Konu 3](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-02/ders.html#topic-3)
 
-### Prompt 3.1: Karışıklık matrisi, ROC eğrisi ve çapraz doğrulama
+#### Prompt 1.3: Karışıklık matrisi, ROC eğrisi ve çapraz doğrulama
 
 ```text
 Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
@@ -123,11 +128,43 @@ cad_cv_auc adıyla sakla.
 
 **Beklenen sonuç.** cad_test_auc 0,733 ve cad_cv_auc 0,753'tür.
 
-## Durak 4: Bir karar ağacı ve bir random forest
+### Uygulama 1.4: Mini proje: Cleveland verisiyle KAH modeli
 
-[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-02/NB02_makine_ogrenmesi_temelleri.ipynb#scrollTo=stop-4-prompt) · [Ders sayfasında Konu 4](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-02/ders.html#topic-4)
+[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-02/NB02_makine_ogrenmesi_temelleri.ipynb#scrollTo=stop-1-4-prompt) · [Ders sayfasında Konu 4](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-02/ders.html#topic-4)
 
-### Prompt 4.1: KAH için bir ağaç, bir orman ve lojistik regresyon
+#### Prompt 1.4: Cleveland verisiyle KAH tahmin modeli, ROC eğrisi ve AUC analizi
+
+```text
+Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
+1. UCI Heart Disease koleksiyonunun Cleveland verisini
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/uci-heart-disease/processed.cleveland.data
+adresinden uci-heart-disease klasörüne indir; dosya zaten varsa yeniden indirme. Dosyada başlık
+satırı yoktur; 14 sütunu sırasıyla age, sex, cp, trestbps, chol, fbs, restecg, thalach, exang,
+oldpeak, slope, ca, thal ve num'dır ve eksik değerler "?" olarak yazılmıştır. Sonuç olan disease,
+num 0'dan büyükse 1, değilse 0'dır.
+2. Model tablosunu age, sex, trestbps, chol, thalach, exang ve oldpeak değişkenleriyle ve
+pd.get_dummies(drop_first=True) ile kukla değişkenlere dönüştürülen göğüs ağrısı cp ile oluştur.
+Hastaları train_test_split ile yüzde 75 eğitim ve yüzde 25 test olarak, disease sütununa göre
+tabakalı biçimde ve random_state=2026 ile ayır.
+3. StandardScaler ve LogisticRegression(max_iter=1000) adımlarından oluşan bir pipeline'ı eğitim
+kümesine uyarla. Test kümesinde AUC değerini hesapla ve mini_test_auc adıyla sakla; 0,5 eşiğindeki
+karışıklık matrisini duyarlılık, özgüllük, PPV ve NPV değerleriyle birlikte yazdır.
+4. ROC eğrisini 0,5 eşiğinin ve en büyük Youden indeksinin noktalarıyla birlikte çiz ve
+cleveland_roc.png adıyla kaydet.
+5. Değişkenlerin standart sapma başına odds oranlarını büyükten küçüğe sıralayarak yazdır ve çiz.
+6. Pipeline'ı bütün hastalarda StratifiedKFold (5 kat, shuffle=True, random_state=2026) ve ölçü
+olarak AUC ile çapraz doğrula; ortalamayı mini_cv_auc adıyla sakla.
+```
+
+**Beklenen sonuç.** mini_test_auc 0,931 ve mini_cv_auc 0,871'dir.
+
+## Durak 2: Bir modeli dürüstçe sınamak
+
+### Uygulama 2.1: Bir karar ağacı ve bir random forest
+
+[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-02/NB02_makine_ogrenmesi_temelleri.ipynb#scrollTo=stop-2-1-prompt) · [Ders sayfasında Konu 5](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-02/ders.html#topic-5)
+
+#### Prompt 2.1: KAH için bir ağaç, bir orman ve lojistik regresyon
 
 ```text
 Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
@@ -154,99 +191,11 @@ eşiğindeki duyarlılığı ve özgüllüğü ve bütün hastalarda beş katlı
 
 **Beklenen sonuç.** tree_test_auc 0,695 ve forest_test_auc 0,720'dir.
 
-## Durak 5: Mini proje: Cleveland verisiyle KAH modeli
+### Uygulama 2.2: Nadir bir sonuç: 12 ay içindeki olay
 
-[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-02/NB02_makine_ogrenmesi_temelleri.ipynb#scrollTo=stop-5-prompt) · [Ders sayfasında Konu 5](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-02/ders.html#topic-5)
+[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-02/NB02_makine_ogrenmesi_temelleri.ipynb#scrollTo=stop-2-2-prompt) · [Ders sayfasında Konu 6](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-02/ders.html#topic-6)
 
-### Prompt 5.1: Cleveland verisiyle KAH tahmin modeli, ROC eğrisi ve AUC analizi
-
-```text
-Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
-1. UCI Heart Disease koleksiyonunun Cleveland verisini
-https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/uci-heart-disease/processed.cleveland.data
-adresinden uci-heart-disease klasörüne indir; dosya zaten varsa yeniden indirme. Dosyada başlık
-satırı yoktur; 14 sütunu sırasıyla age, sex, cp, trestbps, chol, fbs, restecg, thalach, exang,
-oldpeak, slope, ca, thal ve num'dır ve eksik değerler "?" olarak yazılmıştır. Sonuç olan disease,
-num 0'dan büyükse 1, değilse 0'dır.
-2. Model tablosunu age, sex, trestbps, chol, thalach, exang ve oldpeak değişkenleriyle ve
-pd.get_dummies(drop_first=True) ile kukla değişkenlere dönüştürülen göğüs ağrısı cp ile oluştur.
-Hastaları train_test_split ile yüzde 75 eğitim ve yüzde 25 test olarak, disease sütununa göre
-tabakalı biçimde ve random_state=2026 ile ayır.
-3. StandardScaler ve LogisticRegression(max_iter=1000) adımlarından oluşan bir pipeline'ı eğitim
-kümesine uyarla. Test kümesinde AUC değerini hesapla ve mini_test_auc adıyla sakla; 0,5 eşiğindeki
-karışıklık matrisini duyarlılık, özgüllük, PPV ve NPV değerleriyle birlikte yazdır.
-4. ROC eğrisini 0,5 eşiğinin ve en büyük Youden indeksinin noktalarıyla birlikte çiz ve
-cleveland_roc.png adıyla kaydet.
-5. Değişkenlerin standart sapma başına odds oranlarını büyükten küçüğe sıralayarak yazdır ve çiz.
-6. Pipeline'ı bütün hastalarda StratifiedKFold (5 kat, shuffle=True, random_state=2026) ve ölçü
-olarak AUC ile çapraz doğrula; ortalamayı mini_cv_auc adıyla sakla. Pipeline'ın, max_depth=3 ile
-kurulan bir DecisionTreeClassifier modelinin ve 300 ağaçlı bir RandomForestClassifier modelinin test
-AUC ve çapraz doğrulanmış AUC değerlerini bir tabloda karşılaştır; iki modelde de random_state=2026
-kullanılsın.
-```
-
-**Beklenen sonuç.** mini_test_auc 0,931 ve mini_cv_auc 0,871'dir.
-
-## Durak 6: Kalp yetersizliğinin alt grupları ve haritaları
-
-[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-02/NB02_makine_ogrenmesi_temelleri.ipynb#scrollTo=stop-6-prompt) · [Ders sayfasında Konu 7](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-02/ders.html#topic-7)
-
-### Prompt 6.1: k-means, PCA, t-SNE ve UMAP ile kalp yetersizliğinin alt grupları
-
-```text
-Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
-1. Sanal bir kardiyoloji kliniğinin hasta kaydını
-https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/registry_2000.csv
-adresinden virtual-clinic klasörüne indir; dosya zaten varsa yeniden indirme. main_diagnosis değeri
-HFrEF ya da HFpEF olan hastaları hf adlı bir tabloda tut.
-2. age (yıl), bmi (kg/m²), egfr (mL/dk/1,73 m²), lvef (%), ntprobnp (pg/mL; doğal logaritmasını
-kullan), lavi (mL/m²), e_e_prime, lv_mass_index (g/m²) ve tapse_mm (mm) olmak üzere dokuz değişkeni
-StandardScaler ile standartlaştır.
-3. 2 ile 6 arasındaki k değerleri için n_init=10 ve random_state=2026 ile KMeans kur; WCSS ve
-ortalama siluet değerini içeren bir tablo yazdır ve ikisini k'ye karşı çiz.
-4. k=3 ile KMeans kur ve her hastanın kümesini hf tablosunun cluster sütununda sakla. Kümeleri
-ortalamalarına göre adlandır: Ortalama lvef değeri en düşük küme "düşük ejeksiyon fraksiyonu", diğer
-ikisinden daha yaşlı olanı "daha yaşlı, kardiyorenal", daha genç olanı ise "daha genç, metabolik"
-olsun; adları cluster_name sütununda sakla. Üç kümenin hasta sayılarını küçükten büyüğe sıralanmış
-olarak cluster_sizes adlı bir listede sakla.
-5. Her küme için hasta sayısını, HFpEF olan hasta sayısını, age, bmi, egfr, lvef ve lavi
-ortalamalarını, af görülen hastaların yüzde olarak oranını ve ntprobnp ortancasını yazdır.
-6. Hastaları cluster_name sütununa göre renklendirilmiş üç haritada yan yana çiz: İki bileşenli PCA,
-perplexity=30, init="pca" ve random_state=2026 ile TSNE ve n_neighbors=15, min_dist=0.1 ve
-random_state=2026 ile umap-learn kütüphanesinin UMAP yöntemi. Her haritanın siluet değerini
-başlığına yaz.
-```
-
-**Beklenen sonuç.** cluster_sizes [104, 127, 176] listesidir.
-
-## Durak 7: Kalp yetersizliğinin Kaplan-Meier eğrileri
-
-[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-02/NB02_makine_ogrenmesi_temelleri.ipynb#scrollTo=stop-7-prompt) · [Ders sayfasında Konu 8](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-02/ders.html#topic-8)
-
-### Prompt 7.1: HFrEF ve HFpEF'in Kaplan-Meier eğrileri
-
-```text
-Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
-1. Sanal bir kardiyoloji kliniğinin registry_2000.csv ve followup.csv dosyalarını
-https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/
-adresinden virtual-clinic klasörüne indir; var olan dosyaları yeniden indirme. İki dosyayı
-patient_id sütunu üzerinden birleştir. İzlem dosyasında followup_months (ay), event (ölüm ya da kalp
-yetersizliği nedeniyle yatış için 1, sansürlü hasta için 0) ve event_type sütunları bulunmaktadır.
-2. main_diagnosis değeri HFrEF ya da HFpEF olan hastaları al.
-3. lifelines kütüphanesinin KaplanMeierFitter sınıfıyla HFrEF ve HFpEF'in Kaplan-Meier eğrilerini
-güven bantlarıyla birlikte tek bir şekilde çiz ve 12., 24. ve 36. aylardaki kestirimleri yazdır. 24.
-aydaki kestirimleri km24_hfref ve km24_hfpef adlarıyla sakla.
-4. İki grubu lifelines'ın logrank_test fonksiyonuyla karşılaştır, istatistiği ve p değerini yazdır
-ve p değerini logrank_p adıyla sakla.
-```
-
-**Beklenen sonuç.** km24_hfref 0,733, km24_hfpef 0,788 ve logrank_p 0,19'dur.
-
-## Durak 8: Nadir bir sonuç: 12 ay içindeki olay
-
-[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-02/NB02_makine_ogrenmesi_temelleri.ipynb#scrollTo=stop-8-prompt) · [Ders sayfasında Konu 9](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-02/ders.html#topic-9)
-
-### Prompt 8.1: Nadir bir olay, sınıf ağırlıkları ve SMOTE
+#### Prompt 2.2: Nadir bir olay, sınıf ağırlıkları ve SMOTE
 
 ```text
 Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
@@ -274,6 +223,63 @@ adıyla sakla.
 ```
 
 **Beklenen sonuç.** smote_sensitivity 0,65 ve smote_mean_risk 0,267'dir.
+
+## Durak 3: Alt gruplar ve sağkalım
+
+### Uygulama 3.1: Kalp yetersizliğinin alt grupları ve haritaları
+
+[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-02/NB02_makine_ogrenmesi_temelleri.ipynb#scrollTo=stop-3-1-prompt) · [Ders sayfasında Konu 8](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-02/ders.html#topic-8)
+
+#### Prompt 3.1: k-means, PCA, t-SNE ve UMAP ile kalp yetersizliğinin alt grupları
+
+```text
+Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
+1. Sanal bir kardiyoloji kliniğinin hasta kaydını
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/registry_2000.csv
+adresinden virtual-clinic klasörüne indir; dosya zaten varsa yeniden indirme. main_diagnosis değeri
+HFrEF ya da HFpEF olan hastaları hf adlı bir tabloda tut.
+2. age (yıl), bmi (kg/m²), egfr (mL/dk/1,73 m²), lvef (%), ntprobnp (pg/mL; doğal logaritmasını
+kullan), lavi (mL/m²), e_e_prime, lv_mass_index (g/m²) ve tapse_mm (mm) olmak üzere dokuz değişkeni
+StandardScaler ile standartlaştır.
+3. 2 ile 6 arasındaki k değerleri için n_init=10 ve random_state=2026 ile KMeans kur; WCSS ve
+ortalama siluet değerini içeren bir tablo yazdır ve ikisini k'ye karşı çiz.
+4. k=3 ile KMeans kur ve her hastanın kümesini hf tablosunun cluster sütununda sakla. Kümeleri
+ortalamalarına göre adlandır: Ortalama lvef değeri en düşük küme "düşük ejeksiyon fraksiyonu", diğer
+ikisinden daha yaşlı olanı "daha yaşlı, kardiyorenal", daha genç olanı ise "daha genç, metabolik"
+olsun; adları cluster_name sütununda sakla. Üç kümenin hasta sayılarını küçükten büyüğe sıralanmış
+olarak cluster_sizes adlı bir listede sakla.
+5. Her küme için hasta sayısını, HFpEF olan hasta sayısını, age, bmi, egfr, lvef ve lavi
+ortalamalarını, af görülen hastaların yüzde olarak oranını ve ntprobnp ortancasını yazdır.
+6. Hastaları cluster_name sütununa göre renklendirilmiş üç haritada yan yana çiz: İki bileşenli PCA,
+perplexity=30, init="pca" ve random_state=2026 ile TSNE ve n_neighbors=15, min_dist=0.1 ve
+random_state=2026 ile umap-learn kütüphanesinin UMAP yöntemi. Her haritanın siluet değerini
+başlığına yaz.
+```
+
+**Beklenen sonuç.** cluster_sizes [104, 127, 176] listesidir.
+
+### Uygulama 3.2: Kalp yetersizliğinin Kaplan-Meier eğrileri
+
+[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-02/NB02_makine_ogrenmesi_temelleri.ipynb#scrollTo=stop-3-2-prompt) · [Ders sayfasında Konu 9](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-02/ders.html#topic-9)
+
+#### Prompt 3.2: HFrEF ve HFpEF'in Kaplan-Meier eğrileri
+
+```text
+Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
+1. Sanal bir kardiyoloji kliniğinin registry_2000.csv ve followup.csv dosyalarını
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/
+adresinden virtual-clinic klasörüne indir; var olan dosyaları yeniden indirme. İki dosyayı
+patient_id sütunu üzerinden birleştir. İzlem dosyasında followup_months (ay), event (ölüm ya da kalp
+yetersizliği nedeniyle yatış için 1, sansürlü hasta için 0) ve event_type sütunları bulunmaktadır.
+2. main_diagnosis değeri HFrEF ya da HFpEF olan hastaları al.
+3. lifelines kütüphanesinin KaplanMeierFitter sınıfıyla HFrEF ve HFpEF'in Kaplan-Meier eğrilerini
+güven bantlarıyla birlikte tek bir şekilde çiz ve 12., 24. ve 36. aylardaki kestirimleri yazdır. 24.
+aydaki kestirimleri km24_hfref ve km24_hfpef adlarıyla sakla.
+4. İki grubu lifelines'ın logrank_test fonksiyonuyla karşılaştır, istatistiği ve p değerini yazdır
+ve p değerini logrank_p adıyla sakla.
+```
+
+**Beklenen sonuç.** km24_hfref 0,733, km24_hfpef 0,788 ve logrank_p 0,19'dur.
 
 ## Haftanın projesi: Risk polikliniği
 

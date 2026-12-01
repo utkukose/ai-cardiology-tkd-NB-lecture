@@ -46,7 +46,7 @@ Bir YZ aracı, hata vermeden çalışan ama yanlış bir sayı üreten kod yazab
 | Hafta | Prompt dosyası | Python Notebook'taki promptlar |
 |---|---|---|
 | 1 | [PROMPTLAR.md](tr/hafta-01/PROMPTLAR.md) | 3 durağın 6 uygulamasının her birinde bir prompt ve haftanın projesinin promptu |
-| 2 | [PROMPTLAR.md](tr/hafta-02/PROMPTLAR.md) | 8 durağın her birinde bir prompt ve haftanın projesinin promptu |
+| 2 | [PROMPTLAR.md](tr/hafta-02/PROMPTLAR.md) | 3 durağın 8 uygulamasının her birinde bir prompt ve haftanın projesinin promptu |
 | 3 | [PROMPTLAR.md](tr/hafta-03/PROMPTLAR.md) | 5 durağın her birinde bir prompt ve haftanın projesinin promptu |
 | 4 | [PROMPTLAR.md](tr/hafta-04/PROMPTLAR.md) | 7 durağın her birinde bir prompt ve haftanın projesinin promptu |
 | 5 | [PROMPTLAR.md](tr/hafta-05/PROMPTLAR.md) | 8 durağın her birinde bir prompt ve haftanın projesinin promptu |

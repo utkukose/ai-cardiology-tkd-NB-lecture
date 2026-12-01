@@ -5,21 +5,24 @@ Turkish Society of Cardiology · First version: November 2026
 
 [Week 2](README.md) · [Türkçe](../../tr/hafta-02/PROMPTLAR.md)
 
-This file holds every prompt of the Python notebook of Week 2: the prompts of the parts *Prompt and application* of the stops, the prompt of the weekly project and the fix prompt. Each prompt asks an AI tool for a whole application, from the download of the data to the result. On GitHub, every prompt has a copy button in its upper right corner.
+This file holds every prompt of the Python notebook of Week 2: the prompts of the parts *Prompt and application* of the applications, the prompt of the weekly project and the fix prompt. Each prompt asks an AI tool for a whole application, from the download of the data to the result. On GitHub, every prompt has a copy button in its upper right corner.
 
 The prompts contain no patient data, and no patient data may be added to them. Real patient data are processed only on the computer of the institution; they never go into a prompt, into Google Colab or into an AI tool.
 
 1. [Working with a prompt](#working-with-a-prompt)
-2. [Stop 1: The Cleveland data ready for a model](#stop-1-the-cleveland-data-ready-for-a-model)
-3. [Stop 2: The CAD model of the registry](#stop-2-the-cad-model-of-the-registry)
-4. [Stop 3: Measuring the CAD model](#stop-3-measuring-the-cad-model)
-5. [Stop 4: A decision tree and a random forest](#stop-4-a-decision-tree-and-a-random-forest)
-6. [Stop 5: Mini project: The CAD model of the Cleveland data](#stop-5-mini-project-the-cad-model-of-the-cleveland-data)
-7. [Stop 6: Subgroups of heart failure and their maps](#stop-6-subgroups-of-heart-failure-and-their-maps)
-8. [Stop 7: Kaplan-Meier curves of heart failure](#stop-7-kaplan-meier-curves-of-heart-failure)
-9. [Stop 8: A rare outcome: The event within 12 months](#stop-8-a-rare-outcome-the-event-within-12-months)
-10. [Weekly project: The risk outpatient clinic](#weekly-project-the-risk-outpatient-clinic)
-11. [Fix prompt](#fix-prompt)
+2. [Stop 1: Mini project: A CAD prediction model, ROC curve and AUC](#stop-1-mini-project-a-cad-prediction-model-roc-curve-and-auc)
+   - [Application 1.1: The Cleveland data ready for a model](#application-11-the-cleveland-data-ready-for-a-model)
+   - [Application 1.2: The CAD model of the registry](#application-12-the-cad-model-of-the-registry)
+   - [Application 1.3: Measuring the CAD model](#application-13-measuring-the-cad-model)
+   - [Application 1.4: Mini project: The CAD model of the Cleveland data](#application-14-mini-project-the-cad-model-of-the-cleveland-data)
+3. [Stop 2: Testing a model honestly](#stop-2-testing-a-model-honestly)
+   - [Application 2.1: A decision tree and a random forest](#application-21-a-decision-tree-and-a-random-forest)
+   - [Application 2.2: A rare outcome: The event within 12 months](#application-22-a-rare-outcome-the-event-within-12-months)
+4. [Stop 3: Subgroups and survival](#stop-3-subgroups-and-survival)
+   - [Application 3.1: Subgroups of heart failure and their maps](#application-31-subgroups-of-heart-failure-and-their-maps)
+   - [Application 3.2: Kaplan-Meier curves of heart failure](#application-32-kaplan-meier-curves-of-heart-failure)
+5. [Weekly project: The risk outpatient clinic](#weekly-project-the-risk-outpatient-clinic)
+6. [Fix prompt](#fix-prompt)
 
 ## Working with a prompt
 
@@ -31,11 +34,13 @@ The prompts contain no patient data, and no patient data may be added to them. R
 | 4. Fix | If the code stops with an error or the check cell prints *not yet*, send the fix prompt. If the result is still not right, open and run the *Ready code* cell. |
 | 5. Explain and record | Ask the AI tool to explain the code in plain words, and write the tool, the prompt and what was checked in your AI usage log. |
 
-## Stop 1: The Cleveland data ready for a model
+## Stop 1: Mini project: A CAD prediction model, ROC curve and AUC
 
-[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-02/NB02_machine_learning_fundamentals.ipynb#scrollTo=stop-1-prompt) · [Topic 1 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-02/lecture.html#topic-1)
+### Application 1.1: The Cleveland data ready for a model
 
-### Prompt 1.1: The Cleveland data, a regression line and a pipeline
+[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-02/NB02_machine_learning_fundamentals.ipynb#scrollTo=stop-1-1-prompt) · [Topic 1 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-02/lecture.html#topic-1)
+
+#### Prompt 1.1: The Cleveland data, a regression line and a pipeline
 
 ```text
 Write an application in Python that runs in a single code cell.
@@ -62,11 +67,11 @@ and the two rules.
 
 **Expected result.** line_slope is -0.964 bpm per year, line_r2 is 0.164 and pipeline_r2 is 0.314.
 
-## Stop 2: The CAD model of the registry
+### Application 1.2: The CAD model of the registry
 
-[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-02/NB02_machine_learning_fundamentals.ipynb#scrollTo=stop-2-prompt) · [Topic 2 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-02/lecture.html#topic-2)
+[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-02/NB02_machine_learning_fundamentals.ipynb#scrollTo=stop-1-2-prompt) · [Topic 2 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-02/lecture.html#topic-2)
 
-### Prompt 2.1: The model of CAD of the registry
+#### Prompt 1.2: The model of CAD of the registry
 
 ```text
 Write an application in Python that runs in a single code cell.
@@ -94,11 +99,11 @@ patient.
 
 **Expected result.** p_case, the probability of VC-0246 from the model, is 0.779, and the intercept of model is -1.153.
 
-## Stop 3: Measuring the CAD model
+### Application 1.3: Measuring the CAD model
 
-[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-02/NB02_machine_learning_fundamentals.ipynb#scrollTo=stop-3-prompt) · [Topic 3 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-02/lecture.html#topic-3)
+[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-02/NB02_machine_learning_fundamentals.ipynb#scrollTo=stop-1-3-prompt) · [Topic 3 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-02/lecture.html#topic-3)
 
-### Prompt 3.1: The confusion matrix, the ROC curve and cross-validation
+#### Prompt 1.3: The confusion matrix, the ROC curve and cross-validation
 
 ```text
 Write an application in Python that runs in a single code cell.
@@ -123,11 +128,44 @@ deviation, and keep the mean under the name cad_cv_auc.
 
 **Expected result.** cad_test_auc is 0.733 and cad_cv_auc is 0.753.
 
-## Stop 4: A decision tree and a random forest
+### Application 1.4: Mini project: The CAD model of the Cleveland data
 
-[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-02/NB02_machine_learning_fundamentals.ipynb#scrollTo=stop-4-prompt) · [Topic 4 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-02/lecture.html#topic-4)
+[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-02/NB02_machine_learning_fundamentals.ipynb#scrollTo=stop-1-4-prompt) · [Topic 4 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-02/lecture.html#topic-4)
 
-### Prompt 4.1: A tree, a forest and logistic regression for CAD
+#### Prompt 1.4: A CAD prediction model with the Cleveland data, ROC curve and AUC analysis
+
+```text
+Write an application in Python that runs in a single code cell.
+1. Download the Cleveland data of the UCI Heart Disease collection from
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/uci-heart-disease/processed.cleveland.data
+into the folder uci-heart-disease, unless the file already exists. The file has no header row; its
+14 columns are age, sex, cp, trestbps, chol, fbs, restecg, thalach, exang, oldpeak, slope, ca, thal
+and num, and missing values are written as "?". The outcome disease is 1 when num is above 0,
+otherwise 0.
+2. Make the table of the model with the variables age, sex, trestbps, chol, thalach, exang and
+oldpeak and the chest pain cp as dummy variables with pd.get_dummies(drop_first=True). Split the
+patients with train_test_split into 75 percent for training and 25 percent for testing, stratified
+by disease, with random_state=2026.
+3. Fit a pipeline of StandardScaler and LogisticRegression(max_iter=1000) to the training set. On
+the test set, compute the AUC and keep it under the name mini_test_auc; print the confusion matrix
+at the threshold 0.5 with the sensitivity, specificity, PPV and NPV.
+4. Draw the ROC curve with the points of the threshold 0.5 and of the largest Youden index, and save
+it as cleveland_roc.png.
+5. Print and draw the odds ratios per standard deviation of the variables, sorted from the largest
+to the smallest.
+6. Cross-validate the pipeline on all patients with StratifiedKFold (5 folds, shuffle=True,
+random_state=2026) and the AUC as the measure; keep the mean under the name mini_cv_auc.
+```
+
+**Expected result.** mini_test_auc is 0.931 and mini_cv_auc is 0.871.
+
+## Stop 2: Testing a model honestly
+
+### Application 2.1: A decision tree and a random forest
+
+[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-02/NB02_machine_learning_fundamentals.ipynb#scrollTo=stop-2-1-prompt) · [Topic 5 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-02/lecture.html#topic-5)
+
+#### Prompt 2.1: A tree, a forest and logistic regression for CAD
 
 ```text
 Write an application in Python that runs in a single code cell.
@@ -155,44 +193,44 @@ random_state=2026).
 
 **Expected result.** tree_test_auc is 0.695 and forest_test_auc is 0.720.
 
-## Stop 5: Mini project: The CAD model of the Cleveland data
+### Application 2.2: A rare outcome: The event within 12 months
 
-[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-02/NB02_machine_learning_fundamentals.ipynb#scrollTo=stop-5-prompt) · [Topic 5 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-02/lecture.html#topic-5)
+[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-02/NB02_machine_learning_fundamentals.ipynb#scrollTo=stop-2-2-prompt) · [Topic 6 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-02/lecture.html#topic-6)
 
-### Prompt 5.1: A CAD prediction model with the Cleveland data, ROC curve and AUC analysis
+#### Prompt 2.2: A rare event, class weights and SMOTE
 
 ```text
 Write an application in Python that runs in a single code cell.
-1. Download the Cleveland data of the UCI Heart Disease collection from
-https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/uci-heart-disease/processed.cleveland.data
-into the folder uci-heart-disease, unless the file already exists. The file has no header row; its
-14 columns are age, sex, cp, trestbps, chol, fbs, restecg, thalach, exang, oldpeak, slope, ca, thal
-and num, and missing values are written as "?". The outcome disease is 1 when num is above 0,
-otherwise 0.
-2. Make the table of the model with the variables age, sex, trestbps, chol, thalach, exang and
-oldpeak and the chest pain cp as dummy variables with pd.get_dummies(drop_first=True). Split the
-patients with train_test_split into 75 percent for training and 25 percent for testing, stratified
-by disease, with random_state=2026.
-3. Fit a pipeline of StandardScaler and LogisticRegression(max_iter=1000) to the training set. On
-the test set, compute the AUC and keep it under the name mini_test_auc; print the confusion matrix
-at the threshold 0.5 with the sensitivity, specificity, PPV and NPV.
-4. Draw the ROC curve with the points of the threshold 0.5 and of the largest Youden index, and save
-it as cleveland_roc.png.
-5. Print and draw the odds ratios per standard deviation of the variables, sorted from the largest
-to the smallest.
-6. Cross-validate the pipeline on all patients with StratifiedKFold (5 folds, shuffle=True,
-random_state=2026) and the AUC as the measure; keep the mean under the name mini_cv_auc. Compare in
-a table the test AUC and the cross-validated AUC of the pipeline, of a DecisionTreeClassifier with
-max_depth=3 and of a RandomForestClassifier with 300 trees, both with random_state=2026.
+1. Download the files registry_2000.csv and followup.csv of a virtual cardiology clinic from
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/
+into the folder virtual-clinic, skipping files that already exist, and join them by the column
+patient_id. The follow-up has the columns followup_months (months) and event (1 for death or
+hospitalisation for heart failure, 0 for a censored patient).
+2. Define the outcome event_12m: 1 when event is 1 and followup_months is at most 12, otherwise 0.
+Print how many patients have this outcome.
+3. Use the six variables age, egfr, lvef, ntprobnp (its natural logarithm), af and diabetes. Split
+the patients with train_test_split into 70 percent for training and 30 percent for testing,
+stratified by event_12m, with random_state=2026.
+4. Compare three models fitted to the training set: a pipeline of StandardScaler and
+LogisticRegression(max_iter=1000); the same with class_weight="balanced"; and a pipeline of
+imbalanced-learn with StandardScaler, SMOTE(k_neighbors=5, random_state=2026) and
+LogisticRegression(max_iter=1000). On the test set, give for each the AUC, the average precision,
+the accuracy, the sensitivity and the PPV at the threshold 0.5 and the mean predicted risk, and
+print the observed rate of the outcome.
+5. Keep the sensitivity of the model with SMOTE under the name smote_sensitivity and its mean
+predicted risk under the name smote_mean_risk.
+6. Draw the precision-recall curves of the three models with the prevalence as a dashed line.
 ```
 
-**Expected result.** mini_test_auc is 0.931 and mini_cv_auc is 0.871.
+**Expected result.** smote_sensitivity is 0.65 and smote_mean_risk is 0.267.
 
-## Stop 6: Subgroups of heart failure and their maps
+## Stop 3: Subgroups and survival
 
-[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-02/NB02_machine_learning_fundamentals.ipynb#scrollTo=stop-6-prompt) · [Topic 7 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-02/lecture.html#topic-7)
+### Application 3.1: Subgroups of heart failure and their maps
 
-### Prompt 6.1: Subgroups of heart failure with k-means, PCA, t-SNE and UMAP
+[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-02/NB02_machine_learning_fundamentals.ipynb#scrollTo=stop-3-1-prompt) · [Topic 8 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-02/lecture.html#topic-8)
+
+#### Prompt 3.1: Subgroups of heart failure with k-means, PCA, t-SNE and UMAP
 
 ```text
 Write an application in Python that runs in a single code cell.
@@ -219,11 +257,11 @@ n_neighbors=15, min_dist=0.1 and random_state=2026. Give each map its silhouette
 
 **Expected result.** cluster_sizes is [104, 127, 176].
 
-## Stop 7: Kaplan-Meier curves of heart failure
+### Application 3.2: Kaplan-Meier curves of heart failure
 
-[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-02/NB02_machine_learning_fundamentals.ipynb#scrollTo=stop-7-prompt) · [Topic 8 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-02/lecture.html#topic-8)
+[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-02/NB02_machine_learning_fundamentals.ipynb#scrollTo=stop-3-2-prompt) · [Topic 9 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-02/lecture.html#topic-9)
 
-### Prompt 7.1: Kaplan-Meier curves of HFrEF and HFpEF
+#### Prompt 3.2: Kaplan-Meier curves of HFrEF and HFpEF
 
 ```text
 Write an application in Python that runs in a single code cell.
@@ -241,37 +279,6 @@ keep the p value under the name logrank_p.
 ```
 
 **Expected result.** km24_hfref is 0.733, km24_hfpef is 0.788 and logrank_p is 0.19.
-
-## Stop 8: A rare outcome: The event within 12 months
-
-[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-02/NB02_machine_learning_fundamentals.ipynb#scrollTo=stop-8-prompt) · [Topic 9 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-02/lecture.html#topic-9)
-
-### Prompt 8.1: A rare event, class weights and SMOTE
-
-```text
-Write an application in Python that runs in a single code cell.
-1. Download the files registry_2000.csv and followup.csv of a virtual cardiology clinic from
-https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/
-into the folder virtual-clinic, skipping files that already exist, and join them by the column
-patient_id. The follow-up has the columns followup_months (months) and event (1 for death or
-hospitalisation for heart failure, 0 for a censored patient).
-2. Define the outcome event_12m: 1 when event is 1 and followup_months is at most 12, otherwise 0.
-Print how many patients have this outcome.
-3. Use the six variables age, egfr, lvef, ntprobnp (its natural logarithm), af and diabetes. Split
-the patients with train_test_split into 70 percent for training and 30 percent for testing,
-stratified by event_12m, with random_state=2026.
-4. Compare three models fitted to the training set: a pipeline of StandardScaler and
-LogisticRegression(max_iter=1000); the same with class_weight="balanced"; and a pipeline of
-imbalanced-learn with StandardScaler, SMOTE(k_neighbors=5, random_state=2026) and
-LogisticRegression(max_iter=1000). On the test set, give for each the AUC, the average precision,
-the accuracy, the sensitivity and the PPV at the threshold 0.5 and the mean predicted risk, and
-print the observed rate of the outcome.
-5. Keep the sensitivity of the model with SMOTE under the name smote_sensitivity and its mean
-predicted risk under the name smote_mean_risk.
-6. Draw the precision-recall curves of the three models with the prevalence as a dashed line.
-```
-
-**Expected result.** smote_sensitivity is 0.65 and smote_mean_risk is 0.267.
 
 ## Weekly project: The risk outpatient clinic
 

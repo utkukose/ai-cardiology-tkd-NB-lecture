@@ -11,7 +11,7 @@ Eğitimdeki her veri seti ya sentetiktir ya da açık veridir. 1. ve 2. haftalar
 
 | Veri seti | Depodaki dosyalar | Kaynak ve lisans | Kullanıldığı yer |
 |---|---|---|---|
-| UCI Heart Disease, Cleveland verisi [1, 2] | `data/uci-heart-disease/processed.cleveland.data`: 303 hasta, 14 değişken. Kaggle'da paylaşılan Heart Disease veri seti bu veriden alınmıştır | UCI Machine Learning Repository, [doi:10.24432/C52P4X](https://doi.org/10.24432/C52P4X); Creative Commons Atıf 4.0 Uluslararası (CC BY 4.0) | 1. hafta, 1.3 uygulaması; 2. hafta, 1. ve 5. duraklar; 9. hafta, 1-3. duraklar |
+| UCI Heart Disease, Cleveland verisi [1, 2] | `data/uci-heart-disease/processed.cleveland.data`: 303 hasta, 14 değişken. Kaggle'da paylaşılan Heart Disease veri seti bu veriden alınmıştır | UCI Machine Learning Repository, [doi:10.24432/C52P4X](https://doi.org/10.24432/C52P4X); Creative Commons Atıf 4.0 Uluslararası (CC BY 4.0) | 1. hafta, 1.3 uygulaması; 2. hafta, 1.1, 1.4 ve 2.1 uygulamaları; 9. hafta, 1-3. duraklar |
 | MIT-BIH Aritmi Veri Tabanı, 100 numaralı kayıt [3, 4, 5] | `data/physionet/mitdb/100.hea`, `100.dat`, `100.atr`: atım etiketleriyle birlikte 360 Hz'de iki derivasyonun (MLII ve V5) 30 dakikası | PhysioNet, [doi:10.13026/C2F305](https://doi.org/10.13026/C2F305); Open Data Commons Attribution License v1.0 (ODC-By 1.0) | 1. hafta, 3.1 uygulaması |
 | PTB Tanısal EKG Veri Tabanı, 001 numaralı hasta, s0010_re kaydı [5, 6, 7] | `data/physionet/ptbdb/patient001/s0010_re.hea`, `.dat`, `.xyz`: 1.000 Hz'de 12 standart derivasyonun ve 3 Frank derivasyonunun 38,4 saniyesi | PhysioNet, [doi:10.13026/C28C71](https://doi.org/10.13026/C28C71); ODC-By 1.0 | 1. hafta, 3.2 uygulaması |
 | Sanal kliniğin hasta kaydı | `data/virtual-clinic/registry.csv`: 500 sentetik hasta ve yaştan, cinsiyetten ve risk faktörlerinden laboratuvar değerlerine, ejeksiyon fraksiyonuna, ana tanıya ve EKG'nin referans değerlerine kadar 33 sütun; veri sözlüğü `data/virtual-clinic/README.md` dosyasındadır | Sentetik, eğitim için oluşturulmuştur; CC BY 4.0 | 1. hafta, 1.2, 2.1 ve 3.2 uygulamaları ve haftanın projesi |
@@ -25,8 +25,8 @@ PTB veri tabanındaki kayıt, başlık dosyasında belirtildiği gibi, akut infe
 
 | Veri seti | Depodaki dosyalar | Kaynak ve lisans | Kullanıldığı yer |
 |---|---|---|---|
-| Risk polikliniğinin hasta kaydı | `data/virtual-clinic/registry_2000.csv`: 2.000 sentetik hasta ve 39 sütun; 1. haftadaki kaydın 33 sütununa altı ekokardiyografik sütun eklenmiştir. İlk 500 hasta 1. haftanın hastalarıdır | Sentetik, eğitim için oluşturulmuştur; CC BY 4.0 | 2. hafta, 2., 3., 4., 6., 7. ve 8. duraklar ve haftanın projesi |
-| Kaydın izlem verisi | `data/virtual-clinic/followup.csv`: 2.000 hastanın her biri için ilk olaya, yani ölüme ya da kalp yetersizliği nedeniyle yatışa ya da son temasa kadar geçen en çok 60 aylık süre ve olay | Sentetik, eğitim için oluşturulmuştur; CC BY 4.0 | 2. hafta, 7. ve 8. duraklar ve haftanın projesi |
+| Risk polikliniğinin hasta kaydı | `data/virtual-clinic/registry_2000.csv`: 2.000 sentetik hasta ve 39 sütun; 1. haftadaki kaydın 33 sütununa altı ekokardiyografik sütun eklenmiştir. İlk 500 hasta 1. haftanın hastalarıdır | Sentetik, eğitim için oluşturulmuştur; CC BY 4.0 | 2. hafta, 1.2, 1.3, 2.1, 2.2, 3.1 ve 3.2 uygulamaları ve haftanın projesi |
+| Kaydın izlem verisi | `data/virtual-clinic/followup.csv`: 2.000 hastanın her biri için ilk olaya, yani ölüme ya da kalp yetersizliği nedeniyle yatışa ya da son temasa kadar geçen en çok 60 aylık süre ve olay | Sentetik, eğitim için oluşturulmuştur; CC BY 4.0 | 2. hafta, 2.2 ve 3.2 uygulamaları ve haftanın projesi |
 | Kalp yetersizliğinin fenogrupları | `data/virtual-clinic/phenogroups.csv`: Kalp yetersizliği olan 407 hastanın her birinin, eğitimin kayıttan ayrı tuttuğu fenogrubu (HFrEF, HFpEF-metabolic ya da HFpEF-cardiorenal) | Sentetik, eğitim için oluşturulmuştur; CC BY 4.0 | 2. hafta, haftanın projesi |
 
 ## Sanal klinik
