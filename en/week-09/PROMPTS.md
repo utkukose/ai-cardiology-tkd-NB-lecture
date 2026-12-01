@@ -5,21 +5,24 @@ Turkish Society of Cardiology · First version: November 2026
 
 [Week 9](README.md) · [Türkçe](../../tr/hafta-09/PROMPTLAR.md)
 
-This file holds every prompt of the Python notebook of Week 9: the prompts of the parts *Prompt and application* of the stops, the prompt of the weekly project and the fix prompt. Each prompt asks an AI tool for a whole application, from the download of the data to the result. On GitHub, every prompt has a copy button in its upper right corner.
+This file holds every prompt of the Python notebook of Week 9: the prompts of the parts *Prompt and application* of the applications, the prompt of the weekly project and the fix prompt. Each prompt asks an AI tool for a whole application, from the download of the data to the result. On GitHub, every prompt has a copy button in its upper right corner.
 
 The prompts contain no patient data, and no patient data may be added to them. Real patient data are processed only on the computer of the institution; they never go into a prompt, into Google Colab or into an AI tool.
 
 1. [Working with a prompt](#working-with-a-prompt)
-2. [Stop 1: Two models for coronary artery disease: One that can be read and a black box](#stop-1-two-models-for-coronary-artery-disease-one-that-can-be-read-and-a-black-box)
-3. [Stop 2: The Shapley values of one patient, and from one patient to all patients](#stop-2-the-shapley-values-of-one-patient-and-from-one-patient-to-all-patients)
-4. [Stop 3: LIME for patient 172 and the stability of LIME](#stop-3-lime-for-patient-172-and-the-stability-of-lime)
-5. [Stop 4: Where does the echocardiography network look? Grad-CAM](#stop-4-where-does-the-echocardiography-network-look-grad-cam)
-6. [Stop 5: Mini project: SHAP in a CAD prediction model: Which clinical factor (LDL, age, EF?) influences the model most?](#stop-5-mini-project-shap-in-a-cad-prediction-model-which-clinical-factor-ldl-age-ef-influences-the-model-most)
-7. [Stop 6: The distribution shift between two hospitals and observed minus expected events](#stop-6-the-distribution-shift-between-two-hospitals-and-observed-minus-expected-events)
-8. [Stop 7: Calibration and the confidence score: When should a model decide alone?](#stop-7-calibration-and-the-confidence-score-when-should-a-model-decide-alone)
-9. [Stop 8: Performance in subgroups: Sex and age](#stop-8-performance-in-subgroups-sex-and-age)
-10. [Weekly project: Visualising with Grad-CAM where an echocardiography model looks, compared with the reading of an expert](#weekly-project-visualising-with-grad-cam-where-an-echocardiography-model-looks-compared-with-the-reading-of-an-expert)
-11. [Fix prompt](#fix-prompt)
+2. [Stop 1: Explaining the black box: SHAP and LIME](#stop-1-explaining-the-black-box-shap-and-lime)
+   - [Application 1.1: Two models for coronary artery disease: One that can be read and a black box](#application-11-two-models-for-coronary-artery-disease-one-that-can-be-read-and-a-black-box)
+   - [Application 1.2: The Shapley values of one patient, and from one patient to all patients](#application-12-the-shapley-values-of-one-patient-and-from-one-patient-to-all-patients)
+   - [Application 1.3: LIME for patient 172 and the stability of LIME](#application-13-lime-for-patient-172-and-the-stability-of-lime)
+3. [Stop 2: Explanations for images and tables: Grad-CAM and SHAP](#stop-2-explanations-for-images-and-tables-grad-cam-and-shap)
+   - [Application 2.1: Where does the echocardiography network look? Grad-CAM](#application-21-where-does-the-echocardiography-network-look-grad-cam)
+   - [Application 2.2: Mini project: SHAP in a CAD prediction model: Which clinical factor (LDL, age, EF?) influences the model most?](#application-22-mini-project-shap-in-a-cad-prediction-model-which-clinical-factor-ldl-age-ef-influences-the-model-most)
+4. [Stop 3: Reliability: Drift, calibration and subgroups](#stop-3-reliability-drift-calibration-and-subgroups)
+   - [Application 3.1: The distribution shift between two hospitals and observed minus expected events](#application-31-the-distribution-shift-between-two-hospitals-and-observed-minus-expected-events)
+   - [Application 3.2: Calibration and the confidence score: When should a model decide alone?](#application-32-calibration-and-the-confidence-score-when-should-a-model-decide-alone)
+   - [Application 3.3: Performance in subgroups: Sex and age](#application-33-performance-in-subgroups-sex-and-age)
+5. [Weekly project: Visualising with Grad-CAM where an echocardiography model looks, compared with the reading of an expert](#weekly-project-visualising-with-grad-cam-where-an-echocardiography-model-looks-compared-with-the-reading-of-an-expert)
+6. [Fix prompt](#fix-prompt)
 
 ## Working with a prompt
 
@@ -31,11 +34,13 @@ The prompts contain no patient data, and no patient data may be added to them. R
 | 4. Fix | If the code stops with an error or the check cell prints *not yet*, send the fix prompt. If the result is still not right, open and run the *Ready code* cell. |
 | 5. Explain and record | Ask the AI tool to explain the code in plain words, and write the tool, the prompt and what was checked in your AI usage log. |
 
-## Stop 1: Two models for coronary artery disease: One that can be read and a black box
+## Stop 1: Explaining the black box: SHAP and LIME
 
-[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-09/NB09_reliability_and_explainable_ai.ipynb#scrollTo=stop-1-prompt) · [Topic 1 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-09/lecture.html#topic-1)
+### Application 1.1: Two models for coronary artery disease: One that can be read and a black box
 
-### Prompt 1.1: A model that can be read and a black box
+[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-09/NB09_reliability_and_explainable_ai.ipynb#scrollTo=stop-1-1-prompt) · [Topic 1 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-09/lecture.html#topic-1)
+
+#### Prompt 1.1: A model that can be read and a black box
 
 ```text
 Write an application that runs in a single code cell of Python.
@@ -64,15 +69,15 @@ columns of cp into one variable.
 
 **Expected result.** The test AUCs of the logistic regression and of the forest lie between 0.85 and 0.97 (auc_logistic and auc_forest; 0.931 and 0.904 in the code of the course).
 
-## Stop 2: The Shapley values of one patient, and from one patient to all patients
+### Application 1.2: The Shapley values of one patient, and from one patient to all patients
 
-[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-09/NB09_reliability_and_explainable_ai.ipynb#scrollTo=stop-2-prompt) · [Topic 2 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-09/lecture.html#topic-2)
+[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-09/NB09_reliability_and_explainable_ai.ipynb#scrollTo=stop-1-2-prompt) · [Topic 2 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-09/lecture.html#topic-2)
 
-### Prompt 2.1: The Shapley values of patient 172
+#### Prompt 1.2: The Shapley values of patient 172
 
 ```text
 Write an application that runs in a single code cell of Python.
-1. In memory there are the tables X_train and X_test made from the Cleveland data of Stop 1
+1. In memory there are the tables X_train and X_test made from the Cleveland data of Application 1.1
 (columns: age, sex,
 trestbps, chol, thalach, exang, oldpeak, cp_2.0, cp_3.0, cp_4.0) and forest, a trained
 RandomForestClassifier.
@@ -96,19 +101,19 @@ patient minus the mean of the predictions for X_train.
 
 **Expected result.** The eight Shapley values of the forest for patient 172 add up to her prediction minus the mean prediction for the training patients, and the largest lies between 0.12 and 0.19 (phi_forest; 0.155 for the chest pain type in the code of the course).
 
-## Stop 3: LIME for patient 172 and the stability of LIME
+### Application 1.3: LIME for patient 172 and the stability of LIME
 
-[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-09/NB09_reliability_and_explainable_ai.ipynb#scrollTo=stop-3-prompt) · [Topic 3 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-09/lecture.html#topic-3)
+[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-09/NB09_reliability_and_explainable_ai.ipynb#scrollTo=stop-1-3-prompt) · [Topic 3 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-09/lecture.html#topic-3)
 
-### Prompt 3.1: LIME for patient 172
+#### Prompt 1.3: LIME for patient 172
 
 ```text
 Write an application that runs in a single code cell of Python.
-1. In memory there are the tables X_train and X_test made from the Cleveland data of Stop 1
+1. In memory there are the tables X_train and X_test made from the Cleveland data of Application 1.1
 (columns: age, sex,
 trestbps, chol, thalach, exang, oldpeak, cp_2.0, cp_3.0, cp_4.0), forest, a trained
 RandomForestClassifier, and
-phi_forest, the eight Shapley values of patient 172 from Stop 2. The patient is the row
+phi_forest, the eight Shapley values of patient 172 from Application 1.2. The patient is the row
 X_test.loc[172]. The eight
 variables are age, sex, trestbps, chol, thalach, exang, oldpeak and the chest pain type; the three
 cp columns
@@ -131,11 +136,13 @@ which variable has the coefficient with the largest absolute value.
 
 **Expected result.** The correlation between the eight coefficients of LIME and the Shapley values of the forest is above 0.9 (lime_coef and lime_corr; 0.995 in the code of the course).
 
-## Stop 4: Where does the echocardiography network look? Grad-CAM
+## Stop 2: Explanations for images and tables: Grad-CAM and SHAP
 
-[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-09/NB09_reliability_and_explainable_ai.ipynb#scrollTo=stop-4-prompt) · [Topic 4 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-09/lecture.html#topic-4)
+### Application 2.1: Where does the echocardiography network look? Grad-CAM
 
-### Prompt 4.1: An EF network and Grad-CAM maps
+[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-09/NB09_reliability_and_explainable_ai.ipynb#scrollTo=stop-2-1-prompt) · [Topic 4 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-09/lecture.html#topic-4)
+
+#### Prompt 2.1: An EF network and Grad-CAM maps
 
 ```text
 Write an application that runs in a single code cell of Python.
@@ -171,11 +178,11 @@ print them.
 
 **Expected result.** The test AUC of the network lies between 0.70 and 0.95, and the share of the maps inside the outline is larger than the area of the outline (auc_echo, inside_mean and area_mean; 0.800, 0.319 and 0.213 in the code of the course).
 
-## Stop 5: Mini project: SHAP in a CAD prediction model: Which clinical factor (LDL, age, EF?) influences the model most?
+### Application 2.2: Mini project: SHAP in a CAD prediction model: Which clinical factor (LDL, age, EF?) influences the model most?
 
-[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-09/NB09_reliability_and_explainable_ai.ipynb#scrollTo=stop-5-prompt) · [Topic 5 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-09/lecture.html#topic-5)
+[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-09/NB09_reliability_and_explainable_ai.ipynb#scrollTo=stop-2-2-prompt) · [Topic 5 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-09/lecture.html#topic-5)
 
-### Prompt 5.1: LDL, age and EF in the CAD model of the registry
+#### Prompt 2.2: LDL, age and EF in the CAD model of the registry
 
 ```text
 Write an application that runs in a single code cell of Python.
@@ -204,11 +211,13 @@ sorted from the largest to the smallest, and print it.
 
 **Expected result.** The test AUC of the forest lies between 0.75 and 0.88, and the ranking starts with EF (auc_reg and ranking; 0.816 and EF with 0.177 in the code of the course).
 
-## Stop 6: The distribution shift between two hospitals and observed minus expected events
+## Stop 3: Reliability: Drift, calibration and subgroups
 
-[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-09/NB09_reliability_and_explainable_ai.ipynb#scrollTo=stop-6-prompt) · [Topic 6 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-09/lecture.html#topic-6)
+### Application 3.1: The distribution shift between two hospitals and observed minus expected events
 
-### Prompt 6.1: Can the two hospitals be told apart, and when does the model drift?
+[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-09/NB09_reliability_and_explainable_ai.ipynb#scrollTo=stop-3-1-prompt) · [Topic 6 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-09/lecture.html#topic-6)
+
+#### Prompt 3.1: Can the two hospitals be told apart, and when does the model drift?
 
 ```text
 Write an application that runs in a single code cell of Python.
@@ -234,15 +243,15 @@ presentation at which
 
 **Expected result.** The AUC of the domain classifier lies between 0.60 and 0.80, and the observed minus expected events leave the band between presentations 100 and 800 (domain_auc and alarm_at; 0.687 and presentation 344 in the code of the course).
 
-## Stop 7: Calibration and the confidence score: When should a model decide alone?
+### Application 3.2: Calibration and the confidence score: When should a model decide alone?
 
-[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-09/NB09_reliability_and_explainable_ai.ipynb#scrollTo=stop-7-prompt) · [Topic 7 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-09/lecture.html#topic-7)
+[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-09/NB09_reliability_and_explainable_ai.ipynb#scrollTo=stop-3-2-prompt) · [Topic 7 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-09/lecture.html#topic-7)
 
-### Prompt 7.1: The calibration of the forest and selective prediction
+#### Prompt 3.2: The calibration of the forest and selective prediction
 
 ```text
 Write an application that runs in a single code cell of Python.
-1. In memory there are the CAD forest of the registry of Stop 5, forest_reg, the inputs of the test
+1. In memory there are the CAD forest of the registry of Application 2.2, forest_reg, the inputs of the test
 patients,
 Xr_test, and their outcomes, yr_test (coronary artery disease, 1 or 0).
 2. Compute the test probabilities of the forest. Keep the Brier score as brier. Compute the
@@ -263,11 +272,11 @@ accuracy among them in a pandas table named coverage, and print it.
 
 **Expected result.** The Brier score lies between 0.15 and 0.20, and the accuracy at a confidence of 0.8 is higher than for all patients (brier and coverage; 0.176, 0.885 and 0.736 in the code of the course).
 
-## Stop 8: Performance in subgroups: Sex and age
+### Application 3.3: Performance in subgroups: Sex and age
 
-[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-09/NB09_reliability_and_explainable_ai.ipynb#scrollTo=stop-8-prompt) · [Topic 8 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-09/lecture.html#topic-8)
+[Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-09/NB09_reliability_and_explainable_ai.ipynb#scrollTo=stop-3-3-prompt) · [Topic 8 on the lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-09/lecture.html#topic-8)
 
-### Prompt 8.1: Subgroups at a threshold for discharge
+#### Prompt 3.3: Subgroups at a threshold for discharge
 
 ```text
 Write an application that runs in a single code cell of Python.

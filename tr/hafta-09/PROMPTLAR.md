@@ -5,21 +5,24 @@ Türk Kardiyoloji Derneği · İlk sürüm: Kasım 2026
 
 [9. hafta](README.md) · [English](../../en/week-09/PROMPTS.md)
 
-Bu dosyada 9. haftanın bütün prompt (istem) metinleri bir arada verilmektedir. Bu metinler, Python Notebook'taki durakların *Prompt ile uygulama* bölümlerinde yer alan promptlar, haftanın projesinin promptu ve düzeltme promptudur. Her prompt, verinin indirilmesinden sonuca kadar uygulamanın tamamını bir YZ aracına yazdırmaktadır. GitHub'da her promptun sağ üst köşesinde bir kopyalama düğmesi bulunmaktadır.
+Bu dosyada 9. haftanın bütün prompt (istem) metinleri bir arada verilmektedir. Bu metinler, Python Notebook'taki uygulamaların *Prompt ile uygulama* bölümlerinde yer alan promptlar, haftanın projesinin promptu ve düzeltme promptudur. Her prompt, verinin indirilmesinden sonuca kadar uygulamanın tamamını bir YZ aracına yazdırmaktadır. GitHub'da her promptun sağ üst köşesinde bir kopyalama düğmesi bulunmaktadır.
 
 Promptlarda hasta verisi bulunmamaktadır ve promptlara hasta verisi eklenmemelidir. Gerçek hasta verileri yalnızca kurumun bilgisayarında işlenmelidir; bu veriler hiçbir zaman bir prompta, Google Colab'a ya da bir YZ aracına konmamalıdır.
 
 1. [Bir promptun kullanımı](#bir-promptun-kullan%C4%B1m%C4%B1)
-2. [Durak 1: Koroner arter hastalığı için iki model: Okunabilen ve kara kutu](#durak-1-koroner-arter-hastal%C4%B1%C4%9F%C4%B1-i%C3%A7in-iki-model-okunabilen-ve-kara-kutu)
-3. [Durak 2: Bir hastanın Shapley değerleri ve bütün hastalara geçiş](#durak-2-bir-hastan%C4%B1n-shapley-de%C4%9Ferleri-ve-b%C3%BCt%C3%BCn-hastalara-ge%C3%A7i%C5%9F)
-4. [Durak 3: 172 numaralı hasta için LIME ve LIME'ın kararlılığı](#durak-3-172-numaral%C4%B1-hasta-i%C3%A7in-lime-ve-lime%C4%B1n-kararl%C4%B1l%C4%B1%C4%9F%C4%B1)
-5. [Durak 4: Ekokardiyografi ağı nereye bakıyor? Grad-CAM](#durak-4-ekokardiyografi-a%C4%9F%C4%B1-nereye-bak%C4%B1yor-grad-cam)
-6. [Durak 5: Mini proje: KAH tahmin modelinde SHAP: Hangi klinik faktör (LDL, yaş, EF?) modeli en çok etkiliyor?](#durak-5-mini-proje-kah-tahmin-modelinde-shap-hangi-klinik-fakt%C3%B6r-ldl-ya%C5%9F-ef-modeli-en-%C3%A7ok-etkiliyor)
-7. [Durak 6: İki hastane arasındaki distribüsyon kayması ve gözlenen eksi beklenen olaylar](#durak-6-iki-hastane-aras%C4%B1ndaki-distrib%C3%BCsyon-kaymas%C4%B1-ve-g%C3%B6zlenen-eksi-beklenen-olaylar)
-8. [Durak 7: Kalibrasyon ve güven skoru: Model ne zaman tek başına karar vermelidir?](#durak-7-kalibrasyon-ve-g%C3%BCven-skoru-model-ne-zaman-tek-ba%C5%9F%C4%B1na-karar-vermelidir)
-9. [Durak 8: Alt gruplarda performans: Cinsiyet ve yaş](#durak-8-alt-gruplarda-performans-cinsiyet-ve-ya%C5%9F)
-10. [Haftanın projesi: Grad-CAM ile ekokardiyografi modelinin nereye baktığını görselleştirme ve uzman yorumuyla karşılaştırma](#haftan%C4%B1n-projesi-grad-cam-ile-ekokardiyografi-modelinin-nereye-bakt%C4%B1%C4%9F%C4%B1n%C4%B1-g%C3%B6rselle%C5%9Ftirme-ve-uzman-yorumuyla-kar%C5%9F%C4%B1la%C5%9Ft%C4%B1rma)
-11. [Düzeltme promptu](#d%C3%BCzeltme-promptu)
+2. [Durak 1: Kara kutuyu açıklamak: SHAP ve LIME](#durak-1-kara-kutuyu-a%C3%A7%C4%B1klamak-shap-ve-lime)
+   - [Uygulama 1.1: Koroner arter hastalığı için iki model: Okunabilen ve kara kutu](#uygulama-11-koroner-arter-hastal%C4%B1%C4%9F%C4%B1-i%C3%A7in-iki-model-okunabilen-ve-kara-kutu)
+   - [Uygulama 1.2: Bir hastanın Shapley değerleri ve bütün hastalara geçiş](#uygulama-12-bir-hastan%C4%B1n-shapley-de%C4%9Ferleri-ve-b%C3%BCt%C3%BCn-hastalara-ge%C3%A7i%C5%9F)
+   - [Uygulama 1.3: 172 numaralı hasta için LIME ve LIME'ın kararlılığı](#uygulama-13-172-numaral%C4%B1-hasta-i%C3%A7in-lime-ve-lime%C4%B1n-kararl%C4%B1l%C4%B1%C4%9F%C4%B1)
+3. [Durak 2: Görüntüde ve tabloda açıklama: Grad-CAM ve SHAP](#durak-2-g%C3%B6r%C3%BCnt%C3%BCde-ve-tabloda-a%C3%A7%C4%B1klama-grad-cam-ve-shap)
+   - [Uygulama 2.1: Ekokardiyografi ağı nereye bakıyor? Grad-CAM](#uygulama-21-ekokardiyografi-a%C4%9F%C4%B1-nereye-bak%C4%B1yor-grad-cam)
+   - [Uygulama 2.2: Mini proje: KAH tahmin modelinde SHAP: Hangi klinik faktör (LDL, yaş, EF?) modeli en çok etkiliyor?](#uygulama-22-mini-proje-kah-tahmin-modelinde-shap-hangi-klinik-fakt%C3%B6r-ldl-ya%C5%9F-ef-modeli-en-%C3%A7ok-etkiliyor)
+4. [Durak 3: Güvenilirlik: Kayma, kalibrasyon ve alt gruplar](#durak-3-g%C3%BCvenilirlik-kayma-kalibrasyon-ve-alt-gruplar)
+   - [Uygulama 3.1: İki hastane arasındaki distribüsyon kayması ve gözlenen eksi beklenen olaylar](#uygulama-31-iki-hastane-aras%C4%B1ndaki-distrib%C3%BCsyon-kaymas%C4%B1-ve-g%C3%B6zlenen-eksi-beklenen-olaylar)
+   - [Uygulama 3.2: Kalibrasyon ve güven skoru: Model ne zaman tek başına karar vermelidir?](#uygulama-32-kalibrasyon-ve-g%C3%BCven-skoru-model-ne-zaman-tek-ba%C5%9F%C4%B1na-karar-vermelidir)
+   - [Uygulama 3.3: Alt gruplarda performans: Cinsiyet ve yaş](#uygulama-33-alt-gruplarda-performans-cinsiyet-ve-ya%C5%9F)
+5. [Haftanın projesi: Grad-CAM ile ekokardiyografi modelinin nereye baktığını görselleştirme ve uzman yorumuyla karşılaştırma](#haftan%C4%B1n-projesi-grad-cam-ile-ekokardiyografi-modelinin-nereye-bakt%C4%B1%C4%9F%C4%B1n%C4%B1-g%C3%B6rselle%C5%9Ftirme-ve-uzman-yorumuyla-kar%C5%9F%C4%B1la%C5%9Ft%C4%B1rma)
+6. [Düzeltme promptu](#d%C3%BCzeltme-promptu)
 
 ## Bir promptun kullanımı
 
@@ -31,11 +34,13 @@ Promptlarda hasta verisi bulunmamaktadır ve promptlara hasta verisi eklenmemeli
 | 4. Düzeltiniz | Kod hata verirse ya da kontrol hücresi *henüz değil* yazarsa düzeltme promptunu gönderiniz. Sonuç yine doğru değilse *Hazır kod* hücresini açıp çalıştırınız. |
 | 5. Açıklatınız ve kaydediniz | YZ aracından kodu sade bir dille açıklamasını isteyiniz; kullandığınız aracı, promptu ve neyi denetlediğinizi YZ kullanım günlüğünüze yazınız. |
 
-## Durak 1: Koroner arter hastalığı için iki model: Okunabilen ve kara kutu
+## Durak 1: Kara kutuyu açıklamak: SHAP ve LIME
 
-[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-09/NB09_guvenilirlik_ve_aciklanabilir_yapay_zeka.ipynb#scrollTo=stop-1-prompt) · [Ders sayfasında Konu 1](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-09/ders.html#topic-1)
+### Uygulama 1.1: Koroner arter hastalığı için iki model: Okunabilen ve kara kutu
 
-### Prompt 1.1: Okunabilen bir model ve bir kara kutu
+[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-09/NB09_guvenilirlik_ve_aciklanabilir_yapay_zeka.ipynb#scrollTo=stop-1-1-prompt) · [Ders sayfasında Konu 1](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-09/ders.html#topic-1)
+
+#### Prompt 1.1: Okunabilen bir model ve bir kara kutu
 
 ```text
 Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
@@ -64,15 +69,15 @@ küçüğe yazdır.
 
 **Beklenen sonuç.** Lojistik regresyonun ve ormanın test AUC değerleri 0,85 ile 0,97 arasındadır (auc_logistic ve auc_forest; eğitimin kodunda 0,931 ve 0,904).
 
-## Durak 2: Bir hastanın Shapley değerleri ve bütün hastalara geçiş
+### Uygulama 1.2: Bir hastanın Shapley değerleri ve bütün hastalara geçiş
 
-[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-09/NB09_guvenilirlik_ve_aciklanabilir_yapay_zeka.ipynb#scrollTo=stop-2-prompt) · [Ders sayfasında Konu 2](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-09/ders.html#topic-2)
+[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-09/NB09_guvenilirlik_ve_aciklanabilir_yapay_zeka.ipynb#scrollTo=stop-1-2-prompt) · [Ders sayfasında Konu 2](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-09/ders.html#topic-2)
 
-### Prompt 2.1: 172 numaralı hastanın Shapley değerleri
+#### Prompt 1.2: 172 numaralı hastanın Shapley değerleri
 
 ```text
 Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
-1. Bellekte, 1. duraktaki Cleveland verisinden oluşturulmuş X_train ve X_test tabloları (sütunlar:
+1. Bellekte, 1.1 uygulamasındaki Cleveland verisinden oluşturulmuş X_train ve X_test tabloları (sütunlar:
 age, sex,
 trestbps, chol, thalach, exang, oldpeak, cp_2.0, cp_3.0, cp_4.0) ve eğitilmiş bir
 RandomForestClassifier olan
@@ -95,19 +100,19 @@ ortalamasının farkına eşit olduğunu göster.
 
 **Beklenen sonuç.** Ormanın 172 numaralı hasta için verdiği sekiz Shapley değerinin toplamı, hastanın tahmini eksi eğitim hastaları için ortalama tahmine eşittir ve en büyük değer 0,12 ile 0,19 arasındadır (phi_forest; eğitimin kodunda göğüs ağrısı tipi için 0,155).
 
-## Durak 3: 172 numaralı hasta için LIME ve LIME'ın kararlılığı
+### Uygulama 1.3: 172 numaralı hasta için LIME ve LIME'ın kararlılığı
 
-[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-09/NB09_guvenilirlik_ve_aciklanabilir_yapay_zeka.ipynb#scrollTo=stop-3-prompt) · [Ders sayfasında Konu 3](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-09/ders.html#topic-3)
+[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-09/NB09_guvenilirlik_ve_aciklanabilir_yapay_zeka.ipynb#scrollTo=stop-1-3-prompt) · [Ders sayfasında Konu 3](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-09/ders.html#topic-3)
 
-### Prompt 3.1: 172 numaralı hasta için LIME
+#### Prompt 1.3: 172 numaralı hasta için LIME
 
 ```text
 Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
-1. Bellekte, 1. duraktaki Cleveland verisinden oluşturulmuş X_train ve X_test tabloları (sütunlar:
+1. Bellekte, 1.1 uygulamasındaki Cleveland verisinden oluşturulmuş X_train ve X_test tabloları (sütunlar:
 age, sex,
 trestbps, chol, thalach, exang, oldpeak, cp_2.0, cp_3.0, cp_4.0), eğitilmiş bir
 RandomForestClassifier olan forest
-ve 172 numaralı hastanın 2. duraktaki sekiz Shapley değerini taşıyan phi_forest dizisi
+ve 172 numaralı hastanın 1.2 uygulamasındaki sekiz Shapley değerini taşıyan phi_forest dizisi
 bulunmaktadır. Hasta,
 X_test.loc[172] satırıdır. Sekiz değişken age, sex, trestbps, chol, thalach, exang, oldpeak ve göğüs
 ağrısı tipidir;
@@ -129,11 +134,13 @@ büyük katsayının hangi değişkene ait olduğunu say.
 
 **Beklenen sonuç.** LIME'ın sekiz katsayısı ile ormanın Shapley değerleri arasındaki korelasyon 0,9'un üstündedir (lime_coef ve lime_corr; eğitimin kodunda 0,995).
 
-## Durak 4: Ekokardiyografi ağı nereye bakıyor? Grad-CAM
+## Durak 2: Görüntüde ve tabloda açıklama: Grad-CAM ve SHAP
 
-[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-09/NB09_guvenilirlik_ve_aciklanabilir_yapay_zeka.ipynb#scrollTo=stop-4-prompt) · [Ders sayfasında Konu 4](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-09/ders.html#topic-4)
+### Uygulama 2.1: Ekokardiyografi ağı nereye bakıyor? Grad-CAM
 
-### Prompt 4.1: Bir EF ağı ve Grad-CAM haritaları
+[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-09/NB09_guvenilirlik_ve_aciklanabilir_yapay_zeka.ipynb#scrollTo=stop-2-1-prompt) · [Ders sayfasında Konu 4](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-09/ders.html#topic-4)
+
+#### Prompt 2.1: Bir EF ağı ve Grad-CAM haritaları
 
 ```text
 Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
@@ -167,11 +174,11 @@ adıyla sakla ve yazdır.
 
 **Beklenen sonuç.** Ağın test AUC değeri 0,70 ile 0,95 arasındadır ve haritaların sınır içindeki payı sınırın alanından büyüktür (auc_echo, inside_mean ve area_mean; eğitimin kodunda 0,800, 0,319 ve 0,213).
 
-## Durak 5: Mini proje: KAH tahmin modelinde SHAP: Hangi klinik faktör (LDL, yaş, EF?) modeli en çok etkiliyor?
+### Uygulama 2.2: Mini proje: KAH tahmin modelinde SHAP: Hangi klinik faktör (LDL, yaş, EF?) modeli en çok etkiliyor?
 
-[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-09/NB09_guvenilirlik_ve_aciklanabilir_yapay_zeka.ipynb#scrollTo=stop-5-prompt) · [Ders sayfasında Konu 5](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-09/ders.html#topic-5)
+[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-09/NB09_guvenilirlik_ve_aciklanabilir_yapay_zeka.ipynb#scrollTo=stop-2-2-prompt) · [Ders sayfasında Konu 5](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-09/ders.html#topic-5)
 
-### Prompt 5.1: Kayıt sisteminin KAH modelinde LDL, yaş ve EF
+#### Prompt 2.2: Kayıt sisteminin KAH modelinde LDL, yaş ve EF
 
 ```text
 Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
@@ -197,11 +204,13 @@ ranking adıyla sakla ve yazdır.
 
 **Beklenen sonuç.** Ormanın test AUC değeri 0,75 ile 0,88 arasındadır ve sıralama EF ile başlamaktadır (auc_reg ve ranking; eğitimin kodunda 0,816 ve 0,177 ile EF).
 
-## Durak 6: İki hastane arasındaki distribüsyon kayması ve gözlenen eksi beklenen olaylar
+## Durak 3: Güvenilirlik: Kayma, kalibrasyon ve alt gruplar
 
-[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-09/NB09_guvenilirlik_ve_aciklanabilir_yapay_zeka.ipynb#scrollTo=stop-6-prompt) · [Ders sayfasında Konu 6](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-09/ders.html#topic-6)
+### Uygulama 3.1: İki hastane arasındaki distribüsyon kayması ve gözlenen eksi beklenen olaylar
 
-### Prompt 6.1: İki hastane ayrılabiliyor mu ve model ne zaman kayıyor?
+[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-09/NB09_guvenilirlik_ve_aciklanabilir_yapay_zeka.ipynb#scrollTo=stop-3-1-prompt) · [Ders sayfasında Konu 6](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-09/ders.html#topic-6)
+
+#### Prompt 3.1: İki hastane ayrılabiliyor mu ve model ne zaman kayıyor?
 
 ```text
 Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
@@ -227,15 +236,15 @@ adıyla sakla; D ve bandı başvuru sırasına göre bir grafikte çiz.
 
 **Beklenen sonuç.** Alan sınıflandırıcısının AUC değeri 0,60 ile 0,80 arasındadır ve gözlenen eksi beklenen olaylar banttan 100 ile 800. başvurular arasında çıkmaktadır (domain_auc ve alarm_at; eğitimin kodunda 0,687 ve 344. başvuru).
 
-## Durak 7: Kalibrasyon ve güven skoru: Model ne zaman tek başına karar vermelidir?
+### Uygulama 3.2: Kalibrasyon ve güven skoru: Model ne zaman tek başına karar vermelidir?
 
-[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-09/NB09_guvenilirlik_ve_aciklanabilir_yapay_zeka.ipynb#scrollTo=stop-7-prompt) · [Ders sayfasında Konu 7](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-09/ders.html#topic-7)
+[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-09/NB09_guvenilirlik_ve_aciklanabilir_yapay_zeka.ipynb#scrollTo=stop-3-2-prompt) · [Ders sayfasında Konu 7](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-09/ders.html#topic-7)
 
-### Prompt 7.1: Ormanın kalibrasyonu ve seçici tahmin
+#### Prompt 3.2: Ormanın kalibrasyonu ve seçici tahmin
 
 ```text
 Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
-1. Bellekte 5. duraktaki kayıt sisteminin KAH ormanı forest_reg, test hastalarının girdileri Xr_test
+1. Bellekte 2.2 uygulamasındaki kayıt sisteminin KAH ormanı forest_reg, test hastalarının girdileri Xr_test
 ve sonuçları
 yr_test (koroner arter hastalığı, 1 ya da 0) bulunmaktadır.
 2. Ormanın test olasılıklarını hesapla. Brier skorunu brier adıyla sakla. Kalibrasyon eğimini,
@@ -253,11 +262,11 @@ adıyla sakla ve yazdır.
 
 **Beklenen sonuç.** Brier skoru 0,15 ile 0,20 arasındadır ve 0,8 güvendeki doğruluk bütün hastalardakinden yüksektir (brier ve coverage; eğitimin kodunda 0,176, 0,885 ve 0,736).
 
-## Durak 8: Alt gruplarda performans: Cinsiyet ve yaş
+### Uygulama 3.3: Alt gruplarda performans: Cinsiyet ve yaş
 
-[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-09/NB09_guvenilirlik_ve_aciklanabilir_yapay_zeka.ipynb#scrollTo=stop-8-prompt) · [Ders sayfasında Konu 8](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-09/ders.html#topic-8)
+[Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-09/NB09_guvenilirlik_ve_aciklanabilir_yapay_zeka.ipynb#scrollTo=stop-3-3-prompt) · [Ders sayfasında Konu 8](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-09/ders.html#topic-8)
 
-### Prompt 8.1: Bir taburculuk eşiğinde alt gruplar
+#### Prompt 3.3: Bir taburculuk eşiğinde alt gruplar
 
 ```text
 Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
