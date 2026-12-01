@@ -354,13 +354,13 @@ patches and at a prevalence of 2 percent. Keep the value at 2 percent as ppv_2.
 
 ```text
 Write an application that runs in a single code cell of Python.
-1. Prepare the stenosis set of ARCADE as at Application 3.2: Download the archive from
+1. Prepare the stenosis set of ARCADE as in Application 3.2: Download the archive from
 https://zenodo.org/records/10390295/files/arcade.zip?download=1 into the folder arcade (do not
 download it if
 arcade/stenosis/test/annotations/test.json is already there), check its MD5 checksum
 (c5b1973ade06f7dff210f878161e1a76), unpack only the files of arcade/stenosis/ and cut positive and
 negative patches
-of 64 × 64 pixels from the sets train, val and test as at Application 3.2 (np.random.default_rng(2026));
+of 64 × 64 pixels from the sets train, val and test as in Application 3.2 (np.random.default_rng(2026));
 standardise every
 patch with (patch − mean) / (standard deviation + 0.02).
 2. Build a small vision transformer of squares of 8 × 8 pixels, 64 numbers per token, a class token,
