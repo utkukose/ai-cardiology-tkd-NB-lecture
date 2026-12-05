@@ -44,31 +44,30 @@ Promptlarda hasta verisi bulunmamaktadır ve promptlara hasta verisi eklenmemeli
 
 ```text
 Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
-1. Göğüs ağrısı ünitesinin A hastanesindeki başvurularını
+1. Göğüs ağrısı ünitesine A hastanesinde yapılan başvuruların tablosunu şu adresten indir; dosya
+varsa yeniden indirme:
 https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/chest-pain/presentations_A.csv
-adresinden indir (dosya varsa yeniden indirme) ve oku. set sütunu training, validation ve test
-kümelerini,
-mace30 sütunu 30 gün içindeki MACE'i (1 ya da 0) vermektedir.
-2. Üç modalite için sayı tabloları oluştur. Klinik tablo: age, erkekler için 1 olan male, smoker,
-diabetes,
-hypertension, hyperlipidaemia, obesity, family_history, known_cad, heart_rate, sbp ve egfr.
-Troponin:
-troponin_0h ve troponin_1h değerlerini troponin_url ile bölerek katlara çevir; gelişteki katın
-logaritması,
-bir saatteki katın logaritması (eksikse gelişteki kat), bir saatteki değişim (eksikse 0) ve ikinci
-değerin olup
-olmadığı (1 ya da 0). Ekokardiyogram: echo_done, lvef (eksikse 60) ve rwma (eksikse 0).
-3. Her modalite için sütunları standartlaştıran bir lojistik regresyon kur (max_iter=5000); C
-değerini 0,01,
-0,1, 1 ve 10 arasından doğrulama AUC değeri en büyük olacak biçimde seç.
+Tabloda her satır bir başvurudur; set sütununda kümenin adı (training, validation ya da test),
+mace30 sütununda ise 30 gün içinde MACE gelişip gelişmediği (1 ya da 0) yer almaktadır.
+2. Üç modalite için sayı tabloları oluştur. Klinik tablo: age, sex sütunu M olan erkekler için 1 ve
+kadınlar için 0 olan bir cinsiyet sütunu, smoker, diabetes, hypertension, hyperlipidaemia, obesity,
+family_history, known_cad, heart_rate, sbp ve egfr. Troponin: troponin_0h ve troponin_1h değerlerini
+troponin_url değerine bölerek üst referans sınırının katlarına çevir ve dört sütun oluştur:
+Gelişteki katın doğal logaritması, bir saat sonraki katın doğal logaritması (bir saat sonraki değer
+eksikse gelişteki kat kullanılsın), bir saat sonraki kat eksi gelişteki kat (eksikse 0) ve bir saat
+sonraki değerin ölçülüp ölçülmediği (1 ya da 0). Ekokardiyogram: echo_done, lvef (eksikse 60) ve
+rwma (eksikse 0).
+3. Her modalite için bir lojistik regresyon kur. Sütunları eğitim kümesindeki ortalama ve standart
+sapmayla standartlaştır ve düzenlileştirme için C değerini 0,01, 0,1, 1 ve 10 arasından, doğrulama
+kümesindeki AUC değeri en büyük olacak biçimde seç.
 4. Erken füzyon: Üç tablonun sütunlarını yan yana birleştir ve aynı biçimde bir lojistik regresyon
-kur.
-Geç füzyon: Üç modelin olasılıklarının logitlerini (ln(p/(1−p))) ortala ve yeniden olasılığa çevir.
-5. Beş modelin test AUC değerlerini yazdır; erken füzyonunkini auc_early, geç füzyonunkini auc_late
-adıyla sakla.
+kur. Geç füzyon: Üç modelle hesaplanan olasılıkları logite (ln(p / (1 − p))) çevir, logitlerin
+ortalamasını al ve yeniden olasılığa çevir.
+5. Beş modelin (üç modalite, erken füzyon ve geç füzyon) test AUC değerlerini yazdır. Erken füzyonla
+hesaplanan test AUC değerini auc_early, geç füzyonla hesaplanan değeri auc_late adıyla sakla.
 ```
 
-**Beklenen sonuç.** Üç modalitenin erken füzyonunun ve geç füzyonunun test AUC değerleri 0,85 ile 0,95 arasındadır (auc_early ve auc_late; eğitimin kodunda 0,900 ve 0,904).
+**Beklenen sonuç.** Üç modaliteyle kurulan erken ve geç füzyonla elde edilen test AUC değerleri 0,85 ile 0,95 arasındadır (auc_early ve auc_late; eğitimin kodunda 0,900 ve 0,904).
 
 ### Uygulama 1.2: Beş veri türü, beş model: Tablo, sayılar, metin ve EKG sinyali
 
@@ -77,36 +76,34 @@ adıyla sakla.
 #### Prompt 1.2: Triyaj notu ve EKG sinyali
 
 ```text
-Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
-1.
-https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/chest-pain/
-adresinden presentations_A.csv ve ecg_beats_A.npz dosyalarını indir (varsa yeniden indirme). CSV'de
-set
-sütunu training, validation ve test kümelerini, mace30 sütunu 30 gün içindeki MACE'i, note_tr sütunu
-Türkçe
-triyaj notunu vermektedir. NPZ dosyasındaki beats dizisi (başvuru × 12 derivasyon × 100 örnek,
-mikrovolt)
-gelişteki EKG'nin medyan atımlarıdır; satırları CSV ile aynı sıradadır.
-2. Triyaj notu: TfidfVectorizer(ngram_range=(1, 2), min_df=3, sublinear_tf=True) ve
-TruncatedSVD(n_components=20, random_state=2026) yalnızca eğitim notlarında öğrensin. 20 sayı
-üzerinde,
-sütunları standartlaştıran bir lojistik regresyon kur; C'yi 0,01, 0,1, 1 ve 10 arasından doğrulama
-AUC
-değerine göre seç. Test AUC değerini auc_note adıyla sakla.
-3. EKG: Atımları 1000'e bölerek milivolta çevir. PyTorch ile tek boyutlu evrişimli bir ağ kur: Her
-biri
-Conv1d (çekirdek 5, padding 2), BatchNorm1d, ReLU ve MaxPool1d(2) katmanlarından oluşan 12 → 32 → 32
-→ 32
-kanallı üç blok, kanalların zaman boyunca ortalaması ve tek çıktılı doğrusal bir katman.
-torch.manual_seed(2026)
-ile kur; Adam (öğrenme hızı 0,001), 64 EKG'lik gruplar, BCEWithLogitsLoss ve 15 epoch ile eğit; her
-grubu
-zamanda −3 ile +3 örnek arasında rastgele kaydır (torch.roll) ve doğrulama AUC değeri en iyi olan
-epoch'taki
-ağırlıkları tut. Test AUC değerini auc_ecg adıyla sakla.
+Python ile tek bir kod hücresinde çalışan bir uygulama yaz. Derin öğrenme için PyTorch kullan.
+1. Göğüs ağrısı ünitesine A hastanesinde yapılan başvuruların tablosunu ve gelişte çekilen EKG'lerin
+medyan atımlarını indir; dosyalar varsa yeniden indirme. Tablo ve EKG'ler şu adreslerdedir:
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/chest-pain/presentations_A.csv
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/chest-pain/ecg_beats_A.npz
+Tabloda her satır bir başvurudur; set sütununda kümenin adı (training, validation ya da test),
+mace30 sütununda 30 gün içinde MACE gelişip gelişmediği (1 ya da 0), note_tr sütununda ise Türkçe
+triyaj notu yer almaktadır. EKG dosyasındaki beats dizisi başvuru × 12 derivasyon × 100 örnek
+boyutludur ve mikrovolt cinsindendir; satırları tablodaki başvurularla aynı sıradadır.
+2. Triyaj notu: Notları TF-IDF ile sayılara çevir; tek kelimeleri ve ardışık kelime çiftlerini
+kullan, 3'ten az notta geçen terimleri at ve terim sıklığı yerine 1 + ln(terim sıklığı) değerini
+kullan. TF-IDF tablosunu tekil değer ayrışımıyla (SVD) 20 sayıya indir. TF-IDF'yi ve ayrışımı
+yalnızca eğitim kümesindeki notlarla öğren. Bu 20 sayı üzerinde bir lojistik regresyon kur.
+Sütunları eğitim kümesindeki ortalama ve standart sapmayla standartlaştır ve düzenlileştirme için C
+değerini 0,01, 0,1, 1 ve 10 arasından, doğrulama kümesindeki AUC değeri en büyük olacak biçimde seç.
+Test AUC değerini auc_note adıyla sakla.
+3. EKG: Atımları 1000'e bölerek milivolta çevir. Tek boyutlu evrişimli bir ağ kur: 12 derivasyonun
+her biri bir kanal olsun; her biri çekirdeği 5 olan ve uzunluğu koruyan tek boyutlu bir evrişim,
+batch normalizasyonu, ReLU ve 2'lik max pooling içeren, 32'şer kanallı üç blok; ardından her kanalın
+zaman boyunca ortalaması ve tek çıktılı bir doğrusal katman. Ağı Adam yöntemiyle (öğrenme hızı
+0,001), her epoch'ta karıştırılan 64 EKG'lik batch'ler ve ikili çapraz entropiyle 15 epoch eğit. Her
+batch'teki EKG'leri zamanda, −3 ile +3 arasında rastgele seçilen bir örnek sayısı kadar döngüsel
+olarak kaydır. Her epoch'tan sonra doğrulama AUC değerini hesapla ve bu değerin en yüksek olduğu
+epoch'taki ağırlıkları kullan. Test AUC değerini auc_ecg adıyla sakla. Rastgelelik gereken her yerde
+2026 sayısını kullan.
 ```
 
-**Beklenen sonuç.** Triyaj notunun test AUC değeri 0,70 ile 0,85 arasında (auc_note; eğitimin kodunda 0,783), EKG ağınınki 0,65 ile 0,85 arasındadır (auc_ecg; 0,740).
+**Beklenen sonuç.** Triyaj notuyla elde edilen test AUC değeri 0,70 ile 0,85 arasında (auc_note; eğitimin kodunda 0,783), EKG ağıyla elde edilen değer 0,65 ile 0,85 arasındadır (auc_ecg; 0,740).
 
 ### Uygulama 1.3: Dikkat tabanlı füzyon: Modaliteler token olarak
 
@@ -115,35 +112,42 @@ ağırlıkları tut. Test AUC değerini auc_ecg adıyla sakla.
 #### Prompt 1.3: Modaliteler token olarak
 
 ```text
-Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
-1. presentations_A.csv dosyasını Prompt 1.1'deki gibi indir ve oku; klinik tablo, troponin ve
-ekokardiyogram
-için aynı üç sayı tablosunu oluştur. Her tabloyu eğitim kümesinde öğrenilen bir StandardScaler ile
-standartlaştır. echo_done değeri 0 olan hastalarda ekokardiyogram token'ını maskeleyen, True ve
-False
-değerlerinden oluşan hasta × 3 boyutlu bir maske kur.
-2. PyTorch ile dikkat tabanlı bir füzyon ağı yaz: Her modalite kendi doğrusal katmanıyla 32 sayılık
-bir token'a
-çevrilsin ve modalitenin türünü gösteren öğrenilen bir vektör eklensin; başa öğrenilen bir sınıf
-token'ı konsun.
-Token'lar, 4 başlı ve katman normalleştirmesi ile artık bağlantıları olan iki Transformer
-bloğundan geçsin;
-dikkat puanlarında maskede False olan token'lar softmax'tan önce eksi sonsuz yapılsın ve dikkat
-ağırlıkları
-saklansın. Sınıf token'ı tek çıktılı bir katmana gitsin.
-3. Ağı torch.manual_seed(2026) ile kur; Adam (öğrenme hızı 0,001, weight_decay 1e-4), 64 hastalık
-gruplar,
-BCEWithLogitsLoss ve 40 epoch ile eğit; eğitimde var olan her modaliteyi 0,15 olasılıkla gizle ve
-doğrulama
-AUC değeri en iyi olan epoch'taki ağırlıkları tut. Test AUC değerini auc_attention adıyla sakla.
-4. Test hastalarında son bloğun dikkat ağırlıklarından sınıf token'ının üç modalite token'ına
-verdiği ağırlıkların
-başlar üzerinden ortalamasını al, her hasta için toplamları 1 olacak biçimde ölçekle ve her
-modalitenin ortalama
-payını attention_share adlı bir sözlükte sakla.
+Python ile tek bir kod hücresinde çalışan bir uygulama yaz. Derin öğrenme için PyTorch kullan.
+1. Göğüs ağrısı ünitesine A hastanesinde yapılan başvuruların tablosunu şu adresten indir; dosya
+varsa yeniden indirme:
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/chest-pain/presentations_A.csv
+Tabloda her satır bir başvurudur; set sütununda kümenin adı (training, validation ya da test),
+mace30 sütununda ise 30 gün içinde MACE gelişip gelişmediği (1 ya da 0) yer almaktadır.
+2. Üç modalite için sayı tabloları oluştur. Klinik tablo: age, sex sütunu M olan erkekler için 1 ve
+kadınlar için 0 olan bir cinsiyet sütunu, smoker, diabetes, hypertension, hyperlipidaemia, obesity,
+family_history, known_cad, heart_rate, sbp ve egfr. Troponin: troponin_0h ve troponin_1h değerlerini
+troponin_url değerine bölerek üst referans sınırının katlarına çevir ve dört sütun oluştur:
+Gelişteki katın doğal logaritması, bir saat sonraki katın doğal logaritması (bir saat sonraki değer
+eksikse gelişteki kat kullanılsın), bir saat sonraki kat eksi gelişteki kat (eksikse 0) ve bir saat
+sonraki değerin ölçülüp ölçülmediği (1 ya da 0). Ekokardiyogram: echo_done, lvef (eksikse 60) ve
+rwma (eksikse 0). Her tabloyu eğitim kümesindeki ortalama ve standart sapmayla standartlaştır.
+Ekokardiyogram yapılmamış başvurularda (echo_done değeri 0) ekokardiyogram token'ı maskelensin.
+3. Dikkat tabanlı bir füzyon ağı kur: Her modalitenin sayıları kendi doğrusal katmanıyla 32 sayılık
+bir token'a dönüştürülsün ve her token'a modalitenin türünü gösteren, öğrenilen bir vektör eklensin.
+Token'ların başına öğrenilen bir sınıf token'ı konsun. Token'lar iki Transformer bloğundan geçsin;
+her blokta önce katman normalleştirmesi ve 4 başlı öz dikkat, ardından katman normalleştirmesi ve
+iki katmanlı bir ağ (32 → 64 → 32, arada GELU) yer alsın; iki bölümün çıktısı da artık bağlantıyla
+girdisine eklensin. Öz dikkatte maskelenen token'ların puanları softmax'tan önce eksi sonsuz
+yapılsın ve dikkat ağırlıkları saklansın. Sınıf token'ı son bir katman normalleştirmesinden sonra
+tek çıktılı bir doğrusal katmana verilsin.
+4. Ağı Adam yöntemiyle (öğrenme hızı 0,001, ağırlık bozunumu 0,0001), her epoch'ta karıştırılan 64
+başvuruluk batch'ler ve ikili çapraz entropiyle 40 epoch eğit. Eğitimde, her batch'te var olan her
+modaliteyi 0,15 olasılıkla maskele; bir başvuruda bütün modaliteler maskelenirse klinik tablo
+token'ını açık bırak. Her epoch'tan sonra doğrulama AUC değerini hesapla ve bu değerin en yüksek
+olduğu epoch'taki ağırlıkları kullan. Test AUC değerini auc_attention adıyla sakla. Rastgelelik
+gereken her yerde 2026 sayısını kullan.
+5. Test başvurularında son bloktaki dikkat ağırlıklarından, sınıf token'ından üç modalite token'ına
+giden ağırlıkları al ve başların ortalamasını hesapla; her başvuruda bu üç ağırlığı toplamları 1
+olacak biçimde ölçekle. Her modaliteye düşen ortalama payı attention_share adlı bir sözlükte "klinik
+tablo", "troponin" ve "ekokardiyogram" anahtarlarıyla sakla.
 ```
 
-**Beklenen sonuç.** Dikkat tabanlı füzyonun test AUC değeri 0,85 ile 0,95 arasındadır (auc_attention; eğitimin kodunda 0,901). Modalitelerin toplamı 1 olan dikkat payları bir sözlükte yer almaktadır (attention_share; klinik tablo 0,51, troponin 0,30, ekokardiyogram 0,19).
+**Beklenen sonuç.** Dikkat tabanlı füzyonla elde edilen test AUC değeri 0,85 ile 0,95 arasındadır (auc_attention; eğitimin kodunda 0,901). Modalitelere düşen ve toplamı 1 olan dikkat payları bir sözlükte yer almaktadır (attention_share; klinik tablo 0,51, troponin 0,30, ekokardiyogram 0,19).
 
 ## Durak 2: Eksik modaliteler ve kalp yetersizliği riski
 
@@ -155,21 +159,31 @@ payını attention_share adlı bir sözlükte sakla.
 
 ```text
 Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
-1. presentations_A.csv dosyasını Prompt 1.1'deki gibi indir ve oku; klinik tablo, troponin ve
-ekokardiyogram
-için aynı üç sayı tablosunu oluştur ve üçünü yan yana birleştirerek Prompt 1.1'deki gibi bir erken
-füzyon
-lojistik regresyonu kur (C doğrulama AUC değerine göre seçilsin).
-2. Modeli test kümesinde değerlendir ve test AUC değerini hidden_auc adlı bir sözlüğe "yok"
+1. Göğüs ağrısı ünitesine A hastanesinde yapılan başvuruların tablosunu şu adresten indir; dosya
+varsa yeniden indirme:
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/chest-pain/presentations_A.csv
+Tabloda her satır bir başvurudur; set sütununda kümenin adı (training, validation ya da test),
+mace30 sütununda ise 30 gün içinde MACE gelişip gelişmediği (1 ya da 0) yer almaktadır.
+2. Üç modalite için sayı tabloları oluştur. Klinik tablo: age, sex sütunu M olan erkekler için 1 ve
+kadınlar için 0 olan bir cinsiyet sütunu, smoker, diabetes, hypertension, hyperlipidaemia, obesity,
+family_history, known_cad, heart_rate, sbp ve egfr. Troponin: troponin_0h ve troponin_1h değerlerini
+troponin_url değerine bölerek üst referans sınırının katlarına çevir ve dört sütun oluştur:
+Gelişteki katın doğal logaritması, bir saat sonraki katın doğal logaritması (bir saat sonraki değer
+eksikse gelişteki kat kullanılsın), bir saat sonraki kat eksi gelişteki kat (eksikse 0) ve bir saat
+sonraki değerin ölçülüp ölçülmediği (1 ya da 0). Ekokardiyogram: echo_done, lvef (eksikse 60) ve
+rwma (eksikse 0).
+3. Erken füzyon: Üç tablonun sütunlarını yan yana birleştir ve bir lojistik regresyon kur. Sütunları
+eğitim kümesindeki ortalama ve standart sapmayla standartlaştır ve düzenlileştirme için C değerini
+0,01, 0,1, 1 ve 10 arasından, doğrulama kümesindeki AUC değeri en büyük olacak biçimde seç.
+4. Modeli test kümesinde değerlendir ve test AUC değerini hidden_auc adlı bir sözlüğe "yok"
 anahtarıyla koy.
-3. Her modalite için test tablosunun bir kopyasında o modalitenin bütün sütunlarına eğitim
-kümesindeki
-ortalamalarını koy; modeli yeniden eğitmeden test AUC değerini hesapla ve hidden_auc sözlüğüne
-modalitenin
-adıyla koy. Sözlüğü üç ondalık basamakla yazdır.
+5. Sırasıyla klinik tablo, troponin ve ekokardiyogram için test tablosunun bir kopyasında o
+modaliteye ait her sütuna, sütunun eğitim kümesindeki ortalamasını yaz. Modeli yeniden eğitmeden
+test AUC değerini hesapla ve hidden_auc sözlüğüne "klinik tablo", "troponin" ve "ekokardiyogram"
+anahtarlarıyla koy. Sözlüğü üç ondalık basamakla yazdır.
 ```
 
-**Beklenen sonuç.** Erken füzyonun test AUC değeri bir modalite gizlendiğinde düşmektedir (hidden_auc; eğitimin kodunda hiçbiri gizlenmediğinde 0,900, klinik tablo gizlendiğinde 0,888, troponin gizlendiğinde 0,817, ekokardiyogram gizlendiğinde 0,893).
+**Beklenen sonuç.** Erken füzyonla elde edilen test AUC değeri bir modalite gizlendiğinde düşmektedir (hidden_auc; eğitimin kodunda hiçbiri gizlenmediğinde 0,900, klinik tablo gizlendiğinde 0,888, troponin gizlendiğinde 0,817, ekokardiyogram gizlendiğinde 0,893).
 
 ### Uygulama 2.2: Mini proje: EKG sinyali, ekokardiyogram ve laboratuvarla kalp yetersizliği riski
 
@@ -178,32 +192,43 @@ adıyla koy. Sözlüğü üç ondalık basamakla yazdır.
 #### Prompt 2.2: Kalp yetersizliği riski için üç modalite
 
 ```text
-Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
-1. https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/
-adresinden registry_2000.csv, followup.csv ve ecg_beats_2000.npz dosyalarını indir (varsa yeniden
-indirme).
-İki tabloyu patient_id ile birleştir. NPZ dosyasındaki beats dizisi (hasta × 12 × 100, mikrovolt)
-tablo ile aynı
-sıradadır; 1000'e bölerek milivolta çevir.
-2. Sonlanım: event değeri 1 ve followup_months en fazla 36 olan hastalar 1, followup_months en az 36
-olan öteki
-hastalar 0; olaysız 36 aydan kısa izlenen hastaları tablodan ve diziden çıkar. Hasta numarası
-(VC-0001'deki
-1) 1.000'e kadar olanlar eğitim, 1.400'e kadar olanlar doğrulama, ötekiler test kümesidir.
-3. Ekokardiyogram (lvef, lvedd_mm, lavi, e_e_prime, tapse_mm, lv_mass_index) ve laboratuvar
-(ntprobnp'nin
-logaritması, egfr, troponin'in logaritması) için sütunları standartlaştıran birer lojistik regresyon
-kur; C'yi
-0,01, 0,1, 1 ve 10 arasından doğrulama AUC değerine göre seç.
-4. EKG için Prompt 1.2'deki tek boyutlu evrişimli ağı medyan atımlarla 30 epoch eğit.
-5. Erken füzyon: Ekokardiyogramın ve laboratuvarın sütunlarına EKG ağının olasılığının logitini
-ekleyip bir
-lojistik regresyon kur. Geç füzyon: Üç modelin logitlerinin ortalaması. İstifleme: Üç logit üzerinde
-doğrulama kümesinde kurulan bir lojistik regresyon.
-6. Altı modelin test AUC değerlerini auc_hf adlı bir sözlükte sakla ve yazdır.
+Python ile tek bir kod hücresinde çalışan bir uygulama yaz. Derin öğrenme için PyTorch kullan.
+1. Sanal klinikteki kayıt sisteminde yer alan 2.000 hastanın tablosunu, izlem tablosunu ve EKG'lerin
+medyan atımlarını indir; dosyalar varsa yeniden indirme. Dosyalar şu adreslerdedir:
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/registry_2000.csv
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/followup.csv
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/ecg_beats_2000.npz
+İki tabloyu patient_id sütunuyla birleştir. EKG dosyasındaki beats dizisi hasta × 12 derivasyon ×
+100 örnek boyutludur ve mikrovolt cinsindendir; satırları kayıt tablosundaki hastalarla aynı
+sıradadır. Atımları 1000'e bölerek milivolta çevir.
+2. Sonlanım: event değeri 1 ve followup_months değeri en fazla 36 olan hastalar için 1,
+followup_months değeri en az 36 olan öteki hastalar için 0. Olay olmadan 36 aydan kısa izlenen
+hastaları tablodan ve EKG dizisinden çıkar. patient_id sütunundaki numarası (örneğin VC-0001 için 1)
+1.000'e kadar olan hastalar eğitim, 1.001 ile 1.400 arasında olanlar doğrulama, ötekiler test
+kümesini oluştursun.
+3. Ekokardiyogram (lvef, lvedd_mm, lavi, e_e_prime, tapse_mm ve lv_mass_index) ve laboratuvar
+(ntprobnp değerinin doğal logaritması, egfr ve troponin değerinin doğal logaritması) için birer
+lojistik regresyon kur. Sütunları eğitim kümesindeki ortalama ve standart sapmayla standartlaştır ve
+düzenlileştirme için C değerini 0,01, 0,1, 1 ve 10 arasından, doğrulama kümesindeki AUC değeri en
+büyük olacak biçimde seç.
+4. EKG: Tek boyutlu evrişimli bir ağ kur: 12 derivasyonun her biri bir kanal olsun; her biri
+çekirdeği 5 olan ve uzunluğu koruyan tek boyutlu bir evrişim, batch normalizasyonu, ReLU ve 2'lik
+max pooling içeren, 32'şer kanallı üç blok; ardından her kanalın zaman boyunca ortalaması ve tek
+çıktılı bir doğrusal katman. Ağı Adam yöntemiyle (öğrenme hızı 0,001), her epoch'ta karıştırılan 64
+EKG'lik batch'ler ve ikili çapraz entropiyle 30 epoch eğit. Her batch'teki EKG'leri zamanda, −3 ile
++3 arasında rastgele seçilen bir örnek sayısı kadar döngüsel olarak kaydır. Her epoch'tan sonra
+doğrulama AUC değerini hesapla ve bu değerin en yüksek olduğu epoch'taki ağırlıkları kullan.
+5. Erken füzyon: Ekokardiyogram ve laboratuvar sütunlarına, EKG ağıyla hesaplanan olasılığın
+logitini (ln(p / (1 − p))) ekle ve aynı biçimde bir lojistik regresyon kur. Geç füzyon: Üç modelle
+hesaplanan olasılıkların logitlerini ortala ve yeniden olasılığa çevir. İstifleme: Doğrulama
+kümesinde, üç modelin logitleri üzerinde bir lojistik regresyon kur. Rastgelelik gereken her yerde
+2026 sayısını kullan.
+6. Altı modelle hesaplanan test AUC değerlerini auc_hf adlı bir sözlükte "ekokardiyogram",
+"laboratuvar", "EKG ağı", "erken füzyon", "geç füzyon" ve "istifleme" anahtarlarıyla sakla ve
+yazdır.
 ```
 
-**Beklenen sonuç.** Altı modelin test AUC değerleri 0,55 ile 0,95 arasındadır (auc_hf; eğitimin kodunda ekokardiyogram 0,828, laboratuvar 0,848, EKG ağı 0,636, erken füzyon 0,854, geç füzyon 0,856, istifleme 0,855).
+**Beklenen sonuç.** Altı modelle elde edilen test AUC değerleri 0,55 ile 0,95 arasındadır (auc_hf; eğitimin kodunda ekokardiyogram 0,828, laboratuvar 0,848, EKG ağı 0,636, erken füzyon 0,854, geç füzyon 0,856, istifleme 0,855).
 
 ## Durak 3: Göğüs ağrısında füzyon: HEART skoru, biyobelirteçler ve kalibrasyon
 
@@ -215,32 +240,35 @@ doğrulama kümesinde kurulan bir lojistik regresyon.
 
 ```text
 Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
-1. presentations_A.csv dosyasını Prompt 1.1'deki gibi indir ve oku.
-2. HEART skorunun beş öğesini hesapla. Öykü: hx_pressure, hx_radiation, hx_exertion, hx_sweating ve
-hx_nausea
-tipik, hx_sharp, hx_pleuritic, hx_positional ve hx_palpation atipik özelliklerdir; en az üç tipik ve
-hiç atipik
-özellik varsa 2, en fazla bir tipik ve en az bir atipik özellik varsa 0, öteki durumlarda 1. EKG:
-ecg_reading
-"ST elevation" ya da "ST depression" ise 2, "LBBB", "LVH with repolarisation changes" ya da "T-wave
-inversion"
-ise 1, öteki durumlarda 0. Yaş: 65 ve üstü 2, 45-64 1, öteki 0. Risk: known_cad 1 ise ya da smoker,
-diabetes, hypertension, hyperlipidaemia, obesity ve family_history sütunlarından en az üçü 1 ise 2,
-en az biri
-1 ise 1, öteki 0. Troponin: troponin_0h / troponin_url 3'ten büyükse 2, 1'den büyükse 1, öteki 0.
-Toplamın
-heart sütunuyla aynı olduğunu denetle.
-3. Test kümesinde HEART 0-3, 4-6 ve 7-10 gruplarında başvuru sayısını ve MACE oranını yazdır;
-HEART'ın test
-AUC değerini auc_heart adıyla sakla.
-4. Gelişteki erken uyarı modeli: Prompt 1.1'deki klinik tabloya hx_ ile başlayan dokuz sütunu,
-ecg_reading için
-"normal" dışındaki beş okumanın 1/0 sütunlarını ve log(troponin_0h / troponin_url) değerini ekle;
-Prompt
-1.1'deki gibi bir lojistik regresyon kur. Test AUC değerini auc_arrival adıyla sakla.
+1. Göğüs ağrısı ünitesine A hastanesinde yapılan başvuruların tablosunu şu adresten indir; dosya
+varsa yeniden indirme:
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/chest-pain/presentations_A.csv
+Tabloda her satır bir başvurudur; set sütununda kümenin adı (training, validation ya da test),
+mace30 sütununda 30 gün içinde MACE gelişip gelişmediği (1 ya da 0), heart sütununda ise kayıtlı
+HEART skoru yer almaktadır.
+2. HEART skorundaki beş öğeyi hesapla. Öykü: hx_pressure, hx_radiation, hx_exertion, hx_sweating ve
+hx_nausea tipik, hx_sharp, hx_pleuritic, hx_positional ve hx_palpation atipik özelliklerdir (1 var,
+0 yok); en az üç tipik özellik varsa ve hiç atipik özellik yoksa 2, en fazla bir tipik özellik ve en
+az bir atipik özellik varsa 0, öteki durumlarda 1. EKG: ecg_reading sütunu "ST elevation" ya da "ST
+depression" ise 2; "LBBB", "LVH with repolarisation changes" ya da "T-wave inversion" ise 1; öteki
+durumlarda 0. Yaş: 65 ve üstü 2, 45-64 1, öteki durumlarda 0. Risk faktörleri: known_cad 1 ise ya da
+smoker, diabetes, hypertension, hyperlipidaemia, obesity ve family_history sütunlarından en az üçü 1
+ise 2; bu sütunlardan en az biri 1 ise 1; öteki durumlarda 0. Troponin: troponin_0h / troponin_url
+oranı 3'ten büyükse 2, 1'den büyükse 1, öteki durumlarda 0. Beş öğenin toplamının heart sütunundaki
+değerle aynı olduğunu denetle.
+3. Test kümesinde HEART skoru 0-3, 4-6 ve 7-10 olan gruplarda başvuru sayısını ve MACE oranını
+yazdır. HEART skoruyla elde edilen test AUC değerini auc_heart adıyla sakla.
+4. Gelişteki erken uyarı modeli: Şu sütunlarla bir lojistik regresyon kur: age, sex sütunu M olan
+erkekler için 1 ve kadınlar için 0 olan bir cinsiyet sütunu, smoker, diabetes, hypertension,
+hyperlipidaemia, obesity, family_history, known_cad, heart_rate, sbp, egfr, adı hx_ ile başlayan
+dokuz sütun, ecg_reading sütunundaki normal dışındaki beş okumanın her biri için o okuma varsa 1,
+yoksa 0 olan bir sütun ve ln(troponin_0h / troponin_url). Sütunları eğitim kümesindeki ortalama ve
+standart sapmayla standartlaştır ve düzenlileştirme için C değerini 0,01, 0,1, 1 ve 10 arasından,
+doğrulama kümesindeki AUC değeri en büyük olacak biçimde seç. Test AUC değerini auc_arrival adıyla
+sakla.
 ```
 
-**Beklenen sonuç.** HEART skorunun test AUC değeri 0,903'tür (auc_heart); gelişteki modelinki 0,85 ile 0,95 arasındadır (auc_arrival; eğitimin kodunda 0,913).
+**Beklenen sonuç.** HEART skoruyla elde edilen test AUC değeri 0,903'tür (auc_heart); gelişteki modelle elde edilen değer 0,85 ile 0,95 arasındadır (auc_arrival; eğitimin kodunda 0,913).
 
 ### Uygulama 3.2: Biyobelirteç, klinik tablo ve görüntüleme: Füzyon HEART skoruna karşı
 
@@ -250,21 +278,34 @@ Prompt
 
 ```text
 Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
-1. presentations_A.csv dosyasını Prompt 1.1'deki gibi indir ve oku; klinik tablo, troponin ve
-ekokardiyogram
-için aynı üç sayı tablosunu oluştur.
-2. Üç tablonun erken füzyonunu ve yalnızca troponinin modelini Prompt 1.1'deki gibi kur.
-3. Test başvurularından yerine koyarak çekilen 2.000 bootstrap örneği oluştur
-(np.random.default_rng(2026);
-olay içermeyen ya da yalnızca olaydan oluşan örnekleri atla). Her örnekte füzyonun AUC değeri eksi
-HEART skorunun
-(heart sütunu) AUC değerini ve füzyonun AUC değeri eksi troponinin AUC değerini hesapla.
-4. Her karşılaştırma için farkların ortalamasını ve 2,5 ile 97,5 yüzdeliklerini diffs adlı bir
-sözlükte
-"HEART" ve "troponin" anahtarlarıyla sakla ve yazdır.
+1. Göğüs ağrısı ünitesine A hastanesinde yapılan başvuruların tablosunu şu adresten indir; dosya
+varsa yeniden indirme:
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/chest-pain/presentations_A.csv
+Tabloda her satır bir başvurudur; set sütununda kümenin adı (training, validation ya da test),
+mace30 sütununda 30 gün içinde MACE gelişip gelişmediği (1 ya da 0), heart sütununda ise kayıtlı
+HEART skoru yer almaktadır.
+2. Üç modalite için sayı tabloları oluştur. Klinik tablo: age, sex sütunu M olan erkekler için 1 ve
+kadınlar için 0 olan bir cinsiyet sütunu, smoker, diabetes, hypertension, hyperlipidaemia, obesity,
+family_history, known_cad, heart_rate, sbp ve egfr. Troponin: troponin_0h ve troponin_1h değerlerini
+troponin_url değerine bölerek üst referans sınırının katlarına çevir ve dört sütun oluştur:
+Gelişteki katın doğal logaritması, bir saat sonraki katın doğal logaritması (bir saat sonraki değer
+eksikse gelişteki kat kullanılsın), bir saat sonraki kat eksi gelişteki kat (eksikse 0) ve bir saat
+sonraki değerin ölçülüp ölçülmediği (1 ya da 0). Ekokardiyogram: echo_done, lvef (eksikse 60) ve
+rwma (eksikse 0).
+3. İki lojistik regresyon kur: Üç tablonun sütunlarını yan yana birleştiren erken füzyon ve yalnızca
+troponin tablosundaki sütunlarla kurulan bir troponin modeli. Her ikisinde de sütunları eğitim
+kümesindeki ortalama ve standart sapmayla standartlaştır ve düzenlileştirme için C değerini 0,01,
+0,1, 1 ve 10 arasından, doğrulama kümesindeki AUC değeri en büyük olacak biçimde seç.
+4. Test başvurularından yerine koyarak 2.000 bootstrap örneği çek; hiç olay içermeyen ya da yalnızca
+olaylardan oluşan örnekleri atla. Her örnekte iki farkı hesapla: Erken füzyonla hesaplanan AUC
+değeri eksi heart sütunundaki HEART skoruyla hesaplanan AUC değeri ve erken füzyonla hesaplanan AUC
+değeri eksi troponin modeliyle hesaplanan AUC değeri. Rastgelelik gereken her yerde 2026 sayısını
+kullan.
+5. Her karşılaştırma için farkların ortalamasını, 2,5 yüzdeliğini ve 97,5 yüzdeliğini bu sırayla
+diffs adlı bir sözlükte "HEART" ve "troponin" anahtarlarıyla sakla ve yazdır.
 ```
 
-**Beklenen sonuç.** Füzyonun HEART skoruna ve troponine göre farkları, ortalamaları ve yüzde 95 aralıklarıyla bir sözlükte yer almaktadır (diffs; eğitimin kodunda HEART'a göre −0,002, −0,026 ile 0,020 arası; troponine göre +0,018, 0,002 ile 0,035 arası).
+**Beklenen sonuç.** Erken füzyonla HEART skoru ve troponin arasındaki AUC farkları, ortalamaları ve yüzde 95 aralıklarıyla birlikte bir sözlükte yer almaktadır (diffs; eğitimin kodunda HEART skoruna göre −0,002, −0,026 ile 0,020 arası; troponine göre +0,018, 0,002 ile 0,035 arası).
 
 ### Uygulama 3.3: Kalibrasyon, aralıklar ve başka bir hastane
 
@@ -274,59 +315,116 @@ sözlükte
 
 ```text
 Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
-1. presentations_A.csv ve presentations_B.csv dosyalarını Prompt 1.1'deki gibi indir ve oku. A'da üç
-modalitenin
-(klinik tablo, troponin, ekokardiyogram) erken füzyonunu Prompt 1.1'deki gibi kur; B'nin tablolarını
-aynı
-fonksiyonlarla oluştur ve modeli B'ye yeniden eğitmeden uygula.
-2. Kalibrasyonu ölçen bir fonksiyon yaz: Kalibrasyon sabiti, eğim 1'e sabitken logitlere eklenip
-ortalama riski
-gözlenen orana eşitleyen kaymadır (Newton yöntemiyle bul); kalibrasyon eğimi, sonucun logitler
-üzerindeki
-lojistik regresyonunun katsayısıdır. A'nın test kümesinde ve B'de ortalama riski, gözlenen oranı,
-sabiti,
-eğimi ve Brier skorunu yazdır.
-3. B'nin ilk 300 hastasında kalibrasyon sabitini hesapla ve shift_B adıyla sakla. Bu kaymayı B'nin
-bütün
-hastalarının logitlerine ekleyerek yeni riskler hesapla.
-4. B'nin sonraki 700 hastasında güncellemeden önce ve sonra ortalama riski, gözlenen oranı, sabiti,
-eğimi,
-Brier skorunu ve AUC değerini yazdır.
+1. Göğüs ağrısı ünitesine A ve B hastanelerinde yapılan başvuruların tablolarını indir; dosyalar
+varsa yeniden indirme. Tablolar şu adreslerdedir:
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/chest-pain/presentations_A.csv
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/chest-pain/presentations_B.csv
+Her satır bir başvurudur; mace30 sütununda 30 gün içinde MACE gelişip gelişmediği (1 ya da 0) yer
+almaktadır. A hastanesindeki tabloda set sütununda kümenin adı (training, validation ya da test)
+bulunmaktadır; B hastanesindeki bütün başvurular dış doğrulama içindir.
+2. Üç modalite için sayı tabloları oluştur. Klinik tablo: age, sex sütunu M olan erkekler için 1 ve
+kadınlar için 0 olan bir cinsiyet sütunu, smoker, diabetes, hypertension, hyperlipidaemia, obesity,
+family_history, known_cad, heart_rate, sbp ve egfr. Troponin: troponin_0h ve troponin_1h değerlerini
+troponin_url değerine bölerek üst referans sınırının katlarına çevir ve dört sütun oluştur:
+Gelişteki katın doğal logaritması, bir saat sonraki katın doğal logaritması (bir saat sonraki değer
+eksikse gelişteki kat kullanılsın), bir saat sonraki kat eksi gelişteki kat (eksikse 0) ve bir saat
+sonraki değerin ölçülüp ölçülmediği (1 ya da 0). Ekokardiyogram: echo_done, lvef (eksikse 60) ve
+rwma (eksikse 0). Tabloları iki hastane için aynı kurallarla oluştur.
+3. A hastanesindeki başvurularla erken füzyonu kur: Üç tablonun sütunlarını yan yana birleştir ve
+bir lojistik regresyon kur. Sütunları eğitim kümesindeki ortalama ve standart sapmayla
+standartlaştır ve düzenlileştirme için C değerini 0,01, 0,1, 1 ve 10 arasından, doğrulama
+kümesindeki AUC değeri en büyük olacak biçimde seç. Modeli yeniden eğitmeden B hastanesindeki
+başvurulara uygula.
+4. Kalibrasyonu iki sayıyla ölç. Kalibrasyon sabiti, olasılıkların logitlerine eklendiğinde ortalama
+riski gözlenen olay oranına eşitleyen kaymadır; bu kaymayı Newton yöntemiyle bul. Kalibrasyon eğimi
+ise gözlenen sonuç, tek değişkeni logit olan ve düzenlileştirme kullanılmayan bir lojistik
+regresyonla modellendiğinde elde edilen katsayıdır. A hastanesindeki test kümesinde ve B
+hastanesindeki bütün başvurularda ortalama riski, gözlenen olay oranını, kalibrasyon sabitini,
+kalibrasyon eğimini ve Brier skorunu yazdır.
+5. B hastanesindeki ilk 300 başvuruda (tablodaki sırayla) kalibrasyon sabitini hesapla ve shift_B
+adıyla sakla. Bu kaymayı B hastanesindeki bütün başvurularda hesaplanan logitlere ekleyerek yeni
+riskler hesapla.
+6. B hastanesindeki sonraki 700 başvuruda, güncellemeden önce ve sonra ortalama riski, gözlenen olay
+oranını, kalibrasyon sabitini, kalibrasyon eğimini, Brier skorunu ve AUC değerini yazdır.
 ```
 
-**Beklenen sonuç.** B hastanesinin ilk 300 hastasıyla öğrenilen kayma 0,2 ile 0,9 arasındadır (shift_B; eğitimin kodunda 0,222).
+**Beklenen sonuç.** B hastanesindeki ilk 300 başvuruyla öğrenilen kayma 0,2 ile 0,9 arasındadır (shift_B; eğitimin kodunda 0,222).
 
 ## Haftanın projesi: Gerçek zamanlı MACE tahmini: Triyaj senaryosu simülasyonu
 
 [Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-08/NB08_cok_modlu_yapay_zeka_ve_veri_fuzyonu.ipynb#scrollTo=project)
 
 ```text
-Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
-1. Göğüs ağrısı ünitesinin A ve B hastanelerindeki başvurularını ve EKG'lerin medyan atımlarını
-Prompt 1.1 ve Prompt 1.2'deki gibi indir. Klinik tablo, troponin (iki değer), ekokardiyogram, EKG
-ağı ve triyaj notu için Prompt 1.1 ve Prompt 1.2'deki beş tek modaliteli modeli A'nın eğitim
-kümesinde kur.
-2. Gelişteki model: Klinik tablonun, yalnızca log(troponin_0h / troponin_url) değeriyle kurulan bir
-troponin modelinin, EKG ağının ve triyaj notunun olasılıklarının logitleri üzerinde doğrulama
-kümesinde bir lojistik regresyon (istifleme). Bir saat sonraki model: Beş tek modaliteli modelin
-logitleri üzerinde aynı biçimde istifleme. İki modelin test AUC değerlerini 2.000 bootstrap
-örneğinden hesaplanan aralıklarla yazdır.
-3. Doğrulama kümesinde üç eşik seç: Gelişteki model için olayların en az yüzde 99'unu eşiğin üstünde
-tutan en büyük eşik (t0); bir saat sonraki model için doğrulama hastalarından HEART skoru 0-3
-olanlar kadar hastayı eve gönderen eşik (t1); yatış için yüzde 20 risk.
-4. A'nın test başvurularını geliş sırasıyla karara bağla: Gelişteki risk t0'a eşit ya da küçükse
-gelişte eve; değilse bir saat sonraki risk t1'e eşit ya da küçükse 1. saatte eve, yüzde 20'ye eşit
-ya da büyükse yatış, öteki durumlarda gözlem. Her karar için başvuru sayısını, MACE sayısını ve MACE
-oranını yüzde 95 Wilson aralığıyla yazdır; eve gönderilenlerin toplamını HEART 0-3 ile karşılaştır.
-Eve gönderilenlerdeki (MACE, başvuru) sayılarını home_mace adıyla sakla.
-5. Bir saat sonraki modelin, "HEART 4 ve üstünü yatır" kuralının ve herkesi yatırmanın net yarar
-eğrisini yüzde 1 ile 30 arasındaki eşik olasılıklarında çiz.
-6. B'de iki modelin kalibrasyon sabitini ilk 300 hastada hesapla, logitlere ekle ve sonraki 700
-hastayı aynı eşiklerle karara bağla. CP-3304 numaralı hastanın gelişteki ve bir saat sonraki riskini
-ve kararını yazdır; kararı case_decision adıyla sakla.
+Python ile tek bir kod hücresinde çalışan bir uygulama yaz. Derin öğrenme için PyTorch kullan.
+1. Göğüs ağrısı ünitesine A ve B hastanelerinde yapılan başvuruların tablolarını ve gelişte çekilen
+EKG'lerin medyan atımlarını indir; dosyalar varsa yeniden indirme. Dosyalar şu adreslerdedir:
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/chest-pain/presentations_A.csv
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/chest-pain/presentations_B.csv
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/chest-pain/ecg_beats_A.npz
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/chest-pain/ecg_beats_B.npz
+Her satır bir başvurudur; patient_id sütununda başvurunun numarası (örneğin CP-3304), mace30
+sütununda 30 gün içinde MACE gelişip gelişmediği (1 ya da 0), heart sütununda HEART skoru, note_tr
+sütununda ise Türkçe triyaj notu yer almaktadır. A hastanesindeki tabloda set sütununda kümenin adı
+(training, validation ya da test) bulunmaktadır; B hastanesindeki bütün başvurular dış doğrulama
+içindir. EKG dosyalarındaki beats dizileri başvuru × 12 derivasyon × 100 örnek boyutludur ve
+mikrovolt cinsindendir; satırları tablolardaki başvurularla aynı sıradadır. Atımları 1000'e bölerek
+milivolta çevir. Bütün tabloları iki hastane için aynı kurallarla oluştur ve bütün modelleri A
+hastanesindeki eğitim kümesiyle kur.
+2. Beş tek modaliteli model kur. Klinik tablo: age, sex sütunu M olan erkekler için 1 ve kadınlar
+için 0 olan bir cinsiyet sütunu, smoker, diabetes, hypertension, hyperlipidaemia, obesity,
+family_history, known_cad, heart_rate, sbp ve egfr. Troponin: troponin_0h ve troponin_1h değerlerini
+troponin_url değerine bölerek üst referans sınırının katlarına çevir ve dört sütun oluştur:
+Gelişteki katın doğal logaritması, bir saat sonraki katın doğal logaritması (bir saat sonraki değer
+eksikse gelişteki kat kullanılsın), bir saat sonraki kat eksi gelişteki kat (eksikse 0) ve bir saat
+sonraki değerin ölçülüp ölçülmediği (1 ya da 0). Ekokardiyogram: echo_done, lvef (eksikse 60) ve
+rwma (eksikse 0). Bu üç tablonun her biri için bir lojistik regresyon kur. Sütunları eğitim
+kümesindeki ortalama ve standart sapmayla standartlaştır ve düzenlileştirme için C değerini 0,01,
+0,1, 1 ve 10 arasından, doğrulama kümesindeki AUC değeri en büyük olacak biçimde seç. Triyaj notu:
+Notları TF-IDF ile sayılara çevir; tek kelimeleri ve ardışık kelime çiftlerini kullan, 3'ten az
+notta geçen terimleri at ve terim sıklığı yerine 1 + ln(terim sıklığı) değerini kullan. TF-IDF
+tablosunu tekil değer ayrışımıyla (SVD) 20 sayıya indir. TF-IDF'yi ve ayrışımı yalnızca eğitim
+kümesindeki notlarla öğren. Bu 20 sayı üzerinde bir lojistik regresyon kur. Sütunları eğitim
+kümesindeki ortalama ve standart sapmayla standartlaştır ve düzenlileştirme için C değerini 0,01,
+0,1, 1 ve 10 arasından, doğrulama kümesindeki AUC değeri en büyük olacak biçimde seç. EKG: Tek
+boyutlu evrişimli bir ağ kur: 12 derivasyonun her biri bir kanal olsun; her biri çekirdeği 5 olan ve
+uzunluğu koruyan tek boyutlu bir evrişim, batch normalizasyonu, ReLU ve 2'lik max pooling içeren,
+32'şer kanallı üç blok; ardından her kanalın zaman boyunca ortalaması ve tek çıktılı bir doğrusal
+katman. Ağı Adam yöntemiyle (öğrenme hızı 0,001), her epoch'ta karıştırılan 64 EKG'lik batch'ler ve
+ikili çapraz entropiyle 15 epoch eğit. Her batch'teki EKG'leri zamanda, −3 ile +3 arasında rastgele
+seçilen bir örnek sayısı kadar döngüsel olarak kaydır. Her epoch'tan sonra doğrulama AUC değerini
+hesapla ve bu değerin en yüksek olduğu epoch'taki ağırlıkları kullan. Rastgelelik gereken her yerde
+2026 sayısını kullan.
+3. Gelişteki model: Yalnızca gelişteki katın doğal logaritmasıyla bir troponin modeli daha kur.
+Doğrulama kümesinde; klinik tablo modeli, bu troponin modeli, EKG ağı ve triyaj notu modeliyle
+hesaplanan olasılıkların logitleri (ln(p / (1 − p))) üzerinde bir lojistik regresyon kur
+(istifleme). Bir saat sonraki model: Doğrulama kümesinde, beş tek modaliteli modelin logitleri
+üzerinde aynı biçimde bir lojistik regresyon kur. İki modelin test AUC değerlerini, test
+başvurularından yerine koyarak çekilen 2.000 bootstrap örneğiyle hesaplanan yüzde 95 aralıklarıyla
+birlikte yazdır.
+4. Doğrulama kümesinde üç eşik seç. t0: Riski t0'a eşit ya da t0'dan küçük başvurulardaki olay
+sayısı doğrulama kümesindeki bütün olayların yüzde 1'ini geçmeyecek biçimde seçilebilecek en büyük
+gelişteki risk değeri. t1: Bir saat sonraki risklerin küçükten büyüğe sıralamasında, doğrulama
+kümesinde HEART skoru 0-3 olan başvuru sayısı kadar başvuruyu eşiğe eşit ya da eşikten küçük bırakan
+değer. Yatış eşiği ise yüzde 20 risktir.
+5. A hastanesindeki test başvurularını tablodaki sırayla karara bağla: Gelişteki risk t0'a eşit ya
+da t0'dan küçükse "gelişte eve"; değilse bir saat sonraki risk t1'e eşit ya da t1'den küçükse "1.
+saatte eve", yüzde 20'ye eşit ya da yüzde 20'den büyükse "yatış", öteki durumlarda "gözlem". Her
+karar için başvuru sayısını, MACE sayısını ve MACE oranını yüzde 95 Wilson aralığıyla yazdır; eve
+gönderilen başvuruların toplamını HEART skoru 0-3 olan başvurularla karşılaştır. Eve gönderilen
+başvurulardaki MACE sayısını ve başvuru sayısını bu sırayla home_mace adıyla sakla.
+6. A hastanesindeki test kümesinde üç seçeneğin net yarar eğrisini yüzde 1 ile 30 arasındaki eşik
+olasılıklarında (t) çiz: Bir saat sonraki model, HEART skoru 4 ve üstü olanları yatırma kuralı ve
+herkesi yatırma. Net yarar, yatırılan başvurularda başvuru başına doğru pozitif sayısından, t / (1 −
+t) ile çarpılmış başvuru başına yanlış pozitif sayısının çıkarılmasıyla bulunur.
+7. B hastanesindeki ilk 300 başvuruda iki modelin kalibrasyon sabitini hesapla; kalibrasyon sabiti,
+logitlere eklendiğinde ortalama riski gözlenen olay oranına eşitleyen kaymadır ve Newton yöntemiyle
+bulunur. Kaymaları B hastanesindeki logitlere ekle, sonraki 700 başvuruyu aynı eşiklerle aynı
+biçimde karara bağla ve özeti yazdır.
+8. A hastanesindeki test kümesinde yer alan CP-3304 numaralı başvurunun gelişteki ve bir saat
+sonraki riskini ve kararını yazdır; kararı case_decision adıyla sakla.
 ```
 
-**Beklenen sonuç.** Eve gönderilen başvurulardaki MACE oranı yüzde 5'in altındadır (home_mace; eğitimin kodunda 376 başvuruda 6 MACE) ve CP-3304 numaralı hastanın kararı case_decision adıyla saklanmaktadır (eğitimin kodunda yatış).
+**Beklenen sonuç.** Eve gönderilen başvurulardaki MACE oranı yüzde 5'in altındadır (home_mace; eğitimin kodunda 376 başvuruda 6 MACE) ve CP-3304 numaralı başvuru için verilen karar case_decision adıyla saklanmaktadır (eğitimin kodunda yatış).
 
 ## Düzeltme promptu
 

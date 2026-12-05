@@ -43,34 +43,28 @@ The prompts contain no patient data, and no patient data may be added to them. R
 #### Prompt 1.1: Early and late fusion of three modalities
 
 ```text
-Write an application that runs in a single code cell of Python.
-1. Download the presentations of hospital A of the chest pain unit from
+Write an application in Python that runs in a single code cell.
+1. Download the table of the presentations to the chest pain unit of hospital A from this address;
+do not download it again if the file is there:
 https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/chest-pain/presentations_A.csv
-(do not download it again if the file is already there) and read it. The column set gives the sets
-training,
-validation and test, and the column mace30 gives MACE within 30 days (1 or 0).
-2. Make tables of numbers for three modalities. Clinical table: age, male (1 for men), smoker,
-diabetes,
-hypertension, hyperlipidaemia, obesity, family_history, known_cad, heart_rate, sbp and egfr.
-Troponin: divide
-troponin_0h and troponin_1h by troponin_url to get multiples; the log of the multiple at arrival,
-the log of the
-multiple after one hour (the multiple at arrival when it is missing), the change in one hour (0 when
-missing)
-and whether the second value exists (1 or 0). Echocardiogram: echo_done, lvef (60 when missing) and
-rwma
-(0 when missing).
-3. For each modality fit a logistic regression that standardises the columns (max_iter=5000); choose
-C among
-0.01, 0.1, 1 and 10 by the largest validation AUC.
+Each row of the table is a presentation; the column set gives the set (training, validation or
+test), and the column mace30 tells whether MACE occurred within 30 days (1 or 0).
+2. Make tables of numbers for three modalities. Clinical table: age, a sex column that is 1 for men
+(M in the column sex) and 0 for women, smoker, diabetes, hypertension, hyperlipidaemia, obesity,
+family_history, known_cad, heart_rate, sbp and egfr. Troponin: divide troponin_0h and troponin_1h by
+troponin_url to turn them into multiples of the upper reference limit, and make four columns: the
+natural logarithm of the multiple at arrival, the natural logarithm of the multiple after one hour
+(the multiple at arrival when the value after one hour is missing), the multiple after one hour
+minus the multiple at arrival (0 when missing) and whether the value after one hour was measured (1
+or 0). Echocardiogram: echo_done, lvef (60 when missing) and rwma (0 when missing).
+3. Fit a logistic regression for each modality. Standardise the columns with the mean and standard
+deviation of the training set, and for the regularisation choose C among 0.01, 0.1, 1 and 10 so that
+the AUC on the validation set is largest.
 4. Early fusion: put the columns of the three tables side by side and fit a logistic regression in
-the same
-way. Late fusion: take the mean of the logits (ln(p/(1−p))) of the probabilities of the three models
-and turn
-it back into a probability.
-5. Print the test AUC of the five models; keep the one of early fusion as auc_early and the one of
-late fusion
-as auc_late.
+the same way. Late fusion: turn the probabilities of the three models into logits (ln(p / (1 − p))),
+average the logits and turn the mean back into a probability.
+5. Print the test AUC of the five models (the three modalities, early fusion and late fusion). Store
+the test AUC of early fusion as auc_early and that of late fusion as auc_late.
 ```
 
 **Expected result.** The test AUCs of early fusion and late fusion of the three modalities lie between 0.85 and 0.95 (auc_early and auc_late; 0.900 and 0.904 in the code of the course).
@@ -82,33 +76,33 @@ as auc_late.
 #### Prompt 1.2: The triage note and the ECG signal
 
 ```text
-Write an application that runs in a single code cell of Python.
-1. Download presentations_A.csv and ecg_beats_A.npz from
-https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/chest-pain/
-(do not download a file again if it is already there). In the CSV, the column set gives the sets
-training,
-validation and test, the column mace30 MACE within 30 days and the column note_en the English triage
-note.
-The array beats of the NPZ file (presentation × 12 leads × 100 samples, microvolts) holds the median
-beats of
-the ECG at arrival, in the same order of rows as the CSV.
-2. Triage note: Let TfidfVectorizer(ngram_range=(1, 2), min_df=3, sublinear_tf=True) and
-TruncatedSVD(n_components=20, random_state=2026) learn from the training notes only. Fit a logistic
-regression
-that standardises the 20 columns; choose C among 0.01, 0.1, 1 and 10 by the validation AUC. Keep the
-test AUC
-as auc_note.
-3. ECG: Divide the beats by 1000 to get millivolts. Build a one-dimensional convolutional network
-with
-PyTorch: three blocks of 12 → 32 → 32 → 32 channels, each made of Conv1d (kernel 5, padding 2),
-BatchNorm1d,
-ReLU and MaxPool1d(2), the mean of the channels over time and a linear layer with one output. Build
-it with
-torch.manual_seed(2026); train it with Adam (learning rate 0.001), groups of 64 ECGs,
-BCEWithLogitsLoss and
-15 epochs; shift every group at random in time by −3 to +3 samples (torch.roll), and keep the
-weights of the
-epoch with the best validation AUC. Keep the test AUC as auc_ecg.
+Write an application in Python that runs in a single code cell. Use PyTorch for deep learning.
+1. Download the table of the presentations to the chest pain unit of hospital A and the median beats
+of the ECGs recorded at arrival; do not download the files again if they are there. The table and
+the ECGs are at these addresses:
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/chest-pain/presentations_A.csv
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/chest-pain/ecg_beats_A.npz
+Each row of the table is a presentation; the column set gives the set (training, validation or
+test), the column mace30 tells whether MACE occurred within 30 days (1 or 0), and the column note_en
+holds the triage note in English. The array beats in the ECG file has the shape presentation × 12
+leads × 100 samples, in microvolts; its rows are in the same order as the presentations in the
+table.
+2. Triage note: turn the notes into numbers with TF-IDF; use single words and pairs of consecutive
+words, drop the terms found in fewer than 3 notes, and use 1 + ln(term frequency) instead of the
+term frequency. Reduce the TF-IDF table to 20 numbers with the singular value decomposition (SVD).
+Learn the TF-IDF and the decomposition only from the notes of the training set. Fit a logistic
+regression on these 20 numbers. Standardise the columns with the mean and standard deviation of the
+training set, and for the regularisation choose C among 0.01, 0.1, 1 and 10 so that the AUC on the
+validation set is largest. Store the test AUC as auc_note.
+3. ECG: divide the beats by 1000 to turn them into millivolts. Build a one-dimensional convolutional
+network: each of the 12 leads is one channel; three blocks with 32 channels each, every block with a
+one-dimensional convolution with a kernel of 5 that keeps the length, batch normalisation, ReLU and
+max pooling by 2; then the mean of each channel over time and a linear layer with one output. Train
+the network with the Adam method (learning rate 0.001), in batches of 64 ECGs that are shuffled in
+every epoch, with the binary cross entropy for 15 epochs. Shift the ECGs of every batch in time,
+circularly, by a number of samples chosen at random between −3 and +3. After every epoch compute the
+validation AUC, and use the weights of the epoch with the highest value. Store the test AUC as
+auc_ecg. Use the number 2026 wherever randomness is needed.
 ```
 
 **Expected result.** The test AUC of the triage note lies between 0.70 and 0.85 (auc_note; 0.775 in the code of the course), and that of the ECG network between 0.65 and 0.85 (auc_ecg; 0.740).
@@ -120,35 +114,40 @@ epoch with the best validation AUC. Keep the test AUC as auc_ecg.
 #### Prompt 1.3: Modalities as tokens
 
 ```text
-Write an application that runs in a single code cell of Python.
-1. Download and read presentations_A.csv as in prompt 1.1 and make the same three tables of numbers
-for the
-clinical table, troponin and the echocardiogram. Standardise every table with a StandardScaler
-learned on the
-training set. Make a mask of patient × 3 values of True and False that masks the echocardiogram
-token in the
-patients whose echo_done is 0.
-2. Write an attention-based fusion network with PyTorch: Turn every modality into a token of 32
-numbers with
-its own linear layer and add a learned vector that tells the kind of the modality; put a learned
-class token
-at the start. Pass the tokens through two transformer blocks with 4 heads, layer normalisation and
-residual
-connections; in the attention scores, set the tokens that are False in the mask to minus infinity
-before the
-softmax, and keep the attention weights. Send the class token to a layer with one output.
-3. Build the network with torch.manual_seed(2026); train it with Adam (learning rate 0.001,
-weight_decay 1e-4),
-groups of 64 patients, BCEWithLogitsLoss and 40 epochs; during training hide every present modality
-with a
-probability of 0.15, and keep the weights of the epoch with the best validation AUC. Keep the test
-AUC as
-auc_attention.
-4. In the test patients, take the weights of the class token over the three modality tokens from the
-attention
-of the last block, averaged over the heads, scale them to add up to 1 for every patient, and keep
-the mean share
-of every modality in a dictionary named attention_share.
+Write an application in Python that runs in a single code cell. Use PyTorch for deep learning.
+1. Download the table of the presentations to the chest pain unit of hospital A from this address;
+do not download it again if the file is there:
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/chest-pain/presentations_A.csv
+Each row of the table is a presentation; the column set gives the set (training, validation or
+test), and the column mace30 tells whether MACE occurred within 30 days (1 or 0).
+2. Make tables of numbers for three modalities. Clinical table: age, a sex column that is 1 for men
+(M in the column sex) and 0 for women, smoker, diabetes, hypertension, hyperlipidaemia, obesity,
+family_history, known_cad, heart_rate, sbp and egfr. Troponin: divide troponin_0h and troponin_1h by
+troponin_url to turn them into multiples of the upper reference limit, and make four columns: the
+natural logarithm of the multiple at arrival, the natural logarithm of the multiple after one hour
+(the multiple at arrival when the value after one hour is missing), the multiple after one hour
+minus the multiple at arrival (0 when missing) and whether the value after one hour was measured (1
+or 0). Echocardiogram: echo_done, lvef (60 when missing) and rwma (0 when missing). Standardise each
+table with the mean and standard deviation of the training set. In the presentations without an
+echocardiogram (echo_done is 0), the echocardiogram token is masked.
+3. Build an attention-based fusion network: the numbers of each modality are turned into a token of
+32 numbers by a linear layer of their own, and a learned vector that shows the type of the modality
+is added to each token. A learned class token is put in front of the tokens. The tokens pass through
+two Transformer blocks; each block has first layer normalisation and self-attention with 4 heads,
+then layer normalisation and a two-layer network (32 → 64 → 32, with GELU between); both are added
+to their input through residual connections. In the self-attention, the scores of masked tokens are
+set to minus infinity before the softmax, and the attention weights are kept. After a last layer
+normalisation, the class token goes to a linear layer with one output.
+4. Train the network with the Adam method (learning rate 0.001, weight decay 0.0001), in batches of
+64 presentations that are shuffled in every epoch, with the binary cross entropy for 40 epochs.
+During training, mask each available modality with a probability of 0.15 in every batch; when all
+modalities of a presentation are masked, leave the token of the clinical table open. After every
+epoch compute the validation AUC, and use the weights of the epoch with the highest value. Store the
+test AUC as auc_attention. Use the number 2026 wherever randomness is needed.
+5. In the test presentations, take from the attention weights of the last block the weights that go
+from the class token to the three modality tokens, average them over the heads, and scale the three
+weights of each presentation so that they sum to 1. Store the mean share of each modality in a
+dictionary named attention_share with the keys "clinical table", "troponin" and "echocardiogram".
 ```
 
 **Expected result.** The test AUC of attention-based fusion lies between 0.85 and 0.95 (auc_attention; 0.901 in the code of the course). The shares of the modalities in the attention are in a dictionary that sums to 1 (attention_share; clinical table 0.51, troponin 0.30, echocardiogram 0.19).
@@ -162,20 +161,29 @@ of every modality in a dictionary named attention_share.
 #### Prompt 2.1: When a modality is missing at test time
 
 ```text
-Write an application that runs in a single code cell of Python.
-1. Download and read presentations_A.csv as in prompt 1.1, make the same three tables of numbers for
-the
-clinical table, troponin and the echocardiogram, put them side by side and fit an early fusion
-logistic
-regression as in prompt 1.1 (choose C by the validation AUC).
-2. Evaluate the model on the test set and put its test AUC into a dictionary named hidden_auc under
-the key
-"none".
-3. For each modality, in a copy of the test table, put the means of the training set into all
-columns of that
-modality; compute the test AUC without retraining the model and put it into hidden_auc under the
-name of the
-modality. Print the dictionary with three decimals.
+Write an application in Python that runs in a single code cell.
+1. Download the table of the presentations to the chest pain unit of hospital A from this address;
+do not download it again if the file is there:
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/chest-pain/presentations_A.csv
+Each row of the table is a presentation; the column set gives the set (training, validation or
+test), and the column mace30 tells whether MACE occurred within 30 days (1 or 0).
+2. Make tables of numbers for three modalities. Clinical table: age, a sex column that is 1 for men
+(M in the column sex) and 0 for women, smoker, diabetes, hypertension, hyperlipidaemia, obesity,
+family_history, known_cad, heart_rate, sbp and egfr. Troponin: divide troponin_0h and troponin_1h by
+troponin_url to turn them into multiples of the upper reference limit, and make four columns: the
+natural logarithm of the multiple at arrival, the natural logarithm of the multiple after one hour
+(the multiple at arrival when the value after one hour is missing), the multiple after one hour
+minus the multiple at arrival (0 when missing) and whether the value after one hour was measured (1
+or 0). Echocardiogram: echo_done, lvef (60 when missing) and rwma (0 when missing).
+3. Early fusion: put the columns of the three tables side by side and fit a logistic regression.
+Standardise the columns with the mean and standard deviation of the training set, and for the
+regularisation choose C among 0.01, 0.1, 1 and 10 so that the AUC on the validation set is largest.
+4. Evaluate the model on the test set and put its test AUC into a dictionary named hidden_auc under
+the key "none".
+5. For the clinical table, troponin and the echocardiogram in turn, in a copy of the test table,
+write into every column of that modality the mean of the column in the training set. Compute the
+test AUC without retraining the model and put it into hidden_auc under the keys "clinical table",
+"troponin" and "echocardiogram". Print the dictionary with three decimals.
 ```
 
 **Expected result.** The test AUC of early fusion drops when a modality is hidden (hidden_auc; in the code of the course 0.900 with nothing hidden, 0.888 without the clinical table, 0.817 without troponin and 0.893 without the echocardiogram).
@@ -187,34 +195,41 @@ modality. Print the dictionary with three decimals.
 #### Prompt 2.2: Three modalities for the risk of heart failure
 
 ```text
-Write an application that runs in a single code cell of Python.
-1. Download registry_2000.csv, followup.csv and ecg_beats_2000.npz from
-https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/
-(do not download a file again if it is already there). Join the two tables on patient_id. The array
-beats of
-the NPZ file (patient × 12 × 100, microvolts) is in the same order as the table; divide it by 1000
-to get
-millivolts.
+Write an application in Python that runs in a single code cell. Use PyTorch for deep learning.
+1. Download the table of the 2,000 patients in the registry of the virtual clinic, the follow-up
+table and the median beats of the ECGs; do not download the files again if they are there. The files
+are at these addresses:
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/registry_2000.csv
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/followup.csv
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/ecg_beats_2000.npz
+Join the two tables on the column patient_id. The array beats in the ECG file has the shape patient
+× 12 leads × 100 samples, in microvolts; its rows are in the same order as the patients in the
+registry table. Divide the beats by 1000 to turn them into millivolts.
 2. Outcome: 1 for the patients whose event is 1 and whose followup_months is at most 36, 0 for the
-other
-patients whose followup_months is at least 36; remove the patients followed for less than 36 months
-without an
-event from the table and the array. Patients whose number (1 in VC-0001) is at most 1,000 form the
-training set,
-those up to 1,400 the validation set and the others the test set.
-3. Fit a logistic regression that standardises its columns for the echocardiogram (lvef, lvedd_mm,
-lavi,
-e_e_prime, tapse_mm, lv_mass_index) and one for the laboratory (the log of ntprobnp, egfr, the log
-of troponin);
-choose C among 0.01, 0.1, 1 and 10 by the validation AUC.
-4. For the ECG, train the one-dimensional convolutional network of prompt 1.2 on the median beats
-for 30 epochs.
-5. Early fusion: add the logit of the probability of the ECG network to the columns of the
-echocardiogram and
-the laboratory and fit a logistic regression. Late fusion: the mean of the logits of the three
-models.
-Stacking: a logistic regression on the three logits, fitted on the validation set.
-6. Keep the test AUC of the six models in a dictionary named auc_hf and print it.
+other patients whose followup_months is at least 36. Remove from the table and from the ECG array
+the patients followed for less than 36 months without an event. The patients whose number in the
+column patient_id (for example 1 for VC-0001) is up to 1,000 form the training set, those from 1,001
+to 1,400 the validation set, and the others the test set.
+3. Fit a logistic regression for the echocardiogram (lvef, lvedd_mm, lavi, e_e_prime, tapse_mm and
+lv_mass_index) and one for the laboratory (the natural logarithm of ntprobnp, egfr and the natural
+logarithm of troponin). Standardise the columns with the mean and standard deviation of the training
+set, and for the regularisation choose C among 0.01, 0.1, 1 and 10 so that the AUC on the validation
+set is largest.
+4. ECG: Build a one-dimensional convolutional network: each of the 12 leads is one channel; three
+blocks with 32 channels each, every block with a one-dimensional convolution with a kernel of 5 that
+keeps the length, batch normalisation, ReLU and max pooling by 2; then the mean of each channel over
+time and a linear layer with one output. Train the network with the Adam method (learning rate
+0.001), in batches of 64 ECGs that are shuffled in every epoch, with the binary cross entropy for 30
+epochs. Shift the ECGs of every batch in time, circularly, by a number of samples chosen at random
+between −3 and +3. After every epoch compute the validation AUC, and use the weights of the epoch
+with the highest value.
+5. Early fusion: add to the columns of the echocardiogram and the laboratory the logit (ln(p / (1 −
+p))) of the probability of the ECG network, and fit a logistic regression in the same way. Late
+fusion: average the logits of the probabilities of the three models and turn the mean back into a
+probability. Stacking: on the validation set, fit a logistic regression on the logits of the three
+models. Use the number 2026 wherever randomness is needed.
+6. Store the test AUC of the six models in a dictionary named auc_hf with the keys "echocardiogram",
+"laboratory", "ECG network", "early fusion", "late fusion" and "stacking", and print it.
 ```
 
 **Expected result.** The test AUCs of the six models lie between 0.55 and 0.95 (auc_hf; in the code of the course echocardiogram 0.828, laboratory 0.848, ECG network 0.636, early fusion 0.854, late fusion 0.856, stacking 0.855).
@@ -228,29 +243,33 @@ Stacking: a logistic regression on the three logits, fitted on the validation se
 #### Prompt 3.1: The HEART score and the model at arrival
 
 ```text
-Write an application that runs in a single code cell of Python.
-1. Download and read presentations_A.csv as in prompt 1.1.
+Write an application in Python that runs in a single code cell.
+1. Download the table of the presentations to the chest pain unit of hospital A from this address;
+do not download it again if the file is there:
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/chest-pain/presentations_A.csv
+Each row of the table is a presentation; the column set gives the set (training, validation or
+test), the column mace30 tells whether MACE occurred within 30 days (1 or 0), and the column heart
+holds the recorded HEART score.
 2. Compute the five items of the HEART score. History: hx_pressure, hx_radiation, hx_exertion,
-hx_sweating and
-hx_nausea are typical, hx_sharp, hx_pleuritic, hx_positional and hx_palpation atypical features; 2
-with at least
-three typical and no atypical features, 0 with at most one typical and at least one atypical
-feature, 1
-otherwise. ECG: 2 if ecg_reading is "ST elevation" or "ST depression", 1 if it is "LBBB", "LVH with
-repolarisation changes" or "T-wave inversion", 0 otherwise. Age: 2 for 65 and older, 1 for 45 to 64,
-0
-otherwise. Risk: 2 if known_cad is 1 or at least three of smoker, diabetes, hypertension,
-hyperlipidaemia,
-obesity and family_history are 1, 1 if at least one is 1, 0 otherwise. Troponin: 2 if troponin_0h /
-troponin_url is above 3, 1 if above 1, 0 otherwise. Check that the sum equals the column heart.
-3. Print the number of presentations and the share of MACE of the groups HEART 0-3, 4-6 and 7-10 in
-the test
-set; keep the test AUC of HEART as auc_heart.
-4. The early warning model at arrival: add the nine columns that start with hx_, 1/0 columns for the
-five
-readings of ecg_reading other than "normal" and log(troponin_0h / troponin_url) to the clinical
-table of prompt
-1.1; fit a logistic regression as in prompt 1.1. Keep the test AUC as auc_arrival.
+hx_sweating and hx_nausea are typical, hx_sharp, hx_pleuritic, hx_positional and hx_palpation
+atypical features (1 present, 0 absent); 2 when there are at least three typical and no atypical
+features, 0 when there is at most one typical and at least one atypical feature, 1 otherwise. ECG: 2
+when ecg_reading is "ST elevation" or "ST depression"; 1 when it is "LBBB", "LVH with repolarisation
+changes" or "T-wave inversion"; 0 otherwise. Age: 2 for 65 and over, 1 for 45-64, 0 otherwise. Risk
+factors: 2 when known_cad is 1 or when at least three of the columns smoker, diabetes, hypertension,
+hyperlipidaemia, obesity and family_history are 1; 1 when at least one of these columns is 1; 0
+otherwise. Troponin: 2 when the ratio troponin_0h / troponin_url is above 3, 1 when it is above 1, 0
+otherwise. Check that the sum of the five items equals the value in the column heart.
+3. In the test set, print the number of presentations and the MACE rate in the groups with a HEART
+score of 0-3, 4-6 and 7-10. Store the test AUC of the HEART score as auc_heart.
+4. Early warning model at arrival: fit a logistic regression with these columns: age, a sex column
+that is 1 for men (M in the column sex) and 0 for women, smoker, diabetes, hypertension,
+hyperlipidaemia, obesity, family_history, known_cad, heart_rate, sbp, egfr, the nine columns whose
+names start with hx_, for each of the five readings of ecg_reading other than normal a column that
+is 1 when that reading is present and 0 otherwise, and ln(troponin_0h / troponin_url). Standardise
+the columns with the mean and standard deviation of the training set, and for the regularisation
+choose C among 0.01, 0.1, 1 and 10 so that the AUC on the validation set is largest. Store the test
+AUC as auc_arrival.
 ```
 
 **Expected result.** The test AUC of the HEART score is 0.903 (auc_heart), and that of the model at arrival lies between 0.85 and 0.95 (auc_arrival; 0.913 in the code of the course).
@@ -262,19 +281,32 @@ table of prompt
 #### Prompt 3.2: Fusion against the HEART score and troponin
 
 ```text
-Write an application that runs in a single code cell of Python.
-1. Download and read presentations_A.csv as in prompt 1.1 and make the same three tables of numbers
-for the
-clinical table, troponin and the echocardiogram.
-2. Fit early fusion of the three tables and a model of troponin alone as in prompt 1.1.
-3. Make 2,000 bootstrap samples of the test presentations drawn with replacement
-(np.random.default_rng(2026);
-skip samples without events or with events only). In every sample compute the AUC of fusion minus
-the AUC of the
-HEART score (the column heart) and the AUC of fusion minus the AUC of troponin.
-4. For each comparison keep the mean of the differences and their 2.5 and 97.5 percentiles in a
-dictionary named
-diffs under the keys "HEART" and "troponin", and print it.
+Write an application in Python that runs in a single code cell.
+1. Download the table of the presentations to the chest pain unit of hospital A from this address;
+do not download it again if the file is there:
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/chest-pain/presentations_A.csv
+Each row of the table is a presentation; the column set gives the set (training, validation or
+test), the column mace30 tells whether MACE occurred within 30 days (1 or 0), and the column heart
+holds the recorded HEART score.
+2. Make tables of numbers for three modalities. Clinical table: age, a sex column that is 1 for men
+(M in the column sex) and 0 for women, smoker, diabetes, hypertension, hyperlipidaemia, obesity,
+family_history, known_cad, heart_rate, sbp and egfr. Troponin: divide troponin_0h and troponin_1h by
+troponin_url to turn them into multiples of the upper reference limit, and make four columns: the
+natural logarithm of the multiple at arrival, the natural logarithm of the multiple after one hour
+(the multiple at arrival when the value after one hour is missing), the multiple after one hour
+minus the multiple at arrival (0 when missing) and whether the value after one hour was measured (1
+or 0). Echocardiogram: echo_done, lvef (60 when missing) and rwma (0 when missing).
+3. Fit two logistic regressions: early fusion, which puts the columns of the three tables side by
+side, and a troponin model with only the columns of the troponin table. For both, standardise the
+columns with the mean and standard deviation of the training set, and for the regularisation choose
+C among 0.01, 0.1, 1 and 10 so that the AUC on the validation set is largest.
+4. Draw 2,000 bootstrap samples from the test presentations with replacement; skip the samples
+without any event or with events only. In each sample compute two differences: the AUC of early
+fusion minus the AUC of the HEART score in the column heart, and the AUC of early fusion minus the
+AUC of the troponin model. Use the number 2026 wherever randomness is needed.
+5. For each comparison, store the mean, the 2.5th percentile and the 97.5th percentile of the
+differences, in this order, in a dictionary named diffs with the keys "HEART" and "troponin", and
+print it.
 ```
 
 **Expected result.** The differences of fusion to the HEART score and to troponin are in a dictionary with their means and 95 percent intervals (diffs; in the code of the course −0.002, from −0.026 to 0.020, against HEART and +0.018, from 0.002 to 0.035, against troponin).
@@ -286,25 +318,40 @@ diffs under the keys "HEART" and "troponin", and print it.
 #### Prompt 3.3: Calibration and an update for hospital B
 
 ```text
-Write an application that runs in a single code cell of Python.
-1. Download and read presentations_A.csv and presentations_B.csv as in prompt 1.1. Fit early fusion
-of three
-modalities (clinical table, troponin, echocardiogram) at A as in prompt 1.1; make the tables of B
-with the same
-functions and apply the model to B without retraining it.
-2. Write a function that measures calibration: The calibration intercept is the shift that, added to
-the logits
-with the slope fixed at 1, makes the mean risk equal to the observed share (find it with Newton's
-method); the
-calibration slope is the coefficient of a logistic regression of the outcome on the logits. Print
-the mean risk,
-the observed share, the intercept, the slope and the Brier score in the test set of A and at B.
-3. Compute the calibration intercept in the first 300 patients of B and keep it as shift_B. Add this
-shift to the
-logits of all patients of B to get new risks.
-4. In the next 700 patients of B, print the mean risk, the observed share, the intercept, the slope,
-the Brier
-score and the AUC before and after the update.
+Write an application in Python that runs in a single code cell.
+1. Download the tables of the presentations to the chest pain units of hospitals A and B; do not
+download the files again if they are there. The tables are at these addresses:
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/chest-pain/presentations_A.csv
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/chest-pain/presentations_B.csv
+Each row is a presentation; the column mace30 tells whether MACE occurred within 30 days (1 or 0).
+In the table of hospital A, the column set gives the set (training, validation or test); all
+presentations of hospital B are for external validation.
+2. Make tables of numbers for three modalities. Clinical table: age, a sex column that is 1 for men
+(M in the column sex) and 0 for women, smoker, diabetes, hypertension, hyperlipidaemia, obesity,
+family_history, known_cad, heart_rate, sbp and egfr. Troponin: divide troponin_0h and troponin_1h by
+troponin_url to turn them into multiples of the upper reference limit, and make four columns: the
+natural logarithm of the multiple at arrival, the natural logarithm of the multiple after one hour
+(the multiple at arrival when the value after one hour is missing), the multiple after one hour
+minus the multiple at arrival (0 when missing) and whether the value after one hour was measured (1
+or 0). Echocardiogram: echo_done, lvef (60 when missing) and rwma (0 when missing). Make the tables
+for both hospitals with the same rules.
+3. Fit early fusion with the presentations of hospital A: put the columns of the three tables side
+by side and fit a logistic regression. Standardise the columns with the mean and standard deviation
+of the training set, and for the regularisation choose C among 0.01, 0.1, 1 and 10 so that the AUC
+on the validation set is largest. Apply the model to the presentations of hospital B without
+retraining it.
+4. Measure calibration with two numbers. The calibration intercept is the shift that, added to the
+logits of the probabilities, makes the mean risk equal to the observed event rate; find it with
+Newton's method. The calibration slope is the coefficient obtained when the observed outcome is
+modelled by a logistic regression without regularisation whose only variable is the logit. In the
+test set of hospital A and in all presentations of hospital B, print the mean risk, the observed
+event rate, the calibration intercept, the calibration slope and the Brier score.
+5. Compute the calibration intercept in the first 300 presentations of hospital B (in the order of
+the table) and store it as shift_B. Add this shift to the logits computed for all presentations of
+hospital B to obtain new risks.
+6. In the next 700 presentations of hospital B, print the mean risk, the observed event rate, the
+calibration intercept, the calibration slope, the Brier score and the AUC before and after the
+update.
 ```
 
 **Expected result.** The first 300 patients of hospital B shift the logits by an amount between 0.2 and 0.9 (shift_B; 0.222 in the code of the course).
@@ -314,31 +361,78 @@ score and the AUC before and after the update.
 [Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-08/NB08_multimodal_ai_and_data_fusion.ipynb#scrollTo=project)
 
 ```text
-Write an application that runs in a single code cell of Python.
-1. Download the presentations of hospitals A and B of the chest pain unit and the median beats of
-their ECGs as in prompts 1.1 and 1.2. Fit the five single-modality models of prompts 1.1 and 1.2 for
-the clinical table, troponin (both values), the echocardiogram, the ECG network and the triage note
-on the training set of A.
-2. The model at arrival: a logistic regression, fitted on the validation set, on the logits of the
-probabilities of the clinical table, of a troponin model with log(troponin_0h / troponin_url) only,
-of the ECG network and of the triage note (stacking). The model after one hour: stacking in the same
-way on the logits of the five single-modality models. Print the test AUC of the two models with
-intervals from 2,000 bootstrap samples.
-3. Choose three thresholds on the validation set: for the model at arrival, the largest threshold
-that keeps at least 99 percent of the events above it (t0); for the model after one hour, the
-threshold that sends home as many validation patients as have a HEART score of 0 to 3 (t1); a risk
-of 20 percent for admission.
-4. Decide the test presentations of A in the order of arrival: home at arrival if the risk at
-arrival is at most t0; otherwise home after one hour if the risk after one hour is at most t1,
-admission if it is at least 20 percent, and observation otherwise. For every decision print the
-number of presentations, the number of MACE and the share of MACE with its 95 percent Wilson
-interval; compare the total sent home with HEART 0-3. Keep the numbers (MACE, presentations) of
-those sent home as home_mace.
-5. Draw the net benefit curves of the model after one hour, of the rule "admit HEART 4 and above"
-and of admitting everyone for threshold probabilities from 1 to 30 percent.
-6. At B, compute the calibration intercept of the two models in the first 300 patients, add it to
-the logits and decide the next 700 patients with the same thresholds. Print the risk at arrival and
-after one hour and the decision for patient CP-3304; keep the decision as case_decision.
+Write an application in Python that runs in a single code cell. Use PyTorch for deep learning.
+1. Download the tables of the presentations to the chest pain units of hospitals A and B and the
+median beats of the ECGs recorded at arrival; do not download the files again if they are there. The
+files are at these addresses:
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/chest-pain/presentations_A.csv
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/chest-pain/presentations_B.csv
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/chest-pain/ecg_beats_A.npz
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/chest-pain/ecg_beats_B.npz
+Each row is a presentation; the column patient_id holds the number of the presentation (for example
+CP-3304), the column mace30 tells whether MACE occurred within 30 days (1 or 0), the column heart
+holds the HEART score and the column note_en the triage note in English. In the table of hospital A,
+the column set gives the set (training, validation or test); all presentations of hospital B are for
+external validation. The arrays beats in the ECG files have the shape presentation × 12 leads × 100
+samples, in microvolts; their rows are in the same order as the presentations in the tables. Divide
+the beats by 1000 to turn them into millivolts. Make all tables for both hospitals with the same
+rules, and fit all models with the training set of hospital A.
+2. Fit five single-modality models. Clinical table: age, a sex column that is 1 for men (M in the
+column sex) and 0 for women, smoker, diabetes, hypertension, hyperlipidaemia, obesity,
+family_history, known_cad, heart_rate, sbp and egfr. Troponin: divide troponin_0h and troponin_1h by
+troponin_url to turn them into multiples of the upper reference limit, and make four columns: the
+natural logarithm of the multiple at arrival, the natural logarithm of the multiple after one hour
+(the multiple at arrival when the value after one hour is missing), the multiple after one hour
+minus the multiple at arrival (0 when missing) and whether the value after one hour was measured (1
+or 0). Echocardiogram: echo_done, lvef (60 when missing) and rwma (0 when missing). Fit a logistic
+regression for each of these three tables. Standardise the columns with the mean and standard
+deviation of the training set, and for the regularisation choose C among 0.01, 0.1, 1 and 10 so that
+the AUC on the validation set is largest. Triage note: turn the notes into numbers with TF-IDF; use
+single words and pairs of consecutive words, drop the terms found in fewer than 3 notes, and use 1 +
+ln(term frequency) instead of the term frequency. Reduce the TF-IDF table to 20 numbers with the
+singular value decomposition (SVD). Learn the TF-IDF and the decomposition only from the notes of
+the training set. Fit a logistic regression on these 20 numbers. Standardise the columns with the
+mean and standard deviation of the training set, and for the regularisation choose C among 0.01,
+0.1, 1 and 10 so that the AUC on the validation set is largest. ECG: Build a one-dimensional
+convolutional network: each of the 12 leads is one channel; three blocks with 32 channels each,
+every block with a one-dimensional convolution with a kernel of 5 that keeps the length, batch
+normalisation, ReLU and max pooling by 2; then the mean of each channel over time and a linear layer
+with one output. Train the network with the Adam method (learning rate 0.001), in batches of 64 ECGs
+that are shuffled in every epoch, with the binary cross entropy for 15 epochs. Shift the ECGs of
+every batch in time, circularly, by a number of samples chosen at random between −3 and +3. After
+every epoch compute the validation AUC, and use the weights of the epoch with the highest value. Use
+the number 2026 wherever randomness is needed.
+3. Model at arrival: fit one more troponin model with only the natural logarithm of the multiple at
+arrival. On the validation set, fit a logistic regression (stacking) on the logits (ln(p / (1 − p)))
+of the probabilities of the clinical table model, this troponin model, the ECG network and the
+triage note model. Model after one hour: on the validation set, fit a logistic regression in the
+same way on the logits of the five single-modality models. Print the test AUC of the two models with
+95 percent intervals from 2,000 bootstrap samples drawn from the test presentations with
+replacement.
+4. Choose three thresholds on the validation set. t0: the largest risk at arrival for which the
+number of events among the presentations with a risk at or below t0 does not exceed 1 percent of all
+events of the validation set. t1: the value that, in the risks after one hour sorted from smallest
+to largest, leaves as many presentations at or below it as there are presentations with a HEART
+score of 0-3 in the validation set. The admission threshold is a risk of 20 percent.
+5. Decide the test presentations of hospital A in the order of the table: "home at arrival" when the
+risk at arrival is at or below t0; otherwise "home after one hour" when the risk after one hour is
+at or below t1, "admission" when it is at or above 20 percent, and "observation" in the other cases.
+For each decision, print the number of presentations, the number of MACE and the MACE rate with a 95
+percent Wilson interval; compare the total sent home with the presentations with a HEART score of
+0-3. Store the number of MACE and the number of presentations among those sent home, in this order,
+as home_mace.
+6. In the test set of hospital A, draw the net benefit curves of three options at threshold
+probabilities (t) from 1 to 30 percent: the model after one hour, the rule that admits a HEART score
+of 4 and above, and admitting everyone. The net benefit is the number of true positives per
+presentation among the admitted presentations minus the number of false positives per presentation
+multiplied by t / (1 − t).
+7. Compute the calibration intercept of the two models in the first 300 presentations of hospital B;
+the calibration intercept is the shift that, added to the logits, makes the mean risk equal to the
+observed event rate, and it is found with Newton's method. Add the shifts to the logits of hospital
+B, decide the next 700 presentations in the same way with the same thresholds, and print the
+summary.
+8. Print the risk at arrival, the risk after one hour and the decision for presentation CP-3304 in
+the test set of hospital A; store the decision as case_decision.
 ```
 
 **Expected result.** The share of MACE among the presentations sent home is below 5 percent (home_mace; 7 MACE among 380 presentations in the code of the course), and the decision for patient CP-3304 is kept as case_decision (admission in the code of the course).
