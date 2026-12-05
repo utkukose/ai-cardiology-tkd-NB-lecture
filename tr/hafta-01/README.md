@@ -15,7 +15,7 @@ Haftaya doğrudan başlamak için **[haftanın ders sayfasını açınız](https
 
 ## Hafta hakkında
 
-Bu haftada eğitim sürecine ve Python'a ilk adımlar atılarak bir elektrokardiyogramı (EKG) otomatik olarak ölçen bir program yazılmaktadır. İlk konularda 500 sentetik hastadan oluşan sanal kardiyoloji kliniğinin hasta kaydı ve UCI Heart Disease koleksiyonunun Cleveland verisi olmak üzere iki tabloyla çalışılmaktadır. Sonraki konularda EKG bir veri olarak ele alınmaktadır: Önce sanal kliniğin sentetik EKG'leri, ardından PhysioNet'teki gerçek kayıtlar okunmakta, R tepeleri bulunmakta, kalp hızı değişkenliği hesaplanmakta, 12 derivasyon çizilmekte ve aralıklar NeuroKit2 ile ölçülmektedir. Her konu, Python Notebook'taki bir durakta Python ile adım adım ya da hazır bir prompt (istem) ile bir yapay zekâ (YZ) aracına yazdırılarak uygulanmaktadır. Haftanın projesinde sanal kliniğin hasta kaydı ve EKG laboratuvarı açılmaktadır.
+Bu haftada eğitime ve Python'a ilk adım atılmakta ve bir elektrokardiyogramı (EKG) otomatik olarak ölçen bir program yazılmaktadır. İlk konularda 500 sentetik hastadan oluşan sanal kardiyoloji kliniğinin hasta kaydı ve UCI Heart Disease koleksiyonunun Cleveland verisi olmak üzere iki tabloyla çalışılmaktadır. Sonraki konularda EKG bir veri olarak ele alınmaktadır: Önce sanal kliniğin sentetik EKG'leri, ardından PhysioNet'teki gerçek kayıtlar okunmakta, R tepeleri bulunmakta, kalp hızı değişkenliği hesaplanmakta, 12 derivasyon çizilmekte ve aralıklar NeuroKit2 ile ölçülmektedir. Her konu, Python Notebook'taki bir durakta Python ile adım adım ya da hazır bir prompt (istem) ile bir yapay zekâ (YZ) aracına yazdırılarak uygulanmaktadır. Haftanın projesinde sanal kliniğin hasta kaydı ve EKG laboratuvarı açılmaktadır.
 
 Oturum 4 saat sürmektedir. Haftanın projesi için yaklaşık 3 saat ayrılmalıdır.
 
@@ -25,13 +25,13 @@ Oturum 4 saat sürmektedir. Haftanın projesi için yaklaşık 3 saat ayrılmal�
 |---|---|---|
 | **Ders sayfası** | [Ders sayfasını açınız](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-01/ders.html) | Haftanın sekiz konusunun anlatımını içermektedir. Konulardaki kutular etkileşimli labın ilgili bölümlerine, durak kutuları ise Python Notebook'taki uygulamalara yönlendirmektedir. |
 | **Etkileşimli lab** | [Etkileşimli labı açınız](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-01/lab.html) | Kod gerektirmeyen A-E bölümlerinden oluşmaktadır. Öz değerlendirme, yansıtma ve öğrenme günlüğü de labda yer almaktadır. |
-| **Python Notebook** | [![Colab'da aç](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-01/NB01_python_ve_ekg_temelleri.ipynb)<br>[Jupyter Notebook için indiriniz (zip)](https://github.com/utkukose/ai-cardiology-tkd-NB-lecture/raw/main/tr/hafta-01/NB01_python_ve_ekg_temelleri.zip) | Haftanın üç durağındaki altı uygulama ve haftanın projesi burada çalışılmaktadır. Her uygulama Python temelleri, Prompt ile uygulama ve Hazır uygulama olmak üzere üç bölümden oluşmaktadır. Python Notebook, Google Colab'da kurulum gerektirmeden ya da [kurulum sayfasında](../../SETUP.tr.md) anlatıldığı gibi kendi bilgisayarınızda çalıştırılabilmektedir. |
+| **Python Notebook** | [![Colab'da aç](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-01/NB01_python_ve_ekg_temelleri.ipynb)<br>[Jupyter Notebook için indiriniz (zip)](https://github.com/utkukose/ai-cardiology-tkd-NB-lecture/raw/main/tr/hafta-01/NB01_python_ve_ekg_temelleri.zip) | Python Notebook'ta haftanın üç durağındaki altı uygulama ve haftanın projesi yer almaktadır. Her uygulama Python temelleri, Prompt ile uygulama ve Hazır uygulama olmak üzere üç bölümden oluşmaktadır. Python Notebook, Google Colab'da kurulum gerektirmeden ya da [kurulum sayfasında](../../SETUP.tr.md) anlatıldığı gibi kendi bilgisayarınızda çalıştırılabilmektedir. |
 | **Promptlar** | [PROMPTLAR.md](PROMPTLAR.md) | Python Notebook'taki bütün prompt metinlerini ve düzeltme promptunu içermektedir. GitHub'da her promptun yanında bir kopyalama düğmesi bulunmaktadır. |
 | **PDF ders notu** | [Hafta01_Ders_Notlari.pdf](Hafta01_Ders_Notlari.pdf) | Ders sayfasının yazdırılabilir biçimidir. |
 
 ## Haftanın akışı
 
-Her konu ders sayfasında okunmakta ve varsa konuya ait etkileşimli lab bölümü yapılmaktadır. Konuların uygulamaları, Python Notebook'ta birkaç konuyu bir araya getiren duraklarda yapılmaktadır: Her durak, ders sayfasında topladığı konulardan sonra yer almakta ve bu konuların uygulamalarını sırasıyla içermektedir. Her uygulama, ders sayfasının durak kutularında kendi rengindeki bir düğmeyle açılan üç bölümden oluşmaktadır. <img src="../../assets/readme/button_basics_tr.png" alt="1 · Python temelleri" height="32" align="absmiddle"> bölümünde uygulamanın kullandığı Python yapıları küçük örneklerle öğrenilmektedir. <img src="../../assets/readme/button_prompt_tr.png" alt="2 · Prompt ile uygulama" height="32" align="absmiddle"> bölümünde uygulamanın kodu, hazırlanmış bir promptla bir YZ aracına yazdırılmaktadır. <img src="../../assets/readme/button_ready_tr.png" alt="3 · Hazır uygulama" height="32" align="absmiddle"> bölümünde ise uygulamanın tam kodu adım adım verilmektedir. Her bölüm kendi verisini indirip okuyan bir hücreyle başladığı için tek başına çalıştırılabilmektedir. Aşağıdaki süreler, haftayı kendi başına çalışan bir katılımcı içindir.
+Her konu ders sayfasında okunmakta ve varsa konuya ait etkileşimli lab bölümü yapılmaktadır. Konuların uygulamaları Python Notebook'taki duraklarda yer almaktadır. Her durakta birkaç konunun uygulamaları sırasıyla bulunmaktadır ve ders sayfasında her durak, uygulamalarını içerdiği konulardan sonra gelmektedir. Her uygulama, ders sayfasının durak kutularında kendi rengindeki bir düğmeyle açılan üç bölümden oluşmaktadır. <img src="../../assets/readme/button_basics_tr.png" alt="1 · Python temelleri" height="32" align="absmiddle"> bölümünde uygulamada kullanılan Python yapıları küçük örneklerle öğrenilmektedir. <img src="../../assets/readme/button_prompt_tr.png" alt="2 · Prompt ile uygulama" height="32" align="absmiddle"> bölümünde uygulamanın kodu, hazırlanmış bir promptla bir YZ aracına yazdırılmaktadır. <img src="../../assets/readme/button_ready_tr.png" alt="3 · Hazır uygulama" height="32" align="absmiddle"> bölümünde ise uygulamanın kodunun tamamı adım adım verilmektedir. Her bölüm kendi verisini indirip okuyan bir hücreyle başladığı için tek başına çalıştırılabilmektedir. Aşağıdaki süreler, haftayı kendi başına çalışan bir katılımcı içindir.
 
 | Adım | Ders sayfası | Etkileşimli lab | Python Notebook | Süre |
 |---|---|---|---|---|
@@ -49,7 +49,7 @@ Her konu ders sayfasında okunmakta ve varsa konuya ait etkileşimli lab bölüm
 
 ## Haftanın veri setleri
 
-Haftada beş veri seti kullanılmaktadır. Ders sayfasında her veri seti, ilk kullanıldığı yerde içeriğini gösteren tablolarla birlikte bir veri kutusunda tanıtılmaktadır; ilk sütundaki adlar bu kutulara gitmektedir.
+Haftada beş veri seti kullanılmaktadır. Ders sayfasında her veri seti, ilk kullanıldığı yerde içeriğini gösteren tablolarla birlikte bir veri kutusunda tanıtılmaktadır; tablonun ilk sütunundaki adlar bu kutulara bağlantı vermektedir.
 
 | Veri seti | Türü ve boyutu | Kullanıldığı yer | Dosyalar | Lisans |
 |---|---|---|---|---|
@@ -76,7 +76,7 @@ Sanal kliniğin 1. aşamasında hasta kaydı ve EKG laboratuvarı açılmaktadı
 
 *Ders sayfasının [haftanın projesi bölümündeki](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-01/ders.html#weekly-project) 3B animasyonda vaka adım adım izlenmektedir.*
 
-**Ne yapılacak?** EKG laboratuvarının uygulamasını Python Notebook'taki proje promptuyla ya da durakların kodlarıyla adım adım kurunuz ve çalıştırınız. Ardından [rapor şablonuyla](../sablonlar/Rapor_Sablonu.docx) yazacağınız bir ya da iki sayfalık bir raporda dört soruyu cevaplayınız: PR, QRS ve QT için referansa göre sistematik hata ve uyum sınırları nedir? Hangi hastalarda otomatik değerlerin işaretleri referansın işaretlerinden farklıdır ve neden? VC-0317'nin QTc'si uzamış mıdır? Program hangi EKG'leri ölçememiştir ve laboratuvar bu EKG'leri nasıl raporlamalıdır? Haftanın YZ kullanım günlüğünü de rapora ekleyiniz.
+**Ne yapılacak?** EKG laboratuvarının uygulamasını Python Notebook'taki proje promptuyla ya da durakların kodlarıyla adım adım kurunuz ve çalıştırınız. Ardından [rapor şablonuyla](../sablonlar/Rapor_Sablonu.docx) yazacağınız bir ya da iki sayfalık bir raporda dört soruyu cevaplayınız: PR, QRS ve QT için referansa göre sistematik hata ve uyum sınırları nedir? Hangi hastalarda programın koyduğu işaretler referanstakilerden farklıdır ve neden? VC-0317'nin QTc'si uzamış mıdır? Program hangi EKG'leri ölçememiştir ve laboratuvar bu EKG'leri nasıl raporlamalıdır? Haftanın YZ kullanım günlüğünü de rapora ekleyiniz.
 
 **Ne teslim edilecek?** Projenin kodunu ve çıktılarını içeren Python Notebook, rapor ve YZ kullanım günlüğü teslim edilecektir.
 
@@ -90,7 +90,7 @@ Haftanın sonunda katılımcıların Google Colab'da ya da Jupyter Notebook'ta b
 
 ## Oturumun eğitim akışı
 
-Oturumun dört saati, konuların sırasını izleyen aşağıdaki plana göre işlenmektedir.
+Dört saatlik oturum, konuların sırasını izleyen aşağıdaki plana göre yürütülmektedir.
 
 | Süre | Etkinlik |
 |---|---|
