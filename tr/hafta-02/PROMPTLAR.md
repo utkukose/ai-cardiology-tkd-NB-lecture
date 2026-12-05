@@ -5,17 +5,17 @@ Türk Kardiyoloji Derneği · İlk sürüm: Kasım 2026
 
 [2. hafta](README.md) · [English](../../en/week-02/PROMPTS.md)
 
-Bu dosyada 2. haftanın bütün prompt (istem) metinleri bir arada verilmektedir. Bu metinler, Python Notebook'taki uygulamaların *Prompt ile uygulama* bölümlerinde yer alan promptlar, haftanın projesinin promptu ve düzeltme promptudur. Her prompt, verinin indirilmesinden sonuca kadar uygulamanın tamamını bir YZ aracına yazdırmaktadır. GitHub'da her promptun sağ üst köşesinde bir kopyalama düğmesi bulunmaktadır.
+Bu dosyada 2. haftanın bütün prompt (istem) metinleri bir arada verilmektedir. Bu metinler, Python Notebook'taki uygulamaların *Prompt ile uygulama* bölümlerinde yer alan promptlar, haftanın projesinin promptu ve düzeltme promptudur. Her promptla, verinin indirilmesinden sonuca kadar uygulamanın tamamı bir YZ aracına yazdırılmaktadır. GitHub'da her promptun sağ üst köşesinde bir kopyalama düğmesi bulunmaktadır.
 
 Promptlarda hasta verisi bulunmamaktadır ve promptlara hasta verisi eklenmemelidir. Gerçek hasta verileri yalnızca kurumun bilgisayarında işlenmelidir; bu veriler hiçbir zaman bir prompta, Google Colab'a ya da bir YZ aracına konmamalıdır.
 
 1. [Bir promptun kullanımı](#bir-promptun-kullan%C4%B1m%C4%B1)
 2. [Durak 1: Mini proje: KAH tahmin modeli, ROC eğrisi ve AUC](#durak-1-mini-proje-kah-tahmin-modeli-roc-e%C4%9Frisi-ve-auc)
-   - [Uygulama 1.1: Modele hazır Cleveland verisi](#uygulama-11-modele-haz%C4%B1r-cleveland-verisi)
+   - [Uygulama 1.1: Cleveland verisinin model için hazırlanması](#uygulama-11-cleveland-verisinin-model-i%C3%A7in-haz%C4%B1rlanmas%C4%B1)
    - [Uygulama 1.2: Kayıt verisiyle KAH modeli](#uygulama-12-kay%C4%B1t-verisiyle-kah-modeli)
-   - [Uygulama 1.3: KAH modelinin ölçülmesi](#uygulama-13-kah-modelinin-%C3%B6l%C3%A7%C3%BClmesi)
+   - [Uygulama 1.3: KAH modelinin değerlendirilmesi](#uygulama-13-kah-modelinin-de%C4%9Ferlendirilmesi)
    - [Uygulama 1.4: Mini proje: Cleveland verisiyle KAH modeli](#uygulama-14-mini-proje-cleveland-verisiyle-kah-modeli)
-3. [Durak 2: Bir modeli dürüstçe sınamak](#durak-2-bir-modeli-d%C3%BCr%C3%BCst%C3%A7e-s%C4%B1namak)
+3. [Durak 2: Bir modelin doğru biçimde sınanması](#durak-2-bir-modelin-do%C4%9Fru-bi%C3%A7imde-s%C4%B1nanmas%C4%B1)
    - [Uygulama 2.1: Bir karar ağacı ve bir random forest](#uygulama-21-bir-karar-a%C4%9Fac%C4%B1-ve-bir-random-forest)
    - [Uygulama 2.2: Nadir bir sonuç: 12 ay içindeki olay](#uygulama-22-nadir-bir-sonu%C3%A7-12-ay-i%C3%A7indeki-olay)
 4. [Durak 3: Alt gruplar ve sağkalım](#durak-3-alt-gruplar-ve-sa%C4%9Fkal%C4%B1m)
@@ -36,7 +36,7 @@ Promptlarda hasta verisi bulunmamaktadır ve promptlara hasta verisi eklenmemeli
 
 ## Durak 1: Mini proje: KAH tahmin modeli, ROC eğrisi ve AUC
 
-### Uygulama 1.1: Modele hazır Cleveland verisi
+### Uygulama 1.1: Cleveland verisinin model için hazırlanması
 
 [Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-02/NB02_makine_ogrenmesi_temelleri.ipynb#scrollTo=stop-1-1-prompt) · [Ders sayfasında Konu 1](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-02/ders.html#topic-1)
 
@@ -53,14 +53,14 @@ ekle: num 0'dan büyükse 1, değilse 0.
 2. Eksik değeri olan her sütundaki eksik değer sayısını yazdır.
 3. Hastaları train_test_split ile yüzde 75'lik bir eğitim kümesine ve yüzde 25'lik bir test kümesine
 ayır; ayırma disease sütununa göre tabakalı olsun ve random_state=2026 kullanılsın.
-4. En yüksek kalp hızı thalach için yaşa göre bir LinearRegression modelini eğitim kümesine uyarla.
+4. En yüksek kalp hızı thalach için yaşa göre bir LinearRegression modelini eğitim kümesiyle eğit.
 Eğimi, sabit terimi ve test kümesindeki R² değerini yazdır. Eğimi line_slope, R² değerini ise
 line_r2 adıyla sakla.
 5. Test kümesinde doğrunun ortalama mutlak hatasını 220 eksi yaş kuralının ve 208 - 0,7 × yaş
 denkleminin ortalama mutlak hatasıyla karşılaştır.
 6. thalach için age, sex, trestbps, chol, ca, exang ve oldpeak değişkenleriyle ortancalı
 SimpleImputer, StandardScaler ve LinearRegression adımlarından oluşan bir pipeline kur. Pipeline'ı
-eğitim kümesine uyarla ve test kümesindeki R² değerini pipeline_r2 adıyla sakla.
+eğitim kümesiyle eğit ve test kümesindeki R² değerini pipeline_r2 adıyla sakla.
 7. Test hastalarını x ekseninde yaş, y ekseninde thalach olacak biçimde doğru ve iki kuralla
 birlikte çiz.
 ```
@@ -86,7 +86,7 @@ diabetes, hypertension ve family_history (1 evet, 0 hayır), ldl ve hdl (mg/dL) 
 (hdl - 50) / 15 ve family_history.
 3. Hastaları train_test_split ile yüzde 70'lik bir eğitim kümesine ve yüzde 30'luk bir test kümesine
 ayır; ayırma cad sütununa göre tabakalı olsun ve random_state=2026 kullanılsın.
-4. Cezasız bir LogisticRegression modelini (C=np.inf, max_iter=1000) eğitim kümesine uyarla ve model
+4. Cezasız bir LogisticRegression modelini (C=np.inf, max_iter=1000) eğitim kümesiyle eğit ve model
 adıyla sakla.
 5. Verinin üretildiği gerçek etkiler şunlardır: intercept -1,15, age_per_10y 0,55, male 0,90, smoker
 0,60, diabetes 0,50, hypertension 0,40, ldl_per_40 0,45, hdl_per_15 -0,35, family_history 0,40.
@@ -96,9 +96,9 @@ grafikte yan yana çiz.
 hesaplanan olasılık ve bu hastanın cad değeriyle birlikte yazdır.
 ```
 
-**Beklenen sonuç.** Modelin VC-0246 için verdiği olasılık olan p_case 0,779, model'in sabit terimi ise -1,153'tür.
+**Beklenen sonuç.** Modelin VC-0246 için hesapladığı olasılık (p_case) 0,779, modelin sabit terimi ise -1,153'tür.
 
-### Uygulama 1.3: KAH modelinin ölçülmesi
+### Uygulama 1.3: KAH modelinin değerlendirilmesi
 
 [Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-02/NB02_makine_ogrenmesi_temelleri.ipynb#scrollTo=stop-1-3-prompt) · [Ders sayfasında Konu 3](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-02/ders.html#topic-3)
 
@@ -116,7 +116,7 @@ hastalığı, 1 evet, 0 hayır).
 smoker, diabetes, hypertension, ldl_per_40 = (ldl - 130) / 40, hdl_per_15 = (hdl - 50) / 15 ve
 family_history. Hastaları train_test_split ile yüzde 70 eğitim ve yüzde 30 test olarak, cad sütununa
 göre tabakalı biçimde ve random_state=2026 ile ayır; cezasız bir LogisticRegression modelini
-(C=np.inf, max_iter=1000) eğitim kümesine uyarla.
+(C=np.inf, max_iter=1000) eğitim kümesiyle eğit.
 3. Test kümesinde 0,5 eşiğindeki karışıklık matrisini ve duyarlılığı, özgüllüğü, PPV ve NPV
 değerlerini yazdır.
 4. ROC eğrisini 0,5 eşiğinin noktası ve en büyük Youden indeksinin noktasıyla birlikte çiz, AUC
@@ -147,7 +147,7 @@ pd.get_dummies(drop_first=True) ile kukla değişkenlere dönüştürülen göğ
 Hastaları train_test_split ile yüzde 75 eğitim ve yüzde 25 test olarak, disease sütununa göre
 tabakalı biçimde ve random_state=2026 ile ayır.
 3. StandardScaler ve LogisticRegression(max_iter=1000) adımlarından oluşan bir pipeline'ı eğitim
-kümesine uyarla. Test kümesinde AUC değerini hesapla ve mini_test_auc adıyla sakla; 0,5 eşiğindeki
+kümesiyle eğit. Test kümesinde AUC değerini hesapla ve mini_test_auc adıyla sakla; 0,5 eşiğindeki
 karışıklık matrisini duyarlılık, özgüllük, PPV ve NPV değerleriyle birlikte yazdır.
 4. ROC eğrisini 0,5 eşiğinin ve en büyük Youden indeksinin noktalarıyla birlikte çiz ve
 cleveland_roc.png adıyla kaydet.
@@ -158,7 +158,7 @@ olarak AUC ile çapraz doğrula; ortalamayı mini_cv_auc adıyla sakla.
 
 **Beklenen sonuç.** mini_test_auc 0,931 ve mini_cv_auc 0,871'dir.
 
-## Durak 2: Bir modeli dürüstçe sınamak
+## Durak 2: Bir modelin doğru biçimde sınanması
 
 ### Uygulama 2.1: Bir karar ağacı ve bir random forest
 
@@ -209,7 +209,7 @@ hastada görüldüğünü yazdır.
 3. age, egfr, lvef, ntprobnp (doğal logaritması), af ve diabetes olmak üzere altı değişkeni kullan.
 Hastaları train_test_split ile yüzde 70 eğitim ve yüzde 30 test olarak, event_12m sütununa göre
 tabakalı biçimde ve random_state=2026 ile ayır.
-4. Eğitim kümesine uyarlanan üç modeli karşılaştır: StandardScaler ve
+4. Eğitim kümesiyle eğitilen üç modeli karşılaştır: StandardScaler ve
 LogisticRegression(max_iter=1000) adımlarından oluşan bir pipeline; aynı pipeline'ın
 class_weight="balanced" ile kurulmuş hâli; ve StandardScaler, SMOTE(k_neighbors=5,
 random_state=2026) ve LogisticRegression(max_iter=1000) adımlarından oluşan bir imbalanced-learn
@@ -273,8 +273,8 @@ patient_id sütunu üzerinden birleştir. İzlem dosyasında followup_months (ay
 yetersizliği nedeniyle yatış için 1, sansürlü hasta için 0) ve event_type sütunları bulunmaktadır.
 2. main_diagnosis değeri HFrEF ya da HFpEF olan hastaları al.
 3. lifelines kütüphanesinin KaplanMeierFitter sınıfıyla HFrEF ve HFpEF'in Kaplan-Meier eğrilerini
-güven bantlarıyla birlikte tek bir şekilde çiz ve 12., 24. ve 36. aylardaki kestirimleri yazdır. 24.
-aydaki kestirimleri km24_hfref ve km24_hfpef adlarıyla sakla.
+güven bantlarıyla birlikte tek bir şekilde çiz ve 12., 24. ve 36. aylardaki tahminleri yazdır. 24.
+aydaki tahminleri km24_hfref ve km24_hfpef adlarıyla sakla.
 4. İki grubu lifelines'ın logrank_test fonksiyonuyla karşılaştır, istatistiği ve p değerini yazdır
 ve p değerini logrank_p adıyla sakla.
 ```
@@ -299,16 +299,16 @@ n_init=10 ve random_state=2026 ile KMeans kur ve her k için WCSS ve ortalama si
 3. k=3 ile KMeans kur. Kümeleri ortalamalarına göre hf tablosunun cluster_name sütununda adlandır:
 Ortalama lvef değeri en düşük küme "düşük ejeksiyon fraksiyonu", diğer ikisinden daha yaşlı olanı
 "daha yaşlı, kardiyorenal", daha genç olanı ise "daha genç, metabolik" olsun.
-4. lifelines'ın KaplanMeierFitter sınıfıyla her kümenin eğrisini kestir. Her küme için hasta
+4. lifelines'ın KaplanMeierFitter sınıfıyla her kümenin eğrisini tahmin et. Her küme için hasta
 sayısını, HFpEF olan hasta sayısını, age, lvef, egfr ve lavi ortalamalarını, af görülen hastaların
-yüzde olarak oranını, olay sayısını ve 12. ve 24. aylardaki kestirimleri içeren bir tablo yazdır. Üç
+yüzde olarak oranını, olay sayısını ve 12. ve 24. aylardaki tahminleri içeren bir tablo yazdır. Üç
 kümeyi multivariate_logrank_test ile, HFrEF ile HFpEF'i de logrank_test ile karşılaştır.
 5. phenogroups.csv dosyasını (patient_id ve phenogroup sütunları) hf tablosuna bağla, cluster_name
 ve phenogroup sütunlarının çapraz tablosunu ve düzeltilmiş Rand indeksini yazdır ve kümelerin
 Kaplan-Meier eğrilerini çapraz tablonun yanında çiz.
 6. ipywidgets ile küçük bir arayüz hazırla: 407 hastayı içeren ve VC-0303 ile başlayan bir Dropdown;
 seçilen hastanın age, sex, tanı, lvef, egfr, ntprobnp, lavi, e_e_prime, af ve diabetes değerlerini,
-kümesini ve kümesinin 12. ve 24. aylardaki kestirimlerini gösteren bir HTML öğesi; ve üç kümenin
+kümesini ve kümesinin 12. ve 24. aylardaki tahminlerini gösteren bir HTML öğesi; ve üç kümenin
 Kaplan-Meier eğrilerini, hastanın kümesi kalın çizgiyle ve güven bandıyla gösterilecek biçimde
 içeren bir Image öğesi.
 7. VC-0303'ün kümesinin adını case_cluster_name adıyla sakla.
@@ -318,7 +318,7 @@ içeren bir Image öğesi.
 
 ## Düzeltme promptu
 
-Bir promptun kodu hata verirse ya da kontrol hücresi *henüz değil* yazarsa aşağıdaki metni YZ aracına gönderiniz. Köşeli parantezin yerine hata mesajının tamamını ya da kontrol hücresinin yazdığı metni yapıştırınız.
+Bir promptla yazdırılan kod hata verirse ya da kontrol hücresi *henüz değil* yazarsa aşağıdaki metni YZ aracına gönderiniz. Köşeli parantezin yerine hata mesajının tamamını ya da kontrol hücresinin yazdığı metni yapıştırınız.
 
 ```text
 Yazdığın kod beklenen sonucu vermedi: [hata mesajı ya da kontrol hücresinin metni]. Sorunun nedenini
