@@ -5,7 +5,7 @@ Türk Kardiyoloji Derneği · İlk sürüm: Kasım 2026
 
 [7. hafta](README.md) · [English](../../en/week-07/PROMPTS.md)
 
-Bu dosyada 7. haftanın bütün prompt (istem) metinleri bir arada verilmektedir. Bu metinler, Python Notebook'taki uygulamaların *Prompt ile uygulama* bölümlerinde yer alan promptlar, haftanın projesinin promptu ve düzeltme promptudur. Her prompt, verinin indirilmesinden sonuca kadar uygulamanın tamamını bir YZ aracına yazdırmaktadır. GitHub'da her promptun sağ üst köşesinde bir kopyalama düğmesi bulunmaktadır.
+Bu dosyada 7. haftanın bütün prompt (istem) metinleri bir arada verilmektedir. Bu metinler, Python Notebook'taki uygulamaların *Prompt ile uygulama* bölümlerinde yer alan promptlar, haftanın projesinin promptu ve düzeltme promptudur. Her promptla, verinin indirilmesinden sonuca kadar uygulamanın tamamı bir YZ aracına yazdırılmaktadır. GitHub'da her promptun sağ üst köşesinde bir kopyalama düğmesi bulunmaktadır.
 
 Promptlarda hasta verisi bulunmamaktadır ve promptlara hasta verisi eklenmemelidir. Gerçek hasta verileri yalnızca kurumun bilgisayarında işlenmelidir; bu veriler hiçbir zaman bir prompta, Google Colab'a ya da bir YZ aracına konmamalıdır.
 
@@ -69,7 +69,7 @@ pooling (adım 2) katmanından oluşan ağa uygula, tabloyu yazdır ve son alıc
 sakla.
 ```
 
-**Beklenen sonuç.** Test kümesinin 314 hastasında anlamlı bir darlık bulunmaktadır (n_test_sig) ve dört evrişim ve havuzlama katmanından sonra son konumun alıcı alanı 46 × 46 pikseldir (field_last).
+**Beklenen sonuç.** Test kümesinin 314 hastasında anlamlı bir darlık bulunmaktadır (n_test_sig) ve dört evrişim ve pooling katmanından sonra son konumun alıcı alanı 46 × 46 pikseldir (field_last).
 
 ### Uygulama 1.2: Elle dikkat: Bir anjiyogramın yamaları token olarak
 
@@ -104,7 +104,7 @@ normalleştirmesi
 için 4d. Toplamı block_weights adıyla sakla ve binlik basamakları virgülle ayırarak yazdır.
 ```
 
-**Beklenen sonuç.** Dikkat ağırlıkları tablosunun (weights, 5 × 5) her satırının toplamı 1'dir ve ViT-B/16'nın bir bloğu 7.087.872 ağırlık taşımaktadır (block_weights).
+**Beklenen sonuç.** Dikkat ağırlıkları tablosunun (weights, 5 × 5) her satırının toplamı 1'dir ve ViT-B/16'nın bir bloğunda 7.087.872 ağırlık bulunmaktadır (block_weights).
 
 ## Durak 2: Vision Transformer'ın kurulması ve mini proje
 
@@ -148,7 +148,7 @@ sonucu soldan bu tabloyla çarp. Sonucu roll adıyla sakla.
 bir harita olarak anjiyogramın üzerine yarı saydam çiz.
 ```
 
-**Beklenen sonuç.** ViT-B/16 86.567.656 ağırlık taşımaktadır (vit_params) ve dikkat aktarımı 197 × 197 boyutlu bir dizidir (roll).
+**Beklenen sonuç.** ViT-B/16'da 86.567.656 ağırlık bulunmaktadır (vit_params) ve dikkat aktarımı 197 × 197 boyutlu bir dizidir (roll).
 
 ### Uygulama 2.2: PyTorch ile küçük bir Vision Transformer ve Hugging Face Hub'dan ViT-B/16
 
@@ -190,7 +190,7 @@ yapılandırmanın
 id2label sözlüğüyle yazdır.
 ```
 
-**Beklenen sonuç.** Küçük Vision Transformer 142.465 ağırlık (small_params), Hugging Face Hub'daki ViT-B/16 ise 86.567.656 ağırlık taşımaktadır (hf_params).
+**Beklenen sonuç.** Küçük Vision Transformer'da 142.465 ağırlık (small_params), Hugging Face Hub'daki ViT-B/16'da ise 86.567.656 ağırlık bulunmaktadır (hf_params).
 
 ### Uygulama 2.3: Mini proje: CIFAR-10'dan ekokardiyografiye küçük bir Vision Transformer
 
@@ -234,7 +234,7 @@ ES − ED farkı
 katmanı
 nn.Linear(64, 1) ile değiştirilmiş bir kopyası. Her birini Adam (öğrenme hızı 0,0005), 32 çiftlik
 gruplar ve ikili
-çapraz entropiyle 30 epoch eğit ve doğrulama AUC değeri en iyi olan epoch'un ağırlıklarını tut. İki
+çapraz entropiyle 30 epoch eğit ve doğrulama AUC değeri en iyi olan epoch'taki ağırlıkları tut. İki
 test AUC
 değerini auc_random ve auc_cifar adlarıyla sakla ve yazdır.
 ```
@@ -265,7 +265,7 @@ max pooling olan
 doğrusal katman.
 Vision Transformer: 8 × 8 piksellik kareler, token başına 64 sayı, öğrenilen sınıf token'ı ve
 konumlar, 4 başlı
-4 Transformer bloğu (LayerNorm, dikkat, GELU'lu 64 → 128 → 64 ağ, kalıntı bağlantıları) ve sınıf
+4 Transformer bloğu (LayerNorm, dikkat, GELU'lu 64 → 128 → 64 ağ, artık bağlantılar) ve sınıf
 token'ından tek
 çıktı. Hibrit model: 16, 32 ve 64 kanallı üç evrişim bloğu yamayı 8 × 8 konuma dönüştürür; bu
 konumlar sınıf
@@ -274,7 +274,7 @@ token'ı ve öğrenilen konumlarla birlikte 2 Transformer bloğunun token'ları 
 gruplar ve ikili
 çapraz entropiyle 8 epoch eğit. Her grubu rastgele bir çeyrek tur döndür ve yarı yarıya aynala. Her
 epoch'tan
-sonra doğrulama AUC değerini hesapla ve en iyi epoch'un ağırlıklarını tut.
+sonra doğrulama AUC değerini hesapla ve en iyi epoch'taki ağırlıkları tut.
 4. Her ağın ağırlık sayısını ve test AUC değerini bir tablo olarak yazdır; üç test AUC değerini
 auc_cnn, auc_vit ve
 auc_hybrid adlarıyla sakla.
@@ -406,11 +406,11 @@ kutuları ekle. Her darlık için çevresinde eşiğe ulaşan bir pencere olup o
 ve yüzde darlık olan case_found adlı bir sözlükte sakla.
 ```
 
-**Beklenen sonuç.** Üç ağın ARCADE test yamalarındaki AUC değerleri 0,75'in üzerindedir (aucs; eğitimin kodunda evrişimli ağ 0,810, Vision Transformer 0,930, hibrit model 0,936). En iyi ağ bütün test anjiyogramlarını taradığında darlıkların yarısından fazlası en az bir alarm penceresiyle bulunmaktadır (found_share; 0,997). Dikkat payları att_share sözlüğünde, VC-2427 numaralı hastanın üç darlığının bulunup bulunmadığı ise case_found sözlüğünde yer almaktadır.
+**Beklenen sonuç.** Üç ağın ARCADE test yamalarındaki AUC değerleri 0,75'in üzerindedir (aucs; eğitimin kodunda evrişimli ağ 0,810, Vision Transformer 0,930, hibrit model 0,936). En iyi ağla bütün test anjiyogramları tarandığında darlıkların yarısından fazlası en az bir alarm penceresiyle bulunmaktadır (found_share; 0,997). Dikkat payları att_share sözlüğünde, VC-2427 numaralı hastanın üç darlığının bulunup bulunmadığı ise case_found sözlüğünde yer almaktadır.
 
 ## Düzeltme promptu
 
-Bir promptun kodu hata verirse ya da kontrol hücresi *henüz değil* yazarsa aşağıdaki metni YZ aracına gönderiniz. Köşeli parantezin yerine hata mesajının tamamını ya da kontrol hücresinin yazdığı metni yapıştırınız.
+Bir promptla yazdırılan kod hata verirse ya da kontrol hücresi *henüz değil* yazarsa aşağıdaki metni YZ aracına gönderiniz. Köşeli parantezin yerine hata mesajının tamamını ya da kontrol hücresinin yazdığı metni yapıştırınız.
 
 ```text
 Yazdığın kod beklenen sonucu vermedi: [hata mesajı ya da kontrol hücresinin metni]. Sorunun nedenini
