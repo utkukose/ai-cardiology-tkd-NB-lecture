@@ -45,18 +45,21 @@ The prompts contain no patient data, and no patient data may be added to them. R
 Write an application in Python that runs in a single code cell. Use PyTorch for deep learning.
 1. Build the EfficientNet-B0 network pretrained on ImageNet. Store the number of all its weights,
 biases included, as effnet_params. Store the number of weights in its last layer, the layer that
-gives the 1000 ImageNet classes, biases included, as classifier_params.
+computes the probabilities of the 1000 ImageNet classes, biases included, as classifier_params.
 2. Build the DenseNet-121 network without pretrained weights and store the number of its weights,
 biases included, as densenet_params.
-3. Download the file list of the ACDC cardiac MRI data set from
-https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/acdc/acdc_files.csv.
+3. Download the list of the files of the ACDC cardiac MRI data set from this address:
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/acdc/acdc_files.csv
 For every file, the list gives the patient (patient), the name of the file (file) and its identifier
-(item_id). Download the files of patient134 from
-https://humanheart-project.creatis.insa-lyon.fr/database/api/v1/item/<item_id>/download into the
-folder acdc/patient134. Do not download again files that are already there.
+(item_id). Download the files of patient134. The download address of a file is built from its
+identifier (item_id) in the list; for example, the file with the identifier 63721d7473e9f0047faa0533
+has this address:
+https://humanheart-project.creatis.insa-lyon.fr/database/api/v1/item/63721d7473e9f0047faa0533/download
+Save the files in the folder acdc/patient134, and do not download again files that are already
+there.
 4. The file patient134_frame01.nii.gz holds the short-axis slices of the patient at end-diastole.
-Bring slice 6 of this file, counting from 0, into the form that EfficientNet-B0 expects. Print the
-five most likely ImageNet classes that the network gives for this slice, with their names and
+Bring slice 6 of this file, counting from 0, into the form that EfficientNet-B0 needs. Print the
+five most likely ImageNet classes that the network predicts for this slice, with their names and
 probabilities.
 5. Print effnet_params, classifier_params and densenet_params.
 ```
@@ -71,25 +74,29 @@ probabilities.
 
 ```text
 Write an application in Python that runs in a single code cell. Use PyTorch for deep learning.
-1. Download the file list of the ACDC cardiac MRI data set from
-https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/acdc/acdc_files.csv.
+1. Download the list of the files of the ACDC cardiac MRI data set from this address:
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/acdc/acdc_files.csv
 For every file, the list gives the patient (patient), the group of the patient (group), whether the
 patient belongs to the training or the test set (split: training or testing), the numbers of the
 end-diastolic and end-systolic frames (ed_frame and es_frame), the name of the file (file) and its
 identifier (item_id).
 2. Download all files of the 90 patients whose group is normal (NOR), dilated cardiomyopathy (DCM)
-or hypertrophic cardiomyopathy (HCM) from
-https://humanheart-project.creatis.insa-lyon.fr/database/api/v1/item/<item_id>/download into the
-folder acdc/<patient>. Do not download again files that are already there.
-3. The files <patient>_frame<frame number with two digits>.nii.gz hold the short-axis slices of a
-frame. The files with the same name and _gt at the end are the contours of the expert: 1 marks the
-right ventricle, 2 the myocardium and 3 the left ventricular cavity. The pixel size in mm is in the
-header of the files.
+or hypertrophic cardiomyopathy (HCM). The download address of a file is built from its identifier
+(item_id) in the list; for example, the file with the identifier 63721d7473e9f0047faa0533 has this
+address:
+https://humanheart-project.creatis.insa-lyon.fr/database/api/v1/item/63721d7473e9f0047faa0533/download
+Save the files of every patient in a folder named after the patient inside the folder acdc (for
+example acdc/patient001), and do not download again files that are already there.
+3. The short-axis slices of a frame are in a file named with the name of the patient and the frame
+number with two digits (for example patient001_frame01.nii.gz). The contours of the expert are in
+the file with the same name and _gt at the end (for example patient001_frame01_gt.nii.gz). In the
+contours, 1 marks the right ventricle, 2 the myocardium and 3 the left ventricular cavity. The pixel
+size in mm is in the header of the files.
 4. For every patient, choose the three slices in the middle of the slices that contain the left
 ventricular cavity at end-diastole. In each slice, cut a square of 128 mm × 128 mm, centred on the
 myocardium and the left ventricular cavity, from both the end-diastolic and the end-systolic image.
 Scale the brightness of the squares to the range 0 to 1, leaving out the lowest and the highest 1
-per cent of the values. Use the end-diastolic square, the end-systolic square and their mean as the
+percent of the values. Use the end-diastolic square, the end-systolic square and their mean as the
 three colour channels of the image.
 5. Use EfficientNet-B0 pretrained on ImageNet without changing its weights (frozen). Bring every
 slice to 224 × 224 pixels and normalise it like the ImageNet images. Compute the 1280 numbers that
@@ -114,25 +121,29 @@ the 1280 features into the three groups. Print frozen_accuracy and head_weights.
 
 ```text
 Write an application in Python that runs in a single code cell. Use PyTorch for deep learning.
-1. Download the file list of the ACDC cardiac MRI data set from
-https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/acdc/acdc_files.csv.
+1. Download the list of the files of the ACDC cardiac MRI data set from this address:
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/acdc/acdc_files.csv
 For every file, the list gives the patient (patient), the group of the patient (group), whether the
 patient belongs to the training or the test set (split: training or testing), the numbers of the
 end-diastolic and end-systolic frames (ed_frame and es_frame), the name of the file (file) and its
 identifier (item_id).
 2. Download all files of the 90 patients whose group is normal (NOR), dilated cardiomyopathy (DCM)
-or hypertrophic cardiomyopathy (HCM) from
-https://humanheart-project.creatis.insa-lyon.fr/database/api/v1/item/<item_id>/download into the
-folder acdc/<patient>. Do not download again files that are already there.
-3. The files <patient>_frame<frame number with two digits>.nii.gz hold the short-axis slices of a
-frame. The files with the same name and _gt at the end are the contours of the expert: 1 marks the
-right ventricle, 2 the myocardium and 3 the left ventricular cavity. The pixel size in mm is in the
-header of the files.
+or hypertrophic cardiomyopathy (HCM). The download address of a file is built from its identifier
+(item_id) in the list; for example, the file with the identifier 63721d7473e9f0047faa0533 has this
+address:
+https://humanheart-project.creatis.insa-lyon.fr/database/api/v1/item/63721d7473e9f0047faa0533/download
+Save the files of every patient in a folder named after the patient inside the folder acdc (for
+example acdc/patient001), and do not download again files that are already there.
+3. The short-axis slices of a frame are in a file named with the name of the patient and the frame
+number with two digits (for example patient001_frame01.nii.gz). The contours of the expert are in
+the file with the same name and _gt at the end (for example patient001_frame01_gt.nii.gz). In the
+contours, 1 marks the right ventricle, 2 the myocardium and 3 the left ventricular cavity. The pixel
+size in mm is in the header of the files.
 4. For every patient, choose the three slices in the middle of the slices that contain the left
 ventricular cavity at end-diastole. In each slice, cut a square of 128 mm × 128 mm, centred on the
 myocardium and the left ventricular cavity, from both the end-diastolic and the end-systolic image.
 Scale the brightness of the squares to the range 0 to 1, leaving out the lowest and the highest 1
-per cent of the values. Use the end-diastolic square, the end-systolic square and their mean as the
+percent of the values. Use the end-diastolic square, the end-systolic square and their mean as the
 three colour channels of the image.
 5. Use EfficientNet-B0 pretrained on ImageNet without changing its weights (frozen). Bring every
 slice to 224 × 224 pixels and normalise it like the ImageNet images. Compute the 1280 numbers that
@@ -158,20 +169,25 @@ accuracy against k, with the range between the smallest and the largest value.
 
 ```text
 Write an application in Python that runs in a single code cell. Use PyTorch for deep learning.
-1. Download the file list of the CAMUS echocardiography data set from
-https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/camus/camus_files.csv.
+1. Download the list of the files of the CAMUS echocardiography data set from this address:
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/camus/camus_files.csv
 For every file, the list gives the patient (patient), the set of the patient (split: training,
 validation or testing), the name of the file (file) and its identifier (item_id). This application
 uses 300 patients: With the names sorted, the first 200 patients of the training set are the
 training patients, the 50 patients of the validation set are the validation patients and the 50
 patients of the testing set are the test patients.
-2. Download all files of these 300 patients from
-https://humanheart-project.creatis.insa-lyon.fr/database/api/v1/item/<item_id>/download into the
-folder camus/<patient>. Do not download again files that are already there, and download several
+2. Download all files of these 300 patients. The download address of a file is built from its
+identifier (item_id) in the list; for example, the file with the identifier 63fde57373e9f004868fb83b
+has this address:
+https://humanheart-project.creatis.insa-lyon.fr/database/api/v1/item/63fde57373e9f004868fb83b/download
+Save the files of every patient in a folder named after the patient inside the folder camus (for
+example camus/patient0001). Do not download again files that are already there, and download several
 files at the same time to make it faster.
-3. Every patient has two apical views (2CH and 4CH). The files <patient>_<2CH or 4CH>_<ED or
-ES>.nii.gz hold the end-diastolic (ED) and end-systolic (ES) frames of these views. The line "EF:
-<number>" in the file Info_2CH.cfg gives the ejection fraction of the patient.
+3. Every patient has two apical views (2CH and 4CH). The end-diastolic (ED) and end-systolic (ES)
+frames of these views are in separate files; the name of a file holds the name of the patient, the
+view and the phase (for example patient0001_2CH_ED.nii.gz). In the file Info_2CH.cfg in the folder
+of each patient, the line that starts with "EF:" gives the ejection fraction of the patient in CAMUS
+(for example "EF: 42").
 4. For each view of every patient, scale the brightness of the frames to the range 0 to 1, and use
 the end-diastolic frame, the end-systolic frame and their mean as the three colour channels of the
 image. Use EfficientNet-B0 pretrained on ImageNet without changing its weights (frozen): Bring the
@@ -198,23 +214,28 @@ needed. Print mini_auc and mini_auc_20.
 
 ```text
 Write an application in Python that runs in a single code cell. Use PyTorch for deep learning.
-1. Download the file list of the CAMUS echocardiography data set from
-https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/camus/camus_files.csv.
+1. Download the list of the files of the CAMUS echocardiography data set from this address:
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/camus/camus_files.csv
 For every file, the list gives the patient (patient), the set of the patient (split: training,
 validation or testing), the name of the file (file) and its identifier (item_id). This application
 uses 300 patients: With the names sorted, the first 200 patients of the training set are the
 training patients, the 50 patients of the validation set are the validation patients and the 50
 patients of the testing set are the test patients.
-2. Download all files of these 300 patients from
-https://humanheart-project.creatis.insa-lyon.fr/database/api/v1/item/<item_id>/download into the
-folder camus/<patient>. Do not download again files that are already there, and download several
+2. Download all files of these 300 patients. The download address of a file is built from its
+identifier (item_id) in the list; for example, the file with the identifier 63fde57373e9f004868fb83b
+has this address:
+https://humanheart-project.creatis.insa-lyon.fr/database/api/v1/item/63fde57373e9f004868fb83b/download
+Save the files of every patient in a folder named after the patient inside the folder camus (for
+example camus/patient0001). Do not download again files that are already there, and download several
 files at the same time to make it faster.
 3. The end-diastolic (ED) and end-systolic (ES) frames of the two apical views (2CH and 4CH) of
-every patient are in the files <patient>_<2CH or 4CH>_<ED or ES>.nii.gz. The files with the same
-name and _gt at the end are the outlines drawn by the expert: 0 marks the background, 1 the left
-ventricular (LV) cavity, 2 the myocardium and 3 the left atrium. Bring the four frames of every
-patient and their outlines to 96 × 96 pixels. Scale the brightness of the frames to the range 0 to
-1, and keep the values of the labels when the outlines are made smaller.
+every patient are in separate files; the name of a file holds the name of the patient, the view and
+the phase (for example patient0001_2CH_ED.nii.gz). The outlines drawn by the expert are in the files
+with the same name and _gt at the end (for example patient0001_2CH_ED_gt.nii.gz). In the outlines, 0
+marks the background, 1 the left ventricular (LV) cavity, 2 the myocardium and 3 the left atrium.
+Bring the four frames of every patient and their outlines to 96 × 96 pixels. Scale the brightness of
+the frames to the range 0 to 1, and keep the values of the labels when the outlines are made
+smaller.
 4. Build a small U-Net that separates the four classes. The encoder has three levels with 8, 16 and
 32 channels, the bottom level has 64 channels, and the decoder has skip connections that join each
 level to the same level of the encoder.
@@ -236,30 +257,35 @@ unet_test_dice and print it. Save the weights of the network as unet_camus.pt.
 
 ```text
 Write an application in Python that runs in a single code cell.
-1. Download the file list of the CAMUS echocardiography data set from
-https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/camus/camus_files.csv.
+1. Download the list of the files of the CAMUS echocardiography data set from this address:
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/camus/camus_files.csv
 For every file, the list gives the patient (patient), the set of the patient (split: training,
-validation or testing), the name of the file (file) and its identifier (item_id). Download all files
-of the 50 patients whose split is testing from
-https://humanheart-project.creatis.insa-lyon.fr/database/api/v1/item/<item_id>/download into the
-folder camus/<patient>. Do not download again files that are already there.
-2. The outlines drawn by the expert are in the files <patient>_<2CH or 4CH>_<ED or ES>_gt.nii.gz: 1
-marks the left ventricular (LV) cavity and 3 the left atrium. The pixel sizes in mm are in the
-header of the files and can differ between the two axes; compute all lengths in mm. The line "EF:
-<number>" in the file Info_2CH.cfg gives the EF of CAMUS.
-3. In every frame, take the largest connected part of the LV cavity, with its holes filled. The
+validation or testing), the name of the file (file) and its identifier (item_id).
+2. Download all files of the 50 patients whose split is testing in the list. The download address of
+a file is built from its identifier (item_id) in the list; for example, the file with the identifier
+63fde57373e9f004868fb83b has this address:
+https://humanheart-project.creatis.insa-lyon.fr/database/api/v1/item/63fde57373e9f004868fb83b/download
+Save the files of every patient in a folder named after the patient inside the folder camus (for
+example camus/patient0001), and do not download again files that are already there.
+3. The outlines drawn by the expert are in the files whose name holds the name of the patient, the
+view (2CH or 4CH) and the phase (ED or ES) and ends with _gt (for example
+patient0001_2CH_ED_gt.nii.gz). In the outlines, 1 marks the left ventricular (LV) cavity and 3 the
+left atrium. The pixel sizes in mm are in the header of the files and can differ between the two
+axes; compute all lengths in mm. In the file Info_2CH.cfg in the folder of each patient, the line
+that starts with "EF:" gives the ejection fraction of the patient in CAMUS (for example "EF: 42").
+4. In every frame, take the largest connected part of the LV cavity, with its holes filled. The
 mitral annulus is the pixels of the LV cavity next to the left atrium; find them by widening the
 left atrium by two pixels (if no pixel is found, widen it a little more). The two points of the
 annulus farthest from each other are its ends, and the middle of the two ends is the base. The apex
 is the point of the LV cavity farthest from the base.
-4. Divide the long axis from the base to the apex into 20 equal parts and take a disc perpendicular
+5. Divide the long axis from the base to the apex into 20 equal parts and take a disc perpendicular
 to the axis in the middle of each part. Measure the diameter of each disc by moving from the axis to
 both sides, perpendicular to the axis, in steps of 0.25 mm until leaving the LV cavity.
-5. Use the biplane method of discs: Volume (mL) = π/4 × Σ(a_i × b_i) × disc thickness / 1000, where
+6. Use the biplane method of discs: Volume (mL) = π/4 × Σ(a_i × b_i) × disc thickness / 1000, where
 a_i are the disc diameters in the 2CH view and b_i those in the 4CH view (mm). As in CAMUS, the disc
 thickness for both the end-diastolic and the end-systolic volume is one twentieth of the longest of
 the four long axes of the patient. EF = 100 × (EDV − ESV) / EDV.
-6. Store the mean absolute difference between your EF and the EF of CAMUS over the 50 patients as
+7. Store the mean absolute difference between your EF and the EF of CAMUS over the 50 patients as
 disc_mae and the EF of patient0201 as case_ef, and print both.
 ```
 
@@ -273,25 +299,29 @@ disc_mae and the EF of patient0201 as case_ef, and print both.
 
 ```text
 Write an application in Python that runs in a single code cell. Use PyTorch for deep learning.
-1. Download the file list of the CAMUS echocardiography data set from
-https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/camus/camus_files.csv.
+1. Download the list of the files of the CAMUS echocardiography data set from this address:
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/camus/camus_files.csv
 For every file, the list gives the patient (patient), the set of the patient (split: training,
 validation or testing), the name of the file (file) and its identifier (item_id). This application
 uses 300 patients: With the names sorted, the first 200 patients of the training set are the
 training patients, the 50 patients of the validation set are the validation patients and the 50
 patients of the testing set are the test patients.
-2. Download all files of these 300 patients from
-https://humanheart-project.creatis.insa-lyon.fr/database/api/v1/item/<item_id>/download into the
-folder camus/<patient>. Do not download again files that are already there, and download several
+2. Download all files of these 300 patients. The download address of a file is built from its
+identifier (item_id) in the list; for example, the file with the identifier 63fde57373e9f004868fb83b
+has this address:
+https://humanheart-project.creatis.insa-lyon.fr/database/api/v1/item/63fde57373e9f004868fb83b/download
+Save the files of every patient in a folder named after the patient inside the folder camus (for
+example camus/patient0001). Do not download again files that are already there, and download several
 files at the same time to make it faster.
 3. The end-diastolic (ED) and end-systolic (ES) frames of the two apical views (2CH and 4CH) of
-every patient are in the files <patient>_<2CH or 4CH>_<ED or ES>.nii.gz. The files with the same
-name and _gt at the end are the outlines drawn by the expert: 0 marks the background, 1 the left
-ventricular (LV) cavity, 2 the myocardium and 3 the left atrium. The pixel sizes in mm are in the
-header of the files and can differ between the two axes; compute all lengths in mm. Bring the four
-frames of every patient and their outlines to 96 × 96 pixels. Scale the brightness of the frames to
-the range 0 to 1, and keep the values of the labels when the outlines are made smaller. Also keep
-the outlines of every frame in their original size.
+every patient are in separate files; the name of a file holds the name of the patient, the view and
+the phase (for example patient0001_2CH_ED.nii.gz). The outlines drawn by the expert are in the files
+with the same name and _gt at the end (for example patient0001_2CH_ED_gt.nii.gz). In the outlines, 0
+marks the background, 1 the left ventricular (LV) cavity, 2 the myocardium and 3 the left atrium.
+The pixel sizes in mm are in the header of the files and can differ between the two axes; compute
+all lengths in mm. Bring the four frames of every patient and their outlines to 96 × 96 pixels.
+Scale the brightness of the frames to the range 0 to 1, and keep the values of the labels when the
+outlines are made smaller. Also keep the outlines of every frame in their original size.
 4. Build a small U-Net that separates the four classes. The encoder has three levels with 8, 16 and
 32 channels, the bottom level has 64 channels, and the decoder has skip connections that join each
 level to the same level of the encoder. If the file unet_camus.pt exists and fits this network, load
@@ -301,9 +331,9 @@ training patients for 15 epochs, with the sum of the cross entropy and the Dice 
 After every epoch, compute the mean Dice coefficient of the LV cavity on the frames of the
 validation patients, and use the weights of the epoch with the highest value. Use the number 2026
 wherever randomness is needed.
-5. For every frame of the test patients, enlarge the probability maps that the network gives for the
-four classes to the original size of the frame, and take the class with the highest probability at
-every pixel as the outline of the network.
+5. For every frame of the test patients, enlarge the probability maps that the network computes for
+the four classes to the original size of the frame, and take the class with the highest probability
+at every pixel as the outline of the network.
 6. Compute EDV, ESV and EF from the outlines of the expert and of the network with the biplane
 method of discs. In every frame, take the largest connected part of the LV cavity, with its holes
 filled. The mitral annulus is the pixels of the LV cavity next to the left atrium; find them by
@@ -317,11 +347,11 @@ thickness / 1000, where a_i are the disc diameters in the 2CH view and b_i those
 (mm). As in CAMUS, the disc thickness for both the end-diastolic and the end-systolic volume is one
 twentieth of the longest of the four long axes of the patient. EF = 100 × (EDV − ESV) / EDV.
 7. For every test patient, compute the difference between the EF of the network and the EF of the
-expert (network minus expert). Store the mean of the differences as ef_bias, and the mean minus and
-plus 1.96 standard deviations (sample standard deviation) as ef_low and ef_high. Print these three
-values and draw a Bland-Altman plot for EF.
+expert (network minus expert). Store the mean of the differences as ef_bias, the mean minus 1.96
+standard deviations as ef_low and the mean plus 1.96 standard deviations as ef_high, with the sample
+standard deviation. Print these three values and draw a Bland-Altman plot for EF.
 8. Divide the EF values of the expert and of the network into the ranges 40 percent or less, 41-49
-per cent and 50 percent or more, and print the cross table of the two measurements.
+percent and 50 percent or more, and print the cross table of the two measurements.
 ```
 
 **Expected result.** ef_bias, the mean difference of the EF of the network from the expert, lies between −10 and 2 points, and the limits of agreement ef_low and ef_high are less than 60 points apart.
@@ -332,27 +362,31 @@ per cent and 50 percent or more, and print the cross table of the two measuremen
 
 ```text
 Write an application in Python that runs in a single code cell. Use PyTorch for deep learning.
-1. Download the file list of the CAMUS echocardiography data set from
-https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/camus/camus_files.csv.
+1. Download the list of the files of the CAMUS echocardiography data set from this address:
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/camus/camus_files.csv
 For every file, the list gives the patient (patient), the set of the patient (split: training,
 validation or testing), the name of the file (file) and its identifier (item_id). This application
 uses 300 patients: With the names sorted, the first 200 patients of the training set are the
 training patients, the 50 patients of the validation set are the validation patients and the 50
 patients of the testing set are the test patients.
-2. Download all files of these 300 patients from
-https://humanheart-project.creatis.insa-lyon.fr/database/api/v1/item/<item_id>/download into the
-folder camus/<patient>. Do not download again files that are already there, and download several
+2. Download all files of these 300 patients. The download address of a file is built from its
+identifier (item_id) in the list; for example, the file with the identifier 63fde57373e9f004868fb83b
+has this address:
+https://humanheart-project.creatis.insa-lyon.fr/database/api/v1/item/63fde57373e9f004868fb83b/download
+Save the files of every patient in a folder named after the patient inside the folder camus (for
+example camus/patient0001). Do not download again files that are already there, and download several
 files at the same time to make it faster.
 3. The end-diastolic (ED) and end-systolic (ES) frames of the two apical views (2CH and 4CH) of
-every patient are in the files <patient>_<2CH or 4CH>_<ED or ES>.nii.gz. The files with the same
-name and _gt at the end are the outlines drawn by the expert: 0 marks the background, 1 the left
-ventricular (LV) cavity, 2 the myocardium and 3 the left atrium. The pixel sizes in mm are in the
-header of the files and can differ between the two axes; compute all lengths in mm. Bring the four
-frames of every patient and their outlines to 96 × 96 pixels. Scale the brightness of the frames to
-the range 0 to 1, and keep the values of the labels when the outlines are made smaller. Also keep
-the outlines of every frame in their original size. Read the sex (Sex), the age (Age) and the
-quality of the two views (ImageQuality) of every patient from the files Info_2CH.cfg and
-Info_4CH.cfg.
+every patient are in separate files; the name of a file holds the name of the patient, the view and
+the phase (for example patient0001_2CH_ED.nii.gz). The outlines drawn by the expert are in the files
+with the same name and _gt at the end (for example patient0001_2CH_ED_gt.nii.gz). In the outlines, 0
+marks the background, 1 the left ventricular (LV) cavity, 2 the myocardium and 3 the left atrium.
+The pixel sizes in mm are in the header of the files and can differ between the two axes; compute
+all lengths in mm. Bring the four frames of every patient and their outlines to 96 × 96 pixels.
+Scale the brightness of the frames to the range 0 to 1, and keep the values of the labels when the
+outlines are made smaller. Also keep the outlines of every frame in their original size. Read the
+sex (Sex), the age (Age) and the quality of the two views (ImageQuality) of every patient from the
+files Info_2CH.cfg and Info_4CH.cfg in the folder of the patient.
 4. Build a small U-Net that separates the four classes. The encoder has three levels with 8, 16 and
 32 channels, the bottom level has 64 channels, and the decoder has skip connections that join each
 level to the same level of the encoder. If the file unet_camus.pt exists and fits this network, load
@@ -362,10 +396,10 @@ training patients for 15 epochs, with the sum of the cross entropy and the Dice 
 After every epoch, compute the mean Dice coefficient of the LV cavity on the frames of the
 validation patients, and use the weights of the epoch with the highest value. Use the number 2026
 wherever randomness is needed.
-5. For every frame of the test patients, enlarge the probability maps that the network gives for the
-four classes to the original size of the frame, and take the class with the highest probability at
-every pixel as the outline of the network. Compute the mean Dice coefficient of the LV cavity over
-the four frames of every patient.
+5. For every frame of the test patients, enlarge the probability maps that the network computes for
+the four classes to the original size of the frame, and take the class with the highest probability
+at every pixel as the outline of the network. Compute the mean Dice coefficient of the LV cavity
+over the four frames of every patient.
 6. Compute EDV, ESV and EF from the outlines of the expert and of the network with the biplane
 method of discs. In every frame, take the largest connected part of the LV cavity, with its holes
 filled. The mitral annulus is the pixels of the LV cavity next to the left atrium; find them by
