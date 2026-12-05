@@ -570,9 +570,9 @@ window.LABX = (function(){
   (function(){
     const root = document.getElementById('part-d'); if(!root || !D.patches || !D.patches.length) return;
     const cv = root.querySelector('canvas.map'), out = root.querySelector('.readout'), sel = root.querySelector('select.patch');
-    const T = tr ? {w: 'darlık içeren', wo: 'darlık içermeyen', p: 'olasılık', share: s => `Ortadaki dört kareye düşen dikkat payı: ${f(s, 3)} (eşit dağılımda 0,063).`,
+    const T = tr ? {w: 'darlık içeren', wo: 'darlık içermeyen', p: 'olasılık', share: s => `Ortadaki 16 kareye düşen dikkat payı: ${f(s, 3)} (eşit dağılımda 0,250).`,
                     layer: ['1. katman', '2. katman', '3. katman', '4. katman', 'Dikkat aktarımı (dört katman)'], prob: (p, y) => `Ağın darlık olasılığı: ${f(p, 3)}. Etiket: ${y ? 'darlık içeren yama' : 'darlık içermeyen yama'}.`}
-                 : {w: 'with a stenosis', wo: 'without a stenosis', p: 'probability', share: s => `Share of the attention on the four central squares: ${f(s, 3)} (0.063 for an even spread).`,
+                 : {w: 'with a stenosis', wo: 'without a stenosis', p: 'probability', share: s => `Share of the attention on the 16 central squares: ${f(s, 3)} (0.250 for an even spread).`,
                     layer: ['Layer 1', 'Layer 2', 'Layer 3', 'Layer 4', 'Rollout (four layers)'], prob: (p, y) => `Probability of a stenosis from the network: ${f(p, 3)}. Label: ${y ? 'patch with a stenosis' : 'patch without a stenosis'}.`};
     D.patches.forEach((q, i) => { const o = document.createElement('option'); o.value = String(i); o.textContent = `${i + 1}: ${q.y ? T.w : T.wo}, ${T.p} ${f(q.p, 2)}`; sel.appendChild(o); });
     let layer = 4, shown = false;
