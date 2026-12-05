@@ -195,7 +195,7 @@ AUC değerinin ortalamasını mini_auc_20 adıyla sakla. Rastgelelik gereken her
 kullan. mini_auc ve mini_auc_20 değerlerini yazdır.
 ```
 
-**Beklenen sonuç.** 200 eğitim hastasının hepsiyle eğitilen modelin yüzde 50'nin altındaki EF için verdiği AUC değeri olan mini_auc en az 0,7, sınıf başına 20 hastayla elde edilen ortalama AUC olan mini_auc_20 ise daha düşüktür.
+**Beklenen sonuç.** 200 eğitim hastasının hepsiyle eğitilen modelle yüzde 50'nin altındaki EF için hesaplanan AUC değeri olan mini_auc en az 0,7, sınıf başına 20 hastayla elde edilen ortalama AUC olan mini_auc_20 ise daha düşüktür.
 
 ## Durak 3: U-Net, otomatik EF ve klinik doğrulama
 
@@ -339,7 +339,7 @@ yazdır ve EF için bir Bland-Altman grafiği çiz.
 ayır ve iki ölçümün çapraz tablosunu yazdır.
 ```
 
-**Beklenen sonuç.** Ağın ölçtüğü EF ile uzmanın ölçtüğü EF arasındaki ortalama fark olan ef_bias −10 ile 2 puan arasında, ef_low ve ef_high uyum sınırlarının arası ise 60 puandan azdır.
+**Beklenen sonuç.** Ağla ölçülen EF ile uzmanın ölçtüğü EF arasındaki ortalama fark olan ef_bias −10 ile 2 puan arasında, ef_low ve ef_high uyum sınırlarının arası ise 60 puandan azdır.
 
 ## Haftanın projesi: Otomatik ejeksiyon fraksiyonu
 
@@ -406,7 +406,7 @@ Başka bir hasta seçildiğinde metin ve resim güncellensin.
 11. patient0201 hastası için ağın EF aralığını case_range adıyla metin olarak sakla.
 ```
 
-**Beklenen sonuç.** report tablosunda 50 test hastasının her biri için bir satır bulunmaktadır; uzmana göre patient0201'in EF'si yaklaşık yüzde 42'dir, case_range EF'nin üç aralığından biridir ve laboratuvarın ekranı hücrenin altında görüntülenmektedir.
+**Beklenen sonuç.** report tablosunda 50 test hastasının her biri için bir satır bulunmaktadır; uzmana göre patient0201'in EF'si yaklaşık yüzde 42'dir, case_range EF için tanımlanan üç aralıktan biridir ve etkileşimli ekran hücrenin altında görüntülenmektedir.
 
 ## Düzeltme promptu
 
