@@ -15,7 +15,7 @@ Haftaya doğrudan başlamak için **[haftanın ders sayfasını açınız](https
 
 ## Hafta hakkında
 
-Bu haftada, yapay sinir ağlarının en küçük yapı taşı olan nörondan başlanarak sine kardiyak manyetik rezonans (MR) görüntülerini okuyabilen bir evrişimli sinir ağına (CNN) kadar ilerlenmektedir. Uygulamalarda, herkese açık ACDC veri setindeki normal kalp, dilate kardiyomiyopati (DKMP) ve hipertrofik kardiyomiyopati (HKMP) gruplarından 90 hastanın incelemeleri kullanılmaktadır. Ağın kararları, uzman konturlarından yapılan ölçümlerle ve ACDC kurallarıyla karşılaştırılmaktadır. Her konu, Python Notebook'taki bir durakta Python ile adım adım ya da hazır bir prompt (istem) ile bir yapay zekâ (YZ) aracına yazdırılarak uygulanmaktadır. Haftanın projesinde sanal kliniğin görüntüleme laboratuvarı kurulmaktadır.
+Bu hafta kapsamında ilk olarak yapay sinir ağlarının en küçük yapı taşı olan nörona değinilmekte, ardından sinir ağ yapıları ele alınarak, sine kardiyak manyetik rezonans (MR) görüntülerini okuyabilen evrişimli sinir ağı (CNN) mimari yapısına kadar ilerleme gerçekleştirilmektedir. Uygulamalarda, herkese açık ACDC veri setindeki normal kalp, dilate kardiyomiyopati (DKMP) ve hipertrofik kardiyomiyopati (HKMP) gruplarından 90 hastanın incelemeleri kullanılmaktadır. Ağın kararları, uzman konturlarından yapılan ölçümlerle ve ACDC kurallarıyla karşılaştırılmaktadır. Her konu, Python Notebook'taki bir durakta Python ile adım adım ya da hazır bir prompt (istem) ile bir yapay zekâ (YZ) aracına yazdırılarak uygulanmaktadır. Haftanın projesinde sanal kliniğin görüntüleme laboratuvarı kurulmaktadır.
 
 Oturum 4 saat sürmektedir. Haftanın projesi için yaklaşık 3 saat ayrılmalıdır.
 
