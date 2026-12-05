@@ -19,7 +19,7 @@ Promptlarda hasta verisi bulunmamaktadır ve promptlara hasta verisi eklenmemeli
    - [Uygulama 2.3: Mini proje: CIFAR-10'dan ekokardiyografiye küçük bir Vision Transformer](#uygulama-23-mini-proje-cifar-10dan-ekokardiyografiye-k%C3%BC%C3%A7%C3%BCk-bir-vision-transformer)
 4. [Durak 3: Darlık tespiti: Sentetik yamalardan gerçek anjiyogramlara](#durak-3-darl%C4%B1k-tespiti-sentetik-yamalardan-ger%C3%A7ek-anjiyogramlara)
    - [Uygulama 3.1: Sentetik anjiyogram yamalarında evrişimli ağ, Vision Transformer ve hibrit model](#uygulama-31-sentetik-anjiyogram-yamalar%C4%B1nda-evri%C5%9Fimli-a%C4%9F-vision-transformer-ve-hibrit-model)
-   - [Uygulama 3.2: ARCADE'in gerçek anjiyogramlarında darlıklar](#uygulama-32-arcadein-ger%C3%A7ek-anjiyogramlar%C4%B1nda-darl%C4%B1klar)
+   - [Uygulama 3.2: ARCADE'deki gerçek anjiyogramlarda darlıklar](#uygulama-32-arcadedeki-ger%C3%A7ek-anjiyogramlarda-darl%C4%B1klar)
    - [Uygulama 3.3: Dikkat haritaları](#uygulama-33-dikkat-haritalar%C4%B1)
 5. [Haftanın projesi: Anjiyogramlarda darlık tespiti ve dikkat haritaları](#haftan%C4%B1n-projesi-anjiyogramlarda-darl%C4%B1k-tespiti-ve-dikkat-haritalar%C4%B1)
 6. [Düzeltme promptu](#d%C3%BCzeltme-promptu)
@@ -44,32 +44,31 @@ Promptlarda hasta verisi bulunmamaktadır ve promptlara hasta verisi eklenmemeli
 
 ```text
 Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
-1. Sanal kliniğin anjiyogram dosyalarını
-https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/angiograms/
-adresinden indir: lesions.csv, VC-2427_left.png, VC-2427_right.png ve VC-2427_stenoses.csv. Dosyalar
-varsa
-yeniden indirme. lesions.csv her lezyon için bir satır içermektedir (patient_id, split, view,
-vessel, territory,
-segment, stenosis, kind, significant); significant sütunu anlamlı bir darlık için 1'dir.
-2. VC-2427 numaralı hastanın iki anjiyogramını (512 × 512 gri PNG) yan yana çiz.
-VC-2427_stenoses.csv dosyasındaki her darlık
-için box_x, box_y, box_w ve box_h sütunlarından bir kutu çiz: Anlamlı darlıkları kırmızı, ötekileri
-altın
-rengiyle göster ve kutunun üstüne damarı ve yüzde darlığı yaz.
+1. Sanal klinikteki kateter laboratuvarının dört dosyasını indir; dosyalar varsa yeniden indirme.
+Lezyon tablosu şu adrestedir:
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/angiograms/lesions.csv
+VC-2427 numaralı hastanın sol ve sağ koroner anjiyogramları şu adreslerdedir:
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/angiograms/VC-2427_left.png
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/angiograms/VC-2427_right.png
+Bu hastanın darlıkları ise şu tablodadır:
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/angiograms/VC-2427_stenoses.csv
+Lezyon tablosunda her lezyon için bir satır bulunmaktadır; patient_id, split, view (left ya da
+right), vessel, territory, segment, stenosis (yüzde darlık), kind ve significant (anlamlı bir darlık
+için 1) sütunları yer almaktadır.
+2. VC-2427 numaralı hastanın iki anjiyogramını (512 × 512 piksellik gri görüntüler) yan yana çiz.
+Darlık tablosundaki her darlık için, view sütununun gösterdiği anjiyogramın üzerine box_x, box_y,
+box_w ve box_h sütunlarındaki kutuyu (sol üst köşe, genişlik ve yükseklik) çiz: Anlamlı darlıkları
+kırmızı, ötekileri altın rengiyle göster ve kutunun üstüne damarı ve yüzde darlığı yaz.
 3. Lezyonları split, view ve significant sütunlarına göre çapraz olarak say ve tabloyu yazdır. Test
-kümesinde
-en az bir anlamlı lezyonu olan farklı hasta sayısını n_test_sig adıyla sakla.
-4. Bir katman listesinin (ad, çekirdek, adım) her katmanından sonraki alıcı alanı hesaplayan bir
-fonksiyon
-yaz: Alan 1'den, adım 1'den başlar; her katmanda alan (çekirdek − 1) × adım kadar büyür, ardından
-adım
-katmanın adımıyla çarpılır. Fonksiyonu dört kez art arda gelen bir 3 × 3 evrişim (adım 1) ve bir 2 ×
-2 max
-pooling (adım 2) katmanından oluşan ağa uygula, tabloyu yazdır ve son alıcı alanı field_last adıyla
-sakla.
+kümesinde en az bir anlamlı lezyonu bulunan farklı hasta sayısını n_test_sig adıyla sakla.
+4. Bir katman listesindeki (ad, çekirdek boyu, adım) her katmandan sonraki alıcı alanı hesapla: Alan
+1'den, toplam adım da 1'den başlamaktadır; her katmanda alan (çekirdek boyu − 1) × toplam adım kadar
+büyümekte, ardından toplam adım katmanın adımıyla çarpılmaktadır. Hesabı, dört kez art arda gelen
+bir 3 × 3 evrişim (adım 1) ve bir 2 × 2 max pooling (adım 2) katmanından oluşan ağa uygula; her
+katmandan sonraki alanı bir tablo olarak yazdır ve son alıcı alanı field_last adıyla sakla.
 ```
 
-**Beklenen sonuç.** Test kümesinin 314 hastasında anlamlı bir darlık bulunmaktadır (n_test_sig) ve dört evrişim ve pooling katmanından sonra son konumun alıcı alanı 46 × 46 pikseldir (field_last).
+**Beklenen sonuç.** Test kümesindeki 314 hastada anlamlı bir darlık bulunmaktadır (n_test_sig) ve dört evrişim ve pooling katmanından sonra son konumun alıcı alanı 46 × 46 pikseldir (field_last).
 
 ### Uygulama 1.2: Elle dikkat: Bir anjiyogramın yamaları token olarak
 
@@ -79,32 +78,28 @@ sakla.
 
 ```text
 Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
-1.
+1. VC-2427 numaralı hastanın sol koroner anjiyogramını şu adresten indir; dosya varsa yeniden
+indirme:
 https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/angiograms/VC-2427_left.png
-dosyasını indir (dosya varsa yeniden indirme), PIL ile 224 × 224 piksele bilinear olarak küçült ve
-255'e bölerek
-0 ile 1 arasına getir.
+Görüntüyü 224 × 224 piksele çift doğrusal aradeğerlemeyle (bilinear) küçült ve değerleri 255'e
+bölerek 0 ile 1 arasına getir.
 2. Görüntüyü satır satır 16 × 16 piksellik karelere böl; her kare 256 sayılık bir satır olsun (196 ×
-256 boyutlu
-bir dizi). 40, 41, 54, 120 ve 190 numaralı kareleri beş token olarak al.
-3. Seed değeri 2026 olan np.random.default_rng ile, sırasıyla Wq, Wk ve Wv adlı üç 256 × 16 matrisi
-ortalaması 0,
-standart sapması 0,05 olan normal dağılımdan çek. Q, K ve V matrislerini hesapla ve ölçeklenmiş
-nokta çarpımı
-dikkatinin 5 × 5 boyutlu ağırlıklarını softmax(Q Kᵀ / √16) ile bul. Ağırlıkları üç ondalık basamakla
-yazdır,
-weights adıyla sakla ve bir ısı haritası olarak çiz.
-4. Q, K ve V'nin 16 sütununu dörder sütunluk dört başa böl ve her başın ağırlıklarını √4 ile
-ölçekleyerek ayrı ayrı
-hesapla; her baş için ilk sorgunun ağırlıklarını yazdır.
-5. ViT-B/16'nın bir Transformer bloğunun ağırlıklarını d = 768 ve d_ff = 3072 ile hesapla: Sorgu,
-anahtar, değer ve
-çıktı dönüşümleri için 4 (d² + d), iki katmanlı ağ için d · d_ff + d_ff + d_ff · d + d, iki katman
-normalleştirmesi
-için 4d. Toplamı block_weights adıyla sakla ve binlik basamakları virgülle ayırarak yazdır.
+256 boyutlu bir dizi). 40, 41, 54, 120 ve 190 numaralı kareleri (0'dan başlayarak) beş token olarak
+al.
+3. 2026 sayısıyla başlatılan bir rastgele sayı üretecinden sırasıyla Wq, Wk ve Wv adlı üç 256 × 16
+matrisi, ortalaması 0 ve standart sapması 0,05 olan normal dağılımdan çek. Token'ları bu matrislerle
+çarparak Q, K ve V matrislerini hesapla ve ölçeklenmiş nokta çarpımı dikkatinin 5 × 5 boyutlu
+ağırlıklarını softmax(Q Kᵀ / √16) ile bul (softmax her satıra ayrı ayrı uygulansın). Ağırlıkları üç
+ondalık basamakla yazdır, weights adıyla sakla ve bir ısı haritası olarak çiz.
+4. Q, K ve V'deki 16 sütunu dörder sütunluk dört başa böl ve her başın ağırlıklarını √4 ile
+ölçekleyerek ayrı ayrı hesapla; her baş için ilk sorgunun ağırlıklarını yazdır.
+5. ViT-B/16 ağındaki bir Transformer bloğunun ağırlık sayısını d = 768 ve d_ff = 3072 ile hesapla:
+Sorgu, anahtar, değer ve çıktı dönüşümleri için 4 (d² + d), iki katmanlı ağ için d · d_ff + d_ff +
+d_ff · d + d, iki katman normalleştirmesi için 4d. Toplamı block_weights adıyla sakla ve binlik
+basamakları noktayla ayırarak yazdır.
 ```
 
-**Beklenen sonuç.** Dikkat ağırlıkları tablosunun (weights, 5 × 5) her satırının toplamı 1'dir ve ViT-B/16'nın bir bloğunda 7.087.872 ağırlık bulunmaktadır (block_weights).
+**Beklenen sonuç.** Dikkat ağırlıkları tablosunun (weights, 5 × 5) her satırının toplamı 1'dir ve ViT-B/16'daki bir blokta 7.087.872 ağırlık bulunmaktadır (block_weights).
 
 ## Durak 2: Vision Transformer'ın kurulması ve mini proje
 
@@ -115,37 +110,30 @@ için 4d. Toplamı block_weights adıyla sakla ve binlik basamakları virgülle 
 #### Prompt 2.1: ViT-B/16'nın parçaları ve anjiyogramdaki dikkati
 
 ```text
-Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
-1. torchvision'daki vit_b_16 ağını ViT_B_16_Weights.IMAGENET1K_V1 ağırlıklarıyla kur ve
-değerlendirme moduna al.
-Ağırlıkları parçalarına göre say ve bir tablo olarak yazdır: Yama gömme (conv_proj), sınıf token'ı
-(class_token),
-konumlar (encoder.pos_embedding), 12 blok (encoder.layers), son normalleştirme (encoder.ln) ve son
-katman (heads).
+Python ile tek bir kod hücresinde çalışan bir uygulama yaz. Derin öğrenme için PyTorch kullan.
+1. ImageNet-1K veri setiyle eğitilmiş ağırlıklarıyla birlikte ViT-B/16 ağını yükle ve ağı tahmin
+yapmak için değerlendirme durumuna al. Ağırlıkları parçalara göre say ve bir tablo olarak yazdır:
+Yama gömme katmanı, sınıf token'ı, konumlar, 12 blok, son katman normalleştirmesi ve son katman.
 Bütün ağırlıkların toplamını vit_params adıyla sakla.
-2.
+2. VC-2427 numaralı hastanın sol koroner anjiyogramını şu adresten indir; dosya varsa yeniden
+indirme:
 https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/angiograms/VC-2427_left.png
-dosyasını indir (dosya varsa yeniden indirme), PIL ile 224 × 224 piksele bilinear olarak küçült ve
-255'e bölerek
-0 ile 1 arasına getir. Gri kanalı üç kez yineleyerek 1 × 3 × 224 × 224 boyutlu bir tensör yap ve her
-kanalı
-ImageNet'in ortalamasıyla (0.485, 0.456, 0.406) ve standart sapmasıyla (0.229, 0.224, 0.225)
-normalleştir.
-3. Ağın softmax olasılıklarından en olası beş ImageNet sınıfını
-ViT_B_16_Weights.IMAGENET1K_V1.meta["categories"]
-içindeki adlarla yazdır; ilk sınıfın adını top_class adıyla sakla.
-4. Her bloğun dikkatini al: Blokları sırayla çalıştır (x = conv_proj ile yamalar, sınıf token'ı ve
-konumlar
-eklenmiş olarak; her blokta y = ln_1(x), self_attention(y, y, y, need_weights=True,
-average_attn_weights=True),
-x = x + çıktı, x = x + mlp(ln_2(x))) ve 12 tane 197 × 197 boyutlu dikkat tablosu topla. Dikkat
-aktarımını
-hesapla: Birim matrisle başla; her katmanda tabloyu 0,5 · A + 0,5 · I yap, satırlarını 1'e ölçekle
-ve önceki
-sonucu soldan bu tabloyla çarp. Sonucu roll adıyla sakla.
-5. 1. katmanın, 12. katmanın ve aktarımın sınıf token'ı satırını (ilk satırın son 196 değeri) 14 ×
-14 boyutlu
-bir harita olarak anjiyogramın üzerine yarı saydam çiz.
+Görüntüyü 224 × 224 piksele çift doğrusal aradeğerlemeyle (bilinear) küçült ve değerleri 255'e
+bölerek 0 ile 1 arasına getir. Gri kanalı üç kez yineleyerek 1 × 3 × 224 × 224 boyutlu bir girdi
+oluştur ve her kanalı ImageNet görüntülerinin ortalamasıyla (0,485, 0,456, 0,406) ve standart
+sapmasıyla (0,229, 0,224, 0,225) normalleştir.
+3. Ağın softmax olasılıklarından en olası beş ImageNet sınıfını, ağırlıklarla birlikte gelen sınıf
+adlarıyla yazdır; ilk sınıfın adını top_class adıyla sakla.
+4. Her bloktaki dikkat ağırlıklarını al. Bunun için görüntüyü yama gömme katmanından geçir, sınıf
+token'ını başa ekle ve konumları topla; ardından 12 bloğu sırayla kendin çalıştır. Her blokta
+token'ları birinci katman normalleştirmesinden geçir, öz dikkati bu token'larla hesapla ve 12 başın
+ortalaması olan 197 × 197 boyutlu dikkat tablosunu sakla; dikkatin çıktısını token'lara ekle,
+ardından ikinci katman normalleştirmesinden geçen token'lara uygulanan iki katmanlı ağın çıktısını
+da token'lara ekle. Böylece 12 dikkat tablosu topla. Dikkat aktarımını hesapla: Birim matrisle
+başla; her blokta tabloyu (A) 0,5 · A + 0,5 · I yap, satırlarını toplamları 1 olacak biçimde ölçekle
+ve önceki sonucu soldan bu tabloyla çarp. Sonucu roll adıyla sakla.
+5. Sınıf token'ının satırını (ilk satırın son 196 değeri) birinci blok, on ikinci blok ve aktarım
+için 14 × 14 boyutlu haritalar olarak anjiyogramın üzerine yarı saydam çiz.
 ```
 
 **Beklenen sonuç.** ViT-B/16'da 86.567.656 ağırlık bulunmaktadır (vit_params) ve dikkat aktarımı 197 × 197 boyutlu bir dizidir (roll).
@@ -157,37 +145,33 @@ bir harita olarak anjiyogramın üzerine yarı saydam çiz.
 #### Prompt 2.2: PyTorch ile küçük bir Vision Transformer ve Hugging Face Hub'dan hazır model
 
 ```text
-Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
-1. PyTorch ile üç sınıf yaz. Attention: Token başına d sayı ve h baş; tek bir nn.Linear(d, 3d)
-sorguları, anahtarları
-ve değerleri üretir, ağırlıklar softmax(Q Kᵀ / √(d/h)) ile hesaplanır ve bir nn.Linear(d, d) çıktıyı
-verir. Block:
-Önce LayerNorm ve Attention, ardından LayerNorm ve GELU'lu iki katmanlı bir ağ (d → 2d → d); ikisi
-de kalıntı
-bağlantısıyla toplanır. SmallViT: 64 × 64 piksellik tek kanallı yamaları nn.Conv2d(1, 64, 8,
-stride=8) ile 64
-token'a böler, başlarına öğrenilen bir sınıf token'ı ekler, öğrenilen 65 konumu toplar, 4 baş ile 4
-Block uygular,
-son bir LayerNorm'dan sonra sınıf token'ını nn.Linear(64, 1) ile tek bir çıktıya dönüştürür.
-2. torch.manual_seed(2026) ile bir SmallViT kur, ağırlıklarını parçalarına göre say (yama gömme,
-sınıf token'ı,
-konumlar, 4 blok, son normalleştirme, son katman), tabloyu yazdır ve toplamı small_params adıyla
-sakla.
-İki rastgele yamayı ağdan geçir ve token'ların ve çıktının boyutlarını yazdır.
-3. transformers paketinden ViTConfig, ViTImageProcessor ve ViTForImageClassification ile Hugging
-Face Hub'daki
-"google/vit-base-patch16-224" modelinin yapılandırmasını, görüntü hazırlayıcısını ve ağırlıklarını
-yükle.
+Python ile tek bir kod hücresinde çalışan bir uygulama yaz. Derin öğrenme için PyTorch kullan.
+1. 64 × 64 piksellik tek kanallı yamalar için küçük bir Vision Transformer kur. Yama gömme:
+Çekirdeği 8 × 8, adımı 8 olan ve 1 kanalı 64 kanala dönüştüren bir evrişim, yamayı 64 token'a (8 ×
+8) bölsün. Token'ların başına öğrenilen bir sınıf token'ı eklensin ve token'lara öğrenilen 65 konum
+vektörü toplansın. Ardından 4 Transformer bloğu gelsin; her blokta önce katman normalleştirmesi
+(LayerNorm) ve 4 başlı öz dikkat, ardından katman normalleştirmesi ve iki katmanlı bir ağ (64 → 128
+→ 64, arada GELU) yer alsın; iki bölümün çıktısı da artık bağlantıyla girdisine eklensin. Öz
+dikkatte sorgular, anahtarlar ve değerler tek bir doğrusal katmanla (64 → 192) üretilsin, ağırlıklar
+softmax(Q Kᵀ / √16) ile hesaplansın ve bir doğrusal katman (64 → 64) çıktıyı versin. Son bloktan
+sonra bir katman normalleştirmesi uygulansın ve sınıf token'ı bir doğrusal katmanla tek bir çıktıya
+dönüştürülsün.
+2. Rastgelelik gereken her yerde 2026 sayısını kullan. Ağdaki ağırlıkları parçalara göre say (yama
+gömme, sınıf token'ı, konumlar, 4 blok, son katman normalleştirmesi ve son katman), tabloyu yazdır
+ve toplamı small_params adıyla sakla. İki rastgele yamayı ağdan geçir ve token'ların ve çıktının
+boyutlarını yazdır.
+3. Hugging Face Hub'dan şu modelin yapılandırmasını, görüntü hazırlayıcısını ve görüntü
+sınıflandırma için eğitilmiş ağırlıklarını yükle:
+google/vit-base-patch16-224
 Ağırlıklar indirilemezse ağı aynı yapılandırmayla rastgele ağırlıklarla kur ve bunu yazdır. Görüntü
-boyutunu,
-yama boyutunu, katman, baş ve sınıf sayılarını yazdır; ağırlıkların toplamını hf_params adıyla
-sakla.
-4.
+boyutunu, yama boyutunu, katman, baş ve sınıf sayılarını yazdır; ağırlıkların toplamını hf_params
+adıyla sakla.
+4. VC-2427 numaralı hastanın sol koroner anjiyogramını şu adresten indir; dosya varsa yeniden
+indirme:
 https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/angiograms/VC-2427_left.png
-dosyasını indir (dosya varsa yeniden indirme), 224 × 224 piksele küçült, üç kanala yinele ve görüntü
-hazırlayıcısından geçir. Ağırlıklar Hub'dan geldiyse en yüksek puanlı ImageNet sınıfını
-yapılandırmanın
-id2label sözlüğüyle yazdır.
+Görüntüyü 224 × 224 piksele küçült, gri kanalı üç kez yinele ve görüntü hazırlayıcısından geçir.
+Ağırlıklar Hub'dan geldiyse en yüksek puanlı ImageNet sınıfını yapılandırmadaki sınıf adlarıyla
+yazdır.
 ```
 
 **Beklenen sonuç.** Küçük Vision Transformer'da 142.465 ağırlık (small_params), Hugging Face Hub'daki ViT-B/16'da ise 86.567.656 ağırlık bulunmaktadır (hf_params).
@@ -199,47 +183,43 @@ id2label sözlüğüyle yazdır.
 #### Prompt 2.3: Mini proje: CIFAR-10'dan ekokardiyografiye küçük bir Vision Transformer
 
 ```text
-Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
-1. torchvision.datasets.CIFAR10 ile CIFAR-10'un eğitim ve test fotoğraflarını cifar10 klasörüne
-indir. Fotoğrafları
-n × 3 × 32 × 32 boyutlu tensörlere dönüştür ve her renk kanalını eğitim fotoğraflarının ortalaması
-ve standart
-sapmasıyla standartlaştır.
-2. Küçük bir Vision Transformer kur: 32 × 32 piksellik üç kanallı görüntüleri nn.Conv2d(3, 64, 4,
-stride=4) ile 64
-token'a böler, öğrenilen bir sınıf token'ı ve 65 öğrenilen konum ekler, her biri LayerNorm, 4 başlı
-dikkat ve
-GELU'lu iki katmanlı bir ağdan (64 → 128 → 64) oluşan 4 Transformer bloğu uygular ve sınıf token'ını
-son bir
-LayerNorm'dan sonra nn.Linear(64, 10) ile on sınıfa dönüştürür. torch.manual_seed(2026) ile kur;
-AdamW (öğrenme hızı
-0,001, ağırlık bozunumu 0,05), 128 fotoğraflık karıştırılmış gruplar ve çapraz entropiyle 5 epoch
-eğit. Her grubu
-her yönde en fazla 4 piksel kaydır ve yarı yarıya soldan sağa aynala. Test doğruluğunu
-cifar_accuracy adıyla sakla.
-3. CAMUS'un dosya listesini
+Python ile tek bir kod hücresinde çalışan bir uygulama yaz. Derin öğrenme için PyTorch kullan.
+1. CIFAR-10 veri setindeki eğitim ve test fotoğraflarını cifar10 klasörüne indir. Fotoğrafları n × 3
+× 32 × 32 boyutlu dizilere dönüştür ve her renk kanalını eğitim fotoğraflarının ortalaması ve
+standart sapmasıyla standartlaştır.
+2. Küçük bir Vision Transformer kur: 32 × 32 piksellik üç kanallı görüntüler, çekirdeği 4 × 4, adımı
+4 olan ve 3 kanalı 64 kanala dönüştüren bir evrişimle 64 token'a bölünsün; öğrenilen bir sınıf
+token'ı ve öğrenilen 65 konum eklensin. Ardından 4 Transformer bloğu uygulansın; her blokta önce
+katman normalleştirmesi (LayerNorm) ve 4 başlı öz dikkat, ardından katman normalleştirmesi ve iki
+katmanlı bir ağ (64 → 128 → 64, arada GELU) yer alsın; iki bölümün çıktısı da artık bağlantıyla
+girdisine eklensin. Sınıf token'ı son bir katman normalleştirmesinden sonra bir doğrusal katmanla on
+sınıfa dönüştürülsün. Ağı AdamW yöntemiyle (öğrenme hızı 0,001, ağırlık bozunumu 0,05), her epoch'ta
+karıştırılan 128 fotoğraflık batch'ler ve çapraz entropiyle 5 epoch eğit. Her batch'teki
+fotoğrafları her yönde en fazla 4 piksel rastgele kaydır ve yarısını soldan sağa aynala. Test
+doğruluğunu cifar_accuracy adıyla sakla. Rastgelelik gereken her yerde 2026 sayısını kullan.
+3. CAMUS ekokardiyografi veri setindeki dosyaların listesini şu adresten indir:
 https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/camus/camus_files.csv
-adresinden indir (sütunlar: patient, split, file, item_id). Eğitim kümesinin ilk 200 hastasını,
-doğrulama ve
-testing kümelerinin bütün hastalarını al; bu hastaların 2CH ve 4CH görüntülerinin ED ve ES
-karelerini
-(<patient>_<görüntü>_<faz>.nii.gz) ve Info_2CH.cfg dosyalarını
-https://humanheart-project.creatis.insa-lyon.fr/database/api/v1/item/<item_id>/download
-adresinden camus/<patient>/<file> yoluna indir; var olan dosyaları atla. Kareleri nibabel ile oku,
-.T ile
-devrik hâline getir, 32 × 32 piksele küçült ve 255'e böl. Her görüntü için ED karesi, ES karesi ve
-ES − ED farkı
-üç kanal olsun; etiket, Info_2CH.cfg dosyasındaki EF değerinin 50'nin altında olmasıdır.
+Listede her dosyanın ait olduğu hasta (patient), hastanın kümesi (split: training, validation ya da
+testing), dosyanın adı (file) ve dosyanın kimliği (item_id) yer almaktadır. Adları sıralandığında
+training kümesindeki ilk 200 hastayı, validation ve testing kümelerindeki bütün hastaları al. Bu
+hastaların 2CH ve 4CH görüntülerindeki diyastol sonu (ED) ve sistol sonu (ES) karelerini (örneğin
+patient0001_2CH_ED.nii.gz) ve Info_2CH.cfg dosyalarını indir. Bir dosyanın indirme adresi, listedeki
+kimliğiyle (item_id) oluşturulmaktadır; örneğin kimliği 63fde57373e9f004868fb83b olan dosyanın
+adresi şudur:
+https://humanheart-project.creatis.insa-lyon.fr/database/api/v1/item/63fde57373e9f004868fb83b/download
+Her hastanın dosyalarını, camus klasörünün içinde hastanın adıyla açılan bir klasöre (örneğin
+camus/patient0001) kaydet; daha önce indirilmiş dosyaları yeniden indirme. Kareleri NIfTI biçiminde
+oku, devrik hâline getir (satırlar ve sütunlar yer değiştirsin), 32 × 32 piksele küçült ve 255'e
+böl. Her görüntü (2CH ya da 4CH) için ED karesi, ES karesi ve ES − ED farkı üç kanal olsun. Etiket,
+hastanın Info_2CH.cfg dosyasında "EF:" ile başlayan satırdaki değerin 50'nin altında olmasıdır.
 4. Ağın iki başlangıcını karşılaştır: Rastgele ağırlıklar ve CIFAR-10 ile eğitilmiş ağın, son
-katmanı
-nn.Linear(64, 1) ile değiştirilmiş bir kopyası. Her birini Adam (öğrenme hızı 0,0005), 32 çiftlik
-gruplar ve ikili
-çapraz entropiyle 30 epoch eğit ve doğrulama AUC değeri en iyi olan epoch'taki ağırlıkları tut. İki
-test AUC
-değerini auc_random ve auc_cifar adlarıyla sakla ve yazdır.
+katmanı tek çıktılı yeni bir doğrusal katmanla değiştirilmiş bir kopyası. Her birini Adam yöntemiyle
+(öğrenme hızı 0,0005), 32 görüntülük batch'ler ve ikili çapraz entropiyle 30 epoch eğit ve doğrulama
+AUC değerinin en yüksek olduğu epoch'taki ağırlıkları kullan. İki test AUC değerini auc_random ve
+auc_cifar adlarıyla sakla ve yazdır.
 ```
 
-**Beklenen sonuç.** Küçük ağın CIFAR-10'un test fotoğraflarındaki doğruluğu yüzde 40'ın üzerindedir (cifar_accuracy; eğitimin kodunda 0,600). İki başlangıcın ekokardiyogramlardaki test AUC değerleri auc_random ve auc_cifar adlarıyla saklanmaktadır (eğitimin kodunda 0,783 ve 0,816).
+**Beklenen sonuç.** CIFAR-10 veri setindeki test fotoğraflarında küçük ağla elde edilen doğruluk yüzde 40'ın üzerindedir (cifar_accuracy; eğitimin kodunda 0,600). İki başlangıçla ekokardiyogramlarda elde edilen test AUC değerleri auc_random ve auc_cifar adlarıyla saklanmaktadır (eğitimin kodunda 0,783 ve 0,816).
 
 ## Durak 3: Darlık tespiti: Sentetik yamalardan gerçek anjiyogramlara
 
@@ -250,86 +230,91 @@ değerini auc_random ve auc_cifar adlarıyla sakla ve yazdır.
 #### Prompt 3.1: Sentetik yamalarda evrişimli ağ, Vision Transformer ve hibrit model
 
 ```text
-Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
-1. Sanal kliniğin sentetik anjiyogram yamalarını
-https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/angiograms/
-adresinden patches_training.npz, patches_validation.npz ve patches_test.npz adlarıyla indir;
-dosyalar varsa
-yeniden indirme. Her dosyada X (n × 64 × 64, 0-255) ve y (merkezi anlamlı bir darlıkta olan yama
-için 1) dizileri
-vardır. X'i 255'e böl ve her yamayı kendi içinde standartlaştır: (yama − ortalama) / (standart sapma
-+ 0,02).
-2. PyTorch ile üç ağ kur. Evrişimli ağ: Her biri 3 × 3 evrişim, batch normalization, ReLU ve 2 × 2
-max pooling olan
-16, 32, 64 ve 64 kanallı dört blok, her kanalın konumlar üzerinden ortalaması ve tek çıktılı bir
-doğrusal katman.
-Vision Transformer: 8 × 8 piksellik kareler, token başına 64 sayı, öğrenilen sınıf token'ı ve
-konumlar, 4 başlı
-4 Transformer bloğu (LayerNorm, dikkat, GELU'lu 64 → 128 → 64 ağ, artık bağlantılar) ve sınıf
-token'ından tek
-çıktı. Hibrit model: 16, 32 ve 64 kanallı üç evrişim bloğu yamayı 8 × 8 konuma dönüştürür; bu
-konumlar sınıf
-token'ı ve öğrenilen konumlarla birlikte 2 Transformer bloğunun token'ları olur.
-3. Her ağı torch.manual_seed(2026) ile kur ve Adam (öğrenme hızı 0,001), 64 yamalık karıştırılmış
-gruplar ve ikili
-çapraz entropiyle 8 epoch eğit. Her grubu rastgele bir çeyrek tur döndür ve yarı yarıya aynala. Her
-epoch'tan
-sonra doğrulama AUC değerini hesapla ve en iyi epoch'taki ağırlıkları tut.
-4. Her ağın ağırlık sayısını ve test AUC değerini bir tablo olarak yazdır; üç test AUC değerini
-auc_cnn, auc_vit ve
-auc_hybrid adlarıyla sakla.
+Python ile tek bir kod hücresinde çalışan bir uygulama yaz. Derin öğrenme için PyTorch kullan.
+1. Sanal klinikteki kateter laboratuvarında hazırlanan sentetik anjiyogram yamalarını indir;
+dosyalar varsa yeniden indirme. Eğitim, doğrulama ve test yamaları şu üç dosyadadır:
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/angiograms/patches_training.npz
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/angiograms/patches_validation.npz
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/angiograms/patches_test.npz
+Her dosyada X (yama × 64 × 64, değerler 0-255 arasında) ve y (merkezi anlamlı bir darlıkta olan yama
+için 1, öteki yamalar için 0) dizileri bulunmaktadır. X'teki değerleri 255'e böl. Her yamayı kendi
+içinde standartlaştır: (yama − ortalama) / (standart sapma + 0,02).
+2. Üç ağ kur. Evrişimli ağ: Her biri 3 × 3 evrişim, batch normalizasyonu, ReLU ve 2 × 2 max pooling
+içeren, kanal sayıları 16, 32, 64 ve 64 olan dört blok; ardından her kanalın konumlar üzerinden
+ortalaması ve tek çıktılı bir doğrusal katman. Vision Transformer: Çekirdeği 8 × 8, adımı 8 olan bir
+evrişim yamayı 8 × 8 piksellik karelere bölsün ve her kareyi 64 sayılık bir token'a dönüştürsün;
+token'ların başına öğrenilen bir sınıf token'ı eklensin ve öğrenilen konumlar toplansın. Ardından 4
+Transformer bloğu gelsin; her blokta önce katman normalleştirmesi (LayerNorm) ve 4 başlı öz dikkat,
+ardından katman normalleştirmesi ve iki katmanlı bir ağ (64 → 128 → 64, arada GELU) yer alsın; iki
+bölümün çıktısı da artık bağlantıyla girdisine eklensin. Son bloktan sonra bir katman
+normalleştirmesi uygulansın ve sınıf token'ı tek çıktılı bir doğrusal katmana verilsin. Hibrit
+model: Evrişimli ağdaki gibi kanal sayıları 16, 32 ve 64 olan üç blok yamayı 8 × 8 konuma
+dönüştürsün; bu 64 konum, sınıf token'ı ve öğrenilen konumlarla birlikte Vision Transformer'daki
+gibi 2 Transformer bloğunun token'ları olsun; son katman normalleştirmesinden sonra sınıf token'ı
+tek bir çıktıya dönüştürülsün.
+3. Her ağı Adam yöntemiyle (öğrenme hızı 0,001), her epoch'ta karıştırılan 64 yamalık batch'ler ve
+ikili çapraz entropiyle 8 epoch eğit. Her batch'teki yamaları rastgele bir çeyrek tur döndür ve
+yarısını aynala. Her epoch'tan sonra doğrulama AUC değerini hesapla ve bu değerin en yüksek olduğu
+epoch'taki ağırlıkları kullan. Rastgelelik gereken her yerde 2026 sayısını kullan. Her ağı kurmadan
+önce rastgeleliği yeniden 2026 ile başlat.
+4. Her ağdaki ağırlık sayısını ve test AUC değerini bir tablo olarak yazdır; üç test AUC değerini
+auc_cnn, auc_vit ve auc_hybrid adlarıyla sakla.
 ```
 
-**Beklenen sonuç.** Evrişimli ağın sentetik test yamalarındaki AUC değeri 0,9'un (auc_cnn), Vision Transformer'ınki ve hibrit modelinki 0,7'nin üzerindedir (auc_vit ve auc_hybrid); eğitimin kodunda bu değerler 0,965, 0,855 ve 0,968 olmaktadır.
+**Beklenen sonuç.** Sentetik test yamalarında evrişimli ağla elde edilen AUC değeri 0,9'un (auc_cnn), Vision Transformer ve hibrit modelle elde edilen değerler 0,7'nin üzerindedir (auc_vit ve auc_hybrid); eğitimin kodunda bu değerler 0,965, 0,855 ve 0,968 olmaktadır.
 
-### Uygulama 3.2: ARCADE'in gerçek anjiyogramlarında darlıklar
+### Uygulama 3.2: ARCADE'deki gerçek anjiyogramlarda darlıklar
 
 [Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-07/NB07_vision_transformer.ipynb#scrollTo=stop-3-2-prompt) · [Ders sayfasında Konu 8](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-07/ders.html#topic-8)
 
 #### Prompt 3.2: Sentetik anjiyogramlardan gerçek anjiyogramlara
 
 ```text
-Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
-1. ARCADE'i https://zenodo.org/records/10390295/files/arcade.zip?download=1 adresinden arcade
-klasörüne indir (451,6 MB;
-arcade/stenosis/test/annotations/test.json zaten varsa indirme), MD5 özetinin
-c5b1973ade06f7dff210f878161e1a76
-olduğunu denetle ve yalnızca arcade/stenosis/ ile başlayan dosyaları aç. train, val ve test
-kümelerinin her biri
-için stenosis/<küme>/annotations/<küme>.json dosyasını oku (COCO biçimi: images ve annotations; bbox
-= x, y,
-genişlik, yükseklik) ve görüntüleri stenosis/<küme>/images/ klasöründen gri, 0 ile 1 arasında oku.
-2. Her anjiyogramdan 64 × 64 piksellik yamalar kes (görüntüyü 64 piksel yansıtarak genişlet): Her
-darlığın kutu
-merkezinin çevresinde, her yönde en fazla 6 piksel rastgele kaydırılmış iki pozitif yama; her
-pozitif için,
-skimage.morphology.black_tophat(görüntü, disk(6)) değerinin en yüksek yüzde 3'üne giren, kenardan en
-az 48
-piksel içerideki ve her darlıktan en az 48 piksel uzaktaki rastgele noktalarda üç negatif yama.
-np.random.default_rng(2026)
-kullan. Her yamayı kendi içinde standartlaştır: (yama − ortalama) / (standart sapma + 0,02).
-3. Sanal kliniğin sentetik yamalarını
-https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/angiograms/
-adresinden patches_training.npz, patches_validation.npz ve patches_test.npz adlarıyla indir (X
-0-255, y), aynı
-biçimde standartlaştır. 16, 32, 64 ve 64 kanallı dört evrişim bloğundan (3 × 3 evrişim, batch
-normalization,
-ReLU, 2 × 2 max pooling), kanalların ortalamasından ve tek çıktıdan oluşan bir evrişimli ağı
-sentetik yamalarla
-eğit: torch.manual_seed(2026), Adam (0,001), 64 yamalık gruplar, rastgele çeyrek tur ve aynalama, 8
-epoch ve en iyi
-doğrulama AUC değerinin ağırlıkları. Test AUC değerini sentetik test yamalarında ve ARCADE test
-yamalarında
-hesapla; ikincisini auc_syn_arcade adıyla sakla.
-4. Aynı ağı aynı biçimde ARCADE'in eğitim ve doğrulama yamalarıyla eğit ve test AUC değerini
-auc_arcade adıyla sakla.
-Doğrulama yamalarında 0,90 duyarlılık veren eşiği seç; test yamalarındaki duyarlılığı, özgüllüğü ve
-pozitif
-öngörü değerini yamaların prevalansında ve yüzde 2 prevalansta yazdır. Yüzde 2'deki değeri ppv_2
+Python ile tek bir kod hücresinde çalışan bir uygulama yaz. Derin öğrenme için PyTorch kullan.
+1. ARCADE veri setinin arşivini (451,6 MB) arcade klasörüne şu adresten indir:
+https://zenodo.org/records/10390295/files/arcade.zip?download=1
+Klasörde arcade/stenosis/test/annotations/test.json dosyası zaten varsa arşivi yeniden indirme.
+Arşivin MD5 özetinin c5b1973ade06f7dff210f878161e1a76 olduğunu denetle ve arşivden yalnızca adı
+arcade/stenosis/ ile başlayan dosyaları çıkar. Arşivdeki stenosis klasöründe train, val ve test
+kümelerinin her biri için kümenin adını taşıyan bir klasör bulunmaktadır. Her kümenin klasöründeki
+annotations klasöründe yer alan JSON dosyasını oku (örneğin stenosis/train/annotations/train.json):
+Dosya COCO biçimindedir; images listesinde görüntüler, annotations listesinde darlıklar yer
+almaktadır ve her darlığın bbox değeri x, y, genişlik ve yükseklikten oluşmaktadır. Görüntüleri aynı
+kümenin images klasöründen (örneğin stenosis/train/images) gri ve değerleri 0 ile 1 arasında olacak
+biçimde oku.
+2. Her anjiyogramdan 64 × 64 piksellik yamalar kes; bunun için görüntüyü kenarlarından 64 piksel
+yansıtarak genişlet. Pozitif yamalar: Her darlık için, merkezi darlığın kutusunun merkezinden her
+yönde en fazla 6 piksel rastgele kaydırılmış iki yama. Negatif yamalar: Her pozitif yama için üç
+yama; merkezleri, yarıçapı 6 piksel olan disk biçimli bir yapı elemanıyla uygulanan siyah top-hat
+dönüşümünde en yüksek yüzde 3'e giren, görüntünün kenarından en az 48 piksel içeride ve her
+darlıktan en az 48 piksel uzakta olan noktalar arasından rastgele seçilsin. Rastgelelik için 2026
+sayısıyla başlatılan bir üreteç kullan. Her yamayı kendi içinde standartlaştır: (yama − ortalama) /
+(standart sapma + 0,02).
+3. Sanal klinikteki kateter laboratuvarında hazırlanan sentetik anjiyogram yamalarını indir;
+dosyalar varsa yeniden indirme. Eğitim, doğrulama ve test yamaları şu üç dosyadadır:
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/angiograms/patches_training.npz
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/angiograms/patches_validation.npz
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/angiograms/patches_test.npz
+Her dosyada X (yama × 64 × 64, değerler 0-255 arasında) ve y (merkezi anlamlı bir darlıkta olan yama
+için 1, öteki yamalar için 0) dizileri bulunmaktadır. X'teki değerleri 255'e böl. Her yamayı kendi
+içinde standartlaştır: (yama − ortalama) / (standart sapma + 0,02). Bir evrişimli ağ kur: Her biri 3
+× 3 evrişim, batch normalizasyonu, ReLU ve 2 × 2 max pooling içeren, kanal sayıları 16, 32, 64 ve 64
+olan dört blok; ardından her kanalın konumlar üzerinden ortalaması ve tek çıktılı bir doğrusal
+katman. Ağı sentetik eğitim yamalarıyla, Adam yöntemiyle (öğrenme hızı 0,001), her epoch'ta
+karıştırılan 64 yamalık batch'ler ve ikili çapraz entropiyle 8 epoch eğit. Her batch'teki yamaları
+rastgele bir çeyrek tur döndür ve yarısını aynala. Her epoch'tan sonra doğrulama AUC değerini
+hesapla ve bu değerin en yüksek olduğu epoch'taki ağırlıkları kullan. Rastgelelik gereken her yerde
+2026 sayısını kullan. Her ağı kurmadan önce rastgeleliği yeniden 2026 ile başlat. Test AUC değerini
+hem sentetik test yamalarında hem de ARCADE test yamalarında hesapla; ikincisini auc_syn_arcade
 adıyla sakla.
+4. Aynı ağı aynı biçimde ARCADE eğitim yamalarıyla eğit (eğitimde en iyi epoch'u ARCADE doğrulama
+yamalarıyla seç) ve test AUC değerini auc_arcade adıyla sakla. Doğrulama yamalarında 0,90 duyarlılık
+veren eşiği seç; test yamalarındaki duyarlılığı, özgüllüğü ve pozitif öngörü değerini hem
+yamalardaki prevalansta hem de yüzde 2 prevalansta yazdır (p prevalans olmak üzere PPV = Se · p /
+(Se · p + (1 − Sp) · (1 − p))). Yüzde 2 prevalanstaki pozitif öngörü değerini ppv_2 adıyla sakla.
 ```
 
-**Beklenen sonuç.** Sentetik yamalarla eğitilen ağın ARCADE test yamalarındaki AUC değeri 0,7'nin altındadır (auc_syn_arcade; eğitimin kodunda 0,538), ARCADE ile eğitilen ağınki ise 0,75'in üzerindedir (auc_arcade; 0,810). Yüzde 2 prevalanstaki pozitif öngörü değeri 0,5'in altındadır (ppv_2; 0,032).
+**Beklenen sonuç.** ARCADE test yamalarında, sentetik yamalarla eğitilen ağla elde edilen AUC değeri 0,7'nin altındadır (auc_syn_arcade; eğitimin kodunda 0,538), ARCADE ile eğitilen ağla elde edilen değer ise 0,75'in üzerindedir (auc_arcade; 0,810). Yüzde 2 prevalanstaki pozitif öngörü değeri 0,5'in altındadır (ppv_2; 0,032).
 
 ### Uygulama 3.3: Dikkat haritaları
 
@@ -338,75 +323,138 @@ adıyla sakla.
 #### Prompt 3.3: Vision Transformer nereye bakıyor?
 
 ```text
-Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
-1. ARCADE'in darlık kümesini 3.2 uygulamasındaki gibi hazırla: Arşivi
+Python ile tek bir kod hücresinde çalışan bir uygulama yaz. Derin öğrenme için PyTorch kullan.
+1. ARCADE veri setinin arşivini (451,6 MB) arcade klasörüne şu adresten indir:
 https://zenodo.org/records/10390295/files/arcade.zip?download=1
-adresinden arcade klasörüne indir (arcade/stenosis/test/annotations/test.json zaten varsa indirme),
-MD5 özetini
-(c5b1973ade06f7dff210f878161e1a76) denetle, yalnızca arcade/stenosis/ dosyalarını aç ve train, val
-ve test
-kümelerinden 3.2 uygulamasındaki gibi 64 × 64 piksellik pozitif ve negatif yamalar kes
-(np.random.default_rng(2026)); her
-yamayı (yama − ortalama) / (standart sapma + 0,02) ile standartlaştır.
-2. 8 × 8 piksellik karelerden, token başına 64 sayıdan, sınıf token'ından, öğrenilen konumlardan ve
-4 başlı 4
-Transformer bloğundan oluşan küçük bir Vision Transformer kur; dikkat katmanı son çağrının
-ağırlıklarını (yama ×
-baş × 65 × 65) saklasın. torch.manual_seed(2026) ile kur ve Adam (0,001), 64 yamalık gruplar,
-rastgele çeyrek tur
-ve aynalama, 8 epoch ve en iyi doğrulama AUC değerinin ağırlıklarıyla eğit. Test AUC değerini
-auc_vit_arcade adıyla sakla.
-3. Her test yaması için dikkat aktarımını hesapla: Birim matrisle başla; her blokta başların
-ortalamasını al,
-0,5 · A + 0,5 · I yap, satırları 1'e ölçekle ve önceki sonucu soldan bu matrisle çarp. Sınıf token'ı
-satırının 64
-yamaya giden paylarını 8 × 8 boyutlu bir harita yap.
-4. Her haritada ortadaki 4 × 4 karenin (satır ve sütun 2-5) payını hesapla; darlık içeren test
-yamalarındaki
-ortalamayı share_pos, içermeyenlerdeki ortalamayı share_neg adıyla sakla. İki doğru pozitif ve iki
-doğru negatif
-yamayı haritalarıyla birlikte çiz.
+Klasörde arcade/stenosis/test/annotations/test.json dosyası zaten varsa arşivi yeniden indirme.
+Arşivin MD5 özetinin c5b1973ade06f7dff210f878161e1a76 olduğunu denetle ve arşivden yalnızca adı
+arcade/stenosis/ ile başlayan dosyaları çıkar. Arşivdeki stenosis klasöründe train, val ve test
+kümelerinin her biri için kümenin adını taşıyan bir klasör bulunmaktadır. Her kümenin klasöründeki
+annotations klasöründe yer alan JSON dosyasını oku (örneğin stenosis/train/annotations/train.json):
+Dosya COCO biçimindedir; images listesinde görüntüler, annotations listesinde darlıklar yer
+almaktadır ve her darlığın bbox değeri x, y, genişlik ve yükseklikten oluşmaktadır. Görüntüleri aynı
+kümenin images klasöründen (örneğin stenosis/train/images) gri ve değerleri 0 ile 1 arasında olacak
+biçimde oku.
+2. Her anjiyogramdan 64 × 64 piksellik yamalar kes; bunun için görüntüyü kenarlarından 64 piksel
+yansıtarak genişlet. Pozitif yamalar: Her darlık için, merkezi darlığın kutusunun merkezinden her
+yönde en fazla 6 piksel rastgele kaydırılmış iki yama. Negatif yamalar: Her pozitif yama için üç
+yama; merkezleri, yarıçapı 6 piksel olan disk biçimli bir yapı elemanıyla uygulanan siyah top-hat
+dönüşümünde en yüksek yüzde 3'e giren, görüntünün kenarından en az 48 piksel içeride ve her
+darlıktan en az 48 piksel uzakta olan noktalar arasından rastgele seçilsin. Rastgelelik için 2026
+sayısıyla başlatılan bir üreteç kullan. Her yamayı kendi içinde standartlaştır: (yama − ortalama) /
+(standart sapma + 0,02).
+3. Küçük bir Vision Transformer kur. Çekirdeği 8 × 8, adımı 8 olan bir evrişim yamayı 8 × 8
+piksellik karelere bölsün ve her kareyi 64 sayılık bir token'a dönüştürsün; token'ların başına
+öğrenilen bir sınıf token'ı eklensin ve öğrenilen konumlar toplansın. Ardından 4 Transformer bloğu
+gelsin; her blokta önce katman normalleştirmesi (LayerNorm) ve 4 başlı öz dikkat, ardından katman
+normalleştirmesi ve iki katmanlı bir ağ (64 → 128 → 64, arada GELU) yer alsın; iki bölümün çıktısı
+da artık bağlantıyla girdisine eklensin. Son bloktan sonra bir katman normalleştirmesi uygulansın ve
+sınıf token'ı tek çıktılı bir doğrusal katmana verilsin. Her dikkat katmanı, son çağrıdaki dikkat
+ağırlıklarını (yama × baş × 65 × 65) saklasın. Ağı ARCADE eğitim yamalarıyla, Adam yöntemiyle
+(öğrenme hızı 0,001), her epoch'ta karıştırılan 64 yamalık batch'ler ve ikili çapraz entropiyle 8
+epoch eğit. Her batch'teki yamaları rastgele bir çeyrek tur döndür ve yarısını aynala. Her epoch'tan
+sonra ARCADE doğrulama yamalarındaki AUC değerini hesapla ve bu değerin en yüksek olduğu epoch'taki
+ağırlıkları kullan. Rastgelelik gereken her yerde 2026 sayısını kullan. Her ağı kurmadan önce
+rastgeleliği yeniden 2026 ile başlat. Test AUC değerini auc_vit_arcade adıyla sakla.
+4. Her test yaması için dikkat aktarımını hesapla: Birim matrisle başla; her blokta başların dikkat
+ağırlıklarının ortalamasını al (A), 0,5 · A + 0,5 · I matrisini kur, satırlarını toplamları 1 olacak
+biçimde ölçekle ve önceki sonucu soldan bu matrisle çarp. Sonuçta sınıf token'ının satırından 64
+token'a giden payları al ve 8 × 8 boyutlu bir harita yap.
+5. Her haritada ortadaki 4 × 4 karenin (satır ve sütun 2-5, 0'dan başlayarak) payını hesapla; darlık
+içeren test yamalarındaki ortalamayı share_pos, içermeyenlerdeki ortalamayı share_neg adıyla sakla.
+İki doğru pozitif ve iki doğru negatif yamayı haritalarıyla birlikte çiz.
 ```
 
-**Beklenen sonuç.** Küçük Vision Transformer'ın ARCADE test yamalarındaki AUC değeri 0,8'in üzerindedir (auc_vit_arcade; eğitimin kodunda 0,930). Ortadaki 16 token'ın payı darlık içeren yamalarda share_pos, içermeyen yamalarda share_neg adıyla saklanmaktadır (0,323 ve 0,311).
+**Beklenen sonuç.** ARCADE test yamalarında küçük Vision Transformer'la elde edilen AUC değeri 0,8'in üzerindedir (auc_vit_arcade; eğitimin kodunda 0,930). Ortadaki 16 token'ın payı darlık içeren yamalarda share_pos, içermeyen yamalarda share_neg adıyla saklanmaktadır (0,323 ve 0,311).
 
 ## Haftanın projesi: Anjiyogramlarda darlık tespiti ve dikkat haritaları
 
 [Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-07/NB07_vision_transformer.ipynb#scrollTo=project)
 
 ```text
-Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
-1. ARCADE'in darlık kümesini ve yamalarını Prompt 3.2'deki gibi hazırla. Prompt 3.1'deki üç ağı
-(evrişimli ağ, Vision Transformer ve hibrit model) ARCADE'in eğitim ve doğrulama yamalarıyla aynı
-biçimde eğit.
-2. Her ağın test AUC değerini hesapla. Test anjiyogramlarını yerine koyarak çeken 2.000 bootstrap
-örneği (np.random.default_rng(2026)) oluştur; her örnekte üç ağın AUC değerini hesapla ve her ağın
-yüzde 95 aralığını, ayrıca Vision Transformer'ın ve hibrit modelin evrişimli ağa göre farkının
-ortalamasını ve yüzde 95 aralığını bir tablo olarak yazdır. Test AUC değerlerini aucs adlı bir
-sözlükte sakla.
-3. Her ağ için doğrulama yamalarında 0,90 duyarlılık veren eşiği seç ve test yamalarındaki
-duyarlılığı, özgüllüğü ve pozitif öngörü değerini yamaların prevalansında ve yüzde 2 prevalansta
-yazdır.
-4. Test AUC değeri en yüksek ağla 300 test anjiyogramının her birini her 32 pikselde bir 64 × 64
-piksellik pencereyle tara (görüntüyü 32 piksel yansıtarak genişlet ve her pencereyi standartlaştır).
-Merkezi bir darlığın kutu merkezine 32 pikselden yakın bir pencere eşiğe ulaştığında darlığı
-bulunmuş say; bulunan darlıkların oranını found_share adıyla sakla ve darlıklardan uzak, eşiği aşan
-pencerelerin anjiyogram başına ortalamasını yazdır.
-5. 1. adımdaki Vision Transformer'ın ve hibrit modelin her test yaması için dikkat aktarımını Prompt
-3.3'teki gibi hesapla (birim matrisle başla; her blokta başların ortalamasını al, 0,5 · A + 0,5 · I
-yap, satırları 1'e ölçekle ve önceki sonucu soldan bu matrisle çarp; sınıf token'ının 64 token'a
-giden paylarını 8 × 8 boyutlu bir harita yap). Her ağ için ortadaki 4 × 4 token'ın payının darlık
-içeren ve içermeyen test yamalarındaki ortalamasını att_share adlı bir sözlükte sakla. Vision
-Transformer'ın eşiğine göre iki bulunan darlığı, iki kaçırılan darlığı ve iki yanlış alarmı
-haritalarıyla birlikte çiz.
-6. Hibrit modeli Prompt 3.1'deki sentetik yamalarla eğit ve eşiğini sentetik doğrulama yamalarında
-0,90 duyarlılığa göre seç. VC-2427_left.png ve VC-2427_right.png anjiyogramlarını aynı biçimde tara,
-olasılıkları ısı haritası olarak anjiyogramların üzerine çiz ve VC-2427_stenoses.csv dosyasındaki
-kutuları ekle. Her darlık için çevresinde eşiğe ulaşan bir pencere olup olmadığını, anahtarı damar
-ve yüzde darlık olan case_found adlı bir sözlükte sakla.
+Python ile tek bir kod hücresinde çalışan bir uygulama yaz. Derin öğrenme için PyTorch kullan.
+1. ARCADE veri setinin arşivini (451,6 MB) arcade klasörüne şu adresten indir:
+https://zenodo.org/records/10390295/files/arcade.zip?download=1
+Klasörde arcade/stenosis/test/annotations/test.json dosyası zaten varsa arşivi yeniden indirme.
+Arşivin MD5 özetinin c5b1973ade06f7dff210f878161e1a76 olduğunu denetle ve arşivden yalnızca adı
+arcade/stenosis/ ile başlayan dosyaları çıkar. Arşivdeki stenosis klasöründe train, val ve test
+kümelerinin her biri için kümenin adını taşıyan bir klasör bulunmaktadır. Her kümenin klasöründeki
+annotations klasöründe yer alan JSON dosyasını oku (örneğin stenosis/train/annotations/train.json):
+Dosya COCO biçimindedir; images listesinde görüntüler, annotations listesinde darlıklar yer
+almaktadır ve her darlığın bbox değeri x, y, genişlik ve yükseklikten oluşmaktadır. Görüntüleri aynı
+kümenin images klasöründen (örneğin stenosis/train/images) gri ve değerleri 0 ile 1 arasında olacak
+biçimde oku.
+2. Her anjiyogramdan 64 × 64 piksellik yamalar kes; bunun için görüntüyü kenarlarından 64 piksel
+yansıtarak genişlet. Pozitif yamalar: Her darlık için, merkezi darlığın kutusunun merkezinden her
+yönde en fazla 6 piksel rastgele kaydırılmış iki yama. Negatif yamalar: Her pozitif yama için üç
+yama; merkezleri, yarıçapı 6 piksel olan disk biçimli bir yapı elemanıyla uygulanan siyah top-hat
+dönüşümünde en yüksek yüzde 3'e giren, görüntünün kenarından en az 48 piksel içeride ve her
+darlıktan en az 48 piksel uzakta olan noktalar arasından rastgele seçilsin. Rastgelelik için 2026
+sayısıyla başlatılan bir üreteç kullan. Her yamayı kendi içinde standartlaştır: (yama − ortalama) /
+(standart sapma + 0,02).
+3. ARCADE yamaları için üç ağ kur. Evrişimli ağ: Her biri 3 × 3 evrişim, batch normalizasyonu, ReLU
+ve 2 × 2 max pooling içeren, kanal sayıları 16, 32, 64 ve 64 olan dört blok; ardından her kanalın
+konumlar üzerinden ortalaması ve tek çıktılı bir doğrusal katman. Vision Transformer: Çekirdeği 8 ×
+8, adımı 8 olan bir evrişim yamayı 8 × 8 piksellik karelere bölsün ve her kareyi 64 sayılık bir
+token'a dönüştürsün; token'ların başına öğrenilen bir sınıf token'ı eklensin ve öğrenilen konumlar
+toplansın. Ardından 4 Transformer bloğu gelsin; her blokta önce katman normalleştirmesi (LayerNorm)
+ve 4 başlı öz dikkat, ardından katman normalleştirmesi ve iki katmanlı bir ağ (64 → 128 → 64, arada
+GELU) yer alsın; iki bölümün çıktısı da artık bağlantıyla girdisine eklensin. Son bloktan sonra bir
+katman normalleştirmesi uygulansın ve sınıf token'ı tek çıktılı bir doğrusal katmana verilsin.
+Hibrit model: Evrişimli ağdaki gibi kanal sayıları 16, 32 ve 64 olan üç blok yamayı 8 × 8 konuma
+dönüştürsün; bu 64 konum, sınıf token'ı ve öğrenilen konumlarla birlikte Vision Transformer'daki
+gibi 2 Transformer bloğunun token'ları olsun; son katman normalleştirmesinden sonra sınıf token'ı
+tek bir çıktıya dönüştürülsün. Her ağı ARCADE eğitim yamalarıyla, Adam yöntemiyle (öğrenme hızı
+0,001), her epoch'ta karıştırılan 64 yamalık batch'ler ve ikili çapraz entropiyle 8 epoch eğit. Her
+batch'teki yamaları rastgele bir çeyrek tur döndür ve yarısını aynala. Her epoch'tan sonra ARCADE
+doğrulama yamalarındaki AUC değerini hesapla ve bu değerin en yüksek olduğu epoch'taki ağırlıkları
+kullan. Rastgelelik gereken her yerde 2026 sayısını kullan. Her ağı kurmadan önce rastgeleliği
+yeniden 2026 ile başlat.
+4. Her ağın test AUC değerini hesapla. Test anjiyogramlarını yerine koyarak çeken 2.000 bootstrap
+örneği oluştur (2026 sayısıyla başlatılan bir üreteçle); her örnekte, seçilen anjiyogramların
+yamalarıyla üç ağın AUC değerini hesapla. Her ağın yüzde 95 aralığını, ayrıca Vision Transformer ve
+hibrit model için evrişimli ağa göre farkın ortalamasını ve yüzde 95 aralığını bir tablo olarak
+yazdır. Test AUC değerlerini aucs adlı bir sözlükte sakla.
+5. Her ağ için ayrı ayrı: Doğrulama yamalarında 0,90 duyarlılık veren eşiği seç; test yamalarındaki
+duyarlılığı, özgüllüğü ve pozitif öngörü değerini hem yamalardaki prevalansta hem de yüzde 2
+prevalansta yazdır (p prevalans olmak üzere PPV = Se · p / (Se · p + (1 − Sp) · (1 − p))).
+6. Test AUC değeri en yüksek olan ağla 300 test anjiyogramının her birini 64 × 64 piksellik bir
+pencereyle her 32 pikselde bir tara (görüntüyü kenarlarından 32 piksel yansıtarak genişlet ve her
+pencereyi kendi içinde standartlaştır). Merkezi bir darlığın kutu merkezine 32 pikselden yakın olan
+bir pencere eşiğe ulaştığında darlığı bulunmuş say; bulunan darlıkların oranını found_share adıyla
+sakla. Bütün darlıklardan 32 pikselden daha uzak olup eşiğe ulaşan pencerelerin anjiyogram başına
+ortalamasını yazdır.
+7. Vision Transformer ve hibrit model için her test yamasında dikkat aktarımını hesapla: Birim
+matrisle başla; her blokta başların dikkat ağırlıklarının ortalamasını al (A), 0,5 · A + 0,5 · I
+matrisini kur, satırlarını toplamları 1 olacak biçimde ölçekle ve önceki sonucu soldan bu matrisle
+çarp. Sonuçta sınıf token'ının satırından 64 token'a giden payları al ve 8 × 8 boyutlu bir harita
+yap. Her ağ için ortadaki 4 × 4 token'ın (satır ve sütun 2-5) payının darlık içeren ve içermeyen
+test yamalarındaki ortalamalarını att_share adlı bir sözlükte sakla. Vision Transformer'ın eşiğine
+göre bulunan iki darlığı, kaçırılan iki darlığı ve iki yanlış alarmı haritalarıyla birlikte çiz.
+8. Sanal klinikteki kateter laboratuvarında hazırlanan sentetik anjiyogram yamalarını indir;
+dosyalar varsa yeniden indirme. Eğitim, doğrulama ve test yamaları şu üç dosyadadır:
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/angiograms/patches_training.npz
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/angiograms/patches_validation.npz
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/angiograms/patches_test.npz
+Her dosyada X (yama × 64 × 64, değerler 0-255 arasında) ve y (merkezi anlamlı bir darlıkta olan yama
+için 1, öteki yamalar için 0) dizileri bulunmaktadır. X'teki değerleri 255'e böl. Her yamayı kendi
+içinde standartlaştır: (yama − ortalama) / (standart sapma + 0,02).
+Yeni bir hibrit modeli bu sentetik yamalarla aynı biçimde eğit ve eşiğini sentetik doğrulama
+yamalarında 0,90 duyarlılık verecek biçimde seç.
+9. VC-2427 numaralı hastanın iki anjiyogramını ve darlık tablosunu indir; dosyalar varsa yeniden
+indirme:
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/angiograms/VC-2427_left.png
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/angiograms/VC-2427_right.png
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/angiograms/VC-2427_stenoses.csv
+Darlık tablosunda her darlık için view (left ya da right), vessel, stenosis (yüzde darlık), darlığın
+merkezi (x, y) ve kutusu (box_x, box_y, box_w, box_h) yer almaktadır. İki anjiyogramı 8. adımdaki
+hibrit modelle, 6. adımdaki gibi tara, olasılıkları ısı haritası olarak anjiyogramların üzerine çiz
+ve darlıkların kutularını ekle. Her darlık için merkezine 32 pikselden yakın ve eşiğe ulaşan bir
+pencere olup olmadığını, anahtarları "LAD %90" biçiminde damar ve yüzde darlık olan case_found adlı
+bir sözlükte sakla.
 ```
 
-**Beklenen sonuç.** Üç ağın ARCADE test yamalarındaki AUC değerleri 0,75'in üzerindedir (aucs; eğitimin kodunda evrişimli ağ 0,810, Vision Transformer 0,930, hibrit model 0,936). En iyi ağla bütün test anjiyogramları tarandığında darlıkların yarısından fazlası en az bir alarm penceresiyle bulunmaktadır (found_share; 0,997). Dikkat payları att_share sözlüğünde, VC-2427 numaralı hastanın üç darlığının bulunup bulunmadığı ise case_found sözlüğünde yer almaktadır.
+**Beklenen sonuç.** ARCADE test yamalarında üç ağla elde edilen AUC değerleri 0,75'in üzerindedir (aucs; eğitimin kodunda evrişimli ağ 0,810, Vision Transformer 0,930, hibrit model 0,936). En iyi ağla bütün test anjiyogramları tarandığında darlıkların yarısından fazlası en az bir alarm penceresiyle bulunmaktadır (found_share; 0,997). Dikkat payları att_share sözlüğünde, VC-2427 numaralı hastadaki üç darlığın bulunup bulunmadığı ise case_found sözlüğünde yer almaktadır.
 
 ## Düzeltme promptu
 
