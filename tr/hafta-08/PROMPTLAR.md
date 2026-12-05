@@ -5,7 +5,7 @@ Türk Kardiyoloji Derneği · İlk sürüm: Kasım 2026
 
 [8. hafta](README.md) · [English](../../en/week-08/PROMPTS.md)
 
-Bu dosyada 8. haftanın bütün prompt (istem) metinleri bir arada verilmektedir. Bu metinler, Python Notebook'taki uygulamaların *Prompt ile uygulama* bölümlerinde yer alan promptlar, haftanın projesinin promptu ve düzeltme promptudur. Her prompt, verinin indirilmesinden sonuca kadar uygulamanın tamamını bir YZ aracına yazdırmaktadır. GitHub'da her promptun sağ üst köşesinde bir kopyalama düğmesi bulunmaktadır.
+Bu dosyada 8. haftanın bütün prompt (istem) metinleri bir arada verilmektedir. Bu metinler, Python Notebook'taki uygulamaların *Prompt ile uygulama* bölümlerinde yer alan promptlar, haftanın projesinin promptu ve düzeltme promptudur. Her promptla, verinin indirilmesinden sonuca kadar uygulamanın tamamı bir YZ aracına yazdırılmaktadır. GitHub'da her promptun sağ üst köşesinde bir kopyalama düğmesi bulunmaktadır.
 
 Promptlarda hasta verisi bulunmamaktadır ve promptlara hasta verisi eklenmemelidir. Gerçek hasta verileri yalnızca kurumun bilgisayarında işlenmelidir; bu veriler hiçbir zaman bir prompta, Google Colab'a ya da bir YZ aracına konmamalıdır.
 
@@ -102,8 +102,8 @@ torch.manual_seed(2026)
 ile kur; Adam (öğrenme hızı 0,001), 64 EKG'lik gruplar, BCEWithLogitsLoss ve 15 epoch ile eğit; her
 grubu
 zamanda −3 ile +3 örnek arasında rastgele kaydır (torch.roll) ve doğrulama AUC değeri en iyi olan
-epoch'un
-ağırlıklarını tut. Test AUC değerini auc_ecg adıyla sakla.
+epoch'taki
+ağırlıkları tut. Test AUC değerini auc_ecg adıyla sakla.
 ```
 
 **Beklenen sonuç.** Triyaj notunun test AUC değeri 0,70 ile 0,85 arasında (auc_note; eğitimin kodunda 0,783), EKG ağınınki 0,65 ile 0,85 arasındadır (auc_ecg; 0,740).
@@ -124,9 +124,9 @@ False
 değerlerinden oluşan hasta × 3 boyutlu bir maske kur.
 2. PyTorch ile dikkat tabanlı bir füzyon ağı yaz: Her modalite kendi doğrusal katmanıyla 32 sayılık
 bir token'a
-çevrilsin ve modalitenin türünü taşıyan öğrenilen bir vektör eklensin; başa öğrenilen bir sınıf
+çevrilsin ve modalitenin türünü gösteren öğrenilen bir vektör eklensin; başa öğrenilen bir sınıf
 token'ı konsun.
-Token'lar, 4 başlı ve katman normalleştirmesi ile kalıntı bağlantıları olan iki Transformer
+Token'lar, 4 başlı ve katman normalleştirmesi ile artık bağlantıları olan iki Transformer
 bloğundan geçsin;
 dikkat puanlarında maskede False olan token'lar softmax'tan önce eksi sonsuz yapılsın ve dikkat
 ağırlıkları
@@ -135,7 +135,7 @@ saklansın. Sınıf token'ı tek çıktılı bir katmana gitsin.
 gruplar,
 BCEWithLogitsLoss ve 40 epoch ile eğit; eğitimde var olan her modaliteyi 0,15 olasılıkla gizle ve
 doğrulama
-AUC değeri en iyi olan epoch'un ağırlıklarını tut. Test AUC değerini auc_attention adıyla sakla.
+AUC değeri en iyi olan epoch'taki ağırlıkları tut. Test AUC değerini auc_attention adıyla sakla.
 4. Test hastalarında son bloğun dikkat ağırlıklarından sınıf token'ının üç modalite token'ına
 verdiği ağırlıkların
 başlar üzerinden ortalamasını al, her hasta için toplamları 1 olacak biçimde ölçekle ve her
@@ -143,7 +143,7 @@ modalitenin ortalama
 payını attention_share adlı bir sözlükte sakla.
 ```
 
-**Beklenen sonuç.** Dikkat tabanlı füzyonun test AUC değeri 0,85 ile 0,95 arasındadır (auc_attention; eğitimin kodunda 0,901). Modalitelerin dikkat payları toplamı 1 olan bir sözlükte yer almaktadır (attention_share; klinik tablo 0,51, troponin 0,30, ekokardiyogram 0,19).
+**Beklenen sonuç.** Dikkat tabanlı füzyonun test AUC değeri 0,85 ile 0,95 arasındadır (auc_attention; eğitimin kodunda 0,901). Modalitelerin toplamı 1 olan dikkat payları bir sözlükte yer almaktadır (attention_share; klinik tablo 0,51, troponin 0,30, ekokardiyogram 0,19).
 
 ## Durak 2: Eksik modaliteler ve kalp yetersizliği riski
 
@@ -294,7 +294,7 @@ eğimi,
 Brier skorunu ve AUC değerini yazdır.
 ```
 
-**Beklenen sonuç.** B hastanesinin ilk 300 hastası logitleri 0,2 ile 0,9 arasında bir miktar kaydırmaktadır (shift_B; eğitimin kodunda 0,222).
+**Beklenen sonuç.** B hastanesinin ilk 300 hastasıyla öğrenilen kayma 0,2 ile 0,9 arasındadır (shift_B; eğitimin kodunda 0,222).
 
 ## Haftanın projesi: Gerçek zamanlı MACE tahmini: Triyaj senaryosu simülasyonu
 
@@ -330,7 +330,7 @@ ve kararını yazdır; kararı case_decision adıyla sakla.
 
 ## Düzeltme promptu
 
-Bir promptun kodu hata verirse ya da kontrol hücresi *henüz değil* yazarsa aşağıdaki metni YZ aracına gönderiniz. Köşeli parantezin yerine hata mesajının tamamını ya da kontrol hücresinin yazdığı metni yapıştırınız.
+Bir promptla yazdırılan kod hata verirse ya da kontrol hücresi *henüz değil* yazarsa aşağıdaki metni YZ aracına gönderiniz. Köşeli parantezin yerine hata mesajının tamamını ya da kontrol hücresinin yazdığı metni yapıştırınız.
 
 ```text
 Yazdığın kod beklenen sonucu vermedi: [hata mesajı ya da kontrol hücresinin metni]. Sorunun nedenini
