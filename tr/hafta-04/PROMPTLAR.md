@@ -5,7 +5,7 @@ Türk Kardiyoloji Derneği · İlk sürüm: Kasım 2026
 
 [4. hafta](README.md) · [English](../../en/week-04/PROMPTS.md)
 
-Bu dosyada 4. haftanın bütün prompt (istem) metinleri bir arada verilmektedir. Bu metinler, Python Notebook'taki uygulamaların *Prompt ile uygulama* bölümlerinde yer alan promptlar, haftanın projesinin promptu ve düzeltme promptudur. Her prompt, verinin indirilmesinden sonuca kadar uygulamanın tamamını bir YZ aracına yazdırmaktadır. GitHub'da her promptun sağ üst köşesinde bir kopyalama düğmesi bulunmaktadır.
+Bu dosyada 4. haftanın bütün prompt (istem) metinleri bir arada verilmektedir. Bu metinler, Python Notebook'taki uygulamaların *Prompt ile uygulama* bölümlerinde yer alan promptlar, haftanın projesinin promptu ve düzeltme promptudur. Her promptla, verinin indirilmesinden sonuca kadar uygulamanın tamamı bir YZ aracına yazdırılmaktadır. GitHub'da her promptun sağ üst köşesinde bir kopyalama düğmesi bulunmaktadır.
 
 Promptlarda hasta verisi bulunmamaktadır ve promptlara hasta verisi eklenmemelidir. Gerçek hasta verileri yalnızca kurumun bilgisayarında işlenmelidir; bu veriler hiçbir zaman bir prompta, Google Colab'a ya da bir YZ aracına konmamalıdır.
 
@@ -82,7 +82,7 @@ split, ed_frame, es_frame, file, item_id).
 2. group değeri NOR, DCM ya da HCM olan 90 hastanın bütün dosyalarını
 https://humanheart-project.creatis.insa-lyon.fr/database/api/v1/item/<item_id>/download adresinden
 acdc/<patient>/<file> yoluna indir; var olan dosyaları atla. Info.cfg dosyasında, diyastol sonu ve
-sistol sonu karelerinin numaraları olan ED ve ES değerlerini taşıyan "Anahtar: değer" satırları
+sistol sonu karelerinin numaraları olan ED ve ES değerlerini içeren "Anahtar: değer" satırları
 bulunmaktadır. Görüntüler <patient>_frame<iki basamak>.nii.gz, konturları ise <patient>_frame<iki
 basamak>_gt.nii.gz dosyalarıdır (etiket 1 SağV, 2 miyokard, 3 SV).
 3. Her hasta için, ED anında etiket 3'ü içeren kesitlerin ortasına en yakın üç kesiti seç. Her
@@ -106,7 +106,7 @@ al ve ortalaması en büyük grubu seç. 30 test hastasındaki doğruluğu froze
 değerleri dâhil, head_weights adıyla sakla; frozen_accuracy ve head_weights değerlerini yazdır.
 ```
 
-**Beklenen sonuç.** Dondurulmuş özniteliklerin 30 test hastasındaki doğruluğu olan frozen_accuracy en az 0,8, head_weights ise 3.843'tür.
+**Beklenen sonuç.** Dondurulmuş özniteliklerle 30 test hastasında elde edilen doğruluk olan frozen_accuracy en az 0,8, head_weights ise 3.843'tür.
 
 ## Durak 2: Az sayıda etiketli hastayla öğrenme
 
@@ -159,7 +159,7 @@ hastalardır.
 https://humanheart-project.creatis.insa-lyon.fr/database/api/v1/item/<item_id>/download adresinden
 camus/<patient>/<file> yoluna indir; var olan dosyaları atla ve 8 işçili bir ThreadPoolExecutor
 kullan.
-3. Bir görüntü ve fazın görüntüsü camus/<patient>/<patient>_<2CH ya da 4CH>_<ED ya da ES>.nii.gz
+3. Bir görüntünün (2CH ya da 4CH) bir fazdaki (ED ya da ES) karesi camus/<patient>/<patient>_<2CH ya da 4CH>_<ED ya da ES>.nii.gz
 dosyasıdır; dosyayı nibabel ile oku ve .T ile devrik hâline getir. Info_2CH.cfg dosyasında "Anahtar:
 değer" satırları bulunmaktadır; EF anahtarı hastanın ejeksiyon fraksiyonunu vermektedir.
 4. Her hasta ve iki görüntünün her biri için ED/255, ES/255 ve bunların ortalamasını üç kanala
@@ -175,7 +175,7 @@ eğitim hastasıyla eğitimi on kez tekrarla ve on AUC değerinin ortalamasını
 mini_auc ve mini_auc_20 değerlerini yazdır ve 5. adımdaki modelin ROC eğrisini çiz.
 ```
 
-**Beklenen sonuç.** 200 eğitim hastasının hepsiyle yüzde 50'nin altındaki EF için hesaplanan mini_auc en az 0,75, sınıf başına 20 hastayla elde edilen ortalama AUC olan mini_auc_20 ise daha düşüktür.
+**Beklenen sonuç.** 200 eğitim hastasının hepsiyle eğitilen modelin yüzde 50'nin altındaki EF için verdiği AUC değeri olan mini_auc en az 0,75, sınıf başına 20 hastayla elde edilen ortalama AUC olan mini_auc_20 ise daha düşüktür.
 
 ## Durak 3: U-Net, otomatik EF ve klinik doğrulama
 
@@ -277,7 +277,7 @@ Bland-Altman grafiği çiz.
 aralıktaki çapraz tablosunu yazdır.
 ```
 
-**Beklenen sonuç.** Ağın EF'sinin uzmandan ortalama farkı olan ef_bias −8 ile 2 puan arasında, ef_low ve ef_high uyum sınırlarının arası ise 50 puandan azdır.
+**Beklenen sonuç.** Ağın ölçtüğü EF ile uzmanın ölçtüğü EF arasındaki ortalama fark olan ef_bias −8 ile 2 puan arasında, ef_low ve ef_high uyum sınırlarının arası ise 50 puandan azdır.
 
 ## Haftanın projesi: Otomatik ejeksiyon fraksiyonu
 
@@ -310,7 +310,7 @@ Output bileşenini kullanma.
 
 ## Düzeltme promptu
 
-Bir promptun kodu hata verirse ya da kontrol hücresi *henüz değil* yazarsa aşağıdaki metni YZ aracına gönderiniz. Köşeli parantezin yerine hata mesajının tamamını ya da kontrol hücresinin yazdığı metni yapıştırınız.
+Bir promptla yazdırılan kod hata verirse ya da kontrol hücresi *henüz değil* yazarsa aşağıdaki metni YZ aracına gönderiniz. Köşeli parantezin yerine hata mesajının tamamını ya da kontrol hücresinin yazdığı metni yapıştırınız.
 
 ```text
 Yazdığın kod beklenen sonucu vermedi: [hata mesajı ya da kontrol hücresinin metni]. Sorunun nedenini
