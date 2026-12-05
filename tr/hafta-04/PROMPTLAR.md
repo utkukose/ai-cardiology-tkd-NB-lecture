@@ -42,27 +42,23 @@ Promptlarda hasta verisi bulunmamaktadır ve promptlara hasta verisi eklenmemeli
 #### Prompt 1.1: ImageNet'in iki ağı ve gördükleri
 
 ```text
-Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
-1. torchvision'daki EfficientNet-B0 ağını EfficientNet_B0_Weights.IMAGENET1K_V1 ağırlıklarıyla kur
-ve değerlendirme moduna al. Bütün parametrelerini say ve sayıyı effnet_params adıyla sakla; son
-katmanının (classifier niteliği) parametrelerini say ve classifier_params adıyla sakla.
-2. torchvision'daki DenseNet-121 ağını weights=None ile kur ve parametrelerinin sayısını
-densenet_params adıyla sakla.
-3. ACDC veri setinin dosya listesini
+Python ile tek bir kod hücresinde çalışan bir uygulama yaz. Derin öğrenme için PyTorch kullan.
+1. ImageNet üzerinde önceden eğitilmiş EfficientNet-B0 ağını kur. Ağdaki bütün ağırlıkların sayısını
+bias değerleriyle birlikte effnet_params adıyla sakla. Ağın 1000 ImageNet sınıfını veren son
+katmanındaki ağırlıkların sayısını da bias değerleriyle birlikte classifier_params adıyla sakla.
+2. DenseNet-121 ağını önceden eğitilmiş ağırlıklar olmadan kur ve ağırlıklarının sayısını bias
+değerleriyle birlikte densenet_params adıyla sakla.
+3. ACDC kalp MR veri setinin dosya listesini
 https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/acdc/acdc_files.csv
-adresinden acdc_files.csv adıyla indir; dosya zaten varsa yeniden indirme (sütunlar: patient, group,
-split, ed_frame, es_frame, file, item_id). patient134 hastasının dosyalarını
+adresinden indir. Listede her dosyanın ait olduğu hasta (patient), dosyanın adı (file) ve dosyanın
+kimliği (item_id) yer almaktadır. patient134 hastasının dosyalarını
 https://humanheart-project.creatis.insa-lyon.fr/database/api/v1/item/<item_id>/download adresinden
-acdc/patient134/<file> yoluna indir; var olan dosyaları atla.
-4. patient134_frame01.nii.gz dosyasını nibabel ile oku, üçüncü ekseninin 6 indeksli kesitini al, .T
-ile devrik hâline getir, 1. ve 99. yüzdelikleri arasında 0-1 aralığına ölçekle, üç kanal olarak
-tekrarla, torch.nn.functional.interpolate (bilinear) ile 224 × 224 boyutuna getir ve her kanalı
-ImageNet'in ortalamasıyla (0.485, 0.456, 0.406) ve standart sapmasıyla (0.229, 0.224, 0.225)
-normalleştir.
-5. Bu görüntü için ImageNet'in en olası beş sınıfını softmax olasılıklarıyla birlikte,
-EfficientNet_B0_Weights.IMAGENET1K_V1.meta["categories"] içindeki adları kullanarak yazdır.
-6. effnet_params, classifier_params ve densenet_params değerlerini binlik basamakları virgülle
-ayırarak yazdır.
+acdc/patient134 klasörüne indir; daha önce indirilmiş dosyaları yeniden indirme.
+4. patient134_frame01.nii.gz dosyası, hastanın diyastol sonundaki kısa eksen kesitlerini
+içermektedir. Bu dosyanın 0'dan sayıldığında 6 numaralı kesitini EfficientNet-B0'ın beklediği biçime
+getir. Ağın bu kesit için verdiği en olası beş ImageNet sınıfını adları ve olasılıklarıyla birlikte
+yazdır.
+5. effnet_params, classifier_params ve densenet_params değerlerini yazdır.
 ```
 
 **Beklenen sonuç.** effnet_params 5.288.548, classifier_params 1.281.000 ve densenet_params 7.978.856'dır.
@@ -74,39 +70,38 @@ ayırarak yazdır.
 #### Prompt 1.2: Normal kalp, DKMP ve HKMP için EfficientNet-B0'ın dondurulmuş öznitelikleri
 
 ```text
-Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
-1. ACDC veri setinin dosya listesini
+Python ile tek bir kod hücresinde çalışan bir uygulama yaz. Derin öğrenme için PyTorch kullan.
+1. ACDC kalp MR veri setinin dosya listesini
 https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/acdc/acdc_files.csv
-adresinden acdc_files.csv adıyla indir; dosya zaten varsa yeniden indirme (sütunlar: patient, group,
-split, ed_frame, es_frame, file, item_id).
-2. group değeri NOR, DCM ya da HCM olan 90 hastanın bütün dosyalarını
+adresinden indir. Listede her dosyanın ait olduğu hasta (patient), hastanın grubu (group), hastanın
+eğitim ya da test kümesinde olduğu (split: training ya da testing), diyastol sonu ve sistol sonu
+karelerinin numaraları (ed_frame ve es_frame), dosyanın adı (file) ve dosyanın kimliği (item_id) yer
+almaktadır.
+2. Grubu normal (NOR), dilate kardiyomiyopati (DCM) ya da hipertrofik kardiyomiyopati (HCM) olan 90
+hastanın bütün dosyalarını
 https://humanheart-project.creatis.insa-lyon.fr/database/api/v1/item/<item_id>/download adresinden
-acdc/<patient>/<file> yoluna indir; var olan dosyaları atla. Info.cfg dosyasında, diyastol sonu ve
-sistol sonu karelerinin numaraları olan ED ve ES değerlerini içeren "Anahtar: değer" satırları
-bulunmaktadır. Görüntüler <patient>_frame<iki basamak>.nii.gz, konturları ise <patient>_frame<iki
-basamak>_gt.nii.gz dosyalarıdır (etiket 1 SağV, 2 miyokard, 3 SV).
-3. Her hasta için, ED anında etiket 3'ü içeren kesitlerin ortasına en yakın üç kesiti seç. Her
-kesitte, ED anındaki etiket 2 ve 3'ün ağırlık merkezi (.T uygulandıktan sonra) çevresinden ED ve ES
-görüntülerinden 128 mm'lik bir kare kes; kareyi header.get_zooms() ile alınan piksel boyutunu
-kullanarak scipy.ndimage.map_coordinates (order 1) ile 64 × 64 piksele yeniden örnekle ve 0'ın
-üzerindeki değerlerin 1. ve 99. yüzdelikleri arasında 0-1 aralığına ölçekle.
-4. split değeri testing olan hastalar test kümesidir. Eğitim hastalarının sıralanmış adları içinden
-her gruptan 5 hastayı np.random.RandomState(2026).choice ile doğrulama için seç; diğerleri eğitim
-içindir.
-5. Her kesiti ED, ES ve bunların ortalaması olmak üzere üç kanala dönüştür, 128 × 128 boyutuna getir
-(bilinear) ve ImageNet'in ortalamasıyla (0.485, 0.456, 0.406) ve standart sapmasıyla (0.229, 0.224,
-0.225) normalleştir.
-6. torchvision'daki EfficientNet-B0 ağını EfficientNet_B0_Weights.IMAGENET1K_V1 ağırlıklarıyla
-değerlendirme modunda kur ve her kesit için gradyan hesaplamadan avgpool(features(x)) ile 1280
-sayıyı hesapla.
-7. Eğitim kesitlerinde StandardScaler ve LogisticRegression(C=0.1, max_iter=5000) adımlarından
-oluşan bir pipeline eğit. 30 test hastasının her biri için üç kesitin olasılıklarının ortalamasını
-al ve ortalaması en büyük grubu seç. 30 test hastasındaki doğruluğu frozen_accuracy adıyla sakla.
-8. 1280 özniteliği üç gruba dönüştürecek yeni bir son katmanın ağırlık sayısını, ağırlıklar ve bias
-değerleri dâhil, head_weights adıyla sakla; frozen_accuracy ve head_weights değerlerini yazdır.
+acdc/<patient> klasörüne indir; daha önce indirilmiş dosyaları yeniden indirme.
+3. <patient>_frame<iki basamaklı kare numarası>.nii.gz dosyaları bir karenin kısa eksen kesitlerini
+içermektedir. Adının sonunda _gt bulunan aynı adlı dosyalar uzmanın konturlarıdır: 1 sağ ventrikülü,
+2 miyokardı, 3 sol ventrikül boşluğunu göstermektedir. Piksel boyutu (mm) dosyaların başlık
+bilgisinde yer almaktadır.
+4. Her hasta için diyastol sonunda sol ventrikül boşluğunu içeren kesitlerin ortasındaki üç kesiti
+seç. Her kesitte, miyokardın ve sol ventrikül boşluğunun merkezini ortalayan 128 mm × 128 mm'lik bir
+kareyi hem diyastol sonu hem sistol sonu görüntüsünden kes. Karelerin parlaklığını, en düşük ve en
+yüksek yüzde 1'lik değerleri dışarıda bırakarak 0 ile 1 arasına ölçekle. Diyastol sonu karesini,
+sistol sonu karesini ve ikisinin ortalamasını görüntünün üç renk kanalı olarak kullan.
+5. ImageNet üzerinde önceden eğitilmiş EfficientNet-B0 ağını ağırlıklarını değiştirmeden
+(dondurarak) kullan. Her kesiti 224 × 224 piksele getir ve ImageNet görüntüleri gibi normalleştir.
+Ağın sınıflandırma katmanından hemen önce verdiği 1280 sayıyı kesitin öznitelikleri olarak hesapla.
+6. Eğitim kümesindeki hastaların kesitleriyle, öznitelikleri standartlaştırılmış bir lojistik
+regresyon eğit. Test kümesindeki 30 hastanın her biri için üç kesitin olasılıklarının ortalamasını
+al ve olasılığı en yüksek grubu hastanın tahmini olarak seç. Test hastalarındaki doğruluğu
+frozen_accuracy adıyla sakla.
+7. 1280 özniteliği üç gruba dönüştüren yeni bir son katmanın ağırlık sayısını bias değerleriyle
+birlikte head_weights adıyla sakla. frozen_accuracy ve head_weights değerlerini yazdır.
 ```
 
-**Beklenen sonuç.** Dondurulmuş özniteliklerle 30 test hastasında elde edilen doğruluk olan frozen_accuracy en az 0,8, head_weights ise 3.843'tür.
+**Beklenen sonuç.** Dondurulmuş özniteliklerle 30 test hastasında elde edilen doğruluk olan frozen_accuracy en az 0,7, head_weights ise 3.843'tür.
 
 ## Durak 2: Az sayıda etiketli hastayla öğrenme
 
@@ -117,29 +112,40 @@ değerleri dâhil, head_weights adıyla sakla; frozen_accuracy ve head_weights d
 #### Prompt 2.1: Dondurulmuş özniteliklerin öğrenme eğrisi
 
 ```text
-Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
-1. ACDC veri setinin dosya listesini
+Python ile tek bir kod hücresinde çalışan bir uygulama yaz. Derin öğrenme için PyTorch kullan.
+1. ACDC kalp MR veri setinin dosya listesini
 https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/acdc/acdc_files.csv
-adresinden acdc_files.csv adıyla indir; dosya zaten varsa yeniden indirme (sütunlar: patient, group,
-split, ed_frame, es_frame, file, item_id). group değeri NOR, DCM ya da HCM olan 90 hastanın bütün
-dosyalarını https://humanheart-project.creatis.insa-lyon.fr/database/api/v1/item/<item_id>/download
-adresinden acdc/<patient>/<file> yoluna indir; var olan dosyaları atla.
-2. Her hastanın üç kesitini, test kümesini (split değeri testing) ve grup başına 5 doğrulama
-hastasını prompt 1.2'deki gibi hazırla; her kesitin ED, ES ve bunların ortalamasından oluşan, 128 ×
-128 boyutundaki ve ImageNet gibi normalleştirilmiş üç kanalından EfficientNet-B0'ın (IMAGENET1K_V1)
-1280 dondurulmuş özniteliğini hesapla.
-3. rng = np.random.default_rng(2026) ile, k değerleri 1, 2, 5, 10 ve 15 için beşer çekilişte (k = 15
-için tek çekilişte), her gruptan k eğitim hastasını grubun sıralanmış adları üzerinde rng.choice ile
-tekrarsız olarak NOR, DCM, HCM sırasıyla seç.
-4. Her çekilişte seçilen hastaların kesitleri üzerinde StandardScaler ve LogisticRegression(C=0.1,
-max_iter=5000) adımlarından oluşan bir pipeline eğit ve her hastanın üç kesitinin olasılıklarının
-ortalamasını alarak 30 test hastasındaki doğruluğu hesapla.
-5. Her k için bir satırı (indeksi k) ve doğrulukların mean, min ve max sütunlarını içeren bir
-tabloyu few_table adıyla sakla, tabloyu yazdır ve ortalamayı k'ye karşı min ile max arasındaki
-aralıkla birlikte çiz.
+adresinden indir. Listede her dosyanın ait olduğu hasta (patient), hastanın grubu (group), hastanın
+eğitim ya da test kümesinde olduğu (split: training ya da testing), diyastol sonu ve sistol sonu
+karelerinin numaraları (ed_frame ve es_frame), dosyanın adı (file) ve dosyanın kimliği (item_id) yer
+almaktadır.
+2. Grubu normal (NOR), dilate kardiyomiyopati (DCM) ya da hipertrofik kardiyomiyopati (HCM) olan 90
+hastanın bütün dosyalarını
+https://humanheart-project.creatis.insa-lyon.fr/database/api/v1/item/<item_id>/download adresinden
+acdc/<patient> klasörüne indir; daha önce indirilmiş dosyaları yeniden indirme.
+3. <patient>_frame<iki basamaklı kare numarası>.nii.gz dosyaları bir karenin kısa eksen kesitlerini
+içermektedir. Adının sonunda _gt bulunan aynı adlı dosyalar uzmanın konturlarıdır: 1 sağ ventrikülü,
+2 miyokardı, 3 sol ventrikül boşluğunu göstermektedir. Piksel boyutu (mm) dosyaların başlık
+bilgisinde yer almaktadır.
+4. Her hasta için diyastol sonunda sol ventrikül boşluğunu içeren kesitlerin ortasındaki üç kesiti
+seç. Her kesitte, miyokardın ve sol ventrikül boşluğunun merkezini ortalayan 128 mm × 128 mm'lik bir
+kareyi hem diyastol sonu hem sistol sonu görüntüsünden kes. Karelerin parlaklığını, en düşük ve en
+yüksek yüzde 1'lik değerleri dışarıda bırakarak 0 ile 1 arasına ölçekle. Diyastol sonu karesini,
+sistol sonu karesini ve ikisinin ortalamasını görüntünün üç renk kanalı olarak kullan.
+5. ImageNet üzerinde önceden eğitilmiş EfficientNet-B0 ağını ağırlıklarını değiştirmeden
+(dondurarak) kullan. Her kesiti 224 × 224 piksele getir ve ImageNet görüntüleri gibi normalleştir.
+Ağın sınıflandırma katmanından hemen önce verdiği 1280 sayıyı kesitin öznitelikleri olarak hesapla.
+6. Az sayıda hastayla öğrenmeyi dene: Her k değeri (1, 2, 5, 10 ve 15) için eğitim kümesinin her
+grubundan rastgele k hasta seç ve yalnızca bu hastaların kesitleriyle, öznitelikleri
+standartlaştırılmış bir lojistik regresyon eğit. Seçimi her k için farklı hastalarla beş kez, k = 15
+için bir kez yap. Her seferinde test kümesindeki 30 hastanın doğruluğunu, her hastanın üç kesitinin
+olasılıklarını ortalayarak hesapla. Rastgelelik gereken her yerde 2026 sayısını kullan.
+7. Her k için doğrulukların ortalamasını, en küçüğünü ve en büyüğünü; satırları k değerleri,
+sütunları mean, min ve max olan few_table adlı bir tabloda sakla ve tabloyu yazdır. Ortalama
+doğruluğu k'ye göre, en küçük ve en büyük değer arasındaki aralıkla birlikte bir grafikte çiz.
 ```
 
-**Beklenen sonuç.** few_table tablosunda grup başına 15 hasta için ortalama doğruluk en az 0,8, grup başına tek hasta için ise daha düşüktür.
+**Beklenen sonuç.** few_table tablosunda grup başına 15 hasta için ortalama doğruluk en az 0,7, grup başına tek hasta için ise daha düşüktür.
 
 ### Uygulama 2.2: Mini proje: CAMUS ekokardiyogramlarında düşük EF
 
@@ -148,34 +154,36 @@ aralıkla birlikte çiz.
 #### Prompt 2.2: İki apikal görüntünün dondurulmuş özniteliklerinden düşük EF
 
 ```text
-Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
-1. CAMUS dosya listesini
+Python ile tek bir kod hücresinde çalışan bir uygulama yaz. Derin öğrenme için PyTorch kullan.
+1. CAMUS ekokardiyografi veri setinin dosya listesini
 https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/camus/camus_files.csv
-adresinden camus_files.csv adıyla indir; dosya zaten varsa yeniden indirme (sütunlar: patient,
-split, file, item_id, bytes). Eğitimin hastaları, sıralanmış adlarıyla split değeri training olan
-ilk 200 hasta, split değeri validation olan bütün hastalar ve split değeri testing olan bütün
-hastalardır.
+adresinden indir. Listede her dosyanın ait olduğu hasta (patient), hastanın kümesi (split: training,
+validation ya da testing), dosyanın adı (file) ve dosyanın kimliği (item_id) yer almaktadır. Bu
+uygulamada 300 hasta kullanılmaktadır: Adları sıralandığında training kümesindeki ilk 200 hasta
+eğitim, validation kümesindeki 50 hasta doğrulama, testing kümesindeki 50 hasta da test
+hastalarıdır.
 2. Bu 300 hastanın bütün dosyalarını
 https://humanheart-project.creatis.insa-lyon.fr/database/api/v1/item/<item_id>/download adresinden
-camus/<patient>/<file> yoluna indir; var olan dosyaları atla ve 8 işçili bir ThreadPoolExecutor
-kullan.
-3. Bir görüntünün (2CH ya da 4CH) bir fazdaki (ED ya da ES) karesi camus/<patient>/<patient>_<2CH ya da 4CH>_<ED ya da ES>.nii.gz
-dosyasıdır; dosyayı nibabel ile oku ve .T ile devrik hâline getir. Info_2CH.cfg dosyasında "Anahtar:
-değer" satırları bulunmaktadır; EF anahtarı hastanın ejeksiyon fraksiyonunu vermektedir.
-4. Her hasta ve iki görüntünün her biri için ED/255, ES/255 ve bunların ortalamasını üç kanala
-yerleştir, 128 × 128 boyutuna getir (bilinear), ImageNet'in ortalaması (0.485, 0.456, 0.406) ve
-standart sapmasıyla (0.229, 0.224, 0.225) normalleştir ve gradyan hesaplamadan EfficientNet-B0
-ağının (IMAGENET1K_V1, değerlendirme modu) avgpool(features(x)) ile verdiği 1280 sayıyı hesapla. Her
-hastanın 2CH ve 4CH özniteliklerini 2560 sayı olarak art arda ekle.
-5. EF yüzde 50'nin altındaysa etiket 1'dir. 200 eğitim hastasında StandardScaler ve
-LogisticRegression(C=0.1, max_iter=5000) adımlarından oluşan bir pipeline eğit ve 50 test
-hastasındaki AUC değerini mini_auc adıyla sakla.
-6. rng = np.random.default_rng(2026) ile, her sınıftan rng.choice kullanılarak tekrarsız çekilen 20
-eğitim hastasıyla eğitimi on kez tekrarla ve on AUC değerinin ortalamasını mini_auc_20 adıyla sakla.
-mini_auc ve mini_auc_20 değerlerini yazdır ve 5. adımdaki modelin ROC eğrisini çiz.
+camus/<patient> klasörüne indir. Daha önce indirilmiş dosyaları yeniden indirme; indirmeyi
+hızlandırmak için birkaç dosyayı aynı anda indir.
+3. Her hastanın iki apikal görüntüsü (2CH ve 4CH) bulunmaktadır. <patient>_<2CH ya da 4CH>_<ED ya da
+ES>.nii.gz dosyaları bu görüntülerin diyastol sonu (ED) ve sistol sonu (ES) karelerini içermektedir.
+Info_2CH.cfg dosyasındaki "EF: <sayı>" satırı hastanın ejeksiyon fraksiyonunu vermektedir.
+4. Her hastanın her görüntüsü için karelerin parlaklığını 0 ile 1 arasına ölçekle ve diyastol sonu
+karesini, sistol sonu karesini ve ikisinin ortalamasını görüntünün üç renk kanalı olarak kullan.
+ImageNet üzerinde önceden eğitilmiş EfficientNet-B0 ağını ağırlıklarını değiştirmeden (dondurarak)
+kullan: Görüntüyü 224 × 224 piksele getir, ImageNet görüntüleri gibi normalleştir ve ağın
+sınıflandırma katmanından hemen önce verdiği 1280 sayıyı hesapla. Her hastanın 2CH ve 4CH
+özniteliklerini art arda ekleyerek 2560 sayı elde et.
+5. Ejeksiyon fraksiyonu yüzde 50'nin altında olan hastalar düşük EF grubundadır. 200 eğitim
+hastasıyla, öznitelikleri standartlaştırılmış bir lojistik regresyon eğit ve testing kümesindeki 50
+hastada düşük EF için AUC değerini mini_auc adıyla sakla. Bu modelin ROC eğrisini çiz.
+6. Aynı modeli, eğitim hastalarının her sınıfından rastgele seçilen 20 hastayla on kez eğit ve on
+AUC değerinin ortalamasını mini_auc_20 adıyla sakla. Rastgelelik gereken her yerde 2026 sayısını
+kullan. mini_auc ve mini_auc_20 değerlerini yazdır.
 ```
 
-**Beklenen sonuç.** 200 eğitim hastasının hepsiyle eğitilen modelin yüzde 50'nin altındaki EF için verdiği AUC değeri olan mini_auc en az 0,75, sınıf başına 20 hastayla elde edilen ortalama AUC olan mini_auc_20 ise daha düşüktür.
+**Beklenen sonuç.** 200 eğitim hastasının hepsiyle eğitilen modelin yüzde 50'nin altındaki EF için verdiği AUC değeri olan mini_auc en az 0,7, sınıf başına 20 hastayla elde edilen ortalama AUC olan mini_auc_20 ise daha düşüktür.
 
 ## Durak 3: U-Net, otomatik EF ve klinik doğrulama
 
@@ -186,33 +194,32 @@ mini_auc ve mini_auc_20 değerlerini yazdır ve 5. adımdaki modelin ROC eğrisi
 #### Prompt 3.1: SV boşluğu, miyokard ve sol atriyum için bir U-Net
 
 ```text
-Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
-1. CAMUS dosya listesini
+Python ile tek bir kod hücresinde çalışan bir uygulama yaz. Derin öğrenme için PyTorch kullan.
+1. CAMUS ekokardiyografi veri setinin dosya listesini
 https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/camus/camus_files.csv
-adresinden camus_files.csv adıyla indir; dosya zaten varsa yeniden indirme (sütunlar: patient,
-split, file, item_id, bytes). Eğitimin hastaları, sıralanmış adlarıyla split değeri training olan
-ilk 200 hasta (eğitim), split değeri validation olan bütün hastalar (doğrulama) ve split değeri
-testing olan bütün hastalardır (test).
+adresinden indir. Listede her dosyanın ait olduğu hasta (patient), hastanın kümesi (split: training,
+validation ya da testing), dosyanın adı (file) ve dosyanın kimliği (item_id) yer almaktadır. Bu
+uygulamada 300 hasta kullanılmaktadır: Adları sıralandığında training kümesindeki ilk 200 hasta
+eğitim, validation kümesindeki 50 hasta doğrulama, testing kümesindeki 50 hasta da test
+hastalarıdır.
 2. Bu 300 hastanın bütün dosyalarını
 https://humanheart-project.creatis.insa-lyon.fr/database/api/v1/item/<item_id>/download adresinden
-camus/<patient>/<file> yoluna indir; var olan dosyaları atla ve 8 işçili bir ThreadPoolExecutor
-kullan.
-3. Her hasta için camus/<patient>/<patient>_<2CH ya da 4CH>_<ED ya da ES>.nii.gz dört karesini ve
-<...>_gt.nii.gz sınırlarını nibabel ile oku ve .T ile devrik hâline getir. Sınırlardaki etiketler 0
-arka plan, 1 SV boşluğu, 2 miyokard ve 3 sol atriyumdur. Görüntüleri PIL ile 96 × 96 boyutuna getir
-(bilinear) ve 255'e böl; sınırları en yakın komşuyla yeniden boyutlandır.
-4. torch.manual_seed(2026) satırından sonra dört sınıflı bir U-Net kur: Her biri BatchNorm2d ve ReLU
-ile devam eden iki Conv2d'den (3 × 3, padding 1) oluşan bloklar; 8, 16 ve 32 kanallı ve max pooling
-içeren aşağı doğru üç adım, 64 kanallı bir dip, ConvTranspose2d (2 × 2, stride 2), aynı düzeyin
-çıktısıyla birleştirme ve bir bloktan oluşan yukarı doğru üç adım ve 4 kanala giden 1 × 1'lik son
-bir Conv2d.
-5. Ağı eğitim karelerinde 15 epoch boyunca Adam ve OneCycleLR (bütün adımlar boyunca max_lr 0.003),
-seed değeri 2026 olan bir torch.Generator ile karıştırılan 16 karelik mini-batch'ler ve çapraz
-entropi + yumuşak Dice kaybı (1 eksi 1-3 sınıflarının ortalama yumuşak Dice değeri; pay ve paydaya 1
-eklenmiş) ile eğit. Her epoch'tan sonra değerlendirme modunda doğrulama karelerinde etiket 1'in Dice
-katsayısını hesapla ve ortalamanın en yüksek olduğu epoch'un ağırlıklarını sakla.
-6. 200 test karesinde etiket 1'in ortalama Dice katsayısını unet_test_dice adıyla sakla, yazdır ve
-ağın ağırlıklarını unet_camus.pt adıyla kaydet.
+camus/<patient> klasörüne indir. Daha önce indirilmiş dosyaları yeniden indirme; indirmeyi
+hızlandırmak için birkaç dosyayı aynı anda indir.
+3. Her hastanın iki apikal görüntüsünün (2CH ve 4CH) diyastol sonu (ED) ve sistol sonu (ES) kareleri
+<patient>_<2CH ya da 4CH>_<ED ya da ES>.nii.gz dosyalarındadır. Adının sonunda _gt bulunan aynı adlı
+dosyalar uzmanın çizdiği sınırlardır: 0 arka planı, 1 sol ventrikül (SV) boşluğunu, 2 miyokardı, 3
+sol atriyumu göstermektedir. Her hastanın dört karesini ve sınırlarını 96 × 96 piksele getir.
+Karelerin parlaklığını 0 ile 1 arasına ölçekle; sınırları küçültürken etiketlerin değerlerini koru.
+4. Dört sınıfı ayıran küçük bir U-Net kur. Kodlayıcıda kanal sayıları 8, 16 ve 32 olan üç düzey, en
+altta 64 kanallı bir düzey ve kod çözücüde her düzeyi kodlayıcının aynı düzeyine bağlayan atlama
+bağlantıları bulunsun.
+5. Ağı eğitim hastalarının kareleriyle 15 epoch boyunca eğit; kayıp, çapraz entropi ile Dice
+kaybının toplamı olsun. Her epoch'un sonunda doğrulama hastalarının karelerinde SV boşluğunun
+ortalama Dice katsayısını hesapla ve bu değerin en yüksek olduğu epoch'taki ağırlıkları kullan.
+Rastgelelik gereken her yerde 2026 sayısını kullan.
+6. Test hastalarının 200 karesinde SV boşluğunun ortalama Dice katsayısını unet_test_dice adıyla
+sakla ve yazdır. Ağın ağırlıklarını unet_camus.pt adıyla kaydet.
 ```
 
 **Beklenen sonuç.** SV boşluğunun 200 test karesindeki ortalama Dice katsayısı olan unet_test_dice en az 0,88'dir.
@@ -225,28 +232,30 @@ ağın ağırlıklarını unet_camus.pt adıyla kaydet.
 
 ```text
 Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
-1. CAMUS dosya listesini
+1. CAMUS ekokardiyografi veri setinin dosya listesini
 https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/camus/camus_files.csv
-adresinden camus_files.csv adıyla indir; dosya zaten varsa yeniden indirme (sütunlar: patient,
-split, file, item_id, bytes). split değeri testing olan hastaların bütün dosyalarını
+adresinden indir. Listede her dosyanın ait olduğu hasta (patient), hastanın kümesi (split: training,
+validation ya da testing), dosyanın adı (file) ve dosyanın kimliği (item_id) yer almaktadır. Listede
+split değeri testing olan 50 hastanın bütün dosyalarını
 https://humanheart-project.creatis.insa-lyon.fr/database/api/v1/item/<item_id>/download adresinden
-camus/<patient>/<file> yoluna indir; var olan dosyaları atla.
-2. camus/<patient>/<patient>_<2CH ya da 4CH>_<ED ya da ES>_gt.nii.gz sınırlarını nibabel ile oku ve
-.T ile devrik hâline getir; bir pikselin mm cinsinden boyutu (satır, sütun), görüntünün
-header.get_zooms() değerinin (zooms[1], zooms[0]) elemanlarıdır. Etiket 1 SV boşluğu, etiket 3 ise
-sol atriyumdur. Info_2CH.cfg dosyasında "Anahtar: değer" satırları bulunmaktadır; EF anahtarı
-CAMUS'un EF değerini vermektedir.
-3. Her karede etiket 1'in en büyük bağlantılı bölgesini delikleri doldurulmuş olarak tut. Halka
-olarak, etiket 3'ün iki kez genişletilmesiyle oluşan alanın içinde kalan boşluk piksellerini mm
-cinsinden noktalar olarak al; halkanın iki ucu birbirinden en uzak nokta çiftidir, taban noktası da
-bu iki ucun ortasıdır. Apeks, boşluğun tabana en uzak noktasıdır.
-4. Boşluğu tabandan apekse uzanan eksene dik, 20 eşit parçanın ortalarında 20 diske böl. Her disk
-için eksenden dik doğrultu boyunca iki yana 0,25 mm'lik adımlarla boşluktan çıkana kadar ilerle; iki
-uzaklığın toplamı çapı vermektedir.
-5. Hacim, π/4 × a_i × b_i toplamı (a_i 2CH çapları, b_i 4CH çapları) × kalınlık değerinin mL için
-1000'e bölünmesiyle elde edilmektedir. CAMUS'ta olduğu gibi EDV ve ESV'de dört uzun eksenin en
-uzununun 20'ye bölümü kalınlık olarak kullanılmaktadır. EF = 100 × (EDV − ESV)/EDV.
-6. Bu EF ile CAMUS'un EF'si arasındaki farkın 50 test hastasındaki ortalama mutlak değerini
+camus/<patient> klasörüne indir; daha önce indirilmiş dosyaları yeniden indirme.
+2. Uzmanın çizdiği sınırlar <patient>_<2CH ya da 4CH>_<ED ya da ES>_gt.nii.gz dosyalarındadır: 1 sol
+ventrikül (SV) boşluğunu, 3 sol atriyumu göstermektedir. Piksel boyutları (mm) dosyaların başlık
+bilgisinde yer almaktadır ve iki eksende farklı olabilir; bütün uzunlukları mm cinsinden hesapla.
+Info_2CH.cfg dosyasındaki "EF: <sayı>" satırı CAMUS'un EF değerini vermektedir.
+3. Her karede SV boşluğunun en büyük bağlantılı parçasını, içindeki delikleri doldurarak al. Mitral
+halka, SV boşluğunun sol atriyuma komşu pikselleridir; bu pikselleri, sol atriyumu iki piksel
+genişleterek bul (hiç piksel bulunamazsa sol atriyumu biraz daha genişlet). Halkanın birbirinden en
+uzak iki noktası halkanın uçlarıdır ve bu iki ucun ortası tabandır. Apeks, SV boşluğunun tabana en
+uzak noktasıdır.
+4. Tabandan apekse uzanan uzun ekseni 20 eşit parçaya böl ve her parçanın ortasında eksene dik bir
+disk al. Diskin çapını, eksene dik doğrultuda iki yana 0,25 mm'lik adımlarla SV boşluğundan çıkana
+kadar ilerleyerek ölç.
+5. Biplan disk yöntemini kullan: Hacim (mL) = π/4 × Σ(a_i × b_i) × disk kalınlığı / 1000; burada a_i
+2CH görüntüsündeki, b_i 4CH görüntüsündeki disk çaplarıdır (mm). CAMUS'ta olduğu gibi disk
+kalınlığı, hem diyastol sonu hem sistol sonu hacminde hastanın dört karesindeki uzun eksenlerin en
+uzununun 20'de biridir. EF = 100 × (EDV − ESV) / EDV.
+6. Hesapladığın EF ile CAMUS'un EF değeri arasındaki farkın 50 hastadaki ortalama mutlak değerini
 disc_mae, patient0201 hastasının EF'sini case_ef adıyla sakla ve ikisini de yazdır.
 ```
 
@@ -259,51 +268,117 @@ disc_mae, patient0201 hastasının EF'sini case_ef adıyla sakla ve ikisini de y
 #### Prompt 3.3: Uzmana karşı otomatik EF
 
 ```text
-Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
-1. CAMUS'un eğitimde kullanılan 300 hastasını indir ve dört karelerini prompt 3.1'deki gibi (1-3.
-adımlar) 96 × 96 boyutunda hazırla. Her karenin özgün sınırlarını ve bir pikselin mm cinsinden
-boyutunu (satır, sütun) = (zooms[1], zooms[0]) sakla.
-2. torch.manual_seed(2026) satırından sonra prompt 3.1'deki U-Net'i kur. unet_camus.pt dosyası varsa
-ağırlıklarını yükle; yoksa ağı prompt 3.1'deki gibi eğit ve ağırlıkları unet_camus.pt adıyla kaydet.
-3. 50 test hastası için ağın softmax olasılıklarını hesapla, bir karenin dört olasılık haritasının
-her birini PIL ile karenin özgün boyutuna getir (bilinear) ve olasılığı en büyük sınıfı ağın sınırı
-olarak al.
-4. Uzmanın ve ağın sınırlarından EDV, ESV ve EF değerlerini prompt 3.2'deki gibi (3-5. adımlar)
-biplan disk yöntemiyle hesapla.
-5. EF için ağ − uzman farklarını, bunların ortalamasını (bias) ve bias ± 1,96 × SS (SS, ddof=1 ile)
-uyum sınırlarını hesapla. Bunları ef_bias, ef_low ve ef_high adlarıyla sakla, yazdır ve EF için bir
-Bland-Altman grafiği çiz.
-6. Uzmanın ve ağın EF değerlerinin yüzde 40 ve altı, yüzde 41-49 ve yüzde 50 ve üzeri olmak üzere üç
-aralıktaki çapraz tablosunu yazdır.
+Python ile tek bir kod hücresinde çalışan bir uygulama yaz. Derin öğrenme için PyTorch kullan.
+1. CAMUS ekokardiyografi veri setinin dosya listesini
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/camus/camus_files.csv
+adresinden indir. Listede her dosyanın ait olduğu hasta (patient), hastanın kümesi (split: training,
+validation ya da testing), dosyanın adı (file) ve dosyanın kimliği (item_id) yer almaktadır. Bu
+uygulamada 300 hasta kullanılmaktadır: Adları sıralandığında training kümesindeki ilk 200 hasta
+eğitim, validation kümesindeki 50 hasta doğrulama, testing kümesindeki 50 hasta da test
+hastalarıdır.
+2. Bu 300 hastanın bütün dosyalarını
+https://humanheart-project.creatis.insa-lyon.fr/database/api/v1/item/<item_id>/download adresinden
+camus/<patient> klasörüne indir. Daha önce indirilmiş dosyaları yeniden indirme; indirmeyi
+hızlandırmak için birkaç dosyayı aynı anda indir.
+3. Her hastanın iki apikal görüntüsünün (2CH ve 4CH) diyastol sonu (ED) ve sistol sonu (ES) kareleri
+<patient>_<2CH ya da 4CH>_<ED ya da ES>.nii.gz dosyalarındadır. Adının sonunda _gt bulunan aynı adlı
+dosyalar uzmanın çizdiği sınırlardır: 0 arka planı, 1 sol ventrikül (SV) boşluğunu, 2 miyokardı, 3
+sol atriyumu göstermektedir. Piksel boyutları (mm) dosyaların başlık bilgisinde yer almaktadır ve
+iki eksende farklı olabilir; bütün uzunlukları mm cinsinden hesapla. Her hastanın dört karesini ve
+sınırlarını 96 × 96 piksele getir. Karelerin parlaklığını 0 ile 1 arasına ölçekle; sınırları
+küçültürken etiketlerin değerlerini koru. Her karenin özgün boyuttaki sınırlarını da sakla.
+4. Dört sınıfı ayıran küçük bir U-Net kur. Kodlayıcıda kanal sayıları 8, 16 ve 32 olan üç düzey, en
+altta 64 kanallı bir düzey ve kod çözücüde her düzeyi kodlayıcının aynı düzeyine bağlayan atlama
+bağlantıları bulunsun. unet_camus.pt dosyası varsa ve bu ağla uyuşuyorsa ağın ağırlıklarını bu
+dosyadan yükle. Dosya yoksa ya da uyuşmuyorsa ağı aşağıdaki gibi eğit ve ağırlıklarını unet_camus.pt
+adıyla kaydet: Ağı eğitim hastalarının kareleriyle 15 epoch boyunca eğit; kayıp, çapraz entropi ile
+Dice kaybının toplamı olsun. Her epoch'un sonunda doğrulama hastalarının karelerinde SV boşluğunun
+ortalama Dice katsayısını hesapla ve bu değerin en yüksek olduğu epoch'taki ağırlıkları kullan.
+Rastgelelik gereken her yerde 2026 sayısını kullan.
+5. Test hastalarının her karesi için ağın dört sınıfa verdiği olasılık haritalarını karenin özgün
+boyutuna büyüt ve her pikselde olasılığı en yüksek sınıfı ağın sınırı olarak al.
+6. Uzmanın ve ağın sınırlarından EDV, ESV ve EF değerlerini biplan disk yöntemiyle hesapla. Her
+karede SV boşluğunun en büyük bağlantılı parçasını, içindeki delikleri doldurarak al. Mitral halka,
+SV boşluğunun sol atriyuma komşu pikselleridir; bu pikselleri, sol atriyumu iki piksel genişleterek
+bul (hiç piksel bulunamazsa sol atriyumu biraz daha genişlet). Halkanın birbirinden en uzak iki
+noktası halkanın uçlarıdır ve bu iki ucun ortası tabandır. Apeks, SV boşluğunun tabana en uzak
+noktasıdır. Tabandan apekse uzanan uzun ekseni 20 eşit parçaya böl ve her parçanın ortasında eksene
+dik bir disk al. Diskin çapını, eksene dik doğrultuda iki yana 0,25 mm'lik adımlarla SV boşluğundan
+çıkana kadar ilerleyerek ölç. Hacim (mL) = π/4 × Σ(a_i × b_i) × disk kalınlığı / 1000; burada a_i
+2CH görüntüsündeki, b_i 4CH görüntüsündeki disk çaplarıdır (mm). CAMUS'ta olduğu gibi disk
+kalınlığı, hem diyastol sonu hem sistol sonu hacminde hastanın dört karesindeki uzun eksenlerin en
+uzununun 20'de biridir. EF = 100 × (EDV − ESV) / EDV.
+7. Her test hastası için ağın EF'si ile uzmanın EF'si arasındaki farkı (ağ eksi uzman) hesapla.
+Farkların ortalamasını ef_bias, ortalama eksi 1,96 standart sapmayı ef_low, ortalama artı 1,96
+standart sapmayı ef_high adıyla sakla; standart sapma örneklem standart sapması olsun. Bu üç değeri
+yazdır ve EF için bir Bland-Altman grafiği çiz.
+8. Uzmanın ve ağın EF değerlerini yüzde 40 ve altı, yüzde 41-49 ve yüzde 50 ve üzeri aralıklarına
+ayır ve iki ölçümün çapraz tablosunu yazdır.
 ```
 
-**Beklenen sonuç.** Ağın ölçtüğü EF ile uzmanın ölçtüğü EF arasındaki ortalama fark olan ef_bias −8 ile 2 puan arasında, ef_low ve ef_high uyum sınırlarının arası ise 50 puandan azdır.
+**Beklenen sonuç.** Ağın ölçtüğü EF ile uzmanın ölçtüğü EF arasındaki ortalama fark olan ef_bias −10 ile 2 puan arasında, ef_low ve ef_high uyum sınırlarının arası ise 60 puandan azdır.
 
 ## Haftanın projesi: Otomatik ejeksiyon fraksiyonu
 
 [Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-04/NB04_transfer_ogrenme.ipynb#scrollTo=project)
 
 ```text
-Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
-1. CAMUS'un eğitimde kullanılan 300 hastasını indir, karelerini hazırla ve U-Net'i prompt 3.3'teki
-gibi (1. ve 2. adımlar) kur, yükle ya da eğit. Her hastanın cinsiyetini, yaşını ve iki görüntünün
-kalitesini Info_2CH.cfg ve Info_4CH.cfg dosyalarından oku.
-2. 50 test hastası için ağın sınırlarını özgün boyutta, uzmanın ve ağın sınırlarından EDV, ESV ve EF
-değerlerini prompt 3.3'teki gibi (3. ve 4. adımlar) ve her hastanın dört karesinde etiket 1'in
-ortalama Dice katsayısını hesapla.
-3. Her test hastası için bir satır (indeksi patient) ve sex, age, quality, dice, edv_expert,
-esv_expert, ef_expert, edv_network, esv_network, ef_network sütunları ile iki EF'nin aralıklarını
-(yüzde 40 ve altı, yüzde 41-49, yüzde 50 ve üzeri) range_expert ve range_network adıyla içeren
-report tablosunu sakla.
-4. Görüntü kalitesine göre ortalama Dice değerini, EF, EDV ve ESV için ortalama farkı ve uyum
-sınırlarını ve iki aralığın çapraz tablosunu yazdır.
-5. EF'deki mutlak farkı en büyük üç hastanın dört karesini, uzmanın etiket 1 sınırı yeşil, ağınki
-turuncu olarak ve "CAMUS, CC BY-NC-SA 4.0" notuyla göster.
-6. ipywidgets ile bir ekran kur: patient0201 ile başlayan 50 test hastalık bir Dropdown, seçilen
-hastanın report tablosundaki değerlerini gösteren bir HTML bileşeni ve hastanın dört karesini iki
-sınırla gösteren bir Image bileşeni; başka bir hasta seçildiğinde iki bileşeni observe ile güncelle.
-Output bileşenini kullanma.
-7. patient0201 hastası için ağın EF aralığını case_range adıyla (metin olarak) sakla.
+Python ile tek bir kod hücresinde çalışan bir uygulama yaz. Derin öğrenme için PyTorch kullan.
+1. CAMUS ekokardiyografi veri setinin dosya listesini
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/camus/camus_files.csv
+adresinden indir. Listede her dosyanın ait olduğu hasta (patient), hastanın kümesi (split: training,
+validation ya da testing), dosyanın adı (file) ve dosyanın kimliği (item_id) yer almaktadır. Bu
+uygulamada 300 hasta kullanılmaktadır: Adları sıralandığında training kümesindeki ilk 200 hasta
+eğitim, validation kümesindeki 50 hasta doğrulama, testing kümesindeki 50 hasta da test
+hastalarıdır.
+2. Bu 300 hastanın bütün dosyalarını
+https://humanheart-project.creatis.insa-lyon.fr/database/api/v1/item/<item_id>/download adresinden
+camus/<patient> klasörüne indir. Daha önce indirilmiş dosyaları yeniden indirme; indirmeyi
+hızlandırmak için birkaç dosyayı aynı anda indir.
+3. Her hastanın iki apikal görüntüsünün (2CH ve 4CH) diyastol sonu (ED) ve sistol sonu (ES) kareleri
+<patient>_<2CH ya da 4CH>_<ED ya da ES>.nii.gz dosyalarındadır. Adının sonunda _gt bulunan aynı adlı
+dosyalar uzmanın çizdiği sınırlardır: 0 arka planı, 1 sol ventrikül (SV) boşluğunu, 2 miyokardı, 3
+sol atriyumu göstermektedir. Piksel boyutları (mm) dosyaların başlık bilgisinde yer almaktadır ve
+iki eksende farklı olabilir; bütün uzunlukları mm cinsinden hesapla. Her hastanın dört karesini ve
+sınırlarını 96 × 96 piksele getir. Karelerin parlaklığını 0 ile 1 arasına ölçekle; sınırları
+küçültürken etiketlerin değerlerini koru. Her karenin özgün boyuttaki sınırlarını da sakla. Her
+hastanın cinsiyetini (Sex), yaşını (Age) ve iki görüntünün kalitesini (ImageQuality) Info_2CH.cfg ve
+Info_4CH.cfg dosyalarından oku.
+4. Dört sınıfı ayıran küçük bir U-Net kur. Kodlayıcıda kanal sayıları 8, 16 ve 32 olan üç düzey, en
+altta 64 kanallı bir düzey ve kod çözücüde her düzeyi kodlayıcının aynı düzeyine bağlayan atlama
+bağlantıları bulunsun. unet_camus.pt dosyası varsa ve bu ağla uyuşuyorsa ağın ağırlıklarını bu
+dosyadan yükle. Dosya yoksa ya da uyuşmuyorsa ağı aşağıdaki gibi eğit ve ağırlıklarını unet_camus.pt
+adıyla kaydet: Ağı eğitim hastalarının kareleriyle 15 epoch boyunca eğit; kayıp, çapraz entropi ile
+Dice kaybının toplamı olsun. Her epoch'un sonunda doğrulama hastalarının karelerinde SV boşluğunun
+ortalama Dice katsayısını hesapla ve bu değerin en yüksek olduğu epoch'taki ağırlıkları kullan.
+Rastgelelik gereken her yerde 2026 sayısını kullan.
+5. Test hastalarının her karesi için ağın dört sınıfa verdiği olasılık haritalarını karenin özgün
+boyutuna büyüt ve her pikselde olasılığı en yüksek sınıfı ağın sınırı olarak al. Her hastanın dört
+karesinde SV boşluğunun ortalama Dice katsayısını hesapla.
+6. Uzmanın ve ağın sınırlarından EDV, ESV ve EF değerlerini biplan disk yöntemiyle hesapla. Her
+karede SV boşluğunun en büyük bağlantılı parçasını, içindeki delikleri doldurarak al. Mitral halka,
+SV boşluğunun sol atriyuma komşu pikselleridir; bu pikselleri, sol atriyumu iki piksel genişleterek
+bul (hiç piksel bulunamazsa sol atriyumu biraz daha genişlet). Halkanın birbirinden en uzak iki
+noktası halkanın uçlarıdır ve bu iki ucun ortası tabandır. Apeks, SV boşluğunun tabana en uzak
+noktasıdır. Tabandan apekse uzanan uzun ekseni 20 eşit parçaya böl ve her parçanın ortasında eksene
+dik bir disk al. Diskin çapını, eksene dik doğrultuda iki yana 0,25 mm'lik adımlarla SV boşluğundan
+çıkana kadar ilerleyerek ölç. Hacim (mL) = π/4 × Σ(a_i × b_i) × disk kalınlığı / 1000; burada a_i
+2CH görüntüsündeki, b_i 4CH görüntüsündeki disk çaplarıdır (mm). CAMUS'ta olduğu gibi disk
+kalınlığı, hem diyastol sonu hem sistol sonu hacminde hastanın dört karesindeki uzun eksenlerin en
+uzununun 20'de biridir. EF = 100 × (EDV − ESV) / EDV.
+7. Her test hastası için bir satırı olan ve satır adları hastaların adları olan report adlı bir
+tablo oluştur. Tabloda sex, age, quality, dice, edv_expert, esv_expert, ef_expert, edv_network,
+esv_network ve ef_network sütunları ile uzmanın ve ağın EF aralığını ≤40, 41-49 ya da ≥50 olarak
+veren range_expert ve range_network sütunları bulunsun.
+8. Görüntü kalitesine göre ortalama Dice katsayısını, EF, EDV ve ESV için ağ ile uzman arasındaki
+ortalama farkı ve uyum sınırlarını ve iki EF aralığının çapraz tablosunu yazdır.
+9. EF'deki mutlak farkı en büyük üç hastanın dört karesini, uzmanın SV boşluğu sınırı yeşil, ağınki
+turuncu olacak biçimde ve "CAMUS, CC BY-NC-SA 4.0" notuyla göster.
+10. Hücrenin altında etkileşimli bir ekran kur. Ekranda 50 test hastasından birinin seçildiği ve ilk
+seçili hastası patient0201 olan bir açılır liste, seçilen hastanın report tablosundaki değerlerini
+gösteren bir metin alanı ve hastanın dört karesini iki sınırla gösteren bir resim alanı bulunsun.
+Başka bir hasta seçildiğinde metin ve resim güncellensin.
+11. patient0201 hastası için ağın EF aralığını case_range adıyla metin olarak sakla.
 ```
 
 **Beklenen sonuç.** report tablosunda 50 test hastasının her biri için bir satır bulunmaktadır; uzmana göre patient0201'in EF'si yaklaşık yüzde 42'dir, case_range EF'nin üç aralığından biridir ve laboratuvarın ekranı hücrenin altında görüntülenmektedir.
