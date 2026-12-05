@@ -25,13 +25,13 @@ Oturum 4 saat sürmektedir. Haftanın projesi için yaklaşık 3 saat ayrılmal�
 |---|---|---|
 | **Ders sayfası** | [Ders sayfasını açınız](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-09/ders.html) | Haftanın on konusunun anlatımını içermektedir. Konulardaki kutular etkileşimli labın ilgili bölümlerine, durak kutuları ise Python Notebook'taki uygulamalara yönlendirmektedir. |
 | **Etkileşimli lab** | [Etkileşimli labı açınız](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-09/lab.html) | Kod gerektirmeyen A-E bölümlerinden oluşmaktadır. Öz değerlendirme, yansıtma ve öğrenme günlüğü de labda yer almaktadır. |
-| **Python Notebook** | [![Colab'da aç](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-09/NB09_guvenilirlik_ve_aciklanabilir_yapay_zeka.ipynb)<br>[Jupyter Notebook için indiriniz (zip)](https://github.com/utkukose/ai-cardiology-tkd-NB-lecture/raw/main/tr/hafta-09/NB09_guvenilirlik_ve_aciklanabilir_yapay_zeka.zip) | Haftanın üç durağındaki sekiz uygulama ve haftanın projesi burada çalışılmaktadır. Her uygulama Python temelleri, Prompt ile uygulama ve Hazır uygulama bölümlerinden oluşmaktadır. |
+| **Python Notebook** | [![Colab'da aç](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-09/NB09_guvenilirlik_ve_aciklanabilir_yapay_zeka.ipynb)<br>[Jupyter Notebook için indiriniz (zip)](https://github.com/utkukose/ai-cardiology-tkd-NB-lecture/raw/main/tr/hafta-09/NB09_guvenilirlik_ve_aciklanabilir_yapay_zeka.zip) | Python Notebook'ta haftanın üç durağındaki sekiz uygulama ve haftanın projesi yer almaktadır. Her uygulama Python temelleri, Prompt ile uygulama ve Hazır uygulama bölümlerinden oluşmaktadır. |
 | **Promptlar** | [PROMPTLAR.md](PROMPTLAR.md) | Python Notebook'taki bütün prompt metinlerini ve düzeltme promptunu içermektedir. GitHub'da her promptun yanında bir kopyalama düğmesi bulunmaktadır. |
 | **PDF ders notu** | [Hafta09_Ders_Notlari.pdf](Hafta09_Ders_Notlari.pdf) | Ders sayfasının yazdırılabilir biçimidir. |
 
 ## Haftanın akışı
 
-Her konu ders sayfasında okunmakta ve varsa konuya ait etkileşimli lab bölümü yapılmaktadır. Konuların uygulamaları, Python Notebook'ta birkaç konuyu bir araya getiren duraklarda yapılmaktadır: Her durak, ders sayfasında topladığı konulardan sonra yer almakta ve bu konuların uygulamalarını sırasıyla içermektedir. Her uygulama, ders sayfasının durak kutularında kendi rengindeki bir düğmeyle açılan üç bölümden oluşmaktadır. <img src="../../assets/readme/button_basics_tr.png" alt="1 · Python temelleri" height="32" align="absmiddle"> bölümünde uygulamanın kullandığı Python yapıları küçük örneklerle öğrenilmektedir. <img src="../../assets/readme/button_prompt_tr.png" alt="2 · Prompt ile uygulama" height="32" align="absmiddle"> bölümünde uygulamanın kodu, hazırlanmış bir promptla bir YZ aracına yazdırılmaktadır. <img src="../../assets/readme/button_ready_tr.png" alt="3 · Hazır uygulama" height="32" align="absmiddle"> bölümünde ise uygulamanın tam kodu adım adım verilmektedir. Her bölüm kendi verisini indirip okuyan bir hücreyle başladığı için tek başına çalıştırılabilmektedir. 9. ve 10. konuların Python Notebook'ta bir uygulaması bulunmamaktadır; hukuki ve etik çerçeve ile bir YZ aracının yazdığı açıklama kodunun denetlenmesi ders sayfasında ve etkileşimli labın E bölümünde ele alınmaktadır. Aşağıdaki süreler, haftayı kendi başına çalışan bir katılımcı içindir.
+Her konu ders sayfasında okunmakta ve varsa konuya ait etkileşimli lab bölümü yapılmaktadır. Konuların uygulamaları Python Notebook'taki duraklarda yer almaktadır. Her durakta birkaç konunun uygulamaları sırasıyla bulunmaktadır ve ders sayfasında her durak, uygulamalarını içerdiği konulardan sonra gelmektedir. Her uygulama, ders sayfasının durak kutularında kendi rengindeki bir düğmeyle açılan üç bölümden oluşmaktadır. <img src="../../assets/readme/button_basics_tr.png" alt="1 · Python temelleri" height="32" align="absmiddle"> bölümünde uygulamada kullanılan Python yapıları küçük örneklerle öğrenilmektedir. <img src="../../assets/readme/button_prompt_tr.png" alt="2 · Prompt ile uygulama" height="32" align="absmiddle"> bölümünde uygulamanın kodu, hazırlanmış bir promptla bir YZ aracına yazdırılmaktadır. <img src="../../assets/readme/button_ready_tr.png" alt="3 · Hazır uygulama" height="32" align="absmiddle"> bölümünde ise uygulamanın kodunun tamamı adım adım verilmektedir. Her bölüm kendi verisini indirip okuyan bir hücreyle başladığı için tek başına çalıştırılabilmektedir. 9. ve 10. konuların Python Notebook'ta bir uygulaması bulunmamaktadır; hukuki ve etik çerçeve ile bir YZ aracının yazdığı açıklama kodunun denetlenmesi ders sayfasında ve etkileşimli labın E bölümünde ele alınmaktadır. Aşağıdaki süreler, haftayı kendi başına çalışan bir katılımcı içindir.
 
 | Adım | Ders sayfası | Etkileşimli lab | Python Notebook | Süre |
 |---|---|---|---|---|
@@ -51,7 +51,7 @@ Her konu ders sayfasında okunmakta ve varsa konuya ait etkileşimli lab bölüm
 
 ## Haftanın veri setleri
 
-Haftada dört veri seti kullanılmaktadır. Ders sayfasında her biri bir veri kutusunda tanıtılmaktadır; ilk sütundaki adlar bu kutulara gitmektedir. CAMUS görüntüleri depoda saklanmamaktadır: Python Notebook bunları eğitimin dosya listesiyle Human Heart Project veritabanından indirmektedir (yaklaşık 227 MB). Öteki dosyaların hepsi depoda yer almaktadır.
+Haftada dört veri seti kullanılmaktadır. Ders sayfasında her biri bir veri kutusunda tanıtılmaktadır; tablonun ilk sütunundaki adlar bu kutulara bağlantı vermektedir. CAMUS görüntüleri depoda saklanmamaktadır: Python Notebook'ta bu görüntüler, eğitimin dosya listesi kullanılarak Human Heart Project veritabanından indirilmektedir (yaklaşık 227 MB). Öteki dosyaların hepsi depoda yer almaktadır.
 
 | Veri seti | Türü ve boyutu | Kullanıldığı yer | Dosyalar | Lisans |
 |---|---|---|---|---|
@@ -69,7 +69,7 @@ Haftada dört veri seti kullanılmaktadır. Ders sayfasında her biri bir veri k
 
 ## Haftanın projesi: Grad-CAM ile ekokardiyografi modelinin nereye baktığını görselleştirme ve uzman yorumuyla karşılaştırma
 
-Sanal kliniğin 9. aşamasında bir kalite ve güvenlik kurulu oluşturulmaktadır: Kurul, bir model hastalara ulaşmadan önce modelin ne kadar doğru olduğunu ve kararlarını neye dayandırdığını incelemektedir. Bu projede kurul, 4. konudaki ekokardiyografi ağını incelemektedir. Ağın doğruluğu görüntü ve hasta düzeyinde aralıklarıyla ölçülmekte, 100 test görüntüsünün Grad-CAM haritaları uzmanların çizdiği sınırlarla karşılaştırılmakta, ağın ağırlıkları rastgele değiştirildikten sonra haritalar yeniden hesaplanmakta ve haftanın vakasının iki görüntüsü tek tek okunmaktadır.
+Sanal kliniğin 9. aşamasında bir kalite ve güvenlik kurulu oluşturulmaktadır: Kurul, bir model hastalara ulaşmadan önce modelin ne kadar doğru olduğunu ve kararlarını neye dayandırdığını incelemektedir. Bu projede kurul, 4. konudaki ekokardiyografi ağını incelemektedir. Ağın doğruluğu görüntü ve hasta düzeyinde aralıklarıyla ölçülmekte, 100 test görüntüsünün Grad-CAM haritaları uzmanların çizdiği sınırlarla karşılaştırılmakta, ağın ağırlıkları rastgele değiştirildikten sonra haritalar yeniden hesaplanmakta ve haftanın vakasının iki görüntüsü tek tek incelenmektedir.
 
 > **Haftanın vakası.** CAMUS test kümesindeki patient0051, 51 yaşında bir erkektir. Biplan yöntemle ölçülen ejeksiyon fraksiyonu yüzde 29'dur; iki apikal görüntünün kalitesi de iyi olarak işaretlenmiştir. Ağ iki görüntüde de yüzde 45'in altında bir ejeksiyon fraksiyonu tahmin etmektedir. Ağın bu kararı verirken baktığı yer, uzmanın çizdiği sınırla karşılaştırıldığında kurulun bu karara güvenmesi için yeterli midir?
 
@@ -91,7 +91,7 @@ Haftanın sonunda katılımcıların yorumlanabilir bir model ile sonradan yapı
 
 ## Oturumun eğitim akışı
 
-Oturumun dört saati, konuların sırasını izleyen aşağıdaki plana göre işlenmektedir.
+Dört saatlik oturum, konuların sırasını izleyen aşağıdaki plana göre yürütülmektedir.
 
 | Süre | Etkinlik |
 |---|---|

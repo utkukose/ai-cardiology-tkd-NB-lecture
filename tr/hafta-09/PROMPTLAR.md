@@ -5,7 +5,7 @@ Türk Kardiyoloji Derneği · İlk sürüm: Kasım 2026
 
 [9. hafta](README.md) · [English](../../en/week-09/PROMPTS.md)
 
-Bu dosyada 9. haftanın bütün prompt (istem) metinleri bir arada verilmektedir. Bu metinler, Python Notebook'taki uygulamaların *Prompt ile uygulama* bölümlerinde yer alan promptlar, haftanın projesinin promptu ve düzeltme promptudur. Her prompt, verinin indirilmesinden sonuca kadar uygulamanın tamamını bir YZ aracına yazdırmaktadır. GitHub'da her promptun sağ üst köşesinde bir kopyalama düğmesi bulunmaktadır.
+Bu dosyada 9. haftanın bütün prompt (istem) metinleri bir arada verilmektedir. Bu metinler, Python Notebook'taki uygulamaların *Prompt ile uygulama* bölümlerinde yer alan promptlar, haftanın projesinin promptu ve düzeltme promptudur. Her promptla, verinin indirilmesinden sonuca kadar uygulamanın tamamı bir YZ aracına yazdırılmaktadır. GitHub'da her promptun sağ üst köşesinde bir kopyalama düğmesi bulunmaktadır.
 
 Promptlarda hasta verisi bulunmamaktadır ve promptlara hasta verisi eklenmemelidir. Gerçek hasta verileri yalnızca kurumun bilgisayarında işlenmelidir; bu veriler hiçbir zaman bir prompta, Google Colab'a ya da bir YZ aracına konmamalıdır.
 
@@ -98,7 +98,7 @@ tahminlerin
 ortalamasının farkına eşit olduğunu göster.
 ```
 
-**Beklenen sonuç.** Ormanın 172 numaralı hasta için verdiği sekiz Shapley değerinin toplamı, hastanın tahmini eksi eğitim hastaları için ortalama tahmine eşittir ve en büyük değer 0,12 ile 0,19 arasındadır (phi_forest; eğitimin kodunda göğüs ağrısı tipi için 0,155).
+**Beklenen sonuç.** Ormanın 172 numaralı hasta için verdiği sekiz Shapley değerinin toplamı, hastanın tahmini ile eğitim hastaları için ortalama tahmin arasındaki farka eşittir ve en büyük değer 0,12 ile 0,19 arasındadır (phi_forest; eğitimin kodunda göğüs ağrısı tipi için 0,155).
 
 ### Uygulama 1.3: 172 numaralı hasta için LIME ve LIME'ın kararlılığı
 
@@ -112,7 +112,7 @@ Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
 age, sex,
 trestbps, chol, thalach, exang, oldpeak, cp_2.0, cp_3.0, cp_4.0), eğitilmiş bir
 RandomForestClassifier olan forest
-ve 172 numaralı hastanın 1.2 uygulamasındaki sekiz Shapley değerini taşıyan phi_forest dizisi
+ve 172 numaralı hastanın 1.2 uygulamasındaki sekiz Shapley değerini içeren phi_forest dizisi
 bulunmaktadır. Hasta,
 X_test.loc[172] satırıdır. Sekiz değişken age, sex, trestbps, chol, thalach, exang, oldpeak ve göğüs
 ağrısı tipidir;
@@ -159,7 +159,7 @@ Linear(64, 1). torch.manual_seed(2026) ile kur; Adam (öğrenme hızı 0,001, we
 görüntülük
 karıştırılmış gruplar ve BCEWithLogitsLoss ile 30 epoch eğit; her grubu her yönde en fazla 4 piksel
 torch.roll ile
-kaydır. Doğrulama AUC değeri en iyi olan epoch'un ağırlıklarını tut ve test AUC değerini auc_echo
+kaydır. Doğrulama AUC değeri en iyi olan epoch'taki ağırlıkları tut ve test AUC değerini auc_echo
 adıyla sakla.
 3. Grad-CAM'i son bloğun ReLU katmanı için uygula: Bir kancayla katmanın çıktısını yakala, ağın
 çıktısının bu
@@ -270,7 +270,7 @@ adıyla sakla ve yazdır.
 
 ```text
 Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
-1. Bellekte göğüs ağrısı ünitesinin A hastanesi başvurularını taşıyan A tablosu (sütunlar arasında
+1. Bellekte göğüs ağrısı ünitesinin A hastanesi başvurularını içeren A tablosu (sütunlar arasında
 sex, age, heart ve
 mace30 bulunmaktadır), doğrulama ve test kümelerinin mantıksal dizileri va ve te, sonuçlar y ve risk
 modelinin A için
@@ -320,7 +320,7 @@ görüntünün sistol sonu karesini harita ve uzman sınırıyla birlikte çiz.
 
 ## Düzeltme promptu
 
-Bir promptun kodu hata verirse ya da kontrol hücresi *henüz değil* yazarsa aşağıdaki metni YZ aracına gönderiniz. Köşeli parantezin yerine hata mesajının tamamını ya da kontrol hücresinin yazdığı metni yapıştırınız.
+Bir promptla yazdırılan kod hata verirse ya da kontrol hücresi *henüz değil* yazarsa aşağıdaki metni YZ aracına gönderiniz. Köşeli parantezin yerine hata mesajının tamamını ya da kontrol hücresinin yazdığı metni yapıştırınız.
 
 ```text
 Yazdığın kod beklenen sonucu vermedi: [hata mesajı ya da kontrol hücresinin metni]. Sorunun nedenini
