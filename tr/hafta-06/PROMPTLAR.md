@@ -5,7 +5,7 @@ Türk Kardiyoloji Derneği · İlk sürüm: Kasım 2026
 
 [6. hafta](README.md) · [English](../../en/week-06/PROMPTS.md)
 
-Bu dosyada 6. haftanın bütün prompt (istem) metinleri bir arada verilmektedir. Bu metinler, Python Notebook'taki uygulamaların *Prompt ile uygulama* bölümlerinde yer alan promptlar, haftanın projesinin promptu ve düzeltme promptudur. Her prompt, verinin indirilmesinden sonuca kadar uygulamanın tamamını bir YZ aracına yazdırmaktadır. GitHub'da her promptun sağ üst köşesinde bir kopyalama düğmesi bulunmaktadır.
+Bu dosyada 6. haftanın bütün prompt (istem) metinleri bir arada verilmektedir. Bu metinler, Python Notebook'taki uygulamaların *Prompt ile uygulama* bölümlerinde yer alan promptlar, haftanın projesinin promptu ve düzeltme promptudur. Her promptla, verinin indirilmesinden sonuca kadar uygulamanın tamamı bir YZ aracına yazdırılmaktadır. GitHub'da her promptun sağ üst köşesinde bir kopyalama düğmesi bulunmaktadır.
 
 Promptlarda hasta verisi bulunmamaktadır ve promptlara hasta verisi eklenmemelidir. Gerçek hasta verileri yalnızca kurumun bilgisayarında işlenmelidir; bu veriler hiçbir zaman bir prompta, Google Colab'a ya da bir YZ aracına konmamalıdır.
 
@@ -99,7 +99,7 @@ sayısını n_terms adıyla sakla.
 5. AF, HT ve CKD modellerinin ağırlığı en büyük sekiz terimini yatay çubuk grafikleriyle göster.
 ```
 
-**Beklenen sonuç.** Vektörleştirici 3.500 ile 4.200 arasında terim tutmaktadır (n_terms; dersin kodunda 3.887). Makro F1 değeri A hastanesinde en az 0,95'tir, B hastanesinde ise bundan en az 0,1 düşüktür (dersin kodunda 0,990 ve 0,708).
+**Beklenen sonuç.** Vektörleştiricide 3.500 ile 4.200 arasında terim bulunmaktadır (n_terms; dersin kodunda 3.887). Makro F1 değeri A hastanesinde en az 0,95'tir, B hastanesinde ise bundan en az 0,1 düşüktür (dersin kodunda 0,990 ve 0,708).
 
 ### Uygulama 1.3: Hugging Face Hub'dan BERT ve BioBERT
 
@@ -277,7 +277,7 @@ kümeler split sütunundadır; kayıt sistemine göre HF kalp yetersizliğini (1
 fraksiyonunu, age yaşı, egfr eGFR değerini, main_diagnosis ana tanıyı (akut koroner sendrom için
 "ACS") vermektedir.
 2. Bir eğitim çalışmasının beş ölçütünü Türkçe küçük harfe çevrilmiş (önce I → ı ve İ → i, sonra
-lower()) her epikrizden oku. Kalp yetersizliği: Prompt 1.1'deki kurala göre HF var. Ejeksiyon
+lower()) her epikrizden çıkar. Kalp yetersizliği: Prompt 1.1'deki kurala göre HF var. Ejeksiyon
 fraksiyonu: "ejeksiyon fraksiyonu" ya da "ef" ifadesinden sonra gelen "%" ve sayı; sayı 40 ya da
 daha küçükse ölçüt karşılanır. Yaş: "yaşında" ya da tam kelime "y" ile biten ilk sayı; 18 ile 85
 arasındaysa (uçlar dahil) ölçüt karşılanır. eGFR: "egfr" kelimesinden sonraki ilk sayı 30'un
@@ -307,7 +307,7 @@ rapora uygula; her rapor için dört bölgenin en büyük darlığını, hastal�
 doğru oranını bir tablo olarak yazdır.
 3. Sol ana koroner arter hastalığını (LM'de yüzde 50 ya da daha fazla darlık) iki küme için kayıt
 sisteminin left_main sütunuyla karşılaştır; duyarlılığı ve pozitif öngörü değerini yazdır. Kayıt
-sisteminin hastalıklı damar sayısını işlem hattınınkine karşı gösteren bir çapraz tablo yazdır.
+sisteminin hastalıklı damar sayısını işlem hattınınkiyle karşılaştıran bir çapraz tablo yazdır.
 4. En az bir bölgesinin kategorisi yanlış olan raporları say; ilk üçünün hasta numarasını, iki değer
 kümesini ve metninin ilk 400 karakterini yazdır.
 5. Prompt 1.1'deki kuralı discharge_summaries.csv dosyasındaki epikrizlere uygula ve her
@@ -327,7 +327,7 @@ sütunlarını içeren tabloyu report adıyla, VC-2914'ün sonuç cümlesini cas
 
 ## Düzeltme promptu
 
-Bir promptun kodu hata verirse ya da kontrol hücresi *henüz değil* yazarsa aşağıdaki metni YZ aracına gönderiniz. Köşeli parantezin yerine hata mesajının tamamını ya da kontrol hücresinin yazdığı metni yapıştırınız.
+Bir promptla yazdırılan kod hata verirse ya da kontrol hücresi *henüz değil* yazarsa aşağıdaki metni YZ aracına gönderiniz. Köşeli parantezin yerine hata mesajının tamamını ya da kontrol hücresinin yazdığı metni yapıştırınız.
 
 ```text
 Yazdığın kod beklenen sonucu vermedi: [hata mesajı ya da kontrol hücresinin metni]. Sorunun nedenini
