@@ -5,7 +5,7 @@ Türk Kardiyoloji Derneği · İlk sürüm: Kasım 2026
 
 [5. hafta](README.md) · [English](../../en/week-05/PROMPTS.md)
 
-Bu dosyada 5. haftanın bütün prompt (istem) metinleri bir arada verilmektedir. Bu metinler, Python Notebook'taki uygulamaların *Prompt ile uygulama* bölümlerinde yer alan promptlar, haftanın projesinin promptu ve düzeltme promptudur. Her prompt, verinin indirilmesinden sonuca kadar uygulamanın tamamını bir YZ aracına yazdırmaktadır. GitHub'da her promptun sağ üst köşesinde bir kopyalama düğmesi bulunmaktadır.
+Bu dosyada 5. haftanın bütün prompt (istem) metinleri bir arada verilmektedir. Bu metinler, Python Notebook'taki uygulamaların *Prompt ile uygulama* bölümlerinde yer alan promptlar, haftanın projesinin promptu ve düzeltme promptudur. Her promptla, verinin indirilmesinden sonuca kadar uygulamanın tamamı bir YZ aracına yazdırılmaktadır. GitHub'da her promptun sağ üst köşesinde bir kopyalama düğmesi bulunmaktadır.
 
 Promptlarda hasta verisi bulunmamaktadır ve promptlara hasta verisi eklenmemelidir. Gerçek hasta verileri yalnızca kurumun bilgisayarında işlenmelidir; bu veriler hiçbir zaman bir prompta, Google Colab'a ya da bir YZ aracına konmamalıdır.
 
@@ -46,8 +46,8 @@ Promptlarda hasta verisi bulunmamaktadır ve promptlara hasta verisi eklenmemeli
 Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
 1. PTB-XL veri setinin kayıt tablosunu https://physionet.org/files/ptb-xl/1.0.3/ptbxl_database.csv
 adresinden ptbxl klasörüne indir; dosya zaten varsa yeniden indirme. Tabloyu ecg_id sütununu indeks
-yaparak oku ve yalnızca strat_fold değeri 1, 2, 9 ya da 10 olan kayıtları tut. 1 ve 2 değerlerine
-"training", 9'a "validation", 10'a "test" diyen bir split sütunu ekle. scp_codes sütunundaki
+yaparak oku ve yalnızca strat_fold değeri 1, 2, 9 ya da 10 olan kayıtları tut. 1 ve 2 değerleri için
+"training", 9 için "validation", 10 için "test" değerini alan bir split sütunu ekle. scp_codes sütunundaki
 metinleri ast.literal_eval ile sözlüğe çevir ve codes sütununa yaz.
 2. Her kümedeki kayıt sayısını ve farklı hasta (patient_id) sayısını bir tablo olarak yazdır ve
 kayıt sayılarını anahtarları training, validation ve test olan n_records sözlüğünde sakla.
@@ -57,10 +57,10 @@ olarak yazdır.
 filename_lr sütunundaki yolu ve ".dat" ekini ekleyerek ptbxl klasöründeki aynı yola indir. Dosya
 küçük sonlu (little-endian) 16 bitlik işaretli tamsayılardan oluşmaktadır: 1.000 örneğin her biri
 için I, II, III, aVR, aVL, aVF ve V1-V6 derivasyonlarının değerleri bu sırayla yer almaktadır ve
-değerler 1000'e bölündüğünde mV vermektedir. Kaydı 12 × 1000 boyutunda bir NumPy dizisi olarak
+değerler 1000'e bölündüğünde mV'a dönüşmektedir. Kaydı 12 × 1000 boyutunda bir NumPy dizisi olarak
 case_ecg adıyla sakla.
 5. case_ecg'nin 12 derivasyonunu, yatay ekseni saniye cinsinden zaman olan 6 × 2'lik alt grafiklerle
-çiz ve kaydın yaşını, cinsiyetini ve raporunu yazdır.
+çiz ve hastanın yaşını, cinsiyetini ve kaydın raporunu yazdır.
 ```
 
 **Beklenen sonuç.** n_records sözlüğünde eğitim kümesi için 4.356, doğrulama kümesi için 2.183, test kümesi için 2.198 kayıt bulunmaktadır ve case_ecg 12 × 1000 boyutundadır.
@@ -81,7 +81,7 @@ scp_codes sütunundaki metinleri ast.literal_eval ile sözlüğe çevir.
 filename_lr sütunundaki yolu ve ".dat" ekini ekleyerek ptbxl klasöründeki aynı yola indir; var olan
 dosyaları atla ve indirmeyi 16 iş parçacığıyla (ThreadPoolExecutor) yap. Her dosya küçük sonlu 16
 bitlik işaretli tamsayılardan oluşmaktadır: 1.000 örneğin her biri için 12 derivasyon art arda yer
-almaktadır ve değerler 1000'e bölündüğünde mV vermektedir. Kayıtları kayıt × 12 × 1000 boyutunda bir
+almaktadır ve değerler 1000'e bölündüğünde mV'a dönüşmektedir. Kayıtları kayıt × 12 × 1000 boyutunda bir
 float32 dizisine yerleştir ve değerleri −5 ile 5 mV aralığıyla sınırla.
 3. Her kayıt için SR, AFIB, STACH, SBRAD, SARRH ve PVC ifadeleri sözlükte varsa 1, yoksa 0 olan altı
 etiketi hazırla.
@@ -94,7 +94,7 @@ sayısını n_params adıyla sakla.
 batch'ler hâlinde 15 epoch boyunca eğit: Kayıp BCEWithLogitsLoss, optimizasyon algoritması Adam,
 öğrenme hızı en yüksek değeri 0,003 olan OneCycleLR. Her epoch'un sonunda doğrulama kayıtlarında
 altı etiketin AUC değerlerinin ortalamasını yazdır; en yüksek ortalamayı best_auc, bu ortalamanın
-epoch'unu best_epoch adıyla sakla.
+elde edildiği epoch'u best_epoch adıyla sakla.
 ```
 
 **Beklenen sonuç.** Ağın parametre sayısı (n_params) 59.622'dir ve doğrulama kümesindeki en iyi ortalama AUC (best_auc) 0,80 ile 0,97 arasındadır.
@@ -116,7 +116,7 @@ SBRAD, SARRH ve PVC ifadeleri sözlükte varsa 1, yoksa 0 olan altı etiketi haz
 filename_lr sütunundaki yolu ve ".dat" ekini ekleyerek ptbxl klasöründeki aynı yola 16 iş
 parçacığıyla indir; var olan dosyaları atla. Her dosya küçük sonlu 16 bitlik işaretli tamsayılardan
 oluşmaktadır: 1.000 örneğin her biri için 12 derivasyon art arda yer almaktadır ve değerler 1000'e
-bölündüğünde mV vermektedir.
+bölündüğünde mV'a dönüşmektedir.
 3. Her kaydın R tepelerini bul: Her derivasyonu 5-15 Hz'lik 2. dereceden bir Butterworth süzgeciyle
 filtfilt kullanarak süz, np.gradient ile türevini al ve 100 ile çarp, karesini al ve 15 örneklik bir
 hareketli ortalamayla düzleştir. Her derivasyonun sonucunu kendi 99. yüzdeliğine böl ve 12
@@ -124,7 +124,7 @@ derivasyonu topla. scipy.signal.find_peaks ile toplamın 99. yüzdeliğinin 0,3 
 birbirinden en az 25 örnek uzak tepelerini bul. RR aralıklarını saniye cinsinden hesapla.
 4. Her kaydın ilk 32 RR aralığını (RR - 0,8) / 0,2 ile ölçekle, kısa dizileri sonlarına sıfır
 ekleyerek 32'ye tamamla ve her dizinin gerçek uzunluğunu sakla.
-5. torch.manual_seed(2026) ile başla. Bir girdisi ve 16 sayılık bir gizli durumu olan bir GRU
+5. torch.manual_seed(2026) ile başla. Bir girdisi ve 16 sayıdan oluşan bir gizli durumu olan bir GRU
 (batch_first=True) ve son durumundan altı etikete giden doğrusal bir katman kur; dizileri
 pack_padded_sequence ile ver. Parametre sayısını n_params adıyla sakla. Ağı eğitim kümesinde 60
 epoch boyunca, karıştırılmış 64 kayıtlık batch'lerle, BCEWithLogitsLoss ve öğrenme hızı 0,01 olan
@@ -197,14 +197,14 @@ yükseğe sıralanmış yatay bir çubuk grafikle çiz ve 0,5 düzeyine kesikli 
 Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
 1. PTB-XL veri setinin kayıt tablosunu https://physionet.org/files/ptb-xl/1.0.3/ptbxl_database.csv
 adresinden ptbxl klasörüne indir (dosya varsa yeniden indirme), ecg_id sütununu indeks yaparak oku
-ve strat_fold değeri 9 ya da 10 olan kayıtları tut. Cinsiyeti 0 erkek, 1 kadın olarak; 90 yaş ve
-üstünü 300 olarak saklayan tabloda 300 yaşlarını 90 yap. infarction_stadium1 ya da
+ve strat_fold değeri 9 ya da 10 olan kayıtları tut. Tabloda cinsiyet 0 (erkek) ve 1 (kadın), 90 yaş ve
+üstü ise 300 olarak saklanmaktadır; 300 olan yaşları 90 yap. infarction_stadium1 ya da
 infarction_stadium2 sütunu "Stadium I" ya da "Stadium I-II" olan kayıtları akut enfarktüs say.
 2. Bu kayıtların 100 Hz'deki dosyalarını, https://physionet.org/files/ptb-xl/1.0.3/ adresine
 filename_lr sütunundaki yolu ve ".dat" ekini ekleyerek ptbxl klasöründeki aynı yola 16 iş
 parçacığıyla indir; var olan dosyaları atla. Her dosya küçük sonlu 16 bitlik işaretli tamsayılardan
 oluşmaktadır: 1.000 örneğin her biri için I, II, III, aVR, aVL, aVF, V1-V6 derivasyonları art arda
-yer almaktadır ve değerler 1000'e bölündüğünde mV vermektedir.
+yer almaktadır ve değerler 1000'e bölündüğünde mV'a dönüşmektedir.
 3. Her kaydın R tepelerini prompt 1.3'ün 3. adımındaki yöntemle bul. R tepesinden 30 örnek önceden
 55 örnek sonrasına kadar uzanan ve kaydın içinde kalan bütün pencerelerin örnek örnek medyanını
 alarak medyan atımı (12 × 86) oluştur.
@@ -221,12 +221,12 @@ toplam eğimin en büyük olduğu örnekten ileriye doğru git ve düzeyin altı
 ve üstündeki erkekler için 0,2 mV, 40 yaşın altındaki erkekler için 0,25 mV, kadınlar için 0,15 mV;
 diğer derivasyonlarda 0,1 mV'dur. Anterior (V1-V6), inferior (II, III, aVF) ya da lateral (I, aVL)
 gruptan en az iki derivasyon eşiğine ulaştığında alarm ver.
-6. Her kayıt için bir satır içeren ve akut enfarktüs (acute) ile alarm (alarm) sütunlarını taşıyan
+6. Her kayıt için bir satırı olan ve akut enfarktüs (acute) ile alarm (alarm) sütunlarını içeren
 st_table tablosunu sakla. Alarmın akut enfarktüslere göre duyarlılığını, özgüllüğünü ve pozitif
 öngörü değerini yazdır ve 13913 numaralı kaydın alarmını case_alarm adıyla sakla.
 ```
 
-**Beklenen sonuç.** st_table tablosunda 9. ve 10. katlardaki 4.381 kayda yakın sayıda satır bulunmaktadır. Alarm birkaç yüz kez çalmakta, akut enfarktüslerin en az yüzde 30'unu bulmakta ve 13913 numaralı kayıtta da çalmaktadır (case_alarm).
+**Beklenen sonuç.** st_table tablosunda 9. ve 10. katlardaki 4.381 kayda yakın sayıda satır bulunmaktadır. Alarm birkaç yüz kez çalmakta, akut enfarktüslerin en az yüzde 30'unu yakalamakta ve 13913 numaralı kayıtta da çalmaktadır (case_alarm).
 
 ### Uygulama 3.2: QT aralığı ve QTc uzaması için bir risk skoru
 
@@ -281,17 +281,17 @@ başlamaktadır. Aynı klasördeki VC-0128_events.csv dosyası, event sütunu "a
 ataklarının start_s ve end_s değerlerini vermektedir.
 2. Kaydı 30 saniyelik pencerelere böl. Her pencere için RR aralıklarının değişim katsayısını
 (standart sapma / ortalama), pencerenin gerçek durumunu (atımlarının yarısından fazlası AF ise AF)
-ve bir kalite kuralını (0,3 s'den kısa ya da 1,6 s'den uzun bir RR aralığı varsa kötü) hesapla.
-3. Değişim katsayısı 0,10'u aşan ve kalite kuralına göre kötü olmayan pencerelerde AF alarmı ver.
+ve bir kalite kuralını (0,3 s'den kısa ya da 1,6 s'den uzun bir RR aralığı varsa düşük kaliteli) hesapla.
+3. Değişim katsayısı 0,10'u aşan ve kalite kuralına göre düşük kaliteli olmayan pencerelerde AF alarmı ver.
 Alarm sayısını, yanlış alarmları ve kaçırılan AF pencerelerini yazdır; yanlış alarmları gün saatine
 göre say.
-4. Alarm veren pencerelerin toplam süresinin 24 saate oranını burden_est, AF ataklarının toplam
+4. Alarm verilen pencerelerin toplam süresinin 24 saate oranını burden_est, AF ataklarının toplam
 süresinin 24 saate oranını true_burden adıyla, ikisi de yüzde olarak sakla ve yazdır.
 5. RR aralıklarını 24 saat boyunca nokta grafiğiyle çiz, AF ataklarını gölgeli alanlarla göster ve
 yatay eksende saatleri 08:00'den başlayarak yaz.
 ```
 
-**Beklenen sonuç.** Gerçek AF yükü (true_burden) yüzde 15,4'tür ve pencerelerin kestirdiği yük (burden_est) yüzde 10 ile 20 arasındadır.
+**Beklenen sonuç.** Gerçek AF yükü (true_burden) yüzde 15,4'tür ve pencerelerden tahmin edilen yük (burden_est) yüzde 10 ile 20 arasındadır.
 
 ## Haftanın projesi: Ritim ve STEMI alarmı
 
@@ -301,30 +301,30 @@ yatay eksende saatleri 08:00'den başlayarak yaz.
 Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
 1. Prompt 3.1'deki STEMI alarmını 1-5. adımlardaki gibi PTB-XL'in 9. ve 10. katlarındaki kayıtlar
 için kur; her kayıt için J noktasındaki 12 ST sapmasını, QRS başlangıcını, J noktasını, alarmı ve
-alarm veren grupları sakla.
+alarmın çaldığı grupları sakla.
 2. Prompt 1.2'deki ağı 1-5. adımlardaki gibi kur ve eğit (eğitim için 1. ve 2. katları da indir).
 Her kaydın AF olasılığını hesapla ve 9. katta duyarlılık ile özgüllüğün toplamının en yüksek olduğu
 AF eşiğini seç.
 3. İndeksi ecg_id olan ve split, sex, age, acute, I-V6 arasındaki 12 ST sütunu, alarm, groups,
 af_prob ve af sütunlarını içeren report tablosunu sakla. Alarmın akut enfarktüslere göre
 duyarlılığını, özgüllüğünü ve pozitif öngörü değerini yazdır.
-4. Yanlış alarmların ifadelerini sayıp en sık sekizini yazdır.
+4. Yanlış alarm verilen kayıtların ifadelerini sayıp en sık geçen sekiz ifadeyi yazdır.
 5. Bütün eşikleri 0,5, 0,75, 1, 1,25, 1,5 ve 2 ile çarparak alarmı yeniden hesapla; her katsayı için
 alarm sayısını, duyarlılığı, özgüllüğü ve pozitif öngörü değerini bir tablo olarak yazdır.
-6. CLBBB, PACE ya da WPW ifadesi taşıyan kayıtları dışarıda bırakarak üç değeri yeniden yazdır.
-7. ipywidgets ile bir ekran kur: 13913 ile başlayan ve alarm veren kayıtları içeren bir Dropdown,
-seçilen kaydın yaşını, cinsiyetini, alarmını, alarm veren gruplarını, AF olasılığını ve ifadelerini
+6. CLBBB, PACE ya da WPW ifadesi bulunan kayıtları dışarıda bırakarak üç değeri yeniden yazdır.
+7. ipywidgets ile bir ekran kur: 13913 ile başlayan ve alarm verilen kayıtları içeren bir Dropdown,
+seçilen kaydın yaşını, cinsiyetini, alarmını, alarmın çaldığı grupları, AF olasılığını ve ifadelerini
 gösteren bir HTML bileşeni ve kaydın 12 derivasyonunun medyan atımını PR düzeyi ve J noktasıyla
 gösteren bir Image bileşeni; başka bir kayıt seçildiğinde iki bileşeni observe ile güncelle. Output
 bileşenini kullanma. Şekillere "PTB-XL, CC BY 4.0" notunu ekle.
-8. 13913 numaralı kaydın alarm veren gruplarını case_groups adıyla (metin olarak) sakla.
+8. 13913 numaralı kayıtta alarmın çaldığı grupları case_groups adıyla (metin olarak) sakla.
 ```
 
 **Beklenen sonuç.** report tablosunda 9. ve 10. katlardaki 4.381 kayda yakın sayıda satır bulunmaktadır. Alarm birkaç yüz kayıtta, 13913 numaralı kayıtta da anterior grupta çalmaktadır ve odanın ekranı hücrenin altında görüntülenmektedir.
 
 ## Düzeltme promptu
 
-Bir promptun kodu hata verirse ya da kontrol hücresi *henüz değil* yazarsa aşağıdaki metni YZ aracına gönderiniz. Köşeli parantezin yerine hata mesajının tamamını ya da kontrol hücresinin yazdığı metni yapıştırınız.
+Bir promptla yazdırılan kod hata verirse ya da kontrol hücresi *henüz değil* yazarsa aşağıdaki metni YZ aracına gönderiniz. Köşeli parantezin yerine hata mesajının tamamını ya da kontrol hücresinin yazdığı metni yapıştırınız.
 
 ```text
 Yazdığın kod beklenen sonucu vermedi: [hata mesajı ya da kontrol hücresinin metni]. Sorunun nedenini
