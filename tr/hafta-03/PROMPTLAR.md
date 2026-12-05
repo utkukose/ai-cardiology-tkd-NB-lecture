@@ -5,7 +5,7 @@ Türk Kardiyoloji Derneği · İlk sürüm: Kasım 2026
 
 [3. hafta](README.md) · [English](../../en/week-03/PROMPTS.md)
 
-Bu dosyada 3. haftanın bütün prompt (istem) metinleri bir arada verilmektedir. Bu metinler, Python Notebook'taki uygulamaların *Prompt ile uygulama* bölümlerinde yer alan promptlar, haftanın projesinin promptu ve düzeltme promptudur. Her prompt, verinin indirilmesinden sonuca kadar uygulamanın tamamını bir YZ aracına yazdırmaktadır. GitHub'da her promptun sağ üst köşesinde bir kopyalama düğmesi bulunmaktadır.
+Bu dosyada 3. haftanın bütün prompt (istem) metinleri bir arada verilmektedir. Bu metinler, Python Notebook'taki uygulamaların *Prompt ile uygulama* bölümlerinde yer alan promptlar, haftanın projesinin promptu ve düzeltme promptudur. Her promptla, verinin indirilmesinden sonuca kadar uygulamanın tamamı bir YZ aracına yazdırılmaktadır. GitHub'da her promptun sağ üst köşesinde bir kopyalama düğmesi bulunmaktadır.
 
 Promptlarda hasta verisi bulunmamaktadır ve promptlara hasta verisi eklenmemelidir. Gerçek hasta verileri yalnızca kurumun bilgisayarında işlenmelidir; bu veriler hiçbir zaman bir prompta, Google Colab'a ya da bir YZ aracına konmamalıdır.
 
@@ -54,8 +54,8 @@ Weight (kg) değerlerini oku.
 4. Kontur dosyalarını nibabel ile oku: get_fdata() etiket dizisini, header.get_zooms() bir vokselin
 mm cinsinden boyutlarını vermektedir. Etiket 3 sol ventrikül boşluğudur.
 5. Her hasta için ED ve ES karelerinden EDV ve ESV değerlerini mL cinsinden (voksel sayısı × voksel
-hacmi / 1000), EF'yi yüzde olarak, vücut yüzey alanını (VYA) Mosteller formülüyle, sqrt(boy × kilo /
-3600), ve LVEDVI = EDV / VYA değerini hesapla.
+hacmi / 1000), EF'yi yüzde olarak, vücut yüzey alanını (VYA) Mosteller formülüyle (sqrt(boy × kilo /
+3600)) ve LVEDVI = EDV / VYA değerini hesapla.
 6. Sonuçları measurements adlı bir pandas tablosunda topla; sütunlar patient, group, split, edv,
 esv, ef, bsa ve lvedvi olsun. bsa değerini üç, diğer değerleri bir ondalık basamağa yuvarla.
 7. Her grubun ortalama LVEDVI ve ortalama EF değerini yazdır.
@@ -81,14 +81,14 @@ https://humanheart-project.creatis.insa-lyon.fr/database/api/v1/item/<item_id>/d
 acdc/<patient>/<file> yoluna indir; var olan dosyaları atla. Info.cfg dosyasında ED, ES, Group,
 Height ve Weight değerlerini taşıyan "Anahtar: değer" satırları bulunmaktadır.
 3. Konturları nibabel ile oku (get_fdata; voksel boyutu için header.get_zooms, mm). Etiket 3 sol
-ventrikül boşluğu, etiket 2 miyokarddır. Her hasta için diyastol sonu hacmi mL cinsinden, vücut
+ventrikül boşluğu, etiket 2 miyokarddır. Her hasta için diyastol sonu hacmini mL cinsinden, vücut
 yüzey alanını (VYA) sqrt(boy × kilo / 3600) formülüyle ve LVEDVI = EDV / VYA değerini hesapla.
 4. Diyastol sonundaki en kalın duvarı mm cinsinden hesapla: En az 20 piksel miyokard içeren her
 kesitte, (boşluk veya miyokard) maskesine sampling değeri piksel boyutu olacak biçimde
 scipy.ndimage.distance_transform_edt uygula; boşluğun kenarı cavity & ~binary_erosion(cavity) &
 binary_dilation(myocardium) ifadesidir; kesitin duvarı, bu kenardaki en büyük uzaklıktan bir piksel
 boyutu çıkarılarak bulunmaktadır. En kalın duvar, kesitlerdeki en büyük değerdir.
-5. split sütununu kullan: training hastaları öğrenme, testing hastaları test içindir. LVEDVI ve en
+5. split sütununu kullan: training hastaları eğitim, testing hastaları test içindir. LVEDVI ve en
 kalın duvarı eğitim hastalarının ortalaması ve standart sapmasıyla (numpy std) standartlaştır.
 Etiket DCM ya da HCM için 1, NOR için 0 olsun.
 6. Sigmoid kullanan tek bir nöronu eğitim hastalarında gradyan inişiyle eğit: Ağırlıklar ve bias
@@ -120,18 +120,18 @@ split, ed_frame, es_frame, file, item_id).
 https://humanheart-project.creatis.insa-lyon.fr/database/api/v1/item/<item_id>/download adresinden
 acdc/patient101/<file> yoluna indir; var olan dosyaları atla. Info.cfg dosyasında "Anahtar: değer"
 satırları bulunmaktadır; ED, diyastol sonu karesinin numarasıdır.
-3. Diyastol sonu görüntüsünü, patient101_frame<ED, iki basamaklı>.nii.gz dosyasını, ve konturlarını,
-..._gt.nii.gz dosyasını, nibabel ile oku. Etiket 3'ü (sol ventrikül boşluğu) içeren kesitlerin
+3. Diyastol sonu görüntüsünü (patient101_frame<ED, iki basamaklı>.nii.gz) ve konturlarını
+(..._gt.nii.gz) nibabel ile oku. Etiket 3'ü (sol ventrikül boşluğu) içeren kesitlerin
 ortadakini al ve .T ile çevir.
 4. Bu kesitte etiket 2 ve 3'ün ağırlık merkezi çevresinden 128 mm'lik bir kare kes ve
 scipy.ndimage.map_coordinates (order 1) ile 64 × 64 piksele yeniden örnekle; piksel boyutu
 header.get_zooms() ile alınmaktadır. Değerleri 1. ve 99. yüzdelikleri arasında 0 ile 1 aralığına
 ölçekle.
-5. Dikey kenar filtresini, [[-1, 0, 1], [-2, 0, 2], [-1, 0, 1]], torch.nn.functional.conv2d ile ve
+5. Dikey kenar filtresini ([[-1, 0, 1], [-2, 0, 2], [-1, 0, 1]]) torch.nn.functional.conv2d ile ve
 padding 1 kullanarak uygula; sonucu feature_map adlı 64 × 64 boyutlu bir NumPy dizisi olarak sakla.
 2 × 2'lik max pooling'i torch.nn.functional.max_pool2d ile uygula ve 32 × 32 boyutlu sonucu pooled
 adıyla sakla.
-6. matplotlib ile dört panel göster: kare görüntü, filtre, 0 merkezli kırmızı-mavi renk ölçeğiyle
+6. matplotlib ile dört panel göster: kesilen kare bölge, filtre, 0 merkezli kırmızı-mavi renk ölçeğiyle
 feature_map ve pooled. Üç dizinin boyutlarını yazdır.
 ```
 
@@ -186,7 +186,7 @@ makro F1 değerini yazdır.
 
 [Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-03/NB03_derin_ogrenme_ve_evrisimli_aglar.ipynb#scrollTo=stop-3-1-prompt) · [Ders sayfasında Konu 7](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-03/ders.html#topic-7)
 
-Bu durak isteğe bağlıdır, çünkü kişisel kayıtla indirilmiş bir EchoNet-Dynamic kopyası gerektirmektedir.
+Bu durak isteğe bağlıdır, çünkü durak için kişisel kayıtla indirilmiş bir EchoNet-Dynamic kopyası gerekmektedir.
 
 #### Prompt 3.1: İki kareden normal ya da anormal EF
 
@@ -212,7 +212,7 @@ gelsin, ardından Flatten, Dropout(0.3) ve Linear(2048, 2). Ağı 15 epoch boyun
 değerini (sklearn roc_auc_score) yazdır ve echo_auc adıyla sakla.
 ```
 
-**Beklenen sonuç.** Yüzde 50'nin altındaki EF için hesaplanan echo_auc en az 0,75'tir.
+**Beklenen sonuç.** Yüzde 50'nin altındaki EF'yi ayırt etmedeki başarıyı gösteren echo_auc değeri en az 0,75'tir.
 
 ## Haftanın projesi: Görüntüleme laboratuvarı
 
@@ -254,7 +254,7 @@ ağırlıklarını sakla. Değerlendirme modunda ve torch.no_grad() içinde her 
 kesitinin softmax olasılıklarının ortalamasını al.
 5. Her satırı bir test hastası olan report adlı bir tablo hazırla: group, edv, esv, ef, lvedvi,
 wall, kuralların kararı, ağın üç olasılığı, ağın kararı ve iki kararın aynı olup olmadığını belirten
-bir not. Kuralların ve ağın kaç hastayı doğru gruba yerleştirdiğini yazdır.
+bir not. Kuralların ve ağın kaç hastayı doğru gruba ayırdığını yazdır.
 6. ipywidgets ile küçük bir arayüz hazırla: Test hastalarını içeren ve patient134 ile başlayan bir
 Dropdown ve seçilen hastanın orta kesitinin ED ve ES karelerini, ağın üç olasılığını gösteren bir
 çubuk grafiği ve ön raporunu metin olarak gösteren bir Output alanı.
@@ -264,7 +264,7 @@ Dropdown ve seçilen hastanın orta kesitinin ED ve ES karelerini, ağın üç o
 
 ## Düzeltme promptu
 
-Bir promptun kodu hata verirse ya da kontrol hücresi *henüz değil* yazarsa aşağıdaki metni YZ aracına gönderiniz. Köşeli parantezin yerine hata mesajının tamamını ya da kontrol hücresinin yazdığı metni yapıştırınız.
+Bir promptla yazdırılan kod hata verirse ya da kontrol hücresi *henüz değil* yazarsa aşağıdaki metni YZ aracına gönderiniz. Köşeli parantezin yerine hata mesajının tamamını ya da kontrol hücresinin yazdığı metni yapıştırınız.
 
 ```text
 Yazdığın kod beklenen sonucu vermedi: [hata mesajı ya da kontrol hücresinin metni]. Sorunun nedenini
