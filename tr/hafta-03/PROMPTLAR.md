@@ -41,24 +41,34 @@ Promptlarda hasta verisi bulunmamaktadır ve promptlara hasta verisi eklenmemeli
 
 ```text
 Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
-1. ACDC veri setinin dosya listesini
+1. ACDC kalp MR veri setindeki dosyaların listesini acdc_files.csv adıyla indir; dosya varsa yeniden
+indirme. Dosya şu adrestedir:
 https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/acdc/acdc_files.csv
-adresinden acdc_files.csv adıyla indir; dosya zaten varsa yeniden indirme. Listede her satır bir
-dosyadır ve patient, group, split, ed_frame, es_frame, file ve item_id sütunları bulunmaktadır.
-2. group değeri NOR, DCM ya da HCM olan 90 hastanın Info.cfg dosyalarını ve adı _gt.nii.gz ile biten
-kontur dosyalarını indir. Bir dosyanın adresi
-https://humanheart-project.creatis.insa-lyon.fr/database/api/v1/item/<item_id>/download
-biçimindedir. Her dosyayı acdc/<patient>/<file> yoluna kaydet ve var olan dosyaları atla.
-3. Info.cfg dosyasındaki her satır "Anahtar: değer" biçimindedir; ED, ES, Group, Height (cm) ve
-Weight (kg) değerlerini oku.
-4. Kontur dosyalarını nibabel ile oku: get_fdata() etiket dizisini, header.get_zooms() bir vokselin
-mm cinsinden boyutlarını vermektedir. Etiket 3 sol ventrikül boşluğudur.
-5. Her hasta için ED ve ES karelerinden EDV ve ESV değerlerini mL cinsinden (voksel sayısı × voksel
-hacmi / 1000), EF'yi yüzde olarak, vücut yüzey alanını (VYA) Mosteller formülüyle (sqrt(boy × kilo /
-3600)) ve LVEDVI = EDV / VYA değerini hesapla.
-6. Sonuçları measurements adlı bir pandas tablosunda topla; sütunlar patient, group, split, edv,
-esv, ef, bsa ve lvedvi olsun. bsa değerini üç, diğer değerleri bir ondalık basamağa yuvarla.
-7. Her grubun ortalama LVEDVI ve ortalama EF değerini yazdır.
+Listede her dosyanın ait olduğu hasta (patient), hastanın grubu (group), hastanın eğitim ya da test
+kümesinde olduğu (split: training ya da testing), diyastol sonu ve sistol sonu karelerinin
+numaraları (ed_frame ve es_frame), dosyanın adı (file) ve dosyanın kimliği (item_id) yer almaktadır.
+2. Grubu normal (NOR), dilate kardiyomiyopati (DCM) ya da hipertrofik kardiyomiyopati (HCM) olan 90
+hastanın bilgi dosyalarını (Info.cfg) ve adı _gt.nii.gz ile biten kontur dosyalarını indir. Bir
+dosyanın indirme adresi, listedeki kimliğiyle (item_id) oluşturulmaktadır; örneğin kimliği
+63721d7473e9f0047faa0533 olan dosyanın adresi şudur:
+https://humanheart-project.creatis.insa-lyon.fr/database/api/v1/item/63721d7473e9f0047faa0533/download
+Her hastanın dosyalarını, acdc klasörünün içinde hastanın adıyla açılan bir klasöre (örneğin
+acdc/patient001) kaydet ve daha önce indirilmiş dosyaları yeniden indirme.
+3. Bilgi dosyasındaki (Info.cfg) her satır "Anahtar: değer" biçimindedir; ED ve ES değerleri
+diyastol sonu ve sistol sonu karelerinin numaralarını, Group hastanın grubunu, Height boyunu (cm),
+Weight ise kilosunu (kg) vermektedir.
+4. Dosyalar NIfTI biçimindedir. Bir karenin kısa eksen kesitleri, hastanın adını ve iki basamaklı
+kare numarasını taşıyan dosyada (örneğin patient001_frame01.nii.gz), uzmanın konturları ise adı aynı
+olup sonunda _gt bulunan dosyada (örneğin patient001_frame01_gt.nii.gz) yer almaktadır. Konturlarda
+2 miyokardı, 3 sol ventrikül boşluğunu göstermektedir. Bir vokselin mm cinsinden boyutları, dosyanın
+başlık bilgisinde yer almaktadır.
+5. Her hasta için EDV ve ESV değerlerini diyastol sonu ve sistol sonu konturlarından mL cinsinden
+(sol ventrikül boşluğundaki voksel sayısı × bir vokselin hacmi / 1000), EF'yi yüzde olarak, vücut
+yüzey alanını (VYA) Mosteller formülüyle (boy × kilo / 3600 değerinin karekökü) ve
+LVEDVI = EDV / VYA değerini hesapla.
+6. Sonuçları measurements adlı bir tabloda topla; sütunlar patient, group, split, edv, esv, ef, bsa
+ve lvedvi olsun. Sütunlardan bsa üç, diğerleri bir ondalık basamağa yuvarlansın.
+7. Her grup için ortalama LVEDVI ve ortalama EF değerini yazdır.
 ```
 
 **Beklenen sonuç.** measurements tablosunda 90 satır bulunmaktadır; 101 numaralı hastanın EF değeri yaklaşık yüzde 29,9, LVEDVI değeri yaklaşık 115,6 mL/m²'dir.
@@ -70,34 +80,47 @@ esv, ef, bsa ve lvedvi olsun. bsa değerini üç, diğer değerleri bir ondalık
 #### Prompt 1.2: Kardiyomiyopati için bir nöron ve küçük bir ağ
 
 ```text
-Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
-1. ACDC veri setinin dosya listesini
+Python ile tek bir kod hücresinde çalışan bir uygulama yaz. Derin öğrenme için PyTorch kullan.
+Rastgelelik gereken her yerde 2026 sayısını kullan.
+1. ACDC kalp MR veri setindeki dosyaların listesini acdc_files.csv adıyla indir; dosya varsa yeniden
+indirme. Dosya şu adrestedir:
 https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/acdc/acdc_files.csv
-adresinden acdc_files.csv adıyla indir; dosya zaten varsa yeniden indirme. Her satır bir dosyadır ve
-patient, group, split, ed_frame, es_frame, file ve item_id sütunları bulunmaktadır.
-2. group değeri NOR, DCM ya da HCM olan 90 hastanın Info.cfg dosyalarını ve adı _gt.nii.gz ile biten
-kontur dosyalarını
-https://humanheart-project.creatis.insa-lyon.fr/database/api/v1/item/<item_id>/download adresinden
-acdc/<patient>/<file> yoluna indir; var olan dosyaları atla. Info.cfg dosyasında ED, ES, Group,
-Height ve Weight değerlerini taşıyan "Anahtar: değer" satırları bulunmaktadır.
-3. Konturları nibabel ile oku (get_fdata; voksel boyutu için header.get_zooms, mm). Etiket 3 sol
-ventrikül boşluğu, etiket 2 miyokarddır. Her hasta için diyastol sonu hacmini mL cinsinden, vücut
-yüzey alanını (VYA) sqrt(boy × kilo / 3600) formülüyle ve LVEDVI = EDV / VYA değerini hesapla.
-4. Diyastol sonundaki en kalın duvarı mm cinsinden hesapla: En az 20 piksel miyokard içeren her
-kesitte, (boşluk veya miyokard) maskesine sampling değeri piksel boyutu olacak biçimde
-scipy.ndimage.distance_transform_edt uygula; boşluğun kenarı cavity & ~binary_erosion(cavity) &
-binary_dilation(myocardium) ifadesidir; kesitin duvarı, bu kenardaki en büyük uzaklıktan bir piksel
-boyutu çıkarılarak bulunmaktadır. En kalın duvar, kesitlerdeki en büyük değerdir.
-5. split sütununu kullan: training hastaları eğitim, testing hastaları test içindir. LVEDVI ve en
-kalın duvarı eğitim hastalarının ortalaması ve standart sapmasıyla (numpy std) standartlaştır.
-Etiket DCM ya da HCM için 1, NOR için 0 olsun.
-6. Sigmoid kullanan tek bir nöronu eğitim hastalarında gradyan inişiyle eğit: Ağırlıklar ve bias
-0'dan başlasın, 200 adım, öğrenme hızı 0,5, ortalama ikili çapraz entropinin gradyanları. Nöronun
-0,5 eşiğindeki test doğruluğunu yazdır ve neuron_accuracy adıyla sakla.
-7. PyTorch ile torch.manual_seed(2026) satırından sonra nn.Sequential(nn.Linear(2, 8), nn.ReLU(),
-nn.Linear(8, 2)) ağını kur ve bütün eğitim hastalarını birlikte kullanarak 300 epoch boyunca Adam
-(öğrenme hızı 0,01) ve nn.CrossEntropyLoss ile eğit. Ağın test doğruluğunu yazdır ve
-network_accuracy adıyla sakla.
+Listede her dosyanın ait olduğu hasta (patient), hastanın grubu (group), hastanın eğitim ya da test
+kümesinde olduğu (split: training ya da testing), diyastol sonu ve sistol sonu karelerinin
+numaraları (ed_frame ve es_frame), dosyanın adı (file) ve dosyanın kimliği (item_id) yer almaktadır.
+2. Grubu normal (NOR), dilate kardiyomiyopati (DCM) ya da hipertrofik kardiyomiyopati (HCM) olan 90
+hastanın bilgi dosyalarını (Info.cfg) ve adı _gt.nii.gz ile biten kontur dosyalarını indir. Bir
+dosyanın indirme adresi, listedeki kimliğiyle (item_id) oluşturulmaktadır; örneğin kimliği
+63721d7473e9f0047faa0533 olan dosyanın adresi şudur:
+https://humanheart-project.creatis.insa-lyon.fr/database/api/v1/item/63721d7473e9f0047faa0533/download
+Her hastanın dosyalarını, acdc klasörünün içinde hastanın adıyla açılan bir klasöre (örneğin
+acdc/patient001) kaydet ve daha önce indirilmiş dosyaları yeniden indirme.
+3. Bilgi dosyasındaki (Info.cfg) her satır "Anahtar: değer" biçimindedir; ED ve ES değerleri
+diyastol sonu ve sistol sonu karelerinin numaralarını, Group hastanın grubunu, Height boyunu (cm),
+Weight ise kilosunu (kg) vermektedir.
+4. Dosyalar NIfTI biçimindedir. Bir karenin kısa eksen kesitleri, hastanın adını ve iki basamaklı
+kare numarasını taşıyan dosyada (örneğin patient001_frame01.nii.gz), uzmanın konturları ise adı aynı
+olup sonunda _gt bulunan dosyada (örneğin patient001_frame01_gt.nii.gz) yer almaktadır. Konturlarda
+2 miyokardı, 3 sol ventrikül boşluğunu göstermektedir. Bir vokselin mm cinsinden boyutları, dosyanın
+başlık bilgisinde yer almaktadır.
+5. Her hasta için diyastol sonu hacmini (EDV, mL), vücut yüzey alanını (VYA) Mosteller formülüyle
+(boy × kilo / 3600 değerinin karekökü) ve LVEDVI = EDV / VYA değerini hesapla.
+6. Diyastol sonundaki en kalın duvarı mm cinsinden hesapla: En az 20 piksel miyokard içeren her
+kesitte, sol ventrikül boşluğunun miyokarda komşu kenar piksellerinin her birinden, boşluk ve
+miyokarddan oluşan bölgenin dışındaki en yakın piksele olan uzaklığı, iki eksendeki piksel
+boyutlarını kullanarak mm cinsinden bul. Kesitin duvarı, bu uzaklıkların en büyüğünden bir piksel
+boyutu çıkarılarak bulunsun; en kalın duvar, kesitlerdeki en büyük değerdir.
+7. Listedeki split değeri training olan hastalar eğitim, testing olan hastalar test hastalarıdır.
+LVEDVI ve en kalın duvarı, eğitim hastalarındaki ortalama ve standart sapmayla (hasta sayısına
+bölünerek hesaplanan standart sapma) standartlaştır. Etiket DCM ya da HCM için 1, NOR için 0 olsun.
+8. Sigmoid etkinleştirmeli tek bir nöronu eğitim hastalarında gradyan inişiyle eğit: Ağırlıklar ve
+bias 0'dan başlasın; 200 adım boyunca, öğrenme hızı 0,5 ile, ortalama ikili çapraz entropinin
+gradyanlarını kullan. Nöronun 0,5 eşiğindeki test doğruluğunu yazdır ve neuron_accuracy adıyla
+sakla.
+9. İki girdili, ReLU etkinleştirmeli 8 nöronluk bir gizli katmanı ve iki çıktısı olan küçük bir
+sinir ağı kur. Ağı bütün eğitim hastalarını tek seferde kullanarak 300 epoch boyunca Adam
+optimizasyonuyla (öğrenme hızı 0,01) ve çapraz entropi kaybıyla eğit. Ağın test doğruluğunu yazdır
+ve network_accuracy adıyla sakla.
 ```
 
 **Beklenen sonuç.** Nöron da ağ da 30 test hastasının en az 27'sini doğru sınıflandırmakta, yani neuron_accuracy ve network_accuracy en az 0,9 olmaktadır.
@@ -111,28 +134,36 @@ network_accuracy adıyla sakla.
 #### Prompt 2.1: Bir sine MR kesitinde kenar filtresi
 
 ```text
-Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
-1. ACDC veri setinin dosya listesini
+Python ile tek bir kod hücresinde çalışan bir uygulama yaz. Derin öğrenme için PyTorch kullan.
+1. ACDC kalp MR veri setindeki dosyaların listesini acdc_files.csv adıyla indir; dosya varsa yeniden
+indirme. Dosya şu adrestedir:
 https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/acdc/acdc_files.csv
-adresinden acdc_files.csv adıyla indir; dosya zaten varsa yeniden indirme (sütunlar: patient, group,
-split, ed_frame, es_frame, file, item_id).
-2. patient101 hastasının bütün dosyalarını
-https://humanheart-project.creatis.insa-lyon.fr/database/api/v1/item/<item_id>/download adresinden
-acdc/patient101/<file> yoluna indir; var olan dosyaları atla. Info.cfg dosyasında "Anahtar: değer"
-satırları bulunmaktadır; ED, diyastol sonu karesinin numarasıdır.
-3. Diyastol sonu görüntüsünü (patient101_frame<ED, iki basamaklı>.nii.gz) ve konturlarını
-(..._gt.nii.gz) nibabel ile oku. Etiket 3'ü (sol ventrikül boşluğu) içeren kesitlerin
-ortadakini al ve .T ile çevir.
-4. Bu kesitte etiket 2 ve 3'ün ağırlık merkezi çevresinden 128 mm'lik bir kare kes ve
-scipy.ndimage.map_coordinates (order 1) ile 64 × 64 piksele yeniden örnekle; piksel boyutu
-header.get_zooms() ile alınmaktadır. Değerleri 1. ve 99. yüzdelikleri arasında 0 ile 1 aralığına
-ölçekle.
-5. Dikey kenar filtresini ([[-1, 0, 1], [-2, 0, 2], [-1, 0, 1]]) torch.nn.functional.conv2d ile ve
-padding 1 kullanarak uygula; sonucu feature_map adlı 64 × 64 boyutlu bir NumPy dizisi olarak sakla.
-2 × 2'lik max pooling'i torch.nn.functional.max_pool2d ile uygula ve 32 × 32 boyutlu sonucu pooled
-adıyla sakla.
-6. matplotlib ile dört panel göster: kesilen kare bölge, filtre, 0 merkezli kırmızı-mavi renk ölçeğiyle
-feature_map ve pooled. Üç dizinin boyutlarını yazdır.
+Listede her dosyanın ait olduğu hasta (patient), hastanın grubu (group), hastanın eğitim ya da test
+kümesinde olduğu (split: training ya da testing), diyastol sonu ve sistol sonu karelerinin
+numaraları (ed_frame ve es_frame), dosyanın adı (file) ve dosyanın kimliği (item_id) yer almaktadır.
+2. Adı patient101 olan hastanın listedeki bütün dosyalarını indir. Bir dosyanın indirme adresi,
+listedeki kimliğiyle (item_id) oluşturulmaktadır; örneğin kimliği 63721d7473e9f0047faa0533 olan
+dosyanın adresi şudur:
+https://humanheart-project.creatis.insa-lyon.fr/database/api/v1/item/63721d7473e9f0047faa0533/download
+Dosyaları acdc/patient101 klasörüne kaydet ve daha önce indirilmiş dosyaları yeniden indirme. Bilgi
+dosyasındaki (Info.cfg) her satır "Anahtar: değer" biçimindedir; ED, diyastol sonu karesinin
+numarasıdır.
+3. Dosyalar NIfTI biçimindedir. Bir karenin kısa eksen kesitleri, hastanın adını ve iki basamaklı
+kare numarasını taşıyan dosyada (örneğin patient101_frame01.nii.gz), uzmanın konturları ise adı aynı
+olup sonunda _gt bulunan dosyada (örneğin patient101_frame01_gt.nii.gz) yer almaktadır. Konturlarda
+2 miyokardı, 3 sol ventrikül boşluğunu göstermektedir. Bir vokselin mm cinsinden boyutları, dosyanın
+başlık bilgisinde yer almaktadır. Diyastol sonu görüntüsünü ve konturlarını oku. Sol ventrikül
+boşluğunu içeren kesitlerin ortadakini al; bu kesitte görüntünün ve konturların satırlarıyla
+sütunlarının yerini değiştir (transpoz).
+4. Bu kesitte miyokardın ve sol ventrikül boşluğunun ağırlık merkezini ortalayan 128 mm × 128 mm'lik
+bir kareyi, doğrusal aradeğerlemeyle 64 × 64 piksele yeniden örnekleyerek kes. Karenin parlaklığını,
+en düşük ve en yüksek yüzde 1'lik değerleri dışarıda bırakarak 0 ile 1 arasına ölçekle.
+5. Dikey kenarları bulan 3 × 3'lük bir filtre kur: Filtrenin sol sütunu yukarıdan aşağıya −1, −2,
+−1, orta sütunu 0, 0, 0, sağ sütunu 1, 2, 1 olsun. Filtreyi PyTorch'taki iki boyutlu konvolüsyonla,
+kenarlara birer piksel sıfır ekleyerek uygula ve sonucu feature_map adıyla 64 × 64 boyutlu bir dizi
+olarak sakla. Sonuca 2 × 2'lik max pooling uygula ve 32 × 32 boyutlu sonucu pooled adıyla sakla.
+6. Dört panel çiz: Kesilen kare, filtre, 0 merkezli kırmızı-mavi bir renk ölçeğiyle feature_map ve
+pooled. Üç dizinin boyutlarını yazdır.
 ```
 
 **Beklenen sonuç.** feature_map pozitif ve negatif değerler içeren 64 × 64'lük, pooled ise 32 × 32'lik bir dizidir.
@@ -144,38 +175,50 @@ feature_map ve pooled. Üç dizinin boyutlarını yazdır.
 #### Prompt 2.2: Normal kalp, DKMP ve HKMP için bir evrişimli ağ
 
 ```text
-Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
-1. ACDC veri setinin dosya listesini
+Python ile tek bir kod hücresinde çalışan bir uygulama yaz. Derin öğrenme için PyTorch kullan.
+Rastgelelik gereken her yerde 2026 sayısını kullan.
+1. ACDC kalp MR veri setindeki dosyaların listesini acdc_files.csv adıyla indir; dosya varsa yeniden
+indirme. Dosya şu adrestedir:
 https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/acdc/acdc_files.csv
-adresinden acdc_files.csv adıyla indir; dosya zaten varsa yeniden indirme (sütunlar: patient, group,
-split, ed_frame, es_frame, file, item_id).
-2. group değeri NOR, DCM ya da HCM olan 90 hastanın bütün dosyalarını
-https://humanheart-project.creatis.insa-lyon.fr/database/api/v1/item/<item_id>/download adresinden
-acdc/<patient>/<file> yoluna indir; var olan dosyaları atla. Info.cfg dosyasında, diyastol sonu ve
-sistol sonu karelerinin numaraları olan ED ve ES değerlerini taşıyan "Anahtar: değer" satırları
-bulunmaktadır. Görüntüler <patient>_frame<iki basamak>.nii.gz, konturları ise <patient>_frame<iki
-basamak>_gt.nii.gz adını taşımaktadır; dosyaları nibabel ile oku. Etiket 3 sol ventrikül boşluğu,
-etiket 2 miyokarddır.
-3. Her hasta için, ED anında etiket 3'ü içeren kesitlerin ortasına en yakın üç kesiti seç. Her
-kesitte, ED anındaki etiket 2 ve 3'ün ağırlık merkezi (.T uygulandıktan sonra) çevresinden ED ve ES
-görüntülerinden 128 mm'lik bir kare kes; kareyi header.get_zooms() ile alınan piksel boyutunu
-kullanarak scipy.ndimage.map_coordinates (order 1) ile 64 × 64 piksele yeniden örnekle ve 1. ile 99.
-yüzdelikleri arasında 0 ile 1 aralığına ölçekle. ED ve ES karelerini iki kanal olarak üst üste koy.
-4. split değeri testing olan hastalar test kümesidir. Eğitim hastalarının sıralanmış adları içinden
-her gruptan 5 hastayı np.random.RandomState(2026).choice ile doğrulama için seç; diğerleri eğitim
-içindir. Bütün görüntüleri eğitim görüntülerinin ortalaması ve standart sapmasıyla normalleştir.
-5. torch.manual_seed(2026) satırından sonra ağı kur: 8, 16 ve 32 filtreli, 3 × 3 ve padding 1 olan
-Conv2d katmanlarından oluşan üç blok; her konvolüsyondan sonra BatchNorm2d, ReLU ve MaxPool2d(2);
-ardından Flatten, Dropout(0.3) ve Linear(2048, 3).
-6. Ağı 40 epoch boyunca Adam (öğrenme hızı 0,003), nn.CrossEntropyLoss ve 16 kesitlik
-mini-batch'lerle eğit; kesitlerin sırası, seed değeri 2026 olan bir torch.Generator ile
-karıştırılsın. Her epoch'tan sonra değerlendirme modunda doğrulama kesitlerindeki kaybı hesapla ve
-doğrulama kaybının en düşük olduğu epoch'un ağırlıklarını sakla.
-7. Değerlendirme modunda ve torch.no_grad() içinde test kesitlerinin softmax olasılıklarını hesapla,
-her hastanın üç kesitinin olasılıklarının ortalamasını al ve ortalaması en büyük grubu ağın kararı
-olarak seç. 30 test hastasındaki doğruluğu patient_accuracy adıyla sakla; karışıklık matrisini
-(satırlar: gerçek grup, sütunlar: ağın kararı), her grubun kesinlik, duyarlılık ve F1 değerlerini ve
-makro F1 değerini yazdır.
+Listede her dosyanın ait olduğu hasta (patient), hastanın grubu (group), hastanın eğitim ya da test
+kümesinde olduğu (split: training ya da testing), diyastol sonu ve sistol sonu karelerinin
+numaraları (ed_frame ve es_frame), dosyanın adı (file) ve dosyanın kimliği (item_id) yer almaktadır.
+2. Grubu normal (NOR), dilate kardiyomiyopati (DCM) ya da hipertrofik kardiyomiyopati (HCM) olan 90
+hastanın listedeki bütün dosyalarını indir. Bir dosyanın indirme adresi, listedeki kimliğiyle
+(item_id) oluşturulmaktadır; örneğin kimliği 63721d7473e9f0047faa0533 olan dosyanın adresi şudur:
+https://humanheart-project.creatis.insa-lyon.fr/database/api/v1/item/63721d7473e9f0047faa0533/download
+Her hastanın dosyalarını, acdc klasörünün içinde hastanın adıyla açılan bir klasöre (örneğin
+acdc/patient001) kaydet ve daha önce indirilmiş dosyaları yeniden indirme.
+3. Bilgi dosyasındaki (Info.cfg) her satır "Anahtar: değer" biçimindedir; ED ve ES değerleri
+diyastol sonu ve sistol sonu karelerinin numaralarını, Group hastanın grubunu, Height boyunu (cm),
+Weight ise kilosunu (kg) vermektedir. Dosyalar NIfTI biçimindedir. Bir karenin kısa eksen kesitleri,
+hastanın adını ve iki basamaklı kare numarasını taşıyan dosyada (örneğin patient001_frame01.nii.gz),
+uzmanın konturları ise adı aynı olup sonunda _gt bulunan dosyada (örneğin
+patient001_frame01_gt.nii.gz) yer almaktadır. Konturlarda 2 miyokardı, 3 sol ventrikül boşluğunu
+göstermektedir. Bir vokselin mm cinsinden boyutları, dosyanın başlık bilgisinde yer almaktadır.
+4. Her hasta için diyastol sonunda sol ventrikül boşluğunu içeren kesitlerin ortadakine en yakın üç
+kesiti seç. Her kesitte görüntülerin ve konturların satırlarıyla sütunlarının yerini değiştir
+(transpoz). Diyastol sonu konturlarında miyokardın ve sol ventrikül boşluğunun ağırlık merkezini
+ortalayan 128 mm × 128 mm'lik bir kareyi hem diyastol sonu hem sistol sonu görüntüsünden, doğrusal
+aradeğerlemeyle 64 × 64 piksele yeniden örnekleyerek kes. Her karenin parlaklığını, en düşük ve en
+yüksek yüzde 1'lik değerleri dışarıda bırakarak 0 ile 1 arasına ölçekle. Diyastol sonu ve sistol
+sonu karelerini iki kanal olarak üst üste koy.
+5. Listedeki split değeri testing olan 30 hasta test hastalarıdır. Eğitim hastalarının adları
+sıralandığında her gruptan 5 hastayı doğrulama için rastgele seç; kalan 45 hasta eğitim içindir.
+Bütün görüntüleri, eğitim görüntülerindeki ortalama ve standart sapmayla normalleştir.
+6. Ağı kur: Filtre sayıları 8, 16 ve 32 olan, 3 × 3'lük filtreli ve kenarlara birer piksel sıfır
+eklenen üç konvolüsyon katmanı olsun; her konvolüsyondan sonra batch normalization, ReLU ve
+2 × 2'lik max pooling gelsin. Ardından çıktıyı düzleştir, yüzde 30 oranında dropout uygula ve üç
+çıktılı bir tam bağlı katman ekle.
+7. Ağı 40 epoch boyunca Adam optimizasyonuyla (öğrenme hızı 0,003), çapraz entropi kaybıyla ve 16
+kesitlik mini-batch'lerle eğit; her epoch'ta kesitlerin sırasını karıştır. Her epoch'tan sonra
+değerlendirme modunda doğrulama kesitlerindeki kaybı hesapla ve doğrulama kaybının en düşük olduğu
+epoch'taki ağırlıkları kullan.
+8. Değerlendirme modunda test kesitleri için üç grubun olasılıklarını hesapla, her hastanın üç
+kesitindeki olasılıkların ortalamasını al ve ortalaması en büyük grubu ağın kararı olarak seç. 30
+test hastasındaki doğruluğu patient_accuracy adıyla sakla. Karışıklık matrisini (satırlar gerçek
+grup, sütunlar ağın kararı), her grubun kesinlik, duyarlılık ve F1 değerlerini ve makro F1 değerini
+yazdır.
 ```
 
 **Beklenen sonuç.** 30 test hastasındaki doğruluk olan patient_accuracy en az 0,8'dir.
@@ -191,25 +234,30 @@ Bu durak isteğe bağlıdır, çünkü durak için kişisel kayıtla indirilmiş
 #### Prompt 3.1: İki kareden normal ya da anormal EF
 
 ```text
-Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
-1. EchoNet-Dynamic.zip dosyasını zipfile ile, içindekileri çıkarmadan aç. Adı FileList.csv ile biten
-dosyayı bul; adın FileList.csv'den önceki bölümü veri setinin klasörüdür. FileList.csv (FileName,
-EF, Split) ve VolumeTracings.csv (FileName, Frame) dosyalarını pandas ile oku. Videolar Videos
-klasöründedir; FileName değerinde yoksa sonuna .avi ekle.
-2. Uzman çizimi bulunan videoları tut. random_state 2026 ile TRAIN kümesinden 1000, TEST kümesinden
-400 video seç.
-3. Her videonun karelerini geçici bir dosyadan cv2.VideoCapture ile oku, cv2.cvtColor ile gri tona
-çevir ve uzman çizimleri bulunan iki kareyi al: Bir videonun VolumeTracings.csv dosyasındaki ilk
-karesi sistol sonu, son karesi diyastol sonu karesidir. İki kareyi cv2.INTER_AREA ile 64 × 64
-boyutuna getir, 255'e böl ve önce ED olmak üzere iki kanal olarak üst üste koy.
-4. EF 50'nin altındaysa etiket 1, değilse 0 olsun. Görüntüleri eğitim görüntülerinin ortalaması ve
-standart sapmasıyla normalleştir.
-5. torch.manual_seed(2026) satırından sonra 8, 16 ve 32 filtreli, 3 × 3 ve padding 1 olan Conv2d
-katmanlarından oluşan üç blok kur; her konvolüsyondan sonra BatchNorm2d, ReLU ve MaxPool2d(2)
-gelsin, ardından Flatten, Dropout(0.3) ve Linear(2048, 2). Ağı 15 epoch boyunca Adam (öğrenme hızı
-0,003), nn.CrossEntropyLoss ve 32'lik mini-batch'lerle eğit.
-6. Değerlendirme modunda test videoları için anormal EF'nin softmax olasılığını hesapla; AUC
-değerini (sklearn roc_auc_score) yazdır ve echo_auc adıyla sakla.
+Python ile tek bir kod hücresinde çalışan bir uygulama yaz. Derin öğrenme için PyTorch kullan.
+Rastgelelik gereken her yerde 2026 sayısını kullan.
+1. Kişisel kayıtla indirilen EchoNet-Dynamic.zip dosyası, kodun çalıştığı klasörde bulunmaktadır.
+Dosyayı içindekileri diske çıkarmadan aç ve adı FileList.csv ile biten dosyayı bul; adın
+FileList.csv'den önceki bölümü, arşivde veri setinin bulunduğu klasördür. Bu klasördeki FileList.csv
+(FileName, EF ve Split sütunları) ve VolumeTracings.csv (FileName ve Frame sütunları) dosyalarını
+oku. Videolar bu klasörün içindeki Videos klasöründedir; FileName değeri .avi ile bitmiyorsa sonuna
+.avi ekle.
+2. Uzman çizimi bulunan videoları, yani VolumeTracings.csv dosyasında yer alan videoları tut. Split
+değeri TRAIN olan videolardan 1000, TEST olan videolardan 400 videoyu rastgele seç.
+3. Her videoyu arşivden geçici bir dosyaya yazarak oku ve karelerini gri tona çevir. Uzman çizimi
+bulunan iki kareyi al: Bir videonun VolumeTracings.csv dosyasındaki ilk karesi sistol sonu, son
+karesi diyastol sonu karesidir. İki kareyi alan ortalamasıyla 64 × 64 piksele küçült, 255'e böl ve
+önce diyastol sonu karesi olmak üzere iki kanal olarak üst üste koy.
+4. EF 50'nin altındaysa etiket 1, değilse 0 olsun. Görüntüleri, eğitim görüntülerindeki ortalama ve
+standart sapmayla normalleştir.
+5. Ağı kur: Filtre sayıları 8, 16 ve 32 olan, 3 × 3'lük filtreli ve kenarlara birer piksel sıfır
+eklenen üç konvolüsyon katmanı olsun; her konvolüsyondan sonra batch normalization, ReLU ve
+2 × 2'lik max pooling gelsin. Ardından çıktıyı düzleştir, yüzde 30 oranında dropout uygula ve iki
+çıktılı bir tam bağlı katman ekle. Ağı 15 epoch boyunca Adam optimizasyonuyla (öğrenme hızı 0,003),
+çapraz entropi kaybıyla ve 32 videoluk mini-batch'lerle eğit; her epoch'ta videoların sırasını
+karıştır.
+6. Değerlendirme modunda test videoları için anormal EF olasılığını hesapla. AUC değerini yazdır ve
+echo_auc adıyla sakla.
 ```
 
 **Beklenen sonuç.** Yüzde 50'nin altındaki EF'yi ayırt etmedeki başarıyı gösteren echo_auc değeri en az 0,75'tir.
@@ -219,45 +267,69 @@ değerini (sklearn roc_auc_score) yazdır ve echo_auc adıyla sakla.
 [Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-03/NB03_derin_ogrenme_ve_evrisimli_aglar.ipynb#scrollTo=project)
 
 ```text
-Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
-1. ACDC veri setinin dosya listesini
+Python ile tek bir kod hücresinde çalışan bir uygulama yaz. Derin öğrenme için PyTorch kullan.
+Rastgelelik gereken her yerde 2026 sayısını kullan.
+1. ACDC kalp MR veri setindeki dosyaların listesini acdc_files.csv adıyla indir; dosya varsa yeniden
+indirme. Dosya şu adrestedir:
 https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/acdc/acdc_files.csv
-adresinden acdc_files.csv adıyla indir; dosya zaten varsa yeniden indirme (sütunlar: patient, group,
-split, ed_frame, es_frame, file, item_id). group değeri NOR, DCM ya da HCM olan 90 hastanın bütün
-dosyalarını https://humanheart-project.creatis.insa-lyon.fr/database/api/v1/item/<item_id>/download
-adresinden acdc/<patient>/<file> yoluna indir; var olan dosyaları atla. Info.cfg dosyasında ED, ES,
-Group, Height ve Weight değerlerini taşıyan "Anahtar: değer" satırları bulunmaktadır; görüntüler
-<patient>_frame<iki basamak>.nii.gz, konturlar <patient>_frame<iki basamak>_gt.nii.gz adını
-taşımaktadır (etiket 3: sol ventrikül boşluğu, etiket 2: miyokard). Dosyaları nibabel ile oku.
-2. Her hastanın ölçümlerini hesapla: mL cinsinden EDV ve ESV, yüzde olarak EF, vücut yüzey alanı VYA
-= sqrt(boy × kilo / 3600), LVEDVI = EDV / VYA ve ED anındaki en kalın duvar (mm). Duvar için, en az
-20 piksel miyokard içeren her kesitte (boşluk veya miyokard) maskesine sampling değeri piksel boyutu
-olacak biçimde scipy.ndimage.distance_transform_edt uygula; boşluğun kenarı cavity &
-~binary_erosion(cavity) & binary_dilation(myocardium) ifadesidir; kesitin duvarı, bu kenardaki en
-büyük uzaklıktan bir piksel boyutu çıkarılarak bulunur; kesitlerdeki en büyük değeri al.
-3. ACDC kurallarını uygula: LVEDVI > 100 ve EF < 40 ise DCM; değilse en kalın duvar > 15 ve EF >= 50
-ise HCM; bunların dışında NOR.
-4. Evrişimli ağı şu adımlarla eğit: Her hasta için, ED anında etiket 3'ü içeren kesitlerin ortasına
-en yakın üç kesiti seç. Her kesitte, ED anındaki etiket 2 ve 3'ün ağırlık merkezi (.T uygulandıktan
-sonra) çevresinden ED ve ES görüntülerinden 128 mm'lik bir kare kes; kareyi header.get_zooms() ile
-alınan piksel boyutunu kullanarak scipy.ndimage.map_coordinates (order 1) ile 64 × 64 piksele
-yeniden örnekle ve 1. ile 99. yüzdelikleri arasında 0 ile 1 aralığına ölçekle; ED ve ES karelerini
-iki kanal olarak üst üste koy. split değeri testing olan hastalar test kümesidir; eğitim
-hastalarının sıralanmış adları içinden her gruptan 5 hastayı np.random.RandomState(2026).choice ile
-doğrulama için seç. Bütün görüntüleri eğitim görüntülerinin ortalaması ve standart sapmasıyla
-normalleştir. torch.manual_seed(2026) satırından sonra 8, 16 ve 32 filtreli, 3 × 3 ve padding 1 olan
-Conv2d katmanlarından oluşan üç blok kur; her konvolüsyondan sonra BatchNorm2d, ReLU ve MaxPool2d(2)
-gelsin; ardından Flatten, Dropout(0.3) ve Linear(2048, 3) ekle. Ağı 40 epoch boyunca Adam (öğrenme
-hızı 0,003), nn.CrossEntropyLoss ve sırası seed değeri 2026 olan bir torch.Generator ile
-karıştırılan 16 kesitlik mini-batch'lerle eğit ve doğrulama kaybının en düşük olduğu epoch'un
-ağırlıklarını sakla. Değerlendirme modunda ve torch.no_grad() içinde her test hastasının üç
-kesitinin softmax olasılıklarının ortalamasını al.
-5. Her satırı bir test hastası olan report adlı bir tablo hazırla: group, edv, esv, ef, lvedvi,
-wall, kuralların kararı, ağın üç olasılığı, ağın kararı ve iki kararın aynı olup olmadığını belirten
-bir not. Kuralların ve ağın kaç hastayı doğru gruba ayırdığını yazdır.
-6. ipywidgets ile küçük bir arayüz hazırla: Test hastalarını içeren ve patient134 ile başlayan bir
-Dropdown ve seçilen hastanın orta kesitinin ED ve ES karelerini, ağın üç olasılığını gösteren bir
-çubuk grafiği ve ön raporunu metin olarak gösteren bir Output alanı.
+Listede her dosyanın ait olduğu hasta (patient), hastanın grubu (group), hastanın eğitim ya da test
+kümesinde olduğu (split: training ya da testing), diyastol sonu ve sistol sonu karelerinin
+numaraları (ed_frame ve es_frame), dosyanın adı (file) ve dosyanın kimliği (item_id) yer almaktadır.
+2. Grubu normal (NOR), dilate kardiyomiyopati (DCM) ya da hipertrofik kardiyomiyopati (HCM) olan 90
+hastanın listedeki bütün dosyalarını indir. Bir dosyanın indirme adresi, listedeki kimliğiyle
+(item_id) oluşturulmaktadır; örneğin kimliği 63721d7473e9f0047faa0533 olan dosyanın adresi şudur:
+https://humanheart-project.creatis.insa-lyon.fr/database/api/v1/item/63721d7473e9f0047faa0533/download
+Her hastanın dosyalarını, acdc klasörünün içinde hastanın adıyla açılan bir klasöre (örneğin
+acdc/patient001) kaydet ve daha önce indirilmiş dosyaları yeniden indirme.
+3. Bilgi dosyasındaki (Info.cfg) her satır "Anahtar: değer" biçimindedir; ED ve ES değerleri
+diyastol sonu ve sistol sonu karelerinin numaralarını, Group hastanın grubunu, Height boyunu (cm),
+Weight ise kilosunu (kg) vermektedir.
+4. Dosyalar NIfTI biçimindedir. Bir karenin kısa eksen kesitleri, hastanın adını ve iki basamaklı
+kare numarasını taşıyan dosyada (örneğin patient001_frame01.nii.gz), uzmanın konturları ise adı aynı
+olup sonunda _gt bulunan dosyada (örneğin patient001_frame01_gt.nii.gz) yer almaktadır. Konturlarda
+1 sağ ventrikülü, 2 miyokardı, 3 sol ventrikül boşluğunu göstermektedir. Bir vokselin mm cinsinden
+boyutları, dosyanın başlık bilgisinde yer almaktadır.
+5. Her hasta için EDV ve ESV değerlerini diyastol sonu ve sistol sonu konturlarından mL cinsinden
+(sol ventrikül boşluğundaki voksel sayısı × bir vokselin hacmi / 1000), EF'yi yüzde olarak, vücut
+yüzey alanını (VYA) Mosteller formülüyle (boy × kilo / 3600 değerinin karekökü) ve
+LVEDVI = EDV / VYA değerini hesapla.
+6. Diyastol sonundaki en kalın duvarı mm cinsinden hesapla: En az 20 piksel miyokard içeren her
+kesitte, sol ventrikül boşluğunun miyokarda komşu kenar piksellerinin her birinden, boşluk ve
+miyokarddan oluşan bölgenin dışındaki en yakın piksele olan uzaklığı, iki eksendeki piksel
+boyutlarını kullanarak mm cinsinden bul. Kesitin duvarı, bu uzaklıkların en büyüğünden bir piksel
+boyutu çıkarılarak bulunsun; en kalın duvar, kesitlerdeki en büyük değerdir.
+7. ACDC kurallarıyla bir karar ver: LVEDVI 100 mL/m²'den büyük ve EF yüzde 40'ın altındaysa karar
+DCM olsun; değilse en kalın duvar 15 mm'den kalın ve EF en az yüzde 50 ise HCM olsun; bunların
+dışında karar NOR olsun.
+8. Bir evrişimli sinir ağı için görüntüleri hazırla. Her hasta için diyastol sonunda sol ventrikül
+boşluğunu içeren kesitlerin ortadakine en yakın üç kesiti seç. Her kesitte görüntülerin ve
+konturların satırlarıyla sütunlarının yerini değiştir (transpoz). Diyastol sonu konturlarında
+miyokardın ve sol ventrikül boşluğunun ağırlık merkezini ortalayan 128 mm × 128 mm'lik bir kareyi
+hem diyastol sonu hem sistol sonu görüntüsünden, doğrusal aradeğerlemeyle 64 × 64 piksele yeniden
+örnekleyerek kes. Her karenin parlaklığını, en düşük ve en yüksek yüzde 1'lik değerleri dışarıda
+bırakarak 0 ile 1 arasına ölçekle. Diyastol sonu ve sistol sonu karelerini iki kanal olarak üst üste
+koy.
+9. Listedeki split değeri testing olan 30 hasta test hastalarıdır. Eğitim hastalarının adları
+sıralandığında her gruptan 5 hastayı doğrulama için rastgele seç; kalan 45 hasta eğitim içindir.
+Bütün görüntüleri, eğitim görüntülerindeki ortalama ve standart sapmayla normalleştir.
+10. Ağı kur: Filtre sayıları 8, 16 ve 32 olan, 3 × 3'lük filtreli ve kenarlara birer piksel sıfır
+eklenen üç konvolüsyon katmanı olsun; her konvolüsyondan sonra batch normalization, ReLU ve
+2 × 2'lik max pooling gelsin. Ardından çıktıyı düzleştir, yüzde 30 oranında dropout uygula ve üç
+çıktılı bir tam bağlı katman ekle.
+11. Ağı 40 epoch boyunca Adam optimizasyonuyla (öğrenme hızı 0,003), çapraz entropi kaybıyla ve 16
+kesitlik mini-batch'lerle eğit; her epoch'ta kesitlerin sırasını karıştır. Her epoch'tan sonra
+değerlendirme modunda doğrulama kesitlerindeki kaybı hesapla ve doğrulama kaybının en düşük olduğu
+epoch'taki ağırlıkları kullan. Değerlendirme modunda test kesitleri için üç grubun olasılıklarını
+hesapla, her hastanın üç kesitindeki olasılıkların ortalamasını al ve ortalaması en büyük grubu ağın
+kararı olarak seç.
+12. Her satırı bir test hastası olan ve satırları hastanın adıyla (örneğin patient134) adlandırılan
+report adlı bir tablo hazırla. Tabloda gerçek grup (group), edv, esv, ef, lvedvi, en kalın duvar
+(wall), kuralların kararı, ağın üç olasılığı, ağın kararı ve iki kararın aynı olup olmadığını
+belirten bir not yer alsın. Kuralların ve ağın kaç hastayı doğru gruba ayırdığını yazdır.
+13. Küçük bir etkileşimli arayüz hazırla: Bir seçim listesi test hastalarını içersin ve patient134
+ile başlasın. Listenin altında seçilen hastanın orta kesitindeki diyastol sonu ve sistol sonu
+kareleri, ağın üç olasılığını gösteren bir çubuk grafik ve hastanın ön raporu metin olarak
+gösterilsin.
 ```
 
 **Beklenen sonuç.** report tablosunda, aralarında patient134'ün de bulunduğu 30 test hastasının her biri için bir satır bulunmaktadır ve laboratuvarın ekranı hücrenin altında görüntülenmektedir.
