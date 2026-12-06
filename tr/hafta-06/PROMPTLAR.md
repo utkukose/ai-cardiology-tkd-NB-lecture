@@ -135,8 +135,8 @@ yükle.
 3. İki model için katman sayısını, vektör boyunu, dikkat başı sayısını, ileri beslemeli katmanın
 genişliğini, sözlüğün büyüklüğünü ve parametre sayısını bir tablo olarak yazdır. Parametre
 sayılarını n_params_bio (BioBERT) ve n_params_tr (Türkçe model) adlarıyla sakla.
-4. split değeri test olan ilk 200 epikrizde kelime başına düşen token sayısını hesapla: Her epikriz
-için token sayısını ([CLS] ve [SEP] gibi özel token'lar olmadan) kelime sayısına böl ve 200
+4. Kümesi (split) test olan ilk 200 epikrizde kelime başına düşen token sayısını hesapla: Her
+epikriz için token sayısını ([CLS] ve [SEP] gibi özel token'lar olmadan) kelime sayısına böl ve 200
 epikrizin ortalamasını al. Kelimeleri, Türkçe küçük harfe çevrilmiş metindeki (önce büyük I harfini
 ı, büyük İ harfini i harfine çevir, ardından bütün harfleri küçült) harf ve rakam dizileri olarak
 say. BioBERT için İngilizce ve Türkçe metinleri yazıldıkları gibi, Türkçe model için Türkçe
@@ -164,7 +164,7 @@ Türkçe epikrizler text_tr, kümeler split sütunundadır; training ve test kü
 hastanesinden, external kümesindekiler B hastanesinden gelmektedir.
 2. Hugging Face Hub'dan şu modelin tokenizer'ını yükle:
 ytu-ce-cosmos/turkish-tiny-bert-uncased
-3. training ve external kümelerindeki epikrizleri üç biçimde token'lara böl: Yazıldığı gibi,
+3. Kümesi training ya da external olan epikrizleri üç biçimde token'lara böl: Yazıldığı gibi,
 Python'daki standart küçük harf dönüşümüyle (Türkçe kurallar olmadan) ve Türkçe küçük harfle (önce
 büyük I harfini ı, büyük İ harfini i harfine çevir, ardından bütün harfleri küçült). Her biçim ve
 küme için epikriz başına ortalama token sayısını ve bilinmeyen token'ların ([UNK]) yüzdesini, [CLS]
@@ -210,7 +210,7 @@ ile başlasın (örneğin B-DIAG ya da I-DIAG); varlıkların dışında kalan t
 batch'ler hâlinde, AdamW yöntemi ve 0,0003 öğrenme hızıyla ince ayar yap. Kısa epikrizleri
 batch'teki en uzun epikrizin uzunluğuna tamamla; tamamlamak için eklenen token'lar kayıp hesabına
 katılmasın. Rastgelelik gereken her yerde 2026 sayısını kullan.
-5. test ve external kümelerindeki epikrizleri modelle etiketle ve ardışık token'ları varlıklara
+5. Test ve external kümelerindeki epikrizleri modelle etiketle ve ardışık token'ları varlıklara
 birleştir: B- ile başlayan bir etiket ya da önceki varlıktan farklı türde bir I- etiketi yeni bir
 varlık başlatsın, aynı türdeki I- etiketi varlığı uzatsın, O etiketi varlığı bitirsin. Her varlığı
 başlangıç, bitiş ve tür olarak sakla. Tahmin edilen bir varlık, türü, başlangıcı ve bitişi
@@ -257,7 +257,7 @@ ile başlasın (örneğin B-DIAG ya da I-DIAG); varlıkların dışında kalan t
 batch'ler hâlinde, AdamW yöntemi ve 0,0003 öğrenme hızıyla ince ayar yap. Kısa epikrizleri
 batch'teki en uzun epikrizin uzunluğuna tamamla; tamamlamak için eklenen token'lar kayıp hesabına
 katılmasın. Rastgelelik gereken her yerde 2026 sayısını kullan.
-5. test ve external kümelerindeki epikrizleri modelle etiketle ve ardışık token'ları varlıklara
+5. Test ve external kümelerindeki epikrizleri modelle etiketle ve ardışık token'ları varlıklara
 birleştir: B- ile başlayan bir etiket ya da önceki varlıktan farklı türde bir I- etiketi yeni bir
 varlık başlatsın, aynı türdeki I- etiketi varlığı uzatsın, O etiketi varlığı bitirsin. Her varlığı
 başlangıç, bitiş ve tür olarak sakla.
@@ -385,7 +385,7 @@ olabilir) 30'un altındaysa ölçüt karşılanmaktadır.
 3. Üç dahil etme ölçütünü karşılayan ve iki dışlama ölçütünden hiçbirini karşılamayan hasta
 çalışmaya uygundur. Kayıt sistemine göre uygunluğu aynı ölçütlerle hesapla: HF 1, lvef en fazla 40,
 age 18-85, egfr 30 ya da üstü ve main_diagnosis ACS değil.
-4. test ve external kümeleri için her ölçütün kayıt sistemiyle uyum oranını ve uygunluk kararının
+4. Test ve external kümeleri için her ölçütün kayıt sistemiyle uyum oranını ve uygunluk kararının
 duyarlılığını ve pozitif öngörü değerini yazdır. Duyarlılıkları se_a (test) ve se_b (external),
 pozitif öngörü değerlerini ppv_a ve ppv_b adlarıyla sakla.
 ```

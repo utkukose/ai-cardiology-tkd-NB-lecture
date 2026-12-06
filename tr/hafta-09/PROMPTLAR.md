@@ -391,13 +391,13 @@ korelasyonunun ortalamasını rho, haritalarda ağırlığın sınırın içine 
 inside olarak bul. Sonuçları part, seed, rho ve inside sütunlarından oluşan 40 satırlık bir tabloda
 draws adıyla sakla ve her part için rho ile inside değerlerinin medyanını, en küçüğünü ve en
 büyüğünü yazdır.
-7. patient0051 numaralı hastanın iki test görüntüsü (2CH ve 4CH) için ağın olasılığını, ağırlığın
+7. Adı patient0051 olan hastanın iki test görüntüsü (2CH ve 4CH) için ağın olasılığını, ağırlığın
 sınırın içine düşen payını ve en güçlü pikselin yerini yazdır. Payları, görüntü adları (2CH ve 4CH)
 anahtar olacak biçimde case_inside adlı bir sözlükte sakla. İki görüntünün sistol sonu karesini,
 haritası ve uzman sınırıyla birlikte çiz.
 ```
 
-**Beklenen sonuç.** patient0051 numaralı hastanın iki görüntüsündeki haritalarda sınırın içine düşen paylar case_inside adlı sözlükte, sağlamlık testindeki 40 satır da draws adlı tabloda yer almaktadır (eğitimin kodunda 2CH için 0,426, 4CH için 0,150).
+**Beklenen sonuç.** Adı patient0051 olan hastanın iki görüntüsündeki haritalarda sınırın içine düşen paylar case_inside adlı sözlükte, sağlamlık testindeki 40 satır da draws adlı tabloda yer almaktadır (eğitimin kodunda 2CH için 0,426, 4CH için 0,150).
 
 ## Düzeltme promptu
 

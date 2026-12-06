@@ -52,16 +52,16 @@ değerleriyle birlikte densenet_params adıyla sakla.
 3. ACDC kalp MR veri setindeki dosyaların listesini şu adresten indir:
 https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/acdc/acdc_files.csv
 Listede her dosyanın ait olduğu hasta (patient), dosyanın adı (file) ve dosyanın kimliği (item_id)
-yer almaktadır. patient134 hastasının dosyalarını indir. Bir dosyanın indirme adresi, listedeki
-kimliğiyle (item_id) oluşturulmaktadır; örneğin kimliği 63721d7473e9f0047faa0533 olan dosyanın
-adresi şudur:
+yer almaktadır. Adı patient134 olan hastanın dosyalarını indir. Bir dosyanın indirme adresi,
+listedeki kimliğiyle (item_id) oluşturulmaktadır; örneğin kimliği 63721d7473e9f0047faa0533 olan
+dosyanın adresi şudur:
 https://humanheart-project.creatis.insa-lyon.fr/database/api/v1/item/63721d7473e9f0047faa0533/download
 Dosyaları acdc/patient134 klasörüne kaydet ve daha önce indirilmiş dosyaları yeniden indirme.
-4. patient134_frame01.nii.gz dosyası, hastanın diyastol sonundaki kısa eksen kesitlerini
-içermektedir. Bu dosyanın 0'dan sayıldığında 6 numaralı kesitini EfficientNet-B0'a uygun biçime
-getir. Ağın bu kesit için tahmin ettiği en olası beş ImageNet sınıfını adları ve olasılıklarıyla
-birlikte yazdır.
-5. effnet_params, classifier_params ve densenet_params değerlerini yazdır.
+4. Hastanın diyastol sonundaki kısa eksen kesitleri patient134_frame01.nii.gz dosyasındadır. Bu
+dosyada, kesitler 0'dan sayıldığında 6 numaralı olan kesiti EfficientNet-B0'a uygun biçime getir.
+Ağın bu kesit için tahmin ettiği en olası beş ImageNet sınıfını adları ve olasılıklarıyla birlikte
+yazdır.
+5. Üç değeri, yani effnet_params, classifier_params ve densenet_params değerlerini yazdır.
 ```
 
 **Beklenen sonuç.** effnet_params 5.288.548, classifier_params 1.281.000 ve densenet_params 7.978.856'dır.
@@ -104,7 +104,7 @@ regresyon eğit. Test kümesindeki 30 hastanın her biri için üç kesitin olas
 al ve olasılığı en yüksek grubu hastanın tahmini olarak seç. Test hastalarındaki doğruluğu
 frozen_accuracy adıyla sakla.
 7. 1280 özniteliği üç gruba dönüştüren yeni bir son katmanın ağırlık sayısını bias değerleriyle
-birlikte head_weights adıyla sakla. frozen_accuracy ve head_weights değerlerini yazdır.
+birlikte head_weights adıyla sakla. Bu iki değeri (frozen_accuracy ve head_weights) yazdır.
 ```
 
 **Beklenen sonuç.** Dondurulmuş özniteliklerle 30 test hastasında elde edilen doğruluk olan frozen_accuracy en az 0,7, head_weights ise 3.843'tür.
@@ -399,11 +399,11 @@ veren range_expert ve range_network sütunları bulunsun.
 ortalama farkı ve uyum sınırlarını ve iki EF aralığının çapraz tablosunu yazdır.
 9. EF'deki mutlak farkı en büyük üç hastanın dört karesini, uzmanın SV boşluğu sınırı yeşil, ağınki
 turuncu olacak biçimde ve "CAMUS, CC BY-NC-SA 4.0" notuyla göster.
-10. Hücrenin altında etkileşimli bir ekran kur. Ekranda 50 test hastasından birinin seçildiği ve ilk
-seçili hastası patient0201 olan bir açılır liste, seçilen hastanın report tablosundaki değerlerini
-gösteren bir metin alanı ve hastanın dört karesini iki sınırla gösteren bir resim alanı bulunsun.
-Başka bir hasta seçildiğinde metin ve resim güncellensin.
-11. patient0201 hastası için ağın EF aralığını case_range adıyla metin olarak sakla.
+10. Hücrenin altında etkileşimli bir ekran kur. Ekranda 50 test hastasını içeren ve patient0201 ile
+başlayan bir açılır liste, seçilen hastanın report tablosundaki değerlerini gösteren bir metin alanı
+ve hastanın dört karesini iki sınırla gösteren bir resim alanı bulunsun. Başka bir hasta
+seçildiğinde metin ve resim güncellensin.
+11. Adı patient0201 olan hasta için ağın EF aralığını case_range adıyla metin olarak sakla.
 ```
 
 **Beklenen sonuç.** report tablosunda 50 test hastasının her biri için bir satır bulunmaktadır; uzmana göre patient0201'in EF'si yaklaşık yüzde 42'dir, case_range EF için tanımlanan üç aralıktan biridir ve etkileşimli ekran hücrenin altında görüntülenmektedir.

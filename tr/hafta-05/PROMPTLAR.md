@@ -65,8 +65,8 @@ zaman noktasının her biri için 12 derivasyonun (I, II, III, aVR, aVL, aVF, V1
 sırayla ve art arda, 16 bitlik işaretli tamsayılar olarak yer almaktadır; baytların sırası küçük
 sonludur (little-endian). Değerler 1000'e bölündüğünde mV'a dönüşmektedir. Kaydı 12 satırlı ve 1000
 sütunlu bir sayı dizisi olarak case_ecg adıyla sakla.
-5. case_ecg'deki 12 derivasyonu, yatay ekseni saniye cinsinden zaman olan 6 × 2'lik bir grafik
-düzeninde çiz ve hastanın yaşını, cinsiyetini ve kaydın raporunu (report sütunu) yazdır.
+5. Bu EKG'deki (case_ecg) 12 derivasyonu, yatay ekseni saniye cinsinden zaman olan 6 × 2'lik bir
+grafik düzeninde çiz ve hastanın yaşını, cinsiyetini ve kaydın raporunu (report sütunu) yazdır.
 ```
 
 **Beklenen sonuç.** n_records sözlüğünde eğitim kümesi için 4.356, doğrulama kümesi için 2.183, test kümesi için 2.198 kayıt bulunmaktadır ve case_ecg 12 × 1000 boyutundadır.
@@ -83,9 +83,9 @@ Python ile tek bir kod hücresinde çalışan bir uygulama yaz. Derin öğrenme 
 indirme:
 https://physionet.org/files/ptb-xl/1.0.3/ptbxl_database.csv
 Tabloyu, kayıt numaralarını içeren ecg_id sütunu satır adı olacak biçimde oku ve yalnızca strat_fold
-değeri 1, 2 ya da 9 olan kayıtları tut: 1 ve 2 eğitim, 9 doğrulama kümesidir. scp_codes sütunundaki
-metin, kayıttaki ifadeleri ve olasılıklarını içeren bir sözlük biçiminde yazılmıştır (örneğin
-{'NORM': 100.0, 'SR': 0.0}); bu metinleri sözlüğe çevir.
+değeri 1, 2 ya da 9 olan kayıtları tut: 1 ve 2 eğitim, 9 doğrulama kümesidir. Tablodaki scp_codes
+sütununda yer alan metin, kayıttaki ifadeleri ve olasılıklarını içeren bir sözlük biçiminde
+yazılmıştır (örneğin {'NORM': 100.0, 'SR': 0.0}); bu metinleri sözlüğe çevir.
 2. Bu kayıtların 100 Hz'deki dosyalarını indir. Kayıt dosyalarının adresleri, tablonun bulunduğu
 klasörün adresine filename_lr sütunundaki yol ve .dat uzantısı eklenerek oluşturulmaktadır; örneğin
 13913 numaralı kaydın dosyası şu adrestedir:
@@ -127,11 +127,11 @@ Python ile tek bir kod hücresinde çalışan bir uygulama yaz. Derin öğrenme 
 indirme:
 https://physionet.org/files/ptb-xl/1.0.3/ptbxl_database.csv
 Tabloyu, kayıt numaralarını içeren ecg_id sütunu satır adı olacak biçimde oku ve yalnızca strat_fold
-değeri 1, 2, 9 ya da 10 olan kayıtları tut: 1 ve 2 eğitim, 9 doğrulama, 10 test kümesidir. scp_codes
-sütunundaki metin, kayıttaki ifadeleri ve olasılıklarını içeren bir sözlük biçiminde yazılmıştır
-(örneğin {'NORM': 100.0, 'SR': 0.0}); bu metinleri sözlüğe çevir. Her kayıt için SR, AFIB, STACH,
-SBRAD, SARRH ve PVC ifadelerinin kaydın sözlüğünde bulunup bulunmadığını gösteren altı etiket
-hazırla: İfade bulunuyorsa etiket 1, bulunmuyorsa 0 olsun.
+değeri 1, 2, 9 ya da 10 olan kayıtları tut: 1 ve 2 eğitim, 9 doğrulama, 10 test kümesidir. Tablodaki
+scp_codes sütununda yer alan metin, kayıttaki ifadeleri ve olasılıklarını içeren bir sözlük
+biçiminde yazılmıştır (örneğin {'NORM': 100.0, 'SR': 0.0}); bu metinleri sözlüğe çevir. Her kayıt
+için SR, AFIB, STACH, SBRAD, SARRH ve PVC ifadelerinin kaydın sözlüğünde bulunup bulunmadığını
+gösteren altı etiket hazırla: İfade bulunuyorsa etiket 1, bulunmuyorsa 0 olsun.
 2. Bu kayıtların 100 Hz'deki dosyalarını indir. Kayıt dosyalarının adresleri, tablonun bulunduğu
 klasörün adresine filename_lr sütunundaki yol ve .dat uzantısı eklenerek oluşturulmaktadır; örneğin
 13913 numaralı kaydın dosyası şu adrestedir:
@@ -177,9 +177,9 @@ Python ile tek bir kod hücresinde çalışan bir uygulama yaz. Derin öğrenme 
 indirme:
 https://physionet.org/files/ptb-xl/1.0.3/ptbxl_database.csv
 Tabloyu, kayıt numaralarını içeren ecg_id sütunu satır adı olacak biçimde oku ve yalnızca strat_fold
-değeri 1, 2, 9 ya da 10 olan kayıtları tut: 1 ve 2 eğitim, 9 doğrulama, 10 test kümesidir. scp_codes
-sütunundaki metin, kayıttaki ifadeleri ve olasılıklarını içeren bir sözlük biçiminde yazılmıştır
-(örneğin {'NORM': 100.0, 'SR': 0.0}); bu metinleri sözlüğe çevir.
+değeri 1, 2, 9 ya da 10 olan kayıtları tut: 1 ve 2 eğitim, 9 doğrulama, 10 test kümesidir. Tablodaki
+scp_codes sütununda yer alan metin, kayıttaki ifadeleri ve olasılıklarını içeren bir sözlük
+biçiminde yazılmıştır (örneğin {'NORM': 100.0, 'SR': 0.0}); bu metinleri sözlüğe çevir.
 2. Bu kayıtların 100 Hz'deki dosyalarını indir. Kayıt dosyalarının adresleri, tablonun bulunduğu
 klasörün adresine filename_lr sütunundaki yol ve .dat uzantısı eklenerek oluşturulmaktadır; örneğin
 13913 numaralı kaydın dosyası şu adrestedir:
@@ -229,9 +229,9 @@ Python ile tek bir kod hücresinde çalışan bir uygulama yaz. Derin öğrenme 
 indirme:
 https://physionet.org/files/ptb-xl/1.0.3/ptbxl_database.csv
 Tabloyu, kayıt numaralarını içeren ecg_id sütunu satır adı olacak biçimde oku ve yalnızca strat_fold
-değeri 1, 2, 9 ya da 10 olan kayıtları tut: 1 ve 2 eğitim, 9 doğrulama, 10 test kümesidir. scp_codes
-sütunundaki metin, kayıttaki ifadeleri ve olasılıklarını içeren bir sözlük biçiminde yazılmıştır
-(örneğin {'NORM': 100.0, 'SR': 0.0}); bu metinleri sözlüğe çevir.
+değeri 1, 2, 9 ya da 10 olan kayıtları tut: 1 ve 2 eğitim, 9 doğrulama, 10 test kümesidir. Tablodaki
+scp_codes sütununda yer alan metin, kayıttaki ifadeleri ve olasılıklarını içeren bir sözlük
+biçiminde yazılmıştır (örneğin {'NORM': 100.0, 'SR': 0.0}); bu metinleri sözlüğe çevir.
 2. Bu kayıtların 100 Hz'deki dosyalarını indir. Kayıt dosyalarının adresleri, tablonun bulunduğu
 klasörün adresine filename_lr sütunundaki yol ve .dat uzantısı eklenerek oluşturulmaktadır; örneğin
 13913 numaralı kaydın dosyası şu adrestedir:
@@ -315,9 +315,9 @@ ve düzeyin altına inilen ilk örnekte dur (en geç 44. örnekte).
 ve üstündeki erkekler için 0,2 mV, 40 yaşın altındaki erkekler için 0,25 mV, kadınlar için 0,15 mV,
 diğer derivasyonlarda 0,1 mV'tur. Anterior (V1-V6), inferior (II, III, aVF) ya da lateral (I, aVL)
 gruptan en az iki derivasyon eşiğine ulaştığında alarm ver.
-6. st_table adlı bir tablo oluştur: Tabloda her kayıt için bir satır ile acute (akut enfarktüs) ve
-alarm sütunları bulunsun, satır adları ise kayıt numaraları (ecg_id) olsun. Alarmın akut
-enfarktüslere göre duyarlılığını, özgüllüğünü ve pozitif öngörü değerini yazdır. 13913 numaralı
+6. Bir tablo oluştur ve st_table adıyla sakla: Tabloda her kayıt için bir satır ile acute (akut
+enfarktüs) ve alarm sütunları bulunsun, satır adları ise kayıt numaraları (ecg_id) olsun. Alarmın
+akut enfarktüslere göre duyarlılığını, özgüllüğünü ve pozitif öngörü değerini yazdır. 13913 numaralı
 kayıtta alarm verilip verilmediğini case_alarm adıyla sakla.
 ```
 
@@ -416,12 +416,12 @@ Python ile tek bir kod hücresinde çalışan bir uygulama yaz. Derin öğrenme 
 indirme:
 https://physionet.org/files/ptb-xl/1.0.3/ptbxl_database.csv
 Tabloyu, kayıt numaralarını içeren ecg_id sütunu satır adı olacak biçimde oku ve yalnızca strat_fold
-değeri 1, 2, 9 ya da 10 olan kayıtları tut: 1 ve 2 eğitim, 9 doğrulama, 10 test kümesidir. scp_codes
-sütunundaki metin, kayıttaki ifadeleri ve olasılıklarını içeren bir sözlük biçiminde yazılmıştır
-(örneğin {'NORM': 100.0, 'SR': 0.0}); bu metinleri sözlüğe çevir. Tabloda cinsiyet 0 (erkek) ve 1
-(kadın) olarak, 90 yaş ve üstü ise 300 olarak saklanmaktadır; 300 olan yaşları 90 yap.
-infarction_stadium1 ya da infarction_stadium2 sütunu "Stadium I" ya da "Stadium I-II" olan kayıtları
-akut enfarktüs say.
+değeri 1, 2, 9 ya da 10 olan kayıtları tut: 1 ve 2 eğitim, 9 doğrulama, 10 test kümesidir. Tablodaki
+scp_codes sütununda yer alan metin, kayıttaki ifadeleri ve olasılıklarını içeren bir sözlük
+biçiminde yazılmıştır (örneğin {'NORM': 100.0, 'SR': 0.0}); bu metinleri sözlüğe çevir. Tabloda
+cinsiyet 0 (erkek) ve 1 (kadın) olarak, 90 yaş ve üstü ise 300 olarak saklanmaktadır; 300 olan
+yaşları 90 yap. infarction_stadium1 ya da infarction_stadium2 sütunu "Stadium I" ya da "Stadium
+I-II" olan kayıtları akut enfarktüs say.
 2. Bu kayıtların 100 Hz'deki dosyalarını indir. Kayıt dosyalarının adresleri, tablonun bulunduğu
 klasörün adresine filename_lr sütunundaki yol ve .dat uzantısı eklenerek oluşturulmaktadır; örneğin
 13913 numaralı kaydın dosyası şu adrestedir:
@@ -471,9 +471,9 @@ kayıtlarında altı etiket için AUC değerlerinin ortalamasını yazdır. Rast
 2026 sayısını kullan. Doğrulama kayıtlarında ortalama AUC değeri en yüksek olan epoch'taki
 ağırlıkları kullan. Her kayıt için AF olasılığını hesapla ve 9. katta duyarlılık ile özgüllüğün
 toplamının en yüksek olduğu AF eşiğini seç.
-8. report adlı bir tablo oluştur: Tabloda 9. ve 10. katlardaki her kayıt için bir satır bulunsun ve
-satır adları kayıt numaraları (ecg_id) olsun. Tablonun sütunları split, sex, age, acute, I'den V6'ya
-kadar 12 ST sütunu, alarm, groups, af_prob ve af olsun. Alarmın akut enfarktüslere göre
+8. Bir tablo oluştur ve report adıyla sakla: Tabloda 9. ve 10. katlardaki her kayıt için bir satır
+bulunsun ve satır adları kayıt numaraları (ecg_id) olsun. Tablonun sütunları split, sex, age, acute,
+I'den V6'ya kadar 12 ST sütunu, alarm, groups, af_prob ve af olsun. Alarmın akut enfarktüslere göre
 duyarlılığını, özgüllüğünü ve pozitif öngörü değerini yazdır.
 9. Yanlış alarm verilen kayıtların ifadelerini say ve en sık geçen sekiz ifadeyi yazdır.
 10. Bütün eşikleri 0,5, 0,75, 1, 1,25, 1,5 ve 2 ile çarparak alarmı yeniden hesapla; her katsayı

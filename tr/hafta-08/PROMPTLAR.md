@@ -203,7 +203,7 @@ https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/dat
 sıradadır. Atımları 1000'e bölerek milivolta çevir.
 2. Sonlanım: event değeri 1 ve followup_months değeri en fazla 36 olan hastalar için 1,
 followup_months değeri en az 36 olan öteki hastalar için 0. Olay olmadan 36 aydan kısa izlenen
-hastaları tablodan ve EKG dizisinden çıkar. patient_id sütunundaki numarası (örneğin VC-0001 için 1)
+hastaları tablodan ve EKG dizisinden çıkar. Numarası (patient_id sütununda; örneğin VC-0001 için 1)
 1.000'e kadar olan hastalar eğitim, 1.001 ile 1.400 arasında olanlar doğrulama, ötekiler test
 kümesini oluştursun.
 3. Ekokardiyogram (lvef, lvedd_mm, lavi, e_e_prime, tapse_mm ve lv_mass_index) ve laboratuvar
@@ -401,9 +401,9 @@ hesaplanan olasılıkların logitleri (ln(p / (1 − p))) üzerinde bir lojistik
 üzerinde aynı biçimde bir lojistik regresyon kur. İki modelin test AUC değerlerini, test
 başvurularından yerine koyarak çekilen 2.000 bootstrap örneğiyle hesaplanan yüzde 95 aralıklarıyla
 birlikte yazdır.
-4. Doğrulama kümesinde üç eşik seç. t0: Riski t0'a eşit ya da t0'dan küçük başvurulardaki olay
+4. Doğrulama kümesinde üç eşik seç. Eşik t0: Riski t0'a eşit ya da t0'dan küçük başvurulardaki olay
 sayısı doğrulama kümesindeki bütün olayların yüzde 1'ini geçmeyecek biçimde seçilebilecek en büyük
-gelişteki risk değeri. t1: Bir saat sonraki risklerin küçükten büyüğe sıralamasında, doğrulama
+gelişteki risk değeri. Eşik t1: Bir saat sonraki risklerin küçükten büyüğe sıralamasında, doğrulama
 kümesinde HEART skoru 0-3 olan başvuru sayısı kadar başvuruyu eşiğe eşit ya da eşikten küçük bırakan
 değer. Yatış eşiği ise yüzde 20 risktir.
 5. A hastanesindeki test başvurularını tablodaki sırayla karara bağla: Gelişteki risk t0'a eşit ya
