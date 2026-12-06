@@ -43,29 +43,31 @@ Promptlarda hasta verisi bulunmamaktadır ve promptlara hasta verisi eklenmemeli
 #### Prompt 1.1: Cleveland verisi, bir regresyon doğrusu ve bir pipeline
 
 ```text
-Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
-1. UCI Heart Disease koleksiyonunun Cleveland verisini
+Python ile tek bir kod hücresinde çalışan bir uygulama yaz. Rastgelelik gereken her yerde 2026
+sayısını kullan.
+1. UCI Heart Disease veri setindeki Cleveland dosyasını uci-heart-disease klasörüne indir; dosya
+varsa yeniden indirme. Dosya şu adrestedir:
 https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/uci-heart-disease/processed.cleveland.data
-adresinden uci-heart-disease klasörüne indir; dosya zaten varsa yeniden indirme. Dosyada başlık
-satırı yoktur; 14 sütunu sırasıyla age, sex, cp, trestbps, chol, fbs, restecg, thalach, exang,
-oldpeak, slope, ca, thal ve num'dır ve eksik değerler "?" olarak yazılmıştır. disease adlı bir sütun
-ekle: num 0'dan büyükse 1, değilse 0.
-2. Eksik değeri olan her sütundaki eksik değer sayısını yazdır.
-3. Hastaları train_test_split ile yüzde 75'lik bir eğitim kümesine ve yüzde 25'lik bir test kümesine
-ayır; ayırma disease sütununa göre tabakalı olsun ve random_state=2026 kullanılsın.
-4. En yüksek kalp hızı thalach için yaşa göre bir LinearRegression modelini eğitim kümesiyle eğit.
-Eğimi, sabit terimi ve test kümesindeki R² değerini yazdır. Eğimi line_slope, R² değerini ise
-line_r2 adıyla sakla.
-5. Test kümesinde doğrunun ortalama mutlak hatasını 220 eksi yaş kuralının ve 208 - 0,7 × yaş
+Dosyada başlık satırı yoktur ve her satır bir hastadır; 14 sütun sırasıyla age, sex, cp, trestbps,
+chol, fbs, restecg, thalach, exang, oldpeak, slope, ca, thal ve num'dur ve eksik değerler soru
+işaretiyle (?) yazılmıştır. Hastalık sütunu (disease), num değeri 0'dan büyükse 1, değilse 0 olsun.
+2. Eksik değer içeren her sütundaki eksik değer sayısını yazdır.
+3. Hastaların yüzde 25'ini, disease oranını koruyarak test kümesine, kalanını eğitim kümesine ayır.
+4. En yüksek kalp hızını (thalach) yaştan tahmin eden bir doğrusal regresyon modelini eğitim
+kümesiyle kur. Eğimi, sabit terimi ve test kümesindeki R² değerini yazdır; eğimi line_slope, R²
+değerini ise line_r2 adıyla sakla.
+5. Test kümesinde doğrunun ortalama mutlak hatasını, 220 − yaş kuralının ve 208 − 0,7 × yaş
 denkleminin ortalama mutlak hatasıyla karşılaştır.
-6. thalach için age, sex, trestbps, chol, ca, exang ve oldpeak değişkenleriyle ortancalı
-SimpleImputer, StandardScaler ve LinearRegression adımlarından oluşan bir pipeline kur. Pipeline'ı
-eğitim kümesiyle eğit ve test kümesindeki R² değerini pipeline_r2 adıyla sakla.
+6. En yüksek kalp hızı (thalach) için age, sex, trestbps, chol, ca, exang ve oldpeak değişkenleriyle
+üç adımlı bir pipeline kur: Eksik değerler eğitim kümesindeki ortancayla doldurulsun, değişkenler
+eğitim kümesindeki ortalama ve standart sapmayla standartlaştırılsın ve bir doğrusal regresyon
+modeli kurulsun. Pipeline'ı eğitim kümesiyle eğit ve test kümesindeki R² değerini pipeline_r2 adıyla
+sakla.
 7. Test hastalarını x ekseninde yaş, y ekseninde thalach olacak biçimde doğru ve iki kuralla
 birlikte çiz.
 ```
 
-**Beklenen sonuç.** line_slope yıl başına -0,964 atım/dk, line_r2 0,164 ve pipeline_r2 0,314'tür.
+**Beklenen sonuç.** line_slope yıl başına −0,964 atım/dk, line_r2 0,164 ve pipeline_r2 0,314'tür.
 
 ### Uygulama 1.2: Kayıt verisiyle KAH modeli
 
@@ -74,29 +76,30 @@ birlikte çiz.
 #### Prompt 1.2: Kayıt verisiyle KAH modeli
 
 ```text
-Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
-1. Sanal bir kardiyoloji kliniğinin hasta kaydını
+Python ile tek bir kod hücresinde çalışan bir uygulama yaz. Rastgelelik gereken her yerde 2026
+sayısını kullan.
+1. Sanal bir kardiyoloji kliniğinin 2.000 hastalık kaydını virtual-clinic klasörüne
+registry_2000.csv adıyla indir; dosya varsa yeniden indirme. Dosya şu adrestedir:
 https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/registry_2000.csv
-adresinden virtual-clinic klasörüne indir; dosya zaten varsa yeniden indirme. Kayıtta her hasta için
-bir satır vardır; burada kullanılan sütunlar patient_id, age (yıl), sex (F ya da M), smoker,
-diabetes, hypertension ve family_history (1 evet, 0 hayır), ldl ve hdl (mg/dL) ile cad'dir
-(anjiyografide koroner arter hastalığı, 1 evet, 0 hayır).
-2. Sekiz risk faktöründen bu adlarla ve bu kodlamayla bir tablo oluştur: age_per_10y = (age - 60) /
-10, sex M ise male = 1, smoker, diabetes, hypertension, ldl_per_40 = (ldl - 130) / 40, hdl_per_15 =
-(hdl - 50) / 15 ve family_history.
-3. Hastaları train_test_split ile yüzde 70'lik bir eğitim kümesine ve yüzde 30'luk bir test kümesine
-ayır; ayırma cad sütununa göre tabakalı olsun ve random_state=2026 kullanılsın.
-4. Cezasız bir LogisticRegression modelini (C=np.inf, max_iter=1000) eğitim kümesiyle eğit ve model
-adıyla sakla.
-5. Verinin üretildiği gerçek etkiler şunlardır: intercept -1,15, age_per_10y 0,55, male 0,90, smoker
-0,60, diabetes 0,50, hypertension 0,40, ldl_per_40 0,45, hdl_per_15 -0,35, family_history 0,40.
-Öğrenilen ve gerçek katsayıları odds oranlarıyla birlikte bir tabloda yazdır ve yatay bir çubuk
-grafikte yan yana çiz.
-6. VC-0246 hastasının KAH olasılığını modelle hesapla, p_case adıyla sakla ve gerçek etkilerle
-hesaplanan olasılık ve bu hastanın cad değeriyle birlikte yazdır.
+Kayıtta her hasta için bir satır bulunmaktadır; burada kullanılan sütunlar patient_id (hasta
+numarası), age (yıl), sex (F ya da M), smoker, diabetes, hypertension ve family_history (1 evet, 0
+hayır), ldl ve hdl (mg/dL) ile cad'dir (anjiyografide koroner arter hastalığı, 1 evet, 0 hayır).
+2. Sekiz risk faktöründen bir tablo oluştur; sütunların adları ve kodlamaları şöyle olsun: Yaş için
+age_per_10y = (age − 60) / 10, cinsiyet için male (sex M ise 1, değilse 0), smoker, diabetes,
+hypertension, LDL için ldl_per_40 = (ldl − 130) / 40, HDL için hdl_per_15 = (hdl − 50) / 15 ve
+family_history.
+3. Hastaların yüzde 30'unu, cad oranını koruyarak test kümesine, kalanını eğitim kümesine ayır.
+4. Bu sekiz değişkenle cezasız (düzenlileştirmesiz) bir lojistik regresyon modelini eğitim kümesiyle
+kur ve modelin sabit terimini intercept adıyla sakla.
+5. Verinin üretildiği gerçek etkiler şunlardır: Sabit terim −1,15, age_per_10y 0,55, male 0,90,
+smoker 0,60, diabetes 0,50, hypertension 0,40, ldl_per_40 0,45, hdl_per_15 −0,35 ve family_history
+0,40. Öğrenilen ve gerçek katsayıları odds oranlarıyla birlikte bir tabloda yazdır ve yatay bir
+çubuk grafikte yan yana çiz.
+6. VC-0246 numaralı hastanın KAH olasılığını modelle hesapla, p_case adıyla sakla ve gerçek
+etkilerle hesaplanan olasılık ve bu hastanın cad değeriyle birlikte yazdır.
 ```
 
-**Beklenen sonuç.** Modelin VC-0246 için hesapladığı olasılık (p_case) 0,779, modelin sabit terimi ise -1,153'tür.
+**Beklenen sonuç.** Modelin VC-0246 için hesapladığı olasılık (p_case) 0,779, sabit terim (intercept) ise −1,153'tür.
 
 ### Uygulama 1.3: KAH modelinin değerlendirilmesi
 
@@ -105,25 +108,27 @@ hesaplanan olasılık ve bu hastanın cad değeriyle birlikte yazdır.
 #### Prompt 1.3: Karışıklık matrisi, ROC eğrisi ve çapraz doğrulama
 
 ```text
-Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
-1. Sanal bir kardiyoloji kliniğinin hasta kaydını
+Python ile tek bir kod hücresinde çalışan bir uygulama yaz. Rastgelelik gereken her yerde 2026
+sayısını kullan.
+1. Sanal bir kardiyoloji kliniğinin 2.000 hastalık kaydını virtual-clinic klasörüne
+registry_2000.csv adıyla indir; dosya varsa yeniden indirme. Dosya şu adrestedir:
 https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/registry_2000.csv
-adresinden virtual-clinic klasörüne indir; dosya zaten varsa yeniden indirme. Kayıtta her hasta için
-bir satır vardır; burada kullanılan sütunlar age (yıl), sex (F ya da M), smoker, diabetes,
-hypertension ve family_history (1 evet, 0 hayır), ldl ve hdl (mg/dL) ile cad'dir (koroner arter
-hastalığı, 1 evet, 0 hayır).
-2. Sekiz risk faktöründen bir tablo oluştur: age_per_10y = (age - 60) / 10, sex M ise male = 1,
-smoker, diabetes, hypertension, ldl_per_40 = (ldl - 130) / 40, hdl_per_15 = (hdl - 50) / 15 ve
-family_history. Hastaları train_test_split ile yüzde 70 eğitim ve yüzde 30 test olarak, cad sütununa
-göre tabakalı biçimde ve random_state=2026 ile ayır; cezasız bir LogisticRegression modelini
-(C=np.inf, max_iter=1000) eğitim kümesiyle eğit.
+Kayıtta her hasta için bir satır bulunmaktadır; burada kullanılan sütunlar age (yıl), sex (F ya da
+M), smoker, diabetes, hypertension ve family_history (1 evet, 0 hayır), ldl ve hdl (mg/dL) ile
+cad'dir (anjiyografide koroner arter hastalığı, 1 evet, 0 hayır).
+2. Sekiz risk faktöründen bir tablo oluştur; sütunların adları ve kodlamaları şöyle olsun: Yaş için
+age_per_10y = (age − 60) / 10, cinsiyet için male (sex M ise 1, değilse 0), smoker, diabetes,
+hypertension, LDL için ldl_per_40 = (ldl − 130) / 40, HDL için hdl_per_15 = (hdl − 50) / 15 ve
+family_history. Hastaların yüzde 30'unu, cad oranını koruyarak test kümesine, kalanını eğitim
+kümesine ayır ve bu sekiz değişkenle cezasız (düzenlileştirmesiz) bir lojistik regresyon modelini
+eğitim kümesiyle kur.
 3. Test kümesinde 0,5 eşiğindeki karışıklık matrisini ve duyarlılığı, özgüllüğü, PPV ve NPV
 değerlerini yazdır.
-4. ROC eğrisini 0,5 eşiğinin noktası ve en büyük Youden indeksinin noktasıyla birlikte çiz, AUC
-değerini yazdır ve cad_test_auc adıyla sakla.
-5. Aynı modeli bütün hastalarda StratifiedKFold (5 kat, shuffle=True, random_state=2026) ve ölçü
-olarak AUC ile çapraz doğrula. Beş değeri, ortalamalarını ve standart sapmalarını yazdır; ortalamayı
-cad_cv_auc adıyla sakla.
+4. ROC eğrisini, 0,5 eşiğinin noktası ve Youden indeksinin (duyarlılık + özgüllük − 1) en büyük
+olduğu noktayla birlikte çiz; AUC değerini yazdır ve cad_test_auc adıyla sakla.
+5. Aynı modeli bütün hastalarda beş katlı ve tabakalı bir çapraz doğrulamayla sına (hastalar katlara
+ayrılmadan önce karıştırılsın) ve her katta AUC değerini hesapla. Beş değeri, ortalamalarını ve
+standart sapmalarını yazdır; ortalamayı cad_cv_auc adıyla sakla.
 ```
 
 **Beklenen sonuç.** cad_test_auc 0,733 ve cad_cv_auc 0,753'tür.
@@ -135,25 +140,30 @@ cad_cv_auc adıyla sakla.
 #### Prompt 1.4: Cleveland verisiyle KAH tahmin modeli, ROC eğrisi ve AUC analizi
 
 ```text
-Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
-1. UCI Heart Disease koleksiyonunun Cleveland verisini
+Python ile tek bir kod hücresinde çalışan bir uygulama yaz. Rastgelelik gereken her yerde 2026
+sayısını kullan.
+1. UCI Heart Disease veri setindeki Cleveland dosyasını uci-heart-disease klasörüne indir; dosya
+varsa yeniden indirme. Dosya şu adrestedir:
 https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/uci-heart-disease/processed.cleveland.data
-adresinden uci-heart-disease klasörüne indir; dosya zaten varsa yeniden indirme. Dosyada başlık
-satırı yoktur; 14 sütunu sırasıyla age, sex, cp, trestbps, chol, fbs, restecg, thalach, exang,
-oldpeak, slope, ca, thal ve num'dır ve eksik değerler "?" olarak yazılmıştır. Sonuç olan disease,
-num 0'dan büyükse 1, değilse 0'dır.
-2. Model tablosunu age, sex, trestbps, chol, thalach, exang ve oldpeak değişkenleriyle ve
-pd.get_dummies(drop_first=True) ile kukla değişkenlere dönüştürülen göğüs ağrısı cp ile oluştur.
-Hastaları train_test_split ile yüzde 75 eğitim ve yüzde 25 test olarak, disease sütununa göre
-tabakalı biçimde ve random_state=2026 ile ayır.
-3. StandardScaler ve LogisticRegression(max_iter=1000) adımlarından oluşan bir pipeline'ı eğitim
-kümesiyle eğit. Test kümesinde AUC değerini hesapla ve mini_test_auc adıyla sakla; 0,5 eşiğindeki
-karışıklık matrisini duyarlılık, özgüllük, PPV ve NPV değerleriyle birlikte yazdır.
-4. ROC eğrisini 0,5 eşiğinin ve en büyük Youden indeksinin noktalarıyla birlikte çiz ve
+Dosyada başlık satırı yoktur ve her satır bir hastadır; 14 sütun sırasıyla age, sex, cp, trestbps,
+chol, fbs, restecg, thalach, exang, oldpeak, slope, ca, thal ve num'dur ve eksik değerler soru
+işaretiyle (?) yazılmıştır. Hastalık sütunu (disease), num değeri 0'dan büyükse 1, değilse 0 olsun.
+2. Model tablosunu age, sex, trestbps, chol, thalach, exang ve oldpeak değişkenleriyle ve göğüs
+ağrısı tipini veren cp sütunundan elde edilen üç gösterge sütunuyla oluştur: Gösterge sütunları, cp
+sütunundaki 2, 3 ve 4 değerlerinin her biri için hasta o tipteyse 1, değilse 0 olsun; 1 numaralı tip
+başvuru tipidir. Hastaların yüzde 25'ini, disease oranını koruyarak test kümesine, kalanını eğitim
+kümesine ayır.
+3. Değişkenleri eğitim kümesindeki ortalama ve standart sapmayla standartlaştıran ve ardından bir
+lojistik regresyon modeli (düzenlileştirme için C = 1) kuran bir pipeline'ı eğitim kümesiyle eğit.
+Test kümesinde AUC değerini hesapla ve mini_test_auc adıyla sakla; 0,5 eşiğindeki karışıklık
+matrisini duyarlılık, özgüllük, PPV ve NPV değerleriyle birlikte yazdır.
+4. ROC eğrisini 0,5 eşiğinin ve Youden indeksinin en büyük olduğu noktalarla birlikte çiz ve
 cleveland_roc.png adıyla kaydet.
-5. Değişkenlerin standart sapma başına odds oranlarını büyükten küçüğe sıralayarak yazdır ve çiz.
-6. Pipeline'ı bütün hastalarda StratifiedKFold (5 kat, shuffle=True, random_state=2026) ve ölçü
-olarak AUC ile çapraz doğrula; ortalamayı mini_cv_auc adıyla sakla.
+5. Her değişken için standart sapma başına odds oranını hesapla; oranları büyükten küçüğe
+sıralayarak yazdır ve çiz.
+6. Pipeline'ı bütün hastalarda beş katlı ve tabakalı bir çapraz doğrulamayla sına (hastalar katlara
+ayrılmadan önce karıştırılsın) ve her katta AUC değerini hesapla; ortalamayı mini_cv_auc adıyla
+sakla.
 ```
 
 **Beklenen sonuç.** mini_test_auc 0,931 ve mini_cv_auc 0,871'dir.
@@ -167,26 +177,28 @@ olarak AUC ile çapraz doğrula; ortalamayı mini_cv_auc adıyla sakla.
 #### Prompt 2.1: KAH için bir ağaç, bir orman ve lojistik regresyon
 
 ```text
-Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
-1. Sanal bir kardiyoloji kliniğinin hasta kaydını
+Python ile tek bir kod hücresinde çalışan bir uygulama yaz. Rastgelelik gereken her yerde 2026
+sayısını kullan.
+1. Sanal bir kardiyoloji kliniğinin 2.000 hastalık kaydını virtual-clinic klasörüne
+registry_2000.csv adıyla indir; dosya varsa yeniden indirme. Dosya şu adrestedir:
 https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/registry_2000.csv
-adresinden virtual-clinic klasörüne indir; dosya zaten varsa yeniden indirme. Kayıtta her hasta için
-bir satır vardır; burada kullanılan sütunlar age (yıl), sex (F ya da M), smoker, diabetes,
-hypertension ve family_history (1 evet, 0 hayır), ldl ve hdl (mg/dL) ile cad'dir (koroner arter
-hastalığı, 1 evet, 0 hayır).
-2. age, male (sex M ise 1), smoker, diabetes, hypertension, ldl, hdl ve family_history sütunlarından
-oluşan bir X tablosu oluştur ve sonuç olarak cad sütununu al. Hastaları train_test_split ile yüzde
-70 eğitim ve yüzde 30 test olarak, cad sütununa göre tabakalı biçimde ve random_state=2026 ile ayır.
-3. max_depth=3 ve random_state=2026 ile bir DecisionTreeClassifier kur, plot_tree ile çiz ve test
-AUC değerini tree_test_auc adıyla sakla.
-4. Derinliği 1, 2, 3, 4, 5, 6, 8, 10 olan ve sınırı olmayan ağaçların eğitim ve test AUC değerlerini
-yazdır.
-5. 300 ağaç, min_samples_leaf=20 ve random_state=2026 ile bir RandomForestClassifier kur, test AUC
-değerini forest_test_auc adıyla sakla ve test kümesinde AUC ölçüsüyle permütasyon önemini çiz.
-6. Üç modeli tek bir tabloda karşılaştır: StandardScaler ile cezasız LogisticRegression (C=np.inf,
-max_iter=1000) adımlarından oluşan bir pipeline, ağaç ve orman. Her biri için test AUC değerini, 0,5
-eşiğindeki duyarlılığı ve özgüllüğü ve bütün hastalarda beş katlı çapraz doğrulamadaki
-(StratifiedKFold, shuffle=True, random_state=2026) AUC'nin ortalamasını ve standart sapmasını ver.
+Kayıtta her hasta için bir satır bulunmaktadır; burada kullanılan sütunlar age (yıl), sex (F ya da
+M), smoker, diabetes, hypertension ve family_history (1 evet, 0 hayır), ldl ve hdl (mg/dL) ile
+cad'dir (anjiyografide koroner arter hastalığı, 1 evet, 0 hayır).
+2. Değişken tablosunda age, male (sex M ise 1, değilse 0), smoker, diabetes, hypertension, ldl, hdl
+ve family_history sütunları yer alsın; sonuç olarak cad sütununu al. Hastaların yüzde 30'unu, cad
+oranını koruyarak test kümesine, kalanını eğitim kümesine ayır.
+3. Derinliği en çok 3 olan bir karar ağacını eğitim kümesiyle kur, ağacı düğümlerindeki hasta
+sayılarıyla birlikte çiz ve test AUC değerini tree_test_auc adıyla sakla.
+4. Derinliği 1, 2, 3, 4, 5, 6, 8 ve 10 olan ve derinliği sınırlanmamış ağaçların eğitim ve test AUC
+değerlerini yazdır.
+5. 300 ağaçlı ve her yaprağında en az 20 hasta bulunan bir rastgele orman kur, test AUC değerini
+forest_test_auc adıyla sakla ve test kümesinde AUC ölçüsüyle permütasyon önemini çiz.
+6. Üç modeli tek bir tabloda karşılaştır: Değişkenleri standartlaştıran ve ardından cezasız bir
+lojistik regresyon modeli kuran bir pipeline, ağaç ve orman. Her biri için test AUC değerini, 0,5
+eşiğindeki duyarlılığı ve özgüllüğü, ayrıca bütün hastalarda beş katlı ve tabakalı bir çapraz
+doğrulamadaki (hastalar katlara ayrılmadan önce karıştırılsın) AUC değerlerinin ortalamasını ve
+standart sapmasını ver.
 ```
 
 **Beklenen sonuç.** tree_test_auc 0,695 ve forest_test_auc 0,720'dir.
@@ -198,24 +210,28 @@ eşiğindeki duyarlılığı ve özgüllüğü ve bütün hastalarda beş katlı
 #### Prompt 2.2: Nadir bir olay, sınıf ağırlıkları ve SMOTE
 
 ```text
-Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
-1. Sanal bir kardiyoloji kliniğinin registry_2000.csv ve followup.csv dosyalarını
+Python ile tek bir kod hücresinde çalışan bir uygulama yaz. Rastgelelik gereken her yerde 2026
+sayısını kullan.
+1. Sanal bir kardiyoloji kliniğinin 2.000 hastalık kaydını (registry_2000.csv) ve izlem dosyasını
+(followup.csv) virtual-clinic klasörüne indir; var olan dosyaları yeniden indirme. Bir dosyanın
+adresi, dosyanın adı şu adresin sonuna eklenerek oluşturulmaktadır:
 https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/
-adresinden virtual-clinic klasörüne indir; var olan dosyaları yeniden indirme. İki dosyayı
-patient_id sütunu üzerinden birleştir. İzlem dosyasında followup_months (ay) ve event (ölüm ya da
-kalp yetersizliği nedeniyle yatış için 1, sansürlü hasta için 0) sütunları bulunmaktadır.
-2. event_12m sonucunu tanımla: event 1 ve followup_months en çok 12 ise 1, değilse 0. Bu sonucun kaç
-hastada görüldüğünü yazdır.
-3. age, egfr, lvef, ntprobnp (doğal logaritması), af ve diabetes olmak üzere altı değişkeni kullan.
-Hastaları train_test_split ile yüzde 70 eğitim ve yüzde 30 test olarak, event_12m sütununa göre
-tabakalı biçimde ve random_state=2026 ile ayır.
-4. Eğitim kümesiyle eğitilen üç modeli karşılaştır: StandardScaler ve
-LogisticRegression(max_iter=1000) adımlarından oluşan bir pipeline; aynı pipeline'ın
-class_weight="balanced" ile kurulmuş hâli; ve StandardScaler, SMOTE(k_neighbors=5,
-random_state=2026) ve LogisticRegression(max_iter=1000) adımlarından oluşan bir imbalanced-learn
-pipeline'ı. Test kümesinde her model için AUC değerini, ortalama kesinliği, doğruluğu, 0,5
-eşiğindeki duyarlılık ve PPV değerlerini ve ortalama tahmini riski ver; sonucun gözlenen oranını da
-yazdır.
+İki dosyayı patient_id sütunu üzerinden birleştir. İzlem dosyasında followup_months (ay) ve event
+(ölüm ya da kalp yetersizliği nedeniyle yatış için 1, sansürlü hasta için 0) sütunları
+bulunmaktadır.
+2. Sonuç olarak event_12m sütununu tanımla: Hastanın event değeri 1 ve followup_months değeri en çok
+12 ise 1, değilse 0 olsun. Bu sonucun kaç hastada görüldüğünü yazdır.
+3. Model için age, egfr, lvef, ntprobnp (doğal logaritmasını kullan), af ve diabetes olmak üzere
+altı değişkeni kullan. Hastaların yüzde 30'unu, event_12m oranını koruyarak test kümesine, kalanını
+eğitim kümesine ayır.
+4. Eğitim kümesiyle kurulan üç modeli karşılaştır. Üçünde de değişkenler önce eğitim kümesindeki
+ortalama ve standart sapmayla standartlaştırılsın ve model bir lojistik regresyon olsun
+(düzenlileştirme için C = 1). Birinci model düzeltmesiz kurulsun. İkinci modelde iki sınıf,
+sıklıklarıyla ters orantılı ağırlıklarla dengelensin. Üçüncü modelde standartlaştırmadan sonra SMOTE
+yöntemiyle (5 komşuyla) sentetik hastalar üretilsin ve eğitim kümesindeki olayların sayısı olaysız
+hastaların sayısına çıkarılsın; test kümesine SMOTE uygulanmasın. Test kümesinde her model için AUC
+değerini, ortalama kesinliği (average precision), doğruluğu, 0,5 eşiğindeki duyarlılık ve PPV
+değerlerini ve ortalama tahmini riski ver; sonucun gözlenen oranını da yazdır.
 5. SMOTE'lu modelin duyarlılığını smote_sensitivity, ortalama tahmini riskini ise smote_mean_risk
 adıyla sakla.
 6. Üç modelin kesinlik-duyarlılık eğrilerini, prevalans kesikli bir çizgiyle gösterilecek biçimde
@@ -233,27 +249,31 @@ adıyla sakla.
 #### Prompt 3.1: k-means, PCA, t-SNE ve UMAP ile kalp yetersizliğinin alt grupları
 
 ```text
-Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
-1. Sanal bir kardiyoloji kliniğinin hasta kaydını
+Python ile tek bir kod hücresinde çalışan bir uygulama yaz. Rastgelelik gereken her yerde 2026
+sayısını kullan.
+1. Sanal bir kardiyoloji kliniğinin 2.000 hastalık kaydını virtual-clinic klasörüne
+registry_2000.csv adıyla indir; dosya varsa yeniden indirme. Dosya şu adrestedir:
 https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/registry_2000.csv
-adresinden virtual-clinic klasörüne indir; dosya zaten varsa yeniden indirme. main_diagnosis değeri
-HFrEF ya da HFpEF olan hastaları hf adlı bir tabloda tut.
-2. age (yıl), bmi (kg/m²), egfr (mL/dk/1,73 m²), lvef (%), ntprobnp (pg/mL; doğal logaritmasını
-kullan), lavi (mL/m²), e_e_prime, lv_mass_index (g/m²) ve tapse_mm (mm) olmak üzere dokuz değişkeni
-StandardScaler ile standartlaştır.
-3. 2 ile 6 arasındaki k değerleri için n_init=10 ve random_state=2026 ile KMeans kur; WCSS ve
-ortalama siluet değerini içeren bir tablo yazdır ve ikisini k'ye karşı çiz.
-4. k=3 ile KMeans kur ve her hastanın kümesini hf tablosunun cluster sütununda sakla. Kümeleri
-ortalamalarına göre adlandır: Ortalama lvef değeri en düşük küme "düşük ejeksiyon fraksiyonu", diğer
-ikisinden daha yaşlı olanı "daha yaşlı, kardiyorenal", daha genç olanı ise "daha genç, metabolik"
-olsun; adları cluster_name sütununda sakla. Üç kümenin hasta sayılarını küçükten büyüğe sıralanmış
-olarak cluster_sizes adlı bir listede sakla.
+Kalp yetersizliği olan hastaları, yani main_diagnosis değeri HFrEF ya da HFpEF olanları hf adlı bir
+tabloda tut.
+2. Kalp yetersizliği olan hastalarda age (yıl), bmi (kg/m²), egfr (mL/dk/1,73 m²), lvef (%),
+ntprobnp (pg/mL; doğal logaritmasını kullan), lavi (mL/m²), e_e_prime, lv_mass_index (g/m²) ve
+tapse_mm (mm) olmak üzere dokuz değişkeni, her birinin ortalaması 0 ve standart sapması 1 olacak
+biçimde standartlaştır.
+3. Her k değeri için (2'den 6'ya kadar) k-means kümelemesini 10 farklı başlangıçla çalıştır ve en
+iyi sonucu al. Kümelerin içindeki uzaklıkların kareleri toplamını (WCSS) ve ortalama siluet değerini
+içeren bir tablo yazdır ve ikisini k'ye karşı çiz.
+4. Aynı biçimde k = 3 ile k-means kümelemesini çalıştır ve her hastanın kümesini hf tablosunda
+cluster adlı bir sütunda sakla. Kümeleri ortalamalarına göre adlandır: Ortalama lvef değeri en düşük
+küme "düşük ejeksiyon fraksiyonu", diğer ikisinden daha yaşlı olanı "daha yaşlı, kardiyorenal", daha
+genç olanı ise "daha genç, metabolik" olsun; adları hf tablosunda cluster_name adlı bir sütunda
+sakla. Üç kümenin hasta sayılarını küçükten büyüğe sıralanmış olarak cluster_sizes adlı bir listede
+sakla.
 5. Her küme için hasta sayısını, HFpEF olan hasta sayısını, age, bmi, egfr, lvef ve lavi
 ortalamalarını, af görülen hastaların yüzde olarak oranını ve ntprobnp ortancasını yazdır.
-6. Hastaları cluster_name sütununa göre renklendirilmiş üç haritada yan yana çiz: İki bileşenli PCA,
-perplexity=30, init="pca" ve random_state=2026 ile TSNE ve n_neighbors=15, min_dist=0.1 ve
-random_state=2026 ile umap-learn kütüphanesinin UMAP yöntemi. Her haritanın siluet değerini
-başlığına yaz.
+6. Hastaları cluster_name sütununa göre renklendirilmiş üç haritada yan yana çiz: İki bileşenli PCA;
+perplexity değeri 30 olan ve başlangıç konumlarını PCA ile alan t-SNE; komşu sayısı 15 ve en küçük
+uzaklığı 0,1 olan UMAP. Her haritanın başlığına o haritadaki siluet değerini yaz.
 ```
 
 **Beklenen sonuç.** cluster_sizes [104, 127, 176] listesidir.
@@ -266,17 +286,19 @@ başlığına yaz.
 
 ```text
 Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
-1. Sanal bir kardiyoloji kliniğinin registry_2000.csv ve followup.csv dosyalarını
+1. Sanal bir kardiyoloji kliniğinin 2.000 hastalık kaydını (registry_2000.csv) ve izlem dosyasını
+(followup.csv) virtual-clinic klasörüne indir; var olan dosyaları yeniden indirme. Bir dosyanın
+adresi, dosyanın adı şu adresin sonuna eklenerek oluşturulmaktadır:
 https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/
-adresinden virtual-clinic klasörüne indir; var olan dosyaları yeniden indirme. İki dosyayı
-patient_id sütunu üzerinden birleştir. İzlem dosyasında followup_months (ay), event (ölüm ya da kalp
-yetersizliği nedeniyle yatış için 1, sansürlü hasta için 0) ve event_type sütunları bulunmaktadır.
-2. main_diagnosis değeri HFrEF ya da HFpEF olan hastaları al.
-3. lifelines kütüphanesinin KaplanMeierFitter sınıfıyla HFrEF ve HFpEF'in Kaplan-Meier eğrilerini
+İki dosyayı patient_id sütunu üzerinden birleştir. İzlem dosyasında followup_months (ay), event
+(ölüm ya da kalp yetersizliği nedeniyle yatış için 1, sansürlü hasta için 0) ve event_type sütunları
+bulunmaktadır.
+2. Kalp yetersizliği olan hastaları, yani main_diagnosis değeri HFrEF ya da HFpEF olanları al.
+3. Kaplan-Meier eğrilerini lifelines kütüphanesiyle hesapla: HFrEF ve HFpEF hastalarının eğrilerini
 güven bantlarıyla birlikte tek bir şekilde çiz ve 12., 24. ve 36. aylardaki tahminleri yazdır. 24.
 aydaki tahminleri km24_hfref ve km24_hfpef adlarıyla sakla.
-4. İki grubu lifelines'ın logrank_test fonksiyonuyla karşılaştır, istatistiği ve p değerini yazdır
-ve p değerini logrank_p adıyla sakla.
+4. İki grubu log-rank testiyle karşılaştır, istatistiği ve p değerini yazdır ve p değerini logrank_p
+adıyla sakla.
 ```
 
 **Beklenen sonuç.** km24_hfref 0,733, km24_hfpef 0,788 ve logrank_p 0,19'dur.
@@ -286,32 +308,39 @@ ve p değerini logrank_p adıyla sakla.
 [Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-02/NB02_makine_ogrenmesi_temelleri.ipynb#scrollTo=project)
 
 ```text
-Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
-1. Sanal bir kardiyoloji kliniğinin registry_2000.csv, followup.csv ve phenogroups.csv dosyalarını
+Python ile tek bir kod hücresinde çalışan bir uygulama yaz. Rastgelelik gereken her yerde 2026
+sayısını kullan.
+1. Sanal bir kardiyoloji kliniğinin 2.000 hastalık kaydını (registry_2000.csv), izlem dosyasını
+(followup.csv) ve fenogrup dosyasını (phenogroups.csv) virtual-clinic klasörüne indir; var olan
+dosyaları yeniden indirme. Bir dosyanın adresi, dosyanın adı şu adresin sonuna eklenerek
+oluşturulmaktadır:
 https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/
-adresinden virtual-clinic klasörüne indir; var olan dosyaları yeniden indirme. Kaydı ve izlem
-verisini patient_id üzerinden birleştir; izlem verisinde followup_months (ay) ve event (ölüm ya da
-kalp yetersizliği nedeniyle yatış için 1, sansürlü hasta için 0) sütunları bulunmaktadır.
-main_diagnosis değeri HFrEF ya da HFpEF olan hastaları hf adlı bir tabloda tut.
-2. age, bmi, egfr, lvef, ntprobnp (doğal logaritması), lavi, e_e_prime, lv_mass_index ve tapse_mm
-olmak üzere dokuz değişkeni StandardScaler ile standartlaştır. 2 ile 6 arasındaki k değerleri için
-n_init=10 ve random_state=2026 ile KMeans kur ve her k için WCSS ve ortalama siluet değerini yazdır.
-3. k=3 ile KMeans kur. Kümeleri ortalamalarına göre hf tablosunun cluster_name sütununda adlandır:
+Kaydı ve izlem verisini patient_id sütunu üzerinden birleştir. İzlem dosyasında followup_months (ay)
+ve event (ölüm ya da kalp yetersizliği nedeniyle yatış için 1, sansürlü hasta için 0) sütunları
+bulunmaktadır. Kalp yetersizliği olan hastaları, yani main_diagnosis değeri HFrEF ya da HFpEF
+olanları hf adlı bir tabloda tut.
+2. Kalp yetersizliği olan hastalarda age, bmi, egfr, lvef, ntprobnp (doğal logaritmasını kullan),
+lavi, e_e_prime, lv_mass_index ve tapse_mm olmak üzere dokuz değişkeni, her birinin ortalaması 0 ve
+standart sapması 1 olacak biçimde standartlaştır. Her k değeri için (2'den 6'ya kadar) k-means
+kümelemesini 10 farklı başlangıçla çalıştır ve en iyi sonucu al. Her k için WCSS ve ortalama siluet
+değerini yazdır.
+3. Aynı biçimde k = 3 ile k-means kümelemesini çalıştır. Kümeleri ortalamalarına göre adlandır:
 Ortalama lvef değeri en düşük küme "düşük ejeksiyon fraksiyonu", diğer ikisinden daha yaşlı olanı
-"daha yaşlı, kardiyorenal", daha genç olanı ise "daha genç, metabolik" olsun.
-4. lifelines'ın KaplanMeierFitter sınıfıyla her kümenin eğrisini tahmin et. Her küme için hasta
+"daha yaşlı, kardiyorenal", daha genç olanı ise "daha genç, metabolik" olsun; adları hf tablosunda
+cluster_name adlı bir sütunda sakla.
+4. Her kümenin Kaplan-Meier eğrisini lifelines kütüphanesiyle tahmin et. Her küme için hasta
 sayısını, HFpEF olan hasta sayısını, age, lvef, egfr ve lavi ortalamalarını, af görülen hastaların
 yüzde olarak oranını, olay sayısını ve 12. ve 24. aylardaki tahminleri içeren bir tablo yazdır. Üç
-kümeyi multivariate_logrank_test ile, HFrEF ile HFpEF'i de logrank_test ile karşılaştır.
-5. phenogroups.csv dosyasını (patient_id ve phenogroup sütunları) hf tablosuna bağla, cluster_name
-ve phenogroup sütunlarının çapraz tablosunu ve düzeltilmiş Rand indeksini yazdır ve kümelerin
-Kaplan-Meier eğrilerini çapraz tablonun yanında çiz.
-6. ipywidgets ile küçük bir arayüz hazırla: 407 hastayı içeren ve VC-0303 ile başlayan bir Dropdown;
-seçilen hastanın age, sex, tanı, lvef, egfr, ntprobnp, lavi, e_e_prime, af ve diabetes değerlerini,
-kümesini ve kümesinin 12. ve 24. aylardaki tahminlerini gösteren bir HTML öğesi; ve üç kümenin
-Kaplan-Meier eğrilerini, hastanın kümesi kalın çizgiyle ve güven bandıyla gösterilecek biçimde
-içeren bir Image öğesi.
-7. VC-0303'ün kümesinin adını case_cluster_name adıyla sakla.
+kümeyi üç gruplu bir log-rank testiyle, HFrEF ile HFpEF'i de log-rank testiyle karşılaştır.
+5. Fenogrup dosyasını (patient_id ve phenogroup sütunları) hf tablosuna bağla. Bu tabloda
+cluster_name ve phenogroup sütunlarından bir çapraz tablo oluştur; çapraz tabloyu ve düzeltilmiş
+Rand indeksini yazdır ve kümelerin Kaplan-Meier eğrilerini çapraz tablonun yanında çiz.
+6. Küçük bir etkileşimli arayüz hazırla: Bir seçim listesi 407 hastayı içersin ve VC-0303 ile
+başlasın. Listenin altında seçilen hastanın age, sex, tanı, lvef, egfr, ntprobnp, lavi, e_e_prime,
+af ve diabetes değerleri, kümesi ve kümesinin 12. ve 24. aylardaki tahminleri gösterilsin; yanında
+üç kümenin Kaplan-Meier eğrileri yer alsın ve hastanın kümesi kalın çizgiyle ve güven bandıyla
+gösterilsin.
+7. VC-0303 numaralı hastanın kümesinin adını case_cluster_name adıyla sakla.
 ```
 
 **Beklenen sonuç.** hf tablosunda kalp yetersizliği olan 407 hasta bulunmaktadır, case_cluster_name daha yaşlı, kardiyorenal kümedir ve kalp yetersizliği biriminin ekranı hücrenin altında görüntülenmektedir.

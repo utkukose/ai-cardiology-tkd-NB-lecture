@@ -43,29 +43,33 @@ The prompts contain no patient data, and no patient data may be added to them. R
 #### Prompt 1.1: The Cleveland data, a regression line and a pipeline
 
 ```text
-Write an application in Python that runs in a single code cell.
-1. Download the Cleveland data of the UCI Heart Disease collection from
+Write an application in Python that runs in a single code cell. Use the number 2026 wherever
+randomness is needed.
+1. Download the Cleveland file of the UCI Heart Disease data set into the folder uci-heart-disease;
+do not download it again if the file is there. The file is at this address:
 https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/uci-heart-disease/processed.cleveland.data
-into the folder uci-heart-disease, unless the file already exists. The file has no header row; its
-14 columns are age, sex, cp, trestbps, chol, fbs, restecg, thalach, exang, oldpeak, slope, ca, thal
-and num, and missing values are written as "?". Add the column disease: 1 when num is above 0,
-otherwise 0.
-2. Print the number of missing values of each column that has any.
-3. Split the patients with train_test_split into a training set of 75 percent and a test set of 25
-percent, stratified by disease, with random_state=2026.
-4. Fit a LinearRegression of the highest heart rate thalach on age to the training set. Print its
-slope and intercept and its R² on the test set. Keep the slope under the name line_slope and the R²
-under the name line_r2.
-5. Compare on the test set the mean absolute error of the line with that of the rule 220 minus age
-and of the equation 208 - 0.7 × age.
-6. Build a pipeline of SimpleImputer with the median, StandardScaler and LinearRegression for
-thalach with the variables age, sex, trestbps, chol, ca, exang and oldpeak. Fit it to the training
-set and keep its R² on the test set under the name pipeline_r2.
+The file has no header line, and each row is a patient; its 14 columns are, in order, age, sex, cp,
+trestbps, chol, fbs, restecg, thalach, exang, oldpeak, slope, ca, thal and num, and missing values
+are written as a question mark (?). The disease column (disease) is 1 when num is above 0 and 0
+otherwise.
+2. Print the number of missing values in every column that has missing values.
+3. Put 25 percent of the patients into the test set, keeping the share of disease, and the rest into
+the training set.
+4. Fit a linear regression that predicts the highest heart rate (thalach) from age on the training
+set. Print its slope, its intercept and its R² on the test set; keep the slope under the name
+line_slope and the R² under the name line_r2.
+5. On the test set, compare the mean absolute error of the line with that of the rule 220 − age and
+of the equation 208 − 0.7 × age.
+6. Build a pipeline of three steps for thalach with the variables age, sex, trestbps, chol, ca,
+exang and oldpeak: the missing values are filled with the median of the training set, the variables
+are standardised with the mean and the standard deviation of the training set, and a linear
+regression is fitted. Fit the pipeline on the training set and keep its R² on the test set under the
+name pipeline_r2.
 7. Draw the test patients with age on the x axis and thalach on the y axis, together with the line
 and the two rules.
 ```
 
-**Expected result.** line_slope is -0.964 bpm per year, line_r2 is 0.164 and pipeline_r2 is 0.314.
+**Expected result.** line_slope is −0.964 bpm per year, line_r2 is 0.164 and pipeline_r2 is 0.314.
 
 ### Application 1.2: The CAD model of the registry
 
@@ -74,22 +78,24 @@ and the two rules.
 #### Prompt 1.2: The model of CAD of the registry
 
 ```text
-Write an application in Python that runs in a single code cell.
-1. Download the registry of a virtual cardiology clinic from
+Write an application in Python that runs in a single code cell. Use the number 2026 wherever
+randomness is needed.
+1. Download the registry of 2,000 patients of a virtual cardiology clinic into the folder
+virtual-clinic as registry_2000.csv; do not download it again if the file is there. The file is at
+this address:
 https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/registry_2000.csv
-into the folder virtual-clinic, unless the file already exists. It has one row per patient; the
-columns used here are patient_id, age (years), sex (F or M), smoker, diabetes, hypertension and
-family_history (1 yes, 0 no), ldl and hdl (mg/dL) and cad (coronary artery disease at angiography, 1
-yes, 0 no).
-2. Make a table of eight risk factors with these names and this coding: age_per_10y = (age - 60) /
-10, male = 1 for sex M, smoker, diabetes, hypertension, ldl_per_40 = (ldl - 130) / 40, hdl_per_15 =
-(hdl - 50) / 15 and family_history.
-3. Split the patients with train_test_split into a training set of 70 percent and a test set of 30
-percent, stratified by cad, with random_state=2026.
-4. Fit a LogisticRegression without a penalty (C=np.inf, max_iter=1000) to the training set and keep
-it under the name model.
-5. The true effects with which the data were generated are: intercept -1.15, age_per_10y 0.55, male
-0.90, smoker 0.60, diabetes 0.50, hypertension 0.40, ldl_per_40 0.45, hdl_per_15 -0.35,
+The registry has one row per patient; the columns used here are patient_id (number of the patient),
+age (years), sex (F or M), smoker, diabetes, hypertension and family_history (1 yes, 0 no), ldl and
+hdl (mg/dL) and cad (coronary artery disease at angiography, 1 yes, 0 no).
+2. Make a table of eight risk factors with these names and this coding:
+age_per_10y = (age − 60) / 10, male (1 for sex M, 0 otherwise), smoker, diabetes, hypertension,
+ldl_per_40 = (ldl − 130) / 40, hdl_per_15 = (hdl − 50) / 15 and family_history.
+3. Put 30 percent of the patients into the test set, keeping the share of cad, and the rest into the
+training set.
+4. Fit a logistic regression without a penalty (without regularisation) with these eight variables
+on the training set, and keep its intercept under the name intercept.
+5. The true effects with which the data were generated are: intercept −1.15, age_per_10y 0.55, male
+0.90, smoker 0.60, diabetes 0.50, hypertension 0.40, ldl_per_40 0.45, hdl_per_15 −0.35 and
 family_history 0.40. Print a table with the learned and the true coefficients and their odds ratios,
 and draw them side by side in a horizontal bar chart.
 6. Compute the probability of CAD of patient VC-0246 with the model, keep it under the name p_case,
@@ -97,7 +103,7 @@ and print it together with the probability from the true effects and the value o
 patient.
 ```
 
-**Expected result.** p_case, the probability of VC-0246 from the model, is 0.779, and the intercept of model is -1.153.
+**Expected result.** p_case, the probability of VC-0246 from the model, is 0.779, and intercept, the intercept of the model, is −1.153.
 
 ### Application 1.3: Measuring the CAD model
 
@@ -106,24 +112,28 @@ patient.
 #### Prompt 1.3: The confusion matrix, the ROC curve and cross-validation
 
 ```text
-Write an application in Python that runs in a single code cell.
-1. Download the registry of a virtual cardiology clinic from
+Write an application in Python that runs in a single code cell. Use the number 2026 wherever
+randomness is needed.
+1. Download the registry of 2,000 patients of a virtual cardiology clinic into the folder
+virtual-clinic as registry_2000.csv; do not download it again if the file is there. The file is at
+this address:
 https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/registry_2000.csv
-into the folder virtual-clinic, unless the file already exists. It has one row per patient; the
-columns used here are age (years), sex (F or M), smoker, diabetes, hypertension and family_history
-(1 yes, 0 no), ldl and hdl (mg/dL) and cad (coronary artery disease, 1 yes, 0 no).
-2. Make a table of eight risk factors: age_per_10y = (age - 60) / 10, male = 1 for sex M, smoker,
-diabetes, hypertension, ldl_per_40 = (ldl - 130) / 40, hdl_per_15 = (hdl - 50) / 15 and
-family_history. Split the patients with train_test_split into 70 percent for training and 30 percent
-for testing, stratified by cad, with random_state=2026, and fit a LogisticRegression without a
-penalty (C=np.inf, max_iter=1000) to the training set.
+The registry has one row per patient; the columns used here are age (years), sex (F or M), smoker,
+diabetes, hypertension and family_history (1 yes, 0 no), ldl and hdl (mg/dL) and cad (coronary
+artery disease at angiography, 1 yes, 0 no).
+2. Make a table of eight risk factors with these names and this coding:
+age_per_10y = (age − 60) / 10, male (1 for sex M, 0 otherwise), smoker, diabetes, hypertension,
+ldl_per_40 = (ldl − 130) / 40, hdl_per_15 = (hdl − 50) / 15 and family_history. Put 30 percent of
+the patients into the test set, keeping the share of cad, and the rest into the training set, and
+fit a logistic regression without a penalty (without regularisation) with these eight variables on
+the training set.
 3. On the test set, print the confusion matrix at the threshold 0.5 and the sensitivity,
 specificity, PPV and NPV.
-4. Draw the ROC curve with the point of the threshold 0.5 and the point of the largest Youden index,
-print the AUC and keep it under the name cad_test_auc.
-5. Cross-validate the same model on all patients with StratifiedKFold (5 folds, shuffle=True,
-random_state=2026) and the AUC as the measure. Print the five values, their mean and their standard
-deviation, and keep the mean under the name cad_cv_auc.
+4. Draw the ROC curve with the point of the threshold 0.5 and the point where the Youden index
+(sensitivity + specificity − 1) is largest; print the AUC and keep it under the name cad_test_auc.
+5. Test the same model on all patients with a stratified five-fold cross-validation (the patients
+are shuffled before they are split into folds), and compute the AUC in each fold. Print the five
+values, their mean and their standard deviation, and keep the mean under the name cad_cv_auc.
 ```
 
 **Expected result.** cad_test_auc is 0.733 and cad_cv_auc is 0.753.
@@ -135,26 +145,31 @@ deviation, and keep the mean under the name cad_cv_auc.
 #### Prompt 1.4: A CAD prediction model with the Cleveland data, ROC curve and AUC analysis
 
 ```text
-Write an application in Python that runs in a single code cell.
-1. Download the Cleveland data of the UCI Heart Disease collection from
+Write an application in Python that runs in a single code cell. Use the number 2026 wherever
+randomness is needed.
+1. Download the Cleveland file of the UCI Heart Disease data set into the folder uci-heart-disease;
+do not download it again if the file is there. The file is at this address:
 https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/uci-heart-disease/processed.cleveland.data
-into the folder uci-heart-disease, unless the file already exists. The file has no header row; its
-14 columns are age, sex, cp, trestbps, chol, fbs, restecg, thalach, exang, oldpeak, slope, ca, thal
-and num, and missing values are written as "?". The outcome disease is 1 when num is above 0,
-otherwise 0.
+The file has no header line, and each row is a patient; its 14 columns are, in order, age, sex, cp,
+trestbps, chol, fbs, restecg, thalach, exang, oldpeak, slope, ca, thal and num, and missing values
+are written as a question mark (?). The disease column (disease) is 1 when num is above 0 and 0
+otherwise.
 2. Make the table of the model with the variables age, sex, trestbps, chol, thalach, exang and
-oldpeak and the chest pain cp as dummy variables with pd.get_dummies(drop_first=True). Split the
-patients with train_test_split into 75 percent for training and 25 percent for testing, stratified
-by disease, with random_state=2026.
-3. Fit a pipeline of StandardScaler and LogisticRegression(max_iter=1000) to the training set. On
-the test set, compute the AUC and keep it under the name mini_test_auc; print the confusion matrix
+oldpeak and three indicator columns made from the column cp, which gives the type of chest pain: for
+each of the values 2, 3 and 4 of cp, a column that is 1 when the patient has that type and 0
+otherwise; type 1 is the reference type. Put 25 percent of the patients into the test set, keeping
+the share of disease, and the rest into the training set.
+3. Fit on the training set a pipeline that standardises the variables with the mean and the standard
+deviation of the training set and then fits a logistic regression (C = 1 for the regularisation).
+Compute its AUC on the test set and keep it under the name mini_test_auc; print the confusion matrix
 at the threshold 0.5 with the sensitivity, specificity, PPV and NPV.
 4. Draw the ROC curve with the points of the threshold 0.5 and of the largest Youden index, and save
 it as cleveland_roc.png.
 5. Print and draw the odds ratios per standard deviation of the variables, sorted from the largest
 to the smallest.
-6. Cross-validate the pipeline on all patients with StratifiedKFold (5 folds, shuffle=True,
-random_state=2026) and the AUC as the measure; keep the mean under the name mini_cv_auc.
+6. Test the pipeline on all patients with a stratified five-fold cross-validation (the patients are
+shuffled before they are split into folds), and compute the AUC in each fold; keep the mean under
+the name mini_cv_auc.
 ```
 
 **Expected result.** mini_test_auc is 0.931 and mini_cv_auc is 0.871.
@@ -168,27 +183,30 @@ random_state=2026) and the AUC as the measure; keep the mean under the name mini
 #### Prompt 2.1: A tree, a forest and logistic regression for CAD
 
 ```text
-Write an application in Python that runs in a single code cell.
-1. Download the registry of a virtual cardiology clinic from
+Write an application in Python that runs in a single code cell. Use the number 2026 wherever
+randomness is needed.
+1. Download the registry of 2,000 patients of a virtual cardiology clinic into the folder
+virtual-clinic as registry_2000.csv; do not download it again if the file is there. The file is at
+this address:
 https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/registry_2000.csv
-into the folder virtual-clinic, unless the file already exists. It has one row per patient; the
-columns used here are age (years), sex (F or M), smoker, diabetes, hypertension and family_history
-(1 yes, 0 no), ldl and hdl (mg/dL) and cad (coronary artery disease, 1 yes, 0 no).
-2. Make a table X with the columns age, male (1 for sex M), smoker, diabetes, hypertension, ldl, hdl
-and family_history, and take cad as the outcome. Split the patients with train_test_split into 70
-percent for training and 30 percent for testing, stratified by cad, with random_state=2026.
-3. Fit a DecisionTreeClassifier with max_depth=3 and random_state=2026, draw it with plot_tree and
-keep its test AUC under the name tree_test_auc.
-4. Print the training and the test AUC of trees with the depths 1, 2, 3, 4, 5, 6, 8, 10 and without
-a limit.
-5. Fit a RandomForestClassifier with 300 trees, min_samples_leaf=20 and random_state=2026, keep its
-test AUC under the name forest_test_auc and draw its permutation importance on the test set with the
-AUC as the measure.
-6. Compare three models in one table: a pipeline of StandardScaler and LogisticRegression without a
-penalty (C=np.inf, max_iter=1000), the tree and the forest. For each, give the test AUC, the
-sensitivity and the specificity at the threshold 0.5 and the mean and the standard deviation of the
-AUC in five-fold cross-validation on all patients (StratifiedKFold, shuffle=True,
-random_state=2026).
+The registry has one row per patient; the columns used here are age (years), sex (F or M), smoker,
+diabetes, hypertension and family_history (1 yes, 0 no), ldl and hdl (mg/dL) and cad (coronary
+artery disease at angiography, 1 yes, 0 no).
+2. Make a table with the columns age, male (1 for sex M, 0 otherwise), smoker, diabetes,
+hypertension, ldl, hdl and family_history, and take the column cad as the outcome. Put 30 percent of
+the patients into the test set, keeping the share of cad, and the rest into the training set.
+3. Fit a decision tree with a depth of at most 3 on the training set, draw it with the numbers of
+patients in its nodes, and keep its test AUC under the name tree_test_auc.
+4. Print the training and the test AUC of trees with the depths 1, 2, 3, 4, 5, 6, 8 and 10 and of a
+tree without a limit on the depth.
+5. Fit a random forest of 300 trees with at least 20 patients in each leaf, keep its test AUC under
+the name forest_test_auc, and draw its permutation importance on the test set with the AUC as the
+measure.
+6. Compare three models in one table: a pipeline that standardises the variables and then fits a
+logistic regression without a penalty, the tree and the forest. For each, give the test AUC, the
+sensitivity and the specificity at the threshold 0.5, and the mean and the standard deviation of the
+AUC in a stratified five-fold cross-validation on all patients (the patients are shuffled before
+they are split into folds).
 ```
 
 **Expected result.** tree_test_auc is 0.695 and forest_test_auc is 0.720.
@@ -200,23 +218,28 @@ random_state=2026).
 #### Prompt 2.2: A rare event, class weights and SMOTE
 
 ```text
-Write an application in Python that runs in a single code cell.
-1. Download the files registry_2000.csv and followup.csv of a virtual cardiology clinic from
+Write an application in Python that runs in a single code cell. Use the number 2026 wherever
+randomness is needed.
+1. Download the registry of 2,000 patients (registry_2000.csv) and the follow-up file (followup.csv)
+of a virtual cardiology clinic into the folder virtual-clinic, skipping files that already exist.
+The address of a file is built by adding its name to the end of this address:
 https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/
-into the folder virtual-clinic, skipping files that already exist, and join them by the column
-patient_id. The follow-up has the columns followup_months (months) and event (1 for death or
-hospitalisation for heart failure, 0 for a censored patient).
+Join the two files by the column patient_id. The follow-up file has the columns followup_months
+(months) and event (1 for death or hospitalisation for heart failure, 0 for a censored patient).
 2. Define the outcome event_12m: 1 when event is 1 and followup_months is at most 12, otherwise 0.
 Print how many patients have this outcome.
-3. Use the six variables age, egfr, lvef, ntprobnp (its natural logarithm), af and diabetes. Split
-the patients with train_test_split into 70 percent for training and 30 percent for testing,
-stratified by event_12m, with random_state=2026.
-4. Compare three models fitted to the training set: a pipeline of StandardScaler and
-LogisticRegression(max_iter=1000); the same with class_weight="balanced"; and a pipeline of
-imbalanced-learn with StandardScaler, SMOTE(k_neighbors=5, random_state=2026) and
-LogisticRegression(max_iter=1000). On the test set, give for each the AUC, the average precision,
-the accuracy, the sensitivity and the PPV at the threshold 0.5 and the mean predicted risk, and
-print the observed rate of the outcome.
+3. Use the six variables age, egfr, lvef, ntprobnp (use its natural logarithm), af and diabetes. Put
+30 percent of the patients into the test set, keeping the share of event_12m, and the rest into the
+training set.
+4. Compare three models fitted on the training set. In all three, the variables are first
+standardised with the mean and the standard deviation of the training set, and the model is a
+logistic regression (C = 1 for the regularisation). The first model has no correction. In the
+second, the two classes are balanced with weights that are inversely proportional to their
+frequencies. In the third, after the standardisation, the SMOTE method (with 5 neighbours) makes
+synthetic patients until the events of the training set are as many as the patients without an
+event; SMOTE is not applied to the test set. On the test set, give for each model the AUC, the
+average precision, the accuracy, the sensitivity and the PPV at the threshold 0.5 and the mean
+predicted risk, and print the observed rate of the outcome.
 5. Keep the sensitivity of the model with SMOTE under the name smote_sensitivity and its mean
 predicted risk under the name smote_mean_risk.
 6. Draw the precision-recall curves of the three models with the prevalence as a dashed line.
@@ -233,26 +256,29 @@ predicted risk under the name smote_mean_risk.
 #### Prompt 3.1: Subgroups of heart failure with k-means, PCA, t-SNE and UMAP
 
 ```text
-Write an application in Python that runs in a single code cell.
-1. Download the registry of a virtual cardiology clinic from
+Write an application in Python that runs in a single code cell. Use the number 2026 wherever
+randomness is needed.
+1. Download the registry of 2,000 patients of a virtual cardiology clinic into the folder
+virtual-clinic as registry_2000.csv; do not download it again if the file is there. The file is at
+this address:
 https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/registry_2000.csv
-into the folder virtual-clinic, unless the file already exists. Keep the patients whose
-main_diagnosis is HFrEF or HFpEF in a table named hf.
-2. Standardise with StandardScaler the nine variables age (years), bmi (kg/m²), egfr (mL/min/1.73
-m²), lvef (%), ntprobnp (pg/mL, use its natural logarithm), lavi (mL/m²), e_e_prime, lv_mass_index
-(g/m²) and tapse_mm (mm).
-3. Fit KMeans with n_init=10 and random_state=2026 for k from 2 to 6; print a table with the WCSS
-and the mean silhouette and plot both against k.
-4. Fit KMeans with k=3 and store the cluster of every patient in the column cluster of hf. Name the
-clusters from their means: the cluster with the lowest mean lvef is "low ejection fraction", the
-older of the other two "older, cardiorenal" and the younger "younger, metabolic"; store the names in
-the column cluster_name. Keep the numbers of patients of the three clusters, sorted from the
-smallest, in a list named cluster_sizes.
+Keep the patients whose main_diagnosis is HFrEF or HFpEF in a table named hf.
+2. Standardise the nine variables age (years), bmi (kg/m²), egfr (mL/min/1.73 m²), lvef (%),
+ntprobnp (pg/mL; use its natural logarithm), lavi (mL/m²), e_e_prime, lv_mass_index (g/m²) and
+tapse_mm (mm), so that each has a mean of 0 and a standard deviation of 1.
+3. Run k-means clustering for every k from 2 to 6, each time with 10 different starts, and keep the
+best result. Print a table with the sum of the squared distances within the clusters (WCSS) and the
+mean silhouette, and plot both against k.
+4. Run k-means clustering in the same way with k = 3 and store the cluster of every patient in the
+column cluster of hf. Name the clusters from their means: the cluster with the lowest mean lvef is
+"low ejection fraction", the older of the other two "older, cardiorenal" and the younger "younger,
+metabolic"; store the names in the column cluster_name of hf. Keep the numbers of patients of the
+three clusters, sorted from the smallest, in a list named cluster_sizes.
 5. Print for each cluster the number of patients, the number with HFpEF, the means of age, bmi,
 egfr, lvef and lavi, the share of patients with af in percent and the median of ntprobnp.
-6. Draw the patients on three maps side by side, coloured by cluster_name: PCA with two components,
-TSNE with perplexity=30, init="pca" and random_state=2026, and UMAP of umap-learn with
-n_neighbors=15, min_dist=0.1 and random_state=2026. Give each map its silhouette in the title.
+6. Draw the patients in three maps side by side, coloured by the column cluster_name: a PCA with two
+components; a t-SNE with a perplexity of 30 that takes its starting positions from a PCA; and a UMAP
+with 15 neighbours and a minimum distance of 0.1. Write the silhouette of each map in its title.
 ```
 
 **Expected result.** cluster_sizes is [104, 127, 176].
@@ -265,17 +291,19 @@ n_neighbors=15, min_dist=0.1 and random_state=2026. Give each map its silhouette
 
 ```text
 Write an application in Python that runs in a single code cell.
-1. Download the files registry_2000.csv and followup.csv of a virtual cardiology clinic from
+1. Download the registry of 2,000 patients (registry_2000.csv) and the follow-up file (followup.csv)
+of a virtual cardiology clinic into the folder virtual-clinic, skipping files that already exist.
+The address of a file is built by adding its name to the end of this address:
 https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/
-into the folder virtual-clinic, skipping files that already exist. Join them by the column
-patient_id. The follow-up has the columns followup_months (months), event (1 for death or
-hospitalisation for heart failure, 0 for a censored patient) and event_type.
-2. Keep the patients whose main_diagnosis is HFrEF or HFpEF.
-3. With KaplanMeierFitter of the library lifelines, draw the Kaplan-Meier curves of HFrEF and HFpEF
-in one figure with their confidence bands, and print the estimates at 12, 24 and 36 months. Keep the
-estimates at 24 months under the names km24_hfref and km24_hfpef.
-4. Compare the two groups with logrank_test of lifelines, print the statistic and the p value and
-keep the p value under the name logrank_p.
+Join the two files by the column patient_id. The follow-up file has the columns followup_months
+(months), event (1 for death or hospitalisation for heart failure, 0 for a censored patient) and
+event_type.
+2. Take the patients whose main_diagnosis is HFrEF or HFpEF.
+3. With the lifelines library, draw the Kaplan-Meier curves of the patients with HFrEF and with
+HFpEF with their confidence bands in one figure, and print the estimates at 12, 24 and 36 months.
+Keep the estimates at 24 months under the names km24_hfref and km24_hfpef.
+4. Compare the two groups with the log-rank test, print the statistic and the p value, and keep the
+p value under the name logrank_p.
 ```
 
 **Expected result.** km24_hfref is 0.733, km24_hfpef is 0.788 and logrank_p is 0.19.
@@ -285,34 +313,37 @@ keep the p value under the name logrank_p.
 [Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-02/NB02_machine_learning_fundamentals.ipynb#scrollTo=project)
 
 ```text
-Write an application in Python that runs in a single code cell.
-1. Download the files registry_2000.csv, followup.csv and phenogroups.csv of a virtual cardiology
-clinic from
+Write an application in Python that runs in a single code cell. Use the number 2026 wherever
+randomness is needed.
+1. Download the registry of 2,000 patients (registry_2000.csv), the follow-up file (followup.csv)
+and the file of the phenogroups (phenogroups.csv) of a virtual cardiology clinic into the folder
+virtual-clinic, skipping files that already exist. The address of a file is built by adding its name
+to the end of this address:
 https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/
-into the folder virtual-clinic, skipping files that already exist. Join the registry and the
-follow-up by patient_id; the follow-up has followup_months (months) and event (1 for death or
-hospitalisation for heart failure, 0 for a censored patient). Keep the patients whose main_diagnosis
-is HFrEF or HFpEF in a table named hf.
-2. Standardise with StandardScaler the nine variables age, bmi, egfr, lvef, ntprobnp (its natural
-logarithm), lavi, e_e_prime, lv_mass_index and tapse_mm. Fit KMeans with n_init=10 and
-random_state=2026 for k from 2 to 6 and print the WCSS and the mean silhouette of each k.
-3. Fit KMeans with k=3. Name the clusters from their means in the column cluster_name of hf: the
+Join the registry and the follow-up by the column patient_id. The follow-up file has the columns
+followup_months (months) and event (1 for death or hospitalisation for heart failure, 0 for a
+censored patient). Keep the patients whose main_diagnosis is HFrEF or HFpEF in a table named hf.
+2. Standardise the nine variables age, bmi, egfr, lvef, ntprobnp (use its natural logarithm), lavi,
+e_e_prime, lv_mass_index and tapse_mm, so that each has a mean of 0 and a standard deviation of 1.
+Run k-means clustering for every k from 2 to 6, each time with 10 different starts, and keep the
+best result. Print the WCSS and the mean silhouette for each k.
+3. Run k-means clustering in the same way with k = 3. Name the clusters from their means: the
 cluster with the lowest mean lvef is "low ejection fraction", the older of the other two "older,
-cardiorenal" and the younger "younger, metabolic".
-4. With KaplanMeierFitter of lifelines, estimate the curve of each cluster. Print a table with, for
-each cluster, the number of patients, the number with HFpEF, the means of age, lvef, egfr and lavi,
-the share of patients with af in percent, the number of events and the estimates at 12 and 24
-months. Compare the three clusters with multivariate_logrank_test and HFrEF with HFpEF with
-logrank_test.
-5. Join phenogroups.csv (columns patient_id and phenogroup) to hf, print the cross table of
-cluster_name and phenogroup and the adjusted Rand index, and draw the Kaplan-Meier curves of the
-clusters next to the cross table.
-6. Make a small interface with ipywidgets: a Dropdown with the 407 patients, starting with VC-0303,
-an HTML widget with the age, sex, diagnosis, lvef, egfr, ntprobnp, lavi, e_e_prime, af and diabetes
-of the chosen patient, its cluster and the estimates of its cluster at 12 and 24 months, and an
-Image widget with the Kaplan-Meier curves of the three clusters, in which the cluster of the patient
-is drawn thick with its confidence band.
-7. Keep the name of the cluster of VC-0303 under the name case_cluster_name.
+cardiorenal" and the younger "younger, metabolic"; store the names in the column cluster_name of hf.
+4. With the lifelines library, estimate the Kaplan-Meier curve of each cluster. Print a table with,
+for each cluster, the number of patients, the number with HFpEF, the means of age, lvef, egfr and
+lavi, the share of patients with af in percent, the number of events and the estimates at 12 and 24
+months. Compare the three clusters with a log-rank test for three groups, and HFrEF with HFpEF with
+the log-rank test.
+5. Join the file of the phenogroups (columns patient_id and phenogroup) to hf. Print a cross table
+of the columns cluster_name and phenogroup and the adjusted Rand index, and draw the Kaplan-Meier
+curves of the clusters next to the cross table.
+6. Make a small interactive interface: a selection list holds the 407 patients and starts with
+VC-0303. Below it, the age, sex, diagnosis, lvef, egfr, ntprobnp, lavi, e_e_prime, af and diabetes
+of the selected patient, its cluster and the estimates of its cluster at 12 and 24 months are shown;
+next to them, the Kaplan-Meier curves of the three clusters appear, with the cluster of the patient
+as a thick line with its confidence band.
+7. Keep the name of the cluster of patient VC-0303 under the name case_cluster_name.
 ```
 
 **Expected result.** The table hf holds the 407 patients with heart failure, case_cluster_name is the older, cardiorenal cluster, and the screen of the heart failure service appears below the cell.
