@@ -54,10 +54,10 @@ the number of beats with each label.
 5. For each patient, compute the mean heart rate as 60000 divided by the mean RR interval and print
 it with one decimal. Keep the value of VC-0317 under the name mean_hr_case and the number of
 tachycardic beats of VC-0316 under the name tachycardia_af.
-6. VC-0317 is 149 cm tall and weighs 70.7 kg. Compute her body mass index (weight in kg divided by
-the square of the height in m) and her body surface area with the formula of Mosteller, the square
-root of height in cm times weight in kg divided by 3600. Print both with two decimals and keep the
-body surface area under the name bsa.
+6. Patient VC-0317 is 149 cm tall and weighs 70.7 kg. Compute her body mass index (weight in kg
+divided by the square of the height in m) and her body surface area with the formula of Mosteller,
+the square root of height in cm times weight in kg divided by 3600. Print both with two decimals and
+keep the body surface area under the name bsa.
 ```
 
 **Expected result.** mean_hr_case is 84.9 bpm, tachycardia_af is 4 and bsa is 1.71 m².
@@ -70,18 +70,18 @@ body surface area under the name bsa.
 
 ```text
 Write an application in Python that runs in a single code cell.
-1. Download the patient registry of a virtual cardiology clinic from
+1. Download the patient registry of a virtual cardiology clinic into the folder virtual-clinic as
+registry.csv; do not download it again if the file is there. The file is at this address:
 https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/registry.csv
-into the folder virtual-clinic as registry.csv, unless the file is already there, and read it with
-pandas. Each row is a synthetic patient. The columns used here are main_diagnosis (none, CCS, ACS,
-HFpEF, HFrEF), lvef (left ventricular ejection fraction in percent) and ntprobnp (NT-proBNP in
-pg/mL).
+Each row is a synthetic patient. The columns used here are main_diagnosis (none, CCS, ACS, HFpEF,
+HFrEF), lvef (left ventricular ejection fraction in percent) and ntprobnp (NT-proBNP in pg/mL).
 2. Print the number of patients and the number of missing values in every column that has missing
 values.
-3. Make a table named summary with one row per main diagnosis and the columns n (number of
-patients), lvef_mean (mean LVEF, one decimal), lvef_median and ntprobnp_median. Print it.
-4. Add a column lvef_group: "reduced" below 40 percent, "mildly reduced" from 40 to 49 percent and
-"preserved" at 50 percent or more. Print how many patients are in each group.
+3. Make a table named summary with one row per main diagnosis, the rows named after the diagnosis,
+and the columns n (number of patients), lvef_mean (mean LVEF, one decimal), lvef_median and
+ntprobnp_median. Print it.
+4. Add a column lvef_group to the registry: "reduced" below 40 percent, "mildly reduced" from 40 to
+49 percent and "preserved" at 50 percent or more. Print how many patients are in each group.
 5. Draw a figure with two panels: on the left a histogram of the LVEF of all patients with 20 bins,
 on the right box plots of the LVEF for each main diagnosis. Label the axes with their units.
 ```
@@ -96,20 +96,22 @@ on the right box plots of the LVEF for each main diagnosis. Label the axes with 
 
 ```text
 Write an application in Python that runs in a single code cell.
-1. Download the Cleveland data of the UCI Heart Disease collection from
+1. Download the Cleveland file of the UCI Heart Disease data set into the folder uci-heart-disease;
+do not download it again if the file is there. The file is at this address:
 https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/uci-heart-disease/processed.cleveland.data
-into the folder uci-heart-disease, unless the file is already there. The file has no header line.
-Its 14 columns are age, sex, cp, trestbps, chol, fbs, restecg, thalach, exang, oldpeak, slope, ca,
-thal and num, and missing values are written as ?. Read it with pandas.
+The file has no header line; its 14 columns are, in order, age, sex, cp, trestbps, chol, fbs,
+restecg, thalach, exang, oldpeak, slope, ca, thal and num, and missing values are written as a
+question mark (?).
 2. Print the number of patients and the number of missing values in every column that has missing
 values.
-3. Add a column disease that is 1 when num is greater than 0 and 0 otherwise. Keep the number of
+3. The disease column (disease) is 1 when num is above 0 and 0 otherwise. Keep the number of
 patients with disease under the name disease_count.
 4. Print the mean of age, trestbps, chol, thalach and oldpeak for the patients without and with
 disease, with one decimal.
-5. Make a cross table of the chest pain cp (1 typical angina, 2 atypical angina, 3 non-anginal pain,
-4 asymptomatic) and disease, with the counts and the share of disease in each row in percent. Keep
-the share of disease among the asymptomatic patients under the name asymptomatic_share.
+5. Make a cross table of the column cp, which gives the type of chest pain (1 typical angina, 2
+atypical angina, 3 non-anginal pain, 4 asymptomatic), and the column disease, with the counts and
+the share of disease in each row in percent. Keep the share of disease among the asymptomatic
+patients, in percent, under the name asymptomatic_share.
 6. Draw a figure with two panels: on the left the histograms of age for the two groups in the same
 panel, on the right box plots of thalach for the two groups. Label the axes with their units.
 ```
@@ -126,20 +128,21 @@ panel, on the right box plots of thalach for the two groups. Label the axes with
 
 ```text
 Write an application in Python that runs in a single code cell.
-1. Download the 12-lead ECG of patient VC-0317 from
+1. Download the 12-lead ECG of patient VC-0317 into the folder virtual-clinic/ecg as VC-0317.csv; do
+not download it again if the file is there. The file is at this address:
 https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/ecg/VC-0317.csv
-into the folder virtual-clinic/ecg, unless the file is already there. The file has one column per
-lead (I, II, III, aVR, aVL, aVF, V1 to V6) in millivolts and one row per sample, recorded at 500
-samples per second for 10 seconds. Also download the patient registry from
+The file has one column per lead (I, II, III, aVR, aVL, aVF, V1 to V6) in millivolts and one row per
+sample, recorded at 500 samples per second for 10 seconds. Also download the patient registry into
+the folder virtual-clinic as registry.csv, unless the file is already there. The file is at this
+address:
 https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/registry.csv
-into the folder virtual-clinic; its column ecg_qt holds the reference QT interval of every patient
-in ms (column patient_id).
+Its column ecg_qt holds the reference QT interval of every patient in ms (column patient_id).
 2. Build the time axis in seconds and draw the 10 seconds of lead II on the grid of ECG paper: small
 boxes of 0.04 s and 0.1 mV, large boxes of 0.2 s and 0.5 mV, with 0.2 s and 0.5 mV equally long.
-3. Find the R peaks of lead II with scipy.signal.find_peaks (height 0.5 mV, distance 0.3 s), mark
-them on the plot, and print the number of peaks, the RR intervals in ms and the mean heart rate.
-Keep the heart rate under the name hr.
-4. Check Einthoven's law on every sample: Print the largest absolute value of II - (I + III) and
+3. Find the R peaks of lead II as the peaks that are at least 0.5 mV high and at least 0.3 s apart.
+Mark them on the plot, and print the number of peaks, the RR intervals in ms and the mean heart rate
+(60 divided by the mean RR interval in seconds). Keep the heart rate under the name hr.
+4. Check Einthoven's law on every sample: print the largest absolute value of II − (I + III) and
 keep it under the name einthoven_max.
 5. Correct the reference QT of VC-0317 with the mean RR interval in seconds, with Bazett's formula
 QT / RR^(1/2) and Fridericia's formula QT / RR^(1/3). Keep the results under the names qtc_bazett
@@ -159,20 +162,21 @@ and qtc_fridericia and print them with one decimal.
 ```text
 Write an application in Python that runs in a single code cell.
 1. Download the files 100.hea, 100.dat and 100.atr of record 100 of the MIT-BIH Arrhythmia Database
-from
+into the folder physionet/mitdb, skipping files that already exist. The address of a file is built
+by adding its name to the end of this address:
 https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/physionet/mitdb/
-into the folder physionet/mitdb, skipping files that already exist. Read the record with
-wfdb.rdrecord and the beat labels of the cardiologists with wfdb.rdann (extension atr). The first
-signal, MLII, is used; the sampling frequency is in record.fs.
+The record is in the WFDB format, and the beat labels of the cardiologists are in the file .atr. The
+first signal, MLII, is used; the sampling rate is written in the header file.
 2. Print how many labels of each symbol the record holds, and draw the first 10 seconds of MLII on
 the grid of ECG paper with every label written above its beat.
-3. Find the R peaks of MLII with NeuroKit2 (nk.ecg_clean, then nk.ecg_peaks). Compare them with the
-labels whose symbol is one of the beat symbols N L R B A a J S V r F e j n E / f Q ?: A labelled
-beat counts as found when a detection lies within 150 ms, and a detection counts as false when no
-labelled beat lies within 150 ms. Print TP, FN and FP and keep the sensitivity and the positive
-predictive value in percent under the names se_pct and ppv_pct.
+3. Find the R peaks of MLII with the default steps of the NeuroKit2 library for cleaning an ECG and
+finding R peaks. Compare the peaks found with the labels whose symbol is one of the beat symbols N L
+R B A a J S V r F e j n E / f Q ?: a labelled beat counts as found when a detection lies within
+150 ms, and a detection counts as false when no labelled beat lies within 150 ms. Print TP, FN and
+FP and keep the sensitivity and the positive predictive value in percent under the names se_pct and
+ppv_pct.
 4. Take the intervals between consecutive beats of the first 300 seconds whose two beats are both
-labelled N, in ms. Compute SDNN (standard deviation with N - 1) and RMSSD, keep them under the names
+labelled N, in ms. Compute SDNN (standard deviation with N − 1) and RMSSD, keep them under the names
 sdnn_ms and rmssd_ms and print them with one decimal. Draw the tachogram and the Poincaré plot of
 these intervals.
 ```
@@ -188,30 +192,34 @@ these intervals.
 ```text
 Write an application in Python that runs in a single code cell.
 1. Download the files s0010_re.hea, s0010_re.dat and s0010_re.xyz of patient 1 of the PTB Diagnostic
-ECG Database from
+ECG Database into the folder physionet/ptbdb/patient001, skipping files that already exist. The
+address of a file is built by adding its name to the end of this address:
 https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/physionet/ptbdb/patient001/
-into the folder physionet/ptbdb/patient001, skipping files that already exist, and read the record
-with wfdb.rdrecord. Its first 12 signals are the standard leads with the names i, ii, iii, avr, avl,
-avf and v1 to v6, at 1000 Hz.
-2. Draw the first 10 seconds in the standard layout on the grid of ECG paper (small boxes 0.04 s and
-0.1 mV, large boxes 0.2 s and 0.5 mV, 0.2 s and 0.5 mV equally long): three rows of four columns (I,
-aVR, V1, V4 / II, aVL, V2, V5 / III, aVF, V3, V6), each column 2.5 seconds, and a rhythm strip of
-lead II below them. Print the largest absolute value of II - (I + III).
-3. Download the ECG of patient VC-0317 from
+The record is in the WFDB format; its first 12 signals are the standard leads with the names i, ii,
+iii, avr, avl, avf and v1 to v6, recorded at 1000 samples per second.
+2. Draw the first 10 seconds in the standard layout on the grid of ECG paper: small boxes of 0.04 s
+and 0.1 mV, large boxes of 0.2 s and 0.5 mV, with 0.2 s and 0.5 mV equally long. The layout has
+three rows of four columns (I, aVR, V1, V4 / II, aVL, V2, V5 / III, aVF, V3, V6), each column 2.5
+seconds, and a rhythm strip of lead II below them. Print the largest absolute value of
+II − (I + III).
+3. Download the ECG of patient VC-0317 into the folder virtual-clinic/ecg as VC-0317.csv and the
+registry into the folder virtual-clinic as registry.csv, unless the files are already there. The
+files are at these addresses:
 https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/ecg/VC-0317.csv
-into the folder virtual-clinic/ecg and the registry from
 https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/registry.csv
-into the folder virtual-clinic, unless the files are already there. The ECG has one column per lead
-in mV at 500 samples per second; the registry has the reference values ecg_pr, ecg_qrs and ecg_qt in
-ms (column patient_id).
-4. Measure lead II of VC-0317 with NeuroKit2: nk.ecg_clean, nk.ecg_peaks and nk.ecg_delineate with
-method "dwt". For every beat, PR is ECG_R_Onsets minus ECG_P_Onsets, QRS is ECG_R_Offsets minus
-ECG_R_Onsets and QT is ECG_T_Offsets minus ECG_R_Onsets; take the median over the beats, leaving out
-missing values, and convert it to ms. Keep the results under the names pr_auto, qrs_auto and
-qt_auto.
-5. Correct qt_auto with Bazett's and Fridericia's formula, using the mean RR interval in seconds,
-and print a table of PR, QRS, QT, QTc Bazett and QTc Fridericia with the automatic and the reference
-values side by side.
+The ECG has one column per lead in mV at 500 samples per second. The registry (column patient_id)
+has ecg_hr in bpm and the reference values ecg_pr, ecg_qrs and ecg_qt in ms.
+4. Measure lead II of VC-0317 with the NeuroKit2 library. Clean the signal with the default method
+of the library, then find the R peaks and the onsets and offsets of the waves on the cleaned signal.
+For the waves, use the method of the library that is based on the wavelet transform (DWT). For every
+beat, PR is the time from the onset of the P wave to the onset of the R wave, QRS the time from the
+onset to the offset of the R wave, and QT the time from the onset of the R wave to the offset of the
+T wave. Take the median over the beats, leaving out missing values, and convert it to ms. Keep the
+results under the names pr_auto, qrs_auto and qt_auto.
+5. Correct the automatic QT with the mean RR interval in seconds and the reference QT with
+RR = 60 / ecg_hr, using Bazett's formula QT / RR^(1/2) and Fridericia's formula QT / RR^(1/3). Print
+a table of PR, QRS, QT, QTc Bazett and QTc Fridericia with the automatic and the reference values
+side by side.
 ```
 
 **Expected result.** pr_auto, qrs_auto and qt_auto are about 178, 108 and 408 ms.
@@ -222,31 +230,39 @@ values side by side.
 
 ```text
 Write an application in Python that runs in a single code cell.
-1. Download the patient registry of a virtual cardiology clinic from
+1. Download the patient registry of a virtual cardiology clinic into the folder virtual-clinic as
+registry.csv; do not download it again if the file is there. The file is at this address:
 https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/registry.csv
-into the folder virtual-clinic and the ECGs of the patients VC-0301 to VC-0324 from
-https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/ecg/<patient>.csv
-into the folder virtual-clinic/ecg, skipping files that already exist. Each ECG has one column per
-lead (I, II, III, aVR, aVL, aVF, V1 to V6) in mV at 500 samples per second for 10 seconds. The
-registry (column patient_id) holds sex (F or M), age and the reference values ecg_hr in bpm and
-ecg_pr, ecg_qrs and ecg_qt in ms; ecg_pr is empty in atrial fibrillation.
-2. Write a function that measures one lead with NeuroKit2: nk.ecg_clean, nk.ecg_peaks and
-nk.ecg_delineate with method "dwt". It returns the mean heart rate, the mean RR interval in seconds,
-the coefficient of variation of the RR intervals and the medians of PR (ECG_R_Onsets minus
-ECG_P_Onsets), QRS (ECG_R_Offsets minus ECG_R_Onsets) and QT (ECG_T_Offsets minus ECG_R_Onsets) in
-ms, leaving out missing values.
-3. Make a table named report with one row per patient, measured on lead II: heart rate; rhythm
-"regular" when the coefficient of variation is at most 0.10, otherwise "irregular"; PR (not reported
-in an irregular rhythm), QRS, QT, QTc by Bazett and by Fridericia; the reference values and the
-reference QTc by Fridericia with RR = 60 / ecg_hr; and flags for PR > 200 ms, QRS >= 120 ms and QTc
-by Fridericia >= 460 ms in women or >= 450 ms in men, for the automatic and for the reference
-values. Add a note when QRS or QT could not be measured.
-4. For the patients with a regular rhythm and a complete measurement, compute the bias and the 95
-percent limits of agreement (bias ± 1.96 SD of the differences) of PR, QRS and QT against the
-reference, draw the three Bland-Altman plots and print the patients whose automatic flags differ
-from the reference flags.
-5. Make a small interface with ipywidgets: a Dropdown with the 24 patients (starting with VC-0317)
-and an Output area that shows the report of the chosen patient as text and its 12 leads in the
+The registry (column patient_id) holds the sex (sex: F or M), the age (age), ecg_hr in bpm and the
+reference values ecg_pr, ecg_qrs and ecg_qt in ms; ecg_pr is empty in atrial fibrillation.
+2. Download the ECGs of the 24 patients from VC-0301 to VC-0324 into the folder virtual-clinic/ecg,
+skipping files that already exist. The address of an ECG file is built with the number of the
+patient; for example, the ECG of patient VC-0301 is at this address:
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/ecg/VC-0301.csv
+Each ECG has one column per lead (I, II, III, aVR, aVL, aVF, V1 to V6) in mV, recorded at 500
+samples per second for 10 seconds.
+3. Write a function that measures one lead with the NeuroKit2 library. Clean the signal with the
+default method of the library, then find the R peaks and the onsets and offsets of the waves on the
+cleaned signal. For the waves, use the method of the library that is based on the wavelet transform
+(DWT). The function returns the mean heart rate, the mean RR interval in seconds, the coefficient of
+variation of the RR intervals and the medians of PR, QRS and QT in ms, leaving out missing values.
+For every beat, PR is the time from the onset of the P wave to the onset of the R wave, QRS the time
+from the onset to the offset of the R wave, and QT the time from the onset of the R wave to the
+offset of the T wave.
+4. With the values measured on lead II, make a table named report with one row per patient, the rows
+named after the number of the patient: sex and age; heart rate; rhythm "regular" when the
+coefficient of variation is at most 0.10, "irregular" otherwise; PR (not reported in an irregular
+rhythm), QRS, QT, QTc Bazett and QTc Fridericia; the reference values and the reference QTc
+Fridericia computed with RR = 60 / ecg_hr; and the flags PR > 200 ms, QRS ≥ 120 ms and QTc
+Fridericia ≥ 460 ms in women and ≥ 450 ms in men, for the automatic and the reference values. Add a
+note that says that the ECG has to be measured by hand when QRS or QT could not be measured, and
+that PR is not reported when the rhythm is irregular.
+5. For the patients with a regular rhythm and a complete measurement, compute the systematic error
+(bias) and the 95 percent limits of agreement (bias ± 1.96 times the standard deviation of the
+differences) of PR, QRS and QT against the reference, draw the three Bland-Altman plots, and print
+the patients whose automatic flags differ from the reference flags.
+6. Make a small interactive interface: a selection list holds the 24 patients and starts with
+VC-0317; below it, the report of the selected patient is shown as text and its 12 leads in the
 standard layout on the grid of ECG paper.
 ```
 
