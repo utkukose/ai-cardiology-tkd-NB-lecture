@@ -514,7 +514,7 @@ rmssd, pnn50 ve sürüm 1.1'de sampen), mean ve sd (her sayının eğitim dakika
 standart sapması; cv ve rmssd için logaritmanın), coef (her sayının katsayısı), intercept ve
 threshold. Anahtarları alfabetik sıraya koy ve dosyanın metninin SHA-256 özetini (64 onaltılık
 basamak) her dosya için hesapla.
-4. Sanal klinikteki telemetri servisinin hasta tablosunu ve olay tablosunu indir; dosyalar varsa
+4. Sanal klinikteki telemetri servisine ait hasta tablosunu ve olay tablosunu indir; dosyalar varsa
 yeniden indirme. Tablolar şu adreslerdedir:
 https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/telemetry/ward.csv
 https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/telemetry/events.csv
