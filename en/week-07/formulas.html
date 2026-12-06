@@ -154,7 +154,7 @@ code.tex{white-space:pre-wrap}
 <p>The worked example of the lecture: a query $q = (1, 0)$ meets three tokens with the keys $k_1 = (2, 0)$, $k_2 = (0, 2)$ and $k_3 = (1, 1)$ and the values $v_1 = (1, 0)$, $v_2 = (0, 1)$ and $v_3 = (0.5, 0.5)$; here $d_k = 2$. Turn the query, a vector of length 1, and switch the division by $\sqrt{d_k}$ on or off; the figure draws the keys and the query and the weights of the three tokens.</p>
 <div class="stepcalc" id="sc-2"></div>
 <h3>Reading the result</h3>
-<p>The dot products are 2, 0 and 1; divided by $\sqrt{2} = 1.414$, the scores are 1.414, 0.000 and 0.707, and the softmax gives the weights 0.576, 0.140 and 0.284. The output is $(0.718, 0.282)$: The query takes most of its output from the token whose key points the same way. Without the division, the weights would be 0.665, 0.090 and 0.245, sharper.</p>
+<p>The dot products are 2, 0 and 1; divided by $\sqrt{2} = 1.4142$, the scores are 1.4142, 0.0000 and 0.7071, and the softmax gives the weights 0.576, 0.140 and 0.284. The output is $(0.718, 0.282)$: The query takes most of its output from the token whose key points the same way. Without the division, the weights would be 0.665, 0.090 and 0.245, sharper.</p>
 </section>
 <section class="fsec" id="f-3">
 <h2><span class="num">3.</span>The weights of a transformer block</h2>

@@ -154,7 +154,7 @@ code.tex{white-space:pre-wrap}
 <p>Konu anlatımındaki çözümlü örnekte $q = (1, 0)$ sorgusu, anahtarları $k_1 = (2, 0)$, $k_2 = (0, 2)$ ve $k_3 = (1, 1)$, değerleri $v_1 = (1, 0)$, $v_2 = (0, 1)$ ve $v_3 = (0{,}5;\ 0{,}5)$ olan üç token'la karşılaşmaktadır; burada $d_k = 2$'dir. Uzunluğu 1 olan sorguyu döndürebilir, $\sqrt{d_k}$ değerine bölmeyi açıp kapatabilirsiniz; şekilde anahtarlar, sorgu ve üç token'ın ağırlıkları görülmektedir.</p>
 <div class="stepcalc" id="sc-2"></div>
 <h3>Sonucun yorumu</h3>
-<p>İç çarpımlar 2, 0 ve 1'dir; $\sqrt{2} = 1{,}414$ değerine bölündüğünde puanlar 1,414; 0,000 ve 0,707 olmakta, softmax ise 0,576; 0,140 ve 0,284 ağırlıklarını vermektedir. Çıktı $(0{,}718;\ 0{,}282)$'dir: Sorgu çıktısının büyük bölümünü, anahtarı kendisiyle aynı yöne bakan token'dan almaktadır. Bölme yapılmasaydı ağırlıklar daha keskin olacak ve 0,665; 0,090 ve 0,245 değerlerini alacaktı.</p>
+<p>İç çarpımlar 2, 0 ve 1'dir; $\sqrt{2} = 1{,}4142$ değerine bölündüğünde puanlar 1,4142; 0,0000 ve 0,7071 olmakta, softmax ise 0,576; 0,140 ve 0,284 ağırlıklarını vermektedir. Çıktı $(0{,}718;\ 0{,}282)$'dir: Sorgu çıktısının büyük bölümünü, anahtarı kendisiyle aynı yöne bakan token'dan almaktadır. Bölme yapılmasaydı ağırlıklar daha keskin olacak ve 0,665; 0,090 ve 0,245 değerlerini alacaktı.</p>
 </section>
 <section class="fsec" id="f-3">
 <h2><span class="num">3.</span>Bir Transformer bloğunun ağırlıkları</h2>
