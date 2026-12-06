@@ -44,7 +44,7 @@ PTB veri tabanındaki kayıt, başlık dosyasında belirtildiği gibi, akut infe
 
 ## 4. haftanın veri setleri
 
-4. haftaya ait olarak depoda yalnızca CAMUS'un her dosyasını ve açık veri tabanındaki numarasını sıralayan `data/camus/camus_files.csv` dosya listesi bulunmaktadır. Python Notebook görüntüleri ve ağırlıkları kaynağından indirmekte ve kaydedildikleri yerden okumaktadır.
+4. haftaya ait olarak depoda yalnızca CAMUS'taki her dosyayı ve dosyanın açık veri tabanındaki numarasını sıralayan `data/camus/camus_files.csv` dosya listesi bulunmaktadır. Python Notebook görüntüleri ve ağırlıkları kaynağından indirmekte ve kaydedildikleri yerden okumaktadır.
 
 | Veri seti | Erişim | Kaynak ve lisans | Kullanıldığı yer |
 |---|---|---|---|
@@ -53,7 +53,7 @@ PTB veri tabanındaki kayıt, başlık dosyasında belirtildiği gibi, akut infe
 
 ## 5. haftanın veri setleri
 
-PTB-XL'in hiçbir kaydı depoda saklanmamaktadır: Python Notebook kayıtları PhysioNet'ten indirmektedir. Sanal kliniğin iki sentetik veri setinin dosyaları ise depoda yer almaktadır.
+PTB-XL'deki hiçbir kayıt depoda saklanmamaktadır: Python Notebook kayıtları PhysioNet'ten indirmektedir. Sanal kliniğin iki sentetik veri setindeki dosyalar ise depoda yer almaktadır.
 
 | Veri seti | Erişim | Kaynak ve lisans | Kullanıldığı yer |
 |---|---|---|---|
@@ -81,8 +81,8 @@ Sanal kliniğin sentetik anjiyogramları depodaki `data/virtual-clinic/angiogram
 | Sanal kliniğin sentetik koroner anjiyogramları: Anjiyografisi olan hastaların 6. haftanın kayıt sistemindeki lezyonlarından çizilen, sol ve sağ koroner arterin 512 × 512 piksellik görüntüleri. Depoda bu görüntülerden kesilmiş 64 × 64 piksellik yamalar (300 eğitim, 100 doğrulama ve 100 test hastasının 8.458 yaması), VC-2427 numaralı hastanın iki anjiyogramı ve kayıt sistemindeki 5.253 lezyon yer almaktadır. | Depodaki `data/virtual-clinic/angiograms` klasöründe `lesions.csv` lezyonları, `patches_training.npz`, `patches_validation.npz` ve `patches_test.npz` yamaları, `VC-2427_left.png` ve `VC-2427_right.png` vakanın anjiyogramlarını, `VC-2427_stenoses.csv` ise vakanın darlıklarını içermektedir. | Sentetik, eğitim için oluşturulmuştur; CC BY 4.0 | 7. hafta, 1. durak, 2.1, 3.1 ve 3.2 uygulamaları ve haftanın projesi |
 | CIFAR-10 [19]: 10 sınıftan 32 × 32 piksellik 60.000 renkli fotoğraf; 50.000 fotoğraf eğitim, 10.000 fotoğraf test için ayrılmıştır. | Python Notebook fotoğrafları torchvision aracılığıyla bir kez `cifar10` klasörüne indirmektedir (yaklaşık 170 MB). | Alex Krizhevsky, Vinod Nair ve Geoffrey Hinton, Toronto Üniversitesi; [CIFAR-10](https://www.cs.toronto.edu/~kriz/cifar.html). Veri setiyle birlikte bir lisans belirtilmemiştir; sayfası, veri setini kullananlardan teknik rapora atıf yapmalarını istemektedir. Eğitim fotoğrafları yalnızca öğretim için kullanmaktadır. | 7. hafta, 2.3 uygulaması |
 | ARCADE, Automatic Region-based Coronary Artery Disease diagnostics using X-ray angiography imagEs [17]: Darlık kümesi; uzmanların darlık oluşturan plakların sınırlarını çizdiği, 512 × 512 piksellik 1.500 X ışınlı koroner anjiyogram. Görüntülerin 1.000 tanesi eğitim, 200 tanesi doğrulama, 300 tanesi test için ayrılmıştır. | Python Notebook arşivi (451,6 MB) Zenodo'dan bir kez indirmekte, MD5 özetini denetlemekte ve yalnızca darlık kümesini `arcade` klasörüne açmaktadır. | [Zenodo'daki ARCADE](https://doi.org/10.5281/zenodo.10390295); Creative Commons CC0 1.0. Eğitimin bu görüntüleri gösteren şekilleri "ARCADE, Popov ve ark. 2024, CC0" notunu taşımaktadır. | 7. hafta, 3.2 ve 3.3 uygulamaları ve haftanın projesi |
-| ViT-B/16'nın ImageNet ağırlıkları [12, 18]: torchvision'ın ImageNet yarışmasının 1.000 sınıfıyla eğittiği Vision Transformer'ın ağırlıkları; 86,6 milyon parametre, yaklaşık 330 MB | Python Notebook ağırlıkları ilk kullanımda torchvision aracılığıyla bir kez indirmekte ve bilgisayardaki PyTorch önbelleğine kaydetmektedir. | Kodu BSD 3-Clause Lisansı altında olan [torchvision](https://pytorch.org/vision/stable/models/vision_transformer.html) ile dağıtılmaktadır. Ağırlıklar, koşulları ticari olmayan araştırmaya ve eğitime izin veren ImageNet ile eğitilmiştir; eğitim bu ağırlıkları yalnızca öğretim için kullanmaktadır. | 7. hafta, 2.1 uygulaması |
-| Hugging Face Hub'daki ViT-B/16 `google/vit-base-patch16-224` [12, 18]: ImageNet-21k ile önceden eğitilmiş ve ImageNet'in 1.000 sınıfıyla ince ayar yapılmış aynı mimari; 86,6 milyon parametre | Python Notebook yapılandırmayı ve ağırlıkları (yaklaşık 350 MB) ilk kullanımda transformers aracılığıyla bir kez indirmekte ve bilgisayardaki Hugging Face önbelleğine kaydetmektedir. | Google Research, [Hugging Face Hub](https://huggingface.co/google/vit-base-patch16-224) üzerinde; Apache 2.0 Lisansı | 7. hafta, 2.2 uygulaması |
+| ViT-B/16'nın ImageNet ağırlıkları [12, 18]: torchvision'da ImageNet yarışmasındaki 1.000 sınıfla eğitilmiş Vision Transformer ağırlıkları; 86,6 milyon parametre, yaklaşık 330 MB | Python Notebook ağırlıkları ilk kullanımda torchvision aracılığıyla bir kez indirmekte ve bilgisayardaki PyTorch önbelleğine kaydetmektedir. | Kodu BSD 3-Clause Lisansı altında olan [torchvision](https://pytorch.org/vision/stable/models/vision_transformer.html) ile dağıtılmaktadır. Ağırlıklar, koşulları ticari olmayan araştırmaya ve eğitime izin veren ImageNet ile eğitilmiştir; eğitim bu ağırlıkları yalnızca öğretim için kullanmaktadır. | 7. hafta, 2.1 uygulaması |
+| Hugging Face Hub'daki ViT-B/16 `google/vit-base-patch16-224` [12, 18]: ImageNet-21k ile önceden eğitilmiş ve ImageNet'teki 1.000 sınıfla ince ayar yapılmış aynı mimari; 86,6 milyon parametre | Python Notebook yapılandırmayı ve ağırlıkları (yaklaşık 350 MB) ilk kullanımda transformers aracılığıyla bir kez indirmekte ve bilgisayardaki Hugging Face önbelleğine kaydetmektedir. | Google Research, [Hugging Face Hub](https://huggingface.co/google/vit-base-patch16-224) üzerinde; Apache 2.0 Lisansı | 7. hafta, 2.2 uygulaması |
 
 ## 8. haftanın veri setleri
 
@@ -106,7 +106,7 @@ Sanal kliniğin göğüs ağrısı ünitesindeki başvurular ve bu başvuruları
 
 ## 10. haftanın veri setleri
 
-10. haftada iki veri seti kullanılmaktadır. Python Notebook, MIT-BIH Atriyal Fibrilasyon Veri Tabanı'nın 25 kaydının notasyon dosyalarını PhysioNet'ten indirmektedir (yaklaşık 2,5 MB); 2.3 ve 3.2 uygulamaları bunlara 08219 kaydının sinyal dosyasını eklemektedir (27,6 MB). Sanal kliniğin telemetri servisinin dosyaları depoda yer almaktadır (yaklaşık 13 MB) ve haftanın projesi bu dosyaları depodan indirmektedir.
+10. haftada iki veri seti kullanılmaktadır. Python Notebook, MIT-BIH Atriyal Fibrilasyon Veri Tabanı'ndaki 25 kaydın notasyon dosyalarını PhysioNet'ten indirmektedir (yaklaşık 2,5 MB); 2.3 ve 3.2 uygulamaları bunlara 08219 kaydının sinyal dosyasını eklemektedir (27,6 MB). Sanal kliniğin telemetri servisinin dosyaları depoda yer almaktadır (yaklaşık 13 MB) ve haftanın projesi bu dosyaları depodan indirmektedir.
 
 | Veri seti | Erişim | Kaynak ve lisans | Kullanıldığı yer |
 |---|---|---|---|

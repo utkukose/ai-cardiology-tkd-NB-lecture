@@ -271,7 +271,7 @@ auc_cnn, auc_vit ve auc_hybrid adlarıyla sakla.
 
 ```text
 Python ile tek bir kod hücresinde çalışan bir uygulama yaz. Derin öğrenme için PyTorch kullan.
-1. ARCADE veri setinin arşivini (451,6 MB) arcade klasörüne şu adresten indir:
+1. ARCADE veri setini içeren arşivi (451,6 MB) arcade klasörüne şu adresten indir:
 https://zenodo.org/records/10390295/files/arcade.zip?download=1
 Klasörde arcade/stenosis/test/annotations/test.json dosyası zaten varsa arşivi yeniden indirme.
 Arşivin MD5 özetinin c5b1973ade06f7dff210f878161e1a76 olduğunu denetle ve arşivden yalnızca adı
@@ -324,7 +324,7 @@ yamalardaki prevalansta hem de yüzde 2 prevalansta yazdır (p prevalans olmak �
 
 ```text
 Python ile tek bir kod hücresinde çalışan bir uygulama yaz. Derin öğrenme için PyTorch kullan.
-1. ARCADE veri setinin arşivini (451,6 MB) arcade klasörüne şu adresten indir:
+1. ARCADE veri setini içeren arşivi (451,6 MB) arcade klasörüne şu adresten indir:
 https://zenodo.org/records/10390295/files/arcade.zip?download=1
 Klasörde arcade/stenosis/test/annotations/test.json dosyası zaten varsa arşivi yeniden indirme.
 Arşivin MD5 özetinin c5b1973ade06f7dff210f878161e1a76 olduğunu denetle ve arşivden yalnızca adı
@@ -373,7 +373,7 @@ içeren test yamalarındaki ortalamayı share_pos, içermeyenlerdeki ortalamayı
 
 ```text
 Python ile tek bir kod hücresinde çalışan bir uygulama yaz. Derin öğrenme için PyTorch kullan.
-1. ARCADE veri setinin arşivini (451,6 MB) arcade klasörüne şu adresten indir:
+1. ARCADE veri setini içeren arşivi (451,6 MB) arcade klasörüne şu adresten indir:
 https://zenodo.org/records/10390295/files/arcade.zip?download=1
 Klasörde arcade/stenosis/test/annotations/test.json dosyası zaten varsa arşivi yeniden indirme.
 Arşivin MD5 özetinin c5b1973ade06f7dff210f878161e1a76 olduğunu denetle ve arşivden yalnızca adı

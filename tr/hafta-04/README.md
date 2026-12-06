@@ -51,7 +51,7 @@ Her konu ders sayfasında okunmakta ve varsa konuya ait etkileşimli lab bölüm
 
 ## Haftanın veri setleri
 
-Haftada iki veri seti kullanılmaktadır. Ders sayfasında her veri seti, ilk kullanıldığı yerde içeriğini gösteren tablolarla birlikte bir veri kutusunda tanıtılmaktadır; tablonun ilk sütunundaki adlar bu kutulara bağlantı vermektedir. İki veri setinin dosyaları da depoda tutulmamaktadır: Python Notebook'ta bu dosyalar, depodaki dosya listeleriyle indirilmektedir.
+Haftada iki veri seti kullanılmaktadır. Ders sayfasında her veri seti, ilk kullanıldığı yerde içeriğini gösteren tablolarla birlikte bir veri kutusunda tanıtılmaktadır; tablonun ilk sütunundaki adlar bu kutulara bağlantı vermektedir. İki veri setindeki dosyalar da depoda tutulmamaktadır: Python Notebook'ta bu dosyalar, depodaki dosya listeleriyle indirilmektedir.
 
 | Veri seti | Türü ve boyutu | Kullanıldığı yer | Dosyalar | Lisans |
 |---|---|---|---|---|
