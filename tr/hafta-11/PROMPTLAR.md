@@ -7,7 +7,7 @@ Türk Kardiyoloji Derneği · İlk sürüm: Kasım 2026
 
 Bu dosyada 11. haftanın bütün prompt (istem) metinleri bir arada verilmektedir. Bu metinler, Python Notebook'taki uygulamaların *Prompt ile uygulama* bölümlerinde yer alan promptlar, haftanın projesinin promptu ve düzeltme promptudur. Her promptla, verinin indirilmesinden sonuca kadar uygulamanın tamamı bir YZ aracına yazdırılmaktadır. GitHub'da her promptun sağ üst köşesinde bir kopyalama düğmesi bulunmaktadır.
 
-Promptlarda hasta verisi bulunmamaktadır ve promptlara hasta verisi eklenmemelidir. Gerçek hasta verileri yalnızca kurumun bilgisayarında işlenmelidir; bu veriler hiçbir zaman bir prompta, Google Colab'a ya da bir YZ aracına konmamalıdır.
+Promptlarda hasta verisi bulunmamaktadır ve promptlara hasta verisi eklenmemelidir. Gerçek hasta verileri yalnızca kurum bilgisayarında işlenmelidir; bu veriler hiçbir zaman bir prompta, Google Colab'a ya da bir YZ aracına konmamalıdır.
 
 1. [Bir promptun kullanımı](#bir-promptun-kullan%C4%B1m%C4%B1)
 2. [Durak 1: Soru, veri ve model: Örnek final projesinin ilk üç adımı](#durak-1-soru-veri-ve-model-%C3%B6rnek-final-projesinin-ilk-%C3%BC%C3%A7-ad%C4%B1m%C4%B1)

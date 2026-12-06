@@ -7,7 +7,7 @@ Türk Kardiyoloji Derneği · İlk sürüm: Kasım 2026
 
 Bu dosyada 10. haftanın bütün prompt (istem) metinleri bir arada verilmektedir. Bu metinler, Python Notebook'taki uygulamaların *Prompt ile uygulama* bölümlerinde yer alan promptlar, haftanın projesinin promptu ve düzeltme promptudur. Her promptla, verinin indirilmesinden sonuca kadar uygulamanın tamamı bir YZ aracına yazdırılmaktadır. GitHub'da her promptun sağ üst köşesinde bir kopyalama düğmesi bulunmaktadır.
 
-Promptlarda hasta verisi bulunmamaktadır ve promptlara hasta verisi eklenmemelidir. Gerçek hasta verileri yalnızca kurumun bilgisayarında işlenmelidir; bu veriler hiçbir zaman bir prompta, Google Colab'a ya da bir YZ aracına konmamalıdır.
+Promptlarda hasta verisi bulunmamaktadır ve promptlara hasta verisi eklenmemelidir. Gerçek hasta verileri yalnızca kurum bilgisayarında işlenmelidir; bu veriler hiçbir zaman bir prompta, Google Colab'a ya da bir YZ aracına konmamalıdır.
 
 1. [Bir promptun kullanımı](#bir-promptun-kullan%C4%B1m%C4%B1)
 2. [Durak 1: Prototipin AF modeli ve web arayüzü](#durak-1-prototipin-af-modeli-ve-web-aray%C3%BCz%C3%BC)
@@ -514,7 +514,7 @@ rmssd, pnn50 ve sürüm 1.1'de sampen), mean ve sd (her sayının eğitim dakika
 standart sapması; cv ve rmssd için logaritmanın), coef (her sayının katsayısı), intercept ve
 threshold. Anahtarları alfabetik sıraya koy ve dosyanın metninin SHA-256 özetini (64 onaltılık
 basamak) her dosya için hesapla.
-4. Sanal klinikteki telemetri servisine ait hasta tablosunu ve olay tablosunu indir; dosyalar varsa
+4. Sanal klinikte telemetri servisindeki hasta tablosunu ve olay tablosunu indir; dosyalar varsa
 yeniden indirme. Tablolar şu adreslerdedir:
 https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/telemetry/ward.csv
 https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/telemetry/events.csv

@@ -15,7 +15,7 @@ Haftaya doğrudan başlamak için **[haftanın ders sayfasını açınız](https
 
 ## Hafta hakkında
 
-Bu haftada fotoğraflarla eğitilmiş ağlar kardiyolojiye uyarlanmaktadır. ImageNet ile eğitilmiş EfficientNet-B0 ve DenseNet-121 ağlarıyla, herkese açık ACDC veri setindeki sine manyetik rezonans (MR) kesitlerinden önce dondurulmuş ağırlıklarla, ardından ince ayarla öznitelikler elde edilmektedir. Birkaç çekiliş üzerinden çizilen öğrenme eğrileri, her yaklaşımın az sayıda etiketli hastayla ne kadar başarılı olduğunu göstermektedir. Haftanın ikinci bölümünde bir U-Net ile herkese açık CAMUS veri setindeki apikal ekokardiyogramlarda sol ventrikülün sınırları çizilmekte, biplan disk yöntemiyle bu sınırlardan ejeksiyon fraksiyonu (EF) hesaplanmakta ve Bland-Altman analiziyle otomatik ölçüm uzmanın ölçümüyle karşılaştırılmaktadır. Her konu, Python Notebook'taki bir durakta Python ile adım adım ya da hazır bir prompt (istem) ile bir yapay zekâ (YZ) aracına yazdırılarak uygulanmaktadır. Haftanın projesinde sanal kliniğin ekokardiyografi laboratuvarında EF otomatik olarak ölçülmektedir.
+Bu haftada fotoğraflarla eğitilmiş ağlar kardiyolojiye uyarlanmaktadır. ImageNet ile eğitilmiş EfficientNet-B0 ve DenseNet-121 ağlarıyla, herkese açık ACDC veri setindeki sine manyetik rezonans (MR) kesitlerinden önce dondurulmuş ağırlıklarla, ardından ince ayarla öznitelikler elde edilmektedir. Birkaç çekiliş üzerinden çizilen öğrenme eğrileri, her yaklaşımın az sayıda etiketli hastayla ne kadar başarılı olduğunu göstermektedir. Haftanın ikinci bölümünde bir U-Net ile herkese açık CAMUS veri setindeki apikal ekokardiyogramlarda sol ventrikülün sınırları çizilmekte, biplan disk yöntemiyle bu sınırlardan ejeksiyon fraksiyonu (EF) hesaplanmakta ve Bland-Altman analiziyle otomatik ölçüm uzmanın ölçümüyle karşılaştırılmaktadır. Her konu, Python Notebook'taki bir durakta Python ile adım adım ya da hazır bir prompt (istem) ile bir yapay zekâ (YZ) aracına yazdırılarak uygulanmaktadır. Haftanın projesinde sanal klinikteki ekokardiyografi laboratuvarında EF otomatik olarak ölçülmektedir.
 
 Oturum 4 saat sürmektedir. Haftanın projesi için yaklaşık 3 saat ayrılmalıdır.
 
@@ -67,7 +67,7 @@ Haftada iki veri seti kullanılmaktadır. Ders sayfasında her veri seti, ilk ku
 
 ## Haftanın projesi: Otomatik ejeksiyon fraksiyonu
 
-Sanal kliniğin 4. aşamasında ekokardiyografi laboratuvarında ejeksiyon fraksiyonu otomatik olarak ölçülmektedir. Bu projede ölçüm, haftanın ikinci bölümündeki konuları bir araya getiren tek bir uygulama olarak kurulmaktadır. Uygulamada U-Net ile her hastanın dört karesinde SV boşluğunun, miyokardın ve sol atriyumun sınırları çizilmekte, biplan disk yöntemiyle bu sınırlardan EDV, ESV ve EF değerleri hesaplanmakta, Bland-Altman analiziyle de sonuçlar CAMUS veri setindeki 50 test hastasında uzmanın çizdiği sınırlardan elde edilen değerlerle karşılaştırılmaktadır. Laboratuvarın ekranı Python Notebook'taki küçük bir arayüzdür: Listeden bir test hastası seçildiğinde ekranda iki sınırla birlikte dört kare, hacimler, EF ve EF'nin aralığı görüntülenmektedir.
+Sanal klinikte 4. aşamada ekokardiyografi laboratuvarında ejeksiyon fraksiyonu otomatik olarak ölçülmektedir. Bu projede ölçüm, haftanın ikinci bölümündeki konuları bir araya getiren tek bir uygulama olarak kurulmaktadır. Uygulamada U-Net ile her hastanın dört karesinde SV boşluğunun, miyokardın ve sol atriyumun sınırları çizilmekte, biplan disk yöntemiyle bu sınırlardan EDV, ESV ve EF değerleri hesaplanmakta, Bland-Altman analiziyle de sonuçlar CAMUS veri setindeki 50 test hastasında uzmanın çizdiği sınırlardan elde edilen değerlerle karşılaştırılmaktadır. Laboratuvardaki ekran Python Notebook'taki küçük bir arayüzdür: Listeden bir test hastası seçildiğinde ekranda iki sınırla birlikte dört kare, hacimler, EF ve EF'nin aralığı görüntülenmektedir.
 
 > **Haftanın vakası.** CAMUS test kümesindeki 201 numaralı hasta 56 yaşında bir kadındır ve iki görüntüsünün kalitesi de iyidir. Uzmanın çizdiği sınırlardan elde edilen EF'si yüzde 42,1'dir. Laboratuvar bu hasta için EF'nin hangi aralığını bildirmelidir ve otomatik ölçüme ne kadar güvenilebilir?
 
@@ -75,7 +75,7 @@ Sanal kliniğin 4. aşamasında ekokardiyografi laboratuvarında ejeksiyon fraks
 
 *Ders sayfasının [haftanın projesi bölümündeki](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-04/ders.html#weekly-project) 3B animasyonda vaka adım adım izlenmektedir.*
 
-**Ne yapılacak?** Ekokardiyografi laboratuvarının uygulamasını Python Notebook'taki proje promptuyla ya da 3. durağın kodlarıyla adım adım kurunuz ve çalıştırınız. Ardından [rapor şablonuyla](../sablonlar/Rapor_Sablonu.docx) yazacağınız bir ya da iki sayfalık bir raporda dört soruyu cevaplayınız: U-Net SV boşluğunun sınırlarını görüntü türüne, faza ve görüntü kalitesine göre ne kadar iyi çizmektedir? Ağın EF, EDV ve ESV değerleri uzmanınkilerle ne kadar uyuşmaktadır ve bu uyum sınırlarını kendi laboratuvarınızda kabul eder misiniz? Kaç hastanın EF aralığı değişmektedir ve laboratuvar 201 numaralı hasta için ne bildirmelidir? EF farkı en büyük üç hastanın sınırları neyi göstermektedir ve ölçümün kullanıma alınmasından önce dış doğrulamasını nasıl planlarsınız? Haftanın YZ kullanım günlüğünü de rapora ekleyiniz.
+**Ne yapılacak?** Ekokardiyografi laboratuvarı için geliştirilen uygulamayı Python Notebook'taki proje promptuyla ya da 3. durağın kodlarıyla adım adım kurunuz ve çalıştırınız. Ardından [rapor şablonuyla](../sablonlar/Rapor_Sablonu.docx) yazacağınız bir ya da iki sayfalık bir raporda dört soruyu cevaplayınız: U-Net SV boşluğunun sınırlarını görüntü türüne, faza ve görüntü kalitesine göre ne kadar iyi çizmektedir? Ağın EF, EDV ve ESV değerleri uzmanınkilerle ne kadar uyuşmaktadır ve bu uyum sınırlarını kendi laboratuvarınızda kabul eder misiniz? Kaç hastanın EF aralığı değişmektedir ve laboratuvar 201 numaralı hasta için ne bildirmelidir? EF farkı en büyük üç hastanın sınırları neyi göstermektedir ve ölçümün kullanıma alınmasından önce dış doğrulamasını nasıl planlarsınız? Haftanın YZ kullanım günlüğünü de rapora ekleyiniz.
 
 **Ne teslim edilecek?** Projenin kodunu ve çıktılarını içeren Python Notebook, rapor ve YZ kullanım günlüğü teslim edilecektir. CAMUS görüntülerini içeren şekillerde, verinin kullanım koşullarının gerektirdiği gibi "CAMUS, CC BY-NC-SA 4.0" ibaresi yer almalı ve şekiller yalnızca ticari olmayan amaçlarla kullanılmalıdır.
 
@@ -93,7 +93,7 @@ Dört saatlik oturum, konuların sırasını izleyen aşağıdaki plana göre y�
 
 | Süre | Etkinlik |
 |---|---|
-| 0:00-0:10 | Sanal kliniğin bu haftaki aşaması kısaca tanıtılmaktadır. Python Notebook Google Colab'da açılmakta ve kurulum hücresi çalıştırılmaktadır. |
+| 0:00-0:10 | Sanal klinikte bu haftaki aşama kısaca tanıtılmaktadır. Python Notebook Google Colab'da açılmakta ve kurulum hücresi çalıştırılmaktadır. |
 | 0:10-0:25 | Konu 1'de ImageNet ile EfficientNet-B0 ve DenseNet-121 mimarileri anlatılmaktadır. |
 | 0:25-0:40 | Konu 2'de öznitelik çıkarımı ve ince ayar ile her birinin uygun olduğu durumlar anlatılmaktadır. |
 | 0:40-1:15 | Konu 3'te kardiyak hedefler için son katmanların değiştirilmesi ve ImageNet normalleştirmesi anlatılmaktadır. Ardından Python Notebook'taki 1. durağın iki uygulaması çalışılmaktadır. |
@@ -109,11 +109,11 @@ Dört saatlik oturum, konuların sırasını izleyen aşağıdaki plana göre y�
 
 ## Kendi verinizle
 
-Python Notebook, haftanın ölçümünün kendi kurumunuzdaki ekokardiyogramlarla nasıl çalıştırılabileceğini anlatan bir bölümle sona ermektedir. Bölümde apikal görüntülerin DICOM dosyaları olarak dışa aktarılması, pydicom ile okunması, sınırlar ve piksel boyutları ele alınmaktadır. Gerçek hasta verileri yalnızca kurumun bilgisayarında işlenmeli, Colab'a, başka bir bulut hizmetine ya da bir YZ aracına yüklenmemelidir. [Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-04/NB04_transfer_ogrenme.ipynb#scrollTo=own-data).
+Python Notebook, haftanın ölçümünün kendi kurumunuzdaki ekokardiyogramlarla nasıl çalıştırılabileceğini anlatan bir bölümle sona ermektedir. Bölümde apikal görüntülerin DICOM dosyaları olarak dışa aktarılması, pydicom ile okunması, sınırlar ve piksel boyutları ele alınmaktadır. Gerçek hasta verileri yalnızca kurum bilgisayarında işlenmeli, Colab'a, başka bir bulut hizmetine ya da bir YZ aracına yüklenmemelidir. [Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-04/NB04_transfer_ogrenme.ipynb#scrollTo=own-data).
 
 ## İsteğe bağlı araştırma ödevi
 
-PubMed'de, 2020 ya da sonrasında yayımlanmış ve ejeksiyon fraksiyonunu ekokardiyogramlardan derin öğrenmeyle otomatik olarak ölçüp uzmanlarla karşılaştıran bir çalışma bulunuz. Çalışmayı yarım sayfada özetleyiniz; özette hastalar ve cihazlar, referans ölçüm ve bu ölçümü kimin yaptığı, ağ, ortalama fark ve uyum sınırları ile modelin başka bir hastanenin hastalarında sınanıp sınanmadığı yer almalıdır. [Haftanın makalesindeki](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-04/ders.html#the-paper-of-the-week) üç soru özetinize yol gösterebilir. Bu ödev notlandırılmamaktadır.
+PubMed'de, 2020 ya da sonrasında yayımlanmış ve ejeksiyon fraksiyonunu ekokardiyogramlardan derin öğrenmeyle otomatik olarak ölçüp uzmanlarla karşılaştıran bir çalışma bulunuz. Çalışmayı yarım sayfada özetleyiniz; özette hastalar ve cihazlar, referans ölçüm ve bu ölçümü kimin yaptığı, ağ, ortalama fark ve uyum sınırları ile modelin başka bir hastanedeki hastalarda sınanıp sınanmadığı yer almalıdır. [Haftanın makalesindeki](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-04/ders.html#the-paper-of-the-week) üç soru özetinize yol gösterebilir. Bu ödev notlandırılmamaktadır.
 
 ## Gelecek hafta
 

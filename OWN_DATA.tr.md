@@ -5,9 +5,9 @@ Türk Kardiyoloji Derneği · İlk sürüm: Kasım 2026
 
 [Eğitimin ana sayfası](README.tr.md) · [English](OWN_DATA.md)
 
-Eğitimde sentetik hastalar ve açık araştırma verileri kullanılmaktadır; bu sayede her Python Notebook herkes için çalışabilmekte ve gerçek cevaplar bilinmektedir. Eğitimin asıl hedefi ise katılımcının kendi kliniğinin verileridir. Bu rehber, ders sayfalarındaki "Kendi verinizle" bölümlerinin hafta hafta anlattıklarını bir araya getirmektedir. Rehberde hangi sorunun hangi yönteme uyduğu, verilerin hastane sistemlerinden nasıl alındığı, yasanın ve etik kurulun neyi gerektirdiği ve analizin nerede yapılacağı anlatılmaktadır.
+Eğitimde sentetik hastalar ve açık araştırma verileri kullanılmaktadır; bu sayede her Python Notebook herkes için çalışabilmekte ve gerçek cevaplar bilinmektedir. Eğitimin asıl hedefi ise katılımcının kendi kliniğindeki verilerdir. Bu rehber, ders sayfalarındaki "Kendi verinizle" bölümlerinin hafta hafta anlattıklarını bir araya getirmektedir. Rehberde hangi sorunun hangi yönteme uyduğu, verilerin hastane sistemlerinden nasıl alındığı, yasanın ve etik kurulun neyi gerektirdiği ve analizin nerede yapılacağı anlatılmaktadır.
 
-Bu rehber yol göstermek amacıyla hazırlanmıştır ve hukuki görüş niteliği taşımaz. Her çalışmada son söz kurumun etik kuruluna, veri koruma sorumlusuna ve hukuk birimine aittir.
+Bu rehber yol göstermek amacıyla hazırlanmıştır ve hukuki görüş niteliği taşımaz. Her çalışmada son söz kurumdaki etik kurula, veri koruma sorumlusuna ve hukuk birimine aittir.
 
 ## 1. Veriden önce: Soru ve izinler
 
@@ -16,7 +16,7 @@ Bu rehber yol göstermek amacıyla hazırlanmıştır ve hukuki görüş niteli�
 | Açık bir soru | Tek bir sonuç, tek bir hasta grubu ve tek bir karar anı belirlenmelidir. Örneğin "Verilerimizde yapay zekâ ne bulur?" yerine "Düşük ejeksiyon fraksiyonlu kalp yetersizliği (HFrEF) olan hastalardan hangileri 12 ay içinde hastaneye yatar?" diye sorulmalıdır. |
 | Yazılı bir plan | Soru, hastalar, değişkenler, planlanan analiz ve örneklem büyüklüğü, veriler görülmeden önce yazılmalıdır. Bir öngörü modelinin örneklem büyüklüğü olay sayısına bağlıdır [1]. |
 | Etik kurul | Geriye dönük dosya taramaları dâhil, hasta verisiyle yapılan araştırmalar etik kurul onayı gerektirmektedir. |
-| Veri koruma | Sağlık verileri, Kişisel Verilerin Korunması Kanunu'na (KVKK) göre özel nitelikli kişisel verilerdir [2]. Bu verilerin nasıl işlenebileceğine kurum karar vermektedir; başvurulacak yerler kurumun veri koruma sorumlusu ve hukuk birimidir. |
+| Veri koruma | Sağlık verileri, Kişisel Verilerin Korunması Kanunu'na (KVKK) göre özel nitelikli kişisel verilerdir [2]. Bu verilerin nasıl işlenebileceğine kurum karar vermektedir; başvurulacak yerler kurumdaki veri koruma sorumlusu ve hukuk birimidir. |
 | Kurum | Hastane yönetiminin izni alınmalı, verilerin dışa aktarımı için de bilgi işlem ya da klinik mühendislik biriminden destek istenmelidir. |
 
 ## 2. Verileri hastane sistemlerinden dışa aktarmak
@@ -52,11 +52,11 @@ Bu rehber yol göstermek amacıyla hazırlanmıştır ve hukuki görüş niteli�
 
 Tablolardan kurulan öngörü modellerinde olay sayısı, hasta sayısından daha önemlidir; yayımlanmış yöntemlerde en küçük örneklem büyüklüğü, beklenen olay sayısından ve değişken sayısından hesaplanmaktadır [1]. Görüntüler için sabit bir sayı yoktur. Bir ağı sıfırdan eğitmek çok sayıda etiketli görüntü gerektirmektedir; önceden eğitilmiş ağlar ve 4. haftanın konusu olan transfer öğrenme bu ihtiyacı azaltmaktadır. Bir ön çalışmada başarımın eğitim görüntüsü sayısına karşı çizildiği öğrenme eğrisi, daha fazla verinin işe yarayıp yaramayacağını gösterebilir.
 
-Her durumda verilerin bir bölümü ilk modelden önce test kümesi olarak ayrılmalı ve en sonda yalnızca bir kez kullanılmalıdır. Hasta bakımında kullanılması düşünülen bir model, başka bir hastanenin ya da başka bir cihazın verileriyle yeniden sınanmalıdır; bu işleme dış doğrulama adı verilmektedir.
+Her durumda verilerin bir bölümü ilk modelden önce test kümesi olarak ayrılmalı ve en sonda yalnızca bir kez kullanılmalıdır. Hasta bakımında kullanılması düşünülen bir model, başka bir hastaneden ya da başka bir cihazdan alınan verilerle yeniden sınanmalıdır; bu işleme dış doğrulama adı verilmektedir.
 
 ## 5. Hesap nerede yapılır ve YZ araçları nasıl kullanılır?
 
-Gerçek hastaların verileri kurumun bir bilgisayarında, Jupyter'de (Anaconda) analiz edilmeli; Google Colab gibi bulut tabanlı bir Python Notebook ortamına ya da bir YZ sohbetine asla aktarılmamalıdır. Böyle verileri taşıyan bir dizüstü bilgisayarın diski şifrelenmelidir. Dışa aktarılan bir dosyanın Python'da adıyla ya da yoluyla nasıl açıldığı ve CSV ile Excel dosyalarının nasıl okunduğu, [başlangıç Python Notebook'unun 3. kısmında](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/baslangic/NB00_baslangic.ipynb#scrollTo=part-3) anlatılmaktadır.
+Gerçek hastaların verileri kurumdaki bir bilgisayarda, Jupyter'de (Anaconda) analiz edilmeli; Google Colab gibi bulut tabanlı bir Python Notebook ortamına ya da bir YZ sohbetine asla aktarılmamalıdır. Böyle verileri taşıyan bir dizüstü bilgisayarın diski şifrelenmelidir. Dışa aktarılan bir dosyanın Python'da adıyla ya da yoluyla nasıl açıldığı ve CSV ile Excel dosyalarının nasıl okunduğu, [başlangıç Python Notebook'unun 3. kısmında](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/baslangic/NB00_baslangic.ipynb#scrollTo=part-3) anlatılmaktadır.
 
 Kodu hazır bir prompt (istem) yardımıyla bir YZ aracına yazdırmak, kişinin kendi verileriyle de işe yaramaktadır. Bu kullanımın tek kuralı, promptun yalnızca verinin yapısını, yani sütunların adlarını, birimlerini, kodlarını ve örnekleme frekansını tarif etmesi ve hiçbir zaman bir hastanın satırını içermemesidir. Kodu önce aynı sütunlara sahip sentetik bir tabloda denemek, gerçek veride ise ancak bu denemeden geçtikten sonra çalıştırmak iyi bir alışkanlıktır. Böyle bir tablo, gerçek verideki sütun adlarını taşıyan ve rastgele değerlerden oluşan birkaç satırla hazırlanabilmektedir. 6. haftada kullanılan önceden eğitilmiş dil modelleri bilgisayarda yerel olarak çalıştığı için raporların metni o bilgisayarın dışına çıkmamaktadır.
 
@@ -68,18 +68,18 @@ Bir öngörü modeli geliştiren ya da sınayan bir çalışmada model, TRIPOD+A
 
 | Soru | Başvurulacak yer |
 |---|---|
-| Örneklem büyüklüğü, çalışma tasarımı, istatistik | Kurumun bir biyoistatistikçisi |
-| Etik kurul onayı | Kurumun etik kurulu |
-| KVKK ve veri güvenliği | Kurumun veri koruma sorumlusu ve hukuk birimi |
+| Örneklem büyüklüğü, çalışma tasarımı, istatistik | Kurumdaki bir biyoistatistikçi |
+| Etik kurul onayı | Kurumdaki etik kurul |
+| KVKK ve veri güvenliği | Kurumdaki veri koruma sorumlusu ve hukuk birimi |
 | Hastane sistemlerinden ve cihazlardan dışa aktarım | Bilgi işlem ya da klinik mühendislik birimi |
 | Eğitimin final projesi | Eğitimin eğitmeni |
 
 ## Kısa bir kontrol listesi
 
 1. Tek ve açık bir soru ile örneklem büyüklüğünü içeren yazılı bir plan.
-2. Etik kurul onayı ve kurumun izni.
+2. Etik kurul onayı ve kurum izni.
 3. Bir veri sözlüğüyle birlikte kimlik bilgilerinden arındırılmış bir dışa aktarım.
-4. Kurumun bir bilgisayarında bir hesap ortamı.
+4. Kurumdaki bir bilgisayarda bir hesap ortamı.
 5. Birimlerin, değer aralıklarının, kodların, tekrarlanan kayıtların ve eksik değerlerin kalite denetimi.
 6. İlk modelden önce ayrılmış bir test kümesi.
 7. Sınırlılıklarıyla birlikte TRIPOD+AI'ye uyan bir rapor.

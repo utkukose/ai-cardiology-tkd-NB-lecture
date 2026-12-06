@@ -67,7 +67,7 @@ Haftanın örnek projesinde 1. ve 2. haftalarda kullanılan Cleveland verisi kul
 
 ## Haftanın projesi: Final proje sunumu ve 'Klinik Pratiğimde AI Nasıl Kullanacağım?' kişisel eylem planı
 
-Sanal kliniğin 11. aşamasında klinik yerini katılımcıların kliniklerine bırakmaktadır: Her final projesi, bir katılımcının kendi kliniğinden gelen bir soruyla kurulan yeni bir birimdir. Projede örnek final projesi uçtan uca çalıştırılmakta, haftanın vakası olan 260 numaralı hastanın sonucu okunmakta, sunum için tek sayfalık bir şekil hazırlanmakta ve kişisel eylem planı yazılmaktadır. Kendi final projenizde de aynı adımlar kendi sorunuz ve verinizle izlenmektedir.
+Sanal klinikte 11. aşamada klinik yerini katılımcıların kliniklerine bırakmaktadır: Her final projesi, bir katılımcının kendi kliniğinden gelen bir soruyla kurulan yeni bir birimdir. Projede örnek final projesi uçtan uca çalıştırılmakta, haftanın vakası olan 260 numaralı hastanın sonucu okunmakta, sunum için tek sayfalık bir şekil hazırlanmakta ve kişisel eylem planı yazılmaktadır. Kendi final projenizde de aynı adımlar kendi sorunuz ve verinizle izlenmektedir.
 
 > **Haftanın vakası.** Cleveland verisindeki 260 numaralı hasta, göğüs ağrısı hekimince anjina dışı ağrı olarak sınıflandırılmış 44 yaşında bir kadındır. İstirahat kan basıncı 118 mmHg, kolesterolü 242 mg/dL'dir. Efor testinde kalp hızı dakikada 149'a ulaşmakta, anjina ortaya çıkmamakta ve ST çökmesi neredeyse hiç görülmemektedir (0,3 mm). Verideki bütün hastalar gibi bu hasta da koroner anjiyografiye yönlendirilmiştir. Efor testinden sonra rutin değişkenlerle kurulan bir model bu yönlendirmeyi güvenle önleyebilir mi ve model, hekimin testten önce bildiği yaştan, cinsiyetten ve göğüs ağrısı tipinden daha iyisini yapabilir mi?
 
@@ -85,7 +85,7 @@ Sanal kliniğin 11. aşamasında klinik yerini katılımcıların kliniklerine b
 
 ## Öğrenme çıktıları
 
-Haftanın sonunda katılımcıların kendi kliniklerinden bir soruyu popülasyonu, girdisi, çıktısı, kararı, zamanı ve referansıyla yazabilmeleri beklenmektedir. Bir veri setini herhangi bir modelden önce denetleyebilmeli, büyüklüğünü Riley ve ark.'nın ölçütleriyle sınayabilmeli, bir modeli kliniğin zaten kullandığı bir referansa karşı eğitim verisinde seçebilmeli ve ayarlarını çapraz doğrulamayla belirleyebilmelidirler. Test sonuçlarını bootstrap ve Wilson aralıklarıyla raporlayabilmeli, kalibrasyonu sabit ve eğimle değerlendirebilmeli, bir dışlama eşiğini eğitim hastalarında seçebilmeli, modelin neyi kullandığını katkılarla açıklayabilmeli ve modelin yanılabileceği grupları ve klinik değerlendirmesinin bir sonraki aşamasını adlandırabilmelidirler. Son olarak tekrar üretilebilir bir pipeline kurabilmeli, raporunu TRIPOD+AI ile yazabilmeli, sonuçlarını tek sayfalık bir şekil ve yedi slaytla beş ile yedi dakikada sunabilmeli, bir projeyi rubrikle değerlendirebilmeli, bir YZ aracının yazdığı bir final projesini yedi soruyla denetleyebilmeli ve kendi klinikleri için küçük ve denetlenebilir bir eylem planı yazabilmelidirler.
+Haftanın sonunda katılımcıların kendi kliniklerinden bir soruyu popülasyonu, girdisi, çıktısı, kararı, zamanı ve referansıyla yazabilmeleri beklenmektedir. Bir veri setini herhangi bir modelden önce denetleyebilmeli, büyüklüğünü Riley ve ark.'nın ölçütleriyle sınayabilmeli, bir modeli klinikte zaten kullanılan bir referansa karşı eğitim verisinde seçebilmeli ve ayarlarını çapraz doğrulamayla belirleyebilmelidirler. Test sonuçlarını bootstrap ve Wilson aralıklarıyla raporlayabilmeli, kalibrasyonu sabit ve eğimle değerlendirebilmeli, bir dışlama eşiğini eğitim hastalarında seçebilmeli, modelin neyi kullandığını katkılarla açıklayabilmeli ve modelin yanılabileceği grupları ve klinik değerlendirmesinin bir sonraki aşamasını adlandırabilmelidirler. Son olarak tekrar üretilebilir bir pipeline kurabilmeli, raporunu TRIPOD+AI ile yazabilmeli, sonuçlarını tek sayfalık bir şekil ve yedi slaytla beş ile yedi dakikada sunabilmeli, bir projeyi rubrikle değerlendirebilmeli, bir YZ aracının yazdığı bir final projesini yedi soruyla denetleyebilmeli ve kendi klinikleri için küçük ve denetlenebilir bir eylem planı yazabilmelidirler.
 
 ## Oturumun eğitim akışı
 
@@ -93,7 +93,7 @@ Oturumun ilk iki saati final projesinin geliştirilmesine, son iki saati sunumla
 
 | Süre | Etkinlik |
 |---|---|
-| 0:00-0:10 | Sanal kliniğin son aşaması kısaca tanıtılmaktadır. Python Notebook Google Colab'da açılmakta ve kurulum hücresi çalıştırılmaktadır. |
+| 0:00-0:10 | Sanal klinikteki son aşama kısaca tanıtılmaktadır. Python Notebook Google Colab'da açılmakta ve kurulum hücresi çalıştırılmaktadır. |
 | 0:10-0:20 | Konu 1'de bir final projesinin sorusu ve Cleveland verisi anlatılmaktadır. Ardından etkileşimli labın A bölümü çalışılmaktadır. |
 | 0:20-0:35 | Konu 2'de veri denetimi, Riley ve ark.'nın ölçütleri ve referansa karşı model seçimi anlatılmaktadır. Ardından etkileşimli labın B bölümü çalışılmaktadır. |
 | 0:35-1:20 | Konu 3'te modelin eğitimi, optimizasyonu, bootstrap ve katkılar anlatılmaktadır. Ardından etkileşimli labın C bölümü ve Python Notebook'taki 1. durağın üç uygulaması çalışılmaktadır. |
@@ -108,7 +108,7 @@ Oturumun ilk iki saati final projesinin geliştirilmesine, son iki saati sunumla
 
 ## Kendi verinizle
 
-Python Notebook, kendi kliniğinizden bir final projesine geçişi anlatan bir bölümle sona ermektedir. Kendi kliniğinizdeki verilerle yapılan bir final projesinde, örnek projenin adımları iki ekle izlenmektedir: Verinin kurumdan çıkmaması ve her adımın kurumun kurallarına uyması. Bir model kurulmadan önce veri denetlenmelidir: Eksik değerler, yinelenen hastalar, sonlanımın payı ve verinin Riley ve ark.'nın ölçütleri karşısındaki büyüklüğü. Bölümdeki hücre bu denetimi bir CSV dosyası üzerinde yapmaktadır. Gerçek hasta verileri yalnızca kurumun bilgisayarında işlenmeli, Colab'a, başka bir bulut hizmetine ya da bir YZ aracına yüklenmemelidir. [Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-11/NB11_final_projesi_atolyesi.ipynb#scrollTo=own-data).
+Python Notebook, kendi kliniğinizden bir final projesine geçişi anlatan bir bölümle sona ermektedir. Kendi kliniğinizdeki verilerle yapılan bir final projesinde, örnek projenin adımları iki ekle izlenmektedir: Verinin kurumdan çıkmaması ve her adımın kurum kurallarına uyması. Bir model kurulmadan önce veri denetlenmelidir: Eksik değerler, yinelenen hastalar, sonlanımın payı ve verinin Riley ve ark.'nın ölçütleri karşısındaki büyüklüğü. Bölümdeki hücre bu denetimi bir CSV dosyası üzerinde yapmaktadır. Gerçek hasta verileri yalnızca kurum bilgisayarında işlenmeli, Colab'a, başka bir bulut hizmetine ya da bir YZ aracına yüklenmemelidir. [Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-11/NB11_final_projesi_atolyesi.ipynb#scrollTo=own-data).
 
 ## İsteğe bağlı araştırma ödevi
 

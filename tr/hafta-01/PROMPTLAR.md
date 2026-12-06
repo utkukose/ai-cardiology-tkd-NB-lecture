@@ -7,12 +7,12 @@ Türk Kardiyoloji Derneği · İlk sürüm: Kasım 2026
 
 Bu dosyada 1. haftanın bütün prompt (istem) metinleri bir arada verilmektedir. Bu metinler, Python Notebook'taki uygulamaların *Prompt ile uygulama* bölümlerinde yer alan promptlar, haftanın projesinin promptu ve düzeltme promptudur. Her promptla, verinin indirilmesinden sonuca kadar uygulamanın tamamı bir YZ aracına yazdırılmaktadır. GitHub'da her promptun sağ üst köşesinde bir kopyalama düğmesi bulunmaktadır.
 
-Promptlarda hasta verisi bulunmamaktadır ve promptlara hasta verisi eklenmemelidir. Gerçek hasta verileri yalnızca kurumun bilgisayarında işlenmelidir; bu veriler hiçbir zaman bir prompta, Google Colab'a ya da bir YZ aracına konmamalıdır.
+Promptlarda hasta verisi bulunmamaktadır ve promptlara hasta verisi eklenmemelidir. Gerçek hasta verileri yalnızca kurum bilgisayarında işlenmelidir; bu veriler hiçbir zaman bir prompta, Google Colab'a ya da bir YZ aracına konmamalıdır.
 
 1. [Bir promptun kullanımı](#bir-promptun-kullan%C4%B1m%C4%B1)
 2. [Durak 1: Mini proje: Kaggle Heart Disease veri seti](#durak-1-mini-proje-kaggle-heart-disease-veri-seti)
    - [Uygulama 1.1: Python'a ilk adımlar](#uygulama-11-pythona-ilk-ad%C4%B1mlar)
-   - [Uygulama 1.2: Sanal kliniğin hasta kaydı](#uygulama-12-sanal-klini%C4%9Fin-hasta-kayd%C4%B1)
+   - [Uygulama 1.2: Sanal klinikteki hasta kaydı](#uygulama-12-sanal-klini%C4%9Fin-hasta-kayd%C4%B1)
    - [Uygulama 1.3: Cleveland verisiyle mini proje](#uygulama-13-cleveland-verisiyle-mini-proje)
 3. [Durak 2: Veri olarak EKG](#durak-2-veri-olarak-ekg)
    - [Uygulama 2.1: VC-0317 numaralı hastanın EKG'si](#uygulama-21-vc-0317-numaral%C4%B1-hastan%C4%B1n-ekgsi)
@@ -62,15 +62,15 @@ alanını (cm cinsinden boy ile kg cinsinden ağırlığın çarpımının 3600'
 
 **Beklenen sonuç.** mean_hr_case 84,9 atım/dk, tachycardia_af 4 ve bsa 1,71 m²'dir.
 
-### Uygulama 1.2: Sanal kliniğin hasta kaydı
+### Uygulama 1.2: Sanal klinikteki hasta kaydı
 
 [Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-01/NB01_python_ve_ekg_temelleri.ipynb#scrollTo=stop-1-2-prompt) · [Ders sayfasında Konu 2](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-01/ders.html#topic-2)
 
-#### Prompt 1.2: Tanıya göre sanal kliniğin hasta kaydı
+#### Prompt 1.2: Tanıya göre sanal klinikteki hasta kaydı
 
 ```text
 Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
-1. Sanal bir kardiyoloji kliniğinin hasta kaydını virtual-clinic klasörüne registry.csv adıyla
+1. Sanal bir kardiyoloji kliniğindeki hasta kaydını virtual-clinic klasörüne registry.csv adıyla
 indir; dosya varsa yeniden indirme. Dosya şu adrestedir:
 https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/registry.csv
 Her satır sentetik bir hastadır. Burada kullanılan sütunlar main_diagnosis (none, CCS, ACS, HFpEF,
@@ -230,7 +230,7 @@ ve Fridericia QTc için otomatik ve referans değerleri yan yana gösteren bir t
 
 ```text
 Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
-1. Sanal bir kardiyoloji kliniğinin hasta kaydını virtual-clinic klasörüne registry.csv adıyla
+1. Sanal bir kardiyoloji kliniğindeki hasta kaydını virtual-clinic klasörüne registry.csv adıyla
 indir; dosya varsa yeniden indirme. Dosya şu adrestedir:
 https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/registry.csv
 Hasta kaydında (hasta numarası patient_id sütunundadır) cinsiyet (sex: F ya da M), yaş (age) ve
@@ -266,7 +266,7 @@ başlasın; listenin altında seçilen hastanın raporu metin olarak, 12 derivas
 ızgarası üzerinde standart düzende gösterilsin.
 ```
 
-**Beklenen sonuç.** report tablosunda, aralarında VC-0317'nin de bulunduğu günlük listedeki 24 hastanın her biri için bir satır bulunmaktadır ve laboratuvarın ekranı hücrenin altında görüntülenmektedir.
+**Beklenen sonuç.** report tablosunda, aralarında VC-0317'nin de bulunduğu günlük listedeki 24 hastanın her biri için bir satır bulunmaktadır ve laboratuvardaki ekran hücrenin altında görüntülenmektedir.
 
 ## Düzeltme promptu
 

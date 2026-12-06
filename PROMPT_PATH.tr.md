@@ -61,7 +61,7 @@ Bir haftanın prompt dosyasında, bütün uygulamaların promptları GitHub'da h
 
 ## Mahremiyet
 
-Hiçbir prompta hasta verisi konmamalıdır. Buna adlar, doğum tarihleri, T.C. kimlik numaraları, hastane ve protokol numaraları, yatış tarihleri, hasta dosyalarından alınan serbest metinler ve kimlik bilgisi taşıyan görüntüler dâhildir. Eğitimin promptlarında sütun adları, birimler ve örnekleme frekansı gibi verinin yapısı tarif edilmektedir; promptlar hiçbir zaman gerçek bir hastayı tarif etmemektedir. Gerçek hasta verileri, kurumun bir bilgisayarında, kurumun kurallarına ve Kişisel Verilerin Korunması Kanunu'na (KVKK) uygun olarak işlenmelidir [1]. Promptların kişinin kendi verileriyle nasıl kullanılabileceği [OWN_DATA.tr.md](OWN_DATA.tr.md) belgesinde anlatılmaktadır. Bu kullanımda prompt yalnızca sütunları tarif etmekte, veriler ise bilgisayardan hiç çıkmamaktadır.
+Hiçbir prompta hasta verisi konmamalıdır. Buna adlar, doğum tarihleri, T.C. kimlik numaraları, hastane ve protokol numaraları, yatış tarihleri, hasta dosyalarından alınan serbest metinler ve kimlik bilgisi taşıyan görüntüler dâhildir. Eğitimin promptlarında sütun adları, birimler ve örnekleme frekansı gibi verinin yapısı tarif edilmektedir; promptlar hiçbir zaman gerçek bir hastayı tarif etmemektedir. Gerçek hasta verileri, kurumdaki bir bilgisayarda, kurum kurallarına ve Kişisel Verilerin Korunması Kanunu'na (KVKK) uygun olarak işlenmelidir [1]. Promptların kişinin kendi verileriyle nasıl kullanılabileceği [OWN_DATA.tr.md](OWN_DATA.tr.md) belgesinde anlatılmaktadır. Bu kullanımda prompt yalnızca sütunları tarif etmekte, veriler ise bilgisayardan hiç çıkmamaktadır.
 
 ## YZ kullanım günlüğü ve değerlendirme
 

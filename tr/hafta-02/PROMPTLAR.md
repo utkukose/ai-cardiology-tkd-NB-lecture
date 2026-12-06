@@ -7,7 +7,7 @@ Türk Kardiyoloji Derneği · İlk sürüm: Kasım 2026
 
 Bu dosyada 2. haftanın bütün prompt (istem) metinleri bir arada verilmektedir. Bu metinler, Python Notebook'taki uygulamaların *Prompt ile uygulama* bölümlerinde yer alan promptlar, haftanın projesinin promptu ve düzeltme promptudur. Her promptla, verinin indirilmesinden sonuca kadar uygulamanın tamamı bir YZ aracına yazdırılmaktadır. GitHub'da her promptun sağ üst köşesinde bir kopyalama düğmesi bulunmaktadır.
 
-Promptlarda hasta verisi bulunmamaktadır ve promptlara hasta verisi eklenmemelidir. Gerçek hasta verileri yalnızca kurumun bilgisayarında işlenmelidir; bu veriler hiçbir zaman bir prompta, Google Colab'a ya da bir YZ aracına konmamalıdır.
+Promptlarda hasta verisi bulunmamaktadır ve promptlara hasta verisi eklenmemelidir. Gerçek hasta verileri yalnızca kurum bilgisayarında işlenmelidir; bu veriler hiçbir zaman bir prompta, Google Colab'a ya da bir YZ aracına konmamalıdır.
 
 1. [Bir promptun kullanımı](#bir-promptun-kullan%C4%B1m%C4%B1)
 2. [Durak 1: Mini proje: KAH tahmin modeli, ROC eğrisi ve AUC](#durak-1-mini-proje-kah-tahmin-modeli-roc-e%C4%9Frisi-ve-auc)
@@ -78,7 +78,7 @@ birlikte çiz.
 ```text
 Python ile tek bir kod hücresinde çalışan bir uygulama yaz. Rastgelelik gereken her yerde 2026
 sayısını kullan.
-1. Sanal bir kardiyoloji kliniğinin 2.000 hastalık kaydını virtual-clinic klasörüne
+1. Sanal bir kardiyoloji kliniğinde tutulan 2.000 hastalık kaydı virtual-clinic klasörüne
 registry_2000.csv adıyla indir; dosya varsa yeniden indirme. Dosya şu adrestedir:
 https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/registry_2000.csv
 Kayıtta her hasta için bir satır bulunmaktadır; burada kullanılan sütunlar patient_id (hasta
@@ -110,7 +110,7 @@ etkilerle hesaplanan olasılık ve bu hastanın cad değeriyle birlikte yazdır.
 ```text
 Python ile tek bir kod hücresinde çalışan bir uygulama yaz. Rastgelelik gereken her yerde 2026
 sayısını kullan.
-1. Sanal bir kardiyoloji kliniğinin 2.000 hastalık kaydını virtual-clinic klasörüne
+1. Sanal bir kardiyoloji kliniğinde tutulan 2.000 hastalık kaydı virtual-clinic klasörüne
 registry_2000.csv adıyla indir; dosya varsa yeniden indirme. Dosya şu adrestedir:
 https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/registry_2000.csv
 Kayıtta her hasta için bir satır bulunmaktadır; burada kullanılan sütunlar age (yıl), sex (F ya da
@@ -179,7 +179,7 @@ sakla.
 ```text
 Python ile tek bir kod hücresinde çalışan bir uygulama yaz. Rastgelelik gereken her yerde 2026
 sayısını kullan.
-1. Sanal bir kardiyoloji kliniğinin 2.000 hastalık kaydını virtual-clinic klasörüne
+1. Sanal bir kardiyoloji kliniğinde tutulan 2.000 hastalık kaydı virtual-clinic klasörüne
 registry_2000.csv adıyla indir; dosya varsa yeniden indirme. Dosya şu adrestedir:
 https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/registry_2000.csv
 Kayıtta her hasta için bir satır bulunmaktadır; burada kullanılan sütunlar age (yıl), sex (F ya da
@@ -212,7 +212,7 @@ standart sapmasını ver.
 ```text
 Python ile tek bir kod hücresinde çalışan bir uygulama yaz. Rastgelelik gereken her yerde 2026
 sayısını kullan.
-1. Sanal bir kardiyoloji kliniğinin 2.000 hastalık kaydını (registry_2000.csv) ve izlem dosyasını
+1. Sanal bir kardiyoloji kliniğinde tutulan 2.000 hastalık kaydı (registry_2000.csv) ve izlem dosyasını
 (followup.csv) virtual-clinic klasörüne indir; var olan dosyaları yeniden indirme. Bir dosyanın
 adresi, dosyanın adı şu adresin sonuna eklenerek oluşturulmaktadır:
 https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/
@@ -251,7 +251,7 @@ adıyla sakla.
 ```text
 Python ile tek bir kod hücresinde çalışan bir uygulama yaz. Rastgelelik gereken her yerde 2026
 sayısını kullan.
-1. Sanal bir kardiyoloji kliniğinin 2.000 hastalık kaydını virtual-clinic klasörüne
+1. Sanal bir kardiyoloji kliniğinde tutulan 2.000 hastalık kaydı virtual-clinic klasörüne
 registry_2000.csv adıyla indir; dosya varsa yeniden indirme. Dosya şu adrestedir:
 https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/registry_2000.csv
 Kalp yetersizliği olan hastaları, yani main_diagnosis değeri HFrEF ya da HFpEF olanları hf adlı bir
@@ -286,7 +286,7 @@ uzaklığı 0,1 olan UMAP. Her haritanın başlığına o haritadaki siluet değ
 
 ```text
 Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
-1. Sanal bir kardiyoloji kliniğinin 2.000 hastalık kaydını (registry_2000.csv) ve izlem dosyasını
+1. Sanal bir kardiyoloji kliniğinde tutulan 2.000 hastalık kaydı (registry_2000.csv) ve izlem dosyasını
 (followup.csv) virtual-clinic klasörüne indir; var olan dosyaları yeniden indirme. Bir dosyanın
 adresi, dosyanın adı şu adresin sonuna eklenerek oluşturulmaktadır:
 https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/
@@ -310,7 +310,7 @@ adıyla sakla.
 ```text
 Python ile tek bir kod hücresinde çalışan bir uygulama yaz. Rastgelelik gereken her yerde 2026
 sayısını kullan.
-1. Sanal bir kardiyoloji kliniğinin 2.000 hastalık kaydını (registry_2000.csv), izlem dosyasını
+1. Sanal bir kardiyoloji kliniğinde tutulan 2.000 hastalık kaydı (registry_2000.csv), izlem dosyasını
 (followup.csv) ve fenogrup dosyasını (phenogroups.csv) virtual-clinic klasörüne indir; var olan
 dosyaları yeniden indirme. Bir dosyanın adresi, dosyanın adı şu adresin sonuna eklenerek
 oluşturulmaktadır:
@@ -343,7 +343,7 @@ gösterilsin.
 7. VC-0303 numaralı hastanın kümesinin adını case_cluster_name adıyla sakla.
 ```
 
-**Beklenen sonuç.** hf tablosunda kalp yetersizliği olan 407 hasta bulunmaktadır, case_cluster_name daha yaşlı, kardiyorenal kümedir ve kalp yetersizliği biriminin ekranı hücrenin altında görüntülenmektedir.
+**Beklenen sonuç.** hf tablosunda kalp yetersizliği olan 407 hasta bulunmaktadır, case_cluster_name daha yaşlı, kardiyorenal kümedir ve kalp yetersizliği birimindeki ekran hücrenin altında görüntülenmektedir.
 
 ## Düzeltme promptu
 

@@ -7,11 +7,11 @@ Türk Kardiyoloji Derneği · İlk sürüm: Kasım 2026
 
 Bu dosyada 7. haftanın bütün prompt (istem) metinleri bir arada verilmektedir. Bu metinler, Python Notebook'taki uygulamaların *Prompt ile uygulama* bölümlerinde yer alan promptlar, haftanın projesinin promptu ve düzeltme promptudur. Her promptla, verinin indirilmesinden sonuca kadar uygulamanın tamamı bir YZ aracına yazdırılmaktadır. GitHub'da her promptun sağ üst köşesinde bir kopyalama düğmesi bulunmaktadır.
 
-Promptlarda hasta verisi bulunmamaktadır ve promptlara hasta verisi eklenmemelidir. Gerçek hasta verileri yalnızca kurumun bilgisayarında işlenmelidir; bu veriler hiçbir zaman bir prompta, Google Colab'a ya da bir YZ aracına konmamalıdır.
+Promptlarda hasta verisi bulunmamaktadır ve promptlara hasta verisi eklenmemelidir. Gerçek hasta verileri yalnızca kurum bilgisayarında işlenmelidir; bu veriler hiçbir zaman bir prompta, Google Colab'a ya da bir YZ aracına konmamalıdır.
 
 1. [Bir promptun kullanımı](#bir-promptun-kullan%C4%B1m%C4%B1)
 2. [Durak 1: Alıcı alandan dikkate](#durak-1-al%C4%B1c%C4%B1-alandan-dikkate)
-   - [Uygulama 1.1: Sanal kliniğin anjiyogramları ve bir evrişimli ağın alıcı alanı](#uygulama-11-sanal-klini%C4%9Fin-anjiyogramlar%C4%B1-ve-bir-evri%C5%9Fimli-a%C4%9F%C4%B1n-al%C4%B1c%C4%B1-alan%C4%B1)
+   - [Uygulama 1.1: Sanal klinikteki anjiyogramlar ve bir evrişimli ağın alıcı alanı](#uygulama-11-sanal-klini%C4%9Fin-anjiyogramlar%C4%B1-ve-bir-evri%C5%9Fimli-a%C4%9F%C4%B1n-al%C4%B1c%C4%B1-alan%C4%B1)
    - [Uygulama 1.2: Elle dikkat: Bir anjiyogramın yamaları token olarak](#uygulama-12-elle-dikkat-bir-anjiyogram%C4%B1n-yamalar%C4%B1-token-olarak)
 3. [Durak 2: Vision Transformer'ın kurulması ve mini proje](#durak-2-vision-transformer%C4%B1n-kurulmas%C4%B1-ve-mini-proje)
    - [Uygulama 2.1: Yamalar ve ViT-B/16](#uygulama-21-yamalar-ve-vit-b16)
@@ -36,15 +36,15 @@ Promptlarda hasta verisi bulunmamaktadır ve promptlara hasta verisi eklenmemeli
 
 ## Durak 1: Alıcı alandan dikkate
 
-### Uygulama 1.1: Sanal kliniğin anjiyogramları ve bir evrişimli ağın alıcı alanı
+### Uygulama 1.1: Sanal klinikteki anjiyogramlar ve bir evrişimli ağın alıcı alanı
 
 [Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-07/NB07_vision_transformer.ipynb#scrollTo=stop-1-1-prompt) · [Ders sayfasında Konu 1](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-07/ders.html#topic-1)
 
-#### Prompt 1.1: Kateter laboratuvarının anjiyogramları ve alıcı alan
+#### Prompt 1.1: Kateter laboratuvarındaki anjiyogramlar ve alıcı alan
 
 ```text
 Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
-1. Sanal klinikteki kateter laboratuvarının dört dosyasını indir; dosyalar varsa yeniden indirme.
+1. Sanal klinikte kateter laboratuvarındaki dört dosyayı indir; dosyalar varsa yeniden indirme.
 Lezyon tablosu şu adrestedir:
 https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/angiograms/lesions.csv
 VC-2427 numaralı hastanın sol ve sağ koroner anjiyogramları şu adreslerdedir:

@@ -7,7 +7,7 @@ Türk Kardiyoloji Derneği · İlk sürüm: Kasım 2026
 
 Bu dosyada 6. haftanın bütün prompt (istem) metinleri bir arada verilmektedir. Bu metinler, Python Notebook'taki uygulamaların *Prompt ile uygulama* bölümlerinde yer alan promptlar, haftanın projesinin promptu ve düzeltme promptudur. Her promptla, verinin indirilmesinden sonuca kadar uygulamanın tamamı bir YZ aracına yazdırılmaktadır. GitHub'da her promptun sağ üst köşesinde bir kopyalama düğmesi bulunmaktadır.
 
-Promptlarda hasta verisi bulunmamaktadır ve promptlara hasta verisi eklenmemelidir. Gerçek hasta verileri yalnızca kurumun bilgisayarında işlenmelidir; bu veriler hiçbir zaman bir prompta, Google Colab'a ya da bir YZ aracına konmamalıdır.
+Promptlarda hasta verisi bulunmamaktadır ve promptlara hasta verisi eklenmemelidir. Gerçek hasta verileri yalnızca kurum bilgisayarında işlenmelidir; bu veriler hiçbir zaman bir prompta, Google Colab'a ya da bir YZ aracına konmamalıdır.
 
 1. [Bir promptun kullanımı](#bir-promptun-kullan%C4%B1m%C4%B1)
 2. [Durak 1: Kelimelerden dil modellerine](#durak-1-kelimelerden-dil-modellerine)
@@ -79,7 +79,7 @@ pozitif öngörü değerini ve F1 değerini bir tablo olarak yazdır. Altı F1 d
 kümesi (A hastanesi) için macro_f1_a, external kümesi (B hastanesi) için macro_f1_b adıyla sakla.
 ```
 
-**Beklenen sonuç.** Altı tanı için makro F1 değeri A hastanesinin test kümesinde (macro_f1_a) ve B hastanesinde (macro_f1_b) en az 0,95'tir; dersin kuralıyla 0,980 ve 0,985 değerlerine ulaşılmaktadır.
+**Beklenen sonuç.** Altı tanı için makro F1 değeri A hastanesi test kümesinde (macro_f1_a) ve B hastanesinde (macro_f1_b) en az 0,95'tir; dersin kuralıyla 0,980 ve 0,985 değerlerine ulaşılmaktadır.
 
 ### Uygulama 1.2: TF-IDF, lojistik regresyon ve kelime vektörleri
 
@@ -219,7 +219,7 @@ türlere göre ve bütün varlıklar için yazdır; bütün varlıklar için hes
 (test) ve ner_f1_b (external) adlarıyla sakla.
 ```
 
-**Beklenen sonuç.** İnce ayar yapılmış modelle varlıklar için A hastanesinin test kümesinde elde edilen F1 değeri (ner_f1_a) en az 0,90'dır ve B hastanesindeki değer (ner_f1_b) bundan düşüktür.
+**Beklenen sonuç.** İnce ayar yapılmış modelle varlıklar için A hastanesi test kümesinde elde edilen F1 değeri (ner_f1_a) en az 0,90'dır ve B hastanesindeki değer (ner_f1_b) bundan düşüktür.
 
 ### Uygulama 2.3: Mini proje: NER işlem hattıyla STEMI, AF ve kalp yetersizliği
 
@@ -341,7 +341,7 @@ koroner hastalığı, 2 damar hastalığı: LM %60, LAD %80, RCA %90."). Anlaml�
 "Anlamlı darlık yok." olsun.
 ```
 
-**Beklenen sonuç.** Hastalıklı damar sayısı A hastanesinin test raporlarının en az yüzde 90'ında doğrudur (nv_acc_a; dersin kodunda yüzde 95,9) ve VC-2464 numaralı hastanın sonucu (conclusion_case) LAD ve RCA'yı içermektedir.
+**Beklenen sonuç.** Hastalıklı damar sayısı A hastanesindeki test raporlarının en az yüzde 90'ında doğrudur (nv_acc_a; dersin kodunda yüzde 95,9) ve VC-2464 numaralı hastanın sonucu (conclusion_case) LAD ve RCA'yı içermektedir.
 
 ### Uygulama 3.2: Bir eğitim çalışması için arşivin taranması
 

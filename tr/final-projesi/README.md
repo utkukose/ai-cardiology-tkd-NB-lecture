@@ -18,12 +18,12 @@ Final projesi için yedi seçenek bulunmaktadır. A-F seçeneklerinde sentetik y
 | A. EKG | 12 derivasyonlu EKG'lerde bir ritim ya da iskemi sorusu | Sanal klinik, PTB-XL ya da PhysioNet/Computing in Cardiology Challenge 2020 | 1. ve 5. haftalar |
 | B. Risk | Klinik değişkenlerle kurulan ve öngörülerini açıklayan bir risk modeli | Sanal klinik ya da UCI Heart Disease | 2. ve 9. haftalar |
 | C. Görüntüleme | Ekokardiyogramların ya da kardiyak manyetik rezonans görüntülerinin sınıflandırılması ya da segmentasyonu | Sanal klinik ya da açık bir görüntüleme veri seti | 3., 4. ve 7. haftalar |
-| D. Metin | Klinik raporlardan bilgi çıkarımı | Sanal kliniğin sentetik raporları | 6. hafta |
+| D. Metin | Klinik raporlardan bilgi çıkarımı | Sanal klinikteki sentetik raporlar | 6. hafta |
 | E. Füzyon | Aynı hastaların farklı türdeki verilerini birleştiren bir model | Sanal klinik | 8. hafta |
 | F. Karar desteği | Açıklamalar ve bir kullanıcı testi içeren bir klinik karar destek sistemi prototipi | Yukarıdakilerden herhangi biri | 9. ve 10. haftalar |
-| G. Kendi sorusu | Katılımcının kliniğinden bir soru | Kurumun izniyle ve gerektiğinde etik kurul onayıyla kurum verileri | Herhangi bir hafta |
+| G. Kendi sorusu | Katılımcının kliniğinden bir soru | Kurum izniyle ve gerektiğinde etik kurul onayıyla kurum verileri | Herhangi bir hafta |
 
-Kurum verileri yalnızca kurumun bir bilgisayarında, Kişisel Verilerin Korunması Kanunu'na (KVKK) uygun olarak işlenmelidir. Bu veriler hiçbir zaman Google Colab gibi bulut tabanlı bir ortama ya da bir yapay zekâ (YZ) sohbetine aktarılmamalı, raporda da yalnızca toplu sonuçlar gösterilmelidir.
+Kurum verileri yalnızca kurumdaki bir bilgisayarda, Kişisel Verilerin Korunması Kanunu'na (KVKK) uygun olarak işlenmelidir. Bu veriler hiçbir zaman Google Colab gibi bulut tabanlı bir ortama ya da bir yapay zekâ (YZ) sohbetine aktarılmamalı, raporda da yalnızca toplu sonuçlar gösterilmelidir.
 
 ## Ne teslim edilecek?
 

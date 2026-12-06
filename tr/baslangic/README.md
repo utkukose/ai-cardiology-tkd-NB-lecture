@@ -9,7 +9,7 @@ Türk Kardiyoloji Derneği
 
 | | Kimler için? | Ne yapılır? | Süre |
 |---|---|---|---|
-| 0. bölüm: Hazırlık | Herkes | Hücreler çalıştırılmakta, paketler denetlenmekte ve sanal kliniğin ilk elektrokardiyogramı (EKG) çizilmektedir. | 10 dk |
+| 0. bölüm: Hazırlık | Herkes | Hücreler çalıştırılmakta, paketler denetlenmekte ve sanal klinikteki ilk elektrokardiyogram (EKG) çizilmektedir. | 10 dk |
 | Kısım 1: İlk prompt | Herkes; kod yazılmamaktadır | Bir YZ aracına ilk prompt gönderilmekte, aracın verdiği kod çalıştırılmakta ve sonuç denetlenmektedir. | 10 dk |
 | Kısım 2: Python'a ilk adımlar | Python öğrenmek isteyen herkes | Klinik sayılarla ilk Python kodları yazılmaktadır. | 10 dk |
 | Kısım 3: Bilgisayarınızdaki bir dosya | Kendi dosyasıyla çalışacak herkes | Bir dosyanın Python'da adıyla ya da yoluyla nasıl açıldığı gösterilmekte, CSV ve Excel dosyaları okunup denetlenmektedir. Eğitimin veri setleri kullanılmamaktadır. | 10 dk |
