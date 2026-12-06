@@ -43,28 +43,25 @@ The prompts contain no patient data, and no patient data may be added to them. R
 #### Prompt 1.1: A model that can be read and a black box
 
 ```text
-Write an application that runs in a single code cell of Python.
-1. Download the Cleveland file of the UCI Heart Disease data set from
+Write an application in Python that runs in a single code cell.
+1. Download the Cleveland file of the UCI Heart Disease data set from this address; do not download
+it again if the file is there:
 https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/uci-heart-disease/processed.cleveland.data
-(do not download it again if the file is already there). The file has no header; the columns are
-age, sex, cp,
-trestbps, chol, fbs, restecg, thalach, exang, oldpeak, slope, ca, thal and num, and missing values
-are written as ?.
-Let disease be 1 when num is above 0, and 0 otherwise.
-2. Use the columns age, sex, trestbps, chol, thalach, exang, oldpeak and cp; turn cp into indicator
-columns with
-pd.get_dummies, drop_first=True and dtype=int. Set 25 percent of the patients aside for the test,
-keeping the
-share with disease (random_state=2026).
-3. Fit two models: a pipeline with StandardScaler and LogisticRegression(max_iter=1000), and a
-RandomForestClassifier of 300 trees (random_state=2026). Print the test AUC of both models and keep
-them as
-auc_logistic and auc_forest.
-4. Turn the coefficients of the logistic regression into odds ratios per standard deviation with
-np.exp and
-print them. Print the feature_importances_ of the forest from the largest to the smallest, adding
-the three
-columns of cp into one variable.
+The file has no header line; the columns are, in order, age, sex, cp, trestbps, chol, fbs, restecg,
+thalach, exang, oldpeak, slope, ca, thal and num, and missing values are written as a question mark
+(?). The disease column (disease) is 1 when num is above 0 and 0 otherwise.
+2. The variables are age, sex, trestbps, chol, thalach, exang, oldpeak and cp. Turn the column cp,
+which gives the type of chest pain (1, 2, 3 or 4), into indicator columns: for each of the types 2,
+3 and 4, make a column that is 1 when the patient has that type and 0 otherwise; type 1 is the
+reference type. Put 25 percent of the patients into the test set, keeping the share of disease.
+3. Fit two models: a logistic regression that standardises the columns with the mean and standard
+deviation of the training set, and a random forest with 300 trees. Print the test AUC of the two
+models; store the value of the logistic regression as auc_logistic and that of the random forest as
+auc_forest. Use the number 2026 wherever randomness is needed.
+4. Turn the coefficients of the logistic regression into odds ratios per standard deviation with the
+exponential function (e to the power of the coefficient) and print them. Print the importance that
+the random forest gives to each variable (the mean decrease in impurity in the trees) from largest
+to smallest, adding up the three indicator columns of the type of chest pain into one variable.
 ```
 
 **Expected result.** The test AUCs of the logistic regression and of the forest lie between 0.85 and 0.97 (auc_logistic and auc_forest; 0.931 and 0.904 in the code of the course).
@@ -76,30 +73,35 @@ columns of cp into one variable.
 #### Prompt 1.2: The Shapley values of patient 172
 
 ```text
-Write an application that runs in a single code cell of Python.
-1. In memory there are the tables X_train and X_test made from the Cleveland data of Application 1.1
-(columns: age, sex,
-trestbps, chol, thalach, exang, oldpeak, cp_2.0, cp_3.0, cp_4.0) and forest, a trained
-RandomForestClassifier.
-The patient is the row X_test.loc[172].
-2. Use eight variables: age, sex, trestbps, chol, thalach, exang, oldpeak and the chest pain type;
-the three cp
-columns of the chest pain type together are one variable.
-3. Compute the value of each of the 256 coalitions of the eight variables: The variables in the
-coalition keep
-the values of the patient, and the other variables take the values of every patient of X_train; the
-value is
-the mean of the probabilities that the forest gives for these rows.
-4. Compute the exact Shapley value of every variable as the sum of what it adds to every coalition
-without it,
-weighted by |S|! (n − |S| − 1)! / n!, and keep the values in a NumPy array of eight entries named
-phi_forest.
-5. Print the values from the largest to the smallest and show that their sum equals the prediction
-for the
-patient minus the mean of the predictions for X_train.
+Write an application in Python that runs in a single code cell.
+1. Download the Cleveland file of the UCI Heart Disease data set from this address; do not download
+it again if the file is there:
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/uci-heart-disease/processed.cleveland.data
+The file has no header line; the columns are, in order, age, sex, cp, trestbps, chol, fbs, restecg,
+thalach, exang, oldpeak, slope, ca, thal and num, and missing values are written as a question mark
+(?). The disease column (disease) is 1 when num is above 0 and 0 otherwise.
+2. The variables are age, sex, trestbps, chol, thalach, exang, oldpeak and cp. Turn the column cp,
+which gives the type of chest pain (1, 2, 3 or 4), into indicator columns: for each of the types 2,
+3 and 4, make a column that is 1 when the patient has that type and 0 otherwise; type 1 is the
+reference type. Put 25 percent of the patients into the test set, keeping the share of disease.
+Train a random forest with 300 trees. Use the number 2026 wherever randomness is needed.
+3. The patient is the patient in row 172 of the file when the rows are numbered from 0 (the 173rd
+row of the file). Use eight variables: age, sex, trestbps, chol, thalach, exang, oldpeak and the
+type of chest pain; the three indicator columns of the type of chest pain together form one
+variable.
+4. For this patient, compute the value of each of the 256 coalitions that the eight variables can
+form: the variables in the coalition keep the values of the patient, while the other variables take
+the values of each patient of the training set in turn; the value of the coalition is the mean of
+the probabilities of the random forest for these rows. Compute the exact Shapley value of each
+variable as the sum, over every coalition S without the variable, of the increase in value when the
+variable is added, weighted by |S|! (n − |S| − 1)! / n! (n = 8), and store them in an array of eight
+elements named phi_forest.
+5. Print the values from largest to smallest. Store the probability of the random forest for the
+patient as pred_172 and the mean of its probabilities for the patients of the training set as
+pred_mean, and show that the sum of the eight values equals pred_172 − pred_mean.
 ```
 
-**Expected result.** The eight Shapley values of the forest for patient 172 add up to her prediction minus the mean prediction for the training patients, and the largest lies between 0.12 and 0.19 (phi_forest; 0.155 for the chest pain type in the code of the course).
+**Expected result.** The eight Shapley values of the forest for patient 172 sum to the difference between the prediction for the patient and the mean prediction for the training patients, and the largest value lies between 0.12 and 0.19 (phi_forest, pred_172 and pred_mean; 0.155 for the type of chest pain in the code of the course).
 
 ### Application 1.3: LIME for patient 172 and the stability of LIME
 
@@ -108,30 +110,40 @@ patient minus the mean of the predictions for X_train.
 #### Prompt 1.3: LIME for patient 172
 
 ```text
-Write an application that runs in a single code cell of Python.
-1. In memory there are the tables X_train and X_test made from the Cleveland data of Application 1.1
-(columns: age, sex,
-trestbps, chol, thalach, exang, oldpeak, cp_2.0, cp_3.0, cp_4.0), forest, a trained
-RandomForestClassifier, and
-phi_forest, the eight Shapley values of patient 172 from Application 1.2. The patient is the row
-X_test.loc[172]. The eight
-variables are age, sex, trestbps, chol, thalach, exang, oldpeak and the chest pain type; the three
-cp columns
-together are one variable.
-2. Apply LIME: Make 2,000 neighbours with np.random.default_rng(2026); in every neighbour each
-variable either
-keeps the value of the patient or takes the value of a patient chosen at random from X_train (with
-equal chance).
-The forest gives every neighbour a probability. The distance is the square root of the number of
-variables
-replaced, the weight exp(−distance² / width²), with the width 0.75 × √8.
-3. Fit Ridge(alpha=1.0) to the 0/1 table of what each neighbour keeps, with these weights. Keep the
-eight
-coefficients as lime_coef, print them next to phi_forest, and keep the correlation of the two
-vectors as lime_corr.
-4. Repeat the computation with the seed values 1 to 20 for 2,000 and for 100 neighbours, and count
-in each case
-which variable has the coefficient with the largest absolute value.
+Write an application in Python that runs in a single code cell.
+1. Download the Cleveland file of the UCI Heart Disease data set from this address; do not download
+it again if the file is there:
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/uci-heart-disease/processed.cleveland.data
+The file has no header line; the columns are, in order, age, sex, cp, trestbps, chol, fbs, restecg,
+thalach, exang, oldpeak, slope, ca, thal and num, and missing values are written as a question mark
+(?). The disease column (disease) is 1 when num is above 0 and 0 otherwise.
+2. The variables are age, sex, trestbps, chol, thalach, exang, oldpeak and cp. Turn the column cp,
+which gives the type of chest pain (1, 2, 3 or 4), into indicator columns: for each of the types 2,
+3 and 4, make a column that is 1 when the patient has that type and 0 otherwise; type 1 is the
+reference type. Put 25 percent of the patients into the test set, keeping the share of disease.
+Train a random forest with 300 trees. Use the number 2026 wherever randomness is needed.
+3. The patient is the patient in row 172 of the file when the rows are numbered from 0 (the 173rd
+row of the file). Use eight variables: age, sex, trestbps, chol, thalach, exang, oldpeak and the
+type of chest pain; the three indicator columns of the type of chest pain together form one
+variable. For this patient, compute the value of each of the 256 coalitions that the eight variables
+can form: the variables in the coalition keep the values of the patient, while the other variables
+take the values of each patient of the training set in turn; the value of the coalition is the mean
+of the probabilities of the random forest for these rows. Compute the exact Shapley value of each
+variable as the sum, over every coalition S without the variable, of the increase in value when the
+variable is added, weighted by |S|! (n − |S| − 1)! / n! (n = 8), and store these eight values as
+phi_forest.
+4. Apply LIME: generate 2,000 neighbours; in each neighbour, each variable either keeps the value of
+the patient or takes the value of a patient chosen at random from the training set (with equal
+probability for each variable). The random forest gives a probability for each neighbour. The
+distance of a neighbour is the square root of the number of changed variables, and its weight is
+exp(−distance² / width²), with a width of 0.75 × √8. Fit a ridge regression (L2 regularisation
+coefficient 1) with these weights on the keep table of the neighbours, which is 1 for a kept
+variable and 0 for a changed one. Store the eight coefficients as lime_coef, print them next to the
+Shapley values, and store the correlation of the two arrays as lime_corr. Use the number 2026
+wherever randomness is needed.
+5. Repeat the same LIME computation with each number from 1 to 20 for the randomness, for 2,000 and
+for 100 neighbours, and count in each case which variable has the coefficient with the largest
+absolute value.
 ```
 
 **Expected result.** The correlation between the eight coefficients of LIME and the Shapley values of the forest is above 0.9 (lime_coef and lime_corr; 0.995 in the code of the course).
@@ -145,35 +157,45 @@ which variable has the coefficient with the largest absolute value.
 #### Prompt 2.1: An EF network and Grad-CAM maps
 
 ```text
-Write an application that runs in a single code cell of Python.
-1. In memory there are the following arrays made from 300 patients of CAMUS: echo_x (600 × 2 × 96 ×
-96, float32;
-the end-diastolic and the end-systolic frame of every view, values from 0 to 1), echo_y (600; 1 when
-the EF of the
-patient lies below 45 percent), outline (600 × 96 × 96; True inside the expert outline of the left
-ventricular
-cavity and the myocardium) and echo_set (600; "training", "validation" or "test").
-2. Build a small convolutional network with PyTorch: four blocks with the channels 2 → 16 → 32 → 64
-→ 64, each block
-Conv2d(3 × 3, padding=1), BatchNorm2d, ReLU and MaxPool2d(2); then AdaptiveAvgPool2d(1),
-Dropout(0.3) and
-Linear(64, 1). Build it with torch.manual_seed(2026) and train it for 30 epochs with Adam (learning
-rate 0.001,
-weight_decay 1e-4), shuffled groups of 32 views and BCEWithLogitsLoss; shift every group by up to 4
-pixels in each
-direction with torch.roll. Keep the weights of the epoch with the best validation AUC and keep the
-test AUC as
-auc_echo.
-3. Apply Grad-CAM to the ReLU of the last block: catch the output of the layer with a hook, compute
-the gradient of
-the output of the network with respect to it, use the mean gradient of every channel as its weight,
-pass the
-weighted sum through a ReLU and enlarge it to 96 × 96 by bilinear interpolation.
-4. For every test view compute the share of the weight of the map that falls inside outline. Keep
-the mean of the
-shares as inside_mean and the mean area of outline (the mean of the mask) over the test views as
-area_mean, and
-print them.
+Write an application in Python that runs in a single code cell. Use PyTorch for deep learning.
+1. Download the list of the files of the CAMUS echocardiography data set from this address:
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/camus/camus_files.csv
+The list gives for each file the patient (patient), the set of the patient (split: training,
+validation or testing), the name of the file (file) and its identifier (item_id). Take the first 200
+patients of the set training, with the names sorted, and all patients of the sets validation and
+testing. Download the end-diastolic (ED) and end-systolic (ES) frames of the views 2CH and 4CH of
+these patients (for example patient0001_2CH_ED.nii.gz), the outlines that the experts drew on these
+frames (the files whose names end with _gt, for example patient0001_2CH_ED_gt.nii.gz) and the files
+Info_2CH.cfg and Info_4CH.cfg. The download address of a file is built from its identifier
+(item_id); for example, the file with the identifier 63fde57373e9f004868fb83b is at this address:
+https://humanheart-project.creatis.insa-lyon.fr/database/api/v1/item/63fde57373e9f004868fb83b/download
+Save the files of each patient in a folder named after the patient inside the folder camus (for
+example camus/patient0001); do not download files again that are already there.
+2. Read the frames and the outlines in the NIfTI format and transpose them (rows and columns swap
+places). Shrink the frames to 96 × 96 pixels with bilinear interpolation and divide them by 255;
+shrink the outlines to 96 × 96 pixels with the nearest neighbour method. In the outline files, 1
+marks the left ventricular cavity, 2 the myocardium and 3 the left atrium. Each view (2CH or 4CH) of
+each patient is one sample: the ED and ES frames are its two channels. The inside of the expert
+outline of a sample is made of the pixels whose value is 1 or 2 in the ED or the ES outline file.
+The label is whether the value in the line starting with "EF:" of the information file of the view
+(Info_2CH.cfg or Info_4CH.cfg) is below 45. Split the samples into training, validation and test
+sets by the set of the patient.
+3. Build a convolutional network: four blocks, each with a 3 × 3 convolution that keeps the size,
+batch normalisation, ReLU and 2 × 2 max pooling, with 16, 32, 64 and 64 channels; then the mean of
+each channel over the positions, dropout with a rate of 0.3 and a linear layer with one output.
+Train the network with the Adam method (learning rate 0.001, weight decay 0.0001), in batches of 32
+images that are shuffled in every epoch, with the binary cross entropy for 30 epochs. Shift the
+images of every batch at random and circularly by at most 4 pixels in each direction. After every
+epoch compute the validation AUC, and use the weights of the epoch with the highest value. Store the
+test AUC as auc_echo. Use the number 2026 wherever randomness is needed.
+4. Compute the Grad-CAM maps of the test images. Apply Grad-CAM to the output of the ReLU layer of
+the last block: take this output and the gradient of the output of the network (the logit) with
+respect to it; use the mean of the gradients of each channel over the positions as the weight of
+that channel; pass the weighted sum of the channels through ReLU and enlarge it to 96 × 96 pixels
+with bilinear interpolation.
+5. For each map, compute the share of its total weight that falls inside the expert outline. Over
+the test images, store the mean of these shares as inside_mean and the mean area of the expert
+outline (the share of the pixels inside the outline) as area_mean, and print them.
 ```
 
 **Expected result.** The test AUC of the network lies between 0.70 and 0.95, and the share of the maps inside the outline is larger than the area of the outline (auc_echo, inside_mean and area_mean; 0.800, 0.319 and 0.213 in the code of the course).
@@ -185,28 +207,27 @@ print them.
 #### Prompt 2.2: LDL, age and EF in the CAD model of the registry
 
 ```text
-Write an application that runs in a single code cell of Python.
-1. Download the registry of the virtual clinic from
+Write an application in Python that runs in a single code cell.
+1. Download the table of the patients in the registry of the virtual clinic from this address; do
+not download it again if the file is there:
 https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/registry_2000.csv
-(do not download it again if the file is already there) and read it. The column cad gives coronary
-artery disease
-(1 or 0).
-2. Use nine factors: age, sex (a column male that is 1 for men), smoker, diabetes, hypertension,
-family_history,
-ldl, hdl and lvef. Set 25 percent of the patients aside for the test, keeping the share with CAD
-(random_state=2026). Fit a RandomForestClassifier with 200 trees and min_samples_leaf=10
-(random_state=2026); keep
-its test AUC as auc_reg.
-3. Choose 100 background patients from the training patients and 100 patients from the test patients
-(sample,
-random_state=2026). For every test patient compute the value of each of the 512 coalitions of the
-nine factors
-(the factors in the coalition take the value of the patient, the others that of every background
-patient; the
-value is the mean of the probabilities of the forest) and the exact Shapley values.
-4. Keep the mean absolute Shapley value of every factor over the 100 patients as a pandas series
-named ranking,
-sorted from the largest to the smallest, and print it.
+Each row of the table is a patient; the column cad gives coronary artery disease (1 or 0).
+2. Use nine factors: age, a sex column that is 1 for men (M in the column sex) and 0 for women,
+smoker, diabetes, hypertension, family_history, ldl, hdl and lvef. Put 25 percent of the patients
+into the test set, keeping the share of cad. Train a random forest with 200 trees and at least 10
+patients in each leaf. Use the number 2026 wherever randomness is needed. Store the test AUC as
+auc_reg.
+3. Choose 100 background patients at random from the training set and 100 patients at random from
+the test set. For each test patient, compute the value of each of the 512 coalitions that the nine
+factors can form: the factors in the coalition keep the values of the patient, while the other
+factors take the values of each background patient in turn; the value of the coalition is the mean
+of the probabilities of the random forest for these rows. Compute the exact Shapley value of each
+factor as the sum, over every coalition S without the factor, of the increase in value when the
+factor is added, weighted by |S|! (n − |S| − 1)! / n! (n = 9).
+4. For each factor, compute the mean of the absolute Shapley values over the 100 patients. Store
+these means, labelled with the names of the factors (age, sex, smoker, diabetes, hypertension,
+family_history, ldl, hdl and lvef) and sorted from largest to smallest, as a series named ranking,
+and print it.
 ```
 
 **Expected result.** The test AUC of the forest lies between 0.75 and 0.88, and the ranking starts with EF (auc_reg and ranking; 0.816 and EF with 0.177 in the code of the course).
@@ -220,25 +241,39 @@ sorted from the largest to the smallest, and print it.
 #### Prompt 3.1: Can the two hospitals be told apart, and when does the model drift?
 
 ```text
-Write an application that runs in a single code cell of Python.
-1. In memory there are the tables XA (4,000 rows) and XB (1,000 rows) with the inputs of hospitals A
-and B of the
-chest pain unit (the same 19 columns), the outcomes of B, yB (MACE within 30 days, 1 or 0), and pB,
-the risks that
-the risk model fitted on the training presentations of A gives for B. The rows of B are in the order
-of arrival.
-2. Domain classifier: Put XA and XB one under the other and make a target that is 0 for A and 1 for
-B. With a
-pipeline of StandardScaler and LogisticRegression(max_iter=5000), predict the probability of B with
-cross_val_predict on the folds StratifiedKFold(5, shuffle=True, random_state=2026) and keep the AUC
-as domain_auc.
-Print the five columns with the largest AUC when each column is used alone, with their means at A
-and B.
-3. Observed minus expected events: D_m = the sum of (yB − pB) over the first m presentations, the
-band ±1.96 × √(the
-sum of pB(1 − pB) over the first m presentations). Keep the number (counting from 1) of the
-presentation at which
-|D_m| first exceeds the band as alarm_at, and draw D and the band against the order of arrival.
+Write an application in Python that runs in a single code cell.
+1. Download the tables of the presentations to the chest pain units of hospitals A and B; do not
+download the files again if they are there. The tables are at these addresses:
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/chest-pain/presentations_A.csv
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/chest-pain/presentations_B.csv
+Each row is a presentation; the column set gives the set (training, validation or test), and the
+column mace30 tells whether MACE occurred within 30 days (1 or 0). All presentations of hospital B
+are for external validation and are in the table in the order of arrival.
+2. Make 19 inputs for each presentation. Clinical table: age, a sex column that is 1 for men (M in
+the column sex) and 0 for women, smoker, diabetes, hypertension, hyperlipidaemia, obesity,
+family_history, known_cad, heart_rate, sbp and egfr. Troponin: divide troponin_0h and troponin_1h by
+troponin_url to turn them into multiples of the upper reference limit, and make four columns: the
+natural logarithm of the multiple at arrival, the natural logarithm of the multiple after one hour
+(the multiple at arrival when the value after one hour is missing), the multiple after one hour
+minus the multiple at arrival (0 when missing) and whether the value after one hour was measured (1
+or 0). Echocardiogram: echo_done, lvef (60 when missing) and rwma (0 when missing). Make the inputs
+for both hospitals with the same rules.
+3. Risk model: on the training set of hospital A, fit a logistic regression that standardises the 19
+inputs with the mean and standard deviation of the training set and uses C = 0.1 for the
+regularisation. Compute the risks of the presentations of hospital B with the model.
+4. Domain classifier: put the inputs of the presentations of the two hospitals one under the other,
+and make a target that is 0 for hospital A and 1 for hospital B. With a logistic regression that
+standardises the inputs, in a five-fold stratified cross-validation (with shuffled folds), predict
+for each presentation the probability of coming from hospital B with the model trained on the folds
+that do not contain it. Compute the AUC of these probabilities and store it as domain_auc. Compute
+the AUC with which each input alone separates the two hospitals (take 1 minus the value when it is
+below 0.5); print the five inputs with the largest AUC together with their means in the two
+hospitals. Use the number 2026 wherever randomness is needed.
+5. Observed minus expected events: D_m is the number of MACE observed in the first m presentations
+of hospital B minus the sum of their risks; the band is ±1.96 × √(the sum of p(1 − p) over the first
+m presentations), with p the risk. Store the position (counting from 1) of the presentation at which
+|D_m| first leaves the band as alarm_at. Draw D_m and the band against the order of the
+presentations.
 ```
 
 **Expected result.** The AUC of the domain classifier lies between 0.60 and 0.80, and the observed minus expected events leave the band between presentations 100 and 800 (domain_auc and alarm_at; 0.687 and presentation 344 in the code of the course).
@@ -250,24 +285,27 @@ presentation at which
 #### Prompt 3.2: The calibration of the forest and selective prediction
 
 ```text
-Write an application that runs in a single code cell of Python.
-1. In memory there are the CAD forest of the registry of Application 2.2, forest_reg, the inputs of the test
-patients,
-Xr_test, and their outcomes, yr_test (coronary artery disease, 1 or 0).
-2. Compute the test probabilities of the forest. Keep the Brier score as brier. Compute the
-calibration slope as
-the coefficient of a logistic regression with logit(p) as its only input, and the calibration
-intercept as the
-constant added to logit(p), with the slope fixed at 1, that gives the largest likelihood (limit p to
-the range from
-0.0001 to 0.9999).
-3. Cut the probabilities into 10 equal intervals; print the mean probability and the observed share
-in each.
-4. Let the confidence score be max(p, 1 − p) and the decision be taken at the threshold of 0.5. For
-each of the
-levels of confidence 0.5, 0.6, 0.7, 0.8 and 0.9 keep the share of patients whose confidence reaches
-the level and the
-accuracy among them in a pandas table named coverage, and print it.
+Write an application in Python that runs in a single code cell.
+1. Download the table of the patients in the registry of the virtual clinic from this address; do
+not download it again if the file is there:
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/registry_2000.csv
+Each row of the table is a patient; the column cad gives coronary artery disease (1 or 0).
+2. Use nine factors: age, a sex column that is 1 for men (M in the column sex) and 0 for women,
+smoker, diabetes, hypertension, family_history, ldl, hdl and lvef. Put 25 percent of the patients
+into the test set, keeping the share of cad. Train a random forest with 200 trees and at least 10
+patients in each leaf. Use the number 2026 wherever randomness is needed.
+3. Compute the probabilities (p) of the random forest for the patients of the test set and clip p to
+the range from 0.0001 to 0.9999. Store the Brier score as brier. The calibration slope is the
+coefficient of a logistic regression without regularisation whose only input is logit(p) = ln(p / (1
+− p)). The calibration intercept is the constant that, added to logit(p) with the slope fixed at 1,
+makes the likelihood largest. Compute and print both.
+4. Divide the probabilities into 10 equal intervals between 0 and 1; print the mean probability and
+the observed rate in each interval.
+5. The confidence score is max(p, 1 − p), and the decision is made at a threshold of 0.5. For each
+of the confidence levels 0.5, 0.6, 0.7, 0.8 and 0.9, compute the share of patients whose confidence
+reaches that level and the accuracy of the decision in these patients. Store the results as a table
+named coverage, with these five levels as rows and the share of patients and the accuracy, in this
+order, as columns, and print it.
 ```
 
 **Expected result.** The Brier score lies between 0.15 and 0.20, and the accuracy at a confidence of 0.8 is higher than for all patients (brier and coverage; 0.176, 0.885 and 0.736 in the code of the course).
@@ -279,26 +317,34 @@ accuracy among them in a pandas table named coverage, and print it.
 #### Prompt 3.3: Subgroups at a threshold for discharge
 
 ```text
-Write an application that runs in a single code cell of Python.
-1. In memory there are the table A with the presentations of hospital A of the chest pain unit (its
-columns include
-sex, age, heart and mace30), the boolean arrays va and te of the validation and test sets, the
-outcomes y and pA,
-the risks that the risk model gives for A.
-2. Choose the threshold for discharge on the validation set: Find the share of validation
-presentations with a
-HEART score of 3 or less, and take the percentile of the validation values of pA at this share as
-the threshold.
-Presentations with a risk at or below the threshold go home.
-3. Make a table for seven groups of the test presentations: all, women, men, below 65, 65 and over,
-women below 65
-and men below 65. For every group give the numbers of presentations and events, the AUC, the mean
-risk, the observed
-share of events, the sensitivity (the share of events above the threshold) with its 95 percent
-Wilson interval, the
-specificity and the share sent home. Keep the table as subgroups, with the names of the groups as
-row names, and
-print it.
+Write an application in Python that runs in a single code cell.
+1. Download the table of the presentations to the chest pain unit of hospital A from this address;
+do not download it again if the file is there:
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/chest-pain/presentations_A.csv
+Each row is a presentation; the column set gives the set (training, validation or test), the column
+mace30 tells whether MACE occurred within 30 days (1 or 0), and the column heart holds the HEART
+score; the column sex is M or F, and the column age is the age.
+2. Make 19 inputs for each presentation. Clinical table: age, a sex column that is 1 for men (M in
+the column sex) and 0 for women, smoker, diabetes, hypertension, hyperlipidaemia, obesity,
+family_history, known_cad, heart_rate, sbp and egfr. Troponin: divide troponin_0h and troponin_1h by
+troponin_url to turn them into multiples of the upper reference limit, and make four columns: the
+natural logarithm of the multiple at arrival, the natural logarithm of the multiple after one hour
+(the multiple at arrival when the value after one hour is missing), the multiple after one hour
+minus the multiple at arrival (0 when missing) and whether the value after one hour was measured (1
+or 0). Echocardiogram: echo_done, lvef (60 when missing) and rwma (0 when missing).
+3. Risk model: on the training set of hospital A, fit a logistic regression that standardises the 19
+inputs with the mean and standard deviation of the training set and uses C = 0.1 for the
+regularisation. Compute the risks of all presentations with the model.
+4. Choose the discharge threshold on the validation set: find the share of the validation
+presentations with a HEART score of 3 or below, and take the percentile of the risks of the
+validation presentations that matches this share as the threshold. The presentations whose risk is
+at or below the threshold are sent home.
+5. Make a table for seven groups of the test presentations: all, women, men, under 65, 65 and over,
+women under 65 and men under 65. For each group, give these columns in this order: the number of
+presentations, the number of events, the AUC, the mean risk, the observed event rate, the
+sensitivity (the share of the events whose risk is above the threshold), the lower and upper limits
+of the 95 percent Wilson interval of the sensitivity, the specificity and the share of presentations
+sent home. Store the table as subgroups, with the names of the groups as row names, and print it.
 ```
 
 **Expected result.** The table of the subgroups holds at least five groups, the sensitivity in all test presentations lies between 0.85 and 0.97, and at least one subgroup is lower (subgroups; 0.918 in all presentations and 0.800 in men below 65 in the code of the course).
@@ -308,27 +354,61 @@ print it.
 [Open the part in the Python notebook](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/en/week-09/NB09_reliability_and_explainable_ai.ipynb#scrollTo=project)
 
 ```text
-Write an application that runs in a single code cell of Python.
-1. Download the views, the expert outlines and the information files of the 300 patients of CAMUS as
-in Application 2.1 and build the arrays echo_x, echo_y, outline, echo_set, views (patient, view) and info
-(with the columns EF and ImageQuality). Train the small network of Application 2.1 as in prompt 2.1.
-2. Compute the test AUC on the 100 views and on the 50 patients, with the probabilities of the two
-views averaged; print 95 percent intervals from 2,000 bootstrap samples that draw patients with
-replacement.
-3. Compute the Grad-CAM maps of the 100 test views for the ReLU of the last block. For every map
-find the share of its weight that falls inside outline, whether its strongest pixel lies inside
-outline, and the area of outline. Print the means of these three measures in a table for the groups
-all, low EF, normal EF, right prediction, wrong prediction and the image qualities Good, Medium and
-Poor.
-4. Sanity check: Make two copies of the network with the seed values 1 to 20; in one the last block
-and the head ("top"), in the other every layer ("all") get new random weights with reset_parameters.
-For every copy compute the Spearman rank correlation of its maps with those of the trained network
-and its share inside the outline; keep the results in a table draws with the columns part, seed, rho
-and inside, and print the median, the smallest and the largest value for every part.
-5. For the two test views of patient0051 print the probability of the network, the share of the map
-inside the outline and the place of the strongest pixel; keep the shares in a dictionary case_inside
-with the name of the view as key. Draw the end-systolic frame of the two views with the map and the
-expert outline.
+Write an application in Python that runs in a single code cell. Use PyTorch for deep learning.
+1. Download the list of the files of the CAMUS echocardiography data set from this address:
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/camus/camus_files.csv
+The list gives for each file the patient (patient), the set of the patient (split: training,
+validation or testing), the name of the file (file) and its identifier (item_id). Take the first 200
+patients of the set training, with the names sorted, and all patients of the sets validation and
+testing. Download the end-diastolic (ED) and end-systolic (ES) frames of the views 2CH and 4CH of
+these patients (for example patient0001_2CH_ED.nii.gz), the outlines that the experts drew on these
+frames (the files whose names end with _gt, for example patient0001_2CH_ED_gt.nii.gz) and the files
+Info_2CH.cfg and Info_4CH.cfg. The download address of a file is built from its identifier
+(item_id); for example, the file with the identifier 63fde57373e9f004868fb83b is at this address:
+https://humanheart-project.creatis.insa-lyon.fr/database/api/v1/item/63fde57373e9f004868fb83b/download
+Save the files of each patient in a folder named after the patient inside the folder camus (for
+example camus/patient0001); do not download files again that are already there.
+2. Read the frames and the outlines in the NIfTI format and transpose them (rows and columns swap
+places). Shrink the frames to 96 × 96 pixels with bilinear interpolation and divide them by 255;
+shrink the outlines to 96 × 96 pixels with the nearest neighbour method. In the outline files, 1
+marks the left ventricular cavity, 2 the myocardium and 3 the left atrium. Each view (2CH or 4CH) of
+each patient is one sample: the ED and ES frames are its two channels. The inside of the expert
+outline of a sample is made of the pixels whose value is 1 or 2 in the ED or the ES outline file.
+The label is whether the value in the line starting with "EF:" of the information file of the view
+(Info_2CH.cfg or Info_4CH.cfg) is below 45. Split the samples into training, validation and test
+sets by the set of the patient. Also read the quality of each image (Good, Medium or Poor) from the
+line ImageQuality of the information files.
+3. Build a convolutional network: four blocks, each with a 3 × 3 convolution that keeps the size,
+batch normalisation, ReLU and 2 × 2 max pooling, with 16, 32, 64 and 64 channels; then the mean of
+each channel over the positions, dropout with a rate of 0.3 and a linear layer with one output.
+Train the network with the Adam method (learning rate 0.001, weight decay 0.0001), in batches of 32
+images that are shuffled in every epoch, with the binary cross entropy for 30 epochs. Shift the
+images of every batch at random and circularly by at most 4 pixels in each direction. After every
+epoch compute the validation AUC, and use the weights of the epoch with the highest value. Use the
+number 2026 wherever randomness is needed.
+4. Compute the test AUC on the 100 images and on the 50 patients, averaging the probabilities of the
+two images of each patient; print 95 percent intervals from 2,000 bootstrap samples that draw
+patients with replacement.
+5. Compute the Grad-CAM maps of the 100 test images. Apply Grad-CAM to the output of the ReLU layer
+of the last block: take this output and the gradient of the output of the network (the logit) with
+respect to it; use the mean of the gradients of each channel over the positions as the weight of
+that channel; pass the weighted sum of the channels through ReLU and enlarge it to 96 × 96 pixels
+with bilinear interpolation. For each map compute three measures: the share of the weight that falls
+inside the expert outline, whether the strongest pixel lies inside the outline (1 or 0) and the area
+of the outline. Print the means of the three measures in a table for these groups: all, low EF,
+normal EF, correct prediction, wrong prediction and the image qualities Good, Medium and Poor.
+6. Robustness test: for each seed from 1 to 20, make two copies of the trained network. In the first
+copy ("top"), re-initialise at random with that seed only the weights of the last block and the
+output layer; in the second copy ("all"), re-initialise the weights of all layers. Compute the 100
+test maps of each copy; find rho, the mean over the images of the Spearman rank correlation between
+the map of the copy and the map of the trained network, and inside, the mean share of the weight of
+the maps inside the outline. Store the results in a table of 40 rows with the columns part, seed,
+rho and inside, named draws, and print for each part the median, the minimum and the maximum of rho
+and inside.
+7. For the two test images (2CH and 4CH) of patient patient0051, print the probability of the
+network, the share of the weight inside the outline and the position of the strongest pixel. Store
+the shares in a dictionary named case_inside with the names of the views (2CH and 4CH) as keys. Draw
+the end-systolic frame of the two images with its map and the expert outline.
 ```
 
 **Expected result.** The shares of the maps of the two views of patient0051 inside the outline are kept in the dictionary case_inside, and the 40 rows of the sanity check in the table draws (0.426 for the 2CH and 0.150 for the 4CH view in the code of the course).

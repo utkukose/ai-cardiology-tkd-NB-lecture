@@ -44,30 +44,27 @@ Promptlarda hasta verisi bulunmamaktadır ve promptlara hasta verisi eklenmemeli
 
 ```text
 Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
-1. UCI Heart Disease veri setinin Cleveland dosyasını
+1. UCI Heart Disease veri setindeki Cleveland dosyasını şu adresten indir; dosya varsa yeniden
+indirme:
 https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/uci-heart-disease/processed.cleveland.data
-adresinden indir (dosya varsa yeniden indirme). Dosyada başlık satırı yoktur; sütunlar sırasıyla
-age, sex, cp,
-trestbps, chol, fbs, restecg, thalach, exang, oldpeak, slope, ca, thal ve num'dur, eksik değerler ?
-ile yazılmıştır.
-num 0'dan büyükse disease 1, değilse 0 olsun.
-2. age, sex, trestbps, chol, thalach, exang, oldpeak ve cp sütunlarını kullan; cp'yi pd.get_dummies
-ile
-drop_first=True ve dtype=int seçenekleriyle gösterge sütunlarına çevir. Hastaların yüzde 25'ini
-disease oranını
-koruyarak teste ayır (random_state=2026).
-3. İki model kur: StandardScaler ve LogisticRegression(max_iter=1000) içeren bir pipeline ile 300
-ağaçlı bir
-RandomForestClassifier (random_state=2026). İki modelin test AUC değerlerini yazdır ve auc_logistic
-ile
-auc_forest adlarıyla sakla.
-4. Lojistik regresyonun katsayılarını np.exp ile bir standart sapma başına odds oranlarına çevir ve
-yazdır.
-Ormanın feature_importances_ değerlerini, cp'nin üç sütununu tek bir değişkende toplayarak, büyükten
-küçüğe yazdır.
+Dosyada başlık satırı yoktur; sütunlar sırasıyla age, sex, cp, trestbps, chol, fbs, restecg,
+thalach, exang, oldpeak, slope, ca, thal ve num'dur ve eksik değerler soru işaretiyle (?)
+yazılmıştır. Hastalık sütunu (disease), num değeri 0'dan büyükse 1, değilse 0 olsun.
+2. Değişkenler age, sex, trestbps, chol, thalach, exang, oldpeak ve cp olsun. Göğüs ağrısı tipini
+veren cp sütununu (1, 2, 3 ya da 4) gösterge sütunlarına çevir: 2, 3 ve 4 numaralı tiplerin her biri
+için, hasta o tipteyse 1, değilse 0 olan bir sütun oluştur; 1 numaralı tip başvuru tipi olsun.
+Hastaların yüzde 25'ini, disease oranını koruyarak test kümesine ayır.
+3. İki model kur: Sütunları eğitim kümesindeki ortalama ve standart sapmayla standartlaştıran bir
+lojistik regresyon ve 300 ağaçlı bir rastgele orman (random forest). İki modelle elde edilen test
+AUC değerlerini yazdır; lojistik regresyonla hesaplanan değeri auc_logistic, rastgele ormanla
+hesaplanan değeri auc_forest adıyla sakla. Rastgelelik gereken her yerde 2026 sayısını kullan.
+4. Lojistik regresyondaki katsayıları üstel fonksiyonla (e üzeri katsayı) bir standart sapma başına
+odds oranlarına çevir ve yazdır. Rastgele ormanda her değişkene verilen önem değerlerini
+(ağaçlardaki ortalama safsızlık azalması), göğüs ağrısı tipinin üç gösterge sütununu tek bir
+değişkende toplayarak büyükten küçüğe yazdır.
 ```
 
-**Beklenen sonuç.** Lojistik regresyonun ve ormanın test AUC değerleri 0,85 ile 0,97 arasındadır (auc_logistic ve auc_forest; eğitimin kodunda 0,931 ve 0,904).
+**Beklenen sonuç.** Lojistik regresyonla ve rastgele ormanla elde edilen test AUC değerleri 0,85 ile 0,97 arasındadır (auc_logistic ve auc_forest; eğitimin kodunda 0,931 ve 0,904).
 
 ### Uygulama 1.2: Bir hastanın Shapley değerleri ve bütün hastalara geçiş
 
@@ -77,28 +74,32 @@ küçüğe yazdır.
 
 ```text
 Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
-1. Bellekte, 1.1 uygulamasındaki Cleveland verisinden oluşturulmuş X_train ve X_test tabloları (sütunlar:
-age, sex,
-trestbps, chol, thalach, exang, oldpeak, cp_2.0, cp_3.0, cp_4.0) ve eğitilmiş bir
-RandomForestClassifier olan
-forest bulunmaktadır. Hasta, X_test.loc[172] satırıdır.
-2. Sekiz değişken kullan: age, sex, trestbps, chol, thalach, exang, oldpeak ve göğüs ağrısı tipi;
-göğüs ağrısı tipinin
-üç cp sütunu birlikte tek bir değişkendir.
-3. Sekiz değişkenin 256 koalisyonunun her birinin değerini hesapla: Koalisyondaki değişkenler
-hastanın değerlerini
-korurken öteki değişkenler X_train'deki her hastanın değerlerini alsın; değer, ormanın bu satırlar
-için verdiği
-olasılıkların ortalamasıdır.
-4. Her değişkenin kesin Shapley değerini, onu içermeyen her koalisyona kattığının |S|! (n − |S| −
-1)! / n!
-ağırlıklı toplamı olarak hesapla ve phi_forest adlı sekiz öğeli bir NumPy dizisinde sakla.
-5. Değerleri büyükten küçüğe yazdır ve toplamlarının, hastanın tahmini ile X_train için verilen
-tahminlerin
-ortalamasının farkına eşit olduğunu göster.
+1. UCI Heart Disease veri setindeki Cleveland dosyasını şu adresten indir; dosya varsa yeniden
+indirme:
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/uci-heart-disease/processed.cleveland.data
+Dosyada başlık satırı yoktur; sütunlar sırasıyla age, sex, cp, trestbps, chol, fbs, restecg,
+thalach, exang, oldpeak, slope, ca, thal ve num'dur ve eksik değerler soru işaretiyle (?)
+yazılmıştır. Hastalık sütunu (disease), num değeri 0'dan büyükse 1, değilse 0 olsun.
+2. Değişkenler age, sex, trestbps, chol, thalach, exang, oldpeak ve cp olsun. Göğüs ağrısı tipini
+veren cp sütununu (1, 2, 3 ya da 4) gösterge sütunlarına çevir: 2, 3 ve 4 numaralı tiplerin her biri
+için, hasta o tipteyse 1, değilse 0 olan bir sütun oluştur; 1 numaralı tip başvuru tipi olsun.
+Hastaların yüzde 25'ini, disease oranını koruyarak test kümesine ayır. 300 ağaçlı bir rastgele orman
+(random forest) eğit. Rastgelelik gereken her yerde 2026 sayısını kullan.
+3. Hasta, dosyadaki satırlar 0'dan başlayarak numaralandığında 172 numaralı satırdaki hastadır
+(dosyanın 173. satırı). Sekiz değişken kullan: age, sex, trestbps, chol, thalach, exang, oldpeak ve
+göğüs ağrısı tipi; göğüs ağrısı tipinin üç gösterge sütunu birlikte tek bir değişkendir.
+4. Bu hasta için sekiz değişkenin oluşturabileceği 256 koalisyonun her birinin değerini hesapla:
+Koalisyondaki değişkenler hastanın değerlerini korurken öteki değişkenler eğitim kümesindeki her
+hastanın değerlerini alsın; koalisyonun değeri, rastgele ormanın bu satırlar için verdiği
+olasılıkların ortalamasıdır. Her değişkenin kesin Shapley değerini, değişkeni içermeyen her S
+koalisyonu için değişken eklendiğinde değerde oluşan artışın |S|! (n − |S| − 1)! / n! ağırlıklı
+toplamı olarak hesapla (n = 8) ve phi_forest adlı sekiz öğeli bir dizide sakla.
+5. Değerleri büyükten küçüğe yazdır. Rastgele ormanın hasta için verdiği olasılığı pred_172, eğitim
+kümesindeki hastalar için verdiği olasılıkların ortalamasını pred_mean adıyla sakla ve sekiz değerin
+toplamının pred_172 − pred_mean farkına eşit olduğunu göster.
 ```
 
-**Beklenen sonuç.** Ormanın 172 numaralı hasta için verdiği sekiz Shapley değerinin toplamı, hastanın tahmini ile eğitim hastaları için ortalama tahmin arasındaki farka eşittir ve en büyük değer 0,12 ile 0,19 arasındadır (phi_forest; eğitimin kodunda göğüs ağrısı tipi için 0,155).
+**Beklenen sonuç.** Rastgele ormanla 172 numaralı hasta için hesaplanan sekiz Shapley değerinin toplamı, hastanın tahmini ile eğitim hastaları için ortalama tahmin arasındaki farka eşittir ve en büyük değer 0,12 ile 0,19 arasındadır (phi_forest, pred_172 ve pred_mean; eğitimin kodunda göğüs ağrısı tipi için 0,155).
 
 ### Uygulama 1.3: 172 numaralı hasta için LIME ve LIME'ın kararlılığı
 
@@ -108,31 +109,39 @@ ortalamasının farkına eşit olduğunu göster.
 
 ```text
 Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
-1. Bellekte, 1.1 uygulamasındaki Cleveland verisinden oluşturulmuş X_train ve X_test tabloları (sütunlar:
-age, sex,
-trestbps, chol, thalach, exang, oldpeak, cp_2.0, cp_3.0, cp_4.0), eğitilmiş bir
-RandomForestClassifier olan forest
-ve 172 numaralı hastanın 1.2 uygulamasındaki sekiz Shapley değerini içeren phi_forest dizisi
-bulunmaktadır. Hasta,
-X_test.loc[172] satırıdır. Sekiz değişken age, sex, trestbps, chol, thalach, exang, oldpeak ve göğüs
-ağrısı tipidir;
-üç cp sütunu birlikte tek bir değişkendir.
-2. LIME'ı uygula: np.random.default_rng(2026) ile 2.000 komşu üret; her komşuda her değişken ya
-hastanın değerini
-korusun ya da X_train'den rastgele seçilen bir hastanın değerini alsın (olasılık yarı yarıya). Orman
-her komşuya bir
-olasılık versin. Uzaklık, değiştirilen değişken sayısının karekökü; ağırlık exp(−uzaklık² /
-genişlik²), genişlik
-0,75 × √8 olsun.
-3. Komşuların 0/1 koruma tablosuna, bu ağırlıklarla Ridge(alpha=1.0) kur. Sekiz katsayıyı lime_coef
-adıyla sakla,
-phi_forest ile yan yana yazdır ve iki vektörün korelasyonunu lime_corr adıyla sakla.
-4. Aynı hesabı 1'den 20'ye kadar seed değerleriyle, 2.000 ve 100 komşu için tekrarla ve her durumda
-mutlak değeri en
-büyük katsayının hangi değişkene ait olduğunu say.
+1. UCI Heart Disease veri setindeki Cleveland dosyasını şu adresten indir; dosya varsa yeniden
+indirme:
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/uci-heart-disease/processed.cleveland.data
+Dosyada başlık satırı yoktur; sütunlar sırasıyla age, sex, cp, trestbps, chol, fbs, restecg,
+thalach, exang, oldpeak, slope, ca, thal ve num'dur ve eksik değerler soru işaretiyle (?)
+yazılmıştır. Hastalık sütunu (disease), num değeri 0'dan büyükse 1, değilse 0 olsun.
+2. Değişkenler age, sex, trestbps, chol, thalach, exang, oldpeak ve cp olsun. Göğüs ağrısı tipini
+veren cp sütununu (1, 2, 3 ya da 4) gösterge sütunlarına çevir: 2, 3 ve 4 numaralı tiplerin her biri
+için, hasta o tipteyse 1, değilse 0 olan bir sütun oluştur; 1 numaralı tip başvuru tipi olsun.
+Hastaların yüzde 25'ini, disease oranını koruyarak test kümesine ayır. 300 ağaçlı bir rastgele orman
+(random forest) eğit. Rastgelelik gereken her yerde 2026 sayısını kullan.
+3. Hasta, dosyadaki satırlar 0'dan başlayarak numaralandığında 172 numaralı satırdaki hastadır
+(dosyanın 173. satırı). Sekiz değişken kullan: age, sex, trestbps, chol, thalach, exang, oldpeak ve
+göğüs ağrısı tipi; göğüs ağrısı tipinin üç gösterge sütunu birlikte tek bir değişkendir. Bu hasta
+için sekiz değişkenin oluşturabileceği 256 koalisyonun her birinin değerini hesapla: Koalisyondaki
+değişkenler hastanın değerlerini korurken öteki değişkenler eğitim kümesindeki her hastanın
+değerlerini alsın; koalisyonun değeri, rastgele ormanın bu satırlar için verdiği olasılıkların
+ortalamasıdır. Her değişkenin kesin Shapley değerini, değişkeni içermeyen her S koalisyonu için
+değişken eklendiğinde değerde oluşan artışın |S|! (n − |S| − 1)! / n! ağırlıklı toplamı olarak
+hesapla (n = 8) ve bu sekiz değeri phi_forest adıyla sakla.
+4. LIME'ı uygula: 2.000 komşu üret; her komşuda her değişken ya hastanın değerini korusun ya da
+eğitim kümesinden rastgele seçilen bir hastanın değerini alsın (her değişken için olasılık yarı
+yarıya). Rastgele orman her komşu için bir olasılık versin. Bir komşunun uzaklığı, değiştirilen
+değişken sayısının karekökü; ağırlığı exp(−uzaklık² / genişlik²) olsun; genişlik 0,75 × √8'dir.
+Komşuların, korunan değişken için 1 ve değiştirilen değişken için 0 olan koruma tablosu üzerinde, bu
+ağırlıklarla bir ridge regresyonu (L2 düzenlileştirme katsayısı 1) kur. Sekiz katsayıyı lime_coef
+adıyla sakla, Shapley değerleriyle yan yana yazdır ve iki dizinin korelasyonunu lime_corr adıyla
+sakla. Rastgelelik gereken her yerde 2026 sayısını kullan.
+5. Aynı LIME hesabını, rastgelelik için 1'den 20'ye kadar her sayıyla, 2.000 ve 100 komşu için
+tekrarla ve her durumda mutlak değeri en büyük katsayının hangi değişkende olduğunu say.
 ```
 
-**Beklenen sonuç.** LIME'ın sekiz katsayısı ile ormanın Shapley değerleri arasındaki korelasyon 0,9'un üstündedir (lime_coef ve lime_corr; eğitimin kodunda 0,995).
+**Beklenen sonuç.** LIME ile elde edilen sekiz katsayı ile rastgele ormanın Shapley değerleri arasındaki korelasyon 0,9'un üstündedir (lime_coef ve lime_corr; eğitimin kodunda 0,995).
 
 ## Durak 2: Görüntüde ve tabloda açıklama: Grad-CAM ve SHAP
 
@@ -143,36 +152,46 @@ büyük katsayının hangi değişkene ait olduğunu say.
 #### Prompt 2.1: Bir EF ağı ve Grad-CAM haritaları
 
 ```text
-Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
-1. Bellekte CAMUS'un 300 hastasından oluşturulmuş şu diziler bulunmaktadır: echo_x (600 × 2 × 96 ×
-96, float32;
-her görüntünün diyastol sonu ve sistol sonu karesi, 0 ile 1 arası), echo_y (600; hastanın EF değeri
-yüzde 45'in
-altındaysa 1), outline (600 × 96 × 96; uzmanın sol ventrikül boşluğu ve miyokard sınırının içi True)
-ve echo_set
-(600; "training", "validation" ya da "test").
-2. PyTorch ile küçük bir evrişimli ağ kur: Kanal sayıları 2 → 16 → 32 → 64 → 64 olan dört blok; her
-blok
-Conv2d(3 × 3, padding=1), BatchNorm2d, ReLU ve MaxPool2d(2); ardından AdaptiveAvgPool2d(1),
-Dropout(0.3) ve
-Linear(64, 1). torch.manual_seed(2026) ile kur; Adam (öğrenme hızı 0,001, weight_decay 1e-4), 32
-görüntülük
-karıştırılmış gruplar ve BCEWithLogitsLoss ile 30 epoch eğit; her grubu her yönde en fazla 4 piksel
-torch.roll ile
-kaydır. Doğrulama AUC değeri en iyi olan epoch'taki ağırlıkları tut ve test AUC değerini auc_echo
-adıyla sakla.
-3. Grad-CAM'i son bloğun ReLU katmanı için uygula: Bir kancayla katmanın çıktısını yakala, ağın
-çıktısının bu
-çıktıya göre gradyanını hesapla, her kanalın gradyanlarının ortalamasını ağırlık olarak kullan,
-ağırlıklı toplamı
-ReLU'dan geçir ve 96 × 96'ya çift doğrusal yöntemle büyüt.
-4. Test görüntülerinin her biri için haritanın ağırlığının outline içine düşen payını hesapla.
-Payların ortalamasını
-inside_mean, outline alanının (maskenin ortalaması) test görüntülerindeki ortalamasını area_mean
-adıyla sakla ve yazdır.
+Python ile tek bir kod hücresinde çalışan bir uygulama yaz. Derin öğrenme için PyTorch kullan.
+1. CAMUS ekokardiyografi veri setindeki dosyaların listesini şu adresten indir:
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/camus/camus_files.csv
+Listede her dosyanın ait olduğu hasta (patient), hastanın kümesi (split: training, validation ya da
+testing), dosyanın adı (file) ve dosyanın kimliği (item_id) yer almaktadır. Adları sıralandığında
+training kümesindeki ilk 200 hastayı, validation ve testing kümelerindeki bütün hastaları al. Bu
+hastaların 2CH ve 4CH görüntülerindeki diyastol sonu (ED) ve sistol sonu (ES) karelerini (örneğin
+patient0001_2CH_ED.nii.gz), uzmanların bu karelerde çizdiği sınırları (adı _gt ile biten dosyalar,
+örneğin patient0001_2CH_ED_gt.nii.gz) ve Info_2CH.cfg ile Info_4CH.cfg dosyalarını indir. Bir
+dosyanın indirme adresi, listedeki kimliğiyle (item_id) oluşturulmaktadır; örneğin kimliği
+63fde57373e9f004868fb83b olan dosyanın adresi şudur:
+https://humanheart-project.creatis.insa-lyon.fr/database/api/v1/item/63fde57373e9f004868fb83b/download
+Her hastanın dosyalarını, camus klasörünün içinde hastanın adıyla açılan bir klasöre (örneğin
+camus/patient0001) kaydet; daha önce indirilmiş dosyaları yeniden indirme.
+2. Kareleri ve sınırları NIfTI biçiminde oku ve devrik hâline getir (satırlar ve sütunlar yer
+değiştirsin). Kareleri çift doğrusal aradeğerlemeyle (bilinear) 96 × 96 piksele küçült ve 255'e böl;
+sınırları en yakın komşu yöntemiyle 96 × 96 piksele küçült. Sınır dosyalarında 1 sol ventrikül
+boşluğunu, 2 miyokardı, 3 sol atriyumu göstermektedir. Her hastanın her görüntüsü (2CH ya da 4CH)
+bir örnektir: ED ve ES kareleri iki kanal olsun. Her örnekte uzman sınırının içi, ED ya da ES sınır
+dosyasında değeri 1 ya da 2 olan piksellerden oluşsun. Etiket, görüntünün bilgi dosyasında
+(Info_2CH.cfg ya da Info_4CH.cfg) "EF:" ile başlayan satırdaki değerin 45'in altında olmasıdır.
+Örnekleri hastanın kümesine göre eğitim, doğrulama ve test kümelerine ayır.
+3. Evrişimli bir ağ kur: Her biri boyutu koruyan 3 × 3 evrişim, batch normalizasyonu, ReLU ve 2 × 2
+max pooling içeren, kanal sayıları 16, 32, 64 ve 64 olan dört blok; ardından her kanalın konumlar
+üzerinden ortalaması, 0,3 oranında dropout ve tek çıktılı bir doğrusal katman. Ağı Adam yöntemiyle
+(öğrenme hızı 0,001, ağırlık bozunumu 0,0001), her epoch'ta karıştırılan 32 görüntülük batch'ler ve
+ikili çapraz entropiyle 30 epoch eğit. Her batch'teki görüntüleri her yönde en fazla 4 piksel
+rastgele ve döngüsel olarak kaydır. Her epoch'tan sonra doğrulama AUC değerini hesapla ve bu değerin
+en yüksek olduğu epoch'taki ağırlıkları kullan. Test AUC değerini auc_echo adıyla sakla. Rastgelelik
+gereken her yerde 2026 sayısını kullan.
+4. Test görüntülerinin Grad-CAM haritalarını hesapla. Grad-CAM'i son bloktaki ReLU katmanının
+çıktısı için uygula: Bu çıktıyı ve ağın çıktısının (logit) bu çıktıya göre gradyanını al; her
+kanalda gradyanların konumlar üzerindeki ortalamasını o kanalın ağırlığı olarak kullan; kanalların
+ağırlıklı toplamını ReLU'dan geçir ve 96 × 96 piksele çift doğrusal aradeğerlemeyle büyüt.
+5. Her haritada toplam ağırlığın uzman sınırının içine düşen payını hesapla. Test görüntülerinde bu
+payların ortalamasını inside_mean, uzman sınırının kapladığı alanın (sınırın içindeki piksellerin
+oranı) ortalamasını area_mean adıyla sakla ve yazdır.
 ```
 
-**Beklenen sonuç.** Ağın test AUC değeri 0,70 ile 0,95 arasındadır ve haritaların sınır içindeki payı sınırın alanından büyüktür (auc_echo, inside_mean ve area_mean; eğitimin kodunda 0,800, 0,319 ve 0,213).
+**Beklenen sonuç.** Ağla elde edilen test AUC değeri 0,70 ile 0,95 arasındadır ve haritalarda sınırın içine düşen pay sınırın kapladığı alandan büyüktür (auc_echo, inside_mean ve area_mean; eğitimin kodunda 0,800, 0,319 ve 0,213).
 
 ### Uygulama 2.2: Mini proje: KAH tahmin modelinde SHAP: Hangi klinik faktör (LDL, yaş, EF?) modeli en çok etkiliyor?
 
@@ -182,27 +201,28 @@ adıyla sakla ve yazdır.
 
 ```text
 Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
-1. Sanal kliniğin kayıt sistemini
+1. Sanal klinikteki kayıt sisteminde yer alan hastaların tablosunu şu adresten indir; dosya varsa
+yeniden indirme:
 https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/registry_2000.csv
-adresinden indir (dosya varsa yeniden indirme) ve oku. cad sütunu koroner arter hastalığını (1 ya da
-0) vermektedir.
-2. Dokuz faktör kullan: age, sex (erkekler için 1 olan male sütunu), smoker, diabetes, hypertension,
-family_history,
-ldl, hdl ve lvef. Hastaların yüzde 25'ini cad oranını koruyarak teste ayır (random_state=2026). 200
-ağaçlı ve
-min_samples_leaf=10 olan bir RandomForestClassifier kur (random_state=2026); test AUC değerini
-auc_reg adıyla sakla.
-3. Eğitim hastalarından 100 arka plan hastası ve test hastalarından 100 hasta seç (sample,
-random_state=2026). Her test
-hastası için dokuz faktörün 512 koalisyonunun değerini (koalisyondakiler hastanın, ötekiler her arka
-plan hastasının
-değerini alır; değer ormanın olasılıklarının ortalamasıdır) ve kesin Shapley değerlerini hesapla.
-4. Her faktörün 100 hastadaki ortalama mutlak Shapley değerini büyükten küçüğe sıralanmış bir pandas
-serisi olarak
-ranking adıyla sakla ve yazdır.
+Tabloda her satır bir hastadır; cad sütunu koroner arter hastalığını (1 ya da 0) vermektedir.
+2. Dokuz faktör kullan: age, sex sütunu M olan erkekler için 1 ve kadınlar için 0 olan bir cinsiyet
+sütunu, smoker, diabetes, hypertension, family_history, ldl, hdl ve lvef. Hastaların yüzde 25'ini,
+cad oranını koruyarak test kümesine ayır. Yapraklarında en az 10 hasta bulunan 200 ağaçlı bir
+rastgele orman (random forest) eğit. Rastgelelik gereken her yerde 2026 sayısını kullan. Test AUC
+değerini auc_reg adıyla sakla.
+3. Eğitim kümesinden rastgele 100 arka plan hastası ve test kümesinden rastgele 100 hasta seç. Her
+test hastası için dokuz faktörün oluşturabileceği 512 koalisyonun her birinin değerini hesapla:
+Koalisyondaki faktörler hastanın değerlerini korurken öteki faktörler arka plandaki her hastanın
+değerlerini alsın; koalisyonun değeri, rastgele ormanın bu satırlar için verdiği olasılıkların
+ortalamasıdır. Her faktörün kesin Shapley değerini, faktörü içermeyen her S koalisyonu için faktör
+eklendiğinde değerde oluşan artışın |S|! (n − |S| − 1)! / n! ağırlıklı toplamı olarak hesapla (n =
+9).
+4. Her faktör için 100 hastadaki mutlak Shapley değerlerinin ortalamasını hesapla. Bu ortalamaları
+faktörlerin adlarıyla (age, sex, smoker, diabetes, hypertension, family_history, ldl, hdl ve lvef)
+etiketlenmiş ve büyükten küçüğe sıralanmış bir seri olarak ranking adıyla sakla ve yazdır.
 ```
 
-**Beklenen sonuç.** Ormanın test AUC değeri 0,75 ile 0,88 arasındadır ve sıralama EF ile başlamaktadır (auc_reg ve ranking; eğitimin kodunda 0,816 ve 0,177 ile EF).
+**Beklenen sonuç.** Rastgele ormanla elde edilen test AUC değeri 0,75 ile 0,88 arasındadır ve sıralama EF ile başlamaktadır (auc_reg ve ranking; eğitimin kodunda 0,816 ve 0,177 ile EF).
 
 ## Durak 3: Güvenilirlik: Kayma, kalibrasyon ve alt gruplar
 
@@ -214,27 +234,39 @@ ranking adıyla sakla ve yazdır.
 
 ```text
 Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
-1. Bellekte göğüs ağrısı ünitesinin A ve B hastanelerinin girdileri olan XA (4.000 satır) ve XB
-(1.000 satır)
-tabloları (aynı 19 sütun), B'nin sonlanımları yB (30 gün içinde MACE, 1 ya da 0) ve A'nın eğitim
-başvurularıyla
-kurulmuş risk modelinin B için verdiği riskler pB bulunmaktadır. B'nin satırları geliş sırasındadır.
-2. Alan sınıflandırıcısı: XA ve XB'yi alt alta birleştir; A için 0, B için 1 olan bir hedef oluştur.
-StandardScaler
-ve LogisticRegression(max_iter=5000) içeren bir pipeline ile, StratifiedKFold(5, shuffle=True,
-random_state=2026)
-katlarında cross_val_predict kullanarak B olma olasılıklarını tahmin et ve AUC değerini domain_auc
-adıyla sakla.
-Her sütun tek başına kullanıldığında AUC değeri en büyük olan beş sütunu A ve B ortalamalarıyla
-birlikte yazdır.
-3. Gözlenen eksi beklenen olaylar: D_m = (yB − pB)'nin ilk m başvurudaki toplamı, bant ±1,96 ×
-√(pB(1 − pB)'nin ilk m
-başvurudaki toplamı). |D_m| değerinin bandı ilk kez aştığı başvurunun sıra numarasını (1'den
-başlayarak) alarm_at
-adıyla sakla; D ve bandı başvuru sırasına göre bir grafikte çiz.
+1. Göğüs ağrısı ünitesine A ve B hastanelerinde yapılan başvuruların tablolarını indir; dosyalar
+varsa yeniden indirme. Tablolar şu adreslerdedir:
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/chest-pain/presentations_A.csv
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/chest-pain/presentations_B.csv
+Her satır bir başvurudur; set sütununda kümenin adı (training, validation ya da test), mace30
+sütununda ise 30 gün içinde MACE gelişip gelişmediği (1 ya da 0) yer almaktadır. B hastanesindeki
+bütün başvurular dış doğrulama içindir ve tabloda geliş sırasıyla yer almaktadır.
+2. Her başvuru için 19 girdi oluştur. Klinik tablo: age, sex sütunu M olan erkekler için 1 ve
+kadınlar için 0 olan bir cinsiyet sütunu, smoker, diabetes, hypertension, hyperlipidaemia, obesity,
+family_history, known_cad, heart_rate, sbp ve egfr. Troponin: troponin_0h ve troponin_1h değerlerini
+troponin_url değerine bölerek üst referans sınırının katlarına çevir ve dört sütun oluştur:
+Gelişteki katın doğal logaritması, bir saat sonraki katın doğal logaritması (bir saat sonraki değer
+eksikse gelişteki kat kullanılsın), bir saat sonraki kat eksi gelişteki kat (eksikse 0) ve bir saat
+sonraki değerin ölçülüp ölçülmediği (1 ya da 0). Ekokardiyogram: echo_done, lvef (eksikse 60) ve
+rwma (eksikse 0). Girdileri iki hastane için aynı kurallarla oluştur.
+3. Risk modeli: A hastanesindeki eğitim kümesinde, 19 girdiyi eğitim kümesindeki ortalama ve
+standart sapmayla standartlaştıran ve düzenlileştirme için C = 0,1 kullanan bir lojistik regresyon
+kur. Modelle B hastanesindeki başvuruların risklerini hesapla.
+4. Alan sınıflandırıcısı: İki hastanedeki başvuruların girdilerini alt alta birleştir ve A hastanesi
+için 0, B hastanesi için 1 olan bir hedef oluştur. Girdileri standartlaştıran bir lojistik
+regresyonla, beş katlı ve katmanlı çapraz doğrulamada (katlar karıştırılarak) her başvurunun B
+hastanesinden gelme olasılığını, başvurunun yer almadığı katlarla eğitilen modelden tahmin et. Bu
+olasılıklarla AUC değerini hesapla ve domain_auc adıyla sakla. Her girdi tek başına kullanıldığında
+iki hastaneyi ayırma AUC değerini hesapla (değer 0,5'ten küçükse 1 eksi değeri al); AUC değeri en
+büyük beş girdiyi, iki hastanedeki ortalamalarıyla birlikte yazdır. Rastgelelik gereken her yerde
+2026 sayısını kullan.
+5. Gözlenen eksi beklenen olaylar: B hastanesindeki ilk m başvuruda gözlenen MACE sayısı eksi
+risklerin toplamı D_m olsun; bant ±1,96 × √(ilk m başvuruda p(1 − p) değerlerinin toplamı) olsun (p
+risk). |D_m| değerinin bandı ilk kez aştığı başvurunun sıra numarasını (1'den başlayarak) alarm_at
+adıyla sakla. D_m değerlerini ve bandı başvuru sırasına göre bir grafikte çiz.
 ```
 
-**Beklenen sonuç.** Alan sınıflandırıcısının AUC değeri 0,60 ile 0,80 arasındadır ve gözlenen eksi beklenen olaylar banttan 100 ile 800. başvurular arasında çıkmaktadır (domain_auc ve alarm_at; eğitimin kodunda 0,687 ve 344. başvuru).
+**Beklenen sonuç.** Alan sınıflandırıcısıyla elde edilen AUC değeri 0,60 ile 0,80 arasındadır ve gözlenen eksi beklenen olaylar banttan 100 ile 800. başvurular arasında çıkmaktadır (domain_auc ve alarm_at; eğitimin kodunda 0,687 ve 344. başvuru).
 
 ### Uygulama 3.2: Kalibrasyon ve güven skoru: Model ne zaman tek başına karar vermelidir?
 
@@ -244,20 +276,25 @@ adıyla sakla; D ve bandı başvuru sırasına göre bir grafikte çiz.
 
 ```text
 Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
-1. Bellekte 2.2 uygulamasındaki kayıt sisteminin KAH ormanı forest_reg, test hastalarının girdileri Xr_test
-ve sonuçları
-yr_test (koroner arter hastalığı, 1 ya da 0) bulunmaktadır.
-2. Ormanın test olasılıklarını hesapla. Brier skorunu brier adıyla sakla. Kalibrasyon eğimini,
-logit(p) tek
-girdi olan bir lojistik regresyonun katsayısı olarak; kalibrasyon sabitini, eğim 1'e sabitken
-logit(p)'ye eklenen
-ve olasılığı en çok artıran sabit olarak hesapla (p'yi 0,0001 ile 0,9999 arasında sınırla).
-3. Olasılıkları 10 eşit aralığa böl; her aralıkta ortalama olasılığı ve gözlenen oranı yazdır.
-4. Güven skoru max(p, 1 − p) olsun ve 0,5 eşiğinde karar verilsin. 0,5, 0,6, 0,7, 0,8 ve 0,9 güven
-düzeylerinin her
-biri için güveni bu düzeye ulaşan hastaların oranını ve bu hastalardaki doğruluğu bir pandas
-tablosunda coverage
-adıyla sakla ve yazdır.
+1. Sanal klinikteki kayıt sisteminde yer alan hastaların tablosunu şu adresten indir; dosya varsa
+yeniden indirme:
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/registry_2000.csv
+Tabloda her satır bir hastadır; cad sütunu koroner arter hastalığını (1 ya da 0) vermektedir.
+2. Dokuz faktör kullan: age, sex sütunu M olan erkekler için 1 ve kadınlar için 0 olan bir cinsiyet
+sütunu, smoker, diabetes, hypertension, family_history, ldl, hdl ve lvef. Hastaların yüzde 25'ini,
+cad oranını koruyarak test kümesine ayır. Yapraklarında en az 10 hasta bulunan 200 ağaçlı bir
+rastgele orman (random forest) eğit. Rastgelelik gereken her yerde 2026 sayısını kullan.
+3. Rastgele ormanın test kümesindeki hastalar için verdiği olasılıkları (p) hesapla ve p'yi 0,0001
+ile 0,9999 arasında sınırla. Brier skorunu brier adıyla sakla. Kalibrasyon eğimi, logit(p) = ln(p /
+(1 − p)) değerinin tek girdi olduğu ve düzenlileştirme kullanılmayan bir lojistik regresyondaki
+katsayıdır. Kalibrasyon sabiti, eğim 1'e sabitken logit(p) değerine eklendiğinde olabilirliği
+(likelihood) en büyük yapan sabittir. İkisini hesapla ve yazdır.
+4. Olasılıkları 0 ile 1 arasında 10 eşit aralığa böl; her aralıkta ortalama olasılığı ve gözlenen
+oranı yazdır.
+5. Güven skoru max(p, 1 − p) olsun ve karar 0,5 eşiğiyle verilsin. 0,5, 0,6, 0,7, 0,8 ve 0,9 güven
+düzeylerinin her biri için güveni bu düzeye ulaşan hastaların oranını ve bu hastalarda kararın
+doğruluğunu hesapla. Sonuçları, satırları bu beş düzey, sütunları sırasıyla hastaların oranı ve
+doğruluk olan bir tablo olarak coverage adıyla sakla ve yazdır.
 ```
 
 **Beklenen sonuç.** Brier skoru 0,15 ile 0,20 arasındadır ve 0,8 güvendeki doğruluk bütün hastalardakinden yüksektir (brier ve coverage; eğitimin kodunda 0,176, 0,885 ve 0,736).
@@ -270,53 +307,97 @@ adıyla sakla ve yazdır.
 
 ```text
 Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
-1. Bellekte göğüs ağrısı ünitesinin A hastanesi başvurularını içeren A tablosu (sütunlar arasında
-sex, age, heart ve
-mace30 bulunmaktadır), doğrulama ve test kümelerinin mantıksal dizileri va ve te, sonuçlar y ve risk
-modelinin A için
-verdiği riskler pA bulunmaktadır.
-2. Taburculuk eşiğini doğrulama kümesinde seç: Doğrulama başvurularında HEART skoru 3 ya da altında
-olanların oranını
-bul ve pA'nın doğrulama değerlerinin bu orandaki yüzdelik değerini eşik olarak al. Riski eşikte ya
-da altında olan
-başvurular eve gönderilmektedir.
-3. Test başvurularında yedi grup için bir tablo oluştur: hepsi, kadınlar, erkekler, 65 yaş altı, 65
-yaş ve üstü, 65 yaş
-altı kadınlar ve 65 yaş altı erkekler. Her grup için başvuru ve olay sayısı, AUC, ortalama risk,
-gözlenen olay oranı,
-yüzde 95 Wilson aralığıyla duyarlılık (eşiğin üstündeki olayların oranı), özgüllük ve eve gönderilen
-oran yer alsın.
-Tabloyu subgroups adıyla, grup adları satır adı olacak biçimde sakla ve yazdır.
+1. Göğüs ağrısı ünitesine A hastanesinde yapılan başvuruların tablosunu şu adresten indir; dosya
+varsa yeniden indirme:
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/virtual-clinic/chest-pain/presentations_A.csv
+Her satır bir başvurudur; set sütununda kümenin adı (training, validation ya da test), mace30
+sütununda 30 gün içinde MACE gelişip gelişmediği (1 ya da 0), heart sütununda ise HEART skoru yer
+almaktadır; sex sütunu M ya da F, age sütunu yaştır.
+2. Her başvuru için 19 girdi oluştur. Klinik tablo: age, sex sütunu M olan erkekler için 1 ve
+kadınlar için 0 olan bir cinsiyet sütunu, smoker, diabetes, hypertension, hyperlipidaemia, obesity,
+family_history, known_cad, heart_rate, sbp ve egfr. Troponin: troponin_0h ve troponin_1h değerlerini
+troponin_url değerine bölerek üst referans sınırının katlarına çevir ve dört sütun oluştur:
+Gelişteki katın doğal logaritması, bir saat sonraki katın doğal logaritması (bir saat sonraki değer
+eksikse gelişteki kat kullanılsın), bir saat sonraki kat eksi gelişteki kat (eksikse 0) ve bir saat
+sonraki değerin ölçülüp ölçülmediği (1 ya da 0). Ekokardiyogram: echo_done, lvef (eksikse 60) ve
+rwma (eksikse 0).
+3. Risk modeli: A hastanesindeki eğitim kümesinde, 19 girdiyi eğitim kümesindeki ortalama ve
+standart sapmayla standartlaştıran ve düzenlileştirme için C = 0,1 kullanan bir lojistik regresyon
+kur. Modelle bütün başvuruların risklerini hesapla.
+4. Taburculuk eşiğini doğrulama kümesinde seç: Doğrulama başvurularında HEART skoru 3 ya da altında
+olanların oranını bul ve doğrulama başvurularındaki risklerin bu orana karşılık gelen yüzdeliğini
+eşik olarak al. Riski eşikte ya da eşiğin altında olan başvurular eve gönderilmektedir.
+5. Test başvurularında yedi grup için bir tablo oluştur: hepsi, kadınlar, erkekler, 65 yaş altı, 65
+yaş ve üstü, 65 yaş altı kadınlar ve 65 yaş altı erkekler. Her grup için şu sütunlar bu sırayla yer
+alsın: başvuru sayısı, olay sayısı, AUC, ortalama risk, gözlenen olay oranı, duyarlılık (olaylardan
+riski eşiğin üstünde olanların oranı), duyarlılığın yüzde 95 Wilson aralığının alt ve üst sınırları,
+özgüllük ve eve gönderilen başvuruların oranı. Tabloyu, grup adları satır adı olacak biçimde
+subgroups adıyla sakla ve yazdır.
 ```
 
-**Beklenen sonuç.** Alt grup tablosunda en az beş grup bulunmaktadır, bütün test başvurularındaki duyarlılık 0,85 ile 0,97 arasındadır ve en az bir alt grubun duyarlılığı daha düşüktür (subgroups; eğitimin kodunda bütün başvurularda 0,918, 65 yaş altındaki erkeklerde 0,800).
+**Beklenen sonuç.** Alt grup tablosunda en az beş grup bulunmaktadır, bütün test başvurularındaki duyarlılık 0,85 ile 0,97 arasındadır ve en az bir alt grupta duyarlılık daha düşüktür (subgroups; eğitimin kodunda bütün başvurularda 0,918, 65 yaş altındaki erkeklerde 0,800).
 
 ## Haftanın projesi: Grad-CAM ile ekokardiyografi modelinin nereye baktığını görselleştirme ve uzman yorumuyla karşılaştırma
 
 [Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-09/NB09_guvenilirlik_ve_aciklanabilir_yapay_zeka.ipynb#scrollTo=project)
 
 ```text
-Python ile tek bir kod hücresinde çalışan bir uygulama yaz.
-1. CAMUS'un 300 hastasının görüntülerini, uzman sınırlarını ve bilgi dosyalarını 2.1 uygulamasındaki gibi
-indir ve echo_x, echo_y, outline, echo_set, views (hasta, görüntü) ve info (EF ve ImageQuality
-sütunlarıyla) dizilerini oluştur. 2.1 uygulamasındaki küçük ağı Prompt 2.1'deki gibi eğit.
-2. Test AUC değerini 100 görüntüde ve iki görüntünün olasılıkları ortalanarak 50 hastada hesapla;
-hastaları yerine koyarak çeken 2.000 bootstrap örneğinden yüzde 95 aralıklarını yazdır.
-3. 100 test görüntüsünün son bloğun ReLU katmanı için Grad-CAM haritalarını hesapla. Her harita için
-ağırlığının outline içine düşen payını, en güçlü pikselinin outline içinde olup olmadığını ve
-outline alanını bul. Bu üç ölçünün ortalamasını hepsi, düşük EF, normal EF, doğru tahmin, yanlış
-tahmin ve Good, Medium, Poor görüntü kalitesi grupları için bir tabloda yazdır.
-4. Sağlamlık testi: Ağın iki kopyasını 1'den 20'ye kadar seed değerleriyle oluştur; birinde son blok
-ve çıkış katmanı ("top"), ötekinde bütün katmanlar ("all") reset_parameters ile yeni rastgele
-ağırlıklar alsın. Her kopyanın haritalarının eğitilmiş ağınkilerle Spearman sıra korelasyonunu ve
-sınırın içindeki payını hesapla; sonuçları part, seed, rho ve inside sütunlu draws tablosunda sakla
-ve her part için medyanı, en küçüğü ve en büyüğü yazdır.
-5. patient0051'in iki test görüntüsü için ağın olasılığını, haritanın sınırın içindeki payını ve en
-güçlü pikselin yerini yazdır; payları görüntü adı anahtar olan case_inside sözlüğünde sakla. İki
-görüntünün sistol sonu karesini harita ve uzman sınırıyla birlikte çiz.
+Python ile tek bir kod hücresinde çalışan bir uygulama yaz. Derin öğrenme için PyTorch kullan.
+1. CAMUS ekokardiyografi veri setindeki dosyaların listesini şu adresten indir:
+https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/camus/camus_files.csv
+Listede her dosyanın ait olduğu hasta (patient), hastanın kümesi (split: training, validation ya da
+testing), dosyanın adı (file) ve dosyanın kimliği (item_id) yer almaktadır. Adları sıralandığında
+training kümesindeki ilk 200 hastayı, validation ve testing kümelerindeki bütün hastaları al. Bu
+hastaların 2CH ve 4CH görüntülerindeki diyastol sonu (ED) ve sistol sonu (ES) karelerini (örneğin
+patient0001_2CH_ED.nii.gz), uzmanların bu karelerde çizdiği sınırları (adı _gt ile biten dosyalar,
+örneğin patient0001_2CH_ED_gt.nii.gz) ve Info_2CH.cfg ile Info_4CH.cfg dosyalarını indir. Bir
+dosyanın indirme adresi, listedeki kimliğiyle (item_id) oluşturulmaktadır; örneğin kimliği
+63fde57373e9f004868fb83b olan dosyanın adresi şudur:
+https://humanheart-project.creatis.insa-lyon.fr/database/api/v1/item/63fde57373e9f004868fb83b/download
+Her hastanın dosyalarını, camus klasörünün içinde hastanın adıyla açılan bir klasöre (örneğin
+camus/patient0001) kaydet; daha önce indirilmiş dosyaları yeniden indirme.
+2. Kareleri ve sınırları NIfTI biçiminde oku ve devrik hâline getir (satırlar ve sütunlar yer
+değiştirsin). Kareleri çift doğrusal aradeğerlemeyle (bilinear) 96 × 96 piksele küçült ve 255'e böl;
+sınırları en yakın komşu yöntemiyle 96 × 96 piksele küçült. Sınır dosyalarında 1 sol ventrikül
+boşluğunu, 2 miyokardı, 3 sol atriyumu göstermektedir. Her hastanın her görüntüsü (2CH ya da 4CH)
+bir örnektir: ED ve ES kareleri iki kanal olsun. Her örnekte uzman sınırının içi, ED ya da ES sınır
+dosyasında değeri 1 ya da 2 olan piksellerden oluşsun. Etiket, görüntünün bilgi dosyasında
+(Info_2CH.cfg ya da Info_4CH.cfg) "EF:" ile başlayan satırdaki değerin 45'in altında olmasıdır.
+Örnekleri hastanın kümesine göre eğitim, doğrulama ve test kümelerine ayır. Bilgi dosyalarındaki
+ImageQuality satırından her görüntünün kalitesini (Good, Medium ya da Poor) de oku.
+3. Evrişimli bir ağ kur: Her biri boyutu koruyan 3 × 3 evrişim, batch normalizasyonu, ReLU ve 2 × 2
+max pooling içeren, kanal sayıları 16, 32, 64 ve 64 olan dört blok; ardından her kanalın konumlar
+üzerinden ortalaması, 0,3 oranında dropout ve tek çıktılı bir doğrusal katman. Ağı Adam yöntemiyle
+(öğrenme hızı 0,001, ağırlık bozunumu 0,0001), her epoch'ta karıştırılan 32 görüntülük batch'ler ve
+ikili çapraz entropiyle 30 epoch eğit. Her batch'teki görüntüleri her yönde en fazla 4 piksel
+rastgele ve döngüsel olarak kaydır. Her epoch'tan sonra doğrulama AUC değerini hesapla ve bu değerin
+en yüksek olduğu epoch'taki ağırlıkları kullan. Rastgelelik gereken her yerde 2026 sayısını kullan.
+4. Test AUC değerini 100 görüntüde ve her hastanın iki görüntüsündeki olasılıklar ortalanarak 50
+hastada hesapla; hastaları yerine koyarak çeken 2.000 bootstrap örneğiyle yüzde 95 aralıklarını
+yazdır.
+5. 100 test görüntüsünün Grad-CAM haritalarını hesapla. Grad-CAM'i son bloktaki ReLU katmanının
+çıktısı için uygula: Bu çıktıyı ve ağın çıktısının (logit) bu çıktıya göre gradyanını al; her
+kanalda gradyanların konumlar üzerindeki ortalamasını o kanalın ağırlığı olarak kullan; kanalların
+ağırlıklı toplamını ReLU'dan geçir ve 96 × 96 piksele çift doğrusal aradeğerlemeyle büyüt. Her
+harita için üç ölçü hesapla: Ağırlığın uzman sınırının içine düşen payı, en güçlü pikselin sınırın
+içinde olup olmadığı (1 ya da 0) ve sınırın kapladığı alan. Bu üç ölçünün ortalamasını şu gruplar
+için bir tabloda yazdır: hepsi, düşük EF, normal EF, doğru tahmin, yanlış tahmin ve Good, Medium,
+Poor görüntü kalitesi.
+6. Sağlamlık testi: 1'den 20'ye kadar her seed değeri için eğitilmiş ağın iki kopyasını oluştur.
+Birinci kopyada ("top") yalnızca son bloğun ve çıkış katmanının, ikinci kopyada ("all") bütün
+katmanların ağırlıklarını o seed değeriyle yeniden rastgele başlat. Her kopyanın 100 test haritasını
+hesapla; her görüntüde kopyanın haritasıyla eğitilmiş ağın haritası arasındaki Spearman sıra
+korelasyonunun ortalamasını rho, haritalarda ağırlığın sınırın içine düşen payının ortalamasını
+inside olarak bul. Sonuçları part, seed, rho ve inside sütunlarından oluşan 40 satırlık bir tabloda
+draws adıyla sakla ve her part için rho ile inside değerlerinin medyanını, en küçüğünü ve en
+büyüğünü yazdır.
+7. patient0051 numaralı hastanın iki test görüntüsü (2CH ve 4CH) için ağın olasılığını, ağırlığın
+sınırın içine düşen payını ve en güçlü pikselin yerini yazdır. Payları, görüntü adları (2CH ve 4CH)
+anahtar olacak biçimde case_inside adlı bir sözlükte sakla. İki görüntünün sistol sonu karesini,
+haritası ve uzman sınırıyla birlikte çiz.
 ```
 
-**Beklenen sonuç.** patient0051'in iki görüntüsündeki haritaların sınır içindeki payları case_inside adlı sözlükte, sağlamlık testinin 40 satırı da draws adlı tabloda yer almaktadır (eğitimin kodunda 2CH için 0,426, 4CH için 0,150).
+**Beklenen sonuç.** patient0051 numaralı hastanın iki görüntüsündeki haritalarda sınırın içine düşen paylar case_inside adlı sözlükte, sağlamlık testindeki 40 satır da draws adlı tabloda yer almaktadır (eğitimin kodunda 2CH için 0,426, 4CH için 0,150).
 
 ## Düzeltme promptu
 
