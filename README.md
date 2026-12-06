@@ -131,7 +131,7 @@ The plan follows the program of the Turkish Society of Cardiology. Each week is 
 | 8 | [Multimodal artificial intelligence and data fusion](en/week-08/README.md) | Heart team: Data fusion | Real-time MACE prediction model: Simulation of a triage scenario (synthetic MIMIC-IV) |
 | 9 | [Model reliability and explainable artificial intelligence (XAI)](en/week-09/README.md) | Quality and safety committee: XAI | Visualising with Grad-CAM where an echocardiography model looks, compared with the reading of an expert |
 | 10 | [Clinical decision support systems (CDSS)](en/week-10/README.md) | Decision support at the bedside | User test session: Improving the CDSS prototype with feedback |
-| 11 | [Final project and graduation](en/week-11/README.md) | Own units: Final projects | Final project presentation and the personal action plan "How will I use AI in my clinical practice?" |
+| 11 | [Final project and end of the course](en/week-11/README.md) | Own units: Final projects | Final project presentation and the personal action plan "How will I use AI in my clinical practice?" |
 
 ### Materials of each week
 

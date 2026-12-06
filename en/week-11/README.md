@@ -2,7 +2,7 @@
 
 <div align="center">
 
-# Week 11: Final project and graduation
+# Week 11: Final project and end of the course
 
 **Artificial Intelligence with Python: A Hands-on Training Program for Cardiologists**<br>
 Turkish Society of Cardiology

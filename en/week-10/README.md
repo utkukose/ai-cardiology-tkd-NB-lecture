@@ -119,7 +119,7 @@ Search PubMed for one study, published in 2018 or later, that put an AI model fo
 
 ## Next week
 
-**[Week 11: Final project and graduation](../../en/week-11/README.md)**
+**[Week 11: Final project and end of the course](../../en/week-11/README.md)**
 
 ---
 

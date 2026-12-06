@@ -89,7 +89,7 @@ The first two hours, on CDSS design principles, cover what a clinical decision s
 
 Materials: [Week page](en/week-10/README.md) · [Lecture page](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-10/lecture.html) · [Interactive lab](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-10/lab.html) · [Python notebook](en/week-10/NB10_clinical_decision_support.ipynb) · [Prompts](en/week-10/PROMPTS.md) · [PDF notes](en/week-10/Week10_Lecture_Notes.pdf)
 
-### Week 11: Final project and graduation
+### Week 11: Final project and end of the course
 
 The first two hours, on final project development, cover the problem selection, a real question from the participant's own clinic, the data preparation and the model selection, the model training, optimisation and XAI integration, and the design of the evaluation of clinical validity. The last two hours, on presentation, closing and discussions of the future, hold the final project presentations of 5 to 7 minutes per person, the evaluation by the jury and the participants, the certificate ceremony, and the career paths and resources in cardiology AI. **Mini project in the session:** Personal or group final project: An end-to-end AI pipeline on a real cardiology problem. **Weekly project:** Final project presentation and the personal action plan "How will I use AI in my clinical practice?". **Data:** Chosen by each participant (see the final project page). **Stage of the virtual clinic:** Own units: Final projects.
 

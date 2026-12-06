@@ -1,6 +1,6 @@
 <div align="center">
 
-# Hafta 11: Final projesi ve mezuniyet
+# Hafta 11: Final projesi ve eğitim sonu
 
 **Python ile Yapay Zekâ Eğitimi: Kardiyologlar için Uygulamalı Eğitim Programı**<br>
 Türk Kardiyoloji Derneği

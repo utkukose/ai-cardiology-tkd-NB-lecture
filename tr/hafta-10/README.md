@@ -117,7 +117,7 @@ PubMed'de, 2018 ya da sonrasında yayımlanmış ve kardiyovasküler bir soru i�
 
 ## Gelecek hafta
 
-**[Hafta 11: Final projesi ve mezuniyet](../../tr/hafta-11/README.md)**
+**[Hafta 11: Final projesi ve eğitim sonu](../../tr/hafta-11/README.md)**
 
 ---
 

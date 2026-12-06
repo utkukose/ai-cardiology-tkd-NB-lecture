@@ -89,7 +89,7 @@ Oturumun CDSS tasarım prensiplerine ayrılan ilk 2 saati, klinik karar destek s
 
 Materyaller: [Hafta sayfası](tr/hafta-10/README.md) · [Ders sayfası](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-10/ders.html) · [Etkileşimli lab](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-10/lab.html) · [Python Notebook](tr/hafta-10/NB10_klinik_karar_destegi.ipynb) · [Promptlar](tr/hafta-10/PROMPTLAR.md) · [PDF ders notu](tr/hafta-10/Hafta10_Ders_Notlari.pdf)
 
-### Hafta 11: Final projesi ve mezuniyet
+### Hafta 11: Final projesi ve eğitim sonu
 
 Oturumun final proje geliştirmeye ayrılan ilk 2 saati, problem seçimini, yani katılımcının kendi kliniğinden gerçek bir soruyu, veri hazırlığını ve model seçimini, model eğitimini, optimizasyonunu ve XAI entegrasyonunu ve klinik geçerlilik değerlendirme tasarımını kapsar. Sunum, kapanış ve gelecek tartışmalarına ayrılan son 2 saatte ise kişi başına 5–7 dakikalık final proje sunumları, jüri ve katılımcı değerlendirmesi, sertifika töreni ve kardiyoloji AI alanındaki kariyer yolları ve kaynaklar yer almaktadır. **Oturumdaki mini proje:** Kişisel/grup final projesi: Gerçek kardiyoloji problemi üzerinde uçtan uca AI pipeline. **Haftalık proje:** Final proje sunumu + "Klinik Pratiğimde AI Nasıl Kullanacağım?" kişisel eylem planı. **Veriler:** Her katılımcı kendi verilerini seçer (final projesi sayfasına bakınız). **Sanal klinikteki aşama:** Katılımcıların birimleri: Final projeleri.
 

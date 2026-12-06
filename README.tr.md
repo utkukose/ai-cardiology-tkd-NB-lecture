@@ -129,7 +129,7 @@ Haftaların planı, Türk Kardiyoloji Derneği'nin programına göre hazırlanm�
 | 8 | [Çok modlu yapay zekâ ve veri füzyonu](tr/hafta-08/README.md) | Kalp ekibi: Veri füzyonu | Gerçek zamanlı MACE tahmin modeli: Triyaj senaryosu simülasyonu (MIMIC-IV sentetik) |
 | 9 | [Model güvenilirliği ve açıklanabilir yapay zekâ (XAI)](tr/hafta-09/README.md) | Kalite ve güvenlik kurulu: XAI | Grad-CAM ile ekokardiyografi modelinin 'nereye baktığını' görselleştirme ve uzman yorumuyla karşılaştırma |
 | 10 | [Klinik karar destek sistemleri (CDSS)](tr/hafta-10/README.md) | Yatak başında karar desteği | Kullanıcı test oturumu: Geri bildirimlerle CDSS prototipini iyileştirme |
-| 11 | [Final projesi ve mezuniyet](tr/hafta-11/README.md) | Katılımcıların birimleri: Final projeleri | Final proje sunumu + "Klinik Pratiğimde AI Nasıl Kullanacağım?" kişisel eylem planı |
+| 11 | [Final projesi ve eğitim sonu](tr/hafta-11/README.md) | Katılımcıların birimleri: Final projeleri | Final proje sunumu + "Klinik Pratiğimde AI Nasıl Kullanacağım?" kişisel eylem planı |
 
 ### Haftaların materyalleri
 
