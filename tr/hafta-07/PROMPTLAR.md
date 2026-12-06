@@ -12,7 +12,7 @@ Promptlarda hasta verisi bulunmamaktadır ve promptlara hasta verisi eklenmemeli
 1. [Bir promptun kullanımı](#bir-promptun-kullan%C4%B1m%C4%B1)
 2. [Durak 1: Alıcı alandan dikkate](#durak-1-al%C4%B1c%C4%B1-alandan-dikkate)
    - [Uygulama 1.1: Sanal klinikteki anjiyogramlar ve bir evrişimli ağın alıcı alanı](#uygulama-11-sanal-klini%C4%9Fin-anjiyogramlar%C4%B1-ve-bir-evri%C5%9Fimli-a%C4%9F%C4%B1n-al%C4%B1c%C4%B1-alan%C4%B1)
-   - [Uygulama 1.2: Elle dikkat: Bir anjiyogramın yamaları token olarak](#uygulama-12-elle-dikkat-bir-anjiyogram%C4%B1n-yamalar%C4%B1-token-olarak)
+   - [Uygulama 1.2: Manuel dikkat: Bir anjiyogramın yamaları token olarak](#uygulama-12-manuel-dikkat-bir-anjiyogram%C4%B1n-yamalar%C4%B1-token-olarak)
 3. [Durak 2: Vision Transformer'ın kurulması ve mini proje](#durak-2-vision-transformer%C4%B1n-kurulmas%C4%B1-ve-mini-proje)
    - [Uygulama 2.1: Yamalar ve ViT-B/16](#uygulama-21-yamalar-ve-vit-b16)
    - [Uygulama 2.2: PyTorch ile küçük bir Vision Transformer ve Hugging Face Hub'dan ViT-B/16](#uygulama-22-pytorch-ile-k%C3%BC%C3%A7%C3%BCk-bir-vision-transformer-ve-hugging-face-hubdan-vit-b16)
@@ -70,7 +70,7 @@ katmandan sonraki alanı bir tablo olarak yazdır ve son alıcı alanı field_la
 
 **Beklenen sonuç.** Test kümesindeki 314 hastada anlamlı bir darlık bulunmaktadır (n_test_sig) ve dört evrişim ve pooling katmanından sonra son konumun alıcı alanı 46 × 46 pikseldir (field_last).
 
-### Uygulama 1.2: Elle dikkat: Bir anjiyogramın yamaları token olarak
+### Uygulama 1.2: Manuel dikkat: Bir anjiyogramın yamaları token olarak
 
 [Bölümü Python Notebook'ta açınız](https://colab.research.google.com/github/utkukose/ai-cardiology-tkd-NB-lecture/blob/main/tr/hafta-07/NB07_vision_transformer.ipynb#scrollTo=stop-1-2-prompt) · [Ders sayfasında Konu 2](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-07/ders.html#topic-2)
 

@@ -11,7 +11,7 @@ Türk Kardiyoloji Derneği
 
 </div>
 
-Haftaya doğrudan başlamak için **[haftanın ders sayfasını açınız](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-11/ders.html)**. Haftanın malzemeleri, konuların sırası ve haftanın projesi aşağıda yer almaktadır.
+Haftaya doğrudan başlamak için **[haftanın ders sayfasını açınız](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-11/ders.html)**. Haftanın materyalleri, konuların sırası ve haftanın projesi aşağıda yer almaktadır.
 
 ## Hafta hakkında
 
@@ -19,9 +19,9 @@ Bu hafta final projelerinin atölyesidir. Haftanın ilk bölümünde bir final p
 
 Oturum 4 saat sürmektedir. Final projesinin tamamlanması için ayrıca zaman ayrılmalıdır.
 
-## Malzemeler
+## Materyaller
 
-| Malzeme | Bağlantı | Ne işe yarar? |
+| Materyal | Bağlantı | Ne işe yarar? |
 |---|---|---|
 | **Ders sayfası** | [Ders sayfasını açınız](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-11/ders.html) | Haftanın on konusunun anlatımını içermektedir. Konulardaki kutular etkileşimli labın ilgili bölümlerine, durak kutuları ise Python Notebook'taki uygulamalara yönlendirmektedir. |
 | **Etkileşimli lab** | [Etkileşimli labı açınız](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-11/lab.html) | Kod gerektirmeyen A-E bölümlerinden oluşmaktadır. Öz değerlendirme, yansıtma ve öğrenme günlüğü de labda yer almaktadır. |
@@ -61,8 +61,8 @@ Haftanın örnek projesinde 1. ve 2. haftalarda kullanılan Cleveland verisi kul
 <table>
 <tr><td width="50%"><img src="ekran-goruntuleri/lab_a_bolumu_kanvas.png" alt="Etkileşimli lab, A bölümü: Final projesinin kanvası; örnek projenin sorusu altı parçasıyla, denetimleriyle ve öneri metni için tek bir blokta." width="100%"></td><td width="50%"><img src="ekran-goruntuleri/defter_tek_sayfa_sekil.png" alt="Python Notebook, 3. durak, 3.1 uygulaması: Örnek projenin tek sayfalık şekli; ROC eğrileri, kazancın bootstrap aralığı, kalibrasyon ve eşiğin test hastalarına etkisi. Veri: UCI Heart Disease, Cleveland, CC BY 4.0." width="100%"></td></tr>
 <tr><td>Etkileşimli lab, A bölümü: Final projesinin kanvası; örnek projenin sorusu altı parçasıyla, denetimleriyle ve öneri metni için tek bir blokta.</td><td>Python Notebook, 3. durak, 3.1 uygulaması: Örnek projenin tek sayfalık şekli; ROC eğrileri, kazancın bootstrap aralığı, kalibrasyon ve eşiğin test hastalarına etkisi. Veri: UCI Heart Disease, Cleveland, CC BY 4.0.</td></tr>
-<tr><td width="50%"><img src="ekran-goruntuleri/lab_c_bolumu_bootstrap.png" alt="Etkileşimli lab, C bölümü: 76 test hastasında elle bootstrap; iki modelin AUC farkının histogramı, yüzdelik aralığı ve sıfırın altında kalan pay. Veri: UCI Heart Disease, Cleveland, CC BY 4.0." width="100%"></td><td width="50%"><img src="sekiller/w11_scene.png" alt="Ders sayfası, 3B sahne: Yaşa, en yüksek kalp hızına ve ST çökmesine göre yerleştirilmiş 76 test hastası ve 0,18'lik dışlama eşiğinin altında kalan hastalar. Veri: UCI Heart Disease, Cleveland, CC BY 4.0." width="100%"></td></tr>
-<tr><td>Etkileşimli lab, C bölümü: 76 test hastasında elle bootstrap; iki modelin AUC farkının histogramı, yüzdelik aralığı ve sıfırın altında kalan pay. Veri: UCI Heart Disease, Cleveland, CC BY 4.0.</td><td>Ders sayfası, 3B sahne: Yaşa, en yüksek kalp hızına ve ST çökmesine göre yerleştirilmiş 76 test hastası ve 0,18'lik dışlama eşiğinin altında kalan hastalar. Veri: UCI Heart Disease, Cleveland, CC BY 4.0.</td></tr>
+<tr><td width="50%"><img src="ekran-goruntuleri/lab_c_bolumu_bootstrap.png" alt="Etkileşimli lab, C bölümü: 76 test hastasında manuel bootstrap; iki modelin AUC farkının histogramı, yüzdelik aralığı ve sıfırın altında kalan pay. Veri: UCI Heart Disease, Cleveland, CC BY 4.0." width="100%"></td><td width="50%"><img src="sekiller/w11_scene.png" alt="Ders sayfası, 3B sahne: Yaşa, en yüksek kalp hızına ve ST çökmesine göre yerleştirilmiş 76 test hastası ve 0,18'lik dışlama eşiğinin altında kalan hastalar. Veri: UCI Heart Disease, Cleveland, CC BY 4.0." width="100%"></td></tr>
+<tr><td>Etkileşimli lab, C bölümü: 76 test hastasında manuel bootstrap; iki modelin AUC farkının histogramı, yüzdelik aralığı ve sıfırın altında kalan pay. Veri: UCI Heart Disease, Cleveland, CC BY 4.0.</td><td>Ders sayfası, 3B sahne: Yaşa, en yüksek kalp hızına ve ST çökmesine göre yerleştirilmiş 76 test hastası ve 0,18'lik dışlama eşiğinin altında kalan hastalar. Veri: UCI Heart Disease, Cleveland, CC BY 4.0.</td></tr>
 </table>
 
 ## Haftanın projesi: Final proje sunumu ve 'Klinik Pratiğimde AI Nasıl Kullanacağım?' kişisel eylem planı
@@ -116,7 +116,7 @@ PubMed'de, 2020 ya da sonrasında yayımlanmış, kardiyovasküler bir tahmin mo
 
 ## Eğitimden sonra
 
-Malzemeler eğitimden sonra da açık kalmaktadır. Her hafta, haftanın akışı izlenerek yeniden çalışılabilmekte, eğitim de alandaki güncel gelişmelere göre güncellenmektedir. Ayrıntılar için [eğitim planına](../../README.tr.md#on-bir-hafta) bakabilirsiniz.
+Materyaller eğitimden sonra da açık kalmaktadır. Her hafta, haftanın akışı izlenerek yeniden çalışılabilmekte, eğitim de alandaki güncel gelişmelere göre güncellenmektedir. Ayrıntılar için [eğitim planına](../../README.tr.md#on-bir-hafta) bakabilirsiniz.
 
 ---
 

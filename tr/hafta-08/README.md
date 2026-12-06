@@ -11,7 +11,7 @@ Türk Kardiyoloji Derneği
 
 </div>
 
-Haftaya doğrudan başlamak için **[haftanın ders sayfasını açınız](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-08/ders.html)**. Haftanın malzemeleri, konuların sırası ve haftanın projesi aşağıda yer almaktadır.
+Haftaya doğrudan başlamak için **[haftanın ders sayfasını açınız](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-08/ders.html)**. Haftanın materyalleri, konuların sırası ve haftanın projesi aşağıda yer almaktadır.
 
 ## Hafta hakkında
 
@@ -19,9 +19,9 @@ Bu haftanın konusu, önceki haftalarda tek tek ele alınan modalitelerin tek bi
 
 Oturum 4 saat sürmektedir. Haftanın projesi için yaklaşık 3 saat ayrılmalıdır.
 
-## Malzemeler
+## Materyaller
 
-| Malzeme | Bağlantı | Ne işe yarar? |
+| Materyal | Bağlantı | Ne işe yarar? |
 |---|---|---|
 | **Ders sayfası** | [Ders sayfasını açınız](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-08/ders.html) | Haftanın on konusunun anlatımını içermektedir. Konulardaki kutular etkileşimli labın ilgili bölümlerine, durak kutuları ise Python Notebook'taki uygulamalara yönlendirmektedir. |
 | **Etkileşimli lab** | [Etkileşimli labı açınız](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-08/lab.html) | Kod gerektirmeyen A-E bölümlerinden oluşmaktadır. Öz değerlendirme, yansıtma ve öğrenme günlüğü de labda yer almaktadır. |
@@ -59,8 +59,8 @@ Haftada sanal klinikteki göğüs ağrısı ünitesi ile 2. haftanın kayıt sis
 | [Kayıt sistemi, izlemi ve dinlenme EKG'leri](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-08/ders.html#data-registry) | Sentetik; 2. haftanın 2.000 hastalık kayıt sistemi, izlem süresi ve olayları ve her hastanın dinlenme EKG'sinin 12 derivasyonlu medyan atımı | Konu 5 (2.2 uygulaması) | [registry_2000.csv](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/veri.html?f=data/virtual-clinic/registry_2000.csv) · [followup.csv](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/veri.html?f=data/virtual-clinic/followup.csv) · ecg_beats_2000.npz | CC BY 4.0 |
 
 <table>
-<tr><td width="50%"><img src="ekran-goruntuleri/lab_a_bolumu_gec_fuzyon.png" alt="Etkileşimli lab, A bölümü: Bir test başvurusunun beş modalite olasılığı elle birleştirilmektedir. Tabloda her modalitenin olasılığı, logiti ve istiflemedeki ağırlığı, panelde ise logitlerin ortalaması ve istiflemenin sonucu verilmektedir." width="100%"></td><td width="50%"><img src="ekran-goruntuleri/defter_kalibrasyon.png" alt="Python Notebook, 3. durak, 3.3 uygulaması: A hastanesindeki 800 test başvurusunda erken füzyonun, logitlerin ortalamasıyla yapılan geç füzyonun ve istiflemenin güvenilirlik eğrileri görülmektedir." width="100%"></td></tr>
-<tr><td>Etkileşimli lab, A bölümü: Bir test başvurusunun beş modalite olasılığı elle birleştirilmektedir. Tabloda her modalitenin olasılığı, logiti ve istiflemedeki ağırlığı, panelde ise logitlerin ortalaması ve istiflemenin sonucu verilmektedir.</td><td>Python Notebook, 3. durak, 3.3 uygulaması: A hastanesindeki 800 test başvurusunda erken füzyonun, logitlerin ortalamasıyla yapılan geç füzyonun ve istiflemenin güvenilirlik eğrileri görülmektedir.</td></tr>
+<tr><td width="50%"><img src="ekran-goruntuleri/lab_a_bolumu_gec_fuzyon.png" alt="Etkileşimli lab, A bölümü: Bir test başvurusunun beş modalite olasılığı manuel birleştirilmektedir. Tabloda her modalitenin olasılığı, logiti ve istiflemedeki ağırlığı, panelde ise logitlerin ortalaması ve istiflemenin sonucu verilmektedir." width="100%"></td><td width="50%"><img src="ekran-goruntuleri/defter_kalibrasyon.png" alt="Python Notebook, 3. durak, 3.3 uygulaması: A hastanesindeki 800 test başvurusunda erken füzyonun, logitlerin ortalamasıyla yapılan geç füzyonun ve istiflemenin güvenilirlik eğrileri görülmektedir." width="100%"></td></tr>
+<tr><td>Etkileşimli lab, A bölümü: Bir test başvurusunun beş modalite olasılığı manuel birleştirilmektedir. Tabloda her modalitenin olasılığı, logiti ve istiflemedeki ağırlığı, panelde ise logitlerin ortalaması ve istiflemenin sonucu verilmektedir.</td><td>Python Notebook, 3. durak, 3.3 uygulaması: A hastanesindeki 800 test başvurusunda erken füzyonun, logitlerin ortalamasıyla yapılan geç füzyonun ve istiflemenin güvenilirlik eğrileri görülmektedir.</td></tr>
 <tr><td width="50%"><img src="ekran-goruntuleri/lab_d_bolumu_taburculuk.png" alt="Etkileşimli lab, D bölümü: Test başvuruları tahmin edilen risklerine göre dizilmiştir ve bir taburculuk eşiği kaydırılmaktadır. Panelde eve gönderilen başvurular, bunlardaki MACE, duyarlılık ve net yarar HEART 0-3 ile birlikte verilmektedir." width="100%"></td><td width="50%"><img src="sekiller/w08_scene.png" alt="Ders sayfası, 3B sahne: A hastanesindeki 800 test başvurusu klinik tablonun, troponinin ve EKG ağının logitlerine göre yerleştirilmiştir. Düzlem, geç füzyonda seçilen eşikte yüksek riskli sayılan başvuruları ayırmaktadır." width="100%"></td></tr>
 <tr><td>Etkileşimli lab, D bölümü: Test başvuruları tahmin edilen risklerine göre dizilmiştir ve bir taburculuk eşiği kaydırılmaktadır. Panelde eve gönderilen başvurular, bunlardaki MACE, duyarlılık ve net yarar HEART 0-3 ile birlikte verilmektedir.</td><td>Ders sayfası, 3B sahne: A hastanesindeki 800 test başvurusu klinik tablonun, troponinin ve EKG ağının logitlerine göre yerleştirilmiştir. Düzlem, geç füzyonda seçilen eşikte yüksek riskli sayılan başvuruları ayırmaktadır.</td></tr>
 </table>

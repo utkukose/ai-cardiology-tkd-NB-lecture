@@ -255,8 +255,8 @@ adlandırılan report adlı bir tablo hazırla: Cinsiyet ve yaş; kalp hızı; d
 0,10 ise "düzenli", değilse "düzensiz" ritim; PR (düzensiz ritimde bildirilmesin), QRS, QT, Bazett
 ve Fridericia QTc; referans değerler ve RR = 60 / ecg_hr ile hesaplanan Fridericia referans QTc'si;
 otomatik ve referans değerler için PR > 200 ms, QRS ≥ 120 ms ve kadınlarda Fridericia QTc ≥ 460 ms,
-erkeklerde ≥ 450 ms işaretleri. QRS ya da QT ölçülemediğinde elle ölçüm gerektiğini, ritim düzensiz
-olduğunda ise PR'nin bildirilmediğini belirten bir not ekle.
+erkeklerde ≥ 450 ms işaretleri. QRS ya da QT ölçülemediğinde manuel ölçüm gerektiğini, ritim
+düzensiz olduğunda ise PR'nin bildirilmediğini belirten bir not ekle.
 5. Ritmi düzenli ve ölçümü tamamlanmış hastalarda PR, QRS ve QT için referansa göre sistematik
 hatayı (bias) ve yüzde 95 uyum sınırlarını (bias ± farkların standart sapmasının 1,96 katı) hesapla,
 üç Bland-Altman grafiğini çiz ve otomatik işaretleri referans işaretlerinden farklı olan hastaları

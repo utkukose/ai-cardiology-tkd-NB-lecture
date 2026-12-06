@@ -65,7 +65,7 @@ Hiçbir prompta hasta verisi konmamalıdır. Buna adlar, doğum tarihleri, T.C. 
 
 ## YZ kullanım günlüğü ve değerlendirme
 
-Promptlarla yazılan kod, elle yazılmış kodla aynı biçimde değerlendirilmektedir. Haftalık proje, [izlencede](SYLLABUS.tr.md#değerlendirme-ve-sertifika) anlatıldığı gibi sonuçları, yöntemleri ve bunların açıklaması, tartışması ve kayıtları üzerinden puanlanmaktadır. Her haftalık projeye, bir YZ aracının her kullanımı için bir satır içeren bir YZ kullanım günlüğü eklenmektedir. Günlüğün her satırında kullanılan araç, promptun kısa bir özeti, neyin denetlendiği ve neyin değiştirildiği yer almaktadır.
+Promptlarla yazılan kod, manuel yazılmış kodla aynı biçimde değerlendirilmektedir. Haftalık proje, [izlencede](SYLLABUS.tr.md#değerlendirme-ve-sertifika) anlatıldığı gibi sonuçları, yöntemleri ve bunların açıklaması, tartışması ve kayıtları üzerinden puanlanmaktadır. Her haftalık projeye, bir YZ aracının her kullanımı için bir satır içeren bir YZ kullanım günlüğü eklenmektedir. Günlüğün her satırında kullanılan araç, promptun kısa bir özeti, neyin denetlendiği ve neyin değiştirildiği yer almaktadır.
 
 ## Kaynaklar
 
