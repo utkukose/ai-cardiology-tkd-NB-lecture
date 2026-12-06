@@ -79,7 +79,7 @@ pozitif öngörü değerini ve F1 değerini bir tablo olarak yazdır. Altı F1 d
 kümesi (A hastanesi) için macro_f1_a, external kümesi (B hastanesi) için macro_f1_b adıyla sakla.
 ```
 
-**Beklenen sonuç.** Altı tanı için makro F1 değeri A hastanesi test kümesinde (macro_f1_a) ve B hastanesinde (macro_f1_b) en az 0,95'tir; dersin kuralıyla 0,980 ve 0,985 değerlerine ulaşılmaktadır.
+**Beklenen sonuç.** Altı tanı için makro F1 değeri A hastanesi test kümesinde (macro_f1_a) ve B hastanesinde (macro_f1_b) en az 0,95'tir; derste kullanılan kuralla 0,980 ve 0,985 değerlerine ulaşılmaktadır.
 
 ### Uygulama 1.2: TF-IDF, lojistik regresyon ve kelime vektörleri
 
@@ -112,7 +112,7 @@ değerini yazdır; altı F1 değerinin ortalamasını macro_f1_a ve macro_f1_b a
 5. AF, HT ve CKD modellerinde ağırlığı en büyük olan sekiz terimi yatay çubuk grafikleriyle göster.
 ```
 
-**Beklenen sonuç.** TF-IDF dönüşümünde 3.500 ile 4.200 arasında terim kullanılmaktadır (n_terms; dersin kodunda 3.887). Makro F1 değeri A hastanesinde en az 0,95'tir, B hastanesinde ise bundan en az 0,1 düşüktür (dersin kodunda 0,990 ve 0,708).
+**Beklenen sonuç.** TF-IDF dönüşümünde 3.500 ile 4.200 arasında terim kullanılmaktadır (n_terms; derste verilen kodda 3.887). Makro F1 değeri A hastanesinde en az 0,95'tir, B hastanesinde ise bundan en az 0,1 düşüktür (derste verilen kodda 0,990 ve 0,708).
 
 ### Uygulama 1.3: Hugging Face Hub'dan BERT ve BioBERT
 
@@ -341,7 +341,7 @@ koroner hastalığı, 2 damar hastalığı: LM %60, LAD %80, RCA %90."). Anlaml�
 "Anlamlı darlık yok." olsun.
 ```
 
-**Beklenen sonuç.** Hastalıklı damar sayısı A hastanesindeki test raporlarının en az yüzde 90'ında doğrudur (nv_acc_a; dersin kodunda yüzde 95,9) ve VC-2464 numaralı hastanın sonucu (conclusion_case) LAD ve RCA'yı içermektedir.
+**Beklenen sonuç.** Hastalıklı damar sayısı A hastanesindeki test raporlarının en az yüzde 90'ında doğrudur (nv_acc_a; derste verilen kodda yüzde 95,9) ve VC-2464 numaralı hastanın sonucu (conclusion_case) LAD ve RCA'yı içermektedir.
 
 ### Uygulama 3.2: Bir eğitim çalışması için arşivin taranması
 
@@ -390,7 +390,7 @@ duyarlılığını ve pozitif öngörü değerini yazdır. Duyarlılıkları se_
 pozitif öngörü değerlerini ppv_a ve ppv_b adlarıyla sakla.
 ```
 
-**Beklenen sonuç.** Uygunluk kararının duyarlılığı ve pozitif öngörü değeri iki hastanede de en az 0,90'dır (se_a, se_b, ppv_a ve ppv_b); dersin kodunda dördü de 1,0'dır.
+**Beklenen sonuç.** Uygunluk kararının duyarlılığı ve pozitif öngörü değeri iki hastanede de en az 0,90'dır (se_a, se_b, ppv_a ve ppv_b); derste verilen kodda dördü de 1,0'dır.
 
 ## Haftanın projesi: Anjiyografi raporlarında darlık ve damar
 

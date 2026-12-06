@@ -7,7 +7,7 @@ Türk Kardiyoloji Derneği
 
 *Sanal klinik, 5. aşama: Ritim ve STEMI alarmı*
 
-[Eğitimin ana sayfası](../../README.tr.md) · [İzlence](../../SYLLABUS.tr.md) · [Kurulum](../../SETUP.tr.md) · [English](../../en/week-05/README.md)
+[Eğitim ana sayfası](../../README.tr.md) · [İzlence](../../SYLLABUS.tr.md) · [Kurulum](../../SETUP.tr.md) · [English](../../en/week-05/README.md)
 
 </div>
 

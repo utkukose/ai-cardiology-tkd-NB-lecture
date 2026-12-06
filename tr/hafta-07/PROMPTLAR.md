@@ -219,7 +219,7 @@ AUC değerinin en yüksek olduğu epoch'taki ağırlıkları kullan. İki test A
 auc_cifar adlarıyla sakla ve yazdır.
 ```
 
-**Beklenen sonuç.** CIFAR-10 veri setindeki test fotoğraflarında küçük ağla elde edilen doğruluk yüzde 40'ın üzerindedir (cifar_accuracy; eğitimin kodunda 0,600). İki başlangıçla ekokardiyogramlarda elde edilen test AUC değerleri auc_random ve auc_cifar adlarıyla saklanmaktadır (eğitimin kodunda 0,783 ve 0,816).
+**Beklenen sonuç.** CIFAR-10 veri setindeki test fotoğraflarında küçük ağla elde edilen doğruluk yüzde 40'ın üzerindedir (cifar_accuracy; eğitimde verilen kodda 0,600). İki başlangıçla ekokardiyogramlarda elde edilen test AUC değerleri auc_random ve auc_cifar adlarıyla saklanmaktadır (eğitimde verilen kodda 0,783 ve 0,816).
 
 ## Durak 3: Darlık tespiti: Sentetik yamalardan gerçek anjiyogramlara
 
@@ -261,7 +261,7 @@ epoch'taki ağırlıkları kullan. Rastgelelik gereken her yerde 2026 sayısın�
 auc_cnn, auc_vit ve auc_hybrid adlarıyla sakla.
 ```
 
-**Beklenen sonuç.** Sentetik test yamalarında evrişimli ağla elde edilen AUC değeri 0,9'un (auc_cnn), Vision Transformer ve hibrit modelle elde edilen değerler 0,7'nin üzerindedir (auc_vit ve auc_hybrid); eğitimin kodunda bu değerler 0,965, 0,855 ve 0,968 olmaktadır.
+**Beklenen sonuç.** Sentetik test yamalarında evrişimli ağla elde edilen AUC değeri 0,9'un (auc_cnn), Vision Transformer ve hibrit modelle elde edilen değerler 0,7'nin üzerindedir (auc_vit ve auc_hybrid); eğitimde verilen kodda bu değerler 0,965, 0,855 ve 0,968 olmaktadır.
 
 ### Uygulama 3.2: ARCADE'deki gerçek anjiyogramlarda darlıklar
 
@@ -314,7 +314,7 @@ yamalardaki prevalansta hem de yüzde 2 prevalansta yazdır (p prevalans olmak �
 (Se · p + (1 − Sp) · (1 − p))). Yüzde 2 prevalanstaki pozitif öngörü değerini ppv_2 adıyla sakla.
 ```
 
-**Beklenen sonuç.** ARCADE test yamalarında, sentetik yamalarla eğitilen ağla elde edilen AUC değeri 0,7'nin altındadır (auc_syn_arcade; eğitimin kodunda 0,538), ARCADE ile eğitilen ağla elde edilen değer ise 0,75'in üzerindedir (auc_arcade; 0,810). Yüzde 2 prevalanstaki pozitif öngörü değeri 0,5'in altındadır (ppv_2; 0,032).
+**Beklenen sonuç.** ARCADE test yamalarında, sentetik yamalarla eğitilen ağla elde edilen AUC değeri 0,7'nin altındadır (auc_syn_arcade; eğitimde verilen kodda 0,538), ARCADE ile eğitilen ağla elde edilen değer ise 0,75'in üzerindedir (auc_arcade; 0,810). Yüzde 2 prevalanstaki pozitif öngörü değeri 0,5'in altındadır (ppv_2; 0,032).
 
 ### Uygulama 3.3: Dikkat haritaları
 
@@ -365,7 +365,7 @@ içeren test yamalarındaki ortalamayı share_pos, içermeyenlerdeki ortalamayı
 İki doğru pozitif ve iki doğru negatif yamayı haritalarıyla birlikte çiz.
 ```
 
-**Beklenen sonuç.** ARCADE test yamalarında küçük Vision Transformer'la elde edilen AUC değeri 0,8'in üzerindedir (auc_vit_arcade; eğitimin kodunda 0,930). Ortadaki 16 token'ın payı darlık içeren yamalarda share_pos, içermeyen yamalarda share_neg adıyla saklanmaktadır (0,323 ve 0,311).
+**Beklenen sonuç.** ARCADE test yamalarında küçük Vision Transformer'la elde edilen AUC değeri 0,8'in üzerindedir (auc_vit_arcade; eğitimde verilen kodda 0,930). Ortadaki 16 token'ın payı darlık içeren yamalarda share_pos, içermeyen yamalarda share_neg adıyla saklanmaktadır (0,323 ve 0,311).
 
 ## Haftanın projesi: Anjiyogramlarda darlık tespiti ve dikkat haritaları
 
@@ -454,7 +454,7 @@ pencere olup olmadığını, anahtarları "LAD %90" biçiminde damar ve yüzde d
 bir sözlükte sakla.
 ```
 
-**Beklenen sonuç.** ARCADE test yamalarında üç ağla elde edilen AUC değerleri 0,75'in üzerindedir (aucs; eğitimin kodunda evrişimli ağ 0,810, Vision Transformer 0,930, hibrit model 0,936). En iyi ağla bütün test anjiyogramları tarandığında darlıkların yarısından fazlası en az bir alarm penceresiyle bulunmaktadır (found_share; 0,997). Dikkat payları att_share sözlüğünde, VC-2427 numaralı hastadaki üç darlığın bulunup bulunmadığı ise case_found sözlüğünde yer almaktadır.
+**Beklenen sonuç.** ARCADE test yamalarında üç ağla elde edilen AUC değerleri 0,75'in üzerindedir (aucs; eğitimde verilen kodda evrişimli ağ 0,810, Vision Transformer 0,930, hibrit model 0,936). En iyi ağla bütün test anjiyogramları tarandığında darlıkların yarısından fazlası en az bir alarm penceresiyle bulunmaktadır (found_share; 0,997). Dikkat payları att_share sözlüğünde, VC-2427 numaralı hastadaki üç darlığın bulunup bulunmadığı ise case_found sözlüğünde yer almaktadır.
 
 ## Düzeltme promptu
 

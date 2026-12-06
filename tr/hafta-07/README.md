@@ -7,7 +7,7 @@ Türk Kardiyoloji Derneği
 
 *Sanal klinik, 7. aşama: Kateter laboratuvarı*
 
-[Eğitimin ana sayfası](../../README.tr.md) · [İzlence](../../SYLLABUS.tr.md) · [Kurulum](../../SETUP.tr.md) · [English](../../en/week-07/README.md)
+[Eğitim ana sayfası](../../README.tr.md) · [İzlence](../../SYLLABUS.tr.md) · [Kurulum](../../SETUP.tr.md) · [English](../../en/week-07/README.md)
 
 </div>
 

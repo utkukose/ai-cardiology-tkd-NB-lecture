@@ -7,7 +7,7 @@ Türk Kardiyoloji Derneği
 
 *Sanal klinik, 9. aşama: Kalite ve güvenlik kurulu*
 
-[Eğitimin ana sayfası](../../README.tr.md) · [İzlence](../../SYLLABUS.tr.md) · [Kurulum](../../SETUP.tr.md) · [English](../../en/week-09/README.md)
+[Eğitim ana sayfası](../../README.tr.md) · [İzlence](../../SYLLABUS.tr.md) · [Kurulum](../../SETUP.tr.md) · [English](../../en/week-09/README.md)
 
 </div>
 
@@ -51,7 +51,7 @@ Her konu ders sayfasında okunmakta ve varsa konuya ait etkileşimli lab bölüm
 
 ## Haftanın veri setleri
 
-Haftada dört veri seti kullanılmaktadır. Ders sayfasında her biri bir veri kutusunda tanıtılmaktadır; tablonun ilk sütunundaki adlar bu kutulara bağlantı vermektedir. CAMUS görüntüleri depoda saklanmamaktadır: Python Notebook'ta bu görüntüler, eğitimin dosya listesi kullanılarak Human Heart Project veritabanından indirilmektedir (yaklaşık 227 MB). Öteki dosyaların hepsi depoda yer almaktadır.
+Haftada dört veri seti kullanılmaktadır. Ders sayfasında her biri bir veri kutusunda tanıtılmaktadır; tablonun ilk sütunundaki adlar bu kutulara bağlantı vermektedir. CAMUS görüntüleri depoda saklanmamaktadır: Python Notebook'ta bu görüntüler, depodaki dosya listesi kullanılarak Human Heart Project veritabanından indirilmektedir (yaklaşık 227 MB). Öteki dosyaların hepsi depoda yer almaktadır.
 
 | Veri seti | Türü ve boyutu | Kullanıldığı yer | Dosyalar | Lisans |
 |---|---|---|---|---|

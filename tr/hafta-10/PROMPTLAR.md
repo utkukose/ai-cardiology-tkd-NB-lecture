@@ -78,7 +78,7 @@ dakikası olmayan atak, yanlış alarm atağıdır. Her doğrulama kaydı için 
 alarm ataklarını say ve kayıt başına bir tablo yazdır.
 ```
 
-**Beklenen sonuç.** Eşik 0,30 ile 0,45 arasındadır ve doğrulama kayıtlarındaki AUC değeri 0,93 ile 0,96 arasındadır (threshold ve auc_validation; eğitimin kodunda 0,37 ve 0,945).
+**Beklenen sonuç.** Eşik 0,30 ile 0,45 arasındadır ve doğrulama kayıtlarındaki AUC değeri 0,93 ile 0,96 arasındadır (threshold ve auc_validation; eğitimde verilen kodda 0,37 ve 0,945).
 
 ### Uygulama 1.2: Model dosyası, parmak izi ve Streamlit ile web arayüzü
 
@@ -133,10 +133,11 @@ oluşturmaktadır.
 6. Sayfada sırasıyla üç büyük sayı (metrik) göster: "AF yükü" (alarm dakikalarının yüzdesi, bir
 ondalıkla ve % işaretiyle), "Alarm atakları" ve "İncelenen dakika". Altında her dakikanın
 olasılığını eşikle birlikte bir çizgi grafiğinde, alarm ataklarını da bir tabloda göster. Sayfaya,
-bunun eğitimin bir prototipi olduğunu ve klinik kullanım için olmadığını yazan bir not ekle.
+bunun eğitimde geliştirilen bir prototip olduğunu ve klinik kullanım için olmadığını yazan
+bir not ekle.
 ```
 
-**Beklenen sonuç.** Sayfa hatasız çalışmaktadır ve kenar çubuğunda 08219 kaydı seçildiğinde ilk metrik AF yükünü yüzde 62,4 olarak göstermektedir (app_af.py; eğitimin kodunda da yüzde 62,4).
+**Beklenen sonuç.** Sayfa hatasız çalışmaktadır ve kenar çubuğunda 08219 kaydı seçildiğinde ilk metrik AF yükünü yüzde 62,4 olarak göstermektedir (app_af.py; eğitimde verilen kodda da yüzde 62,4).
 
 ## Durak 2: Prototipin iş akışına bağlanması: FHIR raporu, tahmin servisi ve mini proje
 
@@ -203,7 +204,7 @@ zaman ve agent listesinde type metni "author", who referansı "Device/af-rr" ola
 6. Paketi girintili JSON olarak yazdır.
 ```
 
-**Beklenen sonuç.** Bundle Device, Observation, DiagnosticReport ve Provenance kaynaklarından oluşmaktadır, bütün referanslar çözülmektedir ve preliminary durumundaki Observation AF yükünü UCUM birimiyle taşımaktadır (bundle ve result; eğitimin kodunda yüzde 13,7).
+**Beklenen sonuç.** Bundle Device, Observation, DiagnosticReport ve Provenance kaynaklarından oluşmaktadır, bütün referanslar çözülmektedir ve preliminary durumundaki Observation AF yükünü UCUM birimiyle taşımaktadır (bundle ve result; eğitimde verilen kodda yüzde 13,7).
 
 ### Uygulama 2.2: Gerçek zamanlı tahmin servisi
 
@@ -260,7 +261,7 @@ içeren bir istek gönder. İstek bilgisayarın dışına çıkmasın diye vekil
 Cevabı service_answer adıyla sakla ve episodes dışındaki alanlarını yazdır. Sonunda sunucuyu durdur.
 ```
 
-**Beklenen sonuç.** Servis 07910 kaydı için yüzde 13,7 AF yükü, 3 alarm atağı ve modelin parmak izini döndürmektedir (service_answer ve digest; eğitimin kodunda 4, 29 ve 49 dakikalık ataklar).
+**Beklenen sonuç.** Servis 07910 kaydı için yüzde 13,7 AF yükü, 3 alarm atağı ve modelin parmak izini döndürmektedir (service_answer ve digest; eğitimde verilen kodda 4, 29 ve 49 dakikalık ataklar).
 
 ### Uygulama 2.3: Mini proje: AF tespit CDSS: EKG yükle → model tahmin eder → SHAP açıklama gösterir → rapor üretir
 
@@ -319,7 +320,7 @@ sayıların adlarıyla contributions adlı bir sözlükte, modelin sabit terimin
 dakikanın olasılığını p_minute adıyla sakla; katkıların sabit terimle toplamını ve olasılığı yazdır.
 ```
 
-**Beklenen sonuç.** Yüklenen saatte 50 ile 60 arasında dakika incelenmektedir ve katkılar sabit terimle birlikte dakikanın log-odds değerini vermektedir (upload_minutes, contributions, intercept ve p_minute; eğitimin kodunda 56 dakika, 3,38. saatteki dakika için 4,02 log-odds değeri ve 0,982 olasılık).
+**Beklenen sonuç.** Yüklenen saatte 50 ile 60 arasında dakika incelenmektedir ve katkılar sabit terimle birlikte dakikanın log-odds değerini vermektedir (upload_minutes, contributions, intercept ve p_minute; eğitimde verilen kodda 56 dakika, 3,38. saatteki dakika için 4,02 log-odds değeri ve 0,982 olasılık).
 
 ## Durak 3: Sürümler, hekimin kararı ve veri gizliliği
 
@@ -373,7 +374,7 @@ ve yanlış alarm atakları (atakları her kayıtta ayrı say ve topla). Sürüm
 kayıtlarında görülen yanlış alarm ataklarının toplamını false_11 adıyla sakla.
 ```
 
-**Beklenen sonuç.** 1.1 sürümünün eşiği 0,20 ile 0,35 arasındadır ve doğrulama kayıtlarındaki yanlış alarm atakları 99'un altına inmektedir (threshold_11 ve false_11; eğitimin kodunda 0,28 ve 69).
+**Beklenen sonuç.** 1.1 sürümünün eşiği 0,20 ile 0,35 arasındadır ve doğrulama kayıtlarındaki yanlış alarm atakları 99'un altına inmektedir (threshold_11 ve false_11; eğitimde verilen kodda 0,28 ve 69).
 
 ### Uygulama 3.2: Hekimin kararı: Alarm atakları, otomasyon yanlılığı ve karar günlüğü
 
@@ -434,7 +435,7 @@ sakla.
 atağının onaylanacağını hesapla ve blind_confirmed adıyla sakla.
 ```
 
-**Beklenen sonuç.** Karar günlüğünde her alarm atağı için bir satır bulunmaktadır, reddedilen ataklar yanlış ataklarla aynı sayıdadır ve şeritsiz onaylanan yanlış ataklar doğru sayılmıştır (review, decision_log ve blind_confirmed; eğitimin kodunda 178 karar, 99 ret ve 32 atak).
+**Beklenen sonuç.** Karar günlüğünde her alarm atağı için bir satır bulunmaktadır, reddedilen ataklar yanlış ataklarla aynı sayıdadır ve şeritsiz onaylanan yanlış ataklar doğru sayılmıştır (review, decision_log ve blind_confirmed; eğitimde verilen kodda 178 karar, 99 ret ve 32 atak).
 
 ### Uygulama 3.3: Takma adlar, verilerin en aza indirilmesi ve erişim kaydı
 
@@ -466,7 +467,7 @@ metnini ve dışa aktarımın kimlik alanlarının (beats_unix_s dışındaki al
 denetimle tara ve iki sonucu yan yana yazdır.
 ```
 
-**Beklenen sonuç.** İstekte yalnızca takma ad ve sıfırdan başlayan vuru zamanları bulunmaktadır; yapılan denetimde istekte hiçbir tanımlayıcıya rastlanmamaktadır (service_request, export ve KEY; eğitimin kodunda P-00855e31e93e takma adı ve 36.599 vuru zamanı).
+**Beklenen sonuç.** İstekte yalnızca takma ad ve sıfırdan başlayan vuru zamanları bulunmaktadır; yapılan denetimde istekte hiçbir tanımlayıcıya rastlanmamaktadır (service_request, export ve KEY; eğitimde verilen kodda P-00855e31e93e takma adı ve 36.599 vuru zamanı).
 
 ## Haftanın projesi: Kullanıcı test oturumu: Geri bildirimlerle CDSS prototipini iyileştirme
 
@@ -561,7 +562,7 @@ kayıtlarında, serviste ve test kayıtlarında alarm atakları, yanlış alarm 
 atakların içinde kalan AF dakikalarının payı bakımından karşılaştır.
 ```
 
-**Beklenen sonuç.** Hekimin 24 saatte incelediği alarm atakları workload adlı tabloda, VC-0128 numaralı hastanın raporu da case_report adlı Bundle'da yer almaktadır (eğitimin kodunda 1.0 sürümüyle 81, 1.1 sürümüyle 15 alarm atağı; rapor final durumundadır).
+**Beklenen sonuç.** Hekimin 24 saatte incelediği alarm atakları workload adlı tabloda, VC-0128 numaralı hastanın raporu da case_report adlı Bundle'da yer almaktadır (eğitimde verilen kodda 1.0 sürümüyle 81, 1.1 sürümüyle 15 alarm atağı; rapor final durumundadır).
 
 ## Düzeltme promptu
 

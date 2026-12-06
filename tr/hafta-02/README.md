@@ -7,7 +7,7 @@ Türk Kardiyoloji Derneği
 
 *Sanal klinik, 2. aşama: Risk polikliniği*
 
-[Eğitimin ana sayfası](../../README.tr.md) · [İzlence](../../SYLLABUS.tr.md) · [Kurulum](../../SETUP.tr.md) · [English](../../en/week-02/README.md)
+[Eğitim ana sayfası](../../README.tr.md) · [İzlence](../../SYLLABUS.tr.md) · [Kurulum](../../SETUP.tr.md) · [English](../../en/week-02/README.md)
 
 </div>
 

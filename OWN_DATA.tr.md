@@ -3,7 +3,7 @@
 **Python ile Yapay Zekâ Eğitimi: Kardiyologlar için Uygulamalı Eğitim Programı**<br>
 Türk Kardiyoloji Derneği · İlk sürüm: Kasım 2026
 
-[Eğitimin ana sayfası](README.tr.md) · [English](OWN_DATA.md)
+[Eğitim ana sayfası](README.tr.md) · [English](OWN_DATA.md)
 
 Eğitimde sentetik hastalar ve açık araştırma verileri kullanılmaktadır; bu sayede her Python Notebook herkes için çalışabilmekte ve gerçek cevaplar bilinmektedir. Eğitimin asıl hedefi ise katılımcının kendi kliniğindeki verilerdir. Bu rehber, ders sayfalarındaki "Kendi verinizle" bölümlerinin hafta hafta anlattıklarını bir araya getirmektedir. Rehberde hangi sorunun hangi yönteme uyduğu, verilerin hastane sistemlerinden nasıl alındığı, yasanın ve etik kurulun neyi gerektirdiği ve analizin nerede yapılacağı anlatılmaktadır.
 
@@ -33,7 +33,7 @@ Bu rehber yol göstermek amacıyla hazırlanmıştır ve hukuki görüş niteli�
 
 ## 3. Hangi soruya hangi yöntem?
 
-| Veri | Soru | Eğitimin yöntemleri | Hafta |
+| Veri | Soru | Eğitimde anlatılan yöntemler | Hafta |
 |---|---|---|---|
 | Tablo | Hastada bir durum var mı ya da bir olay gelişecek mi? | Lojistik regresyon, karar ağaçları ve random forest modelleri, çapraz doğrulama, nadir bir sonuç için sınıf ağırlıkları ve SMOTE | 2 |
 | Tablo | Olaya kadar ne kadar zaman geçer? | Kaplan-Meier eğrileri ve log-rank testi | 2 |
@@ -62,7 +62,7 @@ Kodu hazır bir prompt (istem) yardımıyla bir YZ aracına yazdırmak, kişinin
 
 ## 6. Raporlama ve klinik kullanıma geçiş
 
-Bir öngörü modeli geliştiren ya da sınayan bir çalışmada model, TRIPOD+AI kontrol listesine uygun olarak raporlanmalıdır [3]. Hasta bakımında kullanılacak bir model ise bir çalışmadan farklı bir konudur. Hastaların tanısı ya da tedavisi için tasarlanan bir yazılım, Avrupa Birliği mevzuatıyla uyumlu Tıbbi Cihaz Yönetmeliği kapsamında bir tıbbi cihaz olabilir [4]. Böyle bir yazılım, kullanıma sunulmadan önce yönetmeliğin öngördüğü uygunluk değerlendirmesinden geçmelidir. Bu yüzden eğitimin ya da bir çalışmanın modeli, bu süreçten geçmeden hastalara ilişkin kararlarda asla kullanılmamalıdır.
+Bir öngörü modeli geliştiren ya da sınayan bir çalışmada model, TRIPOD+AI kontrol listesine uygun olarak raporlanmalıdır [3]. Hasta bakımında kullanılacak bir model ise bir çalışmadan farklı bir konudur. Hastaların tanısı ya da tedavisi için tasarlanan bir yazılım, Avrupa Birliği mevzuatıyla uyumlu Tıbbi Cihaz Yönetmeliği kapsamında bir tıbbi cihaz olabilir [4]. Böyle bir yazılım, kullanıma sunulmadan önce yönetmeliğin öngördüğü uygunluk değerlendirmesinden geçmelidir. Bu yüzden eğitimde ya da bir çalışmada kurulan bir model, bu süreçten geçmeden hastalara ilişkin kararlarda asla kullanılmamalıdır.
 
 ## 7. Kimden yardım alınır?
 
@@ -72,7 +72,7 @@ Bir öngörü modeli geliştiren ya da sınayan bir çalışmada model, TRIPOD+A
 | Etik kurul onayı | Kurumdaki etik kurul |
 | KVKK ve veri güvenliği | Kurumdaki veri koruma sorumlusu ve hukuk birimi |
 | Hastane sistemlerinden ve cihazlardan dışa aktarım | Bilgi işlem ya da klinik mühendislik birimi |
-| Eğitimin final projesi | Eğitimin eğitmeni |
+| Eğitimdeki final projesi | Eğitimin eğitmeni |
 
 ## Kısa bir kontrol listesi
 

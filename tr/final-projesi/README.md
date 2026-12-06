@@ -3,11 +3,11 @@
 **Python ile Yapay Zekâ Eğitimi: Kardiyologlar için Uygulamalı Eğitim Programı**<br>
 Türk Kardiyoloji Derneği · Hafta 11
 
-[Eğitimin ana sayfası](../../README.tr.md) · [İzlence](../../SYLLABUS.tr.md) · [English](../../en/final-project/README.md)
+[Eğitim ana sayfası](../../README.tr.md) · [İzlence](../../SYLLABUS.tr.md) · [English](../../en/final-project/README.md)
 
 ## Amaç
 
-Final projesinde, eğitimin yöntemleri katılımcının kendi klinik çalışmasından gelen bir soruya uygulanmaktadır. Katılımcı, bir klinik sorudan, verilerden, bir model ya da analizden, modelin kararlarının açıklamasından ve klinik değerlendirme için bir plandan oluşan uçtan uca bir işlem hattı kurmaktadır. Proje, 11. haftanın oturumunda 5-7 dakikada sunulmakta ve değerlendirmenin yüzde 40'ını oluşturmaktadır. Proje tek başına ya da iki üç katılımcılık bir grupla yapılabilir.
+Final projesinde, eğitimde anlatılan yöntemler katılımcının kendi klinik çalışmasından gelen bir soruya uygulanmaktadır. Katılımcı, bir klinik sorudan, verilerden, bir model ya da analizden, modelin kararlarının açıklamasından ve klinik değerlendirme için bir plandan oluşan uçtan uca bir işlem hattı kurmaktadır. Proje, 11. haftanın oturumunda 5-7 dakikada sunulmakta ve değerlendirmenin yüzde 40'ını oluşturmaktadır. Proje tek başına ya da iki üç katılımcılık bir grupla yapılabilir.
 
 ## Seçenekler
 
@@ -46,7 +46,7 @@ Jüri, projeyi aşağıdaki ölçütlerle 100 puan üzerinden değerlendirmekted
 |---|---|
 | Klinik soru: Açık, önemli ve verilerle cevaplanabilir | 15 |
 | Veriler: Kaynak, nitelik, hazırlık ve koruma | 15 |
-| Yöntemler: Eğitimin yöntemlerinin doğru kullanımı ve sağlam bir doğrulama | 25 |
+| Yöntemler: Eğitimde anlatılan yöntemlerin doğru kullanımı ve sağlam bir doğrulama | 25 |
 | Sonuçlar: Doğru, bir belirsizlik ölçüsüyle verilmiş ve bir referansla karşılaştırılmış | 15 |
 | Açıklama ve sınırlılıklar: Modelin neyi kullandığı, nerede yanıldığı ve klinik değerlendirmenin neyi gerektirdiği | 15 |
 | Sunum ve yeniden üretilebilirlik: Açık bir sunum, sonuçları yeniden üreten bir Python Notebook ve eksiksiz bir YZ kullanım günlüğü | 15 |

@@ -113,7 +113,7 @@ kayıtlarında altı etiket için AUC değerlerinin ortalamasını yazdır. Rast
 best_epoch adıyla sakla.
 ```
 
-**Beklenen sonuç.** Ağdaki parametre sayısı (n_params) yaklaşık 59.600'dür (dersin kodunda 59.622) ve doğrulama kümesindeki en iyi ortalama AUC değeri (best_auc) 0,80 ile 0,97 arasındadır.
+**Beklenen sonuç.** Ağdaki parametre sayısı (n_params) yaklaşık 59.600'dür (derste verilen kodda 59.622) ve doğrulama kümesindeki en iyi ortalama AUC değeri (best_auc) 0,80 ile 0,97 arasındadır.
 
 ### Uygulama 1.3: RR aralıkları üzerinde GRU ve LSTM
 

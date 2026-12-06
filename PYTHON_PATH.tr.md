@@ -3,7 +3,7 @@
 **Python ile Yapay Zekâ Eğitimi: Kardiyologlar için Uygulamalı Eğitim Programı**<br>
 Türk Kardiyoloji Derneği · İlk sürüm: Kasım 2026
 
-[Eğitimin ana sayfası](README.tr.md) · [English](PYTHON_PATH.md)
+[Eğitim ana sayfası](README.tr.md) · [English](PYTHON_PATH.md)
 
 Python Notebook'taki uygulama duraklarının her uygulaması, kodu kendisi yazmayı öğrenmek isteyen katılımcılar için Python temelleri bölümüyle açılmaktadır. Eğitim programlama deneyimi gerektirmemektedir. Bir uygulamanın Python temelleri bölümünde, uygulamanın hazır kodunun gerektirdiği dil bilgisi klinikten örneklerle ve örnek çözümleriyle birlikte verilen alıştırmalarla öğretilmektedir; *Python notu* hücrelerinde de her yeni yapı ilk geçtiği yerde açıklanmaktadır. Aşağıdaki tabloda, bütün haftaların uygulamalarındaki Python temelleri, konuları ve ait oldukları ders sayfası bölümüyle birlikte gösterilmektedir.
 

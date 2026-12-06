@@ -35,13 +35,13 @@ IEEE Kıdemli Üyesi, ACM Profesyonel Üyesi
 
 ## Eğitim hakkında
 
-Bu depoda, Türk Kardiyoloji Derneği için hazırlanan *Python ile Yapay Zekâ Eğitimi: Kardiyologlar için Uygulamalı Eğitim Programı* adlı eğitimin açık erişimli malzemeleri yer almaktadır. Eğitim, haftada bir yapılan dört saatlik oturumlarla on bir hafta sürmektedir. Toplam süre 44 saattir ve bu sürenin yaklaşık yüzde 80'i uygulamaya ayrılmıştır. Her hafta, konuların anlatıldığı bir ders sayfasından, konuları pekiştiren bir etkileşimli labdan, konulara ait uygulamaların duraklarda bir araya getirildiği bir Python Notebook'tan ve sanal klinikteki ilerleyişi gösteren bir haftalık projeden oluşmaktadır. Python Notebook'taki her uygulamada Python temelleri, kodun hazır bir prompt (istem) ile yazdırıldığı bir bölüm ve hazır bir uygulama bulunmaktadır. Bütün malzemeler İngilizce ve Türkçe olarak hazırlanmıştır ve eğitim Türkçe yürütülmektedir.
+Bu depoda, Türk Kardiyoloji Derneği için hazırlanan *Python ile Yapay Zekâ Eğitimi: Kardiyologlar için Uygulamalı Eğitim Programı* adlı eğitimde kullanılan açık erişimli malzemeler yer almaktadır. Eğitim, haftada bir yapılan dört saatlik oturumlarla on bir hafta sürmektedir. Toplam süre 44 saattir ve bu sürenin yaklaşık yüzde 80'i uygulamaya ayrılmıştır. Her hafta, konuların anlatıldığı bir ders sayfasından, konuları pekiştiren bir etkileşimli labdan, konulara ait uygulamaların duraklarda bir araya getirildiği bir Python Notebook'tan ve sanal klinikteki ilerleyişi gösteren bir haftalık projeden oluşmaktadır. Python Notebook'taki her uygulamada Python temelleri, kodun hazır bir prompt (istem) ile yazdırıldığı bir bölüm ve hazır bir uygulama bulunmaktadır. Bütün malzemeler İngilizce ve Türkçe olarak hazırlanmıştır ve eğitim Türkçe yürütülmektedir.
 
 Eğitimin ana ekseni sanal bir kardiyoloji kliniğidir. Klinikteki hastalar sentetiktir; eğitim için bir kez üretilmiş ve depodaki `data/virtual-clinic` klasöründe dosya olarak saklanmıştır. Bu hastaların elektrokardiyogramları (EKG), laboratuvar değerleri ve sonraki haftalarda eklenen görüntüleri ve raporları birbiriyle tutarlıdır. 1-4. haftalarda bu dosyalar Python Notebook'taki hücrelerle indirilmekte, sonraki haftalarda ise hastalar şimdilik `vclinic` ders paketiyle oluşturulmaktadır. Kliniğe her hafta yeni bir birim eklenmektedir; 1. haftada hasta kaydı ve EKG laboratuvarıyla başlayan bu gelişim, 10. haftadaki yatak başı karar desteğine kadar sürmektedir. Sentetik veriler üretilirken kullanılan gerçek değerler bilindiği için her ölçüm ve her model bu değerlerle karşılaştırılarak doğrulanabilmektedir. Her hafta açık erişimli gerçek veri setleri de kullanılmakta ve böylece her yöntem gerçek kayıtlar üzerinde de sınanmaktadır.
 
 Eğitimde, yapay zekâ (YZ) araçlarıyla nasıl çalışılacağı da öğretilmektedir. İlk haftadan başlayarak Python Notebook'taki her uygulamanın kodu, hazır bir promptla bir YZ aracına yazdırılabilmektedir. Kodu kendisi yazmak isteyenler için her uygulamada bir Python temelleri bölümü, yalnızca sonucu görmek isteyenler için de bir Hazır uygulama bölümü bulunmaktadır. YZ aracının yazdığı kod bir kontrol hücresiyle ve kod güvenlik kontrol listesiyle denetlenmekte, aracın her kullanımı da YZ kullanım günlüğüne kaydedilmektedir. Hiçbir prompta hasta verisi konmamaktadır.
 
-**Ders sitesi (isteğe bağlı).** Ders akışına eğitimin ders sitesinden, [utkukose.github.io/ai-cardiology-tkd-NB-lecture](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/) adresinden de devam edebilirsiniz. Haftaların ders sayfaları, etkileşimli labları ve Python Notebook'ları sitede bir arada sunulduğu için eğitimde daha rahat ilerlenebilmektedir.
+**Ders sitesi (isteğe bağlı).** Ders akışına [utkukose.github.io/ai-cardiology-tkd-NB-lecture](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/) adresindeki ders sitesinden de devam edebilirsiniz. Haftaların ders sayfaları, etkileşimli labları ve Python Notebook'ları sitede bir arada sunulduğu için eğitimde daha rahat ilerlenebilmektedir.
 
 ## Başka derslerde kullanım
 
@@ -149,7 +149,7 @@ Aşağıdaki tabloda her haftanın malzemeleri ayrı sütunlarda verilmiştir. H
 | [Hafta 10](tr/hafta-10/README.md) | [Ders sayfası](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-10/ders.html) | [Etkileşimli lab](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-10/lab.html) | [Python Notebook](tr/hafta-10/NB10_klinik_karar_destegi.ipynb) | [Promptlar](tr/hafta-10/PROMPTLAR.md) | [PDF](tr/hafta-10/Hafta10_Ders_Notlari.pdf) |
 | [Hafta 11](tr/hafta-11/README.md) | [Ders sayfası](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-11/ders.html) | [Etkileşimli lab](https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/tr/hafta-11/lab.html) | [Python Notebook](tr/hafta-11/NB11_final_projesi_atolyesi.ipynb) | [Promptlar](tr/hafta-11/PROMPTLAR.md) | [PDF](tr/hafta-11/Hafta11_Ders_Notlari.pdf) |
 
-## Sanal klinik, eğitimin projesi
+## Sanal klinik: Eğitim boyunca yürütülen proje
 
 ![Sanal kardiyoloji kliniğindeki on bir aşama](assets/clinic_stages_tr.png)
 
@@ -215,7 +215,7 @@ Aynı bilgi, kaynak yönetim programları için [CITATION.cff](CITATION.cff) dos
 
 ## Lisans
 
-Eğitimin içeriği (metinler, şekiller, ders sayfaları, etkileşimli lablar ve notlar) [Creative Commons Atıf 4.0 Uluslararası Lisansı](LICENSE-CONTENT) (CC BY 4.0) ile lisanslanmıştır. `vclinic` paketi ve Python Notebook'lardaki kod dâhil bütün kod [MIT Lisansı](LICENSE) ile lisanslanmıştır. Veri setleri kendi lisanslarına tabidir; bu lisanslar [DATASETS.tr.md](DATASETS.tr.md) dosyasında listelenmiştir. Ders sayfalarına ve etkileşimli lablara gömülü Three.js kütüphanesi MIT Lisansı ile dağıtılmaktadır ([assets/vendor/LICENSE-three.txt](assets/vendor/LICENSE-three.txt)).
+Eğitim içeriği (metinler, şekiller, ders sayfaları, etkileşimli lablar ve notlar) [Creative Commons Atıf 4.0 Uluslararası Lisansı](LICENSE-CONTENT) (CC BY 4.0) ile lisanslanmıştır. `vclinic` paketi ve Python Notebook'lardaki kod dâhil bütün kod [MIT Lisansı](LICENSE) ile lisanslanmıştır. Veri setleri kendi lisanslarına tabidir; bu lisanslar [DATASETS.tr.md](DATASETS.tr.md) dosyasında listelenmiştir. Ders sayfalarına ve etkileşimli lablara gömülü Three.js kütüphanesi MIT Lisansı ile dağıtılmaktadır ([assets/vendor/LICENSE-three.txt](assets/vendor/LICENSE-three.txt)).
 
 ## Bu sayfada atıf yapılan kaynaklar
 

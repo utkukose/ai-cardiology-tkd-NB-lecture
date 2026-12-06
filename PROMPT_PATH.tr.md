@@ -3,7 +3,7 @@
 **Python ile Yapay Zekâ Eğitimi: Kardiyologlar için Uygulamalı Eğitim Programı**<br>
 Türk Kardiyoloji Derneği · İlk sürüm: Kasım 2026
 
-[Eğitimin ana sayfası](README.tr.md) · [Python temelleri](PYTHON_PATH.tr.md) · [Kendi verileriniz](OWN_DATA.tr.md) · [English](PROMPT_PATH.md)
+[Eğitim ana sayfası](README.tr.md) · [Python temelleri](PYTHON_PATH.tr.md) · [Kendi verileriniz](OWN_DATA.tr.md) · [English](PROMPT_PATH.md)
 
 Her haftanın konuları ders sayfasında anlatılmakta ve konuların uygulamaları haftanın Python Notebook'undaki duraklarda yapılmaktadır. Uygulamalarda kod ya doğrudan Python ile yazılmakta ya da hazır bir prompt (istem), yani yazılı bir talimat yardımıyla bir yapay zekâ (YZ) aracına yazdırılmaktadır. Her uygulama **Python temelleri**, **Prompt ile uygulama** ve **Hazır uygulama** olmak üzere üç bölümden oluşmaktadır. Bu rehberde, kod yazmayan ve belki de daha önce hiç YZ aracı kullanmamış katılımcılar için hazırlanan «Prompt ile uygulama» bölümü anlatılmaktadır. Bu bölümde kod bir YZ aracına yazdırılmakta, katılımcı da kodu çalıştırıp sonucu denetlemektedir. Aynı uygulamanın Python temelleri bölümünde böyle bir kodun nasıl yazıldığı öğretilmekte ([PYTHON_PATH.tr.md](PYTHON_PATH.tr.md)), Hazır uygulama bölümünde ise uygulamanın tam kodu adım adım verilmektedir.
 
@@ -24,7 +24,7 @@ Her promptun *Hazır kod* hücresi doğru sonucu vermektedir; böylece hiçbir k
 
 ## Hangi YZ aracı?
 
-Python kodu yazabilen her YZ aracı kullanılabilmektedir; eğitimin promptları bu araçların hepsiyle çalışacak biçimde yazılmıştır.
+Python kodu yazabilen her YZ aracı kullanılabilmektedir; eğitimdeki promptlar bu araçların hepsiyle çalışacak biçimde yazılmıştır.
 
 | YZ aracı | Nerede çalışır? | Bilinmesi gerekenler |
 |---|---|---|
@@ -61,7 +61,7 @@ Bir haftanın prompt dosyasında, bütün uygulamaların promptları GitHub'da h
 
 ## Mahremiyet
 
-Hiçbir prompta hasta verisi konmamalıdır. Buna adlar, doğum tarihleri, T.C. kimlik numaraları, hastane ve protokol numaraları, yatış tarihleri, hasta dosyalarından alınan serbest metinler ve kimlik bilgisi taşıyan görüntüler dâhildir. Eğitimin promptlarında sütun adları, birimler ve örnekleme frekansı gibi verinin yapısı tarif edilmektedir; promptlar hiçbir zaman gerçek bir hastayı tarif etmemektedir. Gerçek hasta verileri, kurumdaki bir bilgisayarda, kurum kurallarına ve Kişisel Verilerin Korunması Kanunu'na (KVKK) uygun olarak işlenmelidir [1]. Promptların kişinin kendi verileriyle nasıl kullanılabileceği [OWN_DATA.tr.md](OWN_DATA.tr.md) belgesinde anlatılmaktadır. Bu kullanımda prompt yalnızca sütunları tarif etmekte, veriler ise bilgisayardan hiç çıkmamaktadır.
+Hiçbir prompta hasta verisi konmamalıdır. Buna adlar, doğum tarihleri, T.C. kimlik numaraları, hastane ve protokol numaraları, yatış tarihleri, hasta dosyalarından alınan serbest metinler ve kimlik bilgisi taşıyan görüntüler dâhildir. Eğitimdeki promptlarda sütun adları, birimler ve örnekleme frekansı gibi verinin yapısı tarif edilmektedir; promptlar hiçbir zaman gerçek bir hastayı tarif etmemektedir. Gerçek hasta verileri, kurumdaki bir bilgisayarda, kurum kurallarına ve Kişisel Verilerin Korunması Kanunu'na (KVKK) uygun olarak işlenmelidir [1]. Promptların kişinin kendi verileriyle nasıl kullanılabileceği [OWN_DATA.tr.md](OWN_DATA.tr.md) belgesinde anlatılmaktadır. Bu kullanımda prompt yalnızca sütunları tarif etmekte, veriler ise bilgisayardan hiç çıkmamaktadır.
 
 ## YZ kullanım günlüğü ve değerlendirme
 

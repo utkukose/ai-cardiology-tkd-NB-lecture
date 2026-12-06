@@ -3,9 +3,9 @@
 **Python ile Yapay Zekâ Eğitimi: Kardiyologlar için Uygulamalı Eğitim Programı**<br>
 Türk Kardiyoloji Derneği · İlk sürüm: Kasım 2026
 
-[Eğitimin ana sayfası](README.tr.md) · [English](SETUP.md)
+[Eğitim ana sayfası](README.tr.md) · [English](SETUP.md)
 
-Eğitimin her Python Notebook'u, aynı verilerle ve aynı sonuçlarla iki ortamda çalışabilmektedir. Bu ortamlardan tercih ettiğinizi kullanabilirsiniz; ortamı haftadan haftaya değiştirmek de mümkündür. Python Notebook'taki uygulama duraklarının her uygulamasında kodu, hazır bir prompt (istem) yardımıyla bir yapay zekâ (YZ) aracı yazabilir. Uygulamanın Python temelleri bölümünde bu kodun nasıl yazılacağı öğretilir; hazır uygulama bölümünde ise eksiksiz program yer alır.
+Eğitimdeki her Python Notebook, aynı verilerle ve aynı sonuçlarla iki ortamda çalışabilmektedir. Bu ortamlardan tercih ettiğinizi kullanabilirsiniz; ortamı haftadan haftaya değiştirmek de mümkündür. Python Notebook'taki uygulama duraklarının her uygulamasında kodu, hazır bir prompt (istem) yardımıyla bir yapay zekâ (YZ) aracı yazabilir. Uygulamanın Python temelleri bölümünde bu kodun nasıl yazılacağı öğretilir; hazır uygulama bölümünde ise eksiksiz program yer alır.
 
 | | Google Colab | Kendi bilgisayarınızda Jupyter (Anaconda) |
 |---|---|---|
@@ -22,7 +22,7 @@ Eğitimin her Python Notebook'u, aynı verilerle ve aynı sonuçlarla iki ortamd
 3. Kurulum hücresini, yani **0. bölümü** çalıştırınız. 1-4. haftalarda Python Notebook'un her bölümü kendi verisini ilk hücresinde indirip okumaktadır. Diğer haftalarda ise başlangıç hücresi `vclinic` ders paketini birkaç saniye içinde GitHub'dan indirmekte, haftanın veri dosyaları da bir hücre bu dosyalara ilk kez ihtiyaç duyduğunda indirilmektedir. Python Notebook'un her bölümü verisini hazırlayan kendi hücresiyle açıldığı için bir bölüme doğrudan da başlanabilmektedir.
 4. Her uygulamanın **Python temelleri**, **Prompt ile uygulama** ve **Hazır uygulama** bölümlerini sırayla çalışınız. Colab'ın YZ aracı Gemini, pencerenin üstündeki düğmesiyle açılmaktadır.
 
-Colab oturumları geçicidir; bir oturumda oluşturulan dosyalar oturum sona erdiğinde silinmekte, Drive'a kaydedilen Python Notebook ise korunmaktadır. Colab'da PyTorch dâhil eğitimin paketlerinin çoğu hazır olarak bulunmaktadır. İki EKG paketi, `wfdb` ve `neurokit2`, 1. haftanın Python Notebook'unun 0. bölümünde kurulmaktadır. 2. haftanın Python Notebook'unun 0. bölümü ise lifelines, imbalanced-learn ve umap-learn paketlerinden Colab'da bulunmayanları kurmaktadır.
+Colab oturumları geçicidir; bir oturumda oluşturulan dosyalar oturum sona erdiğinde silinmekte, Drive'a kaydedilen Python Notebook ise korunmaktadır. Colab'da PyTorch dâhil eğitimde kullanılan paketlerin çoğu hazır olarak bulunmaktadır. İki EKG paketi, `wfdb` ve `neurokit2`, 1. haftanın Python Notebook'unun 0. bölümünde kurulmaktadır. 2. haftanın Python Notebook'unun 0. bölümü ise lifelines, imbalanced-learn ve umap-learn paketlerinden Colab'da bulunmayanları kurmaktadır.
 
 ## B seçeneği: Kendi bilgisayarınızda Jupyter
 
@@ -34,7 +34,7 @@ Bilgisayarın işletim sistemine uygun Anaconda Distribution'ı [anaconda.com/do
 
 ### 2. Ders klasörünü indiriniz
 
-[Eğitimin GitHub sayfasında](https://github.com/utkukose/ai-cardiology-tkd-NB-lecture) önce **Code** düğmesine, sonra **Download ZIP** seçeneğine tıklayınız ve dosyayı bir klasöre açınız. Klasörü OneDrive gibi bulutla eşitlenen bir yere değil, örneğin `Belgeler/dersler` gibi bir klasöre açmak dosyaların kilitlenmesini önlemektedir. git kullananlar aynı klasörü şu komutla oluşturabilmektedir:
+[GitHub'daki eğitim deposunda](https://github.com/utkukose/ai-cardiology-tkd-NB-lecture) önce **Code** düğmesine, sonra **Download ZIP** seçeneğine tıklayınız ve dosyayı bir klasöre açınız. Klasörü OneDrive gibi bulutla eşitlenen bir yere değil, örneğin `Belgeler/dersler` gibi bir klasöre açmak dosyaların kilitlenmesini önlemektedir. git kullananlar aynı klasörü şu komutla oluşturabilmektedir:
 
 ```bash
 git clone https://github.com/utkukose/ai-cardiology-tkd-NB-lecture.git
@@ -59,13 +59,13 @@ Haftanın klasöründeki Python Notebook'u, örneğin `tr/hafta-01/NB01_python_v
 
 ### 6. Sonraki haftaların paketleri
 
-Python Notebook'larda 3. haftadan itibaren eğitimin derin öğrenme paketi olan PyTorch kullanılmaktadır. Anaconda bu paketi içermediği için paket pip ile bir kez kurulmalıdır. Windows'ta Anaconda Prompt'ta, macOS'te Terminal'de şu komutu çalıştırınız:
+Python Notebook'larda 3. haftadan itibaren eğitimde derin öğrenme paketi olarak PyTorch kullanılmaktadır. Anaconda bu paketi içermediği için paket pip ile bir kez kurulmalıdır. Windows'ta Anaconda Prompt'ta, macOS'te Terminal'de şu komutu çalıştırınız:
 
 ```bash
 pip install torch torchvision
 ```
 
-Linux'ta varsayılan paket NVIDIA ekran kartları için kütüphaneler de içermekte ve büyük bir yer kaplamaktadır. Eğitimin Python Notebook'ları ekran kartı gerektirmediği için işlemciye yönelik daha küçük sürüm yeterlidir:
+Linux'ta varsayılan paket NVIDIA ekran kartları için kütüphaneler de içermekte ve büyük bir yer kaplamaktadır. Eğitimdeki Python Notebook'lar ekran kartı gerektirmediği için işlemciye yönelik daha küçük sürüm yeterlidir:
 
 ```bash
 pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
@@ -77,7 +77,7 @@ Başka sistemler için uygun komut, [pytorch.org/get-started/locally](https://py
 
 7. haftadan itibaren görüntülerin işlenmesi için scikit-image paketi de kullanılmaktadır. Bu paket Anaconda'da ve Colab'da hazır olarak bulunmaktadır; başka bir Python ortamında `pip install scikit-image` komutuyla kurulabilmektedir.
 
-6. haftadan itibaren önceden eğitilmiş dil modelleri için Hugging Face'in transformers paketi de kullanılmaktadır. Paket, ilk kullanımda eğitimin küçük Türkçe modelinin tokenizer'ını ve ağırlıklarını (yaklaşık 19 MB) Hugging Face Hub'dan indirir. Bu paket Colab'da hazır olarak bulunur; başka ortamlarda `pip install transformers` komutuyla kurulabilir.
+6. haftadan itibaren önceden eğitilmiş dil modelleri için Hugging Face'in transformers paketi de kullanılmaktadır. Paket, ilk kullanımda eğitimde kullanılan küçük Türkçe modelin tokenizer'ını ve ağırlıklarını (yaklaşık 19 MB) Hugging Face Hub'dan indirir. Bu paket Colab'da hazır olarak bulunur; başka ortamlarda `pip install transformers` komutuyla kurulabilir.
 
 7. hafta yeni bir paket gerektirmemektedir. Haftanın Python Notebook'u ilk kullanımda Vision Transformer ViT-B/16'nın ImageNet ağırlıklarını (yaklaşık 330 MB) torchvision aracılığıyla, ARCADE anjiyogramlarının darlık kümesini (yaklaşık 452 MB) ise Zenodo'dan indirir. Bu dosyaların ikisi de sonraki çalıştırmalar için bilgisayarda saklanır.
 
@@ -101,7 +101,7 @@ pip install wfdb neurokit2
 pip install lifelines imbalanced-learn umap-learn
 ```
 
-PyTorch dâhil eğitimin bütün paketlerini içeren ayrı bir ortam, ders klasöründeki `environment.yml` dosyasından oluşturulabilmektedir:
+PyTorch dâhil eğitimde kullanılan bütün paketleri içeren ayrı bir ortam, ders klasöründeki `environment.yml` dosyasından oluşturulabilmektedir:
 
 ```bash
 conda env create -f environment.yml
@@ -123,7 +123,7 @@ conda install anaconda-toolbox
 
 Jupyter AI, bir model sağlayıcısının uygulama programlama arayüzü (API) anahtarıyla ya da yerel bir modelle çalışan, JupyterLab için açık kaynaklı bir eklentidir. Google Colab'da Gemini yerleşik olarak bulunmaktadır. Bu seçenekler [PROMPT_PATH.tr.md](PROMPT_PATH.tr.md#hangi-yz-aracı) dosyasının YZ araçları bölümünde karşılaştırılmaktadır. Bu araçların hiçbirine hasta verisi girilmemelidir.
 
-Gerçek hasta verisi hiçbir zaman Colab'a ya da başka bir bulut hizmetine yüklenmemelidir. Eğitimin Python Notebook'larındaki bütün veriler ya sentetiktir ya da açık erişimlidir.
+Gerçek hasta verisi hiçbir zaman Colab'a ya da başka bir bulut hizmetine yüklenmemelidir. Eğitimdeki Python Notebook'larda kullanılan bütün veriler ya sentetiktir ya da açık erişimlidir.
 
 ## Sık karşılaşılan sorunlar
 

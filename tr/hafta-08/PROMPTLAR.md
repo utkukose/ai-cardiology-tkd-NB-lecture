@@ -67,7 +67,7 @@ ortalamasını al ve yeniden olasılığa çevir.
 hesaplanan test AUC değerini auc_early, geç füzyonla hesaplanan değeri auc_late adıyla sakla.
 ```
 
-**Beklenen sonuç.** Üç modaliteyle kurulan erken ve geç füzyonla elde edilen test AUC değerleri 0,85 ile 0,95 arasındadır (auc_early ve auc_late; eğitimin kodunda 0,900 ve 0,904).
+**Beklenen sonuç.** Üç modaliteyle kurulan erken ve geç füzyonla elde edilen test AUC değerleri 0,85 ile 0,95 arasındadır (auc_early ve auc_late; eğitimde verilen kodda 0,900 ve 0,904).
 
 ### Uygulama 1.2: Beş veri türü, beş model: Tablo, sayılar, metin ve EKG sinyali
 
@@ -103,7 +103,7 @@ epoch'taki ağırlıkları kullan. Test AUC değerini auc_ecg adıyla sakla. Ras
 2026 sayısını kullan.
 ```
 
-**Beklenen sonuç.** Triyaj notuyla elde edilen test AUC değeri 0,70 ile 0,85 arasında (auc_note; eğitimin kodunda 0,783), EKG ağıyla elde edilen değer 0,65 ile 0,85 arasındadır (auc_ecg; 0,740).
+**Beklenen sonuç.** Triyaj notuyla elde edilen test AUC değeri 0,70 ile 0,85 arasında (auc_note; eğitimde verilen kodda 0,783), EKG ağıyla elde edilen değer 0,65 ile 0,85 arasındadır (auc_ecg; 0,740).
 
 ### Uygulama 1.3: Dikkat tabanlı füzyon: Modaliteler token olarak
 
@@ -147,7 +147,7 @@ olacak biçimde ölçekle. Her modaliteye düşen ortalama payı attention_share
 tablo", "troponin" ve "ekokardiyogram" anahtarlarıyla sakla.
 ```
 
-**Beklenen sonuç.** Dikkat tabanlı füzyonla elde edilen test AUC değeri 0,85 ile 0,95 arasındadır (auc_attention; eğitimin kodunda 0,901). Modalitelere düşen ve toplamı 1 olan dikkat payları bir sözlükte yer almaktadır (attention_share; klinik tablo 0,51, troponin 0,30, ekokardiyogram 0,19).
+**Beklenen sonuç.** Dikkat tabanlı füzyonla elde edilen test AUC değeri 0,85 ile 0,95 arasındadır (auc_attention; eğitimde verilen kodda 0,901). Modalitelere düşen ve toplamı 1 olan dikkat payları bir sözlükte yer almaktadır (attention_share; klinik tablo 0,51, troponin 0,30, ekokardiyogram 0,19).
 
 ## Durak 2: Eksik modaliteler ve kalp yetersizliği riski
 
@@ -183,7 +183,7 @@ test AUC değerini hesapla ve hidden_auc sözlüğüne "klinik tablo", "troponin
 anahtarlarıyla koy. Sözlüğü üç ondalık basamakla yazdır.
 ```
 
-**Beklenen sonuç.** Erken füzyonla elde edilen test AUC değeri bir modalite gizlendiğinde düşmektedir (hidden_auc; eğitimin kodunda hiçbiri gizlenmediğinde 0,900, klinik tablo gizlendiğinde 0,888, troponin gizlendiğinde 0,817, ekokardiyogram gizlendiğinde 0,893).
+**Beklenen sonuç.** Erken füzyonla elde edilen test AUC değeri bir modalite gizlendiğinde düşmektedir (hidden_auc; eğitimde verilen kodda hiçbiri gizlenmediğinde 0,900, klinik tablo gizlendiğinde 0,888, troponin gizlendiğinde 0,817, ekokardiyogram gizlendiğinde 0,893).
 
 ### Uygulama 2.2: Mini proje: EKG sinyali, ekokardiyogram ve laboratuvarla kalp yetersizliği riski
 
@@ -228,7 +228,7 @@ kümesinde, üç modelin logitleri üzerinde bir lojistik regresyon kur. Rastgel
 yazdır.
 ```
 
-**Beklenen sonuç.** Altı modelle elde edilen test AUC değerleri 0,55 ile 0,95 arasındadır (auc_hf; eğitimin kodunda ekokardiyogram 0,828, laboratuvar 0,848, EKG ağı 0,636, erken füzyon 0,854, geç füzyon 0,856, istifleme 0,855).
+**Beklenen sonuç.** Altı modelle elde edilen test AUC değerleri 0,55 ile 0,95 arasındadır (auc_hf; eğitimde verilen kodda ekokardiyogram 0,828, laboratuvar 0,848, EKG ağı 0,636, erken füzyon 0,854, geç füzyon 0,856, istifleme 0,855).
 
 ## Durak 3: Göğüs ağrısında füzyon: HEART skoru, biyobelirteçler ve kalibrasyon
 
@@ -268,7 +268,7 @@ doğrulama kümesindeki AUC değeri en büyük olacak biçimde seç. Test AUC de
 sakla.
 ```
 
-**Beklenen sonuç.** HEART skoruyla elde edilen test AUC değeri 0,903'tür (auc_heart); gelişteki modelle elde edilen değer 0,85 ile 0,95 arasındadır (auc_arrival; eğitimin kodunda 0,913).
+**Beklenen sonuç.** HEART skoruyla elde edilen test AUC değeri 0,903'tür (auc_heart); gelişteki modelle elde edilen değer 0,85 ile 0,95 arasındadır (auc_arrival; eğitimde verilen kodda 0,913).
 
 ### Uygulama 3.2: Biyobelirteç, klinik tablo ve görüntüleme: Füzyon HEART skoruna karşı
 
@@ -305,7 +305,7 @@ kullan.
 diffs adlı bir sözlükte "HEART" ve "troponin" anahtarlarıyla sakla ve yazdır.
 ```
 
-**Beklenen sonuç.** Erken füzyonla HEART skoru ve troponin arasındaki AUC farkları, ortalamaları ve yüzde 95 aralıklarıyla birlikte bir sözlükte yer almaktadır (diffs; eğitimin kodunda HEART skoruna göre −0,002, −0,026 ile 0,020 arası; troponine göre +0,018, 0,002 ile 0,035 arası).
+**Beklenen sonuç.** Erken füzyonla HEART skoru ve troponin arasındaki AUC farkları, ortalamaları ve yüzde 95 aralıklarıyla birlikte bir sözlükte yer almaktadır (diffs; eğitimde verilen kodda HEART skoruna göre −0,002, −0,026 ile 0,020 arası; troponine göre +0,018, 0,002 ile 0,035 arası).
 
 ### Uygulama 3.3: Kalibrasyon, aralıklar ve başka bir hastane
 
@@ -348,7 +348,7 @@ riskler hesapla.
 oranını, kalibrasyon sabitini, kalibrasyon eğimini, Brier skorunu ve AUC değerini yazdır.
 ```
 
-**Beklenen sonuç.** B hastanesindeki ilk 300 başvuruyla öğrenilen kayma 0,2 ile 0,9 arasındadır (shift_B; eğitimin kodunda 0,222).
+**Beklenen sonuç.** B hastanesindeki ilk 300 başvuruyla öğrenilen kayma 0,2 ile 0,9 arasındadır (shift_B; eğitimde verilen kodda 0,222).
 
 ## Haftanın projesi: Gerçek zamanlı MACE tahmini: Triyaj senaryosu simülasyonu
 
@@ -424,7 +424,7 @@ biçimde karara bağla ve özeti yazdır.
 sonraki riskini ve kararını yazdır; kararı case_decision adıyla sakla.
 ```
 
-**Beklenen sonuç.** Eve gönderilen başvurulardaki MACE oranı yüzde 5'in altındadır (home_mace; eğitimin kodunda 376 başvuruda 6 MACE) ve CP-3304 numaralı başvuru için verilen karar case_decision adıyla saklanmaktadır (eğitimin kodunda yatış).
+**Beklenen sonuç.** Eve gönderilen başvurulardaki MACE oranı yüzde 5'in altındadır (home_mace; eğitimde verilen kodda 376 başvuruda 6 MACE) ve CP-3304 numaralı başvuru için verilen karar case_decision adıyla saklanmaktadır (eğitimde verilen kodda yatış).
 
 ## Düzeltme promptu
 

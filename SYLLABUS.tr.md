@@ -3,7 +3,7 @@
 **Python ile Yapay Zekâ Eğitimi: Kardiyologlar için Uygulamalı Eğitim Programı**<br>
 Türk Kardiyoloji Derneği · İlk sürüm: Kasım 2026
 
-[Eğitimin ana sayfası](README.tr.md) · [English](SYLLABUS.md)
+[Eğitim ana sayfası](README.tr.md) · [English](SYLLABUS.md)
 
 ## Eğitim bilgileri
 
@@ -23,7 +23,7 @@ Türk Kardiyoloji Derneği · İlk sürüm: Kasım 2026
 
 Program, kardiyologlara ve diğer uzman hekimlere kardiyoloji verilerini Python ile analiz etmeyi ve YZ modelleri kurmayı, doğrulamayı ve açıklamayı öğretmektedir. Eğitim, ilk haftalardaki tablolar ve sinyallerden görüntülere, metinlere ve veri füzyonuna doğru ilerler ve açıklanabilir modeller, bir klinik karar destek sistemi prototipi ve bir final projesiyle sona erer. Sentetik hastalardan oluşan sanal bir kardiyoloji kliniği bütün haftalar boyunca kullanılmakta, her konuda açık erişimli gerçek veri setlerinden de yararlanılmaktadır. YZ araçlarıyla kod yazmak, ilk haftadan başlayarak açık güvenlik kurallarıyla öğretilir. Her alıştırma, YZ aracına bir prompt yazılarak da çözülebilir.
 
-Eğitimin öğrenme çıktıları [eğitimin ana sayfasında](README.tr.md#eğitimin-öğrenme-çıktıları) yer almaktadır; her haftanın çıktıları ise o haftanın sayfasında listelenmiştir.
+Eğitimin öğrenme çıktıları [eğitim ana sayfasında](README.tr.md#eğitimin-öğrenme-çıktıları) yer almaktadır; her haftanın çıktıları ise o haftanın sayfasında listelenmiştir.
 
 ## Haftalık plan
 
@@ -123,7 +123,7 @@ Sertifika için oturumların en az yüzde 80'ine, yani 11 oturumun en az 9'una k
 
 ## Malzemeler ve ortam
 
-Her hafta için ders sayfasına, etkileşimli laba, Python Notebook'a, prompt kütüphanesine ve PDF ders notuna bağlantı veren bir hafta sayfası bulunmaktadır. Python Notebook'ların çalıştığı iki ortam, yani Google Colab ve kişinin kendi bilgisayarındaki Jupyter, [SETUP.tr.md](SETUP.tr.md) belgesinde anlatılmıştır. [Başlangıç Python Notebook'unda](tr/baslangic/NB00_baslangic.ipynb) ise 1. haftadan önce ilk prompt tanıtılmakta ve Python'a ilk adımlar atılmaktadır. Veri setleri lisanslarıyla birlikte [DATASETS.tr.md](DATASETS.tr.md) belgesinde, haftaların Python temelleri de [PYTHON_PATH.tr.md](PYTHON_PATH.tr.md) belgesinde listelenmiştir. Promptlarla nasıl çalışılacağı ve kullanılabilecek YZ araçları [PROMPT_PATH.tr.md](PROMPT_PATH.tr.md) belgesinde, eğitimin yöntemlerinin kişinin kendi kliniğindeki verilere nasıl uygulanabileceği ise [OWN_DATA.tr.md](OWN_DATA.tr.md) belgesinde anlatılmaktadır.
+Her hafta için ders sayfasına, etkileşimli laba, Python Notebook'a, prompt kütüphanesine ve PDF ders notuna bağlantı veren bir hafta sayfası bulunmaktadır. Python Notebook'ların çalıştığı iki ortam, yani Google Colab ve kişinin kendi bilgisayarındaki Jupyter, [SETUP.tr.md](SETUP.tr.md) belgesinde anlatılmıştır. [Başlangıç Python Notebook'unda](tr/baslangic/NB00_baslangic.ipynb) ise 1. haftadan önce ilk prompt tanıtılmakta ve Python'a ilk adımlar atılmaktadır. Veri setleri lisanslarıyla birlikte [DATASETS.tr.md](DATASETS.tr.md) belgesinde, haftaların Python temelleri de [PYTHON_PATH.tr.md](PYTHON_PATH.tr.md) belgesinde listelenmiştir. Promptlarla nasıl çalışılacağı ve kullanılabilecek YZ araçları [PROMPT_PATH.tr.md](PROMPT_PATH.tr.md) belgesinde, eğitimde anlatılan yöntemlerin kişinin kendi kliniğindeki verilere nasıl uygulanabileceği ise [OWN_DATA.tr.md](OWN_DATA.tr.md) belgesinde anlatılmaktadır.
 
 ## İletişim
 

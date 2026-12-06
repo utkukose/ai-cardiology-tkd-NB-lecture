@@ -7,7 +7,7 @@ Türk Kardiyoloji Derneği
 
 *Sanal klinik, 10. aşama: Yatak başında karar desteği*
 
-[Eğitimin ana sayfası](../../README.tr.md) · [İzlence](../../SYLLABUS.tr.md) · [Kurulum](../../SETUP.tr.md) · [English](../../en/week-10/README.md)
+[Eğitim ana sayfası](../../README.tr.md) · [İzlence](../../SYLLABUS.tr.md) · [Kurulum](../../SETUP.tr.md) · [English](../../en/week-10/README.md)
 
 </div>
 
@@ -15,7 +15,7 @@ Haftaya doğrudan başlamak için **[haftanın ders sayfasını açınız](https
 
 ## Hafta hakkında
 
-Bu haftada eğitimin AF modeli yatak başına ulaşmaktadır. Bir klinik karar destek sistemi (CDSS) bir modelden fazlasıdır: Böyle bir sistemde kullanıcılar, iş akışında bir yer, bir arayüz, öteki sistemlerin okuyabildiği bir rapor, sürümler ve kararı veren bir hekim bulunmaktadır. Haftanın ilk bölümünde bir CDSS'nin ne olduğu ve klinik iş akışına nasıl yerleştiği, MIT-BIH Atriyal Fibrilasyon Veri Tabanı'ndaki Holter kayıtlarında RR aralıklarından dakika dakika AF tahmin eden bir model, Streamlit ile geliştirilen bir web arayüzü, raporun HL7 FHIR kaynakları olarak yazılması ve modeli bir adresin arkasına koyan gerçek zamanlı bir tahmin API'si ele alınmaktadır. Mini projede bir EKG yüklenmekte, model tahmin etmekte, SHAP bir alarm dakikasının açıklamasını EKG şeridinin yanında göstermekte ve bir rapor üretilmektedir. Haftanın ikinci bölümünde modelin sürümlenmesi ve güncellenmesi, örnek entropisiyle kurulan 1.1 sürümü, klinik yapay zekâda insan gözetimi ve otomasyon yanlılığı, FDA De Novo ve CE MDR süreçleri ile hasta rızası ve KVKK kapsamında veri gizliliği incelenmektedir; bir YZ aracının yazdığı bir prototip de yedi soruyla denetlenmektedir. On konunun sekizi, Python Notebook'taki bir durakta Python ile adım adım ya da hazır bir prompt (istem) ile bir yapay zekâ (YZ) aracına yazdırılarak uygulanmaktadır. Haftanın projesinde sanal klinikteki telemetri servisinde bir kullanıcı test oturumu yapılmakta ve prototip bu oturumun geri bildirimiyle iyileştirilmektedir.
+Bu haftada eğitimde kurulan AF modeli yatak başına ulaşmaktadır. Bir klinik karar destek sistemi (CDSS) bir modelden fazlasıdır: Böyle bir sistemde kullanıcılar, iş akışında bir yer, bir arayüz, öteki sistemlerin okuyabildiği bir rapor, sürümler ve kararı veren bir hekim bulunmaktadır. Haftanın ilk bölümünde bir CDSS'nin ne olduğu ve klinik iş akışına nasıl yerleştiği, MIT-BIH Atriyal Fibrilasyon Veri Tabanı'ndaki Holter kayıtlarında RR aralıklarından dakika dakika AF tahmin eden bir model, Streamlit ile geliştirilen bir web arayüzü, raporun HL7 FHIR kaynakları olarak yazılması ve modeli bir adresin arkasına koyan gerçek zamanlı bir tahmin API'si ele alınmaktadır. Mini projede bir EKG yüklenmekte, model tahmin etmekte, SHAP bir alarm dakikasının açıklamasını EKG şeridinin yanında göstermekte ve bir rapor üretilmektedir. Haftanın ikinci bölümünde modelin sürümlenmesi ve güncellenmesi, örnek entropisiyle kurulan 1.1 sürümü, klinik yapay zekâda insan gözetimi ve otomasyon yanlılığı, FDA De Novo ve CE MDR süreçleri ile hasta rızası ve KVKK kapsamında veri gizliliği incelenmektedir; bir YZ aracının yazdığı bir prototip de yedi soruyla denetlenmektedir. On konunun sekizi, Python Notebook'taki bir durakta Python ile adım adım ya da hazır bir prompt (istem) ile bir yapay zekâ (YZ) aracına yazdırılarak uygulanmaktadır. Haftanın projesinde sanal klinikteki telemetri servisinde bir kullanıcı test oturumu yapılmakta ve prototip bu oturumun geri bildirimiyle iyileştirilmektedir.
 
 Oturum 4 saat sürmektedir. Haftanın projesi için yaklaşık 3 saat ayrılmalıdır.
 

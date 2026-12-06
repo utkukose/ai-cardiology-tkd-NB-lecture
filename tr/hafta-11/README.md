@@ -7,7 +7,7 @@ Türk Kardiyoloji Derneği
 
 *Sanal klinik, 11. aşama: Katılımcıların klinikleri*
 
-[Eğitimin ana sayfası](../../README.tr.md) · [İzlence](../../SYLLABUS.tr.md) · [Kurulum](../../SETUP.tr.md) · [English](../../en/week-11/README.md)
+[Eğitim ana sayfası](../../README.tr.md) · [İzlence](../../SYLLABUS.tr.md) · [Kurulum](../../SETUP.tr.md) · [English](../../en/week-11/README.md)
 
 </div>
 
@@ -116,7 +116,7 @@ PubMed'de, 2020 ya da sonrasında yayımlanmış, kardiyovasküler bir tahmin mo
 
 ## Eğitimden sonra
 
-Malzemeler eğitimden sonra da açık kalmaktadır. Her hafta, haftanın akışı izlenerek yeniden çalışılabilmekte, eğitim de alandaki güncel gelişmelere göre güncellenmektedir. Ayrıntılar için [eğitimin planına](../../README.tr.md#on-bir-hafta) bakabilirsiniz.
+Malzemeler eğitimden sonra da açık kalmaktadır. Her hafta, haftanın akışı izlenerek yeniden çalışılabilmekte, eğitim de alandaki güncel gelişmelere göre güncellenmektedir. Ayrıntılar için [eğitim planına](../../README.tr.md#on-bir-hafta) bakabilirsiniz.
 
 ---
 

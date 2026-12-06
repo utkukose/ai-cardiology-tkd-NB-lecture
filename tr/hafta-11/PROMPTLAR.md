@@ -99,7 +99,7 @@ hastalarındaki ortalama ve standart sapmayla z değerine çevir. Ortalama AUC d
 bir sözlükte reference, logistic ve forest anahtarlarıyla sakla ve yazdır.
 ```
 
-**Beklenen sonuç.** Hastalar 227 eğitim ve 76 test hastasına ayrılmıştır; lojistik regresyonun çapraz doğrulanmış AUC değeri 0,84 ile 0,90 arasındadır ve referansınkinden yüksektir (X_train, X_test ve cv_auc; eğitimin kodunda referans 0,822, lojistik regresyon 0,869, rastgele orman 0,848).
+**Beklenen sonuç.** Hastalar 227 eğitim ve 76 test hastasına ayrılmıştır; lojistik regresyonun çapraz doğrulanmış AUC değeri 0,84 ile 0,90 arasındadır ve referansınkinden yüksektir (X_train, X_test ve cv_auc; eğitimde verilen kodda referans 0,822, lojistik regresyon 0,869, rastgele orman 0,848).
 
 ### Uygulama 1.3: Modelin eğitimi, optimizasyonu ve açıklaması: Ayar, bootstrap ve katkılar
 
@@ -142,7 +142,7 @@ contrib_172 adıyla, tam modelin sabit terimini intercept adıyla ve modelin bu 
 olasılığı p_172 adıyla sakla. Sonuçları yazdır.
 ```
 
-**Beklenen sonuç.** Modelin test AUC değeri 0,92 ile 0,94 arasındadır, kazancın bootstrap aralığı sıfırı içermektedir ve katkılar sabit terimle birlikte 172 numaralı hastanın olasılığını vermektedir (auc_model, gain_interval, contrib_172, intercept ve p_172; eğitimin kodunda 0,900 ve 0,931, [−0,020; 0,094], 0,212 log-odds değeri ve 0,553 olasılık).
+**Beklenen sonuç.** Modelin test AUC değeri 0,92 ile 0,94 arasındadır, kazancın bootstrap aralığı sıfırı içermektedir ve katkılar sabit terimle birlikte 172 numaralı hastanın olasılığını vermektedir (auc_model, gain_interval, contrib_172, intercept ve p_172; eğitimde verilen kodda 0,900 ve 0,931, [−0,020; 0,094], 0,212 log-odds değeri ve 0,553 olasılık).
 
 ## Durak 2: Klinik geçerlilik ve tekrar üretilebilir pipeline
 
@@ -188,7 +188,7 @@ TP, FN, TN ve FP anahtarlarıyla sakla; duyarlılığın (TP / (TP + FN)) ve neg
 npv_interval adıyla sakla. Sonuçları yazdır.
 ```
 
-**Beklenen sonuç.** Eşik 0,10 ile 0,30 arasındadır, en fazla 2 hasta kaçırılmaktadır, dörtlü tablo 76 hastayı içermektedir ve negatif öngörü değerinin alt sınırı 1'in altındadır (threshold, counts ve npv_interval; eğitimin kodunda 0,18, TP 35, FN 0, TN 27, FP 14).
+**Beklenen sonuç.** Eşik 0,10 ile 0,30 arasındadır, en fazla 2 hasta kaçırılmaktadır, dörtlü tablo 76 hastayı içermektedir ve negatif öngörü değerinin alt sınırı 1'in altındadır (threshold, counts ve npv_interval; eğitimde verilen kodda 0,18, TP 35, FN 0, TN 27, FP 14).
 
 ### Uygulama 2.2: Mini proje: Kişisel/grup final projesi: Gerçek kardiyoloji problemi üzerinde uçtan uca AI pipeline
 
@@ -236,7 +236,7 @@ final_project/results/results.json dosyasına yaz (klasörü gerekirse oluştur)
 değeriyle ikinci kez çalıştır; iki sonucun aynı olup olmadığını same adıyla sakla ve yazdır.
 ```
 
-**Beklenen sonuç.** Pipeline'daki model 0,92 ile 0,94 arasında bir AUC değerine ulaşmaktadır, ikinci çalıştırma aynı sonucu vermektedir ve results.json dosyasında seed değeri yer almaktadır (results ve same; eğitimin kodunda 0,931, 0,900 ve 0,18).
+**Beklenen sonuç.** Pipeline'daki model 0,92 ile 0,94 arasında bir AUC değerine ulaşmaktadır, ikinci çalıştırma aynı sonucu vermektedir ve results.json dosyasında seed değeri yer almaktadır (results ve same; eğitimde verilen kodda 0,931, 0,900 ve 0,18).
 
 ## Durak 3: Sunum, değerlendirme ve sertifika
 
@@ -292,7 +292,7 @@ hasta sayılarını gösteren yatay çubuklar.
 adıyla sakla ve yazdır.
 ```
 
-**Beklenen sonuç.** project_one_page.png dosyası en az 2.400 piksel genişliğindedir (width; eğitimin kodunda 3.000 piksel).
+**Beklenen sonuç.** project_one_page.png dosyası en az 2.400 piksel genişliğindedir (width; eğitimde verilen kodda 3.000 piksel).
 
 ### Uygulama 3.2: Jürinin ve katılımcıların değerlendirmesi: Rubrik puanları ve değerlendiriciler arasındaki uyum
 
@@ -314,7 +314,7 @@ disagreement adlı bir listede sakla.
 puanların ortancasını participant_median adıyla sakla. Bütün sonuçları yazdır.
 ```
 
-**Beklenen sonuç.** Jürinin ortalaması 87,33'tür, jüri yalnızca bir ölçütte 2 puandan fazla ayrışmaktadır ve katılımcıların ortancası 85,5'tir (jury_mean, disagreement ve participant_median; eğitimin kodunda ayrışılan ölçüt yöntemlerdir).
+**Beklenen sonuç.** Jürinin ortalaması 87,33'tür, jüri yalnızca bir ölçütte 2 puandan fazla ayrışmaktadır ve katılımcıların ortancası 85,5'tir (jury_mean, disagreement ve participant_median; eğitimde verilen kodda ayrışılan ölçüt yöntemlerdir).
 
 ### Uygulama 3.3: Sertifika: Notların ve koşulların hesaplanması
 
@@ -341,7 +341,7 @@ grade (genel not), certified (sertifika verildiyse True, verilmediyse False) ve 
 (karşılanmayan koşullar) olsun. Tabloyu yazdır.
 ```
 
-**Beklenen sonuç.** A'nın genel notu 87,28'dir ve sertifikayı yalnızca A almaktadır (results; eğitimin kodunda B 88,28 genel notla 3. hafta projesindeki 65 puan yüzünden, C ise 80,08 genel notla 11 oturumun yalnızca 8'ine katıldığı için sertifika alamamaktadır).
+**Beklenen sonuç.** A'nın genel notu 87,28'dir ve sertifikayı yalnızca A almaktadır (results; eğitimde verilen kodda B 88,28 genel notla 3. hafta projesindeki 65 puan yüzünden, C ise 80,08 genel notla 11 oturumun yalnızca 8'ine katıldığı için sertifika alamamaktadır).
 
 ## Haftanın projesi: Final proje sunumu ve 'Klinik Pratiğimde AI Nasıl Kullanacağım?' kişisel eylem planı
 
@@ -405,7 +405,7 @@ polikliniğinde hekimin kararını değiştirmeden sessiz olarak çalıştırıl
 yazdır.
 ```
 
-**Beklenen sonuç.** 260 numaralı hastanın olasılığı (p_case) yaklaşık 0,032'dir ve eşiğin altında kalmaktadır; kişisel eylem planı action_plan adlı sözlükte dört parçasıyla yazılmıştır (eğitimin kodunda referans 0,049, log-odds değeri −3,417; kadınlarda duyarlılığın alt sınırı 0,646).
+**Beklenen sonuç.** 260 numaralı hastanın olasılığı (p_case) yaklaşık 0,032'dir ve eşiğin altında kalmaktadır; kişisel eylem planı action_plan adlı sözlükte dört parçasıyla yazılmıştır (eğitimde verilen kodda referans 0,049, log-odds değeri −3,417; kadınlarda duyarlılığın alt sınırı 0,646).
 
 ## Düzeltme promptu
 

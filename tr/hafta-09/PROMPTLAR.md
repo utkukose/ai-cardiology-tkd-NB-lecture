@@ -64,7 +64,7 @@ odds oranlarına çevir ve yazdır. Rastgele ormanda her değişkene verilen ön
 değişkende toplayarak büyükten küçüğe yazdır.
 ```
 
-**Beklenen sonuç.** Lojistik regresyonla ve rastgele ormanla elde edilen test AUC değerleri 0,85 ile 0,97 arasındadır (auc_logistic ve auc_forest; eğitimin kodunda 0,931 ve 0,904).
+**Beklenen sonuç.** Lojistik regresyonla ve rastgele ormanla elde edilen test AUC değerleri 0,85 ile 0,97 arasındadır (auc_logistic ve auc_forest; eğitimde verilen kodda 0,931 ve 0,904).
 
 ### Uygulama 1.2: Bir hastanın Shapley değerleri ve bütün hastalara geçiş
 
@@ -99,7 +99,7 @@ kümesindeki hastalar için verdiği olasılıkların ortalamasını pred_mean a
 toplamının pred_172 − pred_mean farkına eşit olduğunu göster.
 ```
 
-**Beklenen sonuç.** Rastgele ormanla 172 numaralı hasta için hesaplanan sekiz Shapley değerinin toplamı, hastanın tahmini ile eğitim hastaları için ortalama tahmin arasındaki farka eşittir ve en büyük değer 0,12 ile 0,19 arasındadır (phi_forest, pred_172 ve pred_mean; eğitimin kodunda göğüs ağrısı tipi için 0,155).
+**Beklenen sonuç.** Rastgele ormanla 172 numaralı hasta için hesaplanan sekiz Shapley değerinin toplamı, hastanın tahmini ile eğitim hastaları için ortalama tahmin arasındaki farka eşittir ve en büyük değer 0,12 ile 0,19 arasındadır (phi_forest, pred_172 ve pred_mean; eğitimde verilen kodda göğüs ağrısı tipi için 0,155).
 
 ### Uygulama 1.3: 172 numaralı hasta için LIME ve LIME'ın kararlılığı
 
@@ -141,7 +141,7 @@ sakla. Rastgelelik gereken her yerde 2026 sayısını kullan.
 tekrarla ve her durumda mutlak değeri en büyük katsayının hangi değişkende olduğunu say.
 ```
 
-**Beklenen sonuç.** LIME ile elde edilen sekiz katsayı ile rastgele ormanın Shapley değerleri arasındaki korelasyon 0,9'un üstündedir (lime_coef ve lime_corr; eğitimin kodunda 0,995).
+**Beklenen sonuç.** LIME ile elde edilen sekiz katsayı ile rastgele ormanın Shapley değerleri arasındaki korelasyon 0,9'un üstündedir (lime_coef ve lime_corr; eğitimde verilen kodda 0,995).
 
 ## Durak 2: Görüntüde ve tabloda açıklama: Grad-CAM ve SHAP
 
@@ -191,7 +191,7 @@ payların ortalamasını inside_mean, uzman sınırının kapladığı alanın (
 oranı) ortalamasını area_mean adıyla sakla ve yazdır.
 ```
 
-**Beklenen sonuç.** Ağla elde edilen test AUC değeri 0,70 ile 0,95 arasındadır ve haritalarda sınırın içine düşen pay sınırın kapladığı alandan büyüktür (auc_echo, inside_mean ve area_mean; eğitimin kodunda 0,800, 0,319 ve 0,213).
+**Beklenen sonuç.** Ağla elde edilen test AUC değeri 0,70 ile 0,95 arasındadır ve haritalarda sınırın içine düşen pay sınırın kapladığı alandan büyüktür (auc_echo, inside_mean ve area_mean; eğitimde verilen kodda 0,800, 0,319 ve 0,213).
 
 ### Uygulama 2.2: Mini proje: KAH tahmin modelinde SHAP: Hangi klinik faktör (LDL, yaş, EF?) modeli en çok etkiliyor?
 
@@ -222,7 +222,7 @@ faktörlerin adlarıyla (age, sex, smoker, diabetes, hypertension, family_histor
 etiketlenmiş ve büyükten küçüğe sıralanmış bir seri olarak ranking adıyla sakla ve yazdır.
 ```
 
-**Beklenen sonuç.** Rastgele ormanla elde edilen test AUC değeri 0,75 ile 0,88 arasındadır ve sıralama EF ile başlamaktadır (auc_reg ve ranking; eğitimin kodunda 0,816 ve 0,177 ile EF).
+**Beklenen sonuç.** Rastgele ormanla elde edilen test AUC değeri 0,75 ile 0,88 arasındadır ve sıralama EF ile başlamaktadır (auc_reg ve ranking; eğitimde verilen kodda 0,816 ve 0,177 ile EF).
 
 ## Durak 3: Güvenilirlik: Kayma, kalibrasyon ve alt gruplar
 
@@ -266,7 +266,7 @@ risk). |D_m| değerinin bandı ilk kez aştığı başvurunun sıra numarasını
 adıyla sakla. D_m değerlerini ve bandı başvuru sırasına göre bir grafikte çiz.
 ```
 
-**Beklenen sonuç.** Alan sınıflandırıcısıyla elde edilen AUC değeri 0,60 ile 0,80 arasındadır ve gözlenen eksi beklenen olaylar banttan 100 ile 800. başvurular arasında çıkmaktadır (domain_auc ve alarm_at; eğitimin kodunda 0,687 ve 344. başvuru).
+**Beklenen sonuç.** Alan sınıflandırıcısıyla elde edilen AUC değeri 0,60 ile 0,80 arasındadır ve gözlenen eksi beklenen olaylar banttan 100 ile 800. başvurular arasında çıkmaktadır (domain_auc ve alarm_at; eğitimde verilen kodda 0,687 ve 344. başvuru).
 
 ### Uygulama 3.2: Kalibrasyon ve güven skoru: Model ne zaman tek başına karar vermelidir?
 
@@ -297,7 +297,7 @@ doğruluğunu hesapla. Sonuçları, satırları bu beş düzey, sütunları sır
 doğruluk olan bir tablo olarak coverage adıyla sakla ve yazdır.
 ```
 
-**Beklenen sonuç.** Brier skoru 0,15 ile 0,20 arasındadır ve 0,8 güvendeki doğruluk bütün hastalardakinden yüksektir (brier ve coverage; eğitimin kodunda 0,176, 0,885 ve 0,736).
+**Beklenen sonuç.** Brier skoru 0,15 ile 0,20 arasındadır ve 0,8 güvendeki doğruluk bütün hastalardakinden yüksektir (brier ve coverage; eğitimde verilen kodda 0,176, 0,885 ve 0,736).
 
 ### Uygulama 3.3: Alt gruplarda performans: Cinsiyet ve yaş
 
@@ -335,7 +335,7 @@ riski eşiğin üstünde olanların oranı), duyarlılığın yüzde 95 Wilson a
 subgroups adıyla sakla ve yazdır.
 ```
 
-**Beklenen sonuç.** Alt grup tablosunda en az beş grup bulunmaktadır, bütün test başvurularındaki duyarlılık 0,85 ile 0,97 arasındadır ve en az bir alt grupta duyarlılık daha düşüktür (subgroups; eğitimin kodunda bütün başvurularda 0,918, 65 yaş altındaki erkeklerde 0,800).
+**Beklenen sonuç.** Alt grup tablosunda en az beş grup bulunmaktadır, bütün test başvurularındaki duyarlılık 0,85 ile 0,97 arasındadır ve en az bir alt grupta duyarlılık daha düşüktür (subgroups; eğitimde verilen kodda bütün başvurularda 0,918, 65 yaş altındaki erkeklerde 0,800).
 
 ## Haftanın projesi: Grad-CAM ile ekokardiyografi modelinin nereye baktığını görselleştirme ve uzman yorumuyla karşılaştırma
 
@@ -397,7 +397,7 @@ anahtar olacak biçimde case_inside adlı bir sözlükte sakla. İki görüntün
 haritası ve uzman sınırıyla birlikte çiz.
 ```
 
-**Beklenen sonuç.** Adı patient0051 olan hastanın iki görüntüsündeki haritalarda sınırın içine düşen paylar case_inside adlı sözlükte, sağlamlık testindeki 40 satır da draws adlı tabloda yer almaktadır (eğitimin kodunda 2CH için 0,426, 4CH için 0,150).
+**Beklenen sonuç.** Adı patient0051 olan hastanın iki görüntüsündeki haritalarda sınırın içine düşen paylar case_inside adlı sözlükte, sağlamlık testindeki 40 satır da draws adlı tabloda yer almaktadır (eğitimde verilen kodda 2CH için 0,426, 4CH için 0,150).
 
 ## Düzeltme promptu
 
