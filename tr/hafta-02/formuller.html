@@ -1,0 +1,1095 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hafta 2: Formül rehberi | Kardiyologlar için Python ile Yapay Zekâ</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>:root{
+  --ink:#231A1A; --paper:#FBF7F6; --panel:#FFFFFF; --steel:#5E5454; --line:#E7D9D7; --grid:#F3E8E6;
+  --accent:#9B1B1B; --accent2:#C0392B; --ok:#2E7D4F; --bad:#B0302A; --band:rgba(155,27,27,.07);
+  --blue:#1F5F8B; --orange:#C76A12; --orangebg:#FFF4E8; --bluebg:#EEF4FA; --casebg:#FCEFEF; --teal:#0E7A78; --tealbg:#EAF5F4;
+  --sans:'Atkinson Hyperlegible',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --head:'Barlow Semi Condensed','Arial Narrow','Segoe UI',sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root{
+  --ink:#EEE6E6; --paper:#141012; --panel:#1D1719; --steel:#B5A9A9; --line:#3A2E30; --grid:#2A2124;
+  --accent:#E5797B; --accent2:#F09A8E; --ok:#6CC08F; --bad:#EF8A80; --band:rgba(229,121,123,.12);
+  --blue:#7DB4DD; --orange:#F0A35A; --orangebg:#2B2016; --bluebg:#16222E; --casebg:#2A1A1C; --teal:#5FC4BE; --tealbg:#122322;
+}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.62 var(--sans)}
+a{color:var(--blue);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:940px;margin:0 auto;padding:22px 20px 70px}
+header.top{border-bottom:3px solid var(--accent);padding-bottom:14px;margin-bottom:20px;position:relative}
+header.top .course{margin:0;color:var(--steel);font-size:.92rem}
+header.top h1{font-family:var(--head);font-weight:600;font-size:clamp(1.8rem,4.4vw,2.7rem);line-height:1.08;margin:.3rem 0 .3rem}
+header.top .sub{margin:0 0 .4rem;font-size:1.05rem;color:var(--steel)}
+header.top .who{margin:0;font-size:.9rem;color:var(--steel)}
+header.top nav{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px 14px}
+header.top nav a{font-size:.95rem}
+header.top .lang{position:absolute;right:0;top:0;font-size:.85rem}
+h2{font-family:var(--head);font-weight:600;font-size:1.7rem;line-height:1.15;margin:2.2rem 0 .55rem;scroll-margin-top:40px;color:var(--ink)}
+h2 .num{color:var(--accent);margin-right:.35rem}
+h3{font-family:var(--head);font-weight:600;font-size:1.25rem;margin:1.3rem 0 .4rem;scroll-margin-top:40px}
+p,li{max-width:74ch;overflow-wrap:break-word}
+.small{font-size:.86rem;color:var(--steel)}
+code,pre{font-family:var(--mono);font-size:.86em}
+code{background:var(--band);padding:.06em .3em;border-radius:3px;overflow-wrap:anywhere}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.93rem;background:var(--panel)}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:var(--band)}
+.tablewrap{overflow-x:auto}
+.eq{overflow-x:auto;overflow-y:hidden;margin:.8rem 0;padding:.2rem 0;text-align:center}
+.sym{font-size:.9rem;margin:.3rem 0 1rem}
+.sym td:first-child{white-space:nowrap;width:1%}
+.box{border-radius:8px;padding:12px 16px;margin:1.1rem 0;border:1px solid var(--line)}
+.box p{margin:.35rem 0}
+.box .t{font-family:var(--head);font-weight:600;font-size:1.08rem;margin:0 0 .25rem}
+.btn{display:inline-block;border:1px solid currentColor;border-radius:999px;padding:4px 14px;margin-top:6px;font-size:.92rem;text-decoration:none;cursor:pointer;background:transparent;color:inherit;font-family:var(--sans)}
+ol.refs{font-size:.88rem;padding-left:1.6rem}
+ol.refs li{margin:.35rem 0;max-width:none}
+ol.refs li:target{background:var(--band)}
+footer{margin-top:3rem;border-top:2px solid var(--line);padding-top:1rem;font-size:.86rem;color:var(--steel);text-align:center}
+footer p{max-width:none;margin:.2rem 0}
+mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
+mjx-container:not([display="true"]){max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle}
+@media (max-width:480px){body{font-size:16px}.wrap{padding:16px 14px 60px}th,td{padding:5px 6px}}
+.trbanner{position:sticky;top:0;z-index:20;background:#9B1B1B;color:#fff;text-align:center;padding:9px 14px;font-size:1rem;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.trbanner a{color:#fff;font-weight:700;margin-left:.4rem;white-space:nowrap}
+select{max-width:100%}
+a.nbref{scroll-margin-top:35vh;white-space:normal}
+/* formula guide */
+.intro{max-width:74ch}
+.ftoc{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 16px 8px;margin:1.2rem 0}
+.ftoc .t{font-family:var(--head);font-weight:600;font-size:1.12rem;margin:0 0 .2rem}
+.ftoc .tg{font-family:var(--head);font-weight:600;color:var(--steel);margin:.6rem 0 .1rem}
+.ftoc ol{margin:.1rem 0 .2rem;padding-left:2.1rem}
+.ftoc li{margin:.12rem 0}
+.fsec{border-top:2px solid var(--line);margin-top:2.6rem;scroll-margin-top:40px}
+.fsec>h2{margin-top:1.1rem}
+.fsec .fwhere{font-size:.9rem;color:var(--steel);margin:.15rem 0 .8rem}
+.fsec .fwhere a{white-space:nowrap}
+.fsec .eq{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:.4rem .6rem}
+.calcintro{margin-bottom:.3rem}
+/* step-by-step calculators */
+.stepcalc{background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:8px;padding:12px 14px;margin:12px 0 18px;outline:none}
+.scbench{margin:0 0 10px}
+.scrow{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:flex-end}
+.scc{display:flex;flex-direction:column;gap:2px;min-width:160px;flex:1}
+.scc label{font-size:.86rem;color:var(--steel)}
+.scc output{font-family:var(--mono);font-size:.85rem;color:var(--ink)}
+.scc select{font-family:var(--sans);font-size:.88rem;padding:4px 6px;border-radius:6px;border:1px solid var(--line);background:var(--paper);color:var(--ink)}
+.scc input[type=range]{width:100%;accent-color:var(--accent)}
+.sc-presets{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0 0}
+.sc-presets .btn{font-size:.85rem;padding:3px 10px;margin-top:0}
+.stepcalc .btn{color:var(--accent);margin-top:0}
+.stepcalc .btn.ghost{border-color:var(--line);color:var(--ink)}
+.stepcalc .btn:disabled{opacity:.45;cursor:default}
+canvas.scpaper{display:block;width:100%;background:var(--panel);border:1px solid var(--line);border-radius:6px;margin:4px 0 2px}
+.sclegend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.84rem;color:var(--steel);margin:4px 0 0}
+.sclegend i{display:inline-block;width:14px;height:4px;margin-right:5px;vertical-align:middle;border-radius:2px}
+ol.sc-steps{list-style:none;margin:8px 0 0;padding:0}
+ol.sc-steps li{border:1px solid var(--line);border-left:4px solid var(--line);border-radius:0 6px 6px 0;padding:8px 12px;margin:8px 0;background:var(--paper);max-width:none}
+ol.sc-steps li.cur{border-left-color:var(--accent);background:var(--panel);box-shadow:0 1px 8px rgba(0,0,0,.07)}
+ol.sc-steps li.new{animation:scin .35s ease}
+ol.sc-steps li.chg .sc-m{animation:scflash .9s ease}
+@keyframes scin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes scflash{from{background:var(--band)}to{background:transparent}}
+@media (prefers-reduced-motion:reduce){ol.sc-steps li.new,ol.sc-steps li.chg .sc-m{animation:none}}
+.sc-st{font-weight:700;font-size:.97rem}
+.sc-st .sc-n{display:inline-block;min-width:4.6em;color:var(--accent);font-family:var(--head);font-weight:600}
+.sc-x{font-size:.93rem;color:var(--steel);margin:3px 0}
+.sc-r{font-size:.95rem;margin:3px 0}
+.sc-m{overflow-x:auto;overflow-y:hidden;margin:4px 0;padding:2px 0;border-radius:4px}
+.sc-m mjx-container[display="true"]{margin:.35em 0!important}
+.sc-q{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin-top:6px;font-size:.93rem}
+.sc-q label{font-weight:600}
+.sc-q input{width:7.5rem;padding:.25rem .4rem;border:1px solid var(--line);border-radius:4px;background:var(--panel);color:var(--ink);font-family:var(--mono)}
+.sc-ok{font-size:.86rem;color:var(--ok);font-weight:600}
+.sc-nav{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 4px;padding-top:10px;border-top:1px solid var(--line)}
+.sc-nav .sc-count{margin-left:auto;font-size:.88rem;color:var(--steel)}
+.sc-dots{display:flex;gap:4px;width:100%}
+.sc-dots i{flex:1;height:5px;border-radius:3px;background:var(--line)}
+.sc-dots i.on{background:var(--accent)}
+.sc-score{margin:.2rem 0 0}
+code.tex{white-space:pre-wrap}
+@media (max-width:480px){.sc-m{font-size:.9em}.stepcalc{padding:10px 10px}}
+</style><script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']]},svg:{fontCache:'local'}};</script><script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script></head>
+<body><div class="wrap">
+<header class="top">
+<a class="lang" href="../../en/week-02/formulas.html">English</a>
+<p class="course">Python ile Yapay Zekâ Eğitimi · Kardiyologlar için Uygulamalı Eğitim Programı · Türk Kardiyoloji Derneği</p>
+<h1>Hafta 2: Formül rehberi</h1>
+<p class="sub">Makine öğrenmesi temelleri</p>
+<p class="who">Prof. Dr. Utku Köse</p>
+<nav><a href="ders.html">Ders sayfası</a><a href="lab.html">Etkileşimli lab</a><a href="https://github.com/utkukose/ai-cardiology-tkd-NB-lecture/tree/main/tr/hafta-02/">Hafta sayfası</a></nav>
+</header>
+<p class="intro">Bu rehberde 2. haftanın ders sayfasında geçen formüller tek tek ele alınmaktadır. Her bölümde formülün neyi hesapladığı ve nasıl elde edildiği açıklanmakta, konu anlatımındaki çözümlü örnek adım adım çözülmekte ve sonucun nasıl yorumlanacağı gösterilmektedir. Adım adım çözümlerde kaydırma çubuklarıyla örneğin sayılarını değiştirebilirsiniz: Bütün adımlar yeni değerlerle yeniden hesaplanmaktadır. Ara değerler konu anlatımında olduğu gibi yuvarlanmakta ve bir sonraki adım yuvarlanmış değerle devam etmektedir. Bazı adımlarda bir sonraki değer önce sizden istenmektedir: Değeri yazıp «Kontrol ediniz» düğmesine basınız ya da adımı doğrudan gösteriniz. Ders sayfasında her formülün altındaki düğme bu rehberdeki bölümünü açmakta, her bölümün başındaki bağlantı ise sizi formüle geri götürmektedir.</p>
+<nav class="ftoc" aria-label="Haftanın formülleri"><p class="t">Haftanın formülleri</p><p class="tg">Konu 1: scikit-learn ile modelleme pipeline'ı</p><ol start="1"><li><a href="#f-1">Regresyon doğrusu ve sabit terimi</a></li><li><a href="#f-2">En küçük kareler eğimi</a></li><li><a href="#f-3">R² ve ortalama mutlak hata</a></li></ol><p class="tg">Konu 2: Lojistik regresyon: KAH riskinin tahmini</p><ol start="4"><li><a href="#f-4">Doğrusal öngörücü ve lojistik fonksiyon</a></li><li><a href="#f-5">Odds ve odds oranı</a></li></ol><p class="tg">Konu 3: Çapraz doğrulama, ROC-AUC; duyarlılık ve özgüllüğün yorumu</p><ol start="6"><li><a href="#f-6">Duyarlılık, özgüllük ve öngörü değerleri</a></li><li><a href="#f-7">Çapraz doğrulamanın ortalaması ve yayılımı</a></li></ol><p class="tg">Konu 5: Karar ağacı ile random forest karşılaştırması</p><ol start="8"><li><a href="#f-8">Bir ayırmanın Gini safsızlığı</a></li></ol><p class="tg">Konu 6: Dengesiz veriyle başa çıkma (SMOTE)</p><ol start="9"><li><a href="#f-9">Öngörü değerleri ve prevalans</a></li><li><a href="#f-10">SMOTE ile üretilen sentetik bir hasta</a></li></ol><p class="tg">Konu 7: k-means ile hasta alt gruplarının bulunması</p><ol start="11"><li><a href="#f-11">k-means: Küme içi kareler toplamı ve siluet</a></li></ol><p class="tg">Konu 8: UMAP / t-SNE görselleştirmesi</p><ol start="12"><li><a href="#f-12">t-SNE'de komşuluk olasılıkları</a></li></ol><p class="tg">Konu 9: Sağkalım analizi (survival analysis): Kaplan-Meier eğrisi</p><ol start="13"><li><a href="#f-13">Kaplan-Meier kestirimi</a></li><li><a href="#f-14">Log-rank testi</a></li></ol></nav>
+<section class="fsec" id="f-1">
+<h2><span class="num">1.</span>Regresyon doğrusu ve sabit terimi</h2>
+<p class="fwhere">Ders sayfası: <a href="ders.html#linear-regression">Konu 1 · Regresyon: Verilere en iyi uyan doğru</a> · <a href="ders.html#fref-1">↑ Formüle dönünüz</a></p>
+<h3>Formülün anlamı</h3>
+<p>Tek değişkenli doğrusal regresyon, bir hastanın $y$ sonucunu tek bir $x$ değişkeninden bir doğruyla tahmin etmektedir. Eğim ($b_1$), $x$'teki bir birimlik artışın tahmini ne kadar değiştirdiğini, sabit terim ($b_0$) ise $x = 0$ için yapılan tahmini göstermektedir. İkinci eşitlik sabit terimi, doğru ortalamaların oluşturduğu $(\bar{x}, \bar{y})$ noktasından geçecek biçimde belirlemektedir: $x$ değeri ortalamada olan bir hasta için ortalama sonuç tahmin edilmektedir.</p>
+<div class="eq">$$\hat{y} = b_0 + b_1 x, \qquad b_0 = \bar{y} - b_1 \bar{x}$$</div>
+<div class="tablewrap"><table class="sym"><tr><th>Sembol</th><th>Anlamı</th><th>Birim</th></tr><tr><td>$\hat{y}$</td><td>sonucun tahmin edilen değeri</td><td>sonucun birimi</td></tr><tr><td>$x_i, y_i$</td><td>$i$. hastadaki değişken ve sonuç değeri</td><td>kendi birimleri</td></tr><tr><td>$\bar{x}, \bar{y}$</td><td>eğitim hastalarındaki ortalamalar</td><td>kendi birimleri</td></tr><tr><td>$b_1, b_0$</td><td>doğrunun eğimi ve sabit terimi</td><td>$x$'in birimi başına $y$'nin birimi; $y$'nin birimi</td></tr><tr><td>$R^2$</td><td>$y$'nin varyansının modelle açıklanan oranı</td><td>0-1</td></tr><tr><td>$MAE$</td><td>ortalama mutlak hata</td><td>$y$'nin birimi</td></tr></table></div>
+<h3>Formülün elde edilişi</h3>
+<p>En küçük kareler yöntemi $b_0$ ve $b_1$ değerlerini, hataların karelerinin toplamı olan $\sum_i (y_i - b_0 - b_1 x_i)^2$ en küçük olacak biçimde seçmektedir. Bu toplamın $b_0$'a göre türevi sıfıra eşitlendiğinde $\sum_i (y_i - b_0 - b_1 x_i) = 0$ elde edilmekte, eşitlik $n$'ye bölündüğünde de $\bar{y} - b_0 - b_1 \bar{x} = 0$, yani $b_0 = \bar{y} - b_1 \bar{x}$ bulunmaktadır. Bu nedenle doğru her zaman ortalamaların oluşturduğu noktadan geçmekte ve eğitim hastalarındaki hataların toplamı sıfır olmaktadır. Eğim ise toplamın $b_1$'e göre türevinden bulunmaktadır; bu hesap bir sonraki bölümde gösterilmektedir.</p>
+<h3>Adım adım çözüm</h3>
+<p>Konu anlatımındaki çözümlü örnekte Cleveland verisindeki 303 hastanın yaş ortalaması $\bar{x} = 54{,}44$ yıl, en yüksek kalp hızlarının ortalaması $\bar{y} = 149{,}61$ atım/dk ve en küçük kareler eğimi yıl başına $b_1 = -0{,}997$ atım/dk'dır. Konu anlatımında sabit terim 203,86 atım/dk olarak verilmektedir, çünkü Python kodu eğimin yuvarlanmamış değerini kullanmaktadır; üç ondalık basamağa yuvarlanmış eğimle sabit terim 203,89 atım/dk olmaktadır. Hastanın yaşını değiştirerek doğrunun tahminini 220 eksi yaş kuralıyla ve Tanaka ile arkadaşlarının eşitliğiyle karşılaştırabilirsiniz.</p>
+<div class="stepcalc" id="sc-1"></div>
+<h3>Sonucun yorumu</h3>
+<p>Yıl başına yaklaşık −1 atım/dk'lık eğim 220 eksi yaş kuralıyla uyumludur, ancak Cleveland verisindeki doğrunun tamamı daha aşağıdadır: Bu verideki hastaların birçoğu, belirtileri ya da hastalıkları nedeniyle efor testini en yüksek kalp hızına ulaşmadan bırakmıştır. Sağlıklı erişkinlerde bir meta-analiz 208 − 0,7 × yaş eşitliğini bulmuştur [<a href="#ref-1">1</a>]. Bir regresyon doğrusu öğrendiği topluluğu tanımlamaktadır ve başka bir topluluğa ancak denetlendikten sonra uygulanabilmektedir. Eğitim hastalarının yaş aralığı dışında yapılan bir tahmin ise ekstrapolasyondur.</p>
+</section>
+<section class="fsec" id="f-2">
+<h2><span class="num">2.</span>En küçük kareler eğimi</h2>
+<p class="fwhere">Ders sayfası: <a href="ders.html#linear-regression">Konu 1 · Regresyon: Verilere en iyi uyan doğru</a> · <a href="ders.html#fref-2">↑ Formüle dönünüz</a></p>
+<h3>Formülün anlamı</h3>
+<p>Regresyon doğrusunun eğimi, $x$ ve $y$ değerlerinin ortalamalarından farklarının çarpımlarının toplamının, $x$'in ortalamadan farklarının karelerinin toplamına bölümüdür. Yaşı ve kalp hızı ortalamanın üzerinde ya da ikisi birden ortalamanın altında olan bir hasta toplama pozitif bir çarpım eklemektedir; değerlerinden biri ortalamanın üzerinde, diğeri altında olan bir hasta ise negatif bir çarpım eklemektedir. Bu nedenle toplamın işareti doğrunun yönünü vermekte, payda ise toplamı $x$'in birimi başına $y$'nin birimine çevirmektedir.</p>
+<div class="eq">$$b_1 = \frac{\sum_i (x_i - \bar{x})(y_i - \bar{y})}{\sum_i (x_i - \bar{x})^2}$$</div>
+<div class="tablewrap"><table class="sym"><tr><th>Sembol</th><th>Anlamı</th><th>Birim</th></tr><tr><td>$\hat{y}$</td><td>sonucun tahmin edilen değeri</td><td>sonucun birimi</td></tr><tr><td>$x_i, y_i$</td><td>$i$. hastadaki değişken ve sonuç değeri</td><td>kendi birimleri</td></tr><tr><td>$\bar{x}, \bar{y}$</td><td>eğitim hastalarındaki ortalamalar</td><td>kendi birimleri</td></tr><tr><td>$b_1, b_0$</td><td>doğrunun eğimi ve sabit terimi</td><td>$x$'in birimi başına $y$'nin birimi; $y$'nin birimi</td></tr><tr><td>$R^2$</td><td>$y$'nin varyansının modelle açıklanan oranı</td><td>0-1</td></tr><tr><td>$MAE$</td><td>ortalama mutlak hata</td><td>$y$'nin birimi</td></tr></table></div>
+<h3>Formülün elde edilişi</h3>
+<p>Bir önceki bölümdeki $b_0 = \bar{y} - b_1 \bar{x}$ sabit terimiyle her hata $y_i - \bar{y} - b_1 (x_i - \bar{x})$ biçimini almaktadır. Bu hataların karelerinin toplamı yalnızca $b_1$'e bağlıdır ve türevi sıfıra eşitlendiğinde $\sum_i (x_i - \bar{x})\,\big(y_i - \bar{y} - b_1 (x_i - \bar{x})\big) = 0$ elde edilmektedir. Bu eşitlik $b_1$ için çözüldüğünde formül bulunmaktadır. Payın $n - 1$'e bölümü $x$ ile $y$'nin kovaryansı, paydanın $n - 1$'e bölümü ise $x$'in varyansıdır; eğim bu ikisinin oranıdır.</p>
+<h3>Adım adım çözüm</h3>
+<p>Cleveland verisindeki 303 hasta manuel bir hesap için çok fazla olduğu için bu bölümde küçük bir örnekteki beş hasta kullanılmaktadır. Hastaların yaşları 45, 50, 55, 60 ve 65 yıl, en yüksek kalp hızları ise 164, 146, 156, 145 ve 139 atım/dk'dır. Beş kalp hızını kaydırma çubuklarıyla değiştirebilirsiniz; şekilde hastalar, ortalamaların oluşturduğu nokta ve doğru görülmektedir.</p>
+<div class="stepcalc" id="sc-2"></div>
+<h3>Sonucun yorumu</h3>
+<p>Negatif bir eğim, değişken arttıkça sonucun azaldığını göstermektedir: Örnekte en yüksek kalp hızı yaşın her yılı için yaklaşık 1 atım/dk azalmaktadır. Eğim tek başına hastaların doğruya ne kadar yakın olduğunu göstermemektedir; eğimi aynı olan iki veri setindeki hastalar doğrunun çevresinde sıkıca toplanabileceği gibi geniş bir alana da dağılabilmektedir. Bunu bir sonraki bölümdeki $R^2$ ve ortalama mutlak hata ölçmektedir. scikit-learn kütüphanesindeki <code>LinearRegression</code> aynı en küçük kareler katsayılarını, çok sayıda değişken için de hesaplamaktadır [<a href="#ref-2">2</a>].</p>
+</section>
+<section class="fsec" id="f-3">
+<h2><span class="num">3.</span>R² ve ortalama mutlak hata</h2>
+<p class="fwhere">Ders sayfası: <a href="ders.html#linear-regression">Konu 1 · Regresyon: Verilere en iyi uyan doğru</a> · <a href="ders.html#fref-3">↑ Formüle dönünüz</a></p>
+<h3>Formülün anlamı</h3>
+<p>Doğrunun ne kadar iyi tahmin yaptığını iki sayı göstermektedir. $R^2$, doğrunun hatalarının karelerini sonucun ortalamadan farklarının kareleriyle karşılaştırmaktadır: $R^2$, $y$'nin varyansının doğruyla açıklanan oranıdır. Ortalama mutlak hata (MAE) ise bir hatanın sonucun biriminde, burada dakikadaki atım sayısı cinsinden ortalama büyüklüğüdür ve klinikte okunması daha kolay olan sayıdır.</p>
+<div class="eq">$$R^2 = 1 - \frac{\sum_i (y_i - \hat{y}_i)^2}{\sum_i (y_i - \bar{y})^2}, \qquad MAE = \frac{1}{n}\sum_i \lvert y_i - \hat{y}_i \rvert$$</div>
+<div class="tablewrap"><table class="sym"><tr><th>Sembol</th><th>Anlamı</th><th>Birim</th></tr><tr><td>$\hat{y}$</td><td>sonucun tahmin edilen değeri</td><td>sonucun birimi</td></tr><tr><td>$x_i, y_i$</td><td>$i$. hastadaki değişken ve sonuç değeri</td><td>kendi birimleri</td></tr><tr><td>$\bar{x}, \bar{y}$</td><td>eğitim hastalarındaki ortalamalar</td><td>kendi birimleri</td></tr><tr><td>$b_1, b_0$</td><td>doğrunun eğimi ve sabit terimi</td><td>$x$'in birimi başına $y$'nin birimi; $y$'nin birimi</td></tr><tr><td>$R^2$</td><td>$y$'nin varyansının modelle açıklanan oranı</td><td>0-1</td></tr><tr><td>$MAE$</td><td>ortalama mutlak hata</td><td>$y$'nin birimi</td></tr></table></div>
+<h3>Formülün elde edilişi</h3>
+<p>Toplam kareler toplamı, yani $\sum_i (y_i - \bar{y})^2$, her hasta için ortalama $\bar{y}$ değerini tahmin eden en basit modelin hatasıdır. Artık kareler toplamı, yani $\sum_i (y_i - \hat{y}_i)^2$ ise doğru kullanıldığında geriye kalan hatadır. İkisinin oranı varyansın açıklanamayan oranını vermekte, $R^2$ de 1'den bu oranın çıkarılmasıyla bulunmaktadır. Ortalamadan daha iyi tahmin yapmayan bir doğrunun $R^2$ değeri 0, bütün hastalardan geçen bir doğrunun ise 1'dir. Yeni hastalarda doğru, bu hastaların ortalamasından daha kötü tahmin yaptığında $R^2$ sıfırın altına bile düşebilmektedir.</p>
+<h3>Adım adım çözüm</h3>
+<p>Bir önceki bölümdeki beş hasta ve bu hastaların en küçük kareler doğrusu kullanılmaktadır. Konu anlatımında aynı iki formül Cleveland verisindeki 303 hastaya uygulanmaktadır: $R^2 = 0{,}155$'tir; ortalama mutlak hata doğru için 16,95 atım/dk, 220 eksi yaş kuralı için 19,50 atım/dk, Tanaka ile arkadaşlarının eşitliği için ise 22,34 atım/dk'dır. Şekilde her hastanın hatası dikey bir çizgiyle gösterilmektedir.</p>
+<div class="stepcalc" id="sc-3"></div>
+<h3>Sonucun yorumu</h3>
+<p>$R^2$ birimsizdir ve aynı veride modelleri karşılaştırmaktadır; ortalama mutlak hata ise sonucun birimindedir ve tek bir tahminin ortalama olarak ne kadar şaştığını göstermektedir. Cleveland verisinde yaş, en yüksek kalp hızının varyansının yalnızca yüzde 15,5'ini açıklamaktadır ve bir tahmin ortalama olarak yaklaşık 17 atım/dk şaşmaktadır: Yaş, en yüksek kalp hızının hastadan hastaya değişmesinin nedenlerinden yalnızca biridir. İki sayı da modelin görmediği test hastalarında hesaplanmalıdır, çünkü bir model kendi eğitim hastalarında her zaman daha iyi görünmektedir.</p>
+</section>
+<section class="fsec" id="f-4">
+<h2><span class="num">4.</span>Doğrusal öngörücü ve lojistik fonksiyon</h2>
+<p class="fwhere">Ders sayfası: <a href="ders.html#logistic-regression">Konu 2 · Risk faktörlerinden olasılığa</a> · <a href="ders.html#fref-4">↑ Formüle dönünüz</a></p>
+<h3>Formülün anlamı</h3>
+<p>Lojistik regresyon, klinik araştırmalarda evet ya da hayır biçimindeki bir sonuç için en sık kullanılan modeldir. Model, hastanın risk faktörlerini her birini kendi $\beta_j$ ağırlığıyla çarparak tek bir sayıda, yani $z$ doğrusal öngörücüsünde toplamaktadır. Lojistik fonksiyon ise herhangi bir sayı olabilen $z$'yi 0 ile 1 arasında bir olasılığa dönüştürmektedir: Büyük pozitif bir $z$ 1'e yakın, büyük negatif bir $z$ ise 0'a yakın bir olasılık vermekte, $z = 0$ ise tam olarak 0,5 vermektedir.</p>
+<div class="eq">$$z = \beta_0 + \beta_1 x_1 + \beta_2 x_2 + \dots + \beta_k x_k, \qquad p = \frac{1}{1 + e^{-z}}$$</div>
+<div class="tablewrap"><table class="sym"><tr><th>Sembol</th><th>Anlamı</th><th>Birim</th></tr><tr><td>$x_j$</td><td>$j$. risk faktörünün değeri (0, 1 ya da bir sayı)</td><td>faktörün birimi</td></tr><tr><td>$\beta_0$</td><td>sabit terim: Bütün $x_j$ değerleri 0 iken log-odds</td><td>birimsiz</td></tr><tr><td>$\beta_j$</td><td>katsayı: $x_j$'deki bir birimlik artışın log-odds'ta yarattığı değişim</td><td>$x_j$'nin birimi başına</td></tr><tr><td>$z$</td><td>risk faktörlerinin ağırlıklı toplamı (doğrusal öngörücü), yani hastanın log-odds değeri</td><td>birimsiz</td></tr><tr><td>$p$</td><td>sonucun olasılığı</td><td>0-1</td></tr><tr><td>$OR_j$</td><td>$j$. risk faktörünün odds oranı</td><td>birimsiz</td></tr></table></div>
+<h3>Formülün elde edilişi</h3>
+<p>Model, odds değerinin logaritmasının, yani log-odds'un risk faktörlerinin doğrusal bir fonksiyonu olduğunu varsaymaktadır: $\ln\big(p/(1 - p)\big) = z$. Bu eşitlik $p$ için çözüldüğünde lojistik fonksiyon elde edilmektedir. İki yanın üsteli alındığında $p/(1 - p) = e^{z}$, buradan $p = e^{z}(1 - p)$, $p\,(1 + e^{z}) = e^{z}$ ve $p = e^{z}/(1 + e^{z})$ bulunmaktadır. Pay ve payda $e^{z}$'ye bölündüğünde konu anlatımındaki $p = 1/(1 + e^{-z})$ biçimi elde edilmektedir. Katsayılar en çok olabilirlik yöntemiyle, yani eğitim hastalarında gözlenen sonuçları olabildiğince olası kılacak biçimde seçilmektedir.</p>
+<h3>Adım adım çözüm</h3>
+<p>Konu anlatımındaki çözümlü örnekte sigara içen ve tedavi altında hipertansiyonu bulunan, LDL kolesterolü 170 mg/dL, HDL kolesterolü 36 mg/dL olan 57 yaşındaki VC-0246 numaralı erkek hasta, sanal klinikteki gerçek etkilerle kullanılmaktadır. Yaş 60'tan başlayarak 10 yıllık adımlarla, LDL kolesterol 130 mg/dL'den başlayarak 40 mg/dL'lik adımlarla, HDL kolesterol ise 50 mg/dL'den başlayarak 15 mg/dL'lik adımlarla modele girmektedir. Hastayı değiştirerek terimleri, $z$ değerini ve olasılığı izleyebilirsiniz; şekilde hasta lojistik eğri üzerinde gösterilmektedir.</p>
+<div class="stepcalc" id="sc-4"></div>
+<h3>Sonucun yorumu</h3>
+<p>Her terim, bir risk faktörünün hastanın log-odds değerini ne kadar değiştirdiğini göstermektedir. VC-0246 numaralı hastada en büyük katkıyı 0,90 ile erkek cinsiyet yapmakta, 60 yaşındaki referansın üç yıl altındaki 57 yaş ise toplamı biraz azaltmaktadır. 1,362 değerindeki $z$, 0,796 değerinde bir olasılık vermektedir. Lojistik eğri $z = 0$ çevresinde dik, uçlarında ise yatıktır: $z$'deki aynı değişim, olasılığı 0,5'e yakın olan bir hastada olasılığı çok, 0'a ya da 1'e yakın olan bir hastada ise az değiştirmektedir. Model bir karar değil bir olasılık vermektedir; karar için bir eşik gerekmektedir.</p>
+</section>
+<section class="fsec" id="f-5">
+<h2><span class="num">5.</span>Odds ve odds oranı</h2>
+<p class="fwhere">Ders sayfası: <a href="ders.html#logistic-regression">Konu 2 · Risk faktörlerinden olasılığa</a> · <a href="ders.html#fref-5">↑ Formüle dönünüz</a></p>
+<h3>Formülün anlamı</h3>
+<p>Odds, sonucun görülme olasılığını görülmeme olasılığıyla karşılaştırmaktadır: 0,8'lik bir olasılık $0{,}8/0{,}2 = 4$ değerinde, yani dörde bir odds vermektedir. Lojistik regresyonda bir hastanın odds değeri doğrusal öngörücünün üstelidir. Bu nedenle her $\beta_j$ katsayısı bir odds oranının logaritmasıdır: $e^{\beta_j}$, diğer risk faktörleri değişmezken $x_j$'deki bir birimlik artışın odds değerini kaç kat değiştirdiğini göstermektedir.</p>
+<div class="eq">$$\frac{p}{1 - p} = e^{z}, \qquad OR_j = e^{\beta_j}$$</div>
+<div class="tablewrap"><table class="sym"><tr><th>Sembol</th><th>Anlamı</th><th>Birim</th></tr><tr><td>$x_j$</td><td>$j$. risk faktörünün değeri (0, 1 ya da bir sayı)</td><td>faktörün birimi</td></tr><tr><td>$\beta_0$</td><td>sabit terim: Bütün $x_j$ değerleri 0 iken log-odds</td><td>birimsiz</td></tr><tr><td>$\beta_j$</td><td>katsayı: $x_j$'deki bir birimlik artışın log-odds'ta yarattığı değişim</td><td>$x_j$'nin birimi başına</td></tr><tr><td>$z$</td><td>risk faktörlerinin ağırlıklı toplamı (doğrusal öngörücü), yani hastanın log-odds değeri</td><td>birimsiz</td></tr><tr><td>$p$</td><td>sonucun olasılığı</td><td>0-1</td></tr><tr><td>$OR_j$</td><td>$j$. risk faktörünün odds oranı</td><td>birimsiz</td></tr></table></div>
+<h3>Formülün elde edilişi</h3>
+<p>$x_j$ bir birim arttığında $z$, $\beta_j$ kadar artmaktadır. Odds $e^{z}$ olduğu için yeni odds $e^{z + \beta_j} = e^{z}\,e^{\beta_j}$ olmaktadır: $z$'nin başlangıç değeri ne olursa olsun odds $e^{\beta_j}$ ile çarpılmaktadır. Bu nedenle odds oranı her hasta için aynıdır, olasılıktaki değişim ise aynı değildir. Odds değerinden olasılığa dönmek için $p = \text{odds}/(1 + \text{odds})$ eşitliği kullanılmaktadır.</p>
+<h3>Adım adım çözüm</h3>
+<p>Bir risk faktörü bulunmayan hastanın KAH olasılığı belirli bir değerdir. Sanal klinikteki bir risk faktörünü ve hastanın bu faktör olmadan sahip olduğu olasılığı seçiniz; faktörün odds değerini ve olasılığı nasıl değiştirdiğini izleyiniz. Başlangıçta olasılığı 0,30 olan bir hastaya sigara içme faktörü eklenmektedir; VC-0246 başlangıç değerleri ise konu anlatımındaki 0,796 olasılığından başlamaktadır.</p>
+<div class="stepcalc" id="sc-5"></div>
+<h3>Sonucun yorumu</h3>
+<p>Odds oranı olasılığa değil odds değerine etki etmektedir. 1,82'lik odds oranıyla sigara içme, olasılığı 0,30 olan bir hastada olasılığı 0,44'e, yani 1,46 kat, olasılığı 0,80 olan bir hastada ise 0,88'e, yani 1,10 kat artırmaktadır. Nadir bir sonuçta odds ve olasılık birbirine yakındır ve odds oranı olasılıkların oranına yakındır; kayıttaki KAH gibi sık bir sonuçta ise ikisi belirgin biçimde farklıdır. HDL kolesteroldeki 15 mg/dL'lik artış için 0,70 gibi 1'in altındaki bir odds oranı ise odds değerini azaltmaktadır.</p>
+</section>
+<section class="fsec" id="f-6">
+<h2><span class="num">6.</span>Duyarlılık, özgüllük ve öngörü değerleri</h2>
+<p class="fwhere">Ders sayfası: <a href="ders.html#confusion-matrix">Konu 3 · Eşik ve karışıklık matrisi</a> · <a href="ders.html#fref-6">↑ Formüle dönünüz</a></p>
+<h3>Formülün anlamı</h3>
+<p>Bir olasılık ancak bir eşikle karara dönüşmektedir: Olasılığı eşiğe eşit ya da eşiğin üzerinde olan hastalar pozitif kabul edilmektedir. Kararların gerçekle karşılaştırılmasıyla doğru pozitifler (TP), yanlış pozitifler (FP), doğru negatifler (TN) ve yanlış negatiflerden (FN) oluşan dört hücreli karışıklık matrisi elde edilmektedir. Duyarlılık ve özgüllük hastalara gerçeğin tarafından bakmaktadır: Hastalığı olanların kaçı pozitif, olmayanların kaçı negatif bulunmuştur? Öngörü değerleri ise karar tarafından bakmaktadır: Pozitif kararların kaçı, negatif kararların kaçı doğrudur?</p>
+<div class="eq">$$Se = \frac{TP}{TP + FN}, \quad Sp = \frac{TN}{TN + FP}, \quad PPV = \frac{TP}{TP + FP}, \quad NPV = \frac{TN}{TN + FN}$$</div>
+<div class="tablewrap"><table class="sym"><tr><th>Sembol</th><th>Anlamı</th><th>Birim</th></tr><tr><td>$Se$</td><td>duyarlılık: Hastalığı olanlardan pozitif bulunanların oranı</td><td>0-1</td></tr><tr><td>$Sp$</td><td>özgüllük: Hastalığı olmayanlardan negatif bulunanların oranı</td><td>0-1</td></tr><tr><td>$PPV$</td><td>pozitif öngörü değeri: Pozitif kararlardan doğru olanların oranı</td><td>0-1</td></tr><tr><td>$NPV$</td><td>negatif öngörü değeri: Negatif kararlardan doğru olanların oranı</td><td>0-1</td></tr></table></div>
+<h3>Formülün elde edilişi</h3>
+<p>Dört ölçütte matristeki bir hücre, bir satırın ya da bir sütunun toplamına bölünmektedir. Duyarlılık ve özgüllükte payda hastalığı olan ve olmayan hasta sayılarıdır ($TP + FN$ ve $TN + FP$); öngörü değerlerinde ise payda pozitif ve negatif karar sayılarıdır ($TP + FP$ ve $TN + FN$). Doğru kararların oranı, yani doğruluk (accuracy), $(TP + TN)$ toplamının bütün hastalara bölümüdür. Doğruluk iki hata türünü birbirine karıştırmakta ve modelin hangi hatayı yaptığını gizlemektedir.</p>
+<h3>Adım adım çözüm</h3>
+<p>Konu anlatımındaki çözümlü örnekte kayıt modelinin 600 test hastasında 0,5 eşiğindeki sonuçları kullanılmaktadır: $TP = 222$, $FN = 98$, $TN = 181$ ve $FP = 99$. Dört sayıyı değiştirebilirsiniz; şekilde karışıklık matrisi çizilmektedir.</p>
+<div class="stepcalc" id="sc-6"></div>
+<h3>Sonucun yorumu</h3>
+<p>0,5 eşiğinde model KAH olan hastaların yüzde 69,4'ünü bulmakta, KAH olmayan hastaların ise yüzde 64,6'sını negatif olarak değerlendirmektedir. Eşiğin kaydırılması bir ölçütü diğeri pahasına değiştirmektedir: Daha düşük bir eşik duyarlılığı artırmakta, özgüllüğü ise azaltmaktadır. ROC eğrisinin altındaki alan (AUC) bütün eşikleri tek bir sayıda özetlemekte [<a href="#ref-3">3</a>], Youden indeksi ($Se + Sp - 1$) ise eşik seçme yollarından biri olarak kullanılmaktadır [<a href="#ref-4">4</a>]. Öngörü değerleri ayrıca hastalığın test edilen hastalar arasında ne kadar sık olduğuna da bağlıdır; bu konu 9. bölümde ele alınmaktadır.</p>
+</section>
+<section class="fsec" id="f-7">
+<h2><span class="num">7.</span>Çapraz doğrulamanın ortalaması ve yayılımı</h2>
+<p class="fwhere">Ders sayfası: <a href="ders.html#cross-validation">Konu 3 · Çapraz doğrulama</a> · <a href="ders.html#fref-7">↑ Formüle dönünüz</a></p>
+<h3>Formülün anlamı</h3>
+<p>Tek bir test kümesi bir örneklemdir ve hastaların rastgele başka bir bölünmesi başka bir AUC değeri verecektir. K katlı çapraz doğrulamada her hasta bir kez test için kullanılmaktadır: Hastalar eşit büyüklükte $K$ kata ayrılmakta, model $K - 1$ katta eğitilmekte ve kalan katta değerlendirilmektedir; bu işlem her kat için bir kez yapılmaktadır. $K$ sonucun ortalaması çapraz doğrulamayla elde edilen değerdir, standart sapmaları ise sonucun bölünmeye ne kadar bağlı olduğunu göstermektedir.</p>
+<div class="eq">$$\overline{AUC} = \frac{1}{K}\sum_{k=1}^{K} AUC_k, \qquad s = \sqrt{\frac{1}{K}\sum_{k=1}^{K}\left(AUC_k - \overline{AUC}\right)^2}$$</div>
+<div class="tablewrap"><table class="sym"><tr><th>Sembol</th><th>Anlamı</th><th>Birim</th></tr><tr><td>$K$</td><td>kat sayısı</td><td>birimsiz</td></tr><tr><td>$AUC_k$</td><td>diğer katlarda eğitilen modelin $k$. kattaki AUC değeri</td><td>0-1</td></tr><tr><td>$\overline{AUC}$</td><td>çapraz doğrulamayla elde edilen AUC değeri</td><td>0-1</td></tr><tr><td>$s$</td><td>kat sonuçlarının standart sapması</td><td>0-1</td></tr></table></div>
+<h3>Formülün elde edilişi</h3>
+<p>Ortalama, her biri hastaların farklı bir bölümüne dayanan $K$ tahmini birleştirdiği için tek bir test kümesinden daha kararlıdır. Yayılımın paydasında, NumPy'daki <code>np.std</code> fonksiyonunun varsayılan ayarında olduğu gibi $K$ bulunmaktadır; paydada $K - 1$ kullanılsaydı sonuç biraz daha büyük çıkacaktı. Tabakalı katlarda hastalık oranı her katta aynı tutulmakta ve katlar arasındaki farklar yalnızca rastlantıdan kaynaklanmaktadır. Model her turda yeniden eğitilmektedir; değişkenlerin ölçeklenmesi gibi veriden öğrenen her adım da turun içinde yer almalıdır, aksi hâlde test katındaki bilgi eğitime sızmaktadır [<a href="#ref-5">5</a>].</p>
+<h3>Adım adım çözüm</h3>
+<p>Konu anlatımındaki çözümlü örnekte kayıttaki beş katın AUC değerleri 0,724, 0,758, 0,750, 0,774 ve 0,759'dur. Konu anlatımında yayılım 0,017 olarak verilmektedir, çünkü Python kodu standart sapmayı AUC değerlerinin yuvarlanmamış hâlinden hesaplamaktadır; burada gösterilen üç ondalık basamaklı değerlerle sonuç 0,016 olmaktadır. Şekilde beş kat, ortalamaları ve tek test kümesinde elde edilen 0,733 değerindeki AUC görülmektedir.</p>
+<div class="stepcalc" id="sc-7"></div>
+<h3>Sonucun yorumu</h3>
+<p>Tek test kümesinde elde edilen 0,733 değerindeki AUC katların aralığı içindedir; 0,753 değerindeki çapraz doğrulama sonucu ise 2.000 hastanın tamamına dayandığı için daha güvenilirdir. Yaklaşık 0,02'lik yayılım, iki model arasındaki bu büyüklükteki farkların yalnızca bölünmeden kaynaklanabileceğini göstermektedir. Çapraz doğrulama, modelleme yönteminin aynı topluluktan yeni hastalarda ne kadar iyi çalıştığını tahmin etmektedir; başka bir hastanede ya da başka bir dönemde yapılan dış doğrulamanın yerini tutmamaktadır [<a href="#ref-6">6</a>].</p>
+</section>
+<section class="fsec" id="f-8">
+<h2><span class="num">8.</span>Bir ayırmanın Gini safsızlığı</h2>
+<p class="fwhere">Ders sayfası: <a href="ders.html#decision-trees">Konu 5 · Karar ağaçları</a> · <a href="ders.html#fref-8">↑ Formüle dönünüz</a></p>
+<h3>Formülün anlamı</h3>
+<p>Bir karar ağacı her seferinde tek bir soru sormakta ve her hastayı sola ya da sağa göndermektedir. Ağaç her düğümde, iki alt düğümü en saf hâle getiren soruyu seçmektedir. Gini safsızlığı bir düğümün ne kadar karışık olduğunu ölçmektedir: Düğümdeki bütün hastalar tek bir sınıftaysa safsızlık 0, iki sınıf eşit sıklıktaysa 0,5'tir. Ayırmadan sonraki safsızlık, iki alt düğümün safsızlıklarının, her biri hastaların kendisine düşen oranıyla ağırlıklandırılmış ortalamasıdır.</p>
+<div class="eq">$$G = 1 - \sum_{k} p_k^2, \qquad G_{split} = \frac{n_L}{n} G_L + \frac{n_R}{n} G_R$$</div>
+<div class="tablewrap"><table class="sym"><tr><th>Sembol</th><th>Anlamı</th><th>Birim</th></tr><tr><td>$p_k$</td><td>düğümdeki $k$ sınıfının oranı</td><td>0-1</td></tr><tr><td>$G$</td><td>Gini safsızlığı: Saf bir düğümde 0, eşit paylı iki sınıfta 0,5</td><td>birimsiz</td></tr><tr><td>$n_L, n_R$</td><td>sol ve sağ alt düğüme giden hasta sayısı</td><td>hasta</td></tr><tr><td>$G_{split}$</td><td>alt düğümlerin büyüklüğüyle ağırlıklandırılmış, ayırmadan sonraki safsızlık</td><td>birimsiz</td></tr></table></div>
+<h3>Formülün elde edilişi</h3>
+<p>Gini safsızlığı, düğümden yerine koyarak rastgele seçilen iki hastanın farklı sınıflarda olma olasılığıdır. İki hasta $p_k^2$ olasılıkla aynı $k$ sınıfında olduğu için farklı sınıflarda olma olasılığı $1 - \sum_k p_k^2$'dir. İki sınıf ve hastalığın $p$ oranı için $G = 1 - p^2 - (1 - p)^2 = 2p(1 - p)$ olmaktadır; bu, en yüksek noktası $p = 0{,}5$'te 0,5 olan bir paraboldür. Ağaç her değişken için olası her soruyu denemekte ve $G_{split}$ değeri en düşük olan, yani safsızlığı en çok azaltan soruyu seçmektedir.</p>
+<h3>Adım adım çözüm</h3>
+<p>Konu anlatımındaki çözümlü örnekte kayıt ağacının ilk sorusu olan yaş ≤ 67,5 yıl sorusu kullanılmaktadır. Bu soru 1.400 eğitim hastasının 801'ini sola, 599'unu sağa göndermektedir; soldaki hastaların yüzde 41,7'sinde, sağdakilerin ise yüzde 68,6'sında KAH bulunmaktadır. İki alt düğümü değiştirebilirsiniz; kök düğümdeki oran bu düğümlerden hesaplanmaktadır. Şekilde kök düğüm ve iki alt düğüm safsızlık parabolü üzerinde gösterilmektedir.</p>
+<div class="stepcalc" id="sc-8"></div>
+<h3>Sonucun yorumu</h3>
+<p>İlk soru safsızlığı 0,498'den 0,462'ye indirmektedir. Hastanın yaşı KAH'ı ancak kısmen ayırdığı için bu azalma küçüktür; ağacın her yeni düzeyi alt düğümleri yeniden bölmektedir. Sonuna kadar büyütülen bir ağacın yaprakları saftır ve ağaç eğitim hastalarında 1,000 değerinde bir AUC vermektedir, ancak test hastalarında AUC yalnızca 0,564'tür: Ağaç eğitim hastalarını ezberlemiştir. Bu nedenle ağacın derinliği eğitimden önce seçilen bir hiperparametredir; kayıtta test kümesinde en iyi sonucu üç ya da dört düzeyli ağaçlar vermektedir. Random forest ise aşırı uyumu azaltmak için çok sayıda ağacın ortalamasını almaktadır [<a href="#ref-7">7</a>].</p>
+</section>
+<section class="fsec" id="f-9">
+<h2><span class="num">9.</span>Öngörü değerleri ve prevalans</h2>
+<p class="fwhere">Ders sayfası: <a href="ders.html#topic-6">Konu 6 · Konu 6: Dengesiz veriyle başa çıkma (SMOTE)</a> · <a href="ders.html#fref-9">↑ Formüle dönünüz</a></p>
+<h3>Formülün anlamı</h3>
+<p>Duyarlılık ve özgüllük bir testi ya da modeli tanımlamaktadır ve durumun ne kadar sık görüldüğüne bağlı değildir. Öngörü değerleri ise buna bağlıdır: Durum nadir olduğunda aynı modelin pozitif kararları arasında daha fazla yanlış alarm bulunmaktadır. Bayes teoremi öngörü değerlerini duyarlılığa, özgüllüğe ve prevalansa ($\pi$), yani topluluktaki durumu taşıyanların oranına bağlamaktadır.</p>
+<div class="eq">$$PPV = \frac{Se \cdot \pi}{Se \cdot \pi + (1 - Sp)(1 - \pi)}, \qquad NPV = \frac{Sp\,(1 - \pi)}{Sp\,(1 - \pi) + (1 - Se)\,\pi}$$</div>
+<div class="tablewrap"><table class="sym"><tr><th>Sembol</th><th>Anlamı</th><th>Birim</th></tr><tr><td>$\pi$</td><td>prevalans: Toplulukta durumu taşıyanların oranı</td><td>0-1</td></tr><tr><td>$Se, Sp$</td><td>testin ya da modelin duyarlılığı ve özgüllüğü</td><td>0-1</td></tr></table></div>
+<h3>Formülün elde edilişi</h3>
+<p>Büyüklüğü 1 olan bir topluluk düşününüz. Durumu taşıyanlar $\pi$ kadardır ve model bunların $Se \cdot \pi$ kadarını pozitif bulmaktadır: Bunlar doğru pozitiflerdir. Durumu taşımayanlar $1 - \pi$ kadardır ve model bunların $(1 - Sp)(1 - \pi)$ kadarını yanlışlıkla pozitif bulmaktadır: Bunlar yanlış pozitiflerdir. PPV, doğru pozitiflerin bütün pozitif kararlar içindeki oranıdır ve bu oran birinci formülü vermektedir. Aynı yolla NPV de doğru negatiflerin ($Sp\,(1 - \pi)$) bütün negatif kararlar içindeki oranıdır; negatif kararlara yanlış negatifler ($(1 - Se)\,\pi$) de girmektedir.</p>
+<h3>Adım adım çözüm</h3>
+<p>Konu anlatımındaki çözümlü örnekte $Se = 0{,}85$ ve $Sp = 0{,}90$ olan bir model, prevalansı yüzde 5 ve yüzde 30 olan iki toplulukta kullanılmaktadır. Üç değeri değiştirebilirsiniz; şekilde modelin PPV ve NPV değerleri prevalansa göre çizilmektedir.</p>
+<div class="stepcalc" id="sc-9"></div>
+<h3>Sonucun yorumu</h3>
+<p>Yüzde 5'lik bir prevalansta modelin pozitif kararlarının üçte birinden azı, yüzde 30'luk bir prevalansta ise yaklaşık beşte dördü doğrudur. NPV ters yönde değişmekte, 0,991'den 0,933'e inmektedir. Bu nedenle durumu taşıyan hastaların çok olduğu bir klinikte geliştirilen bir model, durumun nadir olduğu taramada kullanıldığında daha fazla yanlış alarm vermektedir. Nadir bir sonuçta PPV'yi duyarlılığa karşı çizen precision-recall eğrisi, her alarmın bu bedelini ROC eğrisinden daha açık göstermektedir [<a href="#ref-8">8</a>].</p>
+</section>
+<section class="fsec" id="f-10">
+<h2><span class="num">10.</span>SMOTE ile üretilen sentetik bir hasta</h2>
+<p class="fwhere">Ders sayfası: <a href="ders.html#topic-6">Konu 6 · Konu 6: Dengesiz veriyle başa çıkma (SMOTE)</a> · <a href="ders.html#fref-10">↑ Formüle dönünüz</a></p>
+<h3>Formülün anlamı</h3>
+<p>Sentetik azınlık aşırı örnekleme tekniği (SMOTE), nadir sınıftaki hastaları kopyalamak yerine bu sınıfa yeni hastalar eklemektedir [<a href="#ref-9">9</a>]. Yöntem nadir sınıftaki bir hasta için aynı sınıftaki $k$ en yakın komşusundan birini, genellikle beş komşu arasından seçmekte ve yeni hastayı iki hastayı birleştiren doğrunun rastgele bir noktasına yerleştirmektedir. Yeni hasta iki gerçek hastanın bir karışımıdır ve her değişkende değerleri bu iki hastanın değerleri arasındadır.</p>
+<div class="eq">$$\mathbf{x}_{new} = \mathbf{x}_i + \lambda \, (\mathbf{x}_{nn} - \mathbf{x}_i), \qquad 0 \le \lambda \le 1$$</div>
+<div class="tablewrap"><table class="sym"><tr><th>Sembol</th><th>Anlamı</th><th>Birim</th></tr><tr><td>$\mathbf{x}_i$</td><td>nadir sınıftan bir hastanın standartlaştırılmış değerleri</td><td>z skoru</td></tr><tr><td>$\mathbf{x}_{nn}$</td><td>aynı sınıftaki $k$ en yakın komşusundan biri</td><td>z skoru</td></tr><tr><td>$\lambda$</td><td>0 ile 1 arasında rastgele bir sayı</td><td>birimsiz</td></tr></table></div>
+<h3>Formülün elde edilişi</h3>
+<p>$\mathbf{x}_{nn} - \mathbf{x}_i$ vektörü hastadan komşusuna yönelmektedir. Bu vektör $\lambda$ ile çarpıldığında yolun $\lambda$ kadarı alınmaktadır: $\lambda = 0$ hastanın kendisini, $\lambda = 1$ komşuyu, $\lambda = 0{,}5$ ise orta noktayı vermektedir. En yakın komşular bulunurken her değişkenin kendi standart sapması biriminde sayılması için değerler önce standartlaştırılmaktadır. Yeni bir hastanın bütün değişkenlerinde aynı $\lambda$ kullanılmaktadır; böylece yeni hasta iki hastayı birleştiren doğrunun üzerinde kalmaktadır.</p>
+<h3>Adım adım çözüm</h3>
+<p>Konu anlatımındaki çözümlü örnekte olay görülen bir hastanın LVEF ve log NT-proBNP için z skorları $(1{,}2;\ -0{,}5)$, seçilen komşusununkiler ise $(1{,}8;\ 0{,}1)$'dir; rastgele sayı $\lambda = 0{,}4$'tür. İki hastayı ve $\lambda$ değerini değiştirebilirsiniz; şekilde iki hasta, aralarındaki doğru ve yeni hasta görülmektedir.</p>
+<div class="stepcalc" id="sc-10"></div>
+<h3>Sonucun yorumu</h3>
+<p>Bu adım rastgele seçilen hastalar ve komşuları için tekrarlandığında 1.400 eğitim hastasındaki 48 olay, 2.704 hasta arasında 1.352 olaya çıkmaktadır; böylece hastaların yarısında olay bulunmaktadır. SMOTE yalnızca eğitim verisinin içinde, yani veri bölündükten sonra ve çapraz doğrulamada her katın içinde, imbalanced-learn kütüphanesindeki bir pipeline'ın adımı olarak kullanılmalıdır [<a href="#ref-10">10</a>]. Test hastalarından üretilen sentetik hastalar bu hastaları eğitime sızdırmaktadır. Bunun bedeli kalibrasyondur: SMOTE'tan sonra kayıttaki tahmin edilen riskler yaklaşık sekiz kat yüksek çıkmaktadır ve risk tahmini yapan bir modelde dengesizliğin hiç düzeltilmemesi daha iyi olabilmektedir [<a href="#ref-11">11</a>].</p>
+</section>
+<section class="fsec" id="f-11">
+<h2><span class="num">11.</span>k-means: Küme içi kareler toplamı ve siluet</h2>
+<p class="fwhere">Ders sayfası: <a href="ders.html#topic-7">Konu 7 · Konu 7: k-means ile hasta alt gruplarının bulunması</a> · <a href="ders.html#fref-11">↑ Formüle dönünüz</a></p>
+<h3>Formülün anlamı</h3>
+<p>k-means yöntemi $k$ merkez yerleştirmekte, her hastayı en yakın merkeze atamakta, her merkezi hastalarının ortalamasına taşımakta ve hiçbir hasta küme değiştirmeyene kadar bu iki adımı yinelemektedir [<a href="#ref-12">12</a>]. Küme içi kareler toplamı (WCSS), hastaların kendi kümelerinin merkezlerine uzaklıklarının karelerini toplamaktadır; bu toplam kümelerin ne kadar sıkı olduğunu ölçmektedir. Siluet ($s(i)$) ise $i$. hastanın kendi kümesine en yakın diğer kümeden daha yakın olup olmadığını sormaktadır [<a href="#ref-13">13</a>].</p>
+<div class="eq">$$WCSS = \sum_{k=1}^{K} \sum_{i \in C_k} \lVert \mathbf{x}_i - \mu_k \rVert^2, \qquad s(i) = \frac{b(i) - a(i)}{\max\{a(i),\, b(i)\}}$$</div>
+<div class="tablewrap"><table class="sym"><tr><th>Sembol</th><th>Anlamı</th><th>Birim</th></tr><tr><td>$\mathbf{x}_i$</td><td>$i$. hastanın standartlaştırılmış değerleri</td><td>z skoru</td></tr><tr><td>$\mu_k$</td><td>$k$. kümenin merkezi, yani küme hastalarının ortalaması</td><td>z skoru</td></tr><tr><td>$C_k$</td><td>$k$. kümenin hastaları</td><td>birimsiz</td></tr><tr><td>$a(i)$</td><td>$i$. hastanın kendi kümesindeki diğer hastalara ortalama uzaklığı</td><td>z skoru</td></tr><tr><td>$b(i)$</td><td>$i$. hastanın en yakın diğer kümedeki hastalara ortalama uzaklığı</td><td>z skoru</td></tr><tr><td>$s(i)$</td><td>$i$. hastanın siluet değeri, −1 ile 1 arasında</td><td>birimsiz</td></tr></table></div>
+<h3>Formülün elde edilişi</h3>
+<p>İki adımın her biri WCSS değerini yalnızca azaltabilmektedir. Bir hastanın en yakın merkeze atanması o hastanın uzaklığının karesini olabildiğince küçültmekte, bir merkezin hastalarının ortalamasına taşınması da bu hastaların uzaklıklarının kareleri toplamını olabildiğince küçültmektedir; bu, en küçük karelerdeki ortalamanın özelliğinin aynısıdır. Bu nedenle WCSS, atamalar değişmeyene kadar her turda azalmaktadır; varılan sonuç başlangıç merkezlerine bağlı olduğu için k-means genellikle birkaç farklı başlangıçla çalıştırılmaktadır. Siluet hesabında $a(i)$, $i$. hastanın kendi kümesindeki diğer hastalara ortalama uzaklığı, $b(i)$ ise en yakın diğer kümedeki hastalara ortalama uzaklığıdır. Siluet bir kümenin derinliklerinde 1'e, kümelerin sınırında 0'a yakındır ve hasta başka bir kümeye daha yakın olduğunda sıfırın altına düşmektedir.</p>
+<h3>Adım adım çözüm</h3>
+<p>Konu anlatımındaki çözümlü örnekte LVEF değerleri yüzde 25, 30, 35, 55, 60 ve 65 olan altı hasta, 30 ve 35'ten başlayan iki merkez ve 35'teki hastanın siluet değeri kullanılmaktadır. Değerleri, başlangıç merkezlerini ve siluet değeri hesaplanan hastayı değiştirebilirsiniz. Tur sayısı veriye göre belirlenmektedir; şekilde hastalar, merkezler ve kümeler görülmektedir.</p>
+<div class="stepcalc" id="sc-11"></div>
+<h3>Sonucun yorumu</h3>
+<p>Örnekte k-means üç turdan sonra üçer hastalık iki küme ve 100 değerinde bir WCSS ile durmaktadır; 0,70'lik siluet değeri 35'teki hastanın açıkça kendi kümesine ait olduğunu göstermektedir. $k$ arttıkça WCSS her zaman azalmakta, her hasta için bir küme olduğunda 0'a inmektedir; bu nedenle WCSS tek başına $k$ değerini seçememektedir. Farklı $k$ değerlerindeki çözümler bütün hastaların ortalama siluet değeriyle karşılaştırılmaktadır. Uzaklıklar değişkenleri birbirine kattığı için her değişken önce z skoruna çevrilmektedir. Kayıtta kalp yetersizliği olan hastalar dokuz standartlaştırılmış değişkenle kümelenmiştir; bu tür kümeler, korunmuş ejeksiyon fraksiyonlu kalp yetersizliğindeki fenotipleme (phenomapping) çalışmalarında olduğu gibi hasta alt grupları hakkında birer hipotezdir [<a href="#ref-14">14</a>].</p>
+</section>
+<section class="fsec" id="f-12">
+<h2><span class="num">12.</span>t-SNE'de komşuluk olasılıkları</h2>
+<p class="fwhere">Ders sayfası: <a href="ders.html#topic-8">Konu 8 · Konu 8: UMAP / t-SNE görselleştirmesi</a> · <a href="ders.html#fref-12">↑ Formüle dönünüz</a></p>
+<h3>Formülün anlamı</h3>
+<p>t-dağılımlı stokastik komşu gömme (t-SNE), çok sayıda değişkeni olan hastaları komşular komşu kalacak biçimde iki boyutlu bir haritaya yerleştirmektedir [<a href="#ref-15">15</a>]. Yöntem hastalar arasındaki uzaklıkları bir kez özgün uzayda, bir kez de haritada komşu olma olasılıklarına çevirmektedir. Özgün uzayda $p_{j|i}$ olasılığı $i$. hastanın çevresindeki bir Gauss eğrisini kullanmaktadır: Yakın hastalar yüksek, uzak hastalar ise neredeyse sıfır olasılık almaktadır. Haritada ise $q_{ij}$ olasılığı, kuyrukları daha kalın olan bir Student t eğrisini kullanmaktadır. Yöntem, iki olasılık kümesi birbirine uyana kadar haritadaki noktaların yerini değiştirmektedir.</p>
+<div class="eq">$$p_{j|i} = \frac{\exp\left(-\lVert \mathbf{x}_i - \mathbf{x}_j \rVert^2 / 2\sigma_i^2\right)}{\sum_{k \ne i} \exp\left(-\lVert \mathbf{x}_i - \mathbf{x}_k \rVert^2 / 2\sigma_i^2\right)}, \qquad q_{ij} = \frac{\left(1 + \lVert \mathbf{y}_i - \mathbf{y}_j \rVert^2\right)^{-1}}{\sum_{k \ne l} \left(1 + \lVert \mathbf{y}_k - \mathbf{y}_l \rVert^2\right)^{-1}}$$</div>
+<div class="tablewrap"><table class="sym"><tr><th>Sembol</th><th>Anlamı</th><th>Birim</th></tr><tr><td>$\mathbf{x}_i$</td><td>$i$. hastanın özgün uzaydaki standartlaştırılmış değerleri</td><td>z skoru</td></tr><tr><td>$\mathbf{y}_i$</td><td>$i$. hastanın haritadaki konumu</td><td>birimsiz</td></tr><tr><td>$p_{j|i}$</td><td>özgün uzayda $i$. hastanın $j$. hastayı komşu olarak seçme olasılığı</td><td>0-1</td></tr><tr><td>$\sigma_i$</td><td>$i$. hastanın çevresindeki Gauss eğrisinin genişliği; perplexity ile belirlenmektedir</td><td>z skoru</td></tr><tr><td>$q_{ij}$</td><td>$i$. ve $j$. hastaların haritada komşu olma olasılığı</td><td>0-1</td></tr></table></div>
+<h3>Formülün elde edilişi</h3>
+<p>Her olasılıkta bir çiftin ağırlığı ağırlıkların toplamına bölünmektedir; bu nedenle olasılıkların toplamı 1'dir. $p_{j|i}$'deki $\exp(-d^2/2\sigma_i^2)$ ağırlığı $d$ uzaklığı arttıkça hızla azalmaktadır ve toplam, $i$. hastanın dışındaki bütün $k$ hastaları üzerinden alınmaktadır. $\sigma_i$ genişliği her hasta için, eğri yaklaşık olarak perplexity kadar komşuyu kapsayacak biçimde seçilmektedir; perplexity tipik olarak 5 ile 50 arasındadır. t-SNE ardından olasılıkları simetrik hâle getirmekte, yani $p_{ij} = (p_{j|i} + p_{i|j})/2n$ değerlerini hesaplamakta ve $q_{ij}$ değerleri bunlara olabildiğince uyana kadar haritayı değiştirmektedir [<a href="#ref-15">15</a>]. Haritadaki $(1 + d^2)^{-1}$ ağırlığı yavaş azaldığı için orta uzaklıktaki hastalar birbirinden daha da uzaklaştırılabilmektedir; bu da haritadaki kümelerin ayrı kalmasını sağlamaktadır.</p>
+<h3>Adım adım çözüm</h3>
+<p>Dört hastalık küçük bir örnek kullanılmaktadır. Özgün uzayda 1. hasta 2., 3. ve 4. hastalardan 0,5, 1,0 ve 3,0 uzaklıktadır ve Gauss eğrisinin genişliği $\sigma_1 = 1$'dir. Haritada dört hasta bir doğru üzerinde 0, 0,6, 1,2 ve 4,0 konumlarındadır. Genişliği, uzaklıkları ve konumları değiştirebilirsiniz; şekilde $p_{j|1}$ değerleri, aynı toplama ölçeklenmiş $q_{1j}$ değerleriyle karşılaştırılmaktadır.</p>
+<div class="stepcalc" id="sc-12"></div>
+<h3>Sonucun yorumu</h3>
+<p>Küçük bir $\sigma_1$ değeri 1. hastanın yalnızca en yakın komşusunu dikkate almasına yol açmakta, büyük bir değer ise olasılığı bütün hastalara yaymaktadır; perplexity bu genişliği denetlemektedir. Bir t-SNE haritası hangi hastaların birbirine yakın olduğunu korumaktadır, ancak bir kümenin büyüklüğü ve iki küme arasındaki uzaklık pek anlam taşımamaktadır; başka ayarlar ya da başka bir rastgele başlangıç başka bir görüntü vermektedir. Bu nedenle kümeler özgün değişkenlerde bulunmakta, harita ise yalnızca bu kümeleri göstermek için kullanılmaktadır. UMAP ise en yakın komşulardan bir çizge kurmaktadır ve büyük veri setlerinde daha hızlıdır [<a href="#ref-16">16</a>].</p>
+</section>
+<section class="fsec" id="f-13">
+<h2><span class="num">13.</span>Kaplan-Meier kestirimi</h2>
+<p class="fwhere">Ders sayfası: <a href="ders.html#topic-9">Konu 9 · Konu 9: Sağkalım analizi (survival analysis): Kaplan-Meier eğrisi</a> · <a href="ders.html#fref-13">↑ Formüle dönünüz</a></p>
+<h3>Formülün anlamı</h3>
+<p>Prognoz bir zaman sorusudur: Yalnızca bir olayın görülüp görülmediği değil, ne zaman görüldüğü de önemlidir. İzlem farklı hastalarda farklı zamanlarda sona ermektedir ve son temasta olaysız olan hasta sansürlenmiş kabul edilmektedir: Olay daha sonra görülebilir, ancak gözlenmemiştir. Kaplan-Meier kestirimi her hastayı izlendiği süre boyunca kullanmaktadır [<a href="#ref-17">17</a>]. Kestirim, bir olayın görüldüğü her zamanda o ana kadarki olaysız kalma olasılığını, risk altındaki hastalardan olaysız kalanların oranıyla çarpmaktadır.</p>
+<div class="eq">$$S(t) = \prod_{t_i \le t} \left(1 - \frac{d_i}{n_i}\right)$$</div>
+<div class="tablewrap"><table class="sym"><tr><th>Sembol</th><th>Anlamı</th><th>Birim</th></tr><tr><td>$t_i$</td><td>en az bir olayın görüldüğü bir zaman</td><td>ay</td></tr><tr><td>$n_i$</td><td>$t_i$'den hemen önce risk altındaki hastalar: Hâlâ izlenen ve olaysız olanlar</td><td>hasta</td></tr><tr><td>$d_i$</td><td>$t_i$ anındaki olay sayısı</td><td>hasta</td></tr><tr><td>$S(t)$</td><td>$t$ zamanına kadar olaysız kalma olasılığının tahmini</td><td>0-1</td></tr></table></div>
+<h3>Formülün elde edilişi</h3>
+<p>$t$ zamanından sonra olaysız olmak, $t$'ye kadar olayların görüldüğü her zamanda olaysız kalmak anlamına gelmektedir. Bir adımlar zincirinin olasılığı, adımların koşullu olasılıklarının çarpımıdır: $t_i$ zamanında risk altındaki $n_i$ hastanın $d_i$ tanesinde olay görülmektedir, dolayısıyla $1 - d_i/n_i$ kadarı olaysız kalmaktadır. Sansürlenmiş bir hasta son temasına kadar olan her olay zamanında $n_i$ içinde sayılmakta, ardından risk kümesinden çıkmaktadır; böylece $n_i$'yi küçültmekte, ancak eğrinin hiçbir zaman basamak yapmasına yol açmamaktadır. Sansürlenmiş hastaların çıkarılması ya da sonuna kadar olaysız sayılması kestirimi yanlı hâle getirmektedir.</p>
+<h3>Adım adım çözüm</h3>
+<p>Konu anlatımındaki çözümlü örnekte 2, 3, 3, 5, 6, 8, 9, 11, 12 ve 12 ay izlenen on hasta kullanılmaktadır; olaylar 2., 3., 5., 8. ve 11. aylarda görülmekte, diğer beş hasta sansürlenmektedir. Her hasta için izlemin bir olayla mı yoksa sansürle mi bittiğini değiştirebilirsiniz. Adım sayısı olaylara göre belirlenmektedir; şekilde eğri, her sansürlenmiş hasta için bir çentikle birlikte çizilmektedir.</p>
+<div class="stepcalc" id="sc-13"></div>
+<h3>Sonucun yorumu</h3>
+<p>Örnekte eğri 11. ayın sonunda 0,366'da bitmektedir: Hastaların yaklaşık üçte birinin 11 ay olaysız kalacağı tahmin edilmektedir. Sansürlenmiş hastalar eğrinin hiçbir zaman basamak yapmasına yol açmamakta, ancak risk altında daha az hasta kaldığı için sonraki basamakların büyümesine neden olmaktadır. Eğrinin sağ ucunda risk altında az sayıda hasta kalmakta ve her basamak büyük olmaktadır; bu nedenle buradaki kestirim belirsizdir ve istatistik yazılımları eğrinin çevresine bir güven bandı çizmektedir [<a href="#ref-18">18</a>].</p>
+</section>
+<section class="fsec" id="f-14">
+<h2><span class="num">14.</span>Log-rank testi</h2>
+<p class="fwhere">Ders sayfası: <a href="ders.html#topic-9">Konu 9 · Konu 9: Sağkalım analizi (survival analysis): Kaplan-Meier eğrisi</a> · <a href="ders.html#fref-14">↑ Formüle dönünüz</a></p>
+<h3>Formülün anlamı</h3>
+<p>Log-rank testi iki ya da daha fazla Kaplan-Meier eğrisini karşılaştırmaktadır. Gruplarda risk aynı olsaydı her olay, gruplara o anda risk altındaki hasta sayılarıyla orantılı olarak düşecekti. Bu nedenle test, olayların görüldüğü her zamanda bütün hastalardaki olayları gruplara bu oranda paylaştırmaktadır. Bu paylar bütün olay zamanları üzerinden toplandığında her grubun beklenen olay sayısı ($E_g$) bulunmakta ve test bu sayıyı gözlenen olay sayısıyla ($O_g$) karşılaştırmaktadır [<a href="#ref-19">19</a>].</p>
+<div class="eq">$$E_g = \sum_i d_i \frac{n_{gi}}{n_i}, \qquad X^2 = \sum_{g=1}^{G} \frac{(O_g - E_g)^2}{E_g}, \quad df = G - 1$$</div>
+<div class="tablewrap"><table class="sym"><tr><th>Sembol</th><th>Anlamı</th><th>Birim</th></tr><tr><td>$n_{gi}$</td><td>$t_i$'den hemen önce $g$ grubunda risk altındaki hastalar</td><td>hasta</td></tr><tr><td>$O_g, E_g$</td><td>$g$ grubunda gözlenen ve beklenen olay sayısı</td><td>olay</td></tr><tr><td>$X^2, df$</td><td>$G$ grup için test istatistiği ve serbestlik derecesi</td><td>birimsiz</td></tr></table></div>
+<h3>Formülün elde edilişi</h3>
+<p>$X^2$'deki her terim, bir gruptaki gözlenen ve beklenen olay sayıları arasındaki farkın karesinin beklenen olay sayısına bölümüdür. Gruplarda risk aynıysa $X^2$ yaklaşık olarak $G - 1$ serbestlik dereceli bir ki-kare dağılımına uymaktadır; bütün grupların beklenen olay sayılarının toplamı toplam olay sayısına eşit olduğu için bir serbestlik derecesi kaybedilmektedir. İki grup ve $df = 1$ için p değeri, bir serbestlik dereceli ki-kare dağılımında $X^2$'ye eşit ya da daha büyük bir değer görülme olasılığıdır; $p = 0{,}05$ sınırı 3,84'tür. İstatistik yazılımlarındaki kesin log-rank testi beklenen sayıların varyansını da kullandığı için bu testin istatistiği formülün verdiği değerden biraz farklıdır.</p>
+<h3>Adım adım çözüm</h3>
+<p>Bir önceki bölümdeki on hasta iki gruba ayrılmaktadır. Başlangıçta A grubunda hepsinde olay görülen 2., 3., 5. ve 8. aydaki hastalar ile 12. ayda sansürlenen bir hasta, B grubunda ise 11. aydaki bir olayla birlikte diğer beş hasta bulunmaktadır. Her hastanın grubunu değiştirebilirsiniz; adımlarda beklenen olay sayıları zaman zaman oluşturulmakta, şekilde de iki grubun Kaplan-Meier eğrileri çizilmektedir.</p>
+<div class="stepcalc" id="sc-14"></div>
+<h3>Sonucun yorumu</h3>
+<p>Konu anlatımında HFrEF olan 206 hastanın 83'ünde, HFpEF olan 201 hastanın ise 70'inde olay görülmektedir; beklenen olay sayıları 74,91 ve 78,09'dur. Formül $X^2 = 0{,}874 + 0{,}838 = 1{,}71$, $df = 1$ ve $p = 0{,}19$ sonucunu vermektedir; konu anlatımında ikinci terim, beklenen olay sayısının yuvarlanmamış değeriyle hesaplandığı için 0,839 olarak yazılmaktadır. Yalnızca ejeksiyon fraksiyonuna dayanan sınıflandırma, kayıttaki kalp yetersizliği hastalarının prognozunu ayırmamaktadır. Anlamlı olmayan bir test eğrilerin aynı olduğunu kanıtlamamaktadır; olay sayısı az olduğunda gerçek bir fark bile gözden kaçabilmektedir.</p>
+</section>
+<h2 id="references">Kaynaklar</h2>
+<ol class="refs"><li id="ref-1">Tanaka, H., Monahan, K. D., & Seals, D. R. (2001). Age-predicted maximal heart rate revisited. <i>Journal of the American College of Cardiology, 37</i>(1), 153–156. <a href="https://doi.org/10.1016/S0735-1097(00)01054-8">https://doi.org/10.1016/S0735-1097(00)01054-8</a></li><li id="ref-2">Pedregosa, F., Varoquaux, G., Gramfort, A., Michel, V., Thirion, B., Grisel, O., Blondel, M., Prettenhofer, P., Weiss, R., Dubourg, V., Vanderplas, J., Passos, A., Cournapeau, D., Brucher, M., Perrot, M., & Duchesnay, É. (2011). Scikit-learn: Machine learning in Python. <i>Journal of Machine Learning Research, 12</i>, 2825–2830. <a href="https://jmlr.org/papers/v12/pedregosa11a.html">https://jmlr.org/papers/v12/pedregosa11a.html</a></li><li id="ref-3">Hanley, J. A., & McNeil, B. J. (1982). The meaning and use of the area under a receiver operating characteristic (ROC) curve. <i>Radiology, 143</i>(1), 29–36. <a href="https://doi.org/10.1148/radiology.143.1.7063747">https://doi.org/10.1148/radiology.143.1.7063747</a></li><li id="ref-4">Youden, W. J. (1950). Index for rating diagnostic tests. <i>Cancer, 3</i>(1), 32–35. <a href="https://doi.org/10.1002/1097-0142(1950)3:1<32::AID-CNCR2820030106>3.0.CO;2-3">https://doi.org/10.1002/1097-0142(1950)3:1<32::AID-CNCR2820030106>3.0.CO;2-3</a></li><li id="ref-5">Kaufman, S., Rosset, S., Perlich, C., & Stitelman, O. (2012). Leakage in data mining: Formulation, detection, and avoidance. <i>ACM Transactions on Knowledge Discovery from Data, 6</i>(4), Article 15. <a href="https://doi.org/10.1145/2382577.2382579">https://doi.org/10.1145/2382577.2382579</a></li><li id="ref-6">Steyerberg, E. W., & Vergouwe, Y. (2014). Towards better clinical prediction models: Seven steps for development and an ABCD for validation. <i>European Heart Journal, 35</i>(29), 1925–1931. <a href="https://doi.org/10.1093/eurheartj/ehu207">https://doi.org/10.1093/eurheartj/ehu207</a></li><li id="ref-7">Breiman, L. (2001). Random forests. <i>Machine Learning, 45</i>(1), 5–32. <a href="https://doi.org/10.1023/A:1010933404324">https://doi.org/10.1023/A:1010933404324</a></li><li id="ref-8">Saito, T., & Rehmsmeier, M. (2015). The precision-recall plot is more informative than the ROC plot when evaluating binary classifiers on imbalanced datasets. <i>PLOS ONE, 10</i>(3), e0118432. <a href="https://doi.org/10.1371/journal.pone.0118432">https://doi.org/10.1371/journal.pone.0118432</a></li><li id="ref-9">Chawla, N. V., Bowyer, K. W., Hall, L. O., & Kegelmeyer, W. P. (2002). SMOTE: Synthetic minority over-sampling technique. <i>Journal of Artificial Intelligence Research, 16</i>, 321–357. <a href="https://doi.org/10.1613/jair.953">https://doi.org/10.1613/jair.953</a></li><li id="ref-10">Lemaître, G., Nogueira, F., & Aridas, C. K. (2017). Imbalanced-learn: A Python toolbox to tackle the curse of imbalanced datasets in machine learning. <i>Journal of Machine Learning Research, 18</i>(17), 1–5. <a href="https://jmlr.org/papers/v18/16-365.html">https://jmlr.org/papers/v18/16-365.html</a></li><li id="ref-11">van den Goorbergh, R., van Smeden, M., Timmerman, D., & Van Calster, B. (2022). The harm of class imbalance corrections for risk prediction models: Illustration and simulation using logistic regression. <i>Journal of the American Medical Informatics Association, 29</i>(9), 1525–1534. <a href="https://doi.org/10.1093/jamia/ocac093">https://doi.org/10.1093/jamia/ocac093</a></li><li id="ref-12">Lloyd, S. P. (1982). Least squares quantization in PCM. <i>IEEE Transactions on Information Theory, 28</i>(2), 129–137. <a href="https://doi.org/10.1109/TIT.1982.1056489">https://doi.org/10.1109/TIT.1982.1056489</a></li><li id="ref-13">Rousseeuw, P. J. (1987). Silhouettes: A graphical aid to the interpretation and validation of cluster analysis. <i>Journal of Computational and Applied Mathematics, 20</i>, 53–65. <a href="https://doi.org/10.1016/0377-0427(87)90125-7">https://doi.org/10.1016/0377-0427(87)90125-7</a></li><li id="ref-14">Shah, S. J., Katz, D. H., Selvaraj, S., Burke, M. A., Yancy, C. W., Gheorghiade, M., Bonow, R. O., Huang, C.-C., & Deo, R. C. (2015). Phenomapping for novel classification of heart failure with preserved ejection fraction. <i>Circulation, 131</i>(3), 269–279. <a href="https://doi.org/10.1161/CIRCULATIONAHA.114.010637">https://doi.org/10.1161/CIRCULATIONAHA.114.010637</a></li><li id="ref-15">van der Maaten, L., & Hinton, G. (2008). Visualizing data using t-SNE. <i>Journal of Machine Learning Research, 9</i>(86), 2579–2605. <a href="https://jmlr.org/papers/v9/vandermaaten08a.html">https://jmlr.org/papers/v9/vandermaaten08a.html</a></li><li id="ref-16">McInnes, L., Healy, J., Saul, N., & Großberger, L. (2018). UMAP: Uniform Manifold Approximation and Projection. <i>Journal of Open Source Software, 3</i>(29), 861. <a href="https://doi.org/10.21105/joss.00861">https://doi.org/10.21105/joss.00861</a></li><li id="ref-17">Kaplan, E. L., & Meier, P. (1958). Nonparametric estimation from incomplete observations. <i>Journal of the American Statistical Association, 53</i>(282), 457–481. <a href="https://doi.org/10.1080/01621459.1958.10501452">https://doi.org/10.1080/01621459.1958.10501452</a></li><li id="ref-18">Davidson-Pilon, C. (2019). lifelines: Survival analysis in Python. <i>Journal of Open Source Software, 4</i>(40), 1317. <a href="https://doi.org/10.21105/joss.01317">https://doi.org/10.21105/joss.01317</a></li><li id="ref-19">Bland, J. M., & Altman, D. G. (2004). The logrank test. <i>BMJ, 328</i>(7447), 1073. <a href="https://doi.org/10.1136/bmj.328.7447.1073">https://doi.org/10.1136/bmj.328.7447.1073</a></li></ol>
+<footer><p><b>Prof. Dr. Utku Köse</b></p>
+<p>Profesör, Bilgisayar Mühendisliği Bölümü, Süleyman Demirel Üniversitesi, Isparta, Türkiye<br>
+Kurucu Müdür, Yapay Zekâ Uygulama ve Araştırma Merkezi (YAZEM), Süleyman Demirel Üniversitesi<br>
+Bilgisayar Bilimleri Anabilim Dalı Başkanı, Bilgisayar Mühendisliği Bölümü, Süleyman Demirel Üniversitesi<br>
+Diğer kurumlar: University of North Dakota (ABD), Universidad Panamericana (Meksiko, Meksika), Vel Tech University (Chennai, Hindistan)<br>
+IEEE Kıdemli Üyesi, ACM Profesyonel Üyesi</p>
+<p><a href="https://orcid.org/0000-0002-9652-6415">ORCID 0000-0002-9652-6415</a> | <a href="https://www.utkukose.com">utkukose.com</a> | <a href="https://github.com/utkukose">github.com/utkukose</a></p>
+<p><a href="mailto:utkukose@sdu.edu.tr">utkukose@sdu.edu.tr</a> | <a href="mailto:utku.kose@und.edu">utku.kose@und.edu</a> | <a href="mailto:ukose@up.edu.mx">ukose@up.edu.mx</a> | <a href="mailto:utkukose@gmail.com">utkukose@gmail.com</a></p><p>Python ile Yapay Zekâ Eğitimi: Kardiyologlar için Uygulamalı Eğitim Programı, Türk Kardiyoloji Derneği. İlk sürüm: Kasım 2026. İçerik CC BY 4.0, kod MIT.</p></footer>
+</div>
+<script>/* Formula guide: step-by-step calculators. The sliders set the numbers of an example; every intermediate value is
+   rounded and the next step continues with the rounded value, as in a calculation done on paper. */
+const LANG = document.documentElement.lang === 'tr' ? 'tr' : 'en';
+const L = (en, tr) => (LANG === 'tr' ? tr : en);
+var SC_ALL = window.SC_ALL = window.SC_ALL || [];
+function h(tag, attrs, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (k === 'class') e.className = v;
+    else if (k === 'html') e.innerHTML = v;
+    else e.setAttribute(k, v);
+  }
+  for (const k of kids.flat()) if (k != null) e.append(k.nodeType ? k : document.createTextNode(String(k)));
+  return e;
+}
+const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
+const reduced = () => !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+const TeX = (s, ...v) => String.raw({raw: s.raw}, ...v);
+const cssv = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const COL = () => ({ink: cssv('--ink'), steel: cssv('--steel'), line: cssv('--line'), grid: cssv('--grid'), panel: cssv('--panel'),
+  accent: cssv('--accent'), ok: cssv('--ok'), bad: cssv('--bad'), blue: cssv('--blue'), orange: cssv('--orange'), teal: cssv('--teal')});
+/* R rounds half away from zero; N writes a number for TeX and T for running text (decimal comma and dotted
+   thousands in Turkish); P puts a negative number in parentheses; S writes a signed term of a sum. */
+function R(x, d) { d = d == null ? 2 : d; const f = Math.pow(10, d), s = x < 0 ? -1 : 1; return s * Math.round(Math.abs(x) * f * (1 + 1e-12)) / f; }
+function fixed(x, d) { d = d == null ? 2 : d; const r = R(x, d); return (r < 0 ? '-' : '') + Math.abs(r).toFixed(d); }
+function grp(i, sep) { return i.replace(/\B(?=(\d{3})+(?!\d))/g, sep); }
+function N(x, d) {
+  const s = fixed(x, d), neg = s[0] === '-'; let [i, f] = (neg ? s.slice(1) : s).split('.');
+  if (i.length > 4) i = grp(i, '\\,');
+  return (neg ? '-' : '') + i + (f ? (LANG === 'tr' ? '{,}' : '.') + f : '');
+}
+function P(x, d) { const s = N(x, d); return s[0] === '-' ? '(' + s + ')' : s; }
+function S(x, d) { return (R(x, d) < 0 ? ' - ' : ' + ') + N(Math.abs(x), d); }
+function T(x, d) {
+  const s = fixed(x, d), neg = s[0] === '-'; let [i, f] = (neg ? s.slice(1) : s).split('.');
+  if (i.length > 3) i = grp(i, LANG === 'tr' ? '.' : ',');
+  return (neg ? '−' : '') + i + (f ? (LANG === 'tr' ? ',' : '.') + f : '');
+}
+/* NS and TS drop trailing zeros; PS puts a negative number in parentheses; VEC writes a vector; AS separates
+   the arguments of a function in TeX (a semicolon in Turkish, where the comma is the decimal sign) */
+function strip0(s) { return s.indexOf('.') >= 0 ? s.replace(/0+$/, '').replace(/\.$/, '') : s; }
+function fmt(s, tex) {
+  if (s === '-0') s = '0';
+  const neg = s[0] === '-'; let [i, f] = (neg ? s.slice(1) : s).split('.');
+  if (tex ? i.length > 4 : i.length > 3) i = grp(i, tex ? '\\,' : (LANG === 'tr' ? '.' : ','));
+  return (neg ? (tex ? '-' : '−') : '') + i + (f ? (LANG === 'tr' ? (tex ? '{,}' : ',') : '.') + f : '');
+}
+function NS(x, d) { return fmt(strip0(fixed(x, d)), true); }
+function TS(x, d) { return fmt(strip0(fixed(x, d)), false); }
+function PS(x, d) { const s = NS(x, d); return s[0] === '-' ? '(' + s + ')' : s; }
+function SS(x, d) { return (R(x, d) < 0 ? ' - ' : ' + ') + NS(Math.abs(x), d); }
+const AS = LANG === 'tr' ? ';\\ ' : ',\\ ';
+const QS = LANG === 'tr' ? ';\\qquad ' : ',\\qquad ';
+const QD = LANG === 'tr' ? ';\\quad ' : ',\\quad ';
+/* NB puts a negative number in braces: after a comma and a space, MathJax would otherwise space its minus as a subtraction */
+function NB(s) { return s[0] === '-' ? '{' + s + '}' : s; }
+function VEC(a, d) { return '(' + a.map(x => NB(NS(x, d))).join(AS) + ')'; }
+const UT = s => '\\ \\text{' + s + '}';
+/* list of numbers in running text: 820, 790 and 805 / 820, 790 ve 805 */
+function TL(a, d, f) { const t = a.map(x => (f || T)(x, d)); return t.length < 2 ? t.join('') : t.slice(0, -1).join(', ') + L(' and ', ' ve ') + t[t.length - 1]; }
+function scTeX(tex, display) {
+  const M = window.MathJax;
+  if (M && typeof M.tex2svg === 'function') { try { return M.tex2svg(tex, {display: !!display}); } catch (e) {} }
+  return h('code', {class: 'tex'}, tex);
+}
+function scInline(el) {
+  const M = window.MathJax; if (!(M && typeof M.tex2svg === 'function')) return;
+  const tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), nodes = [];
+  while (tw.nextNode()) if (tw.currentNode.nodeValue.indexOf('\\(') >= 0) nodes.push(tw.currentNode);
+  nodes.forEach(n => { const f = document.createDocumentFragment();
+    n.nodeValue.split(/\\\(([\s\S]+?)\\\)/).forEach((p, i) => f.append(i % 2 ? scTeX(p, false) : document.createTextNode(p)));
+    n.replaceWith(f); });
+}
+function scWhenMJ(f, t) { t = t || 0; const M = window.MathJax;
+  if (M && M.startup && M.startup.promise) { M.startup.promise.then(f); return; }
+  if (t < 300) setTimeout(() => scWhenMJ(f, t + 1), 100); }
+if (!window.__scInit) { window.__scInit = 1; scWhenMJ(() => SC_ALL.forEach(r => r())); }
+/* canvas that follows the width of its box and the pixel ratio of the screen; the aspect may depend on the width */
+function stage(cv, aspect, draw) {
+  const ctx = cv.getContext('2d');
+  const fit = () => {
+    const w = cv.clientWidth || 600, a = typeof aspect === 'function' ? aspect(w) : aspect, hh = Math.round(clamp(w * a, 170, 380)), d = window.devicePixelRatio || 1;
+    cv.style.height = hh + 'px'; cv.width = Math.round(w * d); cv.height = Math.round(hh * d);
+    ctx.setTransform(d, 0, 0, d, 0, 0); cv._w = w; cv._h = hh; draw(ctx, w, hh);
+  };
+  if (window.ResizeObserver) new ResizeObserver(() => fit()).observe(cv);
+  fit();
+  return {redraw: () => draw(ctx, cv._w, cv._h)};
+}
+/* axes: frame(ctx, w, h, {x0, x1, y0, y1, xt: [ticks], yt: [ticks], xl, yl, pad}) returns {X, Y, p} */
+function frame(ctx, w, hh, o) {
+  const C = COL(), p = Object.assign({l: 50, r: 14, t: 12, b: 36}, o.pad || {});
+  const X = x => p.l + (x - o.x0) / (o.x1 - o.x0) * (w - p.l - p.r);
+  const Y = y => hh - p.b - (y - o.y0) / (o.y1 - o.y0) * (hh - p.t - p.b);
+  ctx.save(); ctx.font = '12px ' + cssv('--sans'); ctx.lineWidth = 1;
+  ctx.strokeStyle = C.grid; ctx.fillStyle = C.steel;
+  (o.yt || []).forEach(y => { ctx.beginPath(); ctx.moveTo(p.l, Y(y)); ctx.lineTo(w - p.r, Y(y)); ctx.stroke();
+    ctx.textAlign = 'right'; ctx.textBaseline = 'middle'; ctx.fillText(o.fy ? o.fy(y) : T(y, o.dy || 0), p.l - 6, Y(y)); });
+  (o.xt || []).forEach(x => { ctx.beginPath(); ctx.moveTo(X(x), p.t); ctx.lineTo(X(x), hh - p.b); ctx.stroke();
+    ctx.textAlign = 'center'; ctx.textBaseline = 'top'; ctx.fillText(o.fx ? o.fx(x) : T(x, o.dx || 0), X(x), hh - p.b + 5); });
+  ctx.strokeStyle = C.steel; ctx.beginPath(); ctx.moveTo(p.l, p.t); ctx.lineTo(p.l, hh - p.b); ctx.lineTo(w - p.r, hh - p.b); ctx.stroke();
+  ctx.fillStyle = C.steel; ctx.textBaseline = 'alphabetic';
+  if (o.xl) { ctx.textAlign = 'right'; ctx.fillText(o.xl, w - p.r, hh - 4); }
+  if (o.yl) { ctx.textAlign = 'left'; ctx.fillText(o.yl, p.l + 6, p.t + 11); }
+  ctx.restore();
+  return {X, Y, p};
+}
+function legend(parent, items) {
+  parent.append(h('div', {class: 'sclegend'}, items.map(([t, c]) => h('span', {}, h('i', {style: 'background:' + c}), t))));
+}
+/* spec: {inputs: [{key, label, min, max, step, value, d, unit} | {key, label, options, value}], presets: [{label, values}],
+   calc(v) -> R, steps(v, R) -> [{t, x, m, r, q: {label, ans, tol}}], viz: {aspect, label, legend: () => [[text, colour]],
+   draw(ctx, w, h, v, R, k, all)}} */
+function partSteps(id, spec) {
+  const root = document.getElementById(id); if (!root) return;
+  const v = {}, set = {}, shown = {}, prevM = [];
+  spec.inputs.forEach(i => { v[i.key] = i.value; });
+  (window.SC_SPECS = window.SC_SPECS || {})[id] = {spec, v};
+  let k = 0, all = false, timer = null, pend = false, first = true, fresh = -1, right = 0, Rs = {}, St = [];
+  const compute = () => { Rs = spec.calc ? spec.calc(v) : {}; St = spec.steps(v, Rs); if (k > St.length - 1) k = St.length - 1; };
+  compute();
+  const row = h('div', {class: 'scrow'});
+  spec.inputs.forEach(i => {
+    if (i.options) {
+      const sel = h('select', {'aria-label': i.label}, i.options.map((o, j) => h('option', {value: String(j)}, o)));
+      sel.value = String(i.value);
+      sel.addEventListener('change', () => { v[i.key] = +sel.value; update(); });
+      set[i.key] = x => { sel.value = String(x); };
+      row.append(h('div', {class: 'scc'}, h('label', {}, i.label), sel));
+    } else {
+      const f = x => T(x, i.d == null ? 0 : i.d) + (i.unit ? ' ' + i.unit : ''), out = h('output', {}, f(i.value));
+      const inp = h('input', {type: 'range', min: i.min, max: i.max, step: i.step || 1, value: i.value, 'aria-label': i.label});
+      inp.addEventListener('input', () => { v[i.key] = parseFloat(inp.value); out.textContent = f(v[i.key]); update(); });
+      set[i.key] = x => { inp.value = x; out.textContent = f(x); };
+      row.append(h('div', {class: 'scc'}, h('label', {}, i.label + ': ', out), inp));
+    }
+  });
+  const bench = h('div', {class: 'scbench'}, row);
+  if (spec.presets) {
+    const pr = h('div', {class: 'sc-presets'}, h('span', {class: 'small'}, L('Start from:', 'Başlangıç değerleri:')));
+    spec.presets.forEach(p => { const b = h('button', {class: 'btn ghost', type: 'button'}, p.label);
+      b.addEventListener('click', () => { Object.keys(p.values).forEach(key => { v[key] = p.values[key]; if (set[key]) set[key](p.values[key]); }); update(); });
+      pr.append(b); });
+    bench.append(pr);
+  }
+  root.append(bench);
+  let stg = null, leg = null;
+  if (spec.viz) {
+    const cv = h('canvas', {class: 'scpaper', role: 'img', 'aria-label': spec.viz.label || ''});
+    root.append(cv);
+    if (spec.viz.legend) { leg = h('div', {}); root.append(leg); }
+    stg = stage(cv, spec.viz.aspect || 0.4, (ctx, w, hh) => { ctx.clearRect(0, 0, w, hh); spec.viz.draw(ctx, w, hh, v, Rs, all ? St.length - 1 : k, all); });
+  }
+  const ol = h('ol', {class: 'sc-steps', 'aria-live': 'polite'});
+  const prev = h('button', {class: 'btn ghost', type: 'button'}, L('◀ Previous', '◀ Önceki adım'));
+  const next = h('button', {class: 'btn', type: 'button'}, L('Next step ▶', 'Sonraki adım ▶'));
+  const play = h('button', {class: 'btn ghost', type: 'button'}, L('Play', 'Oynat'));
+  const allb = h('button', {class: 'btn ghost', type: 'button'});
+  const cnt = h('span', {class: 'sc-count'}), dots = h('div', {class: 'sc-dots', 'aria-hidden': 'true'});
+  const score = h('p', {class: 'small sc-score'});
+  root.append(ol, h('div', {class: 'sc-nav'}, dots, prev, next, play, allb, cnt), score);
+  function render() {
+    compute();
+    ol.textContent = '';
+    const last = all ? St.length - 1 : k;
+    St.forEach((s, i) => {
+      if (i > last) return;
+      const li = h('li', {class: (!all && i === k ? 'cur' : 'done') + (i === fresh ? ' new' : '')});
+      li.append(h('div', {class: 'sc-st'}, h('span', {class: 'sc-n'}, L('Step ', 'Adım ') + (i + 1)), ' ', s.t));
+      if (s.x) { const d = h('div', {class: 'sc-x', html: s.x}); li.append(d); scInline(d); }
+      if (s.q && !all && !shown[i]) {
+        const inp = h('input', {type: 'text', inputmode: 'decimal', 'aria-label': s.q.label});
+        const chk = h('button', {class: 'btn', type: 'button'}, L('Check', 'Kontrol ediniz'));
+        const rev = h('button', {class: 'btn ghost', type: 'button'}, L('Show the step', 'Adımı gösteriniz'));
+        const fb = h('span', {class: 'small', 'aria-live': 'polite'});
+        chk.addEventListener('click', () => {
+          let raw = String(inp.value).trim().replace(/\s/g, '').replace('−', '-');
+          raw = LANG === 'tr' ? raw.replace(/\.(?=\d{3}(\D|$))/g, '').replace(',', '.') : raw.replace(/,(?=\d{3}(\D|$))/g, '').replace(',', '.');
+          const x = parseFloat(raw);
+          if (isNaN(x)) { fb.textContent = L('Type a number first.', 'Önce bir sayı yazınız.'); return; }
+          if (Math.abs(x - s.q.ans) <= (s.q.tol == null ? 0.005 : s.q.tol)) { right++; shown[i] = 'ok'; stop(); render(); }
+          else fb.textContent = L('Not yet. Look at the steps above and try again, or show the step.', 'Henüz doğru değil. Yukarıdaki adımlara bakıp yeniden deneyiniz ya da adımı gösteriniz.');
+        });
+        inp.addEventListener('keydown', e => { if (e.key === 'Enter') chk.click(); });
+        rev.addEventListener('click', () => { shown[i] = true; render(); });
+        li.append(h('div', {class: 'sc-q'}, h('label', {}, s.q.label), inp, chk, rev, fb));
+      } else {
+        if (s.m) { const m = h('div', {class: 'sc-m'}, scTeX(s.m, true));
+          if (!first && prevM[i] !== undefined && prevM[i] !== s.m) li.classList.add('chg'); li.append(m); }
+        if (s.r) { const d = h('div', {class: 'sc-r', html: s.r}); li.append(d); scInline(d); }
+        if (shown[i] === 'ok') li.append(h('div', {class: 'sc-ok'}, L('Your value was right.', 'Değeriniz doğrudur.')));
+      }
+      prevM[i] = s.m;
+      ol.append(li);
+    });
+    dots.textContent = '';
+    St.forEach((_, i) => dots.append(h('i', {class: i <= last ? 'on' : ''})));
+    cnt.textContent = all ? L(`All ${St.length} steps on show`, `${St.length} adımın tamamı gösterilmektedir`) : L(`Step ${k + 1} of ${St.length}`, `Adım ${k + 1} / ${St.length}`);
+    prev.disabled = all || k === 0; next.disabled = all || k >= St.length - 1;
+    allb.textContent = all ? L('Step by step', 'Adım adım ilerleyiniz') : L('Show all steps', 'Bütün adımları gösteriniz');
+    const nq = St.filter(s => s.q).length;
+    score.textContent = nq ? L(`Values you computed right before the step was shown: ${right} of ${nq}.`, `Adım gösterilmeden önce doğru hesapladığınız değerler: ${right} / ${nq}.`) : '';
+    if (leg) { leg.textContent = ''; legend(leg, spec.viz.legend(v, Rs)); }
+    if (stg) stg.redraw();
+    first = false; fresh = -1;
+  }
+  function update() { if (pend) return; pend = true; requestAnimationFrame(() => { pend = false; render(); }); }
+  function stop() { if (timer) { clearInterval(timer); timer = null; play.textContent = L('Play', 'Oynat'); } }
+  function go(d) {
+    const nk = clamp(k + d, 0, St.length - 1); if (nk === k) return;
+    if (d > 0 && St[k].q && !shown[k]) shown[k] = true;
+    k = nk; fresh = d > 0 ? k : -1; render();
+    if (d > 0) { const li = ol.lastElementChild; if (li) li.scrollIntoView({block: 'nearest', behavior: reduced() ? 'auto' : 'smooth'}); }
+  }
+  prev.addEventListener('click', () => { stop(); go(-1); });
+  next.addEventListener('click', () => { stop(); go(1); });
+  allb.addEventListener('click', () => { stop(); all = !all; render(); });
+  play.addEventListener('click', () => {
+    if (timer) { stop(); return; }
+    if (all || k >= St.length - 1) { all = false; k = 0; render(); }
+    play.textContent = L('Pause', 'Durdur');
+    timer = setInterval(() => { if (k >= St.length - 1) { stop(); return; } go(1); if (k >= St.length - 1 || (St[k].q && !shown[k])) stop(); }, spec.ms || 1800);
+  });
+  root.addEventListener('keydown', e => { if (/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return;
+    if (e.key === 'ArrowRight') { e.preventDefault(); stop(); go(1); } else if (e.key === 'ArrowLeft') { e.preventDefault(); stop(); go(-1); } });
+  root.tabIndex = -1;
+  SC_ALL.push(render);
+  render();
+}
+/* shared helpers of the calculators and their figures */
+const sum = a => a.reduce((s, t) => s + t, 0);
+const deg = r => r * 180 / Math.PI;
+const band = c => 'color-mix(in srgb, ' + c + ' 22%, transparent)';
+const TT = s => '\\text{' + s + '}';
+const PCT = x => LANG === 'tr' ? '\\%\\,' + NS(x, 2) : NS(x, 2) + '\\,\\%';
+/* one synthetic beat with its R peak at 0.205 s; the T wave moves with the cycle length */
+function beat(t, rr) {
+  const g = (a, c, s) => a * Math.exp(-0.5 * ((t - c) / s) * ((t - c) / s));
+  return g(0.12, 0.09, 0.022) + g(-0.08, 0.188, 0.008) + g(1.0, 0.205, 0.010) + g(-0.22, 0.222, 0.009) + g(0.28, 0.205 + 0.24 * Math.sqrt(rr), 0.045);
+}
+function line(ctx, pts, col, w, dash) { ctx.save(); ctx.strokeStyle = col; ctx.lineWidth = w || 1.5; if (dash) ctx.setLineDash(dash);
+  ctx.beginPath(); pts.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.stroke(); ctx.restore(); }
+function dot(ctx, x, y, r, col) { ctx.save(); ctx.fillStyle = col; ctx.beginPath(); ctx.arc(x, y, r, 0, 2 * Math.PI); ctx.fill(); ctx.restore(); }
+function label(ctx, s, x, y, col, al, bl) { ctx.save(); ctx.font = '12px ' + cssv('--sans'); ctx.fillStyle = col; ctx.textAlign = al || 'left'; ctx.textBaseline = bl || 'middle'; ctx.fillText(s, x, y); ctx.restore(); }
+function arrow(ctx, x0, y0, x1, y1, col, w) {
+  const a = Math.atan2(y1 - y0, x1 - x0), l = Math.hypot(x1 - x0, y1 - y0); if (l < 2) return;
+  line(ctx, [[x0, y0], [x1, y1]], col, w || 2);
+  ctx.save(); ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(x1, y1);
+  ctx.lineTo(x1 - 9 * Math.cos(a - 0.4), y1 - 9 * Math.sin(a - 0.4)); ctx.lineTo(x1 - 9 * Math.cos(a + 0.4), y1 - 9 * Math.sin(a + 0.4)); ctx.closePath(); ctx.fill(); ctx.restore();
+}
+function ticks(a, b, s) { const r = []; for (let x = Math.ceil(a / s - 1e-9) * s; x <= b + 1e-9; x += s) r.push(R(x, 6)); return r; }
+
+/* normal distribution and the upper tail of the chi-squared distribution (regularised incomplete gamma) */
+function lgamma(x) { const c = [76.18009172947146, -86.50532032941677, 24.01409824083091, -1.231739572450155, 0.1208650973866179e-2, -0.5395239384953e-5];
+  let y = x, t = x + 5.5; t -= (x + 0.5) * Math.log(t); let s = 1.000000000190015; for (let j = 0; j < 6; j++) s += c[j] / ++y; return -t + Math.log(2.5066282746310005 * s / x); }
+function gammq(a, x) {
+  if (x <= 0) return 1;
+  if (x < a + 1) { let ap = a, s = 1 / a, d = s; for (let n = 0; n < 500; n++) { ap += 1; d *= x / ap; s += d; if (Math.abs(d) < Math.abs(s) * 1e-14) break; }
+    return 1 - s * Math.exp(-x + a * Math.log(x) - lgamma(a)); }
+  let b = x + 1 - a, c = 1e300, d = 1 / b, h = d;
+  for (let i = 1; i < 500; i++) { const an = -i * (i - a); b += 2; d = an * d + b; if (Math.abs(d) < 1e-300) d = 1e-300; c = b + an / c; if (Math.abs(c) < 1e-300) c = 1e-300; d = 1 / d; const del = d * c; h *= del; if (Math.abs(del - 1) < 1e-14) break; }
+  return Math.exp(-x + a * Math.log(x) - lgamma(a)) * h;
+}
+const chi2p = (x, df) => gammq(df / 2, x / 2);
+const Phi = z => z < 0 ? 0.5 * gammq(0.5, z * z / 2) : 1 - 0.5 * gammq(0.5, z * z / 2);
+</script>
+<script>/* Week 2: step-by-step calculators of the formula guide */
+(function () {
+const BPM = L('bpm', 'atım/dk'), LEC = L('Lecture, worked example', 'Konu anlatımındaki örnek');
+const NO_YES = [L('no', 'yok'), L('yes', 'var')];
+const list = (a, d) => a.map(t => NB(NS(t, d))).join(AS);
+const plus = (a, d) => a.map((t, i) => i ? SS(t, d) : NS(t, d)).join('');
+const plusN = (a, d) => a.map((t, i) => i ? (R(t, d) < 0 ? ' - ' : ' + ') + N(Math.abs(t), d) : N(t, d)).join('');
+
+/* 1. The regression line and its intercept */
+partSteps('sc-1', {
+  inputs: [{key: 'age', label: L('Age of the patient', 'Hastanın yaşı'), min: 25, max: 85, step: 1, value: 57, unit: L('years', 'yıl')}],
+  presets: [{label: L('57 years', '57 yaş'), values: {age: 57}}, {label: L('40 years', '40 yaş'), values: {age: 40}}, {label: L('75 years', '75 yaş'), values: {age: 75}}],
+  calc: v => { const xb = 54.44, yb = 149.61, b1 = -0.997, pr = R(-b1 * xb, 2), b0 = R(yb + pr, 2), pa = R(-b1 * v.age, 2), yh = R(b0 - pa, 2);
+    return {xb, yb, b1, pr, b0, pa, yh, r220: 220 - v.age, t7: R(0.7 * v.age, 1), tan: R(208 - R(0.7 * v.age, 1), 1)}; },
+  steps: (v, Q) => [
+    {t: L('The intercept from the means', 'Ortalamalardan sabit terim'), x: L('The line passes through the point of the means.', 'Doğru, ortalamaların oluşturduğu noktadan geçmektedir.'),
+     m: TeX`b_0 = \bar{y} - b_1 \bar{x} = ${N(Q.yb, 2)} - ${P(Q.b1, 3)} \times ${N(Q.xb, 2)} = ${N(Q.yb, 2)} + ${N(Q.pr, 2)} = ${N(Q.b0, 2)}` + UT(BPM),
+     q: {label: L('Intercept in bpm, two decimals:', 'atım/dk cinsinden sabit terim, iki ondalık basamakla:'), ans: Q.b0, tol: 0.006}},
+    {t: L('The line', 'Doğru'), m: TeX`\hat{y} = ${N(Q.b0, 2)} - ${N(-Q.b1, 3)}\,x`},
+    {t: L('The prediction for the patient', 'Hasta için tahmin'),
+     m: TeX`\hat{y} = ${N(Q.b0, 2)} - ${N(-Q.b1, 3)} \times ${NS(v.age, 0)} = ${N(Q.b0, 2)} - ${N(Q.pa, 2)} = ${N(Q.yh, 2)}` + UT(BPM),
+     q: {label: L('Prediction in bpm, one decimal:', 'atım/dk cinsinden tahmin, bir ondalık basamakla:'), ans: R(Q.yh, 1), tol: 0.06}},
+    {t: L('Two rules for comparison', 'Karşılaştırma için iki kural'), x: L('220 minus age, and the equation of Tanaka and colleagues.', '220 eksi yaş kuralı ve Tanaka ile arkadaşlarının eşitliği.'),
+     m: TeX`220 - ${NS(v.age, 0)} = ${NS(Q.r220, 0)}${QS}208 - ${N(0.7, 1)} \times ${NS(v.age, 0)} = 208 - ${NS(Q.t7, 1)} = ${N(Q.tan, 1)}`,
+     r: L(`For ${v.age} years, the line of the Cleveland data predicts ${T(Q.yh, 1)} bpm, ${T(R(Q.r220 - Q.yh, 1), 1)} bpm below the rule of 220 minus age.`, `${v.age} yaş için Cleveland verisindeki doğru ${T(Q.yh, 1)} atım/dk tahmin etmektedir; bu değer 220 eksi yaş kuralının ${T(R(Q.r220 - Q.yh, 1), 1)} atım/dk altındadır.`)}
+  ],
+  viz: {aspect: 0.36, label: L('The regression line of the Cleveland data and two rules', 'Cleveland verisinin regresyon doğrusu ve iki kural'),
+    legend: () => [[L('regression line', 'regresyon doğrusu'), 'var(--accent)'], [L('220 minus age', '220 eksi yaş'), 'var(--blue)'], ['208 − 0.7 × ' + L('age', 'yaş'), 'var(--orange)']],
+    draw: (ctx, w, hh, v, Q, k) => {
+      const c = COL(), F = frame(ctx, w, hh, {x0: 25, x1: 85, y0: 110, y1: 200, xt: ticks(25, 85, 10), yt: ticks(110, 200, 20), xl: L('age (years)', 'yaş (yıl)'), yl: BPM});
+      line(ctx, [[F.X(25), F.Y(195)], [F.X(85), F.Y(135)]], c.blue, 1.5, [6, 4]);
+      line(ctx, [[F.X(25), F.Y(208 - 17.5)], [F.X(85), F.Y(208 - 59.5)]], c.orange, 1.5, [2, 3]);
+      if (k >= 1) line(ctx, [[F.X(25), F.Y(Q.b0 + Q.b1 * 25)], [F.X(85), F.Y(Q.b0 + Q.b1 * 85)]], c.accent, 2.2);
+      dot(ctx, F.X(Q.xb), F.Y(Q.yb), 4, c.ink);
+      if (k >= 2) { line(ctx, [[F.X(v.age), F.Y(110)], [F.X(v.age), F.Y(200)]], c.line, 1, [3, 3]); dot(ctx, F.X(v.age), F.Y(Q.yh), 5, c.accent); }
+    }}
+});
+
+/* 2. and 3. Five patients of a small example */
+const AGES = [45, 50, 55, 60, 65];
+const fit5 = v => {
+  const y = [v.y1, v.y2, v.y3, v.y4, v.y5], yb = R(sum(y) / 5, 1), dx = AGES.map(a => a - 55), dy = y.map(t => R(t - yb, 1));
+  const pr = dx.map((t, i) => R(t * dy[i], 2)), sxy = R(sum(pr), 2), b1 = R(sxy / 250, 3), b0 = R(yb - b1 * 55, 2);
+  return {y, yb, dx, dy, pr, sxy, b1, b0};
+};
+const hrInputs = [164, 146, 156, 145, 139].map((t, i) => ({key: 'y' + (i + 1), label: L(`Highest heart rate, ${AGES[i]} years`, `En yüksek kalp hızı, ${AGES[i]} yaş`), min: 100, max: 200, step: 1, value: t, unit: BPM}));
+const hrPresets = [
+  {label: L('Five patients of the example', 'Örnekteki beş hasta'), values: {y1: 164, y2: 146, y3: 156, y4: 145, y5: 139}},
+  {label: L('Close to the line', 'Doğruya yakın'), values: {y1: 165, y2: 160, y3: 154, y4: 149, y5: 145}},
+  {label: L('No relation', 'İlişki yok'), values: {y1: 150, y2: 162, y3: 141, y4: 158, y5: 147}}];
+const scatter = (ctx, w, hh, Q, k, kLine, res) => {
+  const c = COL(), F = frame(ctx, w, hh, {x0: 40, x1: 70, y0: 100, y1: 200, xt: ticks(40, 70, 5), yt: ticks(100, 200, 20), xl: L('age (years)', 'yaş (yıl)'), yl: BPM});
+  if (k >= kLine) line(ctx, [[F.X(40), F.Y(Q.b0 + Q.b1 * 40)], [F.X(70), F.Y(Q.b0 + Q.b1 * 70)]], c.accent, 2);
+  if (res) Q.y.forEach((t, i) => line(ctx, [[F.X(AGES[i]), F.Y(t)], [F.X(AGES[i]), F.Y(Q.b0 + Q.b1 * AGES[i])]], c.orange, 1.6));
+  dot(ctx, F.X(55), F.Y(Q.yb), 4, c.ink);
+  Q.y.forEach((t, i) => dot(ctx, F.X(AGES[i]), F.Y(t), 5, c.blue));
+};
+partSteps('sc-2', {
+  inputs: hrInputs, presets: hrPresets, calc: fit5,
+  steps: (v, Q) => [
+    {t: L('The means', 'Ortalamalar'), m: TeX`\bar{x} = \frac{${plus(AGES, 0)}}{5} = 55${QS}\bar{y} = \frac{${plus(Q.y, 0)}}{5} = ${N(Q.yb, 1)}`},
+    {t: L('The deviations from the means', 'Ortalamalardan farklar'), m: TeX`\begin{aligned} x_i - \bar{x}&:\quad ${list(Q.dx, 0)} \\ y_i - \bar{y}&:\quad ${list(Q.dy, 1)} \end{aligned}`},
+    {t: L('The numerator: the sum of the products', 'Pay: Çarpımların toplamı'), x: L('A patient above both means or below both adds a positive product.', 'İki ortalamanın da üzerinde ya da altında olan bir hasta pozitif bir çarpım eklemektedir.'),
+     m: TeX`\sum_i (x_i - \bar{x})(y_i - \bar{y}) = ${plus(Q.pr, 2)} = ${NS(Q.sxy, 2)}`,
+     q: {label: L('Sum of the products:', 'Çarpımların toplamı:'), ans: Q.sxy, tol: 0.006}},
+    {t: L('The denominator', 'Payda'), m: TeX`\sum_i (x_i - \bar{x})^2 = ${plus(Q.dx.map(t => t * t), 0)} = 250`},
+    {t: L('The slope', 'Eğim'), m: TeX`b_1 = \frac{${NS(Q.sxy, 2)}}{250} = ${N(Q.b1, 3)}\ ${TT(L('bpm per year', 'atım/dk / yıl'))}`,
+     q: {label: L('Slope, three decimals:', 'Eğim, üç ondalık basamakla:'), ans: Q.b1, tol: 0.0006}},
+    {t: L('The intercept', 'Sabit terim'), m: TeX`b_0 = \bar{y} - b_1 \bar{x} = ${N(Q.yb, 1)} - ${P(Q.b1, 3)} \times 55 = ${N(Q.b0, 2)}`,
+     r: L(`The line is \\(\\hat{y} = ${N(Q.b0, 2)} ${Q.b1 < 0 ? '-' : '+'} ${N(Math.abs(Q.b1), 3)}\\,x\\).`, `Doğru \\(\\hat{y} = ${N(Q.b0, 2)} ${Q.b1 < 0 ? '-' : '+'} ${N(Math.abs(Q.b1), 3)}\\,x\\) biçimindedir.`)}
+  ],
+  viz: {aspect: 0.36, label: L('The five patients, the point of the means and the line', 'Beş hasta, ortalamaların oluşturduğu nokta ve doğru'),
+    legend: () => [[L('patients', 'hastalar'), 'var(--blue)'], [L('point of the means', 'ortalamalar noktası'), 'var(--ink)'], [L('line', 'doğru'), 'var(--accent)']],
+    draw: (ctx, w, hh, v, Q, k) => scatter(ctx, w, hh, Q, k, 4, false)}
+});
+partSteps('sc-3', {
+  inputs: hrInputs.map(i => Object.assign({}, i)), presets: hrPresets,
+  calc: v => { const f = fit5(v), yh = AGES.map(a => R(f.b0 + f.b1 * a, 2)), res = f.y.map((t, i) => R(t - yh[i], 2));
+    const ssr = R(sum(res.map(t => R(t * t, 4))), 2), sst = R(sum(f.dy.map(t => R(t * t, 2))), 2), ratio = R(ssr / sst, 3), r2 = R(1 - ratio, 3), sab = R(sum(res.map(Math.abs)), 2), mae = R(sab / 5, 2);
+    return Object.assign(f, {yh, res, ssr, sst, ratio, r2, sab, mae}); },
+  steps: (v, Q) => [
+    {t: L('The least-squares line', 'En küçük kareler doğrusu'), x: L('The slope and the intercept of the previous section.', 'Bir önceki bölümdeki eğim ve sabit terim.'),
+     m: TeX`\hat{y} = ${N(Q.b0, 2)} ${Q.b1 < 0 ? '-' : '+'} ${N(Math.abs(Q.b1), 3)}\,x`},
+    {t: L('The predictions', 'Tahminler'), m: TeX`\hat{y}_i:\quad ${list(Q.yh, 2)}`},
+    {t: L('The errors', 'Hatalar'), m: TeX`y_i - \hat{y}_i:\quad ${list(Q.res, 2)}`},
+    {t: L('The residual sum of squares', 'Artık kareler toplamı'), m: TeX`\sum_i (y_i - \hat{y}_i)^2 = ${plus(Q.res.map(t => R(t * t, 4)), 4)} = ${NS(Q.ssr, 2)}`},
+    {t: L('The total sum of squares', 'Toplam kareler toplamı'), x: L('The error of a model that predicts the mean for every patient.', 'Her hasta için ortalamayı tahmin eden bir modelin hatası.'),
+     m: TeX`\sum_i (y_i - \bar{y})^2 = ${plus(Q.dy.map(t => R(t * t, 2)), 2)} = ${NS(Q.sst, 2)}`},
+    {t: 'R²', m: TeX`R^2 = 1 - \frac{${NS(Q.ssr, 2)}}{${NS(Q.sst, 2)}} = 1 - ${N(Q.ratio, 3)} = ${N(Q.r2, 3)}`,
+     q: {label: L('R², three decimals:', 'R², üç ondalık basamakla:'), ans: Q.r2, tol: 0.0006}},
+    {t: L('The mean absolute error', 'Ortalama mutlak hata'), m: TeX`MAE = \frac{${Q.res.map(t => NS(Math.abs(t), 2)).join(' + ')}}{5} = \frac{${NS(Q.sab, 2)}}{5} = ${N(Q.mae, 2)}` + UT(BPM),
+     q: {label: L('MAE in bpm, two decimals:', 'atım/dk cinsinden MAE, iki ondalık basamakla:'), ans: Q.mae, tol: 0.006},
+     r: L(`The line explains ${TS(R(Q.r2 * 100, 1), 1)} percent of the variance, and a prediction is off by ${T(Q.mae, 2)} bpm on average.`, `Doğru varyansın yüzde ${TS(R(Q.r2 * 100, 1), 1)} kadarını açıklamaktadır ve bir tahmin ortalama olarak ${T(Q.mae, 2)} atım/dk şaşmaktadır.`)}
+  ],
+  viz: {aspect: 0.36, label: L('The five patients, the line and the error of each patient', 'Beş hasta, doğru ve her hastanın hatası'),
+    legend: () => [[L('patients', 'hastalar'), 'var(--blue)'], [L('line', 'doğru'), 'var(--accent)'], [L('errors', 'hatalar'), 'var(--orange)']],
+    draw: (ctx, w, hh, v, Q, k) => scatter(ctx, w, hh, Q, k, 0, k >= 2)}
+});
+
+/* 4. The linear predictor and the logistic function */
+const EFF = {b0: -1.15, age: 0.55, male: 0.9, smoke: 0.6, diab: 0.5, htn: 0.4, ldl: 0.45, hdl: -0.35, fam: 0.4};
+partSteps('sc-4', {
+  inputs: [
+    {key: 'age', label: L('Age', 'Yaş'), min: 30, max: 85, step: 1, value: 57, unit: L('years', 'yıl')},
+    {key: 'ldl', label: L('LDL cholesterol', 'LDL kolesterol'), min: 70, max: 250, step: 1, value: 170, unit: 'mg/dL'},
+    {key: 'hdl', label: L('HDL cholesterol', 'HDL kolesterol'), min: 20, max: 90, step: 1, value: 36, unit: 'mg/dL'},
+    {key: 'male', label: L('Sex', 'Cinsiyet'), options: [L('woman', 'kadın'), L('man', 'erkek')], value: 1},
+    {key: 'smoke', label: L('Smoking', 'Sigara'), options: NO_YES, value: 1},
+    {key: 'diab', label: L('Diabetes', 'Diyabet'), options: NO_YES, value: 0},
+    {key: 'htn', label: L('Hypertension', 'Hipertansiyon'), options: NO_YES, value: 1},
+    {key: 'fam', label: L('Family history of CAD', 'Ailede KAH öyküsü'), options: NO_YES, value: 0}],
+  presets: [
+    {label: 'VC-0246', values: {age: 57, ldl: 170, hdl: 36, male: 1, smoke: 1, diab: 0, htn: 1, fam: 0}},
+    {label: L('Woman of 45 without risk factors', 'Risk faktörü olmayan 45 yaşında kadın'), values: {age: 45, ldl: 110, hdl: 60, male: 0, smoke: 0, diab: 0, htn: 0, fam: 0}},
+    {label: L('Man of 72 with all risk factors', 'Bütün risk faktörleri olan 72 yaşında erkek'), values: {age: 72, ldl: 190, hdl: 32, male: 1, smoke: 1, diab: 1, htn: 1, fam: 1}}],
+  calc: v => { const t = {b0: EFF.b0, age: R(EFF.age * (v.age - 60) / 10, 3), male: v.male ? EFF.male : 0, smoke: v.smoke ? EFF.smoke : 0, diab: v.diab ? EFF.diab : 0,
+      htn: v.htn ? EFF.htn : 0, ldl: R(EFF.ldl * (v.ldl - 130) / 40, 3), hdl: R(EFF.hdl * (v.hdl - 50) / 15, 3), fam: v.fam ? EFF.fam : 0};
+    const z = R(sum(Object.values(t)), 3), ez = R(Math.exp(-z), 3), p = R(1 / (1 + ez), 3); return {t, z, ez, p}; },
+  steps: (v, Q) => {
+    const yn = (b, s) => b ? NS(s, 2) : '0';
+    return [
+    {t: L('The terms of the risk factors', 'Risk faktörlerinin terimleri'), x: L('Each coefficient times the coded value of its risk factor.', 'Her katsayı, risk faktörünün kodlanmış değeriyle çarpılmaktadır.'),
+     m: TeX`\begin{aligned} ${TT(L('intercept', 'sabit terim'))} &= ${N(EFF.b0, 2)} \\ ${TT(L('age', 'yaş'))} &= ${N(EFF.age, 2)} \times \frac{${NS(v.age, 0)} - 60}{10} = ${N(Q.t.age, 3)} \\ ${TT(L('male sex', 'erkek cinsiyet'))} &= ${yn(v.male, EFF.male)}${QD}${TT(L('smoking', 'sigara'))} = ${yn(v.smoke, EFF.smoke)}${QD}${TT(L('diabetes', 'diyabet'))} = ${yn(v.diab, EFF.diab)} \\ ${TT(L('hypertension', 'hipertansiyon'))} &= ${yn(v.htn, EFF.htn)}${QD}${TT(L('family history', 'aile öyküsü'))} = ${yn(v.fam, EFF.fam)} \\ ${TT('LDL')} &= ${N(EFF.ldl, 2)} \times \frac{${NS(v.ldl, 0)} - 130}{40} = ${N(Q.t.ldl, 3)} \\ ${TT('HDL')} &= ${P(EFF.hdl, 2)} \times \frac{${NS(v.hdl, 0)} - 50}{15} = ${N(Q.t.hdl, 3)} \end{aligned}`},
+    {t: L('The linear predictor', 'Doğrusal öngörücü'), m: TeX`z = ${plus(Object.values(Q.t).filter((t, i) => t !== 0 || i === 0), 3)} = ${N(Q.z, 3)}`,
+     q: {label: L('z, three decimals:', 'z, üç ondalık basamakla:'), ans: Q.z, tol: 0.0006}},
+    {t: L('The exponential', 'Üstel'), m: TeX`e^{-z} = e^{${N(-Q.z, 3)}} = ${N(Q.ez, 3)}`},
+    {t: L('The probability', 'Olasılık'), m: TeX`p = \frac{1}{1 + e^{-z}} = \frac{1}{1 + ${N(Q.ez, 3)}} = ${N(Q.p, 3)}`,
+     q: {label: L('Probability, three decimals:', 'Olasılık, üç ondalık basamakla:'), ans: Q.p, tol: 0.0006},
+     r: L(`The model gives this patient a probability of CAD of ${T(Q.p, 3)}.`, `Model bu hasta için ${T(Q.p, 3)} değerinde bir KAH olasılığı vermektedir.`)}
+  ]; },
+  viz: {aspect: 0.32, label: L('The patient on the logistic curve', 'Lojistik eğri üzerinde hasta'),
+    legend: () => [[L('logistic function', 'lojistik fonksiyon'), 'var(--blue)'], [L('patient', 'hasta'), 'var(--accent)']],
+    draw: (ctx, w, hh, v, Q, k) => {
+      const c = COL(), F = frame(ctx, w, hh, {x0: -5, x1: 5, y0: 0, y1: 1, xt: ticks(-5, 5, 1), yt: [0, 0.25, 0.5, 0.75, 1], dy: 2, xl: 'z', yl: 'p'});
+      const pts = []; for (let i = 0; i <= 200; i++) { const z = -5 + i / 20; pts.push([F.X(z), F.Y(1 / (1 + Math.exp(-z)))]); }
+      line(ctx, pts, c.blue, 2);
+      if (k >= 1) { const z = clamp(Q.z, -5, 5); line(ctx, [[F.X(z), F.Y(0)], [F.X(z), F.Y(Q.p)]], c.line, 1, [3, 3]); if (k >= 3) line(ctx, [[F.X(-5), F.Y(Q.p)], [F.X(z), F.Y(Q.p)]], c.line, 1, [3, 3]); dot(ctx, F.X(z), F.Y(1 / (1 + Math.exp(-z))), 5.5, c.accent); }
+    }}
+});
+
+/* 5. Odds and odds ratios */
+const FACT = [[L('male sex', 'erkek cinsiyet'), EFF.male], [L('smoking', 'sigara'), EFF.smoke], [L('diabetes', 'diyabet'), EFF.diab], [L('hypertension', 'hipertansiyon'), EFF.htn],
+  [L('family history of CAD', 'ailede KAH öyküsü'), EFF.fam], [L('10 years more age', '10 yıl daha ileri yaş'), EFF.age], [L('40 mg/dL more LDL', '40 mg/dL daha yüksek LDL'), EFF.ldl], [L('15 mg/dL more HDL', '15 mg/dL daha yüksek HDL'), EFF.hdl]];
+partSteps('sc-5', {
+  inputs: [
+    {key: 'f', label: L('Risk factor added', 'Eklenen risk faktörü'), options: FACT.map(x => x[0]), value: 1},
+    {key: 'p0', label: L('Probability without the factor', 'Faktör olmadan olasılık'), min: 0.01, max: 0.99, step: 0.01, value: 0.3, d: 2}],
+  presets: [
+    {label: L('0.30 and smoking', '0,30 ve sigara'), values: {f: 1, p0: 0.3}},
+    {label: L('0.80 and smoking', '0,80 ve sigara'), values: {f: 1, p0: 0.8}},
+    {label: L('0.30 and more HDL', '0,30 ve daha yüksek HDL'), values: {f: 7, p0: 0.3}}],
+  calc: v => { const b = FACT[v.f][1], p0 = R(v.p0, 2), o0 = R(p0 / (1 - p0), 3), z0 = R(Math.log(o0), 3), OR = R(Math.exp(b), 3), o1 = R(o0 * OR, 3), p1 = R(o1 / (1 + o1), 3), ratio = R(p1 / p0, 2);
+    return {b, p0, o0, z0, OR, o1, p1, ratio}; },
+  steps: (v, Q) => [
+    {t: L('The odds without the factor', 'Faktör olmadan odds'), m: TeX`\frac{p}{1 - p} = \frac{${N(Q.p0, 2)}}{${N(1 - Q.p0, 2)}} = ${N(Q.o0, 3)}`,
+     q: {label: L('Odds, three decimals:', 'Odds, üç ondalık basamakla:'), ans: Q.o0, tol: 0.0006}},
+    {t: L('The log-odds', 'Log-odds'), x: L('The logarithm of the odds is the linear predictor of the patient.', 'Odds değerinin logaritması hastanın doğrusal öngörücüsüdür.'),
+     m: TeX`z = \ln(${N(Q.o0, 3)}) = ${N(Q.z0, 3)}${QS}e^{z} = ${N(Q.o0, 3)}`},
+    {t: L('The odds ratio of the factor', 'Faktörün odds oranı'), m: TeX`OR = e^{\beta} = e^{${N(Q.b, 2)}} = ${N(Q.OR, 3)}`},
+    {t: L('The odds with the factor', 'Faktörle birlikte odds'), x: L('The factor raises z by its coefficient, so the odds are multiplied by the odds ratio.', 'Faktör z değerini katsayısı kadar artırdığı için odds, odds oranıyla çarpılmaktadır.'),
+     m: TeX`${N(Q.o0, 3)} \times ${N(Q.OR, 3)} = ${N(Q.o1, 3)}`,
+     q: {label: L('New odds, three decimals:', 'Yeni odds, üç ondalık basamakla:'), ans: Q.o1, tol: 0.0006}},
+    {t: L('Back to the probability', 'Yeniden olasılığa'), m: TeX`p = \frac{${TT('odds')}}{1 + ${TT('odds')}} = \frac{${N(Q.o1, 3)}}{1 + ${N(Q.o1, 3)}} = ${N(Q.p1, 3)}`,
+     q: {label: L('New probability, three decimals:', 'Yeni olasılık, üç ondalık basamakla:'), ans: Q.p1, tol: 0.0006}},
+    {t: L('Odds ratio and ratio of probabilities', 'Odds oranı ve olasılıkların oranı'), m: TeX`\frac{${N(Q.p1, 3)}}{${N(Q.p0, 2)}} = ${N(Q.ratio, 2)}${QS}OR = ${N(Q.OR, 3)}`,
+     r: L(`The odds change ${T(Q.OR, 2)} times, the probability ${T(Q.ratio, 2)} times.`, `Odds ${T(Q.OR, 2)} kat, olasılık ise ${T(Q.ratio, 2)} kat değişmektedir.`)}
+  ]
+});
+
+/* 6. Sensitivity, specificity and the predictive values */
+const frac = (a, b, d) => b > 0 ? R(a / b, d) : null;
+const fx = (x, d) => x == null ? TT(L('undefined', 'tanımsız')) : N(x, d);
+partSteps('sc-6', {
+  inputs: [['tp', 'TP', 222], ['fn', 'FN', 98], ['tn', 'TN', 181], ['fp', 'FP', 99]].map(([k, l, val]) => ({key: k, label: l, min: 0, max: 400, step: 1, value: val})),
+  presets: [
+    {label: LEC, values: {tp: 222, fn: 98, tn: 181, fp: 99}},
+    {label: L('More positive calls', 'Daha fazla pozitif karar'), values: {tp: 290, fn: 30, tn: 110, fp: 170}},
+    {label: L('Fewer positive calls', 'Daha az pozitif karar'), values: {tp: 150, fn: 170, tn: 250, fp: 30}}],
+  calc: v => ({se: frac(v.tp, v.tp + v.fn, 3), sp: frac(v.tn, v.tn + v.fp, 3), ppv: frac(v.tp, v.tp + v.fp, 3), npv: frac(v.tn, v.tn + v.fn, 3), n: v.tp + v.fn + v.tn + v.fp, acc: frac(v.tp + v.tn, v.tp + v.fn + v.tn + v.fp, 3)}),
+  steps: (v, Q) => [
+    {t: L('Sensitivity', 'Duyarlılık'), x: L('Of the patients with disease, the share called positive.', 'Hastalığı olanlardan pozitif bulunanların oranı.'),
+     m: TeX`Se = \frac{TP}{TP + FN} = \frac{${NS(v.tp, 0)}}{${NS(v.tp + v.fn, 0)}} = ${fx(Q.se, 3)}`, q: Q.se == null ? null : {label: L('Sensitivity, three decimals:', 'Duyarlılık, üç ondalık basamakla:'), ans: Q.se, tol: 0.0006}},
+    {t: L('Specificity', 'Özgüllük'), x: L('Of the patients without disease, the share called negative.', 'Hastalığı olmayanlardan negatif bulunanların oranı.'),
+     m: TeX`Sp = \frac{TN}{TN + FP} = \frac{${NS(v.tn, 0)}}{${NS(v.tn + v.fp, 0)}} = ${fx(Q.sp, 3)}`},
+    {t: L('Positive predictive value', 'Pozitif öngörü değeri'), x: L('Of the positive calls, the share that is right.', 'Pozitif kararlardan doğru olanların oranı.'),
+     m: TeX`PPV = \frac{TP}{TP + FP} = \frac{${NS(v.tp, 0)}}{${NS(v.tp + v.fp, 0)}} = ${fx(Q.ppv, 3)}`, q: Q.ppv == null ? null : {label: L('PPV, three decimals:', 'PPV, üç ondalık basamakla:'), ans: Q.ppv, tol: 0.0006}},
+    {t: L('Negative predictive value', 'Negatif öngörü değeri'), x: L('Of the negative calls, the share that is right.', 'Negatif kararlardan doğru olanların oranı.'),
+     m: TeX`NPV = \frac{TN}{TN + FN} = \frac{${NS(v.tn, 0)}}{${NS(v.tn + v.fn, 0)}} = ${fx(Q.npv, 3)}`},
+    {t: L('Accuracy', 'Doğruluk'), x: L('The share of right decisions mixes the two kinds of error.', 'Doğru kararların oranı iki hata türünü birbirine karıştırmaktadır.'),
+     m: TeX`\frac{TP + TN}{N} = \frac{${NS(v.tp, 0)} + ${NS(v.tn, 0)}}{${NS(Q.n, 0)}} = ${fx(Q.acc, 3)}`}
+  ],
+  viz: {aspect: 0.3, label: L('The confusion matrix', 'Karışıklık matrisi'),
+    legend: () => [[L('right decisions', 'doğru kararlar'), band('var(--ok)')], [L('errors', 'hatalar'), band('var(--bad)')]],
+    draw: (ctx, w, hh, v, Q, k) => {
+      const c = COL(), cw = Math.min(150, (w - 170) / 2), ch = (hh - 50) / 2, x0 = (w - 2 * cw) / 2 + 40, y0 = 34;
+      const cell = (i, j, n, name, good) => { ctx.save(); ctx.fillStyle = good ? c.ok : c.bad; ctx.globalAlpha = 0.16; ctx.fillRect(x0 + j * cw, y0 + i * ch, cw - 4, ch - 4); ctx.restore();
+        label(ctx, name + ' = ' + TS(n, 0), x0 + j * cw + cw / 2 - 2, y0 + i * ch + ch / 2 - 2, c.ink, 'center'); };
+      cell(0, 0, v.tp, 'TP', true); cell(0, 1, v.fn, 'FN', false); cell(1, 0, v.fp, 'FP', false); cell(1, 1, v.tn, 'TN', true);
+      label(ctx, L('called positive', 'pozitif karar'), x0 + cw / 2, 16, c.steel, 'center'); label(ctx, L('called negative', 'negatif karar'), x0 + 1.5 * cw, 16, c.steel, 'center');
+      label(ctx, L('disease', 'hastalık var'), x0 - 8, y0 + ch / 2, c.steel, 'right'); label(ctx, L('no disease', 'hastalık yok'), x0 - 8, y0 + 1.5 * ch, c.steel, 'right');
+    }}
+});
+
+/* 7. Cross-validation */
+partSteps('sc-7', {
+  inputs: [0.724, 0.758, 0.75, 0.774, 0.759].map((t, i) => ({key: 'a' + (i + 1), label: 'AUC' + ['₁', '₂', '₃', '₄', '₅'][i], min: 0.6, max: 0.9, step: 0.001, value: t, d: 3})),
+  presets: [{label: LEC, values: {a1: 0.724, a2: 0.758, a3: 0.75, a4: 0.774, a5: 0.759}}, {label: L('Very similar folds', 'Birbirine çok benzeyen katlar'), values: {a1: 0.75, a2: 0.752, a3: 0.749, a4: 0.755, a5: 0.751}}, {label: L('Widely scattered folds', 'Geniş yayılımlı katlar'), values: {a1: 0.69, a2: 0.79, a3: 0.72, a4: 0.81, a5: 0.75}}],
+  calc: v => { const a = [v.a1, v.a2, v.a3, v.a4, v.a5].map(t => R(t, 3)), s = R(sum(a), 3), m = R(s / 5, 3), dev = a.map(t => R(t - m, 3)), sq = dev.map(t => R(t * t, 6)), ss = R(sum(sq), 6), vr = R(ss / 5, 7), sd = R(Math.sqrt(vr), 3);
+    return {a, s, m, dev, sq, ss, vr, sd}; },
+  steps: (v, Q) => [
+    {t: L('The sum of the five AUC values', 'Beş AUC değerinin toplamı'), m: TeX`\sum_{k=1}^{5} AUC_k = ${plusN(Q.a, 3)} = ${N(Q.s, 3)}`},
+    {t: L('The mean', 'Ortalama'), m: TeX`\overline{AUC} = \frac{${N(Q.s, 3)}}{5} = ${N(Q.m, 3)}`, q: {label: L('Mean, three decimals:', 'Ortalama, üç ondalık basamakla:'), ans: Q.m, tol: 0.0006}},
+    {t: L('The deviations from the mean', 'Ortalamadan farklar'), m: TeX`AUC_k - \overline{AUC}:\quad ${list(Q.dev, 3)}`},
+    {t: L('The squares and their sum', 'Kareler ve toplamları'), m: TeX`\sum_{k=1}^{5}\left(AUC_k - \overline{AUC}\right)^2 = ${plus(Q.sq, 6)} = ${NS(Q.ss, 6)}`},
+    {t: L('The spread', 'Yayılım'), x: L('The sum is divided by \\(K = 5\\), as <code>np.std</code> does by default.', 'Toplam, <code>np.std</code> fonksiyonunun varsayılan ayarında olduğu gibi \\(K = 5\\) değerine bölünmektedir.'),
+     m: TeX`s = \sqrt{\frac{${NS(Q.ss, 6)}}{5}} = \sqrt{${NS(Q.vr, 7)}} = ${N(Q.sd, 3)}`,
+     q: {label: L('Spread, three decimals:', 'Yayılım, üç ondalık basamakla:'), ans: Q.sd, tol: 0.0006},
+     r: L(`The cross-validated AUC is ${T(Q.m, 3)} ± ${T(Q.sd, 3)}.`, `Çapraz doğrulamayla elde edilen AUC ${T(Q.m, 3)} ± ${T(Q.sd, 3)} değerindedir.`)}
+  ],
+  viz: {aspect: 0.22, label: L('The AUC of the five folds, their mean and the single test set', 'Beş katın AUC değerleri, ortalamaları ve tek test kümesi'),
+    legend: () => [[L('folds', 'katlar'), 'var(--blue)'], [L('mean ± spread', 'ortalama ± yayılım'), 'var(--accent)'], [L('single test set', 'tek test kümesi'), 'var(--orange)']],
+    draw: (ctx, w, hh, v, Q, k) => {
+      const c = COL(), F = frame(ctx, w, hh, {x0: 0.6, x1: 0.9, y0: 0, y1: 1, xt: ticks(0.6, 0.9, 0.05), dx: 2, yt: [], xl: 'AUC', pad: {l: 14, r: 14}});
+      if (k >= 4) { ctx.save(); ctx.fillStyle = c.accent; ctx.globalAlpha = 0.14; ctx.fillRect(F.X(Q.m - Q.sd), F.Y(1), F.X(Q.m + Q.sd) - F.X(Q.m - Q.sd), F.Y(0) - F.Y(1)); ctx.restore(); }
+      if (k >= 1) line(ctx, [[F.X(Q.m), F.Y(0)], [F.X(Q.m), F.Y(1)]], c.accent, 2);
+      line(ctx, [[F.X(0.733), F.Y(0)], [F.X(0.733), F.Y(1)]], c.orange, 1.5, [5, 4]);
+      Q.a.forEach((t, i) => dot(ctx, F.X(t), F.Y(0.2 + 0.15 * i), 5, c.blue));
+    }}
+});
+
+/* 8. Gini impurity */
+const gini = p => { const a = R(p * p, 6), b = R((1 - p) * (1 - p), 6); return {a, b, g: R(1 - a - b, 3)}; };
+partSteps('sc-8', {
+  inputs: [
+    {key: 'nl', label: L('Patients sent to the left', 'Sola giden hastalar'), min: 50, max: 1350, step: 1, value: 801},
+    {key: 'pl', label: L('Share with CAD on the left', 'Solda KAH oranı'), min: 0, max: 1, step: 0.001, value: 0.417, d: 3},
+    {key: 'nr', label: L('Patients sent to the right', 'Sağa giden hastalar'), min: 50, max: 1350, step: 1, value: 599},
+    {key: 'pr', label: L('Share with CAD on the right', 'Sağda KAH oranı'), min: 0, max: 1, step: 0.001, value: 0.686, d: 3}],
+  presets: [
+    {label: L('Lecture: age ≤ 67.5 years', 'Konu anlatımı: Yaş ≤ 67,5 yıl'), values: {nl: 801, pl: 0.417, nr: 599, pr: 0.686}},
+    {label: L('A perfect question', 'Kusursuz bir soru'), values: {nl: 655, pl: 0, nr: 745, pr: 1}},
+    {label: L('A useless question', 'İşe yaramayan bir soru'), values: {nl: 700, pl: 0.532, nr: 700, pr: 0.532}}],
+  calc: v => { const n = v.nl + v.nr, p = R((v.nl * v.pl + v.nr * v.pr) / n, 3), G = gini(p), GL = gini(R(v.pl, 3)), GR = gini(R(v.pr, 3)), wl = R(v.nl / n, 3), wr = R(v.nr / n, 3), gs = R(wl * GL.g + wr * GR.g, 3);
+    return {n, p, G, GL, GR, wl, wr, gs, drop: R(G.g - gs, 3)}; },
+  steps: (v, Q) => {
+    const gm = (nm, p, g) => TeX`${nm} = 1 - \left(${N(p, 3)}^2 + ${N(1 - p, 3)}^2\right) = 1 - \left(${N(g.a, 6)} + ${N(g.b, 6)}\right) = ${N(g.g, 3)}`;
+    return [
+      {t: L('The share of CAD in the root', 'Kök düğümdeki KAH oranı'), x: L('The root holds the patients of both children.', 'Kök düğümde iki alt düğümün hastaları birlikte bulunmaktadır.'),
+       m: TeX`p = \frac{${NS(v.nl, 0)} \times ${N(v.pl, 3)} + ${NS(v.nr, 0)} \times ${N(v.pr, 3)}}{${NS(Q.n, 0)}} = ${N(Q.p, 3)}`},
+      {t: L('The impurity of the root', 'Kök düğümün safsızlığı'), m: gm('G', Q.p, Q.G), q: {label: L('G of the root, three decimals:', 'Kök düğümün G değeri, üç ondalık basamakla:'), ans: Q.G.g, tol: 0.0006}},
+      {t: L('The impurity of the left child', 'Sol alt düğümün safsızlığı'), m: gm('G_L', R(v.pl, 3), Q.GL)},
+      {t: L('The impurity of the right child', 'Sağ alt düğümün safsızlığı'), m: gm('G_R', R(v.pr, 3), Q.GR)},
+      {t: L('The weights of the children', 'Alt düğümlerin ağırlıkları'), m: TeX`\frac{n_L}{n} = \frac{${NS(v.nl, 0)}}{${NS(Q.n, 0)}} = ${N(Q.wl, 3)}${QS}\frac{n_R}{n} = \frac{${NS(v.nr, 0)}}{${NS(Q.n, 0)}} = ${N(Q.wr, 3)}`},
+      {t: L('The impurity after the split', 'Ayırmadan sonraki safsızlık'), m: TeX`G_{split} = ${N(Q.wl, 3)} \times ${N(Q.GL.g, 3)} + ${N(Q.wr, 3)} \times ${N(Q.GR.g, 3)} = ${N(Q.gs, 3)}`,
+       q: {label: L('G after the split, three decimals:', 'Ayırmadan sonraki G, üç ondalık basamakla:'), ans: Q.gs, tol: 0.0006}},
+      {t: L('The drop of the impurity', 'Safsızlıktaki azalma'), m: TeX`G - G_{split} = ${N(Q.G.g, 3)} - ${N(Q.gs, 3)} = ${N(Q.drop, 3)}`,
+       r: L('The tree compares this drop for every possible question and keeps the question with the largest drop.', 'Ağaç bu azalmayı olası her soru için hesaplamakta ve azalmanın en büyük olduğu soruyu seçmektedir.')}
+    ]; },
+  viz: {aspect: 0.34, label: L('The root and the two children on the parabola of the Gini impurity', 'Gini safsızlığı parabolü üzerinde kök düğüm ve iki alt düğüm'),
+    legend: () => [['G = 2p(1 − p)', 'var(--steel)'], [L('root', 'kök'), 'var(--ink)'], [L('children', 'alt düğümler'), 'var(--blue)'], ['G_split', 'var(--accent)']],
+    draw: (ctx, w, hh, v, Q, k) => {
+      const c = COL(), F = frame(ctx, w, hh, {x0: 0, x1: 1, y0: 0, y1: 0.55, xt: ticks(0, 1, 0.1), dx: 1, yt: [0, 0.1, 0.2, 0.3, 0.4, 0.5], dy: 1, xl: L('share of CAD p', 'KAH oranı p'), yl: 'G'});
+      const pts = []; for (let i = 0; i <= 100; i++) { const p = i / 100; pts.push([F.X(p), F.Y(2 * p * (1 - p))]); } line(ctx, pts, c.steel, 1.6);
+      if (k >= 1) dot(ctx, F.X(Q.p), F.Y(Q.G.g), 6, c.ink);
+      if (k >= 2) dot(ctx, F.X(v.pl), F.Y(Q.GL.g), 5, c.blue);
+      if (k >= 3) dot(ctx, F.X(v.pr), F.Y(Q.GR.g), 5, c.blue);
+      if (k >= 3) line(ctx, [[F.X(v.pl), F.Y(Q.GL.g)], [F.X(v.pr), F.Y(Q.GR.g)]], c.blue, 1, [3, 3]);
+      if (k >= 5) { dot(ctx, F.X(Q.p), F.Y(Q.gs), 5, c.accent); line(ctx, [[F.X(Q.p), F.Y(Q.gs)], [F.X(Q.p), F.Y(Q.G.g)]], c.accent, 1.5, [3, 3]); }
+    }}
+});
+
+/* 9. Predictive values and prevalence */
+partSteps('sc-9', {
+  inputs: [
+    {key: 'se', label: L('Sensitivity', 'Duyarlılık'), min: 0.5, max: 1, step: 0.01, value: 0.85, d: 2},
+    {key: 'sp', label: L('Specificity', 'Özgüllük'), min: 0.5, max: 1, step: 0.01, value: 0.9, d: 2},
+    {key: 'pi', label: L('Prevalence', 'Prevalans'), min: 0.005, max: 0.6, step: 0.005, value: 0.05, d: 3}],
+  presets: [{label: L('Prevalence 5 percent', 'Prevalans yüzde 5'), values: {se: 0.85, sp: 0.9, pi: 0.05}}, {label: L('Prevalence 30 percent', 'Prevalans yüzde 30'), values: {se: 0.85, sp: 0.9, pi: 0.3}}, {label: L('Screening, prevalence 1 percent', 'Tarama, prevalans yüzde 1'), values: {se: 0.85, sp: 0.9, pi: 0.01}}],
+  calc: v => { const pi = R(v.pi, 3), a = R(v.se * pi, 4), b = R(R(1 - v.sp, 2) * R(1 - pi, 3), 4), ppv = R(a / (a + b), 3), cc = R(v.sp * R(1 - pi, 3), 4), d = R(R(1 - v.se, 2) * pi, 4), npv = R(cc / (cc + d), 3);
+    return {pi, a, b, ppv, cc, d, npv}; },
+  steps: (v, Q) => [
+    {t: L('The true positives', 'Doğru pozitifler'), x: L('In a population of size 1: the patients with the condition who are called positive.', 'Büyüklüğü 1 olan bir toplulukta durumu taşıyan ve pozitif bulunan hastalar.'),
+     m: TeX`Se \cdot \pi = ${N(v.se, 2)} \times ${N(Q.pi, 3)} = ${NS(Q.a, 4)}`},
+    {t: L('The false positives', 'Yanlış pozitifler'), x: L('The patients without the condition who are called positive.', 'Durumu taşımayan ve pozitif bulunan hastalar.'),
+     m: TeX`(1 - Sp)(1 - \pi) = ${N(1 - v.sp, 2)} \times ${N(1 - Q.pi, 3)} = ${NS(Q.b, 4)}`},
+    {t: L('The positive predictive value', 'Pozitif öngörü değeri'), m: TeX`PPV = \frac{${NS(Q.a, 4)}}{${NS(Q.a, 4)} + ${NS(Q.b, 4)}} = ${N(Q.ppv, 3)}`,
+     q: {label: L('PPV, three decimals:', 'PPV, üç ondalık basamakla:'), ans: Q.ppv, tol: 0.0006}},
+    {t: L('The true negatives', 'Doğru negatifler'), m: TeX`Sp\,(1 - \pi) = ${N(v.sp, 2)} \times ${N(1 - Q.pi, 3)} = ${NS(Q.cc, 4)}`},
+    {t: L('The false negatives', 'Yanlış negatifler'), m: TeX`(1 - Se)\,\pi = ${N(1 - v.se, 2)} \times ${N(Q.pi, 3)} = ${NS(Q.d, 4)}`},
+    {t: L('The negative predictive value', 'Negatif öngörü değeri'), m: TeX`NPV = \frac{${NS(Q.cc, 4)}}{${NS(Q.cc, 4)} + ${NS(Q.d, 4)}} = ${N(Q.npv, 3)}`,
+     q: {label: L('NPV, three decimals:', 'NPV, üç ondalık basamakla:'), ans: Q.npv, tol: 0.0006},
+     r: L(`At a prevalence of ${TS(R(Q.pi * 100, 1), 1)} percent, ${TS(R(Q.ppv * 100, 1), 1)} percent of the positive calls and ${TS(R(Q.npv * 100, 1), 1)} percent of the negative calls are right.`, `Yüzde ${TS(R(Q.pi * 100, 1), 1)} prevalansta pozitif kararların yüzde ${TS(R(Q.ppv * 100, 1), 1)} kadarı, negatif kararların ise yüzde ${TS(R(Q.npv * 100, 1), 1)} kadarı doğrudur.`)}
+  ],
+  viz: {aspect: 0.34, label: L('PPV and NPV of the model against the prevalence', 'Modelin PPV ve NPV değerlerinin prevalansa göre değişimi'),
+    legend: () => [['PPV', 'var(--accent)'], ['NPV', 'var(--blue)']],
+    draw: (ctx, w, hh, v, Q, k) => {
+      const c = COL(), F = frame(ctx, w, hh, {x0: 0, x1: 0.6, y0: 0, y1: 1, xt: ticks(0, 0.6, 0.1), dx: 1, yt: [0, 0.25, 0.5, 0.75, 1], dy: 2, xl: L('prevalence', 'prevalans')});
+      const pp = [], np = []; for (let i = 1; i <= 120; i++) { const pi = i / 200; pp.push([F.X(pi), F.Y(v.se * pi / (v.se * pi + (1 - v.sp) * (1 - pi)))]); np.push([F.X(pi), F.Y(v.sp * (1 - pi) / (v.sp * (1 - pi) + (1 - v.se) * pi))]); }
+      line(ctx, pp, c.accent, 2); line(ctx, np, c.blue, 2);
+      line(ctx, [[F.X(Q.pi), F.Y(0)], [F.X(Q.pi), F.Y(1)]], c.line, 1, [3, 3]);
+      if (k >= 2) dot(ctx, F.X(Q.pi), F.Y(Q.ppv), 5, c.accent); if (k >= 5) dot(ctx, F.X(Q.pi), F.Y(Q.npv), 5, c.blue);
+    }}
+});
+
+/* 10. SMOTE */
+partSteps('sc-10', {
+  inputs: [
+    {key: 'x1', label: L('Patient: LVEF (z)', 'Hasta: LVEF (z)'), min: -3, max: 3, step: 0.1, value: 1.2, d: 1},
+    {key: 'y1', label: L('Patient: log NT-proBNP (z)', 'Hasta: log NT-proBNP (z)'), min: -3, max: 3, step: 0.1, value: -0.5, d: 1},
+    {key: 'x2', label: L('Neighbour: LVEF (z)', 'Komşu: LVEF (z)'), min: -3, max: 3, step: 0.1, value: 1.8, d: 1},
+    {key: 'y2', label: L('Neighbour: log NT-proBNP (z)', 'Komşu: log NT-proBNP (z)'), min: -3, max: 3, step: 0.1, value: 0.1, d: 1},
+    {key: 'lam', label: 'λ', min: 0, max: 1, step: 0.05, value: 0.4, d: 2}],
+  presets: [{label: LEC, values: {x1: 1.2, y1: -0.5, x2: 1.8, y2: 0.1, lam: 0.4}}, {label: L('The midpoint', 'Orta nokta'), values: {x1: 1.2, y1: -0.5, x2: 1.8, y2: 0.1, lam: 0.5}}, {label: L('A distant neighbour', 'Uzak bir komşu'), values: {x1: -1, y1: 1.5, x2: 2, y2: -1.5, lam: 0.4}}],
+  calc: v => { const dx = R(v.x2 - v.x1, 2), dy = R(v.y2 - v.y1, 2), sx = R(v.lam * dx, 3), sy = R(v.lam * dy, 3); return {dx, dy, sx, sy, nx: R(v.x1 + sx, 3), ny: R(v.y1 + sy, 3)}; },
+  steps: (v, Q) => [
+    {t: L('From the patient to the neighbour', 'Hastadan komşuya'), m: TeX`\mathbf{x}_{nn} - \mathbf{x}_i = ${VEC([v.x2, v.y2], 1)} - ${VEC([v.x1, v.y1], 1)} = ${VEC([Q.dx, Q.dy], 2)}`},
+    {t: L('A share λ of the way', 'Yolun λ kadarı'), m: TeX`\lambda\,(\mathbf{x}_{nn} - \mathbf{x}_i) = ${N(v.lam, 2)} \times ${VEC([Q.dx, Q.dy], 2)} = ${VEC([Q.sx, Q.sy], 3)}`},
+    {t: L('The synthetic patient', 'Sentetik hasta'), m: TeX`\mathbf{x}_{new} = ${VEC([v.x1, v.y1], 1)} + ${VEC([Q.sx, Q.sy], 3)} = ${VEC([Q.nx, Q.ny], 3)}`,
+     q: {label: L('First value (LVEF, z), three decimals:', 'Birinci değer (LVEF, z), üç ondalık basamakla:'), ans: Q.nx, tol: 0.0006},
+     r: L('The new patient lies on the line between the two patients, at the share λ of the way.', 'Yeni hasta iki hastayı birleştiren doğrunun üzerinde, yolun λ kadarı ilerisinde yer almaktadır.')}
+  ],
+  viz: {aspect: 0.42, label: L('The two patients and the synthetic patient', 'İki hasta ve sentetik hasta'),
+    legend: () => [[L('patient and neighbour', 'hasta ve komşu'), 'var(--blue)'], [L('synthetic patient', 'sentetik hasta'), 'var(--accent)']],
+    draw: (ctx, w, hh, v, Q, k) => {
+      const c = COL(), F = frame(ctx, w, hh, {x0: -3, x1: 3, y0: -3, y1: 3, xt: ticks(-3, 3, 1), yt: ticks(-3, 3, 1), xl: L('LVEF (z)', 'LVEF (z)'), yl: 'log NT-proBNP (z)'});
+      line(ctx, [[F.X(v.x1), F.Y(v.y1)], [F.X(v.x2), F.Y(v.y2)]], c.line, 1.5, [4, 4]);
+      if (k >= 1) arrow(ctx, F.X(v.x1), F.Y(v.y1), F.X(v.x1 + Q.sx), F.Y(v.y1 + Q.sy), c.orange, 2);
+      dot(ctx, F.X(v.x1), F.Y(v.y1), 6, c.blue); dot(ctx, F.X(v.x2), F.Y(v.y2), 6, c.blue);
+      label(ctx, 'xᵢ', F.X(v.x1) + 8, F.Y(v.y1) - 10, c.blue); label(ctx, 'xₙₙ', F.X(v.x2) + 8, F.Y(v.y2) - 10, c.blue);
+      if (k >= 2) dot(ctx, F.X(Q.nx), F.Y(Q.ny), 6, c.accent);
+    }}
+});
+
+/* 11. k-means on one variable */
+partSteps('sc-11', {
+  inputs: [25, 30, 35, 55, 60, 65].map((t, i) => ({key: 'x' + i, label: L(`LVEF of patient ${i + 1}`, `${i + 1}. hastanın LVEF değeri`), min: 10, max: 80, step: 1, value: t, unit: '%'}))
+    .concat([{key: 'c1', label: L('Start of centre 1', '1. merkezin başlangıcı'), min: 10, max: 80, step: 1, value: 30, unit: '%'}, {key: 'c2', label: L('Start of centre 2', '2. merkezin başlangıcı'), min: 10, max: 80, step: 1, value: 35, unit: '%'},
+      {key: 'who', label: L('Silhouette of patient', 'Siluet değeri hesaplanan hasta'), options: [1, 2, 3, 4, 5, 6].map(i => L('patient ', '') + i + L('', '. hasta')), value: 2}]),
+  presets: [{label: LEC, values: {x0: 25, x1: 30, x2: 35, x3: 55, x4: 60, x5: 65, c1: 30, c2: 35, who: 2}}, {label: L('Distant starting centres', 'Uzak başlangıç merkezleri'), values: {x0: 25, x1: 30, x2: 35, x3: 55, x4: 60, x5: 65, c1: 20, c2: 70, who: 2}}, {label: L('No clear groups', 'Belirgin grup yok'), values: {x0: 25, x1: 34, x2: 41, x3: 47, x4: 56, x5: 63, c1: 30, c2: 35, who: 2}}],
+  calc: v => {
+    const x = [v.x0, v.x1, v.x2, v.x3, v.x4, v.x5]; let c = [v.c1, v.c2], prev = null; const rounds = [];
+    for (let r = 0; r < 12; r++) {
+      const a = x.map(t => Math.abs(t - c[0]) <= Math.abs(t - c[1]) ? 0 : 1);
+      if (prev && a.every((t, i) => t === prev[i])) { rounds.push({a, c: c.slice(), stop: true}); break; }
+      const nc = [0, 1].map(kk => { const m = x.filter((t, i) => a[i] === kk); return m.length ? R(sum(m) / m.length, 2) : c[kk]; });
+      rounds.push({a, c: c.slice(), nc, stop: false}); prev = a; c = nc;
+    }
+    const fin = rounds[rounds.length - 1], A = fin.a, C = fin.c, sq = x.map((t, i) => R((t - C[A[i]]) * (t - C[A[i]]), 4)), wcss = R(sum(sq), 2);
+    const i = v.who, own = x.filter((t, j) => j !== i && A[j] === A[i]), oth = x.filter((t, j) => A[j] !== A[i]);
+    const da = own.map(t => Math.abs(t - x[i])), db = oth.map(t => Math.abs(t - x[i])), a = own.length ? R(sum(da) / own.length, 2) : null, b = oth.length ? R(sum(db) / oth.length, 2) : null;
+    const s = a == null || b == null ? 0 : R((b - a) / Math.max(a, b), 2);
+    return {x, rounds, A, C, sq, wcss, i, da, db, a, b, s};
+  },
+  steps: (v, Q) => {
+    const grp = (a, kk) => '\\{' + Q.x.filter((t, i) => a[i] === kk).map(t => NB(NS(t, 0))).join(AS) + '\\}';
+    const mean = (a, kk) => { const m = Q.x.filter((t, i) => a[i] === kk); return m.length ? TeX`\frac{${plus(m, 0)}}{${m.length}}` : ''; };
+    const st = Q.rounds.map((rd, r) => rd.stop
+      ? {t: L(`Round ${r + 1}: no change`, `${r + 1}. tur: Değişiklik yok`), x: L('No patient changes cluster, so the algorithm stops.', 'Hiçbir hasta küme değiştirmediği için algoritma durmaktadır.'),
+         m: TeX`\mu_1 = ${NS(rd.c[0], 2)}: \ C_1 = ${grp(rd.a, 0)}${QS}\mu_2 = ${NS(rd.c[1], 2)}: \ C_2 = ${grp(rd.a, 1)}`}
+      : {t: L(`Round ${r + 1}: assign and move`, `${r + 1}. tur: Atama ve taşıma`), x: L(`Each patient goes to the nearer of the centres ${TS(rd.c[0], 2)} and ${TS(rd.c[1], 2)}; each centre moves to the mean of its patients.`, `Her hasta ${TS(rd.c[0], 2)} ve ${TS(rd.c[1], 2)} merkezlerinden yakın olana atanmakta, her merkez de hastalarının ortalamasına taşınmaktadır.`),
+         m: TeX`\begin{aligned} C_1 &= ${grp(rd.a, 0)}, & \mu_1 &= ${mean(rd.a, 0) || NS(rd.c[0], 2)} = ${NS(rd.nc[0], 2)} \\ C_2 &= ${grp(rd.a, 1)}, & \mu_2 &= ${mean(rd.a, 1) || NS(rd.c[1], 2)} = ${NS(rd.nc[1], 2)} \end{aligned}`});
+    const xi = Q.x[Q.i];
+    st.push({t: L('The within-cluster sum of squares', 'Küme içi kareler toplamı'), m: TeX`WCSS = ${plus(Q.sq, 2)} = ${NS(Q.wcss, 2)}`, q: {label: L('WCSS, two decimals:', 'WCSS, iki ondalık basamakla:'), ans: Q.wcss, tol: 0.006}});
+    st.push({t: L(`a(i): patient ${Q.i + 1} and its own cluster`, `a(i): ${Q.i + 1}. hasta ve kendi kümesi`),
+      m: Q.a == null ? TeX`a(i)\ ${TT(L('is undefined: the patient is alone in its cluster', 'tanımsızdır: Hasta kümesinde yalnızdır'))}` : TeX`a(i) = \frac{${plus(Q.da, 0)}}{${Q.da.length}} = ${NS(Q.a, 2)}`});
+    st.push({t: L('b(i): the other cluster', 'b(i): Diğer küme'), m: Q.b == null ? TeX`b(i)\ ${TT(L('is undefined', 'tanımsızdır'))}` : TeX`b(i) = \frac{${plus(Q.db, 0)}}{${Q.db.length}} = ${NS(Q.b, 2)}`});
+    st.push({t: L('The silhouette', 'Siluet'), m: Q.a == null || Q.b == null ? TeX`s(i) = 0` : TeX`s(i) = \frac{${NS(Q.b, 2)} - ${NS(Q.a, 2)}}{${NS(Math.max(Q.a, Q.b), 2)}} = ${N(Q.s, 2)}`,
+      q: Q.a == null || Q.b == null ? null : {label: L('Silhouette, two decimals:', 'Siluet, iki ondalık basamakla:'), ans: Q.s, tol: 0.006},
+      r: L(`The patient at ${xi} percent has a silhouette of ${T(Q.s, 2)}.`, `Yüzde ${xi} LVEF değerindeki hastanın siluet değeri ${T(Q.s, 2)} olarak bulunmaktadır.`)});
+    return st;
+  },
+  viz: {aspect: 0.22, label: L('The patients, the centres and the clusters', 'Hastalar, merkezler ve kümeler'),
+    legend: () => [[L('cluster 1', '1. küme'), 'var(--blue)'], [L('cluster 2', '2. küme'), 'var(--orange)'], [L('centres', 'merkezler'), 'var(--accent)']],
+    draw: (ctx, w, hh, v, Q, k) => {
+      const c = COL(), F = frame(ctx, w, hh, {x0: 10, x1: 80, y0: 0, y1: 1, xt: ticks(10, 80, 10), yt: [], xl: 'LVEF (%)', pad: {l: 14, r: 14, t: 10}});
+      const rd = Q.rounds[Math.min(k, Q.rounds.length - 1)], cen = k < Q.rounds.length ? rd.c : Q.C, asg = k < Q.rounds.length ? rd.a : Q.A;
+      Q.x.forEach((t, i) => dot(ctx, F.X(t), F.Y(0.45), 7, asg[i] ? c.orange : c.blue));
+      cen.forEach(m => { ctx.save(); ctx.fillStyle = c.accent; ctx.beginPath(); ctx.moveTo(F.X(m), F.Y(0.82)); ctx.lineTo(F.X(m) - 7, F.Y(0.82) - 12); ctx.lineTo(F.X(m) + 7, F.Y(0.82) - 12); ctx.closePath(); ctx.fill(); ctx.restore(); });
+      if (k < Q.rounds.length && !rd.stop) rd.nc.forEach((m, j) => { if (Math.abs(m - rd.c[j]) > 0.01) arrow(ctx, F.X(rd.c[j]), F.Y(0.72), F.X(m), F.Y(0.72), c.accent, 1.5); });
+    }}
+});
+
+/* 12. The neighbour probabilities of t-SNE */
+partSteps('sc-12', {
+  inputs: [
+    {key: 'sg', label: 'σ₁', min: 0.2, max: 3, step: 0.05, value: 1, d: 2},
+    {key: 'd2', label: L('Distance to patient 2', '2. hastaya uzaklık'), min: 0.1, max: 5, step: 0.1, value: 0.5, d: 1},
+    {key: 'd3', label: L('Distance to patient 3', '3. hastaya uzaklık'), min: 0.1, max: 5, step: 0.1, value: 1, d: 1},
+    {key: 'd4', label: L('Distance to patient 4', '4. hastaya uzaklık'), min: 0.1, max: 5, step: 0.1, value: 3, d: 1},
+    {key: 'y2', label: L('Map position of patient 2', '2. hastanın haritadaki konumu'), min: 0, max: 6, step: 0.1, value: 0.6, d: 1},
+    {key: 'y3', label: L('Map position of patient 3', '3. hastanın haritadaki konumu'), min: 0, max: 6, step: 0.1, value: 1.2, d: 1},
+    {key: 'y4', label: L('Map position of patient 4', '4. hastanın haritadaki konumu'), min: 0, max: 6, step: 0.1, value: 4, d: 1}],
+  presets: [{label: L('The example', 'Örnek'), values: {sg: 1, d2: 0.5, d3: 1, d4: 3, y2: 0.6, y3: 1.2, y4: 4}}, {label: L('A narrow curve, σ₁ = 0.3', 'Dar bir eğri, σ₁ = 0,3'), values: {sg: 0.3}}, {label: L('A wide curve, σ₁ = 2.5', 'Geniş bir eğri, σ₁ = 2,5'), values: {sg: 2.5}}],
+  calc: v => {
+    const d = [v.d2, v.d3, v.d4], g = d.map(t => R(Math.exp(-t * t / (2 * v.sg * v.sg)), 4)), sg = R(sum(g), 4), p = g.map(t => R(t / sg, 3));
+    const y = [0, v.y2, v.y3, v.y4], pairs = [[0, 1], [0, 2], [0, 3], [1, 2], [1, 3], [2, 3]], dd = pairs.map(([i, j]) => R(Math.abs(y[i] - y[j]), 2)), wq = dd.map(t => R(1 / (1 + t * t), 4));
+    const S = R(2 * sum(wq), 4), q = wq.slice(0, 3).map(t => R(t / S, 4)), qs = R(sum(q), 4), qn = q.map(t => R(t / qs, 3));
+    return {d, g, sg, p, pairs, dd, wq, S, q, qn};
+  },
+  steps: (v, Q) => [
+    {t: L('The Gaussian weights around patient 1', '1. hastanın çevresindeki Gauss ağırlıkları'), m: TeX`\begin{aligned} ` + Q.d.map((t, j) => TeX`j = ${j + 2}: \quad \exp\left(-\frac{${NS(t, 1)}^2}{2 \times ${NS(v.sg, 2)}^2}\right) &= ${NS(Q.g[j], 4)}`).join(' \\\\ ') + TeX` \end{aligned}`},
+    {t: L('Their sum', 'Toplamları'), m: TeX`${plus(Q.g, 4)} = ${NS(Q.sg, 4)}`},
+    {t: L('The probabilities in the original space', 'Özgün uzaydaki olasılıklar'), m: TeX`p_{2|1} = ${N(Q.p[0], 3)}${QD}p_{3|1} = ${N(Q.p[1], 3)}${QD}p_{4|1} = ${N(Q.p[2], 3)}`,
+     q: {label: L('p(2|1), three decimals:', 'p(2|1), üç ondalık basamakla:'), ans: Q.p[0], tol: 0.0006}},
+    {t: L('The weights on the map', 'Haritadaki ağırlıklar'), x: L('All six pairs of the four patients, with the weight \\((1 + d^2)^{-1}\\).', 'Dört hastanın altı çiftinin tamamı, \\((1 + d^2)^{-1}\\) ağırlığıyla.'),
+     m: TeX`\begin{aligned} ` + Q.pairs.map(([i, j], n) => TeX`(${i + 1},${j + 1}):\ d = ${NS(Q.dd[n], 2)}, \ (1 + d^2)^{-1} = ${NS(Q.wq[n], 4)}`).join(' \\\\ ') + TeX` \end{aligned}`},
+    {t: L('The sum over all ordered pairs', 'Bütün sıralı çiftler üzerinden toplam'), x: L('Each pair counts twice, as (k, l) and as (l, k).', 'Her çift iki kez sayılmaktadır: (k, l) ve (l, k).'), m: TeX`\sum_{k \ne l} = 2 \times (${plus(Q.wq, 4)}) = ${NS(Q.S, 4)}`},
+    {t: L('The probabilities on the map', 'Haritadaki olasılıklar'), m: TeX`q_{12} = ${N(Q.q[0], 4)}${QD}q_{13} = ${N(Q.q[1], 4)}${QD}q_{14} = ${N(Q.q[2], 4)}`,
+     r: L(`Scaled to the same total as the \\(p_{j|1}\\), they are ${TL(Q.qn, 3)}.`, `\\(p_{j|1}\\) değerleriyle aynı toplama ölçeklendiğinde bu değerler ${TL(Q.qn, 3)} olmaktadır.`)}
+  ],
+  viz: {aspect: 0.3, label: L('The probabilities in the original space and on the map', 'Özgün uzaydaki ve haritadaki olasılıklar'),
+    legend: () => [[L('p(j|1), original space', 'p(j|1), özgün uzay'), 'var(--blue)'], [L('q(1j), map, same total', 'q(1j), harita, aynı toplam'), 'var(--orange)']],
+    draw: (ctx, w, hh, v, Q, k) => {
+      const c = COL(), F = frame(ctx, w, hh, {x0: 1.4, x1: 4.6, y0: 0, y1: 1, xt: [], yt: [0, 0.25, 0.5, 0.75, 1], dy: 2});
+      [2, 3, 4].forEach((j, n) => { const x = F.X(j); label(ctx, L('patient ', '') + j + L('', '. hasta'), x, F.Y(0) + 14, c.steel, 'center');
+        if (k >= 2) { ctx.save(); ctx.fillStyle = c.blue; ctx.fillRect(x - 22, F.Y(Q.p[n]), 20, F.Y(0) - F.Y(Q.p[n])); ctx.restore(); }
+        if (k >= 5) { ctx.save(); ctx.fillStyle = c.orange; ctx.fillRect(x + 2, F.Y(Q.qn[n]), 20, F.Y(0) - F.Y(Q.qn[n])); ctx.restore(); } });
+    }}
+});
+
+/* 13. and 14. Ten patients followed for up to 12 months */
+const TIMES = [2, 3, 3, 5, 6, 8, 9, 11, 12, 12], EV0 = [1, 1, 0, 1, 0, 1, 0, 1, 0, 0];
+const km = (idx, ev) => { const ts = [...new Set(idx.filter(i => ev[i]).map(i => TIMES[i]))].sort((a, b) => a - b); let S = 1; const out = [];
+  ts.forEach(t => { const n = idx.filter(i => TIMES[i] >= t).length, d = idx.filter(i => TIMES[i] === t && ev[i]).length, S1 = R(S * (n - d) / n, 3); out.push({t, n, d, S0: S, S: S1}); S = S1; }); return out; };
+const kmCurve = (ctx, F, rows, idx, ev, col) => {
+  const pts = [[F.X(0), F.Y(1)]]; let S = 1; rows.forEach(r => { pts.push([F.X(r.t), F.Y(S)]); pts.push([F.X(r.t), F.Y(r.S)]); S = r.S; }); pts.push([F.X(12.5), F.Y(S)]); line(ctx, pts, col, 2);
+  idx.filter(i => !ev[i]).forEach(i => { const t = TIMES[i], s = rows.filter(r => r.t <= t).reduce((a, r) => r.S, 1); line(ctx, [[F.X(t), F.Y(s) - 6], [F.X(t), F.Y(s) + 6]], col, 1.8); });
+};
+const EVOPT = [L('event', 'olay'), L('censored', 'sansür')];
+partSteps('sc-13', {
+  inputs: TIMES.map((t, i) => ({key: 'e' + i, label: L(`Patient ${i + 1}, ${t} months`, `${i + 1}. hasta, ${t}. ay`), options: EVOPT, value: EV0[i] ? 0 : 1})),
+  presets: [{label: LEC, values: Object.fromEntries(EV0.map((e, i) => ['e' + i, e ? 0 : 1]))}, {label: L('No censoring', 'Sansür yok'), values: Object.fromEntries(TIMES.map((t, i) => ['e' + i, 0]))}, {label: L('Many censored early', 'Erken sansürlenen çok hasta'), values: Object.fromEntries([0, 1, 1, 1, 0, 0, 0, 0, 1, 1].map((e, i) => ['e' + i, e]))}],
+  calc: v => { const ev = TIMES.map((t, i) => v['e' + i] === 0 ? 1 : 0); return {ev, rows: km(TIMES.map((t, i) => i), ev)}; },
+  steps: (v, Q) => {
+    if (!Q.rows.length) return [{t: L('No events', 'Olay yok'), m: TeX`S(t) = 1`, r: L('Without events, the curve stays at 1.', 'Olay olmadığında eğri 1\'de kalmaktadır.')}];
+    const st = Q.rows.map((r, j) => ({t: L(`Month ${r.t}`, `${r.t}. ay`),
+      x: L(`${r.n} patients are at risk just before month ${r.t}, and ${r.d} of them have the event.`, `${r.t}. aydan hemen önce risk altında ${r.n} hasta bulunmaktadır; bunların ${r.d} tanesinde olay görülmektedir.`),
+      m: TeX`n = ${r.n}, \ d = ${r.d}: \quad S = ${N(r.S0, 3)} \times \frac{${r.n} - ${r.d}}{${r.n}} = ${N(r.S, 3)}`,
+      q: j === 1 ? {label: L(`S after month ${r.t}, three decimals:`, `${r.t}. aydan sonraki S, üç ondalık basamakla:`), ans: r.S, tol: 0.0006} : null}));
+    const last = Q.rows[Q.rows.length - 1];
+    st[st.length - 1].r = L(`The estimate falls to ${T(last.S, 3)} after month ${last.t}; the censored patients only shrink the number at risk.`, `Kestirim ${last.t}. aydan sonra ${T(last.S, 3)} değerine inmektedir; sansürlenmiş hastalar yalnızca risk altındaki hasta sayısını azaltmaktadır.`);
+    return st;
+  },
+  viz: {aspect: 0.32, label: L('The Kaplan-Meier curve with a tick for each censored patient', 'Her sansürlenmiş hasta için bir çentikle Kaplan-Meier eğrisi'),
+    legend: () => [['S(t)', 'var(--accent)']],
+    draw: (ctx, w, hh, v, Q, k) => { const c = COL(), F = frame(ctx, w, hh, {x0: 0, x1: 12.5, y0: 0, y1: 1.05, xt: ticks(0, 12, 2), yt: [0, 0.25, 0.5, 0.75, 1], dy: 2, xl: L('months', 'ay'), yl: 'S(t)'});
+      kmCurve(ctx, F, Q.rows.slice(0, k + 1), TIMES.map((t, i) => i), Q.ev, c.accent); }}
+});
+const G0 = [0, 0, 1, 0, 1, 0, 1, 1, 0, 1];
+partSteps('sc-14', {
+  inputs: TIMES.map((t, i) => ({key: 'g' + i, label: L(`Patient ${i + 1}, ${t} months, `, `${i + 1}. hasta, ${t}. ay, `) + (EV0[i] ? L('event', 'olay') : L('censored', 'sansür')), options: [L('group A', 'A grubu'), L('group B', 'B grubu')], value: G0[i]})),
+  presets: [{label: L('The example', 'Örnek'), values: Object.fromEntries(G0.map((g, i) => ['g' + i, g]))}, {label: L('Mixed groups', 'Karışık gruplar'), values: Object.fromEntries([0, 1, 0, 1, 0, 1, 0, 1, 0, 1].map((g, i) => ['g' + i, g]))}],
+  calc: v => {
+    const g = TIMES.map((t, i) => v['g' + i]), ts = [...new Set(TIMES.filter((t, i) => EV0[i]))].sort((a, b) => a - b);
+    const rows = ts.map(t => { const atr = TIMES.map((u, i) => u >= t), nA = atr.filter((x, i) => x && g[i] === 0).length, n = atr.filter(x => x).length, d = TIMES.filter((u, i) => u === t && EV0[i]).length;
+      return {t, nA, n, d, e: n ? R(d * nA / n, 3) : 0}; });
+    const EA = R(sum(rows.map(r => r.e)), 3), D = sum(EV0), OA = TIMES.filter((t, i) => EV0[i] && g[i] === 0).length, EB = R(D - EA, 3), OB = D - OA;
+    const tA = EA > 0 ? R((OA - EA) * (OA - EA) / EA, 3) : 0, tB = EB > 0 ? R((OB - EB) * (OB - EB) / EB, 3) : 0, X2 = R(tA + tB, 3), p = R(chi2p(X2, 1), 3);
+    const idx = k2 => TIMES.map((t, i) => i).filter(i => g[i] === k2);
+    return {g, rows, EA, D, OA, EB, OB, tA, tB, X2, p, kA: km(idx(0), EV0), kB: km(idx(1), EV0), iA: idx(0), iB: idx(1)};
+  },
+  steps: (v, Q) => [
+    {t: L('The expected events of group A, time by time', 'A grubunun beklenen olayları, zaman zaman'), x: L('At every time of an event, the events are split in proportion to the patients of group A at risk.', 'Her olay zamanında olaylar, risk altındaki A grubu hastalarının oranında paylaştırılmaktadır.'),
+     m: TeX`\begin{aligned} ` + Q.rows.map(r => TeX`t = ${r.t}: \quad d\,\frac{n_A}{n} &= ${r.d} \times \frac{${r.nA}}{${r.n}} = ${N(r.e, 3)}`).join(' \\\\ ') + TeX` \end{aligned}`},
+    {t: L('The expected and observed events', 'Beklenen ve gözlenen olaylar'), x: L('Group B receives the rest of the events.', 'Olayların geri kalanı B grubuna düşmektedir.'),
+     m: TeX`E_A = ${plus(Q.rows.map(r => r.e), 3)} = ${N(Q.EA, 3)}${QD}O_A = ${Q.OA}; \qquad E_B = ${Q.D} - ${N(Q.EA, 3)} = ${N(Q.EB, 3)}${QD}O_B = ${Q.OB}`,
+     q: {label: L('E of group A, three decimals:', 'A grubunun E değeri, üç ondalık basamakla:'), ans: Q.EA, tol: 0.0006}},
+    {t: L('The two terms of the statistic', 'İstatistiğin iki terimi'), m: TeX`\frac{(${Q.OA} - ${N(Q.EA, 3)})^2}{${N(Q.EA, 3)}} = ${N(Q.tA, 3)}${QS}\frac{(${Q.OB} - ${N(Q.EB, 3)})^2}{${N(Q.EB, 3)}} = ${N(Q.tB, 3)}`},
+    {t: L('The statistic and the p-value', 'İstatistik ve p değeri'), m: TeX`X^2 = ${N(Q.tA, 3)} + ${N(Q.tB, 3)} = ${N(Q.X2, 3)}${QD}df = 1${QD}p = ${N(Q.p, 3)}`,
+     q: {label: L('X², three decimals:', 'X², üç ondalık basamakla:'), ans: Q.X2, tol: 0.0006},
+     r: Q.p < 0.05 ? L('The p-value lies below 0.05: The curves differ more than chance would explain.', 'p değeri 0,05\'in altındadır: Eğriler rastlantının açıklayabileceğinden daha fazla farklıdır.') : L('The p-value lies above 0.05: With only ten patients, the difference may be due to chance.', 'p değeri 0,05\'in üzerindedir: Yalnızca on hastada fark rastlantıdan kaynaklanabilmektedir.')}
+  ],
+  viz: {aspect: 0.32, label: L('The Kaplan-Meier curves of the two groups', 'İki grubun Kaplan-Meier eğrileri'),
+    legend: () => [[L('group A', 'A grubu'), 'var(--blue)'], [L('group B', 'B grubu'), 'var(--orange)']],
+    draw: (ctx, w, hh, v, Q, k) => { const c = COL(), F = frame(ctx, w, hh, {x0: 0, x1: 12.5, y0: 0, y1: 1.05, xt: ticks(0, 12, 2), yt: [0, 0.25, 0.5, 0.75, 1], dy: 2, xl: L('months', 'ay'), yl: 'S(t)'});
+      kmCurve(ctx, F, Q.kA, Q.iA, EV0, c.blue); kmCurve(ctx, F, Q.kB, Q.iB, EV0, c.orange); }}
+});
+})();
+</script>
+</body></html>

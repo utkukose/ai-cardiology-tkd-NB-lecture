@@ -1,0 +1,743 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hafta 9: Formül rehberi | Kardiyologlar için Python ile Yapay Zekâ</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>:root{
+  --ink:#231A1A; --paper:#FBF7F6; --panel:#FFFFFF; --steel:#5E5454; --line:#E7D9D7; --grid:#F3E8E6;
+  --accent:#9B1B1B; --accent2:#C0392B; --ok:#2E7D4F; --bad:#B0302A; --band:rgba(155,27,27,.07);
+  --blue:#1F5F8B; --orange:#C76A12; --orangebg:#FFF4E8; --bluebg:#EEF4FA; --casebg:#FCEFEF; --teal:#0E7A78; --tealbg:#EAF5F4;
+  --sans:'Atkinson Hyperlegible',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --head:'Barlow Semi Condensed','Arial Narrow','Segoe UI',sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root{
+  --ink:#EEE6E6; --paper:#141012; --panel:#1D1719; --steel:#B5A9A9; --line:#3A2E30; --grid:#2A2124;
+  --accent:#E5797B; --accent2:#F09A8E; --ok:#6CC08F; --bad:#EF8A80; --band:rgba(229,121,123,.12);
+  --blue:#7DB4DD; --orange:#F0A35A; --orangebg:#2B2016; --bluebg:#16222E; --casebg:#2A1A1C; --teal:#5FC4BE; --tealbg:#122322;
+}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.62 var(--sans)}
+a{color:var(--blue);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:940px;margin:0 auto;padding:22px 20px 70px}
+header.top{border-bottom:3px solid var(--accent);padding-bottom:14px;margin-bottom:20px;position:relative}
+header.top .course{margin:0;color:var(--steel);font-size:.92rem}
+header.top h1{font-family:var(--head);font-weight:600;font-size:clamp(1.8rem,4.4vw,2.7rem);line-height:1.08;margin:.3rem 0 .3rem}
+header.top .sub{margin:0 0 .4rem;font-size:1.05rem;color:var(--steel)}
+header.top .who{margin:0;font-size:.9rem;color:var(--steel)}
+header.top nav{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px 14px}
+header.top nav a{font-size:.95rem}
+header.top .lang{position:absolute;right:0;top:0;font-size:.85rem}
+h2{font-family:var(--head);font-weight:600;font-size:1.7rem;line-height:1.15;margin:2.2rem 0 .55rem;scroll-margin-top:40px;color:var(--ink)}
+h2 .num{color:var(--accent);margin-right:.35rem}
+h3{font-family:var(--head);font-weight:600;font-size:1.25rem;margin:1.3rem 0 .4rem;scroll-margin-top:40px}
+p,li{max-width:74ch;overflow-wrap:break-word}
+.small{font-size:.86rem;color:var(--steel)}
+code,pre{font-family:var(--mono);font-size:.86em}
+code{background:var(--band);padding:.06em .3em;border-radius:3px;overflow-wrap:anywhere}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.93rem;background:var(--panel)}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:var(--band)}
+.tablewrap{overflow-x:auto}
+.eq{overflow-x:auto;overflow-y:hidden;margin:.8rem 0;padding:.2rem 0;text-align:center}
+.sym{font-size:.9rem;margin:.3rem 0 1rem}
+.sym td:first-child{white-space:nowrap;width:1%}
+.box{border-radius:8px;padding:12px 16px;margin:1.1rem 0;border:1px solid var(--line)}
+.box p{margin:.35rem 0}
+.box .t{font-family:var(--head);font-weight:600;font-size:1.08rem;margin:0 0 .25rem}
+.btn{display:inline-block;border:1px solid currentColor;border-radius:999px;padding:4px 14px;margin-top:6px;font-size:.92rem;text-decoration:none;cursor:pointer;background:transparent;color:inherit;font-family:var(--sans)}
+ol.refs{font-size:.88rem;padding-left:1.6rem}
+ol.refs li{margin:.35rem 0;max-width:none}
+ol.refs li:target{background:var(--band)}
+footer{margin-top:3rem;border-top:2px solid var(--line);padding-top:1rem;font-size:.86rem;color:var(--steel);text-align:center}
+footer p{max-width:none;margin:.2rem 0}
+mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
+mjx-container:not([display="true"]){max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle}
+@media (max-width:480px){body{font-size:16px}.wrap{padding:16px 14px 60px}th,td{padding:5px 6px}}
+.trbanner{position:sticky;top:0;z-index:20;background:#9B1B1B;color:#fff;text-align:center;padding:9px 14px;font-size:1rem;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.trbanner a{color:#fff;font-weight:700;margin-left:.4rem;white-space:nowrap}
+select{max-width:100%}
+a.nbref{scroll-margin-top:35vh;white-space:normal}
+/* formula guide */
+.intro{max-width:74ch}
+.ftoc{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 16px 8px;margin:1.2rem 0}
+.ftoc .t{font-family:var(--head);font-weight:600;font-size:1.12rem;margin:0 0 .2rem}
+.ftoc .tg{font-family:var(--head);font-weight:600;color:var(--steel);margin:.6rem 0 .1rem}
+.ftoc ol{margin:.1rem 0 .2rem;padding-left:2.1rem}
+.ftoc li{margin:.12rem 0}
+.fsec{border-top:2px solid var(--line);margin-top:2.6rem;scroll-margin-top:40px}
+.fsec>h2{margin-top:1.1rem}
+.fsec .fwhere{font-size:.9rem;color:var(--steel);margin:.15rem 0 .8rem}
+.fsec .fwhere a{white-space:nowrap}
+.fsec .eq{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:.4rem .6rem}
+.calcintro{margin-bottom:.3rem}
+/* step-by-step calculators */
+.stepcalc{background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:8px;padding:12px 14px;margin:12px 0 18px;outline:none}
+.scbench{margin:0 0 10px}
+.scrow{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:flex-end}
+.scc{display:flex;flex-direction:column;gap:2px;min-width:160px;flex:1}
+.scc label{font-size:.86rem;color:var(--steel)}
+.scc output{font-family:var(--mono);font-size:.85rem;color:var(--ink)}
+.scc select{font-family:var(--sans);font-size:.88rem;padding:4px 6px;border-radius:6px;border:1px solid var(--line);background:var(--paper);color:var(--ink)}
+.scc input[type=range]{width:100%;accent-color:var(--accent)}
+.sc-presets{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0 0}
+.sc-presets .btn{font-size:.85rem;padding:3px 10px;margin-top:0}
+.stepcalc .btn{color:var(--accent);margin-top:0}
+.stepcalc .btn.ghost{border-color:var(--line);color:var(--ink)}
+.stepcalc .btn:disabled{opacity:.45;cursor:default}
+canvas.scpaper{display:block;width:100%;background:var(--panel);border:1px solid var(--line);border-radius:6px;margin:4px 0 2px}
+.sclegend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.84rem;color:var(--steel);margin:4px 0 0}
+.sclegend i{display:inline-block;width:14px;height:4px;margin-right:5px;vertical-align:middle;border-radius:2px}
+ol.sc-steps{list-style:none;margin:8px 0 0;padding:0}
+ol.sc-steps li{border:1px solid var(--line);border-left:4px solid var(--line);border-radius:0 6px 6px 0;padding:8px 12px;margin:8px 0;background:var(--paper);max-width:none}
+ol.sc-steps li.cur{border-left-color:var(--accent);background:var(--panel);box-shadow:0 1px 8px rgba(0,0,0,.07)}
+ol.sc-steps li.new{animation:scin .35s ease}
+ol.sc-steps li.chg .sc-m{animation:scflash .9s ease}
+@keyframes scin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes scflash{from{background:var(--band)}to{background:transparent}}
+@media (prefers-reduced-motion:reduce){ol.sc-steps li.new,ol.sc-steps li.chg .sc-m{animation:none}}
+.sc-st{font-weight:700;font-size:.97rem}
+.sc-st .sc-n{display:inline-block;min-width:4.6em;color:var(--accent);font-family:var(--head);font-weight:600}
+.sc-x{font-size:.93rem;color:var(--steel);margin:3px 0}
+.sc-r{font-size:.95rem;margin:3px 0}
+.sc-m{overflow-x:auto;overflow-y:hidden;margin:4px 0;padding:2px 0;border-radius:4px}
+.sc-m mjx-container[display="true"]{margin:.35em 0!important}
+.sc-q{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin-top:6px;font-size:.93rem}
+.sc-q label{font-weight:600}
+.sc-q input{width:7.5rem;padding:.25rem .4rem;border:1px solid var(--line);border-radius:4px;background:var(--panel);color:var(--ink);font-family:var(--mono)}
+.sc-ok{font-size:.86rem;color:var(--ok);font-weight:600}
+.sc-nav{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 4px;padding-top:10px;border-top:1px solid var(--line)}
+.sc-nav .sc-count{margin-left:auto;font-size:.88rem;color:var(--steel)}
+.sc-dots{display:flex;gap:4px;width:100%}
+.sc-dots i{flex:1;height:5px;border-radius:3px;background:var(--line)}
+.sc-dots i.on{background:var(--accent)}
+.sc-score{margin:.2rem 0 0}
+code.tex{white-space:pre-wrap}
+@media (max-width:480px){.sc-m{font-size:.9em}.stepcalc{padding:10px 10px}}
+</style><script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']]},svg:{fontCache:'local'}};</script><script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script></head>
+<body><div class="wrap">
+<header class="top">
+<a class="lang" href="../../en/week-09/formulas.html">English</a>
+<p class="course">Python ile Yapay Zekâ Eğitimi · Kardiyologlar için Uygulamalı Eğitim Programı · Türk Kardiyoloji Derneği</p>
+<h1>Hafta 9: Formül rehberi</h1>
+<p class="sub">Model güvenilirliği ve açıklanabilir yapay zekâ (XAI)</p>
+<p class="who">Prof. Dr. Utku Köse</p>
+<nav><a href="ders.html">Ders sayfası</a><a href="lab.html">Etkileşimli lab</a><a href="https://github.com/utkukose/ai-cardiology-tkd-NB-lecture/tree/main/tr/hafta-09/">Hafta sayfası</a></nav>
+</header>
+<p class="intro">Bu rehberde 9. haftanın ders sayfasında geçen formüller tek tek ele alınmaktadır. Her bölümde formülün neyi hesapladığı ve nasıl elde edildiği açıklanmakta, konu anlatımındaki çözümlü örnek adım adım çözülmekte ve sonucun nasıl yorumlanacağı gösterilmektedir. Adım adım çözümlerde kaydırma çubuklarıyla örneğin sayılarını değiştirebilirsiniz: Bütün adımlar yeni değerlerle yeniden hesaplanmaktadır. Ara değerler konu anlatımında olduğu gibi yuvarlanmakta ve bir sonraki adım yuvarlanmış değerle devam etmektedir. Bazı adımlarda bir sonraki değer önce sizden istenmektedir: Değeri yazıp «Kontrol ediniz» düğmesine basınız ya da adımı doğrudan gösteriniz. Ders sayfasında her formülün altındaki düğme bu rehberdeki bölümünü açmakta, her bölümün başındaki bağlantı ise sizi formüle geri götürmektedir.</p>
+<nav class="ftoc" aria-label="Haftanın formülleri"><p class="t">Haftanın formülleri</p><p class="tg">Konu 2: SHAP değerleri: Hangi özellik ne kadar katkı yaptı?</p><ol start="1"><li><a href="#f-1">Shapley değerleri ve bir koalisyonun değeri</a></li><li><a href="#f-2">Lojistik regresyon için kapalı form</a></li></ol><p class="tg">Konu 3: LIME: Yerel açıklamalar</p><ol start="3"><li><a href="#f-3">LIME: Ağırlıklı yerel doğru</a></li></ol><p class="tg">Konu 4: Grad-CAM: CNN'in nereye baktığını görmek</p><ol start="4"><li><a href="#f-4">Grad-CAM: Kanal ağırlıkları ve harita</a></li></ol><p class="tg">Konu 6: Distribüsyon kayması (data drift): Tuzaklar</p><ol start="5"><li><a href="#f-5">Bantla birlikte gözlenen eksi beklenen olaylar</a></li></ol></nav>
+<section class="fsec" id="f-1">
+<h2><span class="num">1.</span>Shapley değerleri ve bir koalisyonun değeri</h2>
+<p class="fwhere">Ders sayfası: <a href="ders.html#topic-2">Konu 2 · Konu 2: SHAP değerleri: Hangi özellik ne kadar katkı yaptı?</a> · <a href="ders.html#fref-1">↑ Formüle dönünüz</a></p>
+<h3>Formülün anlamı</h3>
+<p>Orman 172 numaralı hastaya 0,727 risk vermektedir; eğitim hastaları için ortalama tahmini ise 0,460'tır. Shapley değerinde aradaki fark hastanın değişkenleri arasında paylaştırılmaktadır [<a href="#ref-1">1</a>, <a href="#ref-2">2</a>]. Değişkenler bir oyunun oyuncularıdır. Bir $S$ koalisyonunun değeri $v(S)$, $S$'deki değişkenler hastanın değerlerini korurken öteki değişkenler arka plan hastalarının değerlerini aldığında elde edilen ortalama tahmindir. Her değişkene, oyuncuların katılabileceği bütün sıralar üzerinden, katıldığı anda kattığı değerin ortalaması verilmektedir.</p>
+<div class="eq">$$\phi_j = \sum_{S \subseteq N \setminus \{j\}} \frac{|S|!\,(n-|S|-1)!}{n!}\,\big[v(S \cup \{j\}) - v(S)\big], \qquad v(S) = \frac{1}{|B|} \sum_{b \in B} f\big(x_S,\, b_{N \setminus S}\big)$$</div>
+<div class="tablewrap"><table class="sym"><tr><th>Sembol</th><th>Anlamı</th><th>Birim</th></tr><tr><td>$\phi_j$</td><td>$j$ değişkeninin Shapley değeri: Tahmin eksi başlangıç değerinden aldığı pay</td><td>olasılık (ya da log-odds)</td></tr><tr><td>$N, n$</td><td>bütün değişkenlerin kümesi ve sayısı, burada 8</td><td>yok</td></tr><tr><td>$S$</td><td>bir koalisyon: Hastanın değerlerini koruyan değişkenler</td><td>yok</td></tr><tr><td>$v(S)$</td><td>koalisyonun değeri: Arka plan hastaları üzerinden ortalama tahmin</td><td>olasılık (ya da log-odds)</td></tr><tr><td>$f$</td><td>model; burada rastgele orman ya da lojistik regresyon</td><td>yok</td></tr><tr><td>$x_S, \; b_{N \setminus S}$</td><td>$S$'deki değişkenler için hastanın değerleri, ötekiler için $b$ arka plan hastasının değerleri</td><td>yok</td></tr><tr><td>$B$</td><td>arka plan hastaları: 227 eğitim hastası</td><td>hasta</td></tr><tr><td>$\frac{|S|!\,(n-|S|-1)!}{n!}$</td><td>bütün sıralar içinde $j$'den önce tam olarak $S$'deki değişkenlerin geldiği sıraların payı</td><td>yok</td></tr></table></div>
+<h3>Formülün elde edilişi</h3>
+<p>Oyuncuların $n!$ sırasının hepsi eşit ağırlıkla sayılmaktadır. Bir sırada $j$ değişkeni kendisinden önce gelen değişkenlere, yani bir $S$ koalisyonuna katılmakta ve $v(S \cup \{j\}) - v(S)$ kadar değer katmaktadır. $S$'deki değişkenleri $j$'den önce, ötekileri sonra getiren sıraların sayısı tam olarak $|S|!\,(n - |S| - 1)!$'dir; bu yüzden bütün sıralar üzerinden alınan ortalama, formüldeki ağırlıklı toplama eşittir. Üç oyuncuda 0 ya da 2 büyüklüğündeki bir koalisyon altı sıranın ikisinde $j$'den önce gelmektedir ve ağırlığı $1/3$'tür; 1 büyüklüğündeki bir koalisyon ise yalnızca bir sırada önce gelmektedir ve ağırlığı $1/6$'dır. Bir sıra boyunca oyuncuların katkıları toplandığında ara değerler birbirini götürmekte ve $v(N) - v(\varnothing)$ kalmaktadır. Sıralar üzerinden alınan ortalamada bu toplam korunmaktadır; etkinlik özelliği budur [<a href="#ref-1">1</a>].</p>
+<h3>Adım adım çözüm</h3>
+<p>Konu anlatımındaki çözümlü örnekte 172 numaralı hastanın göğüs ağrısı tipi (C), efor anjinası (E) ve cinsiyeti (S) oyunculardır. Öteki beş değişken hastanın değerlerini korumaktadır; orman sekiz koalisyona 0,5522 (oyuncu yok); 0,6599 (C); 0,6172 (E); 0,4560 (S); 0,7995 (C ve E); 0,5842 (C ve S); 0,5326 (E ve S) ve 0,7267 (üçü birlikte, hastanın tahmini) değerlerini vermektedir. Konu anlatımındaki sahnenin öteki üç test hastası da seçilebilmektedir. Sekiz değeri ve izlenen değişkeni değiştirebilirsiniz; şekilde değişkenin altı katkısı ve başlangıç değerinden tahmine giden yol görülmektedir.</p>
+<div class="stepcalc" id="sc-1"></div>
+<h3>Sonucun yorumu</h3>
+<p>Göğüs ağrısı tipinin katkısı sıraya göre 0,1077 ile 0,1941 arasında değişmektedir; Shapley değeri 0,152'dir. Efor anjinası 0,105, cinsiyet ise −0,083 almaktadır. Üç değerin toplamı 0,1745'tir ve hastanın tahmini olan 0,7267 ile başlangıç değeri olan 0,5522 arasındaki farka tam olarak eşittir. Kadın olmak her sırada riski düşürmektedir; düşüş 0,0728 ile 0,0962 arasındadır. 23 numaralı hastada tablo farklıdır: Bu hastada erkek olmak riski yükseltmekte (0,037), göğüs ağrısı tipi ise riski düşürmektedir (−0,054).</p>
+</section>
+<section class="fsec" id="f-2">
+<h2><span class="num">2.</span>Lojistik regresyon için kapalı form</h2>
+<p class="fwhere">Ders sayfası: <a href="ders.html#topic-2">Konu 2 · Konu 2: SHAP değerleri: Hangi özellik ne kadar katkı yaptı?</a> · <a href="ders.html#fref-2">↑ Formüle dönünüz</a></p>
+<h3>Formülün anlamı</h3>
+<p>Lojistik regresyonda log-odds ölçeğindeki Shapley değerleri için koalisyonların tek tek hesaplanması gerekmemektedir. Log-odds değeri bir toplamdır: $\beta_0 + \sum_j \beta_j x_j$. Eğitim hastaları arka plan olarak alındığında her değişkenin katkısı, katsayısı ile hastanın eğitim hastalarının ortalamasından uzaklığının çarpımıdır [<a href="#ref-2">2</a>].</p>
+<div class="eq">$$\phi_j = \beta_j\,\big(x_j - \bar{x}_j\big)$$</div>
+<div class="tablewrap"><table class="sym"><tr><th>Sembol</th><th>Anlamı</th><th>Birim</th></tr><tr><td>$\beta_j$</td><td>lojistik regresyonda $j$ değişkeninin katsayısı</td><td>değişkenin birimi başına log-odds</td></tr><tr><td>$x_j$</td><td>hastanın değeri</td><td>değişkenin birimi</td></tr><tr><td>$\bar{x}_j$</td><td>eğitim hastalarının ortalaması</td><td>değişkenin birimi</td></tr></table></div>
+<h3>Formülün elde edilişi</h3>
+<p>Modelde etkileşim terimi bulunmadığı için $j$ değişkeni her koalisyona aynı değeri katmaktadır: Hastanın $\beta_j x_j$ terimi eksi aynı terimin arka plan hastaları üzerindeki ortalaması, yani $\beta_j \bar{x}_j$. Sıraya bağlı olmayan bir katkı, sıralar üzerindeki ortalamasına da eşittir; bu yüzden $\phi_j = \beta_j (x_j - \bar{x}_j)$ olmaktadır. Başlangıç değeri $\beta_0 + \sum_j \beta_j \bar{x}_j$, yani ortalamalardaki log-odds değeridir ve etkinlik burada da geçerlidir: Başlangıç değerine sekiz terim eklendiğinde hastanın log-odds değeri bulunmaktadır. Göğüs ağrısı tipinin üç gösterge sütunu tek bir terim oluşturmaktadır; bu terim üç çarpımın toplamıdır. Sigmoid fonksiyonu doğrusal olmadığı için olasılık ölçeğindeki değerler farklıdır ve bu değerler için koalisyonların hesaplanması gerekmektedir.</p>
+<h3>Adım adım çözüm</h3>
+<p>Konu anlatımındaki çözümlü örnekte 172 numaralı hasta ele alınmaktadır: 59 yaşında ve istirahat kan basıncı 174 mmHg olan bir kadın. Katsayılar yaş için yıl başına 0,0110; erkek için 1,721 ve kan basıncı için 10 mmHg başına 0,1735'tir. 227 eğitim hastasında ortalamalar 54,29 yaş; 0,683 (yüzde 68 erkek) ve 130,82 mmHg'dir. Öteki beş terim konu anlatımındaki tablonun değerlerini korumaktadır: Göğüs ağrısı tipi için 0,867; efor anjinası için 0,420; ST çökmesi için −0,662; en yüksek kalp hızı için 0,167 ve kolesterol için 0,015, toplam 0,807. Başlangıç değeri −0,221'dir. Yaşı, cinsiyeti ve kan basıncını değiştirebilirsiniz; şekilde sekiz terim görülmektedir.</p>
+<div class="stepcalc" id="sc-2"></div>
+<h3>Sonucun yorumu</h3>
+<p>Log-odds değerine yaştan 0,052; kadın olmaktan −1,175 ve kan basıncından 0,749 eklenmektedir. Sekiz terimin toplamı 0,433'tür; log-odds değeri 0,212, olasılık ise 0,553 olmaktadır. Aynı hasta erkek olsaydı −1,175 yerine $1{,}721 \times (1 - 0{,}683) = 0{,}546$ eklenecek, log-odds değeri 1,933, olasılık ise 0,874 olacaktı. Log-odds ölçeğindeki bir terimin büyüklüğü öteki değişkenlerin değerine bağlı değildir; regresyonda her sırada aynı katkının bulunmasının nedeni budur.</p>
+</section>
+<section class="fsec" id="f-3">
+<h2><span class="num">3.</span>LIME: Ağırlıklı yerel doğru</h2>
+<p class="fwhere">Ders sayfası: <a href="ders.html#topic-3">Konu 3 · Konu 3: LIME: Yerel açıklamalar</a> · <a href="ders.html#fref-3">↑ Formüle dönünüz</a></p>
+<h3>Formülün anlamı</h3>
+<p>LIME'da tahmin paylaştırılmamakta, model hastanın yakınında taklit edilmektedir [<a href="#ref-3">3</a>]. Hastanın yapay komşuları oluşturulmakta, modelden bu komşuların riskleri alınmakta, her komşu hastaya yakınlığına göre ağırlıklandırılmakta ve ağırlıklı risklere basit, genellikle doğrusal bir model uydurulmaktadır. Açıklama, bu basit modelin katsayılarıdır.</p>
+<div class="eq">$$\xi(x) = \arg\min_{g} \sum_{z} \pi_x(z)\,\big(f(z) - g(z)\big)^2 + \Omega(g), \qquad \pi_x(z) = \exp\!\big(-D(x, z)^2/\sigma^2\big)$$</div>
+<div class="tablewrap"><table class="sym"><tr><th>Sembol</th><th>Anlamı</th><th>Birim</th></tr><tr><td>$x, \; z$</td><td>hasta ve yapay komşularından biri</td><td>yok</td></tr><tr><td>$f, \; g$</td><td>model ve onu taklit eden basit model; burada doğrusal bir model</td><td>yok</td></tr><tr><td>$\pi_x(z)$</td><td>komşunun ağırlığı: Hasta için 1, uzaklaştıkça daha küçük</td><td>yok</td></tr><tr><td>$D(x, z)$</td><td>hasta ile komşu arasındaki uzaklık</td><td>yok</td></tr><tr><td>$\sigma$</td><td>çekirdek genişliği: Ağırlığın uzaklıkla ne kadar hızlı düştüğü</td><td>uzaklığın birimi</td></tr><tr><td>$\Omega(g)$</td><td>basit modeli basit tutan ceza; burada katsayılara uygulanan ridge cezası</td><td>yok</td></tr></table></div>
+<h3>Formülün elde edilişi</h3>
+<p>$\Omega$ cezası olmadığında formül, ağırlıklı en küçük kareler uyumudur. $w_i$ ağırlıklı $(x_i, y_i)$ noktalarından geçen $g(z) = a + b\,z$ doğrusu için $\sum_i w_i (y_i - a - b\,x_i)^2$ ifadesinin türevleri sıfıra eşitlendiğinde ağırlıklı ortalamalar $\bar{x} = \sum_i w_i x_i / \sum_i w_i$ ve $\bar{y}$, eğim $b = \sum_i w_i (x_i - \bar{x})(y_i - \bar{y}) / \sum_i w_i (x_i - \bar{x})^2$ ve sabit terim $a = \bar{y} - b\,\bar{x}$ bulunmaktadır. Çekirdekte hastanın ağırlığı 1'dir ve ağırlık uzaklıkla birlikte düşmektedir: Dar bir çekirdekte yalnızca en yakın komşular belirleyici olmakta, geniş bir çekirdekte ise bütün komşular hemen hemen aynı ölçüde hesaba katılmaktadır. Ridge cezasıyla ($\Omega(g)$) katsayılar 0'a doğru küçültülmektedir; bu küçülme, hastanın yakınında az komşu bulunduğunda en belirgin hâlini almaktadır.</p>
+<h3>Adım adım çözüm</h3>
+<p>Konu anlatımındaki çözümlü örnekte yalnızca yaş boyunca bakılmaktadır. Orman 59 yaşındaki 172 numaralı hastaya 0,727 risk vermektedir; aynı hasta 49 ve 74 yaşında olsaydı 0,607 ve 0,640 alırdı. Uzaklıklar 59 yaştan itibaren on yıllık birimlerle ölçülmekte, çekirdek genişliği $\sigma = 1$ on yıl alınmaktadır. Üç riski, iki komşunun yaşını ve çekirdek genişliğini değiştirebilirsiniz; şekilde ağırlıklarıyla orantılı büyüklükte çizilen üç nokta, ağırlıklı doğru ve ağırlıksız doğru görülmektedir.</p>
+<div class="stepcalc" id="sc-3"></div>
+<h3>Sonucun yorumu</h3>
+<p>Ağırlıklar 0,368; 1 ve 0,105, ağırlıklı ortalamalar ise −0,143 on yıl ve 0,691'dir. Eğim $0{,}0228/0{,}5742 = 0{,}040$ olmaktadır: Bu hastanın yakınında on yıl daha ileri bir yaşta risk yaklaşık 0,04 yükselmektedir. Ağırlık kullanılmadığında aynı üç noktadan 0,008 eğim elde edilmektedir; çünkü bu durumda 74 yaştaki uzak komşu, 49 yaştaki yakın komşu kadar hesaba katılmaktadır. $\sigma = 3$ alındığında ağırlıklar 0,895; 1 ve 0,779 olmakta, eğim de ağırlıksız eğime yaklaşmaktadır.</p>
+</section>
+<section class="fsec" id="f-4">
+<h2><span class="num">4.</span>Grad-CAM: Kanal ağırlıkları ve harita</h2>
+<p class="fwhere">Ders sayfası: <a href="ders.html#topic-4">Konu 4 · Konu 4: Grad-CAM: CNN'in nereye baktığını görmek</a> · <a href="ders.html#fref-4">↑ Formüle dönünüz</a></p>
+<h3>Formülün anlamı</h3>
+<p>Grad-CAM'de bir görüntü, son evrişim bloğunun öznitelik haritalarıyla açıklanmaktadır [<a href="#ref-4">4</a>]. Her $k$ kanalının haritası, öğrenilmiş bir örüntünün nerede bulunduğunu göstermektedir. Kanalın ağırlığı $\alpha_k$, çıktının gradyanının harita üzerindeki ortalamasıdır; yani kanal büyüdüğünde çıktının ne kadar yükseleceğini vermektedir. Ağırlıklı haritalar toplanmakta, negatif kısım 0 yapılmakta ve sonuç görüntünün boyutuna büyütülmektedir.</p>
+<div class="eq">$$\alpha_k = \frac{1}{Z} \sum_{i} \sum_{j} \frac{\partial y}{\partial A^k_{ij}}, \qquad L = \mathrm{ReLU}\Big(\sum_k \alpha_k A^k\Big)$$</div>
+<div class="tablewrap"><table class="sym"><tr><th>Sembol</th><th>Anlamı</th><th>Birim</th></tr><tr><td>$A^k$</td><td>son bloğun $k$ kanalının öznitelik haritası; eko ağı için 12 × 12 konum</td><td>yok</td></tr><tr><td>$y$</td><td>ağın çıktısı: Yüzde 45'in altındaki bir ejeksiyon fraksiyonunun logiti</td><td>log-odds</td></tr><tr><td>$\alpha_k$</td><td>$k$ kanalının ağırlığı: Çıktının haritası üzerindeki ortalama gradyanı</td><td>yok</td></tr><tr><td>$Z$</td><td>bir haritanın konum sayısı, 144</td><td>yok</td></tr><tr><td>$L$</td><td>Grad-CAM haritası; 96 × 96 piksele büyütülmektedir</td><td>yok</td></tr><tr><td>$\mathrm{ReLU}$</td><td>pozitif değerleri tutmakta, ötekileri 0 yapmaktadır</td><td>yok</td></tr></table></div>
+<h3>Formülün elde edilişi</h3>
+<p>$\partial y / \partial A^k_{ij}$ gradyanı, $k$ kanalı $(i, j)$ konumunda biraz büyüdüğünde çıktının ne kadar değiştiğini göstermektedir. $Z$ konum üzerinden alınan ortalamayla gradyanlar her kanal için tek bir ağırlığa dönüştürülmektedir. Son bloğun ardından global ortalama havuzlama ve tek bir doğrusal katman gelen bir ağda bu ağırlık, kanalın doğrusal katmandaki ağırlığının $Z$'ye bölümüdür ve Grad-CAM ile bu ağın sınıf aktivasyon haritası elde edilmektedir [<a href="#ref-4">4</a>]. Ağırlıklı toplamda çıktıyı yükselten bir kanalın haritası eklenmekte, çıktıyı düşüren bir kanalın haritası ise çıkarılmaktadır. ReLU ile çıktıyı yükselten konumlar tutulmaktadır; haritanın cevap verdiği soru da budur. Eko ağının haritalarında 12 × 12 konum bulunduğu için sonucun her konumu, 96 × 96 piksellik görüntünün 8 × 8 pikselini kapsamaktadır.</p>
+<h3>Adım adım çözüm</h3>
+<p>Konu anlatımındaki çözümlü örnekte 2 × 2 konumlu iki kanal ele alınmaktadır: Haritalar $A^1 = \begin{pmatrix} 1 & 0 \\ 2 & 1 \end{pmatrix}$ ve $A^2 = \begin{pmatrix} 0 & 3 \\ 1 & 0 \end{pmatrix}$, gradyanların ortalamaları ise 0,2 ve −0,2'dir. Haritalar sabit tutulmaktadır; sekiz gradyanı değiştirebilirsiniz. Şekilde iki harita, ağırlıklı toplamları ve Grad-CAM haritası görülmektedir.</p>
+<div class="stepcalc" id="sc-4"></div>
+<h3>Sonucun yorumu</h3>
+<p>Ağırlıklar $\alpha_1 = 0{,}8/4 = 0{,}2$ ve $\alpha_2 = -0{,}8/4 = -0{,}2$'dir. Ağırlıklı toplam $\begin{pmatrix} 0{,}2 & -0{,}6 \\ 0{,}2 & 0{,}2 \end{pmatrix}$ olmakta, ReLU ile sağ üst konum 0 değerini almaktadır: 2. kanal bu konumda güçlüdür ve çıktıyı aşağı çekmektedir. 2. kanalın gradyanları pozitif yapıldığında sağ üst ve sol alt konumlar 0,6 değeriyle en güçlü konumlar hâline gelmektedir; iki kanalın gradyanları da negatif olduğunda harita her yerde 0'dır. Derste eko ağının bir haritasının ağırlığının yüzde 31,9'u, bir karenin yüzde 21,3'ünü kaplayan uzman sınırlarının içine düşmektedir.</p>
+</section>
+<section class="fsec" id="f-5">
+<h2><span class="num">5.</span>Bantla birlikte gözlenen eksi beklenen olaylar</h2>
+<p class="fwhere">Ders sayfası: <a href="ders.html#monitoring-after-deployment-observed-against-expected-events">Konu 6 · Kullanıma alındıktan sonra izlem: Gözlenen ve beklenen olaylar</a> · <a href="ders.html#fref-5">↑ Formüle dönünüz</a></p>
+<h3>Formülün anlamı</h3>
+<p>Sonuçlar gelmeye başladığında bir model basit bir grafikle izlenebilmektedir [<a href="#ref-5">5</a>]. Başvurular geliş sırasıyla ilerlerken hem gözlenen olaylar hem de tahmin edilen riskler, yani kalibre bir modelin beklediği olaylar toplanmaktadır. İkisinin farkı ($D_m$) model kalibre olduğunda 0 çevresinde dolaşmaktadır. ±1,96 standart sapmalık bant, bu farkın rastlantı sonucu ne kadar uzaklaşabileceğini göstermektedir.</p>
+<div class="eq">$$D_m = \sum_{i=1}^{m} \big(y_i - p_i\big), \qquad \text{bant}_m = \pm\, 1{,}96 \sqrt{\sum_{i=1}^{m} p_i\,(1 - p_i)}$$</div>
+<div class="tablewrap"><table class="sym"><tr><th>Sembol</th><th>Anlamı</th><th>Birim</th></tr><tr><td>$m$</td><td>geliş sırasıyla şimdiye kadarki başvuru sayısı</td><td>başvuru</td></tr><tr><td>$y_i$</td><td>$i$ başvurusunun sonucu: 30 gün içinde MACE için 1, aksi hâlde 0</td><td>yok</td></tr><tr><td>$p_i$</td><td>modelin $i$ başvurusu için tahmin ettiği risk</td><td>yok</td></tr><tr><td>$D_m$</td><td>$m$ başvurudan sonra gözlenen eksi beklenen olaylar</td><td>olay</td></tr><tr><td>$p_i(1 - p_i)$</td><td>model kalibre olduğunda tek bir sonucun varyansı</td><td>yok</td></tr></table></div>
+<h3>Formülün elde edilişi</h3>
+<p>Model kalibre ise bir başvurunun $y_i$ sonucu $p_i$ olasılıkla 1'dir; bu yüzden beklenen değeri $p_i$, varyansı ise $p_i(1 - p_i)$'dir. Başvurular birbirinden bağımsız olduğunda $D_m$'nin beklenen değeri 0, varyansı ise varyansların toplamıdır. Merkezi limit teoremine göre $D_m$ bu durumda normal dağılıma yakındır ve herhangi bir noktada yaklaşık yüzde 95 olasılıkla ±1,96 standart sapmanın içinde kalmaktadır. Bant başvuru sayısının kareköküyle büyümektedir; sistematik bir kayma ise $D_m$'ye başvuru sayısıyla orantılı olarak eklenmektedir. Bir kaymanın ancak yeterli sayıda hastadan sonra görünmesinin nedeni budur. Uzun bir grafikte kalibre bir model de zaman zaman banttan çıkmaktadır; bu yüzden asıl sinyal kalıcı bir çıkıştır.</p>
+<h3>Adım adım çözüm</h3>
+<p>Konu anlatımındaki çözümlü örnekte B hastanesinin 1.000 başvurusu geliş sırasıyla, sonuçları ve A hastanesinde kurulan lojistik regresyonun riskleriyle birlikte ele alınmaktadır. İlk 300 ya da 600 başvuruyla öğrenilen bir sabit terim güncellemesiyle sonraki başvuruların logitleri kaydırılmaktadır; bu durumda grafikte güncellemeden sonraki başvurular izlenmektedir. Başvuru sayısını ve güncellemeyi değiştirebilirsiniz; şekilde eğri, bandıyla birlikte görülmektedir.</p>
+<div class="stepcalc" id="sc-5"></div>
+<h3>Sonucun yorumu</h3>
+<p>1.000 başvurudan sonra 310 MACE gözlenmiş, 266,1 MACE beklenmiştir. $D = 43{,}9$ değeri ±19,0'lık bandın çok üstündedir: Model B'de olması gerekenden az olay beklemektedir. 100 başvurudan sonra $D$ yalnızca 1,3 iken bant ±6,2 idi. Eğri banttan ilk kez 344. başvuruda çıkmakta, 463. başvurudan itibaren de dışarıda kalmaktadır. İlk 300 başvuruyla öğrenilen güncellemeyle logitler 0,261 kadar kaydırılmaktadır. Sonraki 700 başvuruda olay fazlası 36,0'dan 18,3'e inmektedir; ancak eğri 703. başvuruda yeniden banttan çıkmakta ve bandın (±16,5) dışında bitmektedir.</p>
+</section>
+<h2 id="references">Kaynaklar</h2>
+<ol class="refs"><li id="ref-1">Shapley, L. S. (1953). A value for n-person games. In H. W. Kuhn & A. W. Tucker (Eds.), <i>Contributions to the Theory of Games, Volume II (Annals of Mathematics Studies 28)</i> (pp. 307–317). Princeton University Press. <a href="https://doi.org/10.1515/9781400881970-018">https://doi.org/10.1515/9781400881970-018</a></li><li id="ref-2">Lundberg, S. M., & Lee, S.-I. (2017). A unified approach to interpreting model predictions. In <i>Advances in Neural Information Processing Systems 30</i> (pp. 4765–4774). <a href="https://proceedings.neurips.cc/paper/2017/hash/8a20a8621978632d76c43dfd28b67767-Abstract.html">https://proceedings.neurips.cc/paper/2017/hash/8a20a8621978632d76c43dfd28b67767-Abstract.html</a></li><li id="ref-3">Ribeiro, M. T., Singh, S., & Guestrin, C. (2016). "Why should I trust you?": Explaining the predictions of any classifier. In <i>Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining</i> (pp. 1135–1144). <a href="https://doi.org/10.1145/2939672.2939778">https://doi.org/10.1145/2939672.2939778</a></li><li id="ref-4">Selvaraju, R. R., Cogswell, M., Das, A., Vedantam, R., Parikh, D., & Batra, D. (2020). Grad-CAM: Visual explanations from deep networks via gradient-based localization. <i>International Journal of Computer Vision, 128</i>(2), 336–359. <a href="https://doi.org/10.1007/s11263-019-01228-7">https://doi.org/10.1007/s11263-019-01228-7</a></li><li id="ref-5">Finlayson, S. G., Subbaswamy, A., Singh, K., Bowers, J., Kupke, A., Zittrain, J., Kohane, I. S., & Saria, S. (2021). The clinician and dataset shift in artificial intelligence. <i>New England Journal of Medicine, 385</i>(3), 283–286. <a href="https://doi.org/10.1056/NEJMc2104626">https://doi.org/10.1056/NEJMc2104626</a></li></ol>
+<footer><p><b>Prof. Dr. Utku Köse</b></p>
+<p>Profesör, Bilgisayar Mühendisliği Bölümü, Süleyman Demirel Üniversitesi, Isparta, Türkiye<br>
+Kurucu Müdür, Yapay Zekâ Uygulama ve Araştırma Merkezi (YAZEM), Süleyman Demirel Üniversitesi<br>
+Bilgisayar Bilimleri Anabilim Dalı Başkanı, Bilgisayar Mühendisliği Bölümü, Süleyman Demirel Üniversitesi<br>
+Diğer kurumlar: University of North Dakota (ABD), Universidad Panamericana (Meksiko, Meksika), Vel Tech University (Chennai, Hindistan)<br>
+IEEE Kıdemli Üyesi, ACM Profesyonel Üyesi</p>
+<p><a href="https://orcid.org/0000-0002-9652-6415">ORCID 0000-0002-9652-6415</a> | <a href="https://www.utkukose.com">utkukose.com</a> | <a href="https://github.com/utkukose">github.com/utkukose</a></p>
+<p><a href="mailto:utkukose@sdu.edu.tr">utkukose@sdu.edu.tr</a> | <a href="mailto:utku.kose@und.edu">utku.kose@und.edu</a> | <a href="mailto:ukose@up.edu.mx">ukose@up.edu.mx</a> | <a href="mailto:utkukose@gmail.com">utkukose@gmail.com</a></p><p>Python ile Yapay Zekâ Eğitimi: Kardiyologlar için Uygulamalı Eğitim Programı, Türk Kardiyoloji Derneği. İlk sürüm: Kasım 2026. İçerik CC BY 4.0, kod MIT.</p></footer>
+</div>
+<script>/* Formula guide: step-by-step calculators. The sliders set the numbers of an example; every intermediate value is
+   rounded and the next step continues with the rounded value, as in a calculation done on paper. */
+const LANG = document.documentElement.lang === 'tr' ? 'tr' : 'en';
+const L = (en, tr) => (LANG === 'tr' ? tr : en);
+var SC_ALL = window.SC_ALL = window.SC_ALL || [];
+function h(tag, attrs, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (k === 'class') e.className = v;
+    else if (k === 'html') e.innerHTML = v;
+    else e.setAttribute(k, v);
+  }
+  for (const k of kids.flat()) if (k != null) e.append(k.nodeType ? k : document.createTextNode(String(k)));
+  return e;
+}
+const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
+const reduced = () => !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+const TeX = (s, ...v) => String.raw({raw: s.raw}, ...v);
+const cssv = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const COL = () => ({ink: cssv('--ink'), steel: cssv('--steel'), line: cssv('--line'), grid: cssv('--grid'), panel: cssv('--panel'),
+  accent: cssv('--accent'), ok: cssv('--ok'), bad: cssv('--bad'), blue: cssv('--blue'), orange: cssv('--orange'), teal: cssv('--teal')});
+/* R rounds half away from zero; N writes a number for TeX and T for running text (decimal comma and dotted
+   thousands in Turkish); P puts a negative number in parentheses; S writes a signed term of a sum. */
+function R(x, d) { d = d == null ? 2 : d; const f = Math.pow(10, d), s = x < 0 ? -1 : 1; return s * Math.round(Math.abs(x) * f * (1 + 1e-12)) / f; }
+function fixed(x, d) { d = d == null ? 2 : d; const r = R(x, d); return (r < 0 ? '-' : '') + Math.abs(r).toFixed(d); }
+function grp(i, sep) { return i.replace(/\B(?=(\d{3})+(?!\d))/g, sep); }
+function N(x, d) {
+  const s = fixed(x, d), neg = s[0] === '-'; let [i, f] = (neg ? s.slice(1) : s).split('.');
+  if (i.length > 4) i = grp(i, '\\,');
+  return (neg ? '-' : '') + i + (f ? (LANG === 'tr' ? '{,}' : '.') + f : '');
+}
+function P(x, d) { const s = N(x, d); return s[0] === '-' ? '(' + s + ')' : s; }
+function S(x, d) { return (R(x, d) < 0 ? ' - ' : ' + ') + N(Math.abs(x), d); }
+function T(x, d) {
+  const s = fixed(x, d), neg = s[0] === '-'; let [i, f] = (neg ? s.slice(1) : s).split('.');
+  if (i.length > 3) i = grp(i, LANG === 'tr' ? '.' : ',');
+  return (neg ? '−' : '') + i + (f ? (LANG === 'tr' ? ',' : '.') + f : '');
+}
+/* NS and TS drop trailing zeros; PS puts a negative number in parentheses; VEC writes a vector; AS separates
+   the arguments of a function in TeX (a semicolon in Turkish, where the comma is the decimal sign) */
+function strip0(s) { return s.indexOf('.') >= 0 ? s.replace(/0+$/, '').replace(/\.$/, '') : s; }
+function fmt(s, tex) {
+  if (s === '-0') s = '0';
+  const neg = s[0] === '-'; let [i, f] = (neg ? s.slice(1) : s).split('.');
+  if (tex ? i.length > 4 : i.length > 3) i = grp(i, tex ? '\\,' : (LANG === 'tr' ? '.' : ','));
+  return (neg ? (tex ? '-' : '−') : '') + i + (f ? (LANG === 'tr' ? (tex ? '{,}' : ',') : '.') + f : '');
+}
+function NS(x, d) { return fmt(strip0(fixed(x, d)), true); }
+function TS(x, d) { return fmt(strip0(fixed(x, d)), false); }
+function PS(x, d) { const s = NS(x, d); return s[0] === '-' ? '(' + s + ')' : s; }
+function SS(x, d) { return (R(x, d) < 0 ? ' - ' : ' + ') + NS(Math.abs(x), d); }
+const AS = LANG === 'tr' ? ';\\ ' : ',\\ ';
+const QS = LANG === 'tr' ? ';\\qquad ' : ',\\qquad ';
+const QD = LANG === 'tr' ? ';\\quad ' : ',\\quad ';
+/* NB puts a negative number in braces: after a comma and a space, MathJax would otherwise space its minus as a subtraction */
+function NB(s) { return s[0] === '-' ? '{' + s + '}' : s; }
+function VEC(a, d) { return '(' + a.map(x => NB(NS(x, d))).join(AS) + ')'; }
+const UT = s => '\\ \\text{' + s + '}';
+/* list of numbers in running text: 820, 790 and 805 / 820, 790 ve 805 */
+function TL(a, d, f) { const t = a.map(x => (f || T)(x, d)); return t.length < 2 ? t.join('') : t.slice(0, -1).join(', ') + L(' and ', ' ve ') + t[t.length - 1]; }
+function scTeX(tex, display) {
+  const M = window.MathJax;
+  if (M && typeof M.tex2svg === 'function') { try { return M.tex2svg(tex, {display: !!display}); } catch (e) {} }
+  return h('code', {class: 'tex'}, tex);
+}
+function scInline(el) {
+  const M = window.MathJax; if (!(M && typeof M.tex2svg === 'function')) return;
+  const tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), nodes = [];
+  while (tw.nextNode()) if (tw.currentNode.nodeValue.indexOf('\\(') >= 0) nodes.push(tw.currentNode);
+  nodes.forEach(n => { const f = document.createDocumentFragment();
+    n.nodeValue.split(/\\\(([\s\S]+?)\\\)/).forEach((p, i) => f.append(i % 2 ? scTeX(p, false) : document.createTextNode(p)));
+    n.replaceWith(f); });
+}
+function scWhenMJ(f, t) { t = t || 0; const M = window.MathJax;
+  if (M && M.startup && M.startup.promise) { M.startup.promise.then(f); return; }
+  if (t < 300) setTimeout(() => scWhenMJ(f, t + 1), 100); }
+if (!window.__scInit) { window.__scInit = 1; scWhenMJ(() => SC_ALL.forEach(r => r())); }
+/* canvas that follows the width of its box and the pixel ratio of the screen; the aspect may depend on the width */
+function stage(cv, aspect, draw) {
+  const ctx = cv.getContext('2d');
+  const fit = () => {
+    const w = cv.clientWidth || 600, a = typeof aspect === 'function' ? aspect(w) : aspect, hh = Math.round(clamp(w * a, 170, 380)), d = window.devicePixelRatio || 1;
+    cv.style.height = hh + 'px'; cv.width = Math.round(w * d); cv.height = Math.round(hh * d);
+    ctx.setTransform(d, 0, 0, d, 0, 0); cv._w = w; cv._h = hh; draw(ctx, w, hh);
+  };
+  if (window.ResizeObserver) new ResizeObserver(() => fit()).observe(cv);
+  fit();
+  return {redraw: () => draw(ctx, cv._w, cv._h)};
+}
+/* axes: frame(ctx, w, h, {x0, x1, y0, y1, xt: [ticks], yt: [ticks], xl, yl, pad}) returns {X, Y, p} */
+function frame(ctx, w, hh, o) {
+  const C = COL(), p = Object.assign({l: 50, r: 14, t: 12, b: 36}, o.pad || {});
+  const X = x => p.l + (x - o.x0) / (o.x1 - o.x0) * (w - p.l - p.r);
+  const Y = y => hh - p.b - (y - o.y0) / (o.y1 - o.y0) * (hh - p.t - p.b);
+  ctx.save(); ctx.font = '12px ' + cssv('--sans'); ctx.lineWidth = 1;
+  ctx.strokeStyle = C.grid; ctx.fillStyle = C.steel;
+  (o.yt || []).forEach(y => { ctx.beginPath(); ctx.moveTo(p.l, Y(y)); ctx.lineTo(w - p.r, Y(y)); ctx.stroke();
+    ctx.textAlign = 'right'; ctx.textBaseline = 'middle'; ctx.fillText(o.fy ? o.fy(y) : T(y, o.dy || 0), p.l - 6, Y(y)); });
+  (o.xt || []).forEach(x => { ctx.beginPath(); ctx.moveTo(X(x), p.t); ctx.lineTo(X(x), hh - p.b); ctx.stroke();
+    ctx.textAlign = 'center'; ctx.textBaseline = 'top'; ctx.fillText(o.fx ? o.fx(x) : T(x, o.dx || 0), X(x), hh - p.b + 5); });
+  ctx.strokeStyle = C.steel; ctx.beginPath(); ctx.moveTo(p.l, p.t); ctx.lineTo(p.l, hh - p.b); ctx.lineTo(w - p.r, hh - p.b); ctx.stroke();
+  ctx.fillStyle = C.steel; ctx.textBaseline = 'alphabetic';
+  if (o.xl) { ctx.textAlign = 'right'; ctx.fillText(o.xl, w - p.r, hh - 4); }
+  if (o.yl) { ctx.textAlign = 'left'; ctx.fillText(o.yl, p.l + 6, p.t + 11); }
+  ctx.restore();
+  return {X, Y, p};
+}
+function legend(parent, items) {
+  parent.append(h('div', {class: 'sclegend'}, items.map(([t, c]) => h('span', {}, h('i', {style: 'background:' + c}), t))));
+}
+/* spec: {inputs: [{key, label, min, max, step, value, d, unit} | {key, label, options, value}], presets: [{label, values}],
+   calc(v) -> R, steps(v, R) -> [{t, x, m, r, q: {label, ans, tol}}], viz: {aspect, label, legend: () => [[text, colour]],
+   draw(ctx, w, h, v, R, k, all)}} */
+function partSteps(id, spec) {
+  const root = document.getElementById(id); if (!root) return;
+  const v = {}, set = {}, shown = {}, prevM = [];
+  spec.inputs.forEach(i => { v[i.key] = i.value; });
+  (window.SC_SPECS = window.SC_SPECS || {})[id] = {spec, v};
+  let k = 0, all = false, timer = null, pend = false, first = true, fresh = -1, right = 0, Rs = {}, St = [];
+  const compute = () => { Rs = spec.calc ? spec.calc(v) : {}; St = spec.steps(v, Rs); if (k > St.length - 1) k = St.length - 1; };
+  compute();
+  const row = h('div', {class: 'scrow'});
+  spec.inputs.forEach(i => {
+    if (i.options) {
+      const sel = h('select', {'aria-label': i.label}, i.options.map((o, j) => h('option', {value: String(j)}, o)));
+      sel.value = String(i.value);
+      sel.addEventListener('change', () => { v[i.key] = +sel.value; update(); });
+      set[i.key] = x => { sel.value = String(x); };
+      row.append(h('div', {class: 'scc'}, h('label', {}, i.label), sel));
+    } else {
+      const f = x => T(x, i.d == null ? 0 : i.d) + (i.unit ? ' ' + i.unit : ''), out = h('output', {}, f(i.value));
+      const inp = h('input', {type: 'range', min: i.min, max: i.max, step: i.step || 1, value: i.value, 'aria-label': i.label});
+      inp.addEventListener('input', () => { v[i.key] = parseFloat(inp.value); out.textContent = f(v[i.key]); update(); });
+      set[i.key] = x => { inp.value = x; out.textContent = f(x); };
+      row.append(h('div', {class: 'scc'}, h('label', {}, i.label + ': ', out), inp));
+    }
+  });
+  const bench = h('div', {class: 'scbench'}, row);
+  if (spec.presets) {
+    const pr = h('div', {class: 'sc-presets'}, h('span', {class: 'small'}, L('Start from:', 'Başlangıç değerleri:')));
+    spec.presets.forEach(p => { const b = h('button', {class: 'btn ghost', type: 'button'}, p.label);
+      b.addEventListener('click', () => { Object.keys(p.values).forEach(key => { v[key] = p.values[key]; if (set[key]) set[key](p.values[key]); }); update(); });
+      pr.append(b); });
+    bench.append(pr);
+  }
+  root.append(bench);
+  let stg = null, leg = null;
+  if (spec.viz) {
+    const cv = h('canvas', {class: 'scpaper', role: 'img', 'aria-label': spec.viz.label || ''});
+    root.append(cv);
+    if (spec.viz.legend) { leg = h('div', {}); root.append(leg); }
+    stg = stage(cv, spec.viz.aspect || 0.4, (ctx, w, hh) => { ctx.clearRect(0, 0, w, hh); spec.viz.draw(ctx, w, hh, v, Rs, all ? St.length - 1 : k, all); });
+  }
+  const ol = h('ol', {class: 'sc-steps', 'aria-live': 'polite'});
+  const prev = h('button', {class: 'btn ghost', type: 'button'}, L('◀ Previous', '◀ Önceki adım'));
+  const next = h('button', {class: 'btn', type: 'button'}, L('Next step ▶', 'Sonraki adım ▶'));
+  const play = h('button', {class: 'btn ghost', type: 'button'}, L('Play', 'Oynat'));
+  const allb = h('button', {class: 'btn ghost', type: 'button'});
+  const cnt = h('span', {class: 'sc-count'}), dots = h('div', {class: 'sc-dots', 'aria-hidden': 'true'});
+  const score = h('p', {class: 'small sc-score'});
+  root.append(ol, h('div', {class: 'sc-nav'}, dots, prev, next, play, allb, cnt), score);
+  function render() {
+    compute();
+    ol.textContent = '';
+    const last = all ? St.length - 1 : k;
+    St.forEach((s, i) => {
+      if (i > last) return;
+      const li = h('li', {class: (!all && i === k ? 'cur' : 'done') + (i === fresh ? ' new' : '')});
+      li.append(h('div', {class: 'sc-st'}, h('span', {class: 'sc-n'}, L('Step ', 'Adım ') + (i + 1)), ' ', s.t));
+      if (s.x) { const d = h('div', {class: 'sc-x', html: s.x}); li.append(d); scInline(d); }
+      if (s.q && !all && !shown[i]) {
+        const inp = h('input', {type: 'text', inputmode: 'decimal', 'aria-label': s.q.label});
+        const chk = h('button', {class: 'btn', type: 'button'}, L('Check', 'Kontrol ediniz'));
+        const rev = h('button', {class: 'btn ghost', type: 'button'}, L('Show the step', 'Adımı gösteriniz'));
+        const fb = h('span', {class: 'small', 'aria-live': 'polite'});
+        chk.addEventListener('click', () => {
+          let raw = String(inp.value).trim().replace(/\s/g, '').replace('−', '-');
+          raw = LANG === 'tr' ? raw.replace(/\.(?=\d{3}(\D|$))/g, '').replace(',', '.') : raw.replace(/,(?=\d{3}(\D|$))/g, '').replace(',', '.');
+          const x = parseFloat(raw);
+          if (isNaN(x)) { fb.textContent = L('Type a number first.', 'Önce bir sayı yazınız.'); return; }
+          if (Math.abs(x - s.q.ans) <= (s.q.tol == null ? 0.005 : s.q.tol)) { right++; shown[i] = 'ok'; stop(); render(); }
+          else fb.textContent = L('Not yet. Look at the steps above and try again, or show the step.', 'Henüz doğru değil. Yukarıdaki adımlara bakıp yeniden deneyiniz ya da adımı gösteriniz.');
+        });
+        inp.addEventListener('keydown', e => { if (e.key === 'Enter') chk.click(); });
+        rev.addEventListener('click', () => { shown[i] = true; render(); });
+        li.append(h('div', {class: 'sc-q'}, h('label', {}, s.q.label), inp, chk, rev, fb));
+      } else {
+        if (s.m) { const m = h('div', {class: 'sc-m'}, scTeX(s.m, true));
+          if (!first && prevM[i] !== undefined && prevM[i] !== s.m) li.classList.add('chg'); li.append(m); }
+        if (s.r) { const d = h('div', {class: 'sc-r', html: s.r}); li.append(d); scInline(d); }
+        if (shown[i] === 'ok') li.append(h('div', {class: 'sc-ok'}, L('Your value was right.', 'Değeriniz doğrudur.')));
+      }
+      prevM[i] = s.m;
+      ol.append(li);
+    });
+    dots.textContent = '';
+    St.forEach((_, i) => dots.append(h('i', {class: i <= last ? 'on' : ''})));
+    cnt.textContent = all ? L(`All ${St.length} steps on show`, `${St.length} adımın tamamı gösterilmektedir`) : L(`Step ${k + 1} of ${St.length}`, `Adım ${k + 1} / ${St.length}`);
+    prev.disabled = all || k === 0; next.disabled = all || k >= St.length - 1;
+    allb.textContent = all ? L('Step by step', 'Adım adım ilerleyiniz') : L('Show all steps', 'Bütün adımları gösteriniz');
+    const nq = St.filter(s => s.q).length;
+    score.textContent = nq ? L(`Values you computed right before the step was shown: ${right} of ${nq}.`, `Adım gösterilmeden önce doğru hesapladığınız değerler: ${right} / ${nq}.`) : '';
+    if (leg) { leg.textContent = ''; legend(leg, spec.viz.legend(v, Rs)); }
+    if (stg) stg.redraw();
+    first = false; fresh = -1;
+  }
+  function update() { if (pend) return; pend = true; requestAnimationFrame(() => { pend = false; render(); }); }
+  function stop() { if (timer) { clearInterval(timer); timer = null; play.textContent = L('Play', 'Oynat'); } }
+  function go(d) {
+    const nk = clamp(k + d, 0, St.length - 1); if (nk === k) return;
+    if (d > 0 && St[k].q && !shown[k]) shown[k] = true;
+    k = nk; fresh = d > 0 ? k : -1; render();
+    if (d > 0) { const li = ol.lastElementChild; if (li) li.scrollIntoView({block: 'nearest', behavior: reduced() ? 'auto' : 'smooth'}); }
+  }
+  prev.addEventListener('click', () => { stop(); go(-1); });
+  next.addEventListener('click', () => { stop(); go(1); });
+  allb.addEventListener('click', () => { stop(); all = !all; render(); });
+  play.addEventListener('click', () => {
+    if (timer) { stop(); return; }
+    if (all || k >= St.length - 1) { all = false; k = 0; render(); }
+    play.textContent = L('Pause', 'Durdur');
+    timer = setInterval(() => { if (k >= St.length - 1) { stop(); return; } go(1); if (k >= St.length - 1 || (St[k].q && !shown[k])) stop(); }, spec.ms || 1800);
+  });
+  root.addEventListener('keydown', e => { if (/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return;
+    if (e.key === 'ArrowRight') { e.preventDefault(); stop(); go(1); } else if (e.key === 'ArrowLeft') { e.preventDefault(); stop(); go(-1); } });
+  root.tabIndex = -1;
+  SC_ALL.push(render);
+  render();
+}
+/* shared helpers of the calculators and their figures */
+const sum = a => a.reduce((s, t) => s + t, 0);
+const deg = r => r * 180 / Math.PI;
+const band = c => 'color-mix(in srgb, ' + c + ' 22%, transparent)';
+const TT = s => '\\text{' + s + '}';
+const PCT = x => LANG === 'tr' ? '\\%\\,' + NS(x, 2) : NS(x, 2) + '\\,\\%';
+/* one synthetic beat with its R peak at 0.205 s; the T wave moves with the cycle length */
+function beat(t, rr) {
+  const g = (a, c, s) => a * Math.exp(-0.5 * ((t - c) / s) * ((t - c) / s));
+  return g(0.12, 0.09, 0.022) + g(-0.08, 0.188, 0.008) + g(1.0, 0.205, 0.010) + g(-0.22, 0.222, 0.009) + g(0.28, 0.205 + 0.24 * Math.sqrt(rr), 0.045);
+}
+function line(ctx, pts, col, w, dash) { ctx.save(); ctx.strokeStyle = col; ctx.lineWidth = w || 1.5; if (dash) ctx.setLineDash(dash);
+  ctx.beginPath(); pts.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.stroke(); ctx.restore(); }
+function dot(ctx, x, y, r, col) { ctx.save(); ctx.fillStyle = col; ctx.beginPath(); ctx.arc(x, y, r, 0, 2 * Math.PI); ctx.fill(); ctx.restore(); }
+function label(ctx, s, x, y, col, al, bl) { ctx.save(); ctx.font = '12px ' + cssv('--sans'); ctx.fillStyle = col; ctx.textAlign = al || 'left'; ctx.textBaseline = bl || 'middle'; ctx.fillText(s, x, y); ctx.restore(); }
+function arrow(ctx, x0, y0, x1, y1, col, w) {
+  const a = Math.atan2(y1 - y0, x1 - x0), l = Math.hypot(x1 - x0, y1 - y0); if (l < 2) return;
+  line(ctx, [[x0, y0], [x1, y1]], col, w || 2);
+  ctx.save(); ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(x1, y1);
+  ctx.lineTo(x1 - 9 * Math.cos(a - 0.4), y1 - 9 * Math.sin(a - 0.4)); ctx.lineTo(x1 - 9 * Math.cos(a + 0.4), y1 - 9 * Math.sin(a + 0.4)); ctx.closePath(); ctx.fill(); ctx.restore();
+}
+function ticks(a, b, s) { const r = []; for (let x = Math.ceil(a / s - 1e-9) * s; x <= b + 1e-9; x += s) r.push(R(x, 6)); return r; }
+
+/* normal distribution and the upper tail of the chi-squared distribution (regularised incomplete gamma) */
+function lgamma(x) { const c = [76.18009172947146, -86.50532032941677, 24.01409824083091, -1.231739572450155, 0.1208650973866179e-2, -0.5395239384953e-5];
+  let y = x, t = x + 5.5; t -= (x + 0.5) * Math.log(t); let s = 1.000000000190015; for (let j = 0; j < 6; j++) s += c[j] / ++y; return -t + Math.log(2.5066282746310005 * s / x); }
+function gammq(a, x) {
+  if (x <= 0) return 1;
+  if (x < a + 1) { let ap = a, s = 1 / a, d = s; for (let n = 0; n < 500; n++) { ap += 1; d *= x / ap; s += d; if (Math.abs(d) < Math.abs(s) * 1e-14) break; }
+    return 1 - s * Math.exp(-x + a * Math.log(x) - lgamma(a)); }
+  let b = x + 1 - a, c = 1e300, d = 1 / b, h = d;
+  for (let i = 1; i < 500; i++) { const an = -i * (i - a); b += 2; d = an * d + b; if (Math.abs(d) < 1e-300) d = 1e-300; c = b + an / c; if (Math.abs(c) < 1e-300) c = 1e-300; d = 1 / d; const del = d * c; h *= del; if (Math.abs(del - 1) < 1e-14) break; }
+  return Math.exp(-x + a * Math.log(x) - lgamma(a)) * h;
+}
+const chi2p = (x, df) => gammq(df / 2, x / 2);
+const Phi = z => z < 0 ? 0.5 * gammq(0.5, z * z / 2) : 1 - 0.5 * gammq(0.5, z * z / 2);
+</script>
+<script>/* Week 9: step-by-step calculators of the formula guide. */
+(function () {
+const LEC = L('Lecture, worked example', 'Konu anlatımındaki örnek');
+function tint(ctx, x, y, w, h, col, a) { ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = col; ctx.fillRect(x, y, w, h); ctx.restore(); }
+function box(ctx, x, y, w, h, col, lw, dash) { ctx.save(); ctx.strokeStyle = col; ctx.lineWidth = lw || 1; if (dash) ctx.setLineDash(dash); ctx.strokeRect(x, y, w, h); ctx.restore(); }
+function text(ctx, s, x, y, col, al, size, bold) { ctx.save(); ctx.font = (bold ? '600 ' : '') + (size || 12) + 'px ' + cssv('--sans'); ctx.fillStyle = col; ctx.textAlign = al || 'center'; ctx.textBaseline = 'middle'; ctx.fillText(s, x, y); ctx.restore(); }
+function tw(ctx, s, size) { ctx.save(); ctx.font = (size || 11) + 'px ' + cssv('--sans'); const w = ctx.measureText(s).width; ctx.restore(); return w; }
+function panels(w, hh) { return w >= 560 ? [[0, 0, w / 2 - 8, hh], [w / 2 + 8, 0, w / 2 - 8, hh]] : [[0, 0, w, hh / 2 - 6], [0, hh / 2 + 6, w, hh / 2 - 6]]; }
+function inPanel(ctx, p, f) { ctx.save(); ctx.translate(p[0], p[1]); f(p[2], p[3]); ctx.restore(); }
+function nice(range) { const s = [0.01, 0.02, 0.05, 0.1, 0.2, 0.25, 0.5, 1, 2, 5, 10, 20, 50, 100].find(t => range / t <= 6) || 200; return [s, s < 0.1 ? 2 : (s < 1 ? (s === 0.25 ? 2 : 1) : 0)]; }
+const sig = z => 1 / (1 + Math.exp(-z)), logit = p => { const q = Math.min(1 - 1e-6, Math.max(1e-6, p)); return Math.log(q / (1 - q)); };
+
+/* 1. Shapley values of three players */
+const PL = ['C', 'E', 'S'], ORD = [[0, 1, 2], [0, 2, 1], [1, 0, 2], [1, 2, 0], [2, 0, 1], [2, 1, 0]];
+const KEYS = ['000', '100', '010', '001', '110', '101', '011', '111'];
+const key = set => [0, 1, 2].map(i => set.includes(i) ? '1' : '0').join('');
+const SN = k => k === '000' ? '\\varnothing' : '\\{' + [0, 1, 2].filter(i => k[i] === '1').map(i => PL[i]).join(', ') + '\\}';
+const SNT = k => k === '000' ? '∅' : '{' + [0, 1, 2].filter(i => k[i] === '1').map(i => PL[i]).join(', ') + '}';
+const PN = [L('chest pain type', 'göğüs ağrısı tipi'), L('exercise angina', 'efor anjinası'), L('sex', 'cinsiyet')];
+const PATS = {
+  172: {'000': 0.5522, '001': 0.456, '010': 0.6172, '011': 0.5326, '100': 0.6599, '101': 0.5842, '110': 0.7995, '111': 0.7267},
+  91: {'000': 0.7672, '001': 0.723, '010': 0.7244, '011': 0.6842, '100': 0.847, '101': 0.8494, '110': 0.7942, '111': 0.8033},
+  23: {'000': 0.7255, '001': 0.751, '010': 0.7082, '011': 0.7337, '100': 0.6544, '101': 0.701, '110': 0.648, '111': 0.6967},
+  183: {'000': 0.8448, '001': 0.8805, '010': 0.8201, '011': 0.8536, '100': 0.8042, '101': 0.8608, '110': 0.7962, '111': 0.8533}};
+const pv = (id, j) => { const o = {j: j || 0}; KEYS.forEach(k => { o['v' + k] = PATS[id][k]; }); return o; };
+partSteps('sc-1', {
+  inputs: [...KEYS.map(k => ({key: 'v' + k, label: 'v(' + SNT(k) + ')' + (k === '000' ? L(', no player', ', oyuncu yok') : (k === '111' ? L(', prediction', ', tahmin') : '')), min: 0, max: 1, step: 0.0001, value: PATS[172][k], d: 4})),
+    {key: 'j', label: L('Variable followed', 'İzlenen değişken'), options: PL.map((p, i) => p + ', ' + PN[i]), value: 0}],
+  presets: [{label: L('Patient 172 (lecture)', '172 numaralı hasta (konu anlatımı)'), values: pv(172)}, {label: L('Patient 91', '91 numaralı hasta'), values: pv(91)},
+    {label: L('Patient 23', '23 numaralı hasta'), values: pv(23)}, {label: L('Patient 183', '183 numaralı hasta'), values: pv(183)}],
+  calc: v => { const val = {}; KEYS.forEach(k => { val[k] = R(v['v' + k], 4); });
+    const cont = j => ORD.map(o => { const b = o.slice(0, o.indexOf(j)), kb = key(b), ka = key([...b, j]); return {o, kb, ka, d: R(val[ka] - val[kb], 4)}; });
+    const C3 = [0, 1, 2].map(cont), S3 = C3.map(c => R(sum(c.map(x => x.d)), 4)), phi = S3.map(s => R(s / 6, 3)), tot = R(sum(S3), 4);
+    return {val, C3, S3, phi, tot, chk: R(tot / 6, 4), j: v.j}; },
+  steps: (v, Q) => { const j = Q.j, oth = [0, 1, 2].filter(i => i !== j), cj = Q.C3[j];
+    const w4 = [key([]), key([oth[0]]), key([oth[1]]), key(oth)].map((kb, i) => ({kb, ka: key([...[0, 1, 2].filter(t => kb[t] === '1'), j]), f: i === 0 || i === 3 ? '\\tfrac{1}{3}' : '\\tfrac{1}{6}'}));
+    return [
+    {t: L(`The contributions of ${PL[j]} in the six orders`, `${PL[j]} değişkeninin altı sıradaki katkıları`),
+     m: TeX`\begin{aligned} ${cj.map(c => `${c.o.map(i => PL[i]).join(' \\to ')} &:\\quad v(${SN(c.ka)}) - v(${SN(c.kb)}) = ${N(Q.val[c.ka], 4)} - ${N(Q.val[c.kb], 4)} = ${N(c.d, 4)}`).join(' \\\\ ')} \end{aligned}`},
+    {t: L('Its Shapley value', 'Shapley değeri'), m: TeX`\phi_${PL[j]} = \frac{${cj.map((c, i) => i ? S(c.d, 4) : N(c.d, 4)).join('')}}{6} = \frac{${N(Q.S3[j], 4)}}{6} = ${N(Q.phi[j], 3)}`,
+     q: {label: L(`Shapley value of ${PL[j]}, three decimals:`, `${PL[j]} değişkeninin Shapley değeri, üç ondalık basamakla:`), ans: Q.phi[j], tol: 0.0006}},
+    {t: L('The formula with its weights', 'Ağırlıklarıyla formül'),
+     x: L(`The coalitions without ${PL[j]}: \\(\\varnothing\\) and \\(${SN(key(oth))}\\) have the weight \\(0!\\,2!/3! = 1/3\\), \\(${SN(key([oth[0]]))}\\) and \\(${SN(key([oth[1]]))}\\) the weight \\(1!\\,1!/3! = 1/6\\).`,
+       `${PL[j]} değişkenini içermeyen koalisyonlardan \\(\\varnothing\\) ve \\(${SN(key(oth))}\\) koalisyonlarının ağırlığı \\(0!\\,2!/3! = 1/3\\), \\(${SN(key([oth[0]]))}\\) ve \\(${SN(key([oth[1]]))}\\) koalisyonlarının ağırlığı ise \\(1!\\,1!/3! = 1/6\\)'dır.`),
+     m: TeX`\begin{aligned} \phi_${PL[j]} &= ${w4.slice(0, 2).map((c, i) => (i ? ' + ' : '') + c.f + '\\,(' + N(Q.val[c.ka], 4) + ' - ' + N(Q.val[c.kb], 4) + ')').join('')} \\ &\quad + ${w4.slice(2).map((c, i) => (i ? ' + ' : '') + c.f + '\\,(' + N(Q.val[c.ka], 4) + ' - ' + N(Q.val[c.kb], 4) + ')').join('')} = ${N(Q.phi[j], 3)} \end{aligned}`},
+    {t: L('The other two variables', 'Öteki iki değişken'), m: TeX`${oth.map(i => `\\phi_${PL[i]} = \\frac{${N(Q.S3[i], 4)}}{6} = ${N(Q.phi[i], 3)}`).join(QS)}`},
+    {t: L('The check of efficiency', 'Etkinliğin kontrolü'), m: TeX`\phi_C + \phi_E + \phi_S = \frac{${N(Q.S3[0], 4)}${S(Q.S3[1], 4)}${S(Q.S3[2], 4)}}{6} = \frac{${N(Q.tot, 4)}}{6} = ${N(Q.chk, 4)} = ${N(Q.val['111'], 4)} - ${N(Q.val['000'], 4)}`,
+     q: {label: L('Sum of the three values, four decimals:', 'Üç değerin toplamı, dört ondalık basamakla:'), ans: Q.chk, tol: 0.00006},
+     r: L(`The three values share the whole difference between the prediction, ${T(Q.val['111'], 4)}, and the starting value, ${T(Q.val['000'], 4)}, with nothing left over.`,
+       `Üç değer, ${T(Q.val['111'], 4)} olan tahmin ile ${T(Q.val['000'], 4)} olan başlangıç değeri arasındaki farkın tamamını, hiçbir şey artmadan paylaşmaktadır.`)}
+  ]; },
+  viz: {aspect: w => w < 560 ? 1.15 : 0.4, label: L('The six contributions of the variable and the path from the starting value to the prediction', 'Değişkenin altı katkısı ve başlangıç değerinden tahmine giden yol'),
+    draw: (ctx, w, hh, v, Q, k) => {
+      const c = COL(), j = Q.j, P2 = panels(w, hh), cols = [c.blue, c.teal, c.orange];
+      inPanel(ctx, P2[0], (pw, ph) => {
+        const ds = Q.C3[j].map(x => x.d), lo = Math.min(0, ...ds), hi = Math.max(0, ...ds), [st, dd] = nice(Math.max(0.02, hi - lo));
+        const x0 = lo < 0 ? Math.floor(lo / st + 1e-9) * st - st * 0.2 : 0, x1 = hi > 0 ? Math.ceil(hi / st - 1e-9) * st + st * 0.2 : (x0 < 0 ? 0 : st);
+        const F = frame(ctx, pw, ph, {x0, x1, y0: 0, y1: 6, xt: ticks(Math.ceil(x0 / st - 1e-9) * st, x1, st), dx: dd, yt: [], xl: L(`contribution of ${PL[j]}`, `${PL[j]} katkısı`), pad: {l: 78, r: 14, t: 24}});
+        line(ctx, [[F.X(0), F.Y(0)], [F.X(0), F.Y(6)]], c.steel, 1);
+        const bh = (F.Y(0) - F.Y(1)) * 0.6;
+        Q.C3[j].forEach((x, i) => { const y = F.Y(6 - i - 0.5); text(ctx, x.o.map(t => PL[t]).join(' → '), F.p.l - 8, y, c.ink, 'right', 11);
+          const a = F.X(Math.min(0, x.d)), b = F.X(Math.max(0, x.d)); tint(ctx, a, y - bh / 2, b - a, bh, cols[j], 0.8);
+          const s = T(x.d, 4); if (x.d >= 0) { if (b + 5 + tw(ctx, s) < pw) text(ctx, s, b + 5, y, c.ink, 'left', 10); else text(ctx, s, b - 4, y, '#fff', 'right', 10); }
+          else { if (a - 5 - tw(ctx, s) > F.p.l) text(ctx, s, a - 5, y, c.ink, 'right', 10); else text(ctx, s, a + 4, y, '#fff', 'left', 10); } });
+        if (k >= 1) { const xm = F.X(Q.phi[j]), s = L('Shapley value ', 'Shapley değeri ') + T(Q.phi[j], 3), hw = tw(ctx, s, 11) / 2 + 2; line(ctx, [[xm, F.Y(0)], [xm, F.Y(6)]], c.ink, 1.5, [5, 4]);
+          text(ctx, s, clamp(xm, F.p.l + hw, pw - hw), 11, c.ink, 'center', 11, true); }
+      });
+      inPanel(ctx, P2[1], (pw, ph) => {
+        const lab = [L('start', 'başlangıç'), 'C', 'E', 'S', L('prediction', 'tahmin')], F = frame(ctx, pw, ph, {x0: -0.5, x1: 4.5, y0: 0, y1: 1, xt: [], yt: [0, 0.25, 0.5, 0.75, 1], dy: 2, yl: L('probability', 'olasılık'), pad: {l: 46, r: 10, t: 24}});
+        const bw = (F.X(1) - F.X(0)) * 0.56; let cur = Q.val['000'];
+        lab.forEach((s, i) => text(ctx, s, F.X(i), ph - 26, c.ink, 'center', 11));
+        tint(ctx, F.X(0) - bw / 2, F.Y(cur), bw, F.Y(0) - F.Y(cur), c.steel, 0.6); text(ctx, T(cur, 3), F.X(0), F.Y(cur) - 9, c.ink, 'center', 10);
+        [0, 1, 2].forEach(i => { const nx = cur + Q.phi[i], show = k >= 3 || (i === j && k >= 1);
+          if (show) { const top = F.Y(Math.max(cur, nx)), bot = F.Y(Math.min(cur, nx)); tint(ctx, F.X(i + 1) - bw / 2, top, bw, Math.max(1.5, bot - top), cols[i], 0.85);
+            line(ctx, [[F.X(i) + bw / 2, F.Y(cur)], [F.X(i + 1) - bw / 2, F.Y(cur)]], c.line, 1, [3, 3]);
+            text(ctx, (Q.phi[i] >= 0 ? '+' : '') + T(Q.phi[i], 3), F.X(i + 1), Q.phi[i] >= 0 ? top - 9 : bot + 9, c.ink, 'center', 10); }
+          cur = nx; });
+        if (k >= 4) { const p = Q.val['111']; tint(ctx, F.X(4) - bw / 2, F.Y(p), bw, F.Y(0) - F.Y(p), c.accent, 0.75); text(ctx, T(p, 3), F.X(4), F.Y(p) - 9, c.ink, 'center', 10); }
+      });
+    }}
+});
+
+/* 2. The closed form for a logistic regression */
+const OTH = [['cp', 0.867], ['ex', 0.42], ['st', -0.662], ['hr', 0.167], ['ch', 0.015]], OSUM = 0.807, B0 = -0.221;
+const VN = {cp: L('chest pain type', 'göğüs ağrısı tipi'), ex: L('exercise angina', 'efor anjinası'), sx: L('sex', 'cinsiyet'), st: L('ST depression', 'ST çökmesi'), ag: L('age', 'yaş'),
+  bp: L('blood pressure', 'kan basıncı'), hr: L('max. heart rate', 'en yüksek kalp hızı'), ch: L('cholesterol', 'kolesterol')};
+partSteps('sc-2', {
+  inputs: [{key: 'age', label: L('Age', 'Yaş'), min: 29, max: 77, step: 1, value: 59, unit: L('years', 'yaş')},
+    {key: 'sex', label: L('Sex', 'Cinsiyet'), options: [L('woman', 'kadın'), L('man', 'erkek')], value: 0},
+    {key: 'bp', label: L('Resting blood pressure', 'İstirahat kan basıncı'), min: 94, max: 200, step: 1, value: 174, unit: 'mmHg'}],
+  presets: [{label: L('Patient 172 (lecture)', '172 numaralı hasta (konu anlatımı)'), values: {age: 59, sex: 0, bp: 174}}, {label: L('The same patient as a man', 'Aynı hasta erkek'), values: {age: 59, sex: 1, bp: 174}},
+    {label: L('Blood pressure 130 mmHg', 'Kan basıncı 130 mmHg'), values: {age: 59, sex: 0, bp: 130}}],
+  calc: v => { const ag = R(0.011 * (v.age - 54.29), 3), sx = R(1.721 * (v.sex - 0.683), 3), bp = R(0.1735 * (v.bp - 130.82) / 10, 3), tot = R(ag + sx + bp + OSUM, 3), z = R(B0 + tot, 3), e = R(Math.exp(-z), 3), p = R(1 / (1 + e), 3);
+    return {ag, sx, bp, tot, z, e, p}; },
+  steps: (v, Q) => [
+    {t: L('Age', 'Yaş'), m: TeX`\phi_{${L('\\text{age}', '\\text{yaş}')}} = ${N(0.011, 4)} \times (${v.age} - ${N(54.29, 2)}) = ${N(Q.ag, 3)}`},
+    {t: L('Sex', 'Cinsiyet'), x: L('A man has the value 1, a woman 0.', 'Erkek için değer 1, kadın için 0\'dır.'), m: TeX`\phi_{${L('\\text{sex}', '\\text{cinsiyet}')}} = ${N(1.721, 3)} \times (${v.sex} - ${N(0.683, 3)}) = ${N(Q.sx, 3)}`},
+    {t: L('Resting blood pressure', 'İstirahat kan basıncı'), m: TeX`\phi_{${L('\\text{BP}', '\\text{KB}')}} = ${N(0.1735, 4)} \times (${v.bp} - ${N(130.82, 2)})/10 = ${N(Q.bp, 3)}`},
+    {t: L('The sum of the eight terms', 'Sekiz terimin toplamı'), x: L('The other five terms keep the values of patient 172.', 'Öteki beş terim 172 numaralı hastanın değerlerini korumaktadır.'),
+     m: TeX`\begin{aligned} \textstyle\sum_j \phi_j &= ${N(Q.ag, 3)}${S(Q.sx, 3)}${S(Q.bp, 3)} \\ &\quad ${OTH.map(([, t]) => S(t, 3)).join('')} = ${N(Q.tot, 3)} \end{aligned}`,
+     q: {label: L('Sum of the eight terms, three decimals:', 'Sekiz terimin toplamı, üç ondalık basamakla:'), ans: Q.tot, tol: 0.0006}},
+    {t: L('The log-odds and the probability', 'Log-odds ve olasılık'), m: TeX`z = ${N(B0, 3)}${S(Q.tot, 3)} = ${N(Q.z, 3)}${QS}p = \frac{1}{1 + e^{${N(-Q.z, 3)}}} = \frac{1}{1 + ${N(Q.e, 3)}} = ${N(Q.p, 3)}`,
+     q: {label: L('Probability, three decimals:', 'Olasılık, üç ondalık basamakla:'), ans: Q.p, tol: 0.0006},
+     r: L(`The starting value ${T(B0, 3)} and the eight terms give the log-odds ${T(Q.z, 3)}, a probability of ${T(Q.p, 3)}.`, `${T(B0, 3)} başlangıç değeri ve sekiz terimle ${T(Q.z, 3)} log-odds değeri, yani ${T(Q.p, 3)} olasılık elde edilmektedir.`)}
+  ],
+  viz: {aspect: w => w < 560 ? 0.95 : 0.36, label: L('The eight terms on the scale of the log-odds', 'Log-odds ölçeğinde sekiz terim'),
+    draw: (ctx, w, hh, v, Q, k) => {
+      const c = COL(), rows = [['cp', 0.867, 0], ['ex', 0.42, 0], ['sx', Q.sx, 2], ['st', -0.662, 0], ['ag', Q.ag, 1], ['bp', Q.bp, 3], ['hr', 0.167, 0], ['ch', 0.015, 0]];
+      const F = frame(ctx, w, hh, {x0: -1.5, x1: 1.5, y0: 0, y1: rows.length + 1, xt: ticks(-1.5, 1.5, 0.5), dx: 1, yt: [], xl: 'log-odds', pad: {l: w < 500 ? 122 : 150, r: 16, t: 26}}), bh = (F.Y(0) - F.Y(1)) * 0.6;
+      line(ctx, [[F.X(0), F.Y(0)], [F.X(0), F.Y(rows.length + 1)]], c.steel, 1);
+      rows.forEach(([nm, val, st], i) => { const y = F.Y(rows.length + 1 - i - 0.5), on = st === 0 || k >= st - 1; text(ctx, VN[nm], F.p.l - 8, y, c.ink, 'right', 11); if (!on) return;
+        const a = F.X(Math.min(0, val)), b = F.X(Math.max(0, val)); tint(ctx, a, y - bh / 2, b - a, bh, st ? c.accent : c.steel, st ? 0.85 : 0.5);
+        const s = T(val, 3); if (val >= 0) text(ctx, s, b + 5, y, c.ink, 'left', 10); else if (a - 5 - tw(ctx, s, 10) > F.p.l + 2) text(ctx, s, a - 5, y, c.ink, 'right', 10); else text(ctx, s, a + 4, y, '#fff', 'left', 10, true); });
+      const y = F.Y(0.5); text(ctx, L('sum of the terms', 'terimlerin toplamı'), F.p.l - 8, y, c.ink, 'right', 11, true);
+      if (k >= 3) { const a = F.X(Math.min(0, Q.tot)), b = F.X(Math.max(0, Q.tot)); tint(ctx, a, y - bh / 2, b - a, bh, c.ink, 0.75); text(ctx, T(Q.tot, 3), Q.tot >= 0 ? b + 5 : a - 5, y, c.ink, Q.tot >= 0 ? 'left' : 'right', 10, true); }
+      if (k >= 4) text(ctx, 'p = ' + T(Q.p, 3), w - 16, 12, c.ink, 'right', 13, true);
+    }}
+});
+
+/* 3. LIME: a weighted local line */
+partSteps('sc-3', {
+  inputs: [{key: 'y1', label: L('Risk of the younger neighbour', 'Genç komşunun riski'), min: 0, max: 1, step: 0.001, value: 0.607, d: 3},
+    {key: 'y0', label: L('Risk of the patient at 59 years', 'Hastanın 59 yaştaki riski'), min: 0, max: 1, step: 0.001, value: 0.727, d: 3},
+    {key: 'y2', label: L('Risk of the older neighbour', 'Yaşlı komşunun riski'), min: 0, max: 1, step: 0.001, value: 0.64, d: 3},
+    {key: 'a1', label: L('Age of the younger neighbour', 'Genç komşunun yaşı'), min: 34, max: 58, step: 1, value: 49, unit: L('years', 'yaş')},
+    {key: 'a2', label: L('Age of the older neighbour', 'Yaşlı komşunun yaşı'), min: 60, max: 84, step: 1, value: 74, unit: L('years', 'yaş')},
+    {key: 'sg', label: L('Kernel width σ', 'Çekirdek genişliği σ'), min: 0.5, max: 5, step: 0.1, value: 1, d: 1, unit: L('decades', 'on yıl')}],
+  presets: [{label: LEC, values: {y1: 0.607, y0: 0.727, y2: 0.64, a1: 49, a2: 74, sg: 1}}, {label: L('Wide kernel, σ = 3', 'Geniş çekirdek, σ = 3'), values: {y1: 0.607, y0: 0.727, y2: 0.64, a1: 49, a2: 74, sg: 3}},
+    {label: L('Narrow kernel, σ = 0.5', 'Dar çekirdek, σ = 0,5'), values: {y1: 0.607, y0: 0.727, y2: 0.64, a1: 49, a2: 74, sg: 0.5}}],
+  calc: v => { const sg = R(v.sg, 1), x = [R((v.a1 - 59) / 10, 1), 0, R((v.a2 - 59) / 10, 1)], y = [v.y1, v.y0, v.y2].map(t => R(t, 3));
+    const ex = x.map(t => R(t * t / (sg * sg), 3)), w = ex.map((t, i) => i === 1 ? 1 : R(Math.exp(-t), 3)), sw = R(sum(w), 3);
+    const xb = R((w[0] * x[0] + w[2] * x[2]) / sw, 3), yb = R(sum(w.map((t, i) => t * y[i])) / sw, 3), dx = x.map(t => R(t - xb, 3)), dy = y.map(t => R(t - yb, 3));
+    const t1 = w.map((t, i) => R(t * dx[i] * dy[i], 5)), t2 = w.map((t, i) => R(t * dx[i] * dx[i], 5)), s1 = R(sum(t1), 4), s2 = R(sum(t2), 4), b = R(s1 / s2, 3), a = R(yb - b * xb, 3);
+    const ux = R(sum(x) / 3, 3), uy = R(sum(y) / 3, 3), udx = x.map(t => R(t - ux, 3)), udy = y.map(t => R(t - uy, 3)), u1 = R(sum(udx.map((t, i) => t * udy[i])), 4), u2 = R(sum(udx.map(t => t * t)), 4), ub = R(u1 / u2, 3);
+    return {sg, x, y, ex, w, sw, xb, yb, dx, dy, t1, t2, s1, s2, b, a, ux, uy, u1, u2, ub, ua: R(uy - ub * ux, 3)}; },
+  steps: (v, Q) => [
+    {t: L('The positions and the weights', 'Konumlar ve ağırlıklar'),
+     x: L(`The neighbours lie at \\((${v.a1} - 59)/10 = ${NS(Q.x[0], 1)}\\) and \\((${v.a2} - 59)/10 = ${NS(Q.x[2], 1)}\\) decades from the patient; the patient has the weight 1.`,
+       `Komşular hastadan \\((${v.a1} - 59)/10 = ${NS(Q.x[0], 1)}\\) ve \\((${v.a2} - 59)/10 = ${NS(Q.x[2], 1)}\\) on yıl uzaklıktadır; hastanın ağırlığı 1'dir.`),
+     m: TeX`\begin{aligned} w_1 &= e^{-${PS(Q.x[0], 1)}^2/${NS(Q.sg, 1)}^2} = e^{-${NS(Q.ex[0], 3)}} = ${N(Q.w[0], 3)} \\ w_2 &= e^{-${PS(Q.x[2], 1)}^2/${NS(Q.sg, 1)}^2} = e^{-${NS(Q.ex[2], 3)}} = ${N(Q.w[2], 3)} \\ \textstyle\sum w &= ${N(Q.w[0], 3)} + 1 + ${N(Q.w[2], 3)} = ${N(Q.sw, 3)} \end{aligned}`},
+    {t: L('The weighted means', 'Ağırlıklı ortalamalar'),
+     m: TeX`\begin{aligned} \bar{x} &= \frac{${N(Q.w[0], 3)} \times ${PS(Q.x[0], 1)} + ${N(Q.w[2], 3)} \times ${PS(Q.x[2], 1)}}{${N(Q.sw, 3)}} = ${N(Q.xb, 3)} \\ \bar{y} &= \frac{${N(Q.w[0], 3)} \times ${N(Q.y[0], 3)} + ${N(Q.y[1], 3)} + ${N(Q.w[2], 3)} \times ${N(Q.y[2], 3)}}{${N(Q.sw, 3)}} = ${N(Q.yb, 3)} \end{aligned}`},
+    {t: L('The two sums', 'İki toplam'),
+     m: TeX`\begin{aligned} \textstyle\sum w (x - \bar{x})(y - \bar{y}) &= ${[0, 1, 2].map(i => (i ? ' + ' : '') + (i === 1 ? '1' : N(Q.w[i], 3)) + ' \\times ' + P(Q.dx[i], 3) + ' \\times ' + P(Q.dy[i], 3)).join('')} \\ &= ${Q.t1.map((t, i) => i ? S(t, 5) : N(t, 5)).join('')} = ${N(Q.s1, 4)} \\ \textstyle\sum w (x - \bar{x})^2 &= ${[0, 1, 2].map(i => (i ? ' + ' : '') + (i === 1 ? '1' : N(Q.w[i], 3)) + ' \\times ' + P(Q.dx[i], 3) + '^2').join('')} \\ &= ${Q.t2.map((t, i) => i ? S(t, 5) : N(t, 5)).join('')} = ${N(Q.s2, 4)} \end{aligned}`},
+    {t: L('The slope', 'Eğim'), m: TeX`b = \frac{${N(Q.s1, 4)}}{${N(Q.s2, 4)}} = ${N(Q.b, 3)}${QS}a = \bar{y} - b\,\bar{x} = ${N(Q.yb, 3)} - ${N(Q.b, 3)} \times ${P(Q.xb, 3)} = ${N(Q.a, 3)}`,
+     q: {label: L('Slope per decade, three decimals:', 'On yıl başına eğim, üç ondalık basamakla:'), ans: Q.b, tol: 0.0006}},
+    {t: L('Without weights', 'Ağırlık olmadan'), x: L(`With equal weights, the means are ${T(Q.ux, 3)} decades and ${T(Q.uy, 3)}.`, `Ağırlıklar eşit olduğunda ortalamalar ${T(Q.ux, 3)} on yıl ve ${T(Q.uy, 3)} olmaktadır.`),
+     m: TeX`b_{${L('\\text{equal}', '\\text{eşit}')}} = \frac{${N(Q.u1, 4)}}{${N(Q.u2, 4)}} = ${N(Q.ub, 3)}`,
+     r: L(`The slope is ${T(Q.b, 3)} per decade with the weights of the kernel and ${T(Q.ub, 3)} without them.`, `Eğim, çekirdeğin ağırlıklarıyla on yıl başına ${T(Q.b, 3)}, ağırlık olmadan ise ${T(Q.ub, 3)} olmaktadır.`)}
+  ],
+  viz: {aspect: 0.4, label: L('The three points sized by their weights, the weighted line and the line without weights', 'Ağırlıklarıyla orantılı büyüklükteki üç nokta, ağırlıklı doğru ve ağırlıksız doğru'),
+    legend: () => [[L('weighted line', 'ağırlıklı doğru'), 'var(--accent)'], [L('line without weights', 'ağırlıksız doğru'), 'var(--steel)'], [L('kernel weight', 'çekirdek ağırlığı'), 'var(--blue)']],
+    draw: (ctx, w, hh, v, Q, k) => {
+      const c = COL(), ag = [v.a1, 59, v.a2], lo = Math.max(0, Math.floor((Math.min(...Q.y) - 0.12) * 10) / 10), hi = Math.min(1, Math.ceil((Math.max(...Q.y) + 0.06) * 10) / 10);
+      const F = frame(ctx, w, hh, {x0: 30, x1: 88, y0: lo, y1: hi, xt: ticks(30, 88, 10), yt: ticks(lo, hi, hi - lo > 0.5 ? 0.2 : 0.1), dy: 1, xl: L('age, years', 'yaş'), yl: 'risk'});
+      const kp = []; for (let a = 30; a <= 88; a += 0.5) { const xx = (a - 59) / 10; kp.push([F.X(a), F.Y(lo + (hi - lo) * 0.3 * Math.exp(-xx * xx / (Q.sg * Q.sg)))]); }
+      ctx.save(); ctx.globalAlpha = 0.14; ctx.fillStyle = c.blue; ctx.beginPath(); ctx.moveTo(F.X(30), F.Y(lo)); kp.forEach(p => ctx.lineTo(p[0], p[1])); ctx.lineTo(F.X(88), F.Y(lo)); ctx.closePath(); ctx.fill(); ctx.restore();
+      line(ctx, kp, c.blue, 1);
+      const yl = (a0, b0, a) => a0 + b0 * (a - 59) / 10, clip = (a0, b0) => [[F.X(30), F.Y(clamp(yl(a0, b0, 30), lo, hi))], [F.X(88), F.Y(clamp(yl(a0, b0, 88), lo, hi))]];
+      if (k >= 4) line(ctx, clip(Q.ua, Q.ub), c.steel, 1.6, [6, 4]);
+      if (k >= 3) line(ctx, clip(Q.a, Q.b), c.accent, 2.2);
+      ag.forEach((a, i) => dot(ctx, F.X(a), F.Y(Q.y[i]), 3 + 7 * Q.w[i], i === 1 ? c.ink : c.blue));
+      if (k >= 1) { const xm = F.X(59 + 10 * Q.xb), ym = F.Y(Q.yb); line(ctx, [[xm - 7, ym], [xm + 7, ym]], c.accent, 2); line(ctx, [[xm, ym - 7], [xm, ym + 7]], c.accent, 2); }
+    }}
+});
+
+/* 4. Grad-CAM: channel weights and the map */
+const A1 = [[1, 0], [2, 1]], A2 = [[0, 3], [1, 0]], POS = [L('top left', 'sol üst'), L('top right', 'sağ üst'), L('bottom left', 'sol alt'), L('bottom right', 'sağ alt')];
+const PM = (A, f) => '\\begin{pmatrix} ' + A.map(r => r.map(f).join(' & ')).join(' \\\\ ') + ' \\end{pmatrix}';
+const gv = (g1, g2) => { const o = {}; g1.forEach((t, i) => { o['g1' + i] = t; }); g2.forEach((t, i) => { o['g2' + i] = t; }); return o; };
+partSteps('sc-4', {
+  inputs: [...[0.2, 0.1, 0.3, 0.2].map((t, i) => ({key: 'g1' + i, label: L(`Gradient of channel 1, ${POS[i]}`, `1. kanalın gradyanı, ${POS[i]}`), min: -0.5, max: 0.5, step: 0.1, value: t, d: 1})),
+    ...[-0.1, -0.3, -0.2, -0.2].map((t, i) => ({key: 'g2' + i, label: L(`Gradient of channel 2, ${POS[i]}`, `2. kanalın gradyanı, ${POS[i]}`), min: -0.5, max: 0.5, step: 0.1, value: t, d: 1}))],
+  presets: [{label: LEC, values: gv([0.2, 0.1, 0.3, 0.2], [-0.1, -0.3, -0.2, -0.2])}, {label: L('Channel 2 raises the output too', '2. kanal da çıktıyı yükseltiyor'), values: gv([0.2, 0.1, 0.3, 0.2], [0.1, 0.3, 0.2, 0.2])},
+    {label: L('Both channels lower the output', 'İki kanal da çıktıyı düşürüyor'), values: gv([-0.2, -0.1, -0.3, -0.2], [-0.1, -0.3, -0.2, -0.2])}],
+  calc: v => { const g1 = [0, 1, 2, 3].map(i => R(v['g1' + i], 1)), g2 = [0, 1, 2, 3].map(i => R(v['g2' + i], 1)), s1 = R(sum(g1), 1), s2 = R(sum(g2), 1), a1 = R(s1 / 4, 3), a2 = R(s2 / 4, 3);
+    const W = A1.map((r, i) => r.map((t, j) => R(a1 * t + a2 * A2[i][j], 3))), Lm = W.map(r => r.map(t => Math.max(0, t))), flat = Lm.flat();
+    return {g1, g2, s1, s2, a1, a2, W, Lm, mx: Math.max(...flat), nz: W.flat().filter(t => t < 0).length, all0: flat.every(t => t === 0)}; },
+  steps: (v, Q) => { const fm = t => NS(t, 3), gm = g => [[g[0], g[1]], [g[2], g[3]]];
+    return [
+    {t: L('The weight of channel 1', '1. kanalın ağırlığı'), m: TeX`\frac{\partial y}{\partial A^1} = ${PM(gm(Q.g1), t => NS(t, 1))}${QS}\alpha_1 = \frac{${NS(Q.s1, 1)}}{4} = ${NS(Q.a1, 3)}`},
+    {t: L('The weight of channel 2', '2. kanalın ağırlığı'), x: Q.a2 < 0 ? L('A negative weight means that this pattern lowers the output.', 'Negatif ağırlık, bu örüntünün çıktıyı düşürdüğünü göstermektedir.') : null,
+     m: TeX`\frac{\partial y}{\partial A^2} = ${PM(gm(Q.g2), t => NS(t, 1))}${QS}\alpha_2 = \frac{${NS(Q.s2, 1)}}{4} = ${NS(Q.a2, 3)}`},
+    {t: L('The weighted sum', 'Ağırlıklı toplam'), m: TeX`${NS(Q.a1, 3)}\,${PM(A1, t => t)}${SS(Q.a2, 3)}\,${PM(A2, t => t)} = ${PM(Q.W, fm)}`,
+     q: {label: L('Value at the top right position:', 'Sağ üst konumdaki değer:'), ans: Q.W[0][1], tol: 0.0006}},
+    {t: 'ReLU', m: TeX`L = \mathrm{ReLU}\,${PM(Q.W, fm)} = ${PM(Q.Lm, fm)}`,
+     q: {label: L('Largest value of the map:', 'Haritanın en büyük değeri:'), ans: Q.mx, tol: 0.0006},
+     r: Q.all0 ? L('The map is 0 everywhere: No position raises the output.', 'Harita her yerde 0\'dır: Hiçbir konum çıktıyı yükseltmemektedir.')
+       : (Q.nz ? L(`ReLU sets ${Q.nz === 1 ? 'one negative position' : Q.nz + ' negative positions'} to 0; the map shows only what raises the output.`, `ReLU ile ${Q.nz} negatif konum 0 yapılmaktadır; harita yalnızca çıktıyı yükselteni göstermektedir.`)
+         : L('No position is negative, so ReLU changes nothing.', 'Negatif konum bulunmadığı için ReLU hiçbir şeyi değiştirmemektedir.'))}
+  ]; },
+  viz: {aspect: w => w < 560 ? 1.05 : 0.3, label: L('The two feature maps, their weighted sum and the Grad-CAM map', 'İki öznitelik haritası, ağırlıklı toplamları ve Grad-CAM haritası'),
+    draw: (ctx, w, hh, v, Q, k) => {
+      const c = COL(), row = w >= 560, gap = 22, cap = 40, gs = row ? Math.min((w - 5 * gap) / 4, hh - cap - 14) : Math.min((w - 3 * gap) / 2, (hh - 2 * cap - 20) / 2);
+      const pos = i => row ? [gap + i * (gs + gap) + Math.max(0, (w - 5 * gap - 4 * gs) / 2), cap] : [gap + (i % 2) * (gs + gap) + Math.max(0, (w - 3 * gap - 2 * gs) / 2), cap + Math.floor(i / 2) * (gs + cap + 10)];
+      const grids = [['A¹', A1, 3, 'seq', 'α₁ = ' + TS(Q.a1, 3)], ['A²', A2, 3, 'seq', 'α₂ = ' + TS(Q.a2, 3)], [L('weighted sum', 'ağırlıklı toplam'), Q.W, 0, 'div', ''], [L('Grad-CAM map', 'Grad-CAM haritası'), Q.Lm, 0, 'seq', '']];
+      const mxW = Math.max(0.01, ...Q.W.flat().map(Math.abs));
+      grids.forEach(([ttl, M, scl, kind, sub], i) => { if (k < i) return; const [x0, y0] = pos(i), cs = gs / 2;
+        text(ctx, ttl, x0 + gs / 2, y0 - 26, c.ink, 'center', 12, true); if (sub) text(ctx, sub, x0 + gs / 2, y0 - 10, c.steel, 'center', 11);
+        M.forEach((r, a) => r.forEach((t, b) => { const x = x0 + b * cs, y = y0 + a * cs, s = scl || mxW, f = Math.min(1, Math.abs(t) / s);
+          const col = kind === 'div' ? (t >= 0 ? c.accent : c.blue) : (i === 3 ? c.accent : c.steel);
+          tint(ctx, x, y, cs, cs, col, t === 0 ? 0 : 0.12 + 0.75 * f); box(ctx, x, y, cs, cs, c.line, 1);
+          text(ctx, TS(t, i < 2 ? 0 : 3), x + cs / 2, y + cs / 2, f > 0.6 ? '#fff' : c.ink, 'center', Math.max(11, Math.min(15, cs / 5)), true); }));
+      });
+    }}
+});
+
+/* 5. Observed minus expected events with a band */
+const MP = '9982,496,9998,4222,3358,8532,652,1054,3663,4094,8061,1307,1528,384,475,5886,202,521,211,354,6632,5022,2932,261,1510,168,1023,118,146,189,7539,987,236,8565,630,486,395,148,846,8760,9619,1753,121,887,2177,282,3536,1835,7466,6632,1597,92,8981,1497,1419,1262,385,852,9617,173,150,154,1147,9331,609,3689,1658,562,365,3472,9173,1192,5784,2480,4773,322,5627,2295,1154,1078,926,6610,251,2231,615,250,418,573,9783,787,10000,9599,174,699,278,6670,3182,6662,264,354,9296,88,6984,341,3014,1126,596,7809,6093,605,732,860,907,825,175,112,5653,1433,635,616,6450,1140,1804,174,8837,4139,291,708,502,267,8084,792,691,1651,133,831,873,2323,336,9983,1455,22,9623,214,6966,619,123,4060,4606,1179,2372,1707,350,375,1999,7782,2590,348,358,6905,563,2867,554,688,1254,9705,1042,2434,237,1622,7824,6898,725,410,927,619,2415,897,9918,2134,2147,579,9897,823,1587,6201,617,7995,9392,932,952,1253,881,249,325,3515,9900,2536,1335,6296,2225,202,141,818,184,1436,7391,103,1887,2977,2476,8773,428,246,1058,3314,3699,277,470,1343,1831,9900,4636,1519,8764,1047,174,222,743,1169,781,629,298,9835,760,426,320,840,459,801,394,5010,477,9372,817,5222,303,8553,9610,421,310,7906,6490,90,134,7060,2778,234,251,319,1136,1242,3149,531,404,2714,2017,1090,1490,346,203,9806,239,447,1036,364,1419,7871,1566,162,901,131,620,9529,799,9943,608,390,1728,1555,2124,384,8323,444,1071,711,74,394,8097,5833,1455,1260,872,569,1331,1683,168,527,1728,1623,589,1439,186,351,511,271,8485,478,279,916,583,174,512,10000,1202,1307,7732,9833,1888,9551,465,319,281,976,1335,1386,3856,373,3795,313,360,882,1162,383,408,332,9273,1018,2143,4162,7000,8566,1050,194,2961,295,142,281,615,238,1670,2237,166,2362,7817,1534,223,193,5102,3060,9999,1682,3934,2392,8705,9735,698,9880,5533,411,2231,1063,1123,1115,2115,6754,1310,853,8759,850,1003,217,67,1005,162,6613,3127,376,423,94,9211,150,178,9882,2213,1165,1556,890,2567,9914,1870,1887,9178,1962,390,4080,317,483,1030,801,765,6769,2894,8924,728,9008,1801,322,6575,3735,9507,2736,325,943,330,9302,387,178,3373,9879,1039,193,340,5802,874,6658,2307,1430,9765,7911,10000,2716,9167,2331,3051,885,1036,9963,2333,797,257,4248,3741,131,848,756,5430,358,228,1057,1015,193,822,699,443,3087,230,184,9404,735,658,9856,7849,232,1327,9218,1262,3080,3804,126,882,283,2451,1268,805,1108,9490,1362,213,291,7249,8850,1237,9865,1287,7579,396,239,5796,9823,277,1874,1043,663,9371,676,5087,9102,518,4123,8203,9882,428,2803,822,1344,2408,526,334,273,401,1736,337,111,472,384,348,228,253,9992,2892,640,205,1965,152,8447,1666,394,195,2241,797,389,485,978,395,293,5215,55,407,9498,846,818,721,545,706,1168,1496,6828,549,9853,5034,7260,445,308,9772,7956,181,9778,293,1668,3448,398,1163,162,808,3670,5792,142,227,253,7695,1082,1279,7241,9958,1065,3053,8673,4043,314,383,1633,756,9802,1440,284,2734,8655,276,2621,2147,2623,158,3196,424,1821,6208,8505,533,6373,9045,2042,2253,241,193,1225,243,223,9687,7271,955,7125,316,210,9312,152,978,523,416,1286,3708,342,956,238,7241,7430,3945,182,4202,641,443,5211,583,488,1086,3086,215,1621,1583,618,820,9967,5302,535,691,5088,1045,530,446,345,10000,1460,438,108,339,1675,152,786,332,365,254,1618,4005,763,2252,2379,6486,294,9999,720,315,8658,4455,9852,180,1245,413,365,8157,9120,4253,4923,202,2160,3349,257,2073,9374,660,164,250,1286,8554,283,595,327,9752,283,6824,147,254,1903,4249,164,190,568,417,361,696,6621,269,123,589,9920,575,269,7588,1567,1433,602,3323,8889,326,718,193,2304,142,9285,8881,984,9984,7081,9167,1340,1210,2410,269,606,1409,184,486,9903,9961,996,5743,1619,901,448,8963,800,437,397,5797,2139,9493,1696,801,192,622,990,311,538,927,58,390,282,1212,1749,69,1764,804,547,1464,1141,398,6167,195,2730,2291,72,9469,139,223,397,1240,597,2871,5053,329,4672,123,307,8618,336,716,1194,541,86,1269,679,9464,174,4729,777,6572,4303,308,543,2377,198,1407,4928,3742,9883,506,1282,415,391,9316,598,3174,629,758,4079,6770,9033,715,987,400,520,521,1863,331,654,340,708,3945,1326,310,209,422,3116,592,173,951,150,470,6585,149,9808,1991,620,196,505,255,349,979,1306,909,624,359,380,1709,10000,1628,2749,6641,9697,1619,859,281,113,207,8247,7435,6395,693,627,4556,1489,236,124,300,1286,8271,9437,212,565,432,339,709,2188,747,8287,131,432,602,401,305,3043,332,231,764,141,8937,1464,8730,384,674,8271,729,1684,548,1643,200,313,1110,387,2838,469,9472,7240,295,1348,460,1638,9799,619,3971,1647,1456,8904,1099,9161,818,88,568,375,3054,242,195,725,3040,305,7444,472,9854,843,510,720,9816,1240,5582,766,9836,7730,525,8852,324,365,5383,6810,1235,160,6941,1220,1106,4265,311,6281,2137,4482,3627,513,2666,303,494,5606,8893,439'.split(',').map(t => +t / 10000), MY = '1011110010100000000001000000001001000001100010001100101001100001110000101000100000000000101101000100101000010000000010000000110000100000010100101001100000110000010001010100001000100110010110100000101100000010010100010000011010000100010111000101010110011001000000000001000100001100000101010000100000000100000100000000100000010011011000011010000100001011001000001000100010111011010000000100100000010000100110101110100100000101010011010001000100000000111010000100011010100000000010100110110000001000100011010100110100100101010000010000000000011000010000000000100100000011011101110101001101000010011001000101000100110001110011000001110100100000100000001010010001000110001001100000010001100100100111100011111000010100100010100111010000000100000011000001101111000000011010001100111000000000000000000001001010001110010010001000100001000001110000111000110000000000010001000001010000000100001100111000001000100000110000000100000000001010010000100010110100101001010000100000001011100011010000001001010100100011'.split('').map(Number), NM = MP.length, KU = [0, 300, 600], CACHE = {};
+function series(u) {
+  if (CACHE[u]) return CACHE[u]; const k0 = KU[u]; let a = 0;
+  if (k0) { const z = MP.slice(0, k0).map(logit), y = MY.slice(0, k0); for (let it = 0; it < 50; it++) { let g = 0, h2 = 0; z.forEach((zi, i) => { const q = sig(a + zi); g += y[i] - q; h2 += q * (1 - q); }); a += g / h2; } }
+  const q = MP.map((p, i) => i < k0 ? null : (k0 ? sig(logit(p) + a) : p)); let O = 0, E = 0, V = 0; const cum = [];
+  for (let i = k0; i < NM; i++) { O += MY[i]; E += q[i]; V += q[i] * (1 - q[i]); cum[i] = [O, E, V, O - E, 1.96 * Math.sqrt(V)]; }
+  return (CACHE[u] = {k0, a, q, cum});
+}
+const UPD = [L('no update', 'güncelleme yok'), L('learned on the first 300', 'ilk 300 başvuruyla öğrenilen'), L('learned on the first 600', 'ilk 600 başvuruyla öğrenilen')];
+partSteps('sc-5', {
+  inputs: [{key: 'm', label: L('Presentations so far m', 'Şimdiye kadarki başvuru sayısı m'), min: 1, max: 1000, step: 1, value: 1000},
+    {key: 'u', label: L('Update of the intercept', 'Sabit terimin güncellenmesi'), options: UPD, value: 0}],
+  presets: [{label: L('1,000 presentations (lecture)', '1.000 başvuru (konu anlatımı)'), values: {m: 1000, u: 0}}, {label: L('100 presentations (lecture)', '100 başvuru (konu anlatımı)'), values: {m: 100, u: 0}},
+    {label: L('Presentation 344', '344. başvuru'), values: {m: 344, u: 0}}, {label: L('Update learned on the first 300 (lecture)', 'İlk 300 başvuruyla güncelleme (konu anlatımı)'), values: {m: 1000, u: 1}}],
+  calc: v => { const s = series(v.u), k0 = s.k0, m = Math.max(v.m, k0 + 1), [O, E0, V0] = s.cum[m - 1], E = R(E0, 1), V = R(V0, 1), D = R(O - E, 1), sq = R(Math.sqrt(V), 2), b = R(1.96 * sq, 1);
+    let first = 0; for (let i = k0; i < m; i++) if (Math.abs(s.cum[i][3]) > s.cum[i][4]) { first = i + 1; break; }
+    const i0 = k0, z0 = R(logit(MP[i0]), 3), z1 = R(z0 + R(s.a, 3), 3), e1 = R(Math.exp(-z1), 3), p1 = R(1 / (1 + e1), 3);
+    return {k0, m, cut: m > v.m, O, E, V, D, sq, b, first, a: R(s.a, 3), p0: MP[i0], z0, z1, e1, p1, pos: D > b ? 1 : (D < -b ? -1 : 0)}; },
+  steps: (v, Q) => { const lo = Q.k0 + 1, SUM = (t) => `\\textstyle\\sum_{i=${lo}}^{${Q.m}} ${t}`, st = [];
+    if (Q.k0) st.push({t: L('The update of the intercept', 'Sabit terimin güncellenmesi'),
+      x: L(`The shift \\(a\\) makes the expected events of the first ${Q.k0} presentations equal to the observed ones, and every later logit is raised by it. Presentation ${lo} as an example:`,
+        `\\(a\\) kayması, ilk ${Q.k0} başvuruda beklenen olayları gözlenen olaylara eşitlemektedir; sonraki her logit bu kadar yükseltilmektedir. Örnek olarak ${lo}. başvuru:`),
+      m: TeX`a = ${N(Q.a, 3)}${QS}p'_{${lo}} = \frac{1}{1 + e^{-(\ln(${NS(Q.p0, 4)}/${NS(R(1 - Q.p0, 4), 4)}) + ${N(Q.a, 3)})}} = \frac{1}{1 + e^{${N(-Q.z1, 3)}}} = ${N(Q.p1, 3)}`});
+    const pp = Q.k0 ? "p'_i" : 'p_i';
+    st.push(
+    {t: L('The observed events', 'Gözlenen olaylar'), x: Q.cut ? L(`The curve after the update starts at presentation ${lo}.`, `Güncellemeden sonraki eğri ${lo}. başvuruda başlamaktadır.`) : null, m: TeX`${SUM('y_i')} = ${Q.O}`},
+    {t: L('The expected events', 'Beklenen olaylar'), m: TeX`${SUM(pp)} = ${N(Q.E, 1)}`},
+    {t: L('Observed minus expected', 'Gözlenen eksi beklenen'), m: TeX`D_{${Q.m}} = ${Q.O} - ${N(Q.E, 1)} = ${N(Q.D, 1)}`, q: {label: L('Observed minus expected, one decimal:', 'Gözlenen eksi beklenen, bir ondalık basamakla:'), ans: Q.D, tol: 0.06}},
+    {t: L('The band', 'Bant'), m: TeX`${SUM(pp + '(1 - ' + pp + ')')} = ${N(Q.V, 1)}${QS}${N(1.96, 2)} \sqrt{${N(Q.V, 1)}} = ${N(1.96, 2)} \times ${N(Q.sq, 2)} = ${N(Q.b, 1)}`,
+     q: {label: L('Half-width of the band, one decimal:', 'Bandın yarı genişliği, bir ondalık basamakla:'), ans: Q.b, tol: 0.06},
+     r: (Q.pos > 0 ? L(`\\(D = ${N(Q.D, 1)}\\) lies above the band of \\(\\pm ${N(Q.b, 1)}\\): The model expects too few events.`, `\\(D = ${N(Q.D, 1)}\\) değeri \\(\\pm ${N(Q.b, 1)}\\) bandının üstündedir: Model olması gerekenden az olay beklemektedir.`)
+        : Q.pos < 0 ? L(`\\(D = ${N(Q.D, 1)}\\) lies below the band of \\(\\pm ${N(Q.b, 1)}\\): The model expects too many events.`, `\\(D = ${N(Q.D, 1)}\\) değeri \\(\\pm ${N(Q.b, 1)}\\) bandının altındadır: Model olması gerekenden çok olay beklemektedir.`)
+        : L(`\\(D = ${N(Q.D, 1)}\\) lies inside the band of \\(\\pm ${N(Q.b, 1)}\\).`, `\\(D = ${N(Q.D, 1)}\\) değeri \\(\\pm ${N(Q.b, 1)}\\) bandının içindedir.`)) + ' ' +
+       (Q.first ? L(`The curve left the band for the first time at presentation ${Q.first}.`, `Eğri banttan ilk kez ${Q.first}. başvuruda çıkmıştır.`) : L(`Up to presentation ${Q.m}, the curve has stayed inside the band.`, `${Q.m}. başvuruya kadar eğri bandın içinde kalmıştır.`))});
+    return st; },
+  viz: {aspect: w => w < 560 ? 0.8 : 0.36, label: L('Observed minus expected MACE in the order of arrival, with the band', 'Geliş sırasına göre gözlenen eksi beklenen MACE ve bant'),
+    legend: v => [[L('observed − expected', 'gözlenen − beklenen'), 'var(--accent)'], [L('band of ±1.96 SD', '±1,96 SS bandı'), 'var(--blue)']].concat(v.u ? [[L('before the update', 'güncelleme öncesi'), 'var(--steel)']] : []),
+    draw: (ctx, w, hh, v, Q, k) => {
+      const c = COL(), s = series(v.u), b0 = series(0), rng = [];
+      for (let i = 0; i < NM; i++) { if (b0.cum[i]) rng.push(b0.cum[i][3], b0.cum[i][4], -b0.cum[i][4]); if (s.cum[i]) rng.push(s.cum[i][3], s.cum[i][4], -s.cum[i][4]); }
+      const lo = Math.floor((Math.min(...rng) - 2) / 10) * 10, hi = Math.ceil((Math.max(...rng) + 2) / 10) * 10;
+      const F = frame(ctx, w, hh, {x0: 0, x1: 1000, y0: lo, y1: hi, xt: ticks(0, 1000, w < 500 ? 250 : 100), yt: ticks(lo, hi, hi - lo > 60 ? 20 : 10), xl: L('presentation', 'başvuru'), yl: 'D', pad: {l: 44, r: 22}});
+      const band = [], top = [], bot = []; for (let i = s.k0; i < NM; i++) { top.push([F.X(i + 1), F.Y(s.cum[i][4])]); bot.push([F.X(i + 1), F.Y(-s.cum[i][4])]); }
+      ctx.save(); ctx.globalAlpha = 0.13; ctx.fillStyle = c.blue; ctx.beginPath(); top.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); bot.slice().reverse().forEach(p => ctx.lineTo(p[0], p[1])); ctx.closePath(); ctx.fill(); ctx.restore();
+      line(ctx, [[F.X(0), F.Y(0)], [F.X(1000), F.Y(0)]], c.steel, 1);
+      if (v.u) { line(ctx, b0.cum.map((t, i) => [F.X(i + 1), F.Y(t[3])]), c.steel, 1.2, [4, 3]); line(ctx, [[F.X(s.k0), F.Y(lo)], [F.X(s.k0), F.Y(hi)]], c.line, 1, [2, 3]); }
+      const cur = []; for (let i = s.k0; i < Q.m; i++) cur.push([F.X(i + 1), F.Y(s.cum[i][3])]); line(ctx, cur, c.accent, 2);
+      line(ctx, [[F.X(Q.m), F.Y(lo)], [F.X(Q.m), F.Y(hi)]], c.ink, 1, [5, 4]);
+      if (k >= 3) dot(ctx, F.X(Q.m), F.Y(Q.D), 5, c.accent);
+      if (k >= 4) [Q.b, -Q.b].forEach(t => dot(ctx, F.X(Q.m), F.Y(t), 4, c.blue));
+    }}
+});
+})();
+</script>
+</body></html>

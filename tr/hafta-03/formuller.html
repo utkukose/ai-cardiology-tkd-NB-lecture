@@ -1,0 +1,1251 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hafta 3: Formül rehberi | Kardiyologlar için Python ile Yapay Zekâ</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>:root{
+  --ink:#231A1A; --paper:#FBF7F6; --panel:#FFFFFF; --steel:#5E5454; --line:#E7D9D7; --grid:#F3E8E6;
+  --accent:#9B1B1B; --accent2:#C0392B; --ok:#2E7D4F; --bad:#B0302A; --band:rgba(155,27,27,.07);
+  --blue:#1F5F8B; --orange:#C76A12; --orangebg:#FFF4E8; --bluebg:#EEF4FA; --casebg:#FCEFEF; --teal:#0E7A78; --tealbg:#EAF5F4;
+  --sans:'Atkinson Hyperlegible',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --head:'Barlow Semi Condensed','Arial Narrow','Segoe UI',sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root{
+  --ink:#EEE6E6; --paper:#141012; --panel:#1D1719; --steel:#B5A9A9; --line:#3A2E30; --grid:#2A2124;
+  --accent:#E5797B; --accent2:#F09A8E; --ok:#6CC08F; --bad:#EF8A80; --band:rgba(229,121,123,.12);
+  --blue:#7DB4DD; --orange:#F0A35A; --orangebg:#2B2016; --bluebg:#16222E; --casebg:#2A1A1C; --teal:#5FC4BE; --tealbg:#122322;
+}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.62 var(--sans)}
+a{color:var(--blue);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:940px;margin:0 auto;padding:22px 20px 70px}
+header.top{border-bottom:3px solid var(--accent);padding-bottom:14px;margin-bottom:20px;position:relative}
+header.top .course{margin:0;color:var(--steel);font-size:.92rem}
+header.top h1{font-family:var(--head);font-weight:600;font-size:clamp(1.8rem,4.4vw,2.7rem);line-height:1.08;margin:.3rem 0 .3rem}
+header.top .sub{margin:0 0 .4rem;font-size:1.05rem;color:var(--steel)}
+header.top .who{margin:0;font-size:.9rem;color:var(--steel)}
+header.top nav{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px 14px}
+header.top nav a{font-size:.95rem}
+header.top .lang{position:absolute;right:0;top:0;font-size:.85rem}
+h2{font-family:var(--head);font-weight:600;font-size:1.7rem;line-height:1.15;margin:2.2rem 0 .55rem;scroll-margin-top:40px;color:var(--ink)}
+h2 .num{color:var(--accent);margin-right:.35rem}
+h3{font-family:var(--head);font-weight:600;font-size:1.25rem;margin:1.3rem 0 .4rem;scroll-margin-top:40px}
+p,li{max-width:74ch;overflow-wrap:break-word}
+.small{font-size:.86rem;color:var(--steel)}
+code,pre{font-family:var(--mono);font-size:.86em}
+code{background:var(--band);padding:.06em .3em;border-radius:3px;overflow-wrap:anywhere}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.93rem;background:var(--panel)}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:var(--band)}
+.tablewrap{overflow-x:auto}
+.eq{overflow-x:auto;overflow-y:hidden;margin:.8rem 0;padding:.2rem 0;text-align:center}
+.sym{font-size:.9rem;margin:.3rem 0 1rem}
+.sym td:first-child{white-space:nowrap;width:1%}
+.box{border-radius:8px;padding:12px 16px;margin:1.1rem 0;border:1px solid var(--line)}
+.box p{margin:.35rem 0}
+.box .t{font-family:var(--head);font-weight:600;font-size:1.08rem;margin:0 0 .25rem}
+.btn{display:inline-block;border:1px solid currentColor;border-radius:999px;padding:4px 14px;margin-top:6px;font-size:.92rem;text-decoration:none;cursor:pointer;background:transparent;color:inherit;font-family:var(--sans)}
+ol.refs{font-size:.88rem;padding-left:1.6rem}
+ol.refs li{margin:.35rem 0;max-width:none}
+ol.refs li:target{background:var(--band)}
+footer{margin-top:3rem;border-top:2px solid var(--line);padding-top:1rem;font-size:.86rem;color:var(--steel);text-align:center}
+footer p{max-width:none;margin:.2rem 0}
+mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
+mjx-container:not([display="true"]){max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle}
+@media (max-width:480px){body{font-size:16px}.wrap{padding:16px 14px 60px}th,td{padding:5px 6px}}
+.trbanner{position:sticky;top:0;z-index:20;background:#9B1B1B;color:#fff;text-align:center;padding:9px 14px;font-size:1rem;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.trbanner a{color:#fff;font-weight:700;margin-left:.4rem;white-space:nowrap}
+select{max-width:100%}
+a.nbref{scroll-margin-top:35vh;white-space:normal}
+/* formula guide */
+.intro{max-width:74ch}
+.ftoc{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 16px 8px;margin:1.2rem 0}
+.ftoc .t{font-family:var(--head);font-weight:600;font-size:1.12rem;margin:0 0 .2rem}
+.ftoc .tg{font-family:var(--head);font-weight:600;color:var(--steel);margin:.6rem 0 .1rem}
+.ftoc ol{margin:.1rem 0 .2rem;padding-left:2.1rem}
+.ftoc li{margin:.12rem 0}
+.fsec{border-top:2px solid var(--line);margin-top:2.6rem;scroll-margin-top:40px}
+.fsec>h2{margin-top:1.1rem}
+.fsec .fwhere{font-size:.9rem;color:var(--steel);margin:.15rem 0 .8rem}
+.fsec .fwhere a{white-space:nowrap}
+.fsec .eq{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:.4rem .6rem}
+.calcintro{margin-bottom:.3rem}
+/* step-by-step calculators */
+.stepcalc{background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:8px;padding:12px 14px;margin:12px 0 18px;outline:none}
+.scbench{margin:0 0 10px}
+.scrow{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:flex-end}
+.scc{display:flex;flex-direction:column;gap:2px;min-width:160px;flex:1}
+.scc label{font-size:.86rem;color:var(--steel)}
+.scc output{font-family:var(--mono);font-size:.85rem;color:var(--ink)}
+.scc select{font-family:var(--sans);font-size:.88rem;padding:4px 6px;border-radius:6px;border:1px solid var(--line);background:var(--paper);color:var(--ink)}
+.scc input[type=range]{width:100%;accent-color:var(--accent)}
+.sc-presets{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0 0}
+.sc-presets .btn{font-size:.85rem;padding:3px 10px;margin-top:0}
+.stepcalc .btn{color:var(--accent);margin-top:0}
+.stepcalc .btn.ghost{border-color:var(--line);color:var(--ink)}
+.stepcalc .btn:disabled{opacity:.45;cursor:default}
+canvas.scpaper{display:block;width:100%;background:var(--panel);border:1px solid var(--line);border-radius:6px;margin:4px 0 2px}
+.sclegend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.84rem;color:var(--steel);margin:4px 0 0}
+.sclegend i{display:inline-block;width:14px;height:4px;margin-right:5px;vertical-align:middle;border-radius:2px}
+ol.sc-steps{list-style:none;margin:8px 0 0;padding:0}
+ol.sc-steps li{border:1px solid var(--line);border-left:4px solid var(--line);border-radius:0 6px 6px 0;padding:8px 12px;margin:8px 0;background:var(--paper);max-width:none}
+ol.sc-steps li.cur{border-left-color:var(--accent);background:var(--panel);box-shadow:0 1px 8px rgba(0,0,0,.07)}
+ol.sc-steps li.new{animation:scin .35s ease}
+ol.sc-steps li.chg .sc-m{animation:scflash .9s ease}
+@keyframes scin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes scflash{from{background:var(--band)}to{background:transparent}}
+@media (prefers-reduced-motion:reduce){ol.sc-steps li.new,ol.sc-steps li.chg .sc-m{animation:none}}
+.sc-st{font-weight:700;font-size:.97rem}
+.sc-st .sc-n{display:inline-block;min-width:4.6em;color:var(--accent);font-family:var(--head);font-weight:600}
+.sc-x{font-size:.93rem;color:var(--steel);margin:3px 0}
+.sc-r{font-size:.95rem;margin:3px 0}
+.sc-m{overflow-x:auto;overflow-y:hidden;margin:4px 0;padding:2px 0;border-radius:4px}
+.sc-m mjx-container[display="true"]{margin:.35em 0!important}
+.sc-q{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin-top:6px;font-size:.93rem}
+.sc-q label{font-weight:600}
+.sc-q input{width:7.5rem;padding:.25rem .4rem;border:1px solid var(--line);border-radius:4px;background:var(--panel);color:var(--ink);font-family:var(--mono)}
+.sc-ok{font-size:.86rem;color:var(--ok);font-weight:600}
+.sc-nav{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 4px;padding-top:10px;border-top:1px solid var(--line)}
+.sc-nav .sc-count{margin-left:auto;font-size:.88rem;color:var(--steel)}
+.sc-dots{display:flex;gap:4px;width:100%}
+.sc-dots i{flex:1;height:5px;border-radius:3px;background:var(--line)}
+.sc-dots i.on{background:var(--accent)}
+.sc-score{margin:.2rem 0 0}
+code.tex{white-space:pre-wrap}
+@media (max-width:480px){.sc-m{font-size:.9em}.stepcalc{padding:10px 10px}}
+</style><script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']]},svg:{fontCache:'local'}};</script><script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script></head>
+<body><div class="wrap">
+<header class="top">
+<a class="lang" href="../../en/week-03/formulas.html">English</a>
+<p class="course">Python ile Yapay Zekâ Eğitimi · Kardiyologlar için Uygulamalı Eğitim Programı · Türk Kardiyoloji Derneği</p>
+<h1>Hafta 3: Formül rehberi</h1>
+<p class="sub">Derin öğrenme ve CNN temelleri</p>
+<p class="who">Prof. Dr. Utku Köse</p>
+<nav><a href="ders.html">Ders sayfası</a><a href="lab.html">Etkileşimli lab</a><a href="https://github.com/utkukose/ai-cardiology-tkd-NB-lecture/tree/main/tr/hafta-03/">Hafta sayfası</a></nav>
+</header>
+<p class="intro">Bu rehberde 3. haftanın ders sayfasında geçen formüller tek tek ele alınmaktadır. Her bölümde formülün neyi hesapladığı ve nasıl elde edildiği açıklanmakta, konu anlatımındaki çözümlü örnek adım adım çözülmekte ve sonucun nasıl yorumlanacağı gösterilmektedir. Adım adım çözümlerde kaydırma çubuklarıyla örneğin sayılarını değiştirebilirsiniz: Bütün adımlar yeni değerlerle yeniden hesaplanmaktadır. Ara değerler konu anlatımında olduğu gibi yuvarlanmakta ve bir sonraki adım yuvarlanmış değerle devam etmektedir. Bazı adımlarda bir sonraki değer önce sizden istenmektedir: Değeri yazıp «Kontrol ediniz» düğmesine basınız ya da adımı doğrudan gösteriniz. Ders sayfasında her formülün altındaki düğme bu rehberdeki bölümünü açmakta, her bölümün başındaki bağlantı ise sizi formüle geri götürmektedir.</p>
+<nav class="ftoc" aria-label="Haftanın formülleri"><p class="t">Haftanın formülleri</p><p class="tg">Konu 1: Sine kardiyak MR ve ACDC veri seti</p><ol start="1"><li><a href="#f-1">Konturlardan hacim, ejeksiyon fraksiyonu, VYA ve LVEDVI</a></li></ol><p class="tg">Konu 2: Yapay sinir ağları: Nöron, katman ve aktivasyon fonksiyonu</p><ol start="2"><li><a href="#f-2">Bir nöronun ağırlıklı toplamı ve çıktısı</a></li><li><a href="#f-3">Sigmoid, ReLU ve softmax</a></li><li><a href="#f-4">Çapraz entropi kaybı ve gradyanları</a></li><li><a href="#f-5">Gradyan inişinin bir adımı</a></li></ol><p class="tg">Konu 3: Görüntüler ve konvolüsyon işlemi</p><ol start="6"><li><a href="#f-6">Bir konvolüsyonun tek bir konumdaki çıktısı</a></li><li><a href="#f-7">Bir konvolüsyonun çıktısının boyutu</a></li><li><a href="#f-8">Max pooling</a></li></ol><p class="tg">Konu 4: Sine MR için bir evrişimli sinir ağı</p><ol start="9"><li><a href="#f-9">Dropout ve batch normalization</a></li><li><a href="#f-10">Bir ağın parametre sayısı</a></li><li><a href="#f-11">Eğitim verisiyle normalleştirme</a></li><li><a href="#f-12">Bir sınıfın kesinliği, duyarlılığı ve F1 skoru</a></li><li><a href="#f-13">Makro F1 skoru</a></li></ol><p class="tg">Konu 5: VGG16 ve ResNet50 mimarileri (kavramsal)</p><ol start="14"><li><a href="#f-14">ResNet'teki atlama bağlantısı ve darboğaz bloğu</a></li></ol></nav>
+<section class="fsec" id="f-1">
+<h2><span class="num">1.</span>Konturlardan hacim, ejeksiyon fraksiyonu, VYA ve LVEDVI</h2>
+<p class="fwhere">Ders sayfası: <a href="ders.html#measurements-from-contours">Konu 1 · Konturlardan ölçümlere</a> · <a href="ders.html#fref-1">↑ Formüle dönünüz</a></p>
+<h3>Formülün anlamı</h3>
+<p>Sol ventrikül boşluğunun uzman konturu, her kesitte kan havuzuna ait vokselleri işaretlemektedir. Voksel, üç boyutlu bir görüntünün en küçük birimidir: Genişliği ve yüksekliği kesit içindeki piksel boyutuna, derinliği ise iki kesit arasındaki uzaklığa eşittir. Konturun içindeki vokseller sayılıp bu sayı bir vokselin hacmiyle çarpıldığında boşluğun hacmi bulunmaktadır. Diyastol sonu hacim (EDV) ve sistol sonu hacimden (ESV) ejeksiyon fraksiyonu (EF), boy ve kilodan Mosteller formülüyle vücut yüzey alanı (VYA), EDV'nin VYA'ya bölünmesiyle de indekslenmiş diyastol sonu hacim (LVEDVI) elde edilmektedir.</p>
+<div class="eq">$$V = N_{vox}\,\Delta x\,\Delta y\,\Delta z, \qquad EF = \frac{EDV - ESV}{EDV} \times 100, \qquad VYA = \sqrt{\frac{h \times m}{3600}}, \qquad LVEDVI = \frac{EDV}{VYA}$$</div>
+<div class="tablewrap"><table class="sym"><tr><th>Sembol</th><th>Anlamı</th><th>Birim</th></tr><tr><td>$N_{vox}$</td><td>konturun içindeki voksel sayısı</td><td>birimsiz</td></tr><tr><td>$\Delta x, \Delta y$</td><td>kesit içindeki piksel boyutu</td><td>mm</td></tr><tr><td>$\Delta z$</td><td>iki kesit arasındaki uzaklık</td><td>mm</td></tr><tr><td>$EDV, ESV$</td><td>diyastol sonu ve sistol sonu hacim</td><td>mL</td></tr><tr><td>$BSA, VYA$</td><td>Mosteller formülüyle vücut yüzey alanı</td><td>m²</td></tr><tr><td>$h, m$</td><td>boy ve kilo</td><td>cm, kg</td></tr></table></div>
+<h3>Formülün elde edilişi</h3>
+<p>$\Delta x \times \Delta y \times \Delta z$ mm boyutundaki bir voksel $\Delta x\,\Delta y\,\Delta z$ mm³ hacim tutmaktadır ve 1.000 mm³, 1 mL'dir. EF, diyastol sonu hacmin ventrikül tarafından atılan oranıdır: Atım hacmi ($EDV - ESV$), EDV'ye bölünmekte ve yüzdeye çevrilmektedir. Mosteller, VYA için kullanılan eski formülleri sadeleştirmiştir: Santimetre cinsinden boy ile kilogram cinsinden kilonun çarpımı 3.600'e bölünmekte ve sonucun karekökü metrekare cinsinden VYA'yı vermektedir [<a href="#ref-1">1</a>]. Bir hacmin VYA'ya bölünmesi, farklı vücut büyüklüğündeki hastaların ventriküllerini karşılaştırılabilir hâle getirmektedir.</p>
+<h3>Adım adım çözüm</h3>
+<p>Konu anlatımındaki çözümlü örnekte ACDC test kümesindeki 101 numaralı hasta kullanılmaktadır: Vokseller $1{,}6406 \times 1{,}6406 \times 10$ mm boyutundadır; konturun içinde diyastol sonunda 8.270, sistol sonunda 5.796 voksel bulunmaktadır; hastanın boyu 169 cm, kilosu 79 kg'dır. Voksel sayılarını, voksel boyutunu ve hastayı değiştirebilirsiniz; şekilde iki hacim görülmekte ve hasta, LVEDVI ile EF düzlemine yerleştirilmektedir.</p>
+<div class="stepcalc" id="sc-1"></div>
+<h3>Sonucun yorumu</h3>
+<p>101 numaralı hastanın LVEDVI değeri 115,6 mL/m², EF değeri ise yüzde 29,9'dur. Konu anlatımındaki karar kuralı bir hastayı LVEDVI 100 mL/m²'nin üzerinde ve EF yüzde 40'ın altında olduğunda dilate kardiyomiyopati (DKMP), en kalın duvar 15 mm'nin üzerinde ve EF yüzde 50 ya da daha yüksek olduğunda hipertrofik kardiyomiyopati (HKMP), diğer durumlarda ise normal grubuna yerleştirmektedir; normal EF için yüzde 50'lik alt sınır, Avrupa Kardiyoloji Derneği'nin kalp yetersizliği kılavuzundan alınmıştır [<a href="#ref-2">2</a>]. Hacim kontura bağlıdır: Boşluğun her yanında bir voksel daha geniş çizilen bir kontur her kesite bir voksel halkası eklemektedir; bu nedenle gözlemciler arasındaki küçük farklar hacimleri ve EF'yi değiştirmektedir.</p>
+</section>
+<section class="fsec" id="f-2">
+<h2><span class="num">2.</span>Bir nöronun ağırlıklı toplamı ve çıktısı</h2>
+<p class="fwhere">Ders sayfası: <a href="ders.html#neuron-layer-activation">Konu 2 · Nöron, katman, aktivasyon fonksiyonu (tıbbi analoji)</a> · <a href="ders.html#fref-2">↑ Formüle dönünüz</a></p>
+<h3>Formülün anlamı</h3>
+<p>Yapay bir nöron her girdiyi kendi ağırlığıyla çarpmakta, çarpımları toplayıp bu toplama bias adı verilen sabit bir terimi eklemekte ve elde edilen $z$ toplamını bir $f$ aktivasyon fonksiyonundan geçirmektedir. Pozitif bir ağırlık, girdisi arttıkça nöronun daha güçlü, negatif bir ağırlık ise daha zayıf yanıt vermesine yol açmaktadır. Aktivasyon fonksiyonu sigmoid olduğunda tek bir nöron, 2. haftadaki lojistik regresyonun aynısıdır: $z$ doğrusal öngörücü, $f(z)$ ise olasılıktır. Rosenblatt'ın perceptronu aynı hesabı sigmoid yerine bir eşikle yapmaktaydı [<a href="#ref-3">3</a>].</p>
+<div class="eq">$$a = f(z), \qquad z = \mathbf{w} \cdot \mathbf{x} + b = \sum_{j} w_j x_j + b$$</div>
+<div class="tablewrap"><table class="sym"><tr><th>Sembol</th><th>Anlamı</th><th>Birim</th></tr><tr><td>$x_j$</td><td>$j$. girdi: Bir ölçüm ya da bir piksel</td><td>girdinin birimi</td></tr><tr><td>$w_j$</td><td>$j$. girdinin ağırlığı</td><td>$x_j$ biriminin tersi</td></tr><tr><td>$b$</td><td>bias, yani sabit terim</td><td>birimsiz</td></tr><tr><td>$z$</td><td>nöronun ağırlıklı toplamı</td><td>birimsiz</td></tr><tr><td>$f$</td><td>aktivasyon fonksiyonu, örneğin $\sigma$ ya da ReLU</td><td>birimsiz</td></tr><tr><td>$a$</td><td>nöronun çıktısı</td><td>birimsiz</td></tr><tr><td>$p_k$</td><td>softmax ile hesaplanan $k$ sınıfının olasılığı</td><td>0 ile 1 arası</td></tr></table></div>
+<h3>Formülün elde edilişi</h3>
+<p>$\mathbf{w} \cdot \mathbf{x}$ skaler çarpımı, $w_j x_j$ çarpımlarının toplamının kısa bir yazılışıdır. Girdiler önce standartlaştırılmaktadır: Her ölçüm, eğitim hastalarının ortalamasından kaç standart sapma uzakta olduğunu gösteren bir sayıya çevrilmektedir. Böylece her ağırlık bütün girdiler için aynı anlamı taşımaktadır: O girdideki bir standart sapmalık artışın $z$'yi ne kadar değiştirdiği. Farklı birimlerdeki ölçümler de bu sayede toplanabilmektedir. Bias toplamı kaydırmaktadır; standartlaştırılmış bütün girdiler 0 olduğunda, yani ölçümleri ortalamada olan bir hastada da nöronun yanıt vermesini sağlamaktadır.</p>
+<h3>Adım adım çözüm</h3>
+<p>Konu anlatımındaki çözümlü örnekte test kümesindeki 111 numaralı hasta kullanılmaktadır: Hastanın LVEDVI değeri 47,1 mL/m², en kalın duvarı 18,1 mm'dir ve bu ölçümler 60 eğitim hastasının ortalamaları ve standart sapmalarıyla (96,09 ve 45,89 mL/m², 14,67 ve 4,67 mm) standartlaştırılmaktadır. Nöronun ağırlıkları −1,0 ve 1,2, biası ise −0,5'tir. Ölçümleri, ağırlıkları ve aktivasyon fonksiyonunu değiştirebilirsiniz; şekilde toplamın üç terimi görülmekte ve nöron, aktivasyon fonksiyonu üzerinde gösterilmektedir.</p>
+<div class="stepcalc" id="sc-2"></div>
+<h3>Sonucun yorumu</h3>
+<p>111 numaralı hasta için nöron, kalbin anormal olma olasılığını 0,810 olarak vermektedir. LVEDVI için negatif, duvar için pozitif olan ağırlıklar nöronun, HKMP'nin örüntüsü olan küçük ve kalın duvarlı bir ventriküle yanıt vermesini sağlamaktadır. Bu örnekteki ağırlıklar manuel olarak seçilmiştir; gerçek bir ağ ağırlıklarını veriden öğrenmektedir ve bu süreç 4. ve 5. bölümlerde gösterilmektedir. Tek bir nöron sınıflar arasına düz bir sınır çizmektedir; gizli katmanları ve doğrusal olmayan bir aktivasyon fonksiyonu olan bir ağ ise bu sınırı bükebilmektedir [<a href="#ref-4">4</a>].</p>
+</section>
+<section class="fsec" id="f-3">
+<h2><span class="num">3.</span>Sigmoid, ReLU ve softmax</h2>
+<p class="fwhere">Ders sayfası: <a href="ders.html#neuron-layer-activation">Konu 2 · Nöron, katman, aktivasyon fonksiyonu (tıbbi analoji)</a> · <a href="ders.html#fref-3">↑ Formüle dönünüz</a></p>
+<h3>Formülün anlamı</h3>
+<p>Bu eğitimdeki ağlarda işin büyük bölümünü üç aktivasyon fonksiyonu yapmaktadır. Sigmoid her toplamı 0 ile 1 arasına sıkıştırmakta ve tek bir olasılık için kullanılmaktadır. ReLU (rectified linear unit) pozitif toplamları olduğu gibi bırakmakta, negatif toplamları ise 0 yapmaktadır; hesaplanması kolay olduğu için gizli katmanların çoğunda kullanılmaktadır. Softmax ise her sınıf için bir nöron bulunan son katmanın tamamı üzerinde çalışmaktadır: Bu nöronların çıktılarını pozitif ve toplamı 1 olan olasılıklara dönüştürmektedir.</p>
+<div class="eq">$$\sigma(z) = \frac{1}{1 + e^{-z}}, \qquad \mathrm{ReLU}(z) = \max(0, z), \qquad p_k = \frac{e^{z_k}}{\sum_{m} e^{z_m}}$$</div>
+<div class="tablewrap"><table class="sym"><tr><th>Sembol</th><th>Anlamı</th><th>Birim</th></tr><tr><td>$x_j$</td><td>$j$. girdi: Bir ölçüm ya da bir piksel</td><td>girdinin birimi</td></tr><tr><td>$w_j$</td><td>$j$. girdinin ağırlığı</td><td>$x_j$ biriminin tersi</td></tr><tr><td>$b$</td><td>bias, yani sabit terim</td><td>birimsiz</td></tr><tr><td>$z$</td><td>nöronun ağırlıklı toplamı</td><td>birimsiz</td></tr><tr><td>$f$</td><td>aktivasyon fonksiyonu, örneğin $\sigma$ ya da ReLU</td><td>birimsiz</td></tr><tr><td>$a$</td><td>nöronun çıktısı</td><td>birimsiz</td></tr><tr><td>$p_k$</td><td>softmax ile hesaplanan $k$ sınıfının olasılığı</td><td>0 ile 1 arası</td></tr></table></div>
+<h3>Formülün elde edilişi</h3>
+<p>Doğrusal olmayan bir aktivasyon fonksiyonu olmadan art arda iki katman ağırlıklı toplamların ağırlıklı toplamını hesaplamaktadır; bu da yine bir ağırlıklı toplamdır: Böyle katmanlar ne kadar üst üste dizilirse dizilsin ağ yalnızca düz bir sınır çizmektedir [<a href="#ref-5">5</a>]. ReLU, 0'daki kırılmasıyla bu durumu ortadan kaldırmaktadır. Softmax her çıktının üstelini almakta, böylece her değeri pozitif yapmakta ve değerlerin sırasını korumaktadır; ardından üstellerin toplamına bölerek değerlerin toplamını 1 yapmaktadır. İki sınıfta softmax ve sigmoid aynı sonucu vermektedir: Pay ve payda $e^{z_1}$'e bölündüğünde $p_1 = e^{z_1}/(e^{z_0} + e^{z_1}) = 1/(1 + e^{-(z_1 - z_0)}) = \sigma(z_1 - z_0)$ elde edilmektedir.</p>
+<h3>Adım adım çözüm</h3>
+<p>Konu anlatımındaki çözümlü örnekte 111 numaralı hastanın standartlaştırılmış iki ölçümü, yani $x = (-1{,}068;\ 0{,}734)$, ReLU kullanan üç gizli nöron ve softmax kullanan iki çıktı nöronundan oluşan küçük ağ kullanılmaktadır. Konu anlatımındaki metinde 111 numaralı hasta için hesaba giren ağırlıklar verilmektedir. Konu anlatımındaki şekilde ise 1. ve 3. gizli nöronlardan çıktılara giden ağırlıklar da çizilmiştir: 1. nöron için $-1{,}0$ ve $1{,}0$, 3. nöron için $0{,}8$ ve $-0{,}8$. İki girdiyi değiştirebilirsiniz; şekilde ağ, değerleriyle birlikte görülmektedir.</p>
+<div class="stepcalc" id="sc-3"></div>
+<h3>Sonucun yorumu</h3>
+<p>Küçük ağ, 111 numaralı hasta için kalbin anormal olma olasılığını 0,907 olarak vermektedir. Olasılıklar için yalnızca iki çıktı arasındaki fark önemlidir: İki çıktıya aynı sayının eklenmesi softmax sonucunu değiştirmemektedir. Softmax ile elde edilen bir olasılık henüz kalibre edilmiş bir risk değildir; az sayıda hastayla eğitilen bir ağ çok emin olup yine de yanılabilmektedir. Bu nedenle ağın olasılıkları risk olarak okunmadan önce yeni hastalarda denetlenmektedir.</p>
+</section>
+<section class="fsec" id="f-4">
+<h2><span class="num">4.</span>Çapraz entropi kaybı ve gradyanları</h2>
+<p class="fwhere">Ders sayfası: <a href="ders.html#learning-loss-gradients">Konu 2 · Öğrenme: Kayıp, gradyan ve eğitim döngüsü</a> · <a href="ders.html#fref-4">↑ Formüle dönünüz</a></p>
+<h3>Formülün anlamı</h3>
+<p>Kayıp, bir tahminin ne kadar yanlış olduğunu tek bir sayıyla ölçmektedir. Evet-hayır türündeki bir sonuçta ikili çapraz entropi, nöronun doğru sınıfa verdiği olasılığın negatif logaritmasıdır: Etiket 1 olduğunda $-\ln p$, 0 olduğunda ise $-\ln(1 - p)$. Emin ve doğru bir tahminin bedeli neredeyse sıfırdır; emin ve yanlış bir tahminin bedeli ise yüksektir. Bir ağırlığın gradyanı, ağırlık biraz artırıldığında kaybın ne kadar arttığını göstermektedir; sigmoid kullanan bir nöronda gradyan, $p - y$ hatasının girdiyle çarpımıdır.</p>
+<div class="eq">$$L = -\left[y \ln p + (1 - y) \ln(1 - p)\right], \qquad \frac{\partial L}{\partial w_j} = (p - y)\,x_j, \qquad \frac{\partial L}{\partial b} = p - y$$</div>
+<div class="tablewrap"><table class="sym"><tr><th>Sembol</th><th>Anlamı</th><th>Birim</th></tr><tr><td>$y$</td><td>etiket: 1 anormal, 0 normal</td><td>birimsiz</td></tr><tr><td>$p$</td><td>nöronun anormal sınıfa verdiği olasılık</td><td>0 ile 1 arası</td></tr><tr><td>$L$</td><td>ikili çapraz entropi kaybı</td><td>birimsiz</td></tr><tr><td>$\partial L/\partial w_j$</td><td>gradyan: $w_j$ arttıkça kaybın ne hızla arttığı</td><td>$w_j$ biriminin tersi</td></tr><tr><td>$\eta$</td><td>öğrenme hızı, adımın büyüklüğü</td><td>birimsiz</td></tr></table></div>
+<h3>Formülün elde edilişi</h3>
+<p>Zincir kuralı gradyanı üç çarpana ayırmaktadır: $\partial L/\partial w_j = (\partial L/\partial p)(\partial p/\partial z)(\partial z/\partial w_j)$. Kayıp için $\partial L/\partial p = -y/p + (1 - y)/(1 - p)$, sigmoid için $\partial p/\partial z = p(1 - p)$, ağırlıklı toplam için ise $\partial z/\partial w_j = x_j$'dir. İlk iki çarpanın çarpımı $-y(1 - p) + (1 - y)p = p - y$ olduğu için gradyan $(p - y)\,x_j$'dir; girdisi her zaman 1 olan bias için gradyan $p - y$'dir. Geri yayılım (backpropagation) aynı zincir kuralını kayıptan geriye doğru katman katman uygulamaktadır [<a href="#ref-6">6</a>].</p>
+<h3>Adım adım çözüm</h3>
+<p>Konu anlatımındaki çözümlü örnekte standartlaştırılmış ölçümleri $x = (2{,}0;\ 1{,}0)$ ve etiketi $y = 1$ olan bir hasta ile $w = (0{,}5;\ 0{,}5)$ ağırlıkları ve $b = -1{,}0$ biasıyla başlayan bir nöron kullanılmaktadır. Hastayı, etiketi ve nöronu değiştirebilirsiniz; şekilde iki etiket için kayıp, olasılığa göre çizilmektedir.</p>
+<div class="stepcalc" id="sc-4"></div>
+<h3>Sonucun yorumu</h3>
+<p>Etiketi 1 olan bir hasta için $p = 0{,}622$ olduğunda kayıp 0,475, $p - y$ hatası ise −0,378'dir. Negatif gradyanlar, ağırlıklar arttıkça kaybın azaldığını göstermektedir; bu nedenle bir sonraki adım ağırlıkları artırmaktadır. Hata büyük olduğunda ve girdi büyük olduğunda gradyan da büyüktür: 2,0 değerindeki bir girdinin ağırlığı, 1,0 değerindeki bir girdinin ağırlığının iki katı gradyan almaktadır. Doğru sınıfın olasılığı 0'a yaklaştıkça kayıp sınırsız biçimde büyümektedir; bu nedenle bir ağ emin olduğu hatalar için ağır biçimde cezalandırılmaktadır.</p>
+</section>
+<section class="fsec" id="f-5">
+<h2><span class="num">5.</span>Gradyan inişinin bir adımı</h2>
+<p class="fwhere">Ders sayfası: <a href="ders.html#learning-loss-gradients">Konu 2 · Öğrenme: Kayıp, gradyan ve eğitim döngüsü</a> · <a href="ders.html#fref-5">↑ Formüle dönünüz</a></p>
+<h3>Formülün anlamı</h3>
+<p>Gradyan inişi her ağırlığı gradyanının tersi yönünde küçük bir adımla güncellemektedir. Adımın büyüklüğünü öğrenme hızı ($\eta$) belirlemektedir. Gradyan negatif olduğunda ağırlık arttıkça kayıp azalmaktadır ve adım ağırlığı artırmaktadır; gradyan pozitif olduğunda ise adım ağırlığı azaltmaktadır. Çok sayıda hasta ve epoch boyunca tekrarlanan adımlar, ağırlıkları eğitim hastalarında kaybın düşük olduğu değerlere götürmektedir.</p>
+<div class="eq">$$w_j \leftarrow w_j - \eta\,\frac{\partial L}{\partial w_j}$$</div>
+<div class="tablewrap"><table class="sym"><tr><th>Sembol</th><th>Anlamı</th><th>Birim</th></tr><tr><td>$y$</td><td>etiket: 1 anormal, 0 normal</td><td>birimsiz</td></tr><tr><td>$p$</td><td>nöronun anormal sınıfa verdiği olasılık</td><td>0 ile 1 arası</td></tr><tr><td>$L$</td><td>ikili çapraz entropi kaybı</td><td>birimsiz</td></tr><tr><td>$\partial L/\partial w_j$</td><td>gradyan: $w_j$ arttıkça kaybın ne hızla arttığı</td><td>$w_j$ biriminin tersi</td></tr><tr><td>$\eta$</td><td>öğrenme hızı, adımın büyüklüğü</td><td>birimsiz</td></tr></table></div>
+<h3>Formülün elde edilişi</h3>
+<p>Mevcut ağırlığın yakınında kayıp, yaklaşık olarak gradyan ile ağırlıktaki değişimin çarpımı kadar değişmektedir: $\Delta L \approx (\partial L/\partial w_j)\,\Delta w_j$. $\Delta w_j = -\eta\,\partial L/\partial w_j$ seçildiğinde $\Delta L \approx -\eta\,(\partial L/\partial w_j)^2$ elde edilmektedir; bu değer hiçbir zaman pozitif değildir: Adım yeterince küçükse kayıp azalmaktadır. Çok büyük bir öğrenme hızı kaybın en düşük noktasını aşarak kaybı artırabilmekte, çok küçük bir öğrenme hızı ise eğitimi yavaşlatmaktadır. Adam gibi optimizasyon algoritmaları her ağırlığın adımını eğitim sırasında uyarlamaktadır [<a href="#ref-7">7</a>].</p>
+<h3>Adım adım çözüm</h3>
+<p>Konu anlatımındaki çözümlü örneğin devamı kullanılmaktadır: Aynı hasta ve nöron, bir önceki bölümdeki gradyanlar ve $\eta = 0{,}5$ öğrenme hızı. Adımlarda ağırlıklar güncellenmekte ve ileri yayılım yeni ağırlıklarla yinelenmektedir. Öğrenme hızını değiştirebilirsiniz; şekilde her büyüklükteki adımdan sonra hastanın kaybı çizilmektedir.</p>
+<div class="stepcalc" id="sc-5"></div>
+<h3>Sonucun yorumu</h3>
+<p>$\eta = 0{,}5$ ile atılan tek bir adım doğru sınıfın olasılığını 0,622'den 0,837'ye çıkarmakta, kaybı ise 0,475'ten 0,178'e indirmektedir. Tek bir hastada daha büyük bir adım kaybı daha da azaltmaktadır, çünkü tek bir hastanın kaybı adımın yönünde azalmayı sürdürmektedir. Bütün eğitim hastalarının birlikte oluşturduğu kaybın ise en düşük bir noktası vardır ve çok büyük bir adım bu noktanın üzerinden atlamaktadır; konu anlatımındaki öğrenme hızı animasyonunda bu durum görülmektedir. Gerçek bir eğitimde adımlar eğitim hastaları için mini-batch'ler hâlinde, epoch üstüne epoch tekrarlanmaktadır. Bu eğitimde kullanılan derin öğrenme kütüphanesi PyTorch, gradyanları otomatik olarak hesaplamaktadır [<a href="#ref-8">8</a>].</p>
+</section>
+<section class="fsec" id="f-6">
+<h2><span class="num">6.</span>Bir konvolüsyonun tek bir konumdaki çıktısı</h2>
+<p class="fwhere">Ders sayfası: <a href="ders.html#convolution">Konu 3 · Konvolüsyon işlemi: Görüntüde kenar ve desen bulma</a> · <a href="ders.html#fref-6">↑ Formüle dönünüz</a></p>
+<h3>Formülün anlamı</h3>
+<p>Bir konvolüsyon, filtre (kernel) adı verilen küçük bir ağırlık tablosunu görüntü üzerinde kaydırmaktadır. Her konumda ağırlıklar altlarındaki piksellerle çarpılmakta, çarpımlar ve bir bias toplanmakta, sonuç da çıktının, yani öznitelik haritasının bir pikseli olmaktadır. Her konumda aynı ağırlıklar kullanıldığı için bir örüntü görüntünün neresinde olursa olsun bulunmaktadır. Bu katmanların üst üste dizilmesiyle evrişimli sinir ağı (CNN) elde edilmektedir [<a href="#ref-9">9</a>].</p>
+<div class="eq">$$Y(i, j) = \sum_{u=0}^{k-1} \sum_{v=0}^{k-1} K(u, v)\,X(i + u, j + v) + b$$</div>
+<div class="tablewrap"><table class="sym"><tr><th>Sembol</th><th>Anlamı</th><th>Birim</th></tr><tr><td>$X$</td><td>girdi görüntüsü ya da öznitelik haritası</td><td>piksel değerleri</td></tr><tr><td>$K$</td><td>$k \times k$ ağırlıktan oluşan filtre</td><td>birimsiz</td></tr><tr><td>$Y$</td><td>öznitelik haritası, yani çıktı</td><td>birimsiz</td></tr><tr><td>$n$</td><td>girdinin bir kenarının boyutu</td><td>piksel</td></tr><tr><td>$k$</td><td>filtrenin boyutu</td><td>piksel</td></tr><tr><td>$p$</td><td>dolgu (padding): Her kenara eklenen, sıfırlardan oluşan satır ve sütunlar</td><td>piksel</td></tr><tr><td>$s$</td><td>adım (stride): Filtrenin her seferinde kaç piksel kaydırıldığı</td><td>piksel</td></tr></table></div>
+<h3>Formülün elde edilişi</h3>
+<p>Çift toplam filtrenin $k \times k$ konumu üzerinden alınmaktadır: $u$ satırları, $v$ sütunları saymaktadır ve filtrenin sol üst köşesi $(i, j)$'deyken $X(i + u, j + v)$, $K(u, v)$ ağırlığının altındaki pikseldir. Her satırında $(-1, 0, 1)$ gibi soldan sağa artan ağırlıklar bulunan bir filtre, parlaklığın soldan sağa değişmesine yanıt vermekte ve ağırlıklarının toplamı 0 olduğu için tekdüze bir alanda 0 vermektedir. Matematikte bu işlemin adı çapraz korelasyondur; ancak ağ filtreyi her iki durumda da öğrendiği için derin öğrenmede bu işleme konvolüsyon denmektedir.</p>
+<h3>Adım adım çözüm</h3>
+<p>Konu anlatımındaki çözümlü örnekte soldaki parlak kan boşluğu ile sağdaki koyu septum arasındaki sınırda yer alan 3 × 3 piksellik bir pencere ve dikey kenarlar için bir filtre kullanılmaktadır. Pencereyi, filtreyi ve biası seçebilirsiniz; şekilde pencere, filtre ve dokuz çarpım görülmektedir.</p>
+<div class="stepcalc" id="sc-6"></div>
+<h3>Sonucun yorumu</h3>
+<p>Boşluğun sınırında dikey kenar filtresi −3,0 vermektedir: Bu güçlü bir yanıttır ve görüntü soldan sağa koyulaştığı için negatiftir. Tekdüze boşluğun içinde aynı filtre 0 vermektedir. Bir ağ filtrelerini veriden öğrenmektedir; eğitilmiş bir ağın ilk katmanları çoğunlukla kenarları ve lekeleri, daha derin katmanlar ise bunların birleşmesiyle oluşan daha büyük desenleri öğrenmektedir [<a href="#ref-4">4</a>].</p>
+</section>
+<section class="fsec" id="f-7">
+<h2><span class="num">7.</span>Bir konvolüsyonun çıktısının boyutu</h2>
+<p class="fwhere">Ders sayfası: <a href="ders.html#convolution">Konu 3 · Konvolüsyon işlemi: Görüntüde kenar ve desen bulma</a> · <a href="ders.html#fref-7">↑ Formüle dönünüz</a></p>
+<h3>Formülün anlamı</h3>
+<p>Bir öznitelik haritasının boyutu girdinin boyutundan ($n$), filtrenin boyutundan ($k$), dolgudan (padding, $p$) ve adımdan (stride, $s$) hesaplanmaktadır. Padding, filtrenin kenardaki piksellere de yerleştirilebilmesi için her kenara sıfırlardan oluşan satırlar ve sütunlar eklemektedir. Stride ise filtrenin her seferinde kaç piksel kaydırıldığını göstermektedir; stride 2 boyutu yarıya indirmektedir.</p>
+<div class="eq">$$n_{out} = \left\lfloor \frac{n + 2p - k}{s} \right\rfloor + 1$$</div>
+<div class="tablewrap"><table class="sym"><tr><th>Sembol</th><th>Anlamı</th><th>Birim</th></tr><tr><td>$X$</td><td>girdi görüntüsü ya da öznitelik haritası</td><td>piksel değerleri</td></tr><tr><td>$K$</td><td>$k \times k$ ağırlıktan oluşan filtre</td><td>birimsiz</td></tr><tr><td>$Y$</td><td>öznitelik haritası, yani çıktı</td><td>birimsiz</td></tr><tr><td>$n$</td><td>girdinin bir kenarının boyutu</td><td>piksel</td></tr><tr><td>$k$</td><td>filtrenin boyutu</td><td>piksel</td></tr><tr><td>$p$</td><td>dolgu (padding): Her kenara eklenen, sıfırlardan oluşan satır ve sütunlar</td><td>piksel</td></tr><tr><td>$s$</td><td>adım (stride): Filtrenin her seferinde kaç piksel kaydırıldığı</td><td>piksel</td></tr></table></div>
+<h3>Formülün elde edilişi</h3>
+<p>Padding ile birlikte girdinin bir kenarında $n + 2p$ piksel bulunmaktadır. Filtre bunların $k$ tanesini kapladığı için ilk konumu 0. pikselden, olası son konumu ise $n + 2p - k$. pikselden başlamaktadır. $s$ büyüklüğündeki adımlarla ilerleyen filtre ilk konumundan sonra $\lfloor (n + 2p - k)/s \rfloor$ adım atmaktadır; bu da $\lfloor (n + 2p - k)/s \rfloor + 1$ konum vermektedir. Taban fonksiyonu ($\lfloor\cdot\rfloor$), görüntünün dışına çıkacak son adımı atmaktadır. Stride 1 olduğunda $p = (k - 1)/2$ değerindeki padding girdinin boyutunu korumaktadır [<a href="#ref-5">5</a>].</p>
+<h3>Adım adım çözüm</h3>
+<p>Konu anlatımındaki çözümlü örnekte 64 × 64 piksellik bir girdi ve padding 1 ile stride 1 kullanan 3 × 3'lük bir filtre kullanılmaktadır; başlangıç değerleri aynı filtreyi padding olmadan ve stride 2 ile de içermektedir. Dört değeri değiştirebilirsiniz; şekilde girdinin bir satırı, padding ve filtrenin konumları görülmektedir.</p>
+<div class="stepcalc" id="sc-7"></div>
+<h3>Sonucun yorumu</h3>
+<p>Padding 1 ve stride 1 ile kullanılan 3 × 3'lük bir filtre boyutu, yani 64 pikseli korumaktadır; padding olmadığında harita 62 piksele küçülmekte ve sonraki her katman haritayı yeniden küçültmektedir. Bu nedenle derste kurulan ağ konvolüsyonlarında padding 1 kullanmakta, boyutun yarıya indirilmesini ise pooling katmanına bırakmaktadır.</p>
+</section>
+<section class="fsec" id="f-8">
+<h2><span class="num">8.</span>Max pooling</h2>
+<p class="fwhere">Ders sayfası: <a href="ders.html#pooling">Konu 3 · Pooling</a> · <a href="ders.html#fref-8">↑ Formüle dönünüz</a></p>
+<h3>Formülün anlamı</h3>
+<p>Pooling bir öznitelik haritasını küçültmektedir. 2 × 2'lik max pooling haritayı 2 × 2 değerden oluşan bloklara ayırmakta ve her bloğun en büyük değerini saklamaktadır; average pooling ise blokların ortalamasını saklamaktadır. Pooling haritanın genişliğini ve yüksekliğini yarıya indirmekte, filtrelerin en güçlü yanıtlarını korumakta ve ağın bir ya da iki piksellik bir kaymaya daha az duyarlı olmasını sağlamaktadır.</p>
+<div class="eq">$$y_{ij} = \max\left(x_{2i,\,2j},\; x_{2i,\,2j+1},\; x_{2i+1,\,2j},\; x_{2i+1,\,2j+1}\right)$$</div>
+<div class="tablewrap"><table class="sym"><tr><th>Sembol</th><th>Anlamı</th><th>Birim</th></tr><tr><td>$x_{ij}$</td><td>öznitelik haritasının $i$. satır ve $j$. sütundaki değeri</td><td>birimsiz</td></tr><tr><td>$y_{ij}$</td><td>pooling sonrasındaki haritanın değeri</td><td>birimsiz</td></tr></table></div>
+<h3>Formülün elde edilişi</h3>
+<p>Çıktının $i$. satırı ve $j$. sütunu, 0'dan başlayarak sayılan girdinin $2i$ ve $2i + 1$ numaralı satırlarını ve $2j$ ve $2j + 1$ numaralı sütunlarını, yani bir bloğun dört değerini okumaktadır. Görüntüdeki bir kayma en güçlü değeri yalnızca kendi bloğu içinde yer değiştirdiğinde en büyük değer aynı kalmaktadır; böylece çıktı küçük kaymalarla neredeyse hiç değişmemektedir [<a href="#ref-5">5</a>]. Her 2 × 2'lik pooling, değerlerin ve onlarla birlikte işin dörtte birini bir sonraki katmana bırakmaktadır.</p>
+<h3>Adım adım çözüm</h3>
+<p>Konu anlatımındaki çözümlü örnekte satırları (1, 3, 0, 2), (4, 2, 1, 0), (0, 1, 5, 6) ve (2, 0, 3, 1) olan 4 × 4'lük bir öznitelik haritası kullanılmaktadır. İki harita daha aynı değerlerin kendi blokları içinde yer değiştirdiği durumu ve tek bir güçlü yanıtın bulunduğu bir haritayı göstermektedir. Haritayı ve pooling türünü seçebilirsiniz; şekilde bloklar ve pooling sonrasındaki harita görülmektedir.</p>
+<div class="stepcalc" id="sc-8"></div>
+<h3>Sonucun yorumu</h3>
+<p>On altı değer dört değere inmektedir. Max pooling her bloğun en güçlü yanıtını korumakta, average pooling ise bu yanıtı yaymaktadır: 5, 6, 3 ve 1 değerlerinden oluşan blok max pooling ile 6, average pooling ile 3,75 vermektedir. Derste kurulan ağ üç bloğunun her birini 2 × 2'lik bir max pooling ile kapatmaktadır; bu nedenle 64 × 64'lük bir girdi sınıflandırıcıya 8 × 8'lik haritalar olarak ulaşmaktadır.</p>
+</section>
+<section class="fsec" id="f-9">
+<h2><span class="num">9.</span>Dropout ve batch normalization</h2>
+<p class="fwhere">Ders sayfası: <a href="ders.html#dropout-batchnorm">Konu 4 · Dropout ve batch normalization</a> · <a href="ders.html#fref-9">↑ Formüle dönünüz</a></p>
+<h3>Formülün anlamı</h3>
+<p>İki tür katman görüntüyü değiştirmeden eğitimi daha güvenilir hâle getirmektedir. Dropout her eğitim adımında birimlerin rastgele bir $p$ oranını 0 yapmakta ve ortalamaları aynı kalsın diye kalan birimleri $1/(1 - p)$ ile çarpmaktadır [<a href="#ref-10">10</a>]. Batch normalization ise her özniteliği mini-batch'in ortalaması ve standart sapmasıyla, ardından öğrenilen iki değerle, yani $\gamma$ ölçeği ve $\beta$ kaydırmasıyla yeniden ölçeklendirmektedir [<a href="#ref-11">11</a>].</p>
+<div class="eq">$$\tilde{a} = \frac{m\,a}{1 - p}, \quad m \sim \mathrm{Bernoulli}(1 - p), \qquad \hat{x} = \frac{x - \mu_B}{\sqrt{\sigma_B^2 + \varepsilon}}, \quad y = \gamma\,\hat{x} + \beta$$</div>
+<div class="tablewrap"><table class="sym"><tr><th>Sembol</th><th>Anlamı</th><th>Birim</th></tr><tr><td>$p$</td><td>dropout'un 0 yaptığı birimlerin oranı</td><td>0 ile 1 arası</td></tr><tr><td>$m$</td><td>rastgele maske; 1 birimi tutmakta, 0 kapatmaktadır</td><td>birimsiz</td></tr><tr><td>$\mu_B, \sigma_B^2$</td><td>mini-batch'in ortalaması ve varyansı</td><td>$x$ ile aynı birim</td></tr><tr><td>$\varepsilon$</td><td>0'a bölmeyi önleyen küçük sabit, $10^{-5}$</td><td>birimsiz</td></tr><tr><td>$\gamma, \beta$</td><td>öğrenilen ölçek ve kaydırma değerleri</td><td>birimsiz</td></tr></table></div>
+<h3>Formülün elde edilişi</h3>
+<p>Bir birim $1 - p$ olasılıkla tutulduğu için maskeden sonraki beklenen değeri $(1 - p)\,a$'dır; $1 - p$'ye bölme beklenen değeri yeniden $a$ yapmaktadır. Böylece hiçbir birim birkaç başka birime dayanamamakta ve ağ çok sayıda küçük ağın ortalaması gibi davranmaktadır; değerlendirme sırasında bütün birimler değişmeden geçmektedir. Batch normalization mini-batch'in ortalamasını çıkarmakta ve standart sapmasına bölmektedir; varyans, değer sayısına bölünerek hesaplanmaktadır. Küçük $\varepsilon$ sabiti sıfıra bölmeyi önlemektedir. Öğrenilen $\gamma$ ve $\beta$ ise yararlı olduğu yerde ağın yeniden ölçeklendirmeyi geri almasına olanak vermektedir.</p>
+<h3>Adım adım çözüm</h3>
+<p>Konu anlatımındaki çözümlü örnekte bir özniteliğin 9, 10, 12 ve 13 değerlerini taşıyan bir mini-batch, $\gamma = 1$, $\beta = 0$ ve $\varepsilon = 10^{-5}$ değerleri ve 1 değerindeki dört birime uygulanan $p = 0{,}5$'lik dropout kullanılmaktadır. Adımların izlenebilmesi için dropout maskesi burada sabit tutulmaktadır: Birimler ortadan dışa doğru kapatılmaktadır. Dört değeri, $\gamma$ ve $\beta$ değerlerini ve $p$ oranını değiştirebilirsiniz; şekilde değerler normalleştirmeden önce ve sonra, birimler ise dropout'tan önce ve sonra görülmektedir.</p>
+<div class="stepcalc" id="sc-9"></div>
+<h3>Sonucun yorumu</h3>
+<p>Batch normalization sonrasında dört değerin ortalaması 0, standart sapması 1'dir: −1,265, −0,632, 0,632 ve 1,265. $p = 0{,}5$'lik dropout sonrasında dört birimin ikisi 0 olmakta, diğer ikisi ise iki katına çıkmaktadır; böylece ortalama 1'de kalmaktadır. Konu anlatımındaki karşılaştırmada düzenlileştirme olmadan eğitilen ağda doğrulama kaybı 9. epoch'taki 0,262 değerinden 0,604'e yükselmiş ve test hastalarındaki doğruluk yalnızca 0,733 olmuştur; batch normalization ile birlikte 0,5 dropout kullanıldığında ise doğrulama kaybı yükselmemiş ve doğruluk 0,933'e ulaşmıştır.</p>
+</section>
+<section class="fsec" id="f-10">
+<h2><span class="num">10.</span>Bir ağın parametre sayısı</h2>
+<p class="fwhere">Ders sayfası: <a href="ders.html#the-network-of-the-course">Konu 4 · Derste kurulan ağ</a> · <a href="ders.html#fref-10">↑ Formüle dönünüz</a></p>
+<h3>Formülün anlamı</h3>
+<p>Bir ağın büyüklüğü öğrendiği değerlerin, yani parametrelerinin sayısıyla ölçülmektedir. Bir konvolüsyonda $c_{out}$ çıktı kanalının her biri için $c_{in} \times k \times k$ ağırlıklı bir filtre ve bir bias bulunmaktadır. Bir batch normalization katmanında $c$ kanalın her biri için iki değer, yani $\gamma$ ve $\beta$ bulunmaktadır. Doğrusal bir katmanda ise her girdi-çıktı çifti için bir ağırlık ve her çıktı için bir bias bulunmaktadır.</p>
+<div class="eq">$$P_{conv} = c_{in}\,c_{out}\,k^2 + c_{out}, \qquad P_{BN} = 2c, \qquad P_{linear} = n_{in}\,n_{out} + n_{out}$$</div>
+<div class="tablewrap"><table class="sym"><tr><th>Sembol</th><th>Anlamı</th><th>Birim</th></tr><tr><td>$c_{in}, c_{out}$</td><td>bir konvolüsyonun girdi ve çıktı kanalları</td><td>birimsiz</td></tr><tr><td>$k$</td><td>filtrenin boyutu</td><td>piksel</td></tr><tr><td>$c$</td><td>batch normalization kanalları; her birinde $\gamma$ ve $\beta$ bulunmaktadır</td><td>birimsiz</td></tr><tr><td>$n_{in}, n_{out}$</td><td>doğrusal bir katmanın girdi ve çıktı sayıları</td><td>birimsiz</td></tr></table></div>
+<h3>Formülün elde edilişi</h3>
+<p>Bir konvolüsyonun parametre sayısı görüntünün boyutuna bağlı değildir: Aynı filtreler her konumda kaydırılmaktadır. Konvolüsyonları ekonomik kılan budur. Doğrusal bir katman ise her girdiyi her çıktıya bağladığı için parametre sayısı iki boyutun çarpımıyla büyümektedir. Derste kurulan ağda 2 × 2'lik üç pooling 64 × 64'lük bir girdiyi 8 × 8'lik haritalara dönüştürmekte, üçüncü bloktaki 32 harita da sınıflandırıcıya $32 \times 8 \times 8 = 2048$ girdi vermektedir.</p>
+<h3>Adım adım çözüm</h3>
+<p>Konu anlatımındaki çözümlü örnekte derste kurulan ağ kullanılmaktadır: Diyastol sonu ve sistol sonu karelerinden oluşan 2 girdi kanalı, batch normalization içeren ve 8, 16 ve 32 tane 3 × 3'lük filtreden oluşan üç blok ve 3 grup için doğrusal bir sınıflandırıcı. Filtre sayılarını, filtrelerin boyutunu ve grup sayısını değiştirebilirsiniz; şekilde ağın bölümleri logaritmik bir ölçekte karşılaştırılmaktadır.</p>
+<div class="stepcalc" id="sc-10"></div>
+<h3>Sonucun yorumu</h3>
+<p>Derste kurulan ağda 12.219 parametre bulunmaktadır ve bunların yaklaşık yarısı sınıflandırıcıdadır. 8.192 girdi değeri üzerinde 2.048 nöronlu tam bağlantılı bir katman yalnızca ilk katmanı için 16.779.264 parametre gerektirmektedir; farkı paylaşılan filtreler yaratmaktadır. Az parametreli bir ağ eğitim için daha az örneğe ihtiyaç duymaktadır; bu durum derste kullanılan 45 eğitim hastası düşünüldüğünde önemlidir.</p>
+</section>
+<section class="fsec" id="f-11">
+<h2><span class="num">11.</span>Eğitim verisiyle normalleştirme</h2>
+<p class="fwhere">Ders sayfası: <a href="ders.html#splitting-and-normalising">Konu 4 · Hastaların ayrılması ve görüntülerin normalleştirilmesi</a> · <a href="ders.html#fref-11">↑ Formüle dönünüz</a></p>
+<h3>Formülün anlamı</h3>
+<p>Normalleştirme bir değeri, ortalamadan kaç standart sapma uzakta olduğunu gösteren bir sayıya çevirmektedir. Ortalama ve standart sapma yalnızca eğitim verisinden hesaplanmakta, ardından doğrulama ve test verisinde değiştirilmeden kullanılmaktadır. Böylece ağa benzer büyüklükte, 0 çevresindeki girdiler verilmekte ve eğitim daha kararlı hâle gelmektedir.</p>
+<div class="eq">$$x' = \frac{x - \mu_{train}}{\sigma_{train}}$$</div>
+<div class="tablewrap"><table class="sym"><tr><th>Sembol</th><th>Anlamı</th><th>Birim</th></tr><tr><td>$x$</td><td>her görüntü 0 ile 1 arasına ölçeklendikten sonraki piksel değeri</td><td>0 ile 1 arası</td></tr><tr><td>$\mu_{train}, \sigma_{train}$</td><td>eğitim görüntülerindeki bütün piksellerin ortalaması ve SS'si</td><td>0 ile 1 arası</td></tr><tr><td>$x'$</td><td>pikselin normalleştirilmiş değeri</td><td>SS</td></tr></table></div>
+<h3>Formülün elde edilişi</h3>
+<p>Ortalamanın çıkarılması eğitim değerlerinin merkezini 0'a taşımakta, standart sapmaya bölme de yayılımlarını 1 yapmaktadır. Ortalama ve standart sapma bütün veriden hesaplansaydı test verisi eğitimin girdilerini etkileyecek ve testteki bilgi eğitime sızacaktı [<a href="#ref-12">12</a>]. Verinin kendisi de görüntüye göre değil, hastaya göre bölünmektedir: Bir hastanın kesitleri birbirine benzemektedir ve bunlardan birini görmüş olan bir ağ diğerlerini tanıyacaktır.</p>
+<h3>Adım adım çözüm</h3>
+<p>Konu anlatımında eğitim piksellerinin ortalaması ve standart sapması verilmemektedir. Örnekte 0 ile 1 arasına ölçeklenmiş pikseller için yuvarlak değerler olan $\mu_{train} = 0{,}40$ ve $\sigma_{train} = 0{,}25$ ile kan havuzundaki 0,90 değerinde parlak bir piksel kullanılmaktadır. Pikseli, ortalamayı ve standart sapmayı değiştirebilirsiniz; şekilde piksel ölçeği normalleştirilmiş ölçeğe eşlenmektedir.</p>
+<div class="stepcalc" id="sc-11"></div>
+<h3>Sonucun yorumu</h3>
+<p>0,90 değerindeki bir piksel eğitim piksellerinin ortalamasının 2,00 standart sapma üzerindedir. 2. bölümdeki iki ölçümün standartlaştırılması da eğitim hastalarının ortalamaları ve standart sapmalarıyla aynı formülü kullanmaktadır: $(47{,}1 - 96{,}09)/45{,}89 = -1{,}068$. Test verisinde normalleştirilmiş değerlerin ortalaması tam olarak 0, standart sapması da tam olarak 1 olmamaktadır ve olmamalıdır: Test verisine, istatistikleri önceden bilinmeyen yeni hastalara davranıldığı gibi davranılmalıdır.</p>
+</section>
+<section class="fsec" id="f-12">
+<h2><span class="num">12.</span>Bir sınıfın kesinliği, duyarlılığı ve F1 skoru</h2>
+<p class="fwhere">Ders sayfası: <a href="ders.html#confusion-matrix-f1">Konu 4 · Confusion matrix ve F1 skorunun yorumlanması</a> · <a href="ders.html#fref-12">↑ Formüle dönünüz</a></p>
+<h3>Formülün anlamı</h3>
+<p>Bir sınıf için kesinlik (precision), ağın bütün alarmları içinde doğru olanların payıdır ve 2. haftadaki pozitif öngörü değeriyle aynı ölçüttür. Duyarlılık (recall), o sınıftaki hastaların ağ tarafından bulunan payıdır. F1 skoru bu ikisinin harmonik ortalamasıdır: Yalnızca ikisi birlikte yüksek olduğunda yüksektir [<a href="#ref-13">13</a>].</p>
+<div class="eq">$$P = \frac{TP}{TP + FP}, \qquad R = \frac{TP}{TP + FN}, \qquad F1 = \frac{2PR}{P + R} = \frac{2\,TP}{2\,TP + FP + FN}$$</div>
+<div class="tablewrap"><table class="sym"><tr><th>Sembol</th><th>Anlamı</th><th>Birim</th></tr><tr><td>$TP, FP, FN$</td><td>bir sınıfın doğru pozitifleri, yanlış pozitifleri ve yanlış negatifleri</td><td>hasta</td></tr><tr><td>$P$</td><td>sınıfın kesinliği</td><td>0 ile 1 arası</td></tr><tr><td>$R$</td><td>sınıfın duyarlılığı</td><td>0 ile 1 arası</td></tr><tr><td>$F1_k$</td><td>$k$ sınıfının F1 skoru</td><td>0 ile 1 arası</td></tr><tr><td>$K$</td><td>sınıf sayısı</td><td>birimsiz</td></tr></table></div>
+<h3>Formülün elde edilişi</h3>
+<p>$P$ ve $R$'nin harmonik ortalaması $2/(1/P + 1/R) = 2PR/(P + R)$'dir. Bu eşitlikte $P = TP/(TP + FP)$ ve $R = TP/(TP + FN)$ yazıldığında yalnızca üç sayıya ihtiyaç duyan ikinci biçim, yani $2\,TP/(2\,TP + FP + FN)$ elde edilmektedir. Aritmetik ortalamadan farklı olarak harmonik ortalama iki değerden küçük olana doğru çekilmektedir: 0,95'lik bir kesinlik ve 0,20'lik bir duyarlılık 0,575'lik bir aritmetik ortalama, ancak 0,330'luk bir F1 skoru vermektedir.</p>
+<h3>Adım adım çözüm</h3>
+<p>Konu anlatımındaki çözümlü örnekte derste kurulan ağın 30 test hastasındaki sonuçları kullanılmaktadır. Normal sınıfında $TP = 10$, $FP = 2$ (normal olarak değerlendirilen iki HKMP hastası) ve $FN = 0$'dır. Başlangıç değerleri DKMP ve HKMP sınıflarını ve konu anlatımındaki sorudan alınan, kesinliği 0,95 ve duyarlılığı 0,20 olan nadir bir hastalık ağını da içermektedir. Üç sayıyı değiştirebilirsiniz; şekilde kesinlik, duyarlılık, F1 skoru ve aritmetik ortalama karşılaştırılmaktadır.</p>
+<div class="stepcalc" id="sc-12"></div>
+<h3>Sonucun yorumu</h3>
+<p>Normal sınıfında ağ bütün normal kalpleri bulmaktadır (duyarlılık 1,000), ancak normal olarak değerlendirdiği on iki hastanın ikisi HKMP hastasıdır (kesinlik 0,833) ve F1 skoru 0,909'dur. HKMP sınıfında ağ hiç yanlış alarm vermemekte (kesinlik 1,000), ancak on hastanın ikisini kaçırmaktadır (duyarlılık 0,800); F1 skoru 0,889'dur. Hangi hatanın daha önemli olduğu klinik kullanıma bağlıdır: Kaçırılan bir HKMP, bir muayene daha gerektiren yanlış bir alarmdan daha önemli olabilmektedir.</p>
+</section>
+<section class="fsec" id="f-13">
+<h2><span class="num">13.</span>Makro F1 skoru</h2>
+<p class="fwhere">Ders sayfası: <a href="ders.html#confusion-matrix-f1">Konu 4 · Confusion matrix ve F1 skorunun yorumlanması</a> · <a href="ders.html#fref-13">↑ Formüle dönünüz</a></p>
+<h3>Formülün anlamı</h3>
+<p>Üç grup olduğunda her grubun kendi kesinliği, duyarlılığı ve F1 skoru bulunmaktadır. Makro F1, grupların F1 skorlarının basit ortalamasıdır: Kaç hastası olursa olsun her grup aynı ağırlıkta sayılmaktadır. Satırlarında gerçek gruplar, sütunlarında kararlar bulunan karışıklık matrisi her grubun sayılarını vermektedir.</p>
+<div class="eq">$$F1_{macro} = \frac{1}{K} \sum_{k=1}^{K} F1_k$$</div>
+<div class="tablewrap"><table class="sym"><tr><th>Sembol</th><th>Anlamı</th><th>Birim</th></tr><tr><td>$TP, FP, FN$</td><td>bir sınıfın doğru pozitifleri, yanlış pozitifleri ve yanlış negatifleri</td><td>hasta</td></tr><tr><td>$P$</td><td>sınıfın kesinliği</td><td>0 ile 1 arası</td></tr><tr><td>$R$</td><td>sınıfın duyarlılığı</td><td>0 ile 1 arası</td></tr><tr><td>$F1_k$</td><td>$k$ sınıfının F1 skoru</td><td>0 ile 1 arası</td></tr><tr><td>$K$</td><td>sınıf sayısı</td><td>birimsiz</td></tr></table></div>
+<h3>Formülün elde edilişi</h3>
+<p>Bir grubun doğru pozitifleri matrisin köşegenindedir; yanlış negatifleri o grubun satırının geri kalanı, yani başka bir grup olarak değerlendirilen hastaları; yanlış pozitifleri ise sütununun geri kalanı, yani bu grup olarak değerlendirilen diğer grupların hastalarıdır. Doğruluk, köşegenin bütün hastalara bölümüdür. Gruplar eşit büyüklükte olduğunda doğruluk ve makro F1 çoğunlukla birbirine yakındır; bir grup nadir olduğunda ise doğruluk bu grubun ne kadar kötü bulunduğunu gizlemekte, makro F1 ise nadir gruba diğerleriyle aynı ağırlığı vermektedir.</p>
+<h3>Adım adım çözüm</h3>
+<p>Konu anlatımındaki çözümlü örnekte ağın 30 test hastasındaki karışıklık matrisi kullanılmaktadır: 10 normal kalbin ve 10 DKMP hastasının tamamı doğru, 10 HKMP hastasının ise 8'i doğru değerlendirilmekte, 2'si normal olarak değerlendirilmektedir. Başlangıç değerleri etkileşimli labdaki matrisleri, yani ACDC kurallarının 90 hastanın tamamındaki sonucunu ve her hastayı normal olarak değerlendiren bir ağı, ayrıca on hastadan birinde kardiyomiyopati bulunan bir kliniği de içermektedir. Dokuz hücreyi değiştirebilirsiniz; şekilde matris çizilmektedir.</p>
+<div class="stepcalc" id="sc-13"></div>
+<h3>Sonucun yorumu</h3>
+<p>Ağın makro F1 skoru 0,933'tür ve 28/30'luk doğruluğuyla aynıdır, çünkü ACDC test kümesindeki üç grubun her birinde on hasta bulunmaktadır. On hastadan birinde hastalık bulunan bir klinikte herkesi normal olarak değerlendiren bir ağ 0,900'lük bir doğruluğa ulaşmakta, ancak hiçbir hastalığı bulamamaktadır; makro F1 bu başarısızlığı hemen göstermektedir.</p>
+</section>
+<section class="fsec" id="f-14">
+<h2><span class="num">14.</span>ResNet'teki atlama bağlantısı ve darboğaz bloğu</h2>
+<p class="fwhere">Ders sayfası: <a href="ders.html#topic-5">Konu 5 · Konu 5: VGG16 ve ResNet50 mimarileri (kavramsal)</a> · <a href="ders.html#fref-14">↑ Formüle dönünüz</a></p>
+<h3>Formülün anlamı</h3>
+<p>ResNet'teki rezidüel bir blok girdisini çıktısına eklemektedir: $y = F(x) + x$; burada $F$, bloğun içindeki katmanların yaptığı işi göstermektedir [<a href="#ref-14">14</a>]. Blok yararlı bir şey ekleyemiyorsa $F(x) = 0$ değerini öğrenip girdisini değiştirmeden aktarabilmektedir. Bu bloklarla ResNet 50, 101 ve 152 katmanlı ağları eğitebilmiştir. ResNet50'deki blokların çoğu darboğaz (bottleneck) bloklarıdır: 1 × 1'lik bir konvolüsyon kanal sayısını azaltmakta, 3 × 3'lük bir konvolüsyon daha az sayıdaki kanal üzerinde çalışmakta, 1 × 1'lik başka bir konvolüsyon da kanal sayısını yeniden artırmaktadır.</p>
+<div class="eq">$$y = F(x) + x$$</div>
+
+<h3>Formülün elde edilişi</h3>
+<p>$y = F(x) + x$ ifadesinin $x$'e göre türevi $\partial F/\partial x + 1$'dir. Buradaki 1, bloğun içindeki katmanların gradyanı küçük olsa bile gradyanı toplama üzerinden zayıflatmadan geriye taşımaktadır; atlama bağlantısı olmayan derin bir yığında ise gradyanlar katman katman çarpılmakta ve 0'a doğru küçülebilmektedir. Bir konvolüsyonun ağırlık sayısı kanal sayısının karesiyle büyüdüğü için darboğaz bloğu ağırlıktan tasarruf sağlamaktadır: 64 kanal üzerindeki 3 × 3'lük bir konvolüsyon, 256 kanal üzerindekinden 16 kat daha az ağırlık gerektirmektedir.</p>
+<h3>Adım adım çözüm</h3>
+<p>Konu anlatımındaki çözümlü örnekte 256 kanal üzerindeki bir blok, bir kez iki 3 × 3'lük konvolüsyondan oluşan düz bir blok olarak, bir kez de kanal sayısını 64'e indiren bir darboğaz bloğu olarak kullanılmaktadır. Kanal sayısını ve darboğazın genişliğini değiştirebilirsiniz; konu anlatımında olduğu gibi bias değerleri hesaba katılmamaktadır. Şekilde iki bloğun ağırlıkları karşılaştırılmaktadır.</p>
+<div class="stepcalc" id="sc-14"></div>
+<h3>Sonucun yorumu</h3>
+<p>Darboğaz bloğu 69.632 ağırlık gerektirmektedir; bu sayı iki konvolüsyondan oluşan düz bir bloktaki 1.179.648 ağırlığın yaklaşık yüzde 6'sıdır. Blok aldığı kadar kanal verdiğinde atlama bağlantısının kendisi hiç ağırlık eklememektedir; kanal sayısının değiştiği yerlerde ResNet50 atlama yolunda 1 × 1'lik bir konvolüsyon kullanmaktadır [<a href="#ref-14">14</a>]. Atlama bağlantılı küçük bloklar ResNet50'nin 25,6 milyon parametreyle derinleşmesine olanak vermektedir; bu sayı VGG16'daki 138 milyon parametrenin beşte birinden azdır [<a href="#ref-15">15</a>].</p>
+</section>
+<h2 id="references">Kaynaklar</h2>
+<ol class="refs"><li id="ref-1">Mosteller, R. D. (1987). Simplified calculation of body-surface area. <i>New England Journal of Medicine, 317</i>(17), 1098. <a href="https://doi.org/10.1056/NEJM198710223171717">https://doi.org/10.1056/NEJM198710223171717</a></li><li id="ref-2">McDonagh, T. A., Metra, M., Adamo, M., Gardner, R. S., Baumbach, A., Böhm, M., Burri, H., Butler, J., Čelutkienė, J., Chioncel, O., Cleland, J. G. F., Coats, A. J. S., Crespo-Leiro, M. G., Farmakis, D., Gilard, M., Heymans, S., Hoes, A. W., Jaarsma, T., Jankowska, E. A., Lainscak, M., Lam, C. S. P., Lyon, A. R., McMurray, J. J. V., Mebazaa, A., Mindham, R., Muneretto, C., Piepoli, M. F., Price, S., Rosano, G. M. C., Ruschitzka, F., Skibelund, A. K., & ESC Scientific Document Group. (2021). 2021 ESC Guidelines for the diagnosis and treatment of acute and chronic heart failure. <i>European Heart Journal, 42</i>(36), 3599–3726. <a href="https://doi.org/10.1093/eurheartj/ehab368">https://doi.org/10.1093/eurheartj/ehab368</a></li><li id="ref-3">Rosenblatt, F. (1958). The perceptron: A probabilistic model for information storage and organization in the brain. <i>Psychological Review, 65</i>(6), 386–408. <a href="https://doi.org/10.1037/h0042519">https://doi.org/10.1037/h0042519</a></li><li id="ref-4">LeCun, Y., Bengio, Y., & Hinton, G. (2015). Deep learning. <i>Nature, 521</i>(7553), 436–444. <a href="https://doi.org/10.1038/nature14539">https://doi.org/10.1038/nature14539</a></li><li id="ref-5">Goodfellow, I., Bengio, Y., & Courville, A. (2016). <i>Deep learning</i>. MIT Press. <a href="https://www.deeplearningbook.org/">https://www.deeplearningbook.org/</a></li><li id="ref-6">Rumelhart, D. E., Hinton, G. E., & Williams, R. J. (1986). Learning representations by back-propagating errors. <i>Nature, 323</i>(6088), 533–536. <a href="https://doi.org/10.1038/323533a0">https://doi.org/10.1038/323533a0</a></li><li id="ref-7">Kingma, D. P., & Ba, J. (2014). <i>Adam: A method for stochastic optimization</i> (arXiv:1412.6980). arXiv. <a href="https://doi.org/10.48550/arXiv.1412.6980">https://doi.org/10.48550/arXiv.1412.6980</a></li><li id="ref-8">Paszke, A., Gross, S., Massa, F., Lerer, A., Bradbury, J., Chanan, G., Killeen, T., Lin, Z., Gimelshein, N., Antiga, L., Desmaison, A., Kopf, A., Yang, E., DeVito, Z., Raison, M., Tejani, A., Chilamkurthy, S., Steiner, B., Fang, L., Bai, J., & Chintala, S. (2019). PyTorch: An imperative style, high-performance deep learning library. In <i>Advances in Neural Information Processing Systems 32</i> (pp. 8024–8035). <a href="https://proceedings.neurips.cc/paper/2019/hash/bdbca288fee7f92f2bfa9f7012727740-Abstract.html">https://proceedings.neurips.cc/paper/2019/hash/bdbca288fee7f92f2bfa9f7012727740-Abstract.html</a></li><li id="ref-9">LeCun, Y., Bottou, L., Bengio, Y., & Haffner, P. (1998). Gradient-based learning applied to document recognition. <i>Proceedings of the IEEE, 86</i>(11), 2278–2324. <a href="https://doi.org/10.1109/5.726791">https://doi.org/10.1109/5.726791</a></li><li id="ref-10">Srivastava, N., Hinton, G., Krizhevsky, A., Sutskever, I., & Salakhutdinov, R. (2014). Dropout: A simple way to prevent neural networks from overfitting. <i>Journal of Machine Learning Research, 15</i>(56), 1929–1958. <a href="https://jmlr.org/papers/v15/srivastava14a.html">https://jmlr.org/papers/v15/srivastava14a.html</a></li><li id="ref-11">Ioffe, S., & Szegedy, C. (2015). Batch normalization: Accelerating deep network training by reducing internal covariate shift. In <i>Proceedings of the 32nd International Conference on Machine Learning</i> (pp. 448–456). <a href="https://proceedings.mlr.press/v37/ioffe15.html">https://proceedings.mlr.press/v37/ioffe15.html</a></li><li id="ref-12">Kaufman, S., Rosset, S., Perlich, C., & Stitelman, O. (2012). Leakage in data mining: Formulation, detection, and avoidance. <i>ACM Transactions on Knowledge Discovery from Data, 6</i>(4), Article 15. <a href="https://doi.org/10.1145/2382577.2382579">https://doi.org/10.1145/2382577.2382579</a></li><li id="ref-13">Saito, T., & Rehmsmeier, M. (2015). The precision-recall plot is more informative than the ROC plot when evaluating binary classifiers on imbalanced datasets. <i>PLOS ONE, 10</i>(3), e0118432. <a href="https://doi.org/10.1371/journal.pone.0118432">https://doi.org/10.1371/journal.pone.0118432</a></li><li id="ref-14">He, K., Zhang, X., Ren, S., & Sun, J. (2016). Deep residual learning for image recognition. In <i>Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR)</i> (pp. 770–778). <a href="https://doi.org/10.1109/CVPR.2016.90">https://doi.org/10.1109/CVPR.2016.90</a></li><li id="ref-15">Simonyan, K., & Zisserman, A. (2014). <i>Very deep convolutional networks for large-scale image recognition</i> (arXiv:1409.1556). arXiv. <a href="https://doi.org/10.48550/arXiv.1409.1556">https://doi.org/10.48550/arXiv.1409.1556</a></li></ol>
+<footer><p><b>Prof. Dr. Utku Köse</b></p>
+<p>Profesör, Bilgisayar Mühendisliği Bölümü, Süleyman Demirel Üniversitesi, Isparta, Türkiye<br>
+Kurucu Müdür, Yapay Zekâ Uygulama ve Araştırma Merkezi (YAZEM), Süleyman Demirel Üniversitesi<br>
+Bilgisayar Bilimleri Anabilim Dalı Başkanı, Bilgisayar Mühendisliği Bölümü, Süleyman Demirel Üniversitesi<br>
+Diğer kurumlar: University of North Dakota (ABD), Universidad Panamericana (Meksiko, Meksika), Vel Tech University (Chennai, Hindistan)<br>
+IEEE Kıdemli Üyesi, ACM Profesyonel Üyesi</p>
+<p><a href="https://orcid.org/0000-0002-9652-6415">ORCID 0000-0002-9652-6415</a> | <a href="https://www.utkukose.com">utkukose.com</a> | <a href="https://github.com/utkukose">github.com/utkukose</a></p>
+<p><a href="mailto:utkukose@sdu.edu.tr">utkukose@sdu.edu.tr</a> | <a href="mailto:utku.kose@und.edu">utku.kose@und.edu</a> | <a href="mailto:ukose@up.edu.mx">ukose@up.edu.mx</a> | <a href="mailto:utkukose@gmail.com">utkukose@gmail.com</a></p><p>Python ile Yapay Zekâ Eğitimi: Kardiyologlar için Uygulamalı Eğitim Programı, Türk Kardiyoloji Derneği. İlk sürüm: Kasım 2026. İçerik CC BY 4.0, kod MIT.</p></footer>
+</div>
+<script>/* Formula guide: step-by-step calculators. The sliders set the numbers of an example; every intermediate value is
+   rounded and the next step continues with the rounded value, as in a calculation done on paper. */
+const LANG = document.documentElement.lang === 'tr' ? 'tr' : 'en';
+const L = (en, tr) => (LANG === 'tr' ? tr : en);
+var SC_ALL = window.SC_ALL = window.SC_ALL || [];
+function h(tag, attrs, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (k === 'class') e.className = v;
+    else if (k === 'html') e.innerHTML = v;
+    else e.setAttribute(k, v);
+  }
+  for (const k of kids.flat()) if (k != null) e.append(k.nodeType ? k : document.createTextNode(String(k)));
+  return e;
+}
+const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
+const reduced = () => !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+const TeX = (s, ...v) => String.raw({raw: s.raw}, ...v);
+const cssv = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const COL = () => ({ink: cssv('--ink'), steel: cssv('--steel'), line: cssv('--line'), grid: cssv('--grid'), panel: cssv('--panel'),
+  accent: cssv('--accent'), ok: cssv('--ok'), bad: cssv('--bad'), blue: cssv('--blue'), orange: cssv('--orange'), teal: cssv('--teal')});
+/* R rounds half away from zero; N writes a number for TeX and T for running text (decimal comma and dotted
+   thousands in Turkish); P puts a negative number in parentheses; S writes a signed term of a sum. */
+function R(x, d) { d = d == null ? 2 : d; const f = Math.pow(10, d), s = x < 0 ? -1 : 1; return s * Math.round(Math.abs(x) * f * (1 + 1e-12)) / f; }
+function fixed(x, d) { d = d == null ? 2 : d; const r = R(x, d); return (r < 0 ? '-' : '') + Math.abs(r).toFixed(d); }
+function grp(i, sep) { return i.replace(/\B(?=(\d{3})+(?!\d))/g, sep); }
+function N(x, d) {
+  const s = fixed(x, d), neg = s[0] === '-'; let [i, f] = (neg ? s.slice(1) : s).split('.');
+  if (i.length > 4) i = grp(i, '\\,');
+  return (neg ? '-' : '') + i + (f ? (LANG === 'tr' ? '{,}' : '.') + f : '');
+}
+function P(x, d) { const s = N(x, d); return s[0] === '-' ? '(' + s + ')' : s; }
+function S(x, d) { return (R(x, d) < 0 ? ' - ' : ' + ') + N(Math.abs(x), d); }
+function T(x, d) {
+  const s = fixed(x, d), neg = s[0] === '-'; let [i, f] = (neg ? s.slice(1) : s).split('.');
+  if (i.length > 3) i = grp(i, LANG === 'tr' ? '.' : ',');
+  return (neg ? '−' : '') + i + (f ? (LANG === 'tr' ? ',' : '.') + f : '');
+}
+/* NS and TS drop trailing zeros; PS puts a negative number in parentheses; VEC writes a vector; AS separates
+   the arguments of a function in TeX (a semicolon in Turkish, where the comma is the decimal sign) */
+function strip0(s) { return s.indexOf('.') >= 0 ? s.replace(/0+$/, '').replace(/\.$/, '') : s; }
+function fmt(s, tex) {
+  if (s === '-0') s = '0';
+  const neg = s[0] === '-'; let [i, f] = (neg ? s.slice(1) : s).split('.');
+  if (tex ? i.length > 4 : i.length > 3) i = grp(i, tex ? '\\,' : (LANG === 'tr' ? '.' : ','));
+  return (neg ? (tex ? '-' : '−') : '') + i + (f ? (LANG === 'tr' ? (tex ? '{,}' : ',') : '.') + f : '');
+}
+function NS(x, d) { return fmt(strip0(fixed(x, d)), true); }
+function TS(x, d) { return fmt(strip0(fixed(x, d)), false); }
+function PS(x, d) { const s = NS(x, d); return s[0] === '-' ? '(' + s + ')' : s; }
+function SS(x, d) { return (R(x, d) < 0 ? ' - ' : ' + ') + NS(Math.abs(x), d); }
+const AS = LANG === 'tr' ? ';\\ ' : ',\\ ';
+const QS = LANG === 'tr' ? ';\\qquad ' : ',\\qquad ';
+const QD = LANG === 'tr' ? ';\\quad ' : ',\\quad ';
+/* NB puts a negative number in braces: after a comma and a space, MathJax would otherwise space its minus as a subtraction */
+function NB(s) { return s[0] === '-' ? '{' + s + '}' : s; }
+function VEC(a, d) { return '(' + a.map(x => NB(NS(x, d))).join(AS) + ')'; }
+const UT = s => '\\ \\text{' + s + '}';
+/* list of numbers in running text: 820, 790 and 805 / 820, 790 ve 805 */
+function TL(a, d, f) { const t = a.map(x => (f || T)(x, d)); return t.length < 2 ? t.join('') : t.slice(0, -1).join(', ') + L(' and ', ' ve ') + t[t.length - 1]; }
+function scTeX(tex, display) {
+  const M = window.MathJax;
+  if (M && typeof M.tex2svg === 'function') { try { return M.tex2svg(tex, {display: !!display}); } catch (e) {} }
+  return h('code', {class: 'tex'}, tex);
+}
+function scInline(el) {
+  const M = window.MathJax; if (!(M && typeof M.tex2svg === 'function')) return;
+  const tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), nodes = [];
+  while (tw.nextNode()) if (tw.currentNode.nodeValue.indexOf('\\(') >= 0) nodes.push(tw.currentNode);
+  nodes.forEach(n => { const f = document.createDocumentFragment();
+    n.nodeValue.split(/\\\(([\s\S]+?)\\\)/).forEach((p, i) => f.append(i % 2 ? scTeX(p, false) : document.createTextNode(p)));
+    n.replaceWith(f); });
+}
+function scWhenMJ(f, t) { t = t || 0; const M = window.MathJax;
+  if (M && M.startup && M.startup.promise) { M.startup.promise.then(f); return; }
+  if (t < 300) setTimeout(() => scWhenMJ(f, t + 1), 100); }
+if (!window.__scInit) { window.__scInit = 1; scWhenMJ(() => SC_ALL.forEach(r => r())); }
+/* canvas that follows the width of its box and the pixel ratio of the screen; the aspect may depend on the width */
+function stage(cv, aspect, draw) {
+  const ctx = cv.getContext('2d');
+  const fit = () => {
+    const w = cv.clientWidth || 600, a = typeof aspect === 'function' ? aspect(w) : aspect, hh = Math.round(clamp(w * a, 170, 380)), d = window.devicePixelRatio || 1;
+    cv.style.height = hh + 'px'; cv.width = Math.round(w * d); cv.height = Math.round(hh * d);
+    ctx.setTransform(d, 0, 0, d, 0, 0); cv._w = w; cv._h = hh; draw(ctx, w, hh);
+  };
+  if (window.ResizeObserver) new ResizeObserver(() => fit()).observe(cv);
+  fit();
+  return {redraw: () => draw(ctx, cv._w, cv._h)};
+}
+/* axes: frame(ctx, w, h, {x0, x1, y0, y1, xt: [ticks], yt: [ticks], xl, yl, pad}) returns {X, Y, p} */
+function frame(ctx, w, hh, o) {
+  const C = COL(), p = Object.assign({l: 50, r: 14, t: 12, b: 36}, o.pad || {});
+  const X = x => p.l + (x - o.x0) / (o.x1 - o.x0) * (w - p.l - p.r);
+  const Y = y => hh - p.b - (y - o.y0) / (o.y1 - o.y0) * (hh - p.t - p.b);
+  ctx.save(); ctx.font = '12px ' + cssv('--sans'); ctx.lineWidth = 1;
+  ctx.strokeStyle = C.grid; ctx.fillStyle = C.steel;
+  (o.yt || []).forEach(y => { ctx.beginPath(); ctx.moveTo(p.l, Y(y)); ctx.lineTo(w - p.r, Y(y)); ctx.stroke();
+    ctx.textAlign = 'right'; ctx.textBaseline = 'middle'; ctx.fillText(o.fy ? o.fy(y) : T(y, o.dy || 0), p.l - 6, Y(y)); });
+  (o.xt || []).forEach(x => { ctx.beginPath(); ctx.moveTo(X(x), p.t); ctx.lineTo(X(x), hh - p.b); ctx.stroke();
+    ctx.textAlign = 'center'; ctx.textBaseline = 'top'; ctx.fillText(o.fx ? o.fx(x) : T(x, o.dx || 0), X(x), hh - p.b + 5); });
+  ctx.strokeStyle = C.steel; ctx.beginPath(); ctx.moveTo(p.l, p.t); ctx.lineTo(p.l, hh - p.b); ctx.lineTo(w - p.r, hh - p.b); ctx.stroke();
+  ctx.fillStyle = C.steel; ctx.textBaseline = 'alphabetic';
+  if (o.xl) { ctx.textAlign = 'right'; ctx.fillText(o.xl, w - p.r, hh - 4); }
+  if (o.yl) { ctx.textAlign = 'left'; ctx.fillText(o.yl, p.l + 6, p.t + 11); }
+  ctx.restore();
+  return {X, Y, p};
+}
+function legend(parent, items) {
+  parent.append(h('div', {class: 'sclegend'}, items.map(([t, c]) => h('span', {}, h('i', {style: 'background:' + c}), t))));
+}
+/* spec: {inputs: [{key, label, min, max, step, value, d, unit} | {key, label, options, value}], presets: [{label, values}],
+   calc(v) -> R, steps(v, R) -> [{t, x, m, r, q: {label, ans, tol}}], viz: {aspect, label, legend: () => [[text, colour]],
+   draw(ctx, w, h, v, R, k, all)}} */
+function partSteps(id, spec) {
+  const root = document.getElementById(id); if (!root) return;
+  const v = {}, set = {}, shown = {}, prevM = [];
+  spec.inputs.forEach(i => { v[i.key] = i.value; });
+  (window.SC_SPECS = window.SC_SPECS || {})[id] = {spec, v};
+  let k = 0, all = false, timer = null, pend = false, first = true, fresh = -1, right = 0, Rs = {}, St = [];
+  const compute = () => { Rs = spec.calc ? spec.calc(v) : {}; St = spec.steps(v, Rs); if (k > St.length - 1) k = St.length - 1; };
+  compute();
+  const row = h('div', {class: 'scrow'});
+  spec.inputs.forEach(i => {
+    if (i.options) {
+      const sel = h('select', {'aria-label': i.label}, i.options.map((o, j) => h('option', {value: String(j)}, o)));
+      sel.value = String(i.value);
+      sel.addEventListener('change', () => { v[i.key] = +sel.value; update(); });
+      set[i.key] = x => { sel.value = String(x); };
+      row.append(h('div', {class: 'scc'}, h('label', {}, i.label), sel));
+    } else {
+      const f = x => T(x, i.d == null ? 0 : i.d) + (i.unit ? ' ' + i.unit : ''), out = h('output', {}, f(i.value));
+      const inp = h('input', {type: 'range', min: i.min, max: i.max, step: i.step || 1, value: i.value, 'aria-label': i.label});
+      inp.addEventListener('input', () => { v[i.key] = parseFloat(inp.value); out.textContent = f(v[i.key]); update(); });
+      set[i.key] = x => { inp.value = x; out.textContent = f(x); };
+      row.append(h('div', {class: 'scc'}, h('label', {}, i.label + ': ', out), inp));
+    }
+  });
+  const bench = h('div', {class: 'scbench'}, row);
+  if (spec.presets) {
+    const pr = h('div', {class: 'sc-presets'}, h('span', {class: 'small'}, L('Start from:', 'Başlangıç değerleri:')));
+    spec.presets.forEach(p => { const b = h('button', {class: 'btn ghost', type: 'button'}, p.label);
+      b.addEventListener('click', () => { Object.keys(p.values).forEach(key => { v[key] = p.values[key]; if (set[key]) set[key](p.values[key]); }); update(); });
+      pr.append(b); });
+    bench.append(pr);
+  }
+  root.append(bench);
+  let stg = null, leg = null;
+  if (spec.viz) {
+    const cv = h('canvas', {class: 'scpaper', role: 'img', 'aria-label': spec.viz.label || ''});
+    root.append(cv);
+    if (spec.viz.legend) { leg = h('div', {}); root.append(leg); }
+    stg = stage(cv, spec.viz.aspect || 0.4, (ctx, w, hh) => { ctx.clearRect(0, 0, w, hh); spec.viz.draw(ctx, w, hh, v, Rs, all ? St.length - 1 : k, all); });
+  }
+  const ol = h('ol', {class: 'sc-steps', 'aria-live': 'polite'});
+  const prev = h('button', {class: 'btn ghost', type: 'button'}, L('◀ Previous', '◀ Önceki adım'));
+  const next = h('button', {class: 'btn', type: 'button'}, L('Next step ▶', 'Sonraki adım ▶'));
+  const play = h('button', {class: 'btn ghost', type: 'button'}, L('Play', 'Oynat'));
+  const allb = h('button', {class: 'btn ghost', type: 'button'});
+  const cnt = h('span', {class: 'sc-count'}), dots = h('div', {class: 'sc-dots', 'aria-hidden': 'true'});
+  const score = h('p', {class: 'small sc-score'});
+  root.append(ol, h('div', {class: 'sc-nav'}, dots, prev, next, play, allb, cnt), score);
+  function render() {
+    compute();
+    ol.textContent = '';
+    const last = all ? St.length - 1 : k;
+    St.forEach((s, i) => {
+      if (i > last) return;
+      const li = h('li', {class: (!all && i === k ? 'cur' : 'done') + (i === fresh ? ' new' : '')});
+      li.append(h('div', {class: 'sc-st'}, h('span', {class: 'sc-n'}, L('Step ', 'Adım ') + (i + 1)), ' ', s.t));
+      if (s.x) { const d = h('div', {class: 'sc-x', html: s.x}); li.append(d); scInline(d); }
+      if (s.q && !all && !shown[i]) {
+        const inp = h('input', {type: 'text', inputmode: 'decimal', 'aria-label': s.q.label});
+        const chk = h('button', {class: 'btn', type: 'button'}, L('Check', 'Kontrol ediniz'));
+        const rev = h('button', {class: 'btn ghost', type: 'button'}, L('Show the step', 'Adımı gösteriniz'));
+        const fb = h('span', {class: 'small', 'aria-live': 'polite'});
+        chk.addEventListener('click', () => {
+          let raw = String(inp.value).trim().replace(/\s/g, '').replace('−', '-');
+          raw = LANG === 'tr' ? raw.replace(/\.(?=\d{3}(\D|$))/g, '').replace(',', '.') : raw.replace(/,(?=\d{3}(\D|$))/g, '').replace(',', '.');
+          const x = parseFloat(raw);
+          if (isNaN(x)) { fb.textContent = L('Type a number first.', 'Önce bir sayı yazınız.'); return; }
+          if (Math.abs(x - s.q.ans) <= (s.q.tol == null ? 0.005 : s.q.tol)) { right++; shown[i] = 'ok'; stop(); render(); }
+          else fb.textContent = L('Not yet. Look at the steps above and try again, or show the step.', 'Henüz doğru değil. Yukarıdaki adımlara bakıp yeniden deneyiniz ya da adımı gösteriniz.');
+        });
+        inp.addEventListener('keydown', e => { if (e.key === 'Enter') chk.click(); });
+        rev.addEventListener('click', () => { shown[i] = true; render(); });
+        li.append(h('div', {class: 'sc-q'}, h('label', {}, s.q.label), inp, chk, rev, fb));
+      } else {
+        if (s.m) { const m = h('div', {class: 'sc-m'}, scTeX(s.m, true));
+          if (!first && prevM[i] !== undefined && prevM[i] !== s.m) li.classList.add('chg'); li.append(m); }
+        if (s.r) { const d = h('div', {class: 'sc-r', html: s.r}); li.append(d); scInline(d); }
+        if (shown[i] === 'ok') li.append(h('div', {class: 'sc-ok'}, L('Your value was right.', 'Değeriniz doğrudur.')));
+      }
+      prevM[i] = s.m;
+      ol.append(li);
+    });
+    dots.textContent = '';
+    St.forEach((_, i) => dots.append(h('i', {class: i <= last ? 'on' : ''})));
+    cnt.textContent = all ? L(`All ${St.length} steps on show`, `${St.length} adımın tamamı gösterilmektedir`) : L(`Step ${k + 1} of ${St.length}`, `Adım ${k + 1} / ${St.length}`);
+    prev.disabled = all || k === 0; next.disabled = all || k >= St.length - 1;
+    allb.textContent = all ? L('Step by step', 'Adım adım ilerleyiniz') : L('Show all steps', 'Bütün adımları gösteriniz');
+    const nq = St.filter(s => s.q).length;
+    score.textContent = nq ? L(`Values you computed right before the step was shown: ${right} of ${nq}.`, `Adım gösterilmeden önce doğru hesapladığınız değerler: ${right} / ${nq}.`) : '';
+    if (leg) { leg.textContent = ''; legend(leg, spec.viz.legend(v, Rs)); }
+    if (stg) stg.redraw();
+    first = false; fresh = -1;
+  }
+  function update() { if (pend) return; pend = true; requestAnimationFrame(() => { pend = false; render(); }); }
+  function stop() { if (timer) { clearInterval(timer); timer = null; play.textContent = L('Play', 'Oynat'); } }
+  function go(d) {
+    const nk = clamp(k + d, 0, St.length - 1); if (nk === k) return;
+    if (d > 0 && St[k].q && !shown[k]) shown[k] = true;
+    k = nk; fresh = d > 0 ? k : -1; render();
+    if (d > 0) { const li = ol.lastElementChild; if (li) li.scrollIntoView({block: 'nearest', behavior: reduced() ? 'auto' : 'smooth'}); }
+  }
+  prev.addEventListener('click', () => { stop(); go(-1); });
+  next.addEventListener('click', () => { stop(); go(1); });
+  allb.addEventListener('click', () => { stop(); all = !all; render(); });
+  play.addEventListener('click', () => {
+    if (timer) { stop(); return; }
+    if (all || k >= St.length - 1) { all = false; k = 0; render(); }
+    play.textContent = L('Pause', 'Durdur');
+    timer = setInterval(() => { if (k >= St.length - 1) { stop(); return; } go(1); if (k >= St.length - 1 || (St[k].q && !shown[k])) stop(); }, spec.ms || 1800);
+  });
+  root.addEventListener('keydown', e => { if (/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return;
+    if (e.key === 'ArrowRight') { e.preventDefault(); stop(); go(1); } else if (e.key === 'ArrowLeft') { e.preventDefault(); stop(); go(-1); } });
+  root.tabIndex = -1;
+  SC_ALL.push(render);
+  render();
+}
+/* shared helpers of the calculators and their figures */
+const sum = a => a.reduce((s, t) => s + t, 0);
+const deg = r => r * 180 / Math.PI;
+const band = c => 'color-mix(in srgb, ' + c + ' 22%, transparent)';
+const TT = s => '\\text{' + s + '}';
+const PCT = x => LANG === 'tr' ? '\\%\\,' + NS(x, 2) : NS(x, 2) + '\\,\\%';
+/* one synthetic beat with its R peak at 0.205 s; the T wave moves with the cycle length */
+function beat(t, rr) {
+  const g = (a, c, s) => a * Math.exp(-0.5 * ((t - c) / s) * ((t - c) / s));
+  return g(0.12, 0.09, 0.022) + g(-0.08, 0.188, 0.008) + g(1.0, 0.205, 0.010) + g(-0.22, 0.222, 0.009) + g(0.28, 0.205 + 0.24 * Math.sqrt(rr), 0.045);
+}
+function line(ctx, pts, col, w, dash) { ctx.save(); ctx.strokeStyle = col; ctx.lineWidth = w || 1.5; if (dash) ctx.setLineDash(dash);
+  ctx.beginPath(); pts.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.stroke(); ctx.restore(); }
+function dot(ctx, x, y, r, col) { ctx.save(); ctx.fillStyle = col; ctx.beginPath(); ctx.arc(x, y, r, 0, 2 * Math.PI); ctx.fill(); ctx.restore(); }
+function label(ctx, s, x, y, col, al, bl) { ctx.save(); ctx.font = '12px ' + cssv('--sans'); ctx.fillStyle = col; ctx.textAlign = al || 'left'; ctx.textBaseline = bl || 'middle'; ctx.fillText(s, x, y); ctx.restore(); }
+function arrow(ctx, x0, y0, x1, y1, col, w) {
+  const a = Math.atan2(y1 - y0, x1 - x0), l = Math.hypot(x1 - x0, y1 - y0); if (l < 2) return;
+  line(ctx, [[x0, y0], [x1, y1]], col, w || 2);
+  ctx.save(); ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(x1, y1);
+  ctx.lineTo(x1 - 9 * Math.cos(a - 0.4), y1 - 9 * Math.sin(a - 0.4)); ctx.lineTo(x1 - 9 * Math.cos(a + 0.4), y1 - 9 * Math.sin(a + 0.4)); ctx.closePath(); ctx.fill(); ctx.restore();
+}
+function ticks(a, b, s) { const r = []; for (let x = Math.ceil(a / s - 1e-9) * s; x <= b + 1e-9; x += s) r.push(R(x, 6)); return r; }
+
+/* normal distribution and the upper tail of the chi-squared distribution (regularised incomplete gamma) */
+function lgamma(x) { const c = [76.18009172947146, -86.50532032941677, 24.01409824083091, -1.231739572450155, 0.1208650973866179e-2, -0.5395239384953e-5];
+  let y = x, t = x + 5.5; t -= (x + 0.5) * Math.log(t); let s = 1.000000000190015; for (let j = 0; j < 6; j++) s += c[j] / ++y; return -t + Math.log(2.5066282746310005 * s / x); }
+function gammq(a, x) {
+  if (x <= 0) return 1;
+  if (x < a + 1) { let ap = a, s = 1 / a, d = s; for (let n = 0; n < 500; n++) { ap += 1; d *= x / ap; s += d; if (Math.abs(d) < Math.abs(s) * 1e-14) break; }
+    return 1 - s * Math.exp(-x + a * Math.log(x) - lgamma(a)); }
+  let b = x + 1 - a, c = 1e300, d = 1 / b, h = d;
+  for (let i = 1; i < 500; i++) { const an = -i * (i - a); b += 2; d = an * d + b; if (Math.abs(d) < 1e-300) d = 1e-300; c = b + an / c; if (Math.abs(c) < 1e-300) c = 1e-300; d = 1 / d; const del = d * c; h *= del; if (Math.abs(del - 1) < 1e-14) break; }
+  return Math.exp(-x + a * Math.log(x) - lgamma(a)) * h;
+}
+const chi2p = (x, df) => gammq(df / 2, x / 2);
+const Phi = z => z < 0 ? 0.5 * gammq(0.5, z * z / 2) : 1 - 0.5 * gammq(0.5, z * z / 2);
+</script>
+<script>/* Week 3: step-by-step calculators of the formula guide */
+(function () {
+const LEC = L('Lecture, worked example', 'Konu anlatımındaki örnek');
+const plus = (a, d) => a.map((t, i) => i ? SS(t, d) : NS(t, d)).join('');
+const G3 = [L('normal', 'normal'), L('DCM', 'DKMP'), L('HCM', 'HKMP')];
+const ABN = L('abnormal', 'anormal');
+const BSA = L('BSA', 'VYA');
+const pct1 = x => LANG === 'tr' ? '\\%\\,' + N(x, 1) : N(x, 1) + '\\,\\%';
+const pct0 = x => LANG === 'tr' ? '\\%\\,' + x : x + '\\,\\%';
+const fx = (x, d) => x == null ? TT(L('undefined', 'tanımsız')) : N(x, d);
+/* a term "w × x" of a sum: the sign of the weight in front, the input in parentheses when negative */
+const term = (w, x, dw, dx, first, strip) => (first ? N(w, dw) : (R(w, dw) < 0 ? ' - ' : ' + ') + N(Math.abs(w), dw)) + ' \\times ' + (strip ? PS : P)(x, dx);
+/* tinted rectangle on the canvas */
+function tint(ctx, x, y, w, h, col, a) { ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = col; ctx.fillRect(x, y, w, h); ctx.restore(); }
+function box(ctx, x, y, w, h, col, lw, dash) { ctx.save(); ctx.strokeStyle = col; ctx.lineWidth = lw || 1; if (dash) ctx.setLineDash(dash); ctx.strokeRect(x, y, w, h); ctx.restore(); }
+function text(ctx, s, x, y, col, al, size, bold) { ctx.save(); ctx.font = (bold ? '600 ' : '') + (size || 12) + 'px ' + cssv('--sans'); ctx.fillStyle = col; ctx.textAlign = al || 'center'; ctx.textBaseline = 'middle'; ctx.fillText(s, x, y); ctx.restore(); }
+
+/* 1. Volume, ejection fraction, body surface area and LVEDVI */
+partSteps('sc-1', {
+  inputs: [
+    {key: 'ned', label: L('Voxels inside the contour at ED', 'Diyastol sonunda konturun içindeki voksel'), min: 2000, max: 15000, step: 10, value: 8270},
+    {key: 'nes', label: L('Voxels inside the contour at ES', 'Sistol sonunda konturun içindeki voksel'), min: 500, max: 12000, step: 2, value: 5796},
+    {key: 'dx', label: L('Size of a pixel, Δx = Δy', 'Piksel boyutu, Δx = Δy'), min: 0.7, max: 2.5, step: 0.0001, value: 1.6406, d: 4, unit: 'mm'},
+    {key: 'dz', label: L('Distance between slices, Δz', 'Kesitler arası uzaklık, Δz'), min: 5, max: 12, step: 0.5, value: 10, d: 1, unit: 'mm'},
+    {key: 'ht', label: L('Height', 'Boy'), min: 140, max: 200, step: 1, value: 169, unit: 'cm'},
+    {key: 'wt', label: L('Weight', 'Kilo'), min: 40, max: 140, step: 1, value: 79, unit: 'kg'}],
+  presets: [{label: L('Patient 101 (lecture)', '101 numaralı hasta (konu anlatımı)'), values: {ned: 8270, nes: 5796, dx: 1.6406, dz: 10, ht: 169, wt: 79}}],
+  calc: v => { const vv = R(v.dx * v.dx * v.dz, 2), vml = R(vv / 1000, 5), edv = R(v.ned * vml, 1), esv = R(v.nes * vml, 1), sv = R(edv - esv, 1),
+      ef = R(sv / edv * 100, 1), q = R(v.ht * v.wt / 3600, 3), bsa = R(Math.sqrt(q), 3), idx = R(edv / bsa, 1);
+    return {vv, vml, edv, esv, sv, ef, q, bsa, idx}; },
+  steps: (v, Q) => [
+    {t: L('The volume of one voxel', 'Bir vokselin hacmi'), x: L('1,000 mm³ make 1 mL.', '1.000 mm³, 1 mL\'dir.'),
+     m: TeX`\Delta x\,\Delta y\,\Delta z = ${N(v.dx, 4)} \times ${N(v.dx, 4)} \times ${NS(v.dz, 1)} = ${N(Q.vv, 2)}\ \text{mm}^3 = ${N(Q.vml, 5)}\ \text{mL}`},
+    {t: L('The two volumes', 'İki hacim'),
+     m: TeX`EDV = ${NS(v.ned, 0)} \times ${N(Q.vml, 5)} = ${N(Q.edv, 1)}\ \text{mL}${QS}ESV = ${NS(v.nes, 0)} \times ${N(Q.vml, 5)} = ${N(Q.esv, 1)}\ \text{mL}`,
+     q: {label: L('EDV in mL, one decimal:', 'mL cinsinden EDV, bir ondalık basamakla:'), ans: Q.edv, tol: 0.06}},
+    {t: L('The ejection fraction', 'Ejeksiyon fraksiyonu'), x: Q.esv > Q.edv ? L('The ESV is larger than the EDV here, which cannot happen in a real heart.', 'Burada ESV, EDV\'den büyüktür; gerçek bir kalpte bu durum olamaz.') : null,
+     m: TeX`EF = \frac{${N(Q.edv, 1)} - ${N(Q.esv, 1)}}{${N(Q.edv, 1)}} \times 100 = \frac{${N(Q.sv, 1)}}{${N(Q.edv, 1)}} \times 100 = ${pct1(Q.ef)}`,
+     q: {label: L('EF in percent, one decimal:', 'Yüzde cinsinden EF, bir ondalık basamakla:'), ans: Q.ef, tol: 0.06}},
+    {t: L('The body surface area (Mosteller)', 'Vücut yüzey alanı (Mosteller)'),
+     m: TeX`${BSA} = \sqrt{\frac{${NS(v.ht, 0)} \times ${NS(v.wt, 0)}}{3600}} = \sqrt{${N(Q.q, 3)}} = ${N(Q.bsa, 3)}\ \text{m}^2`,
+     q: {label: L('BSA in m², three decimals:', 'm² cinsinden VYA, üç ondalık basamakla:'), ans: Q.bsa, tol: 0.0006}},
+    {t: L('The indexed end-diastolic volume', 'İndekslenmiş diyastol sonu hacim'),
+     m: TeX`LVEDVI = \frac{EDV}{${BSA}} = \frac{${N(Q.edv, 1)}}{${N(Q.bsa, 3)}} = ${N(Q.idx, 1)}\ \text{mL/m}^2`,
+     q: {label: L('LVEDVI in mL/m², one decimal:', 'mL/m² cinsinden LVEDVI, bir ondalık basamakla:'), ans: Q.idx, tol: 0.06}},
+    {t: L('The rule of decision of the lecture', 'Konu anlatımındaki karar kuralı'),
+     m: TeX`LVEDVI = ${N(Q.idx, 1)} ${Q.idx > 100 ? '>' : '\\le'} 100${QS}EF = ${pct1(Q.ef)} ${Q.ef < 40 ? '<' : '\\ge'} ${pct0(40)}`,
+     r: Q.idx > 100 && Q.ef < 40 ? L('Both conditions of DCM hold: The rule places the patient in the DCM group.', 'DKMP için iki koşul da sağlanmaktadır: Kural hastayı DKMP grubuna yerleştirmektedir.')
+       : L('The two conditions of DCM do not hold together. The rule for HCM also needs the thickest wall, which these formulas do not give.', 'DKMP için iki koşul birlikte sağlanmamaktadır. HKMP kuralı için ayrıca en kalın duvar gerekmektedir; bu formüller duvar kalınlığını vermemektedir.')}
+  ],
+  viz: {aspect: w => w < 560 ? 0.95 : 0.36, label: L('The two volumes and the patient on the plane of the LVEDVI and the EF', 'İki hacim ve LVEDVI ile EF düzlemindeki hasta'),
+    legend: () => [['ESV', 'var(--blue)'], [L('stroke volume', 'atım hacmi'), 'var(--accent)'], [L('DCM by the rule', 'kurala göre DKMP'), 'color-mix(in srgb, var(--bad) 30%, transparent)'], [L('patient', 'hasta'), 'var(--ink)']],
+    draw: (ctx, w, hh, v, Q, k) => {
+      const c = COL(), top = Math.max(300, Math.ceil((Q.edv + 30) / 100) * 100);
+      const bars = (pw, ph) => {
+        const F = frame(ctx, pw, ph, {x0: 0, x1: 2, y0: 0, y1: top, xt: [], yt: ticks(0, top, top > 400 ? 200 : 100), yl: 'mL'});
+        const bw = (F.X(1) - F.X(0)) * 0.5, bx = i => F.X(i + 0.5) - bw / 2;
+        if (k >= 1) {
+          tint(ctx, bx(0), F.Y(Math.min(Q.esv, Q.edv)), bw, F.Y(0) - F.Y(Math.min(Q.esv, Q.edv)), c.blue, 0.35);
+          if (k >= 2 && Q.edv > Q.esv) tint(ctx, bx(0), F.Y(Q.edv), bw, F.Y(Q.esv) - F.Y(Q.edv), c.accent, 0.8);
+          else tint(ctx, bx(0), F.Y(Q.edv), bw, F.Y(Math.min(Q.esv, Q.edv)) - F.Y(Q.edv), c.blue, 0.35);
+          tint(ctx, bx(1), F.Y(Q.esv), bw, F.Y(0) - F.Y(Q.esv), c.blue, 0.85);
+          text(ctx, T(Q.edv, 1), F.X(0.5), F.Y(Q.edv) - 9, c.ink); text(ctx, T(Q.esv, 1), F.X(1.5), F.Y(Q.esv) - 9, c.ink);
+        }
+        text(ctx, 'EDV', F.X(0.5), ph - F.p.b + 13, c.steel); text(ctx, 'ESV', F.X(1.5), ph - F.p.b + 13, c.steel); };
+      const plane = (pw, ph) => {
+        const G = frame(ctx, pw, ph, {x0: 0, x1: 250, y0: 0, y1: 80, xt: ticks(0, 250, 50), yt: ticks(0, 80, 20), xl: 'LVEDVI (mL/m²)', yl: 'EF (%)', pad: {l: 44}});
+        tint(ctx, G.X(100), G.Y(40), G.X(250) - G.X(100), G.Y(0) - G.Y(40), c.bad, 0.13);
+        line(ctx, [[G.X(0), G.Y(50)], [G.X(250), G.Y(50)]], c.line, 1, [5, 4]);
+        label(ctx, L('EF 50 %: lower limit of a normal EF', 'EF %50: normal EF için alt sınır'), G.X(4), G.Y(50) - 9, c.steel);
+        if (k >= 4) { const px = G.X(clamp(Q.idx, 0, 250)), py = G.Y(clamp(Q.ef, 0, 80));
+          line(ctx, [[px, G.Y(0)], [px, py]], c.line, 1, [3, 3]); dot(ctx, px, py, 6, c.ink); } };
+      if (w < 560) { const h1 = Math.round(hh * 0.42); bars(w, h1); ctx.save(); ctx.translate(0, h1); plane(w, hh - h1); ctx.restore(); }
+      else { const wl = Math.round(w * 0.34); bars(wl, hh); ctx.save(); ctx.translate(wl, 0); plane(w - wl, hh); ctx.restore(); }
+    }}
+});
+
+/* 2. The weighted sum and the output of a neuron */
+const MU = [96.09, 14.67], SD = [45.89, 4.67];
+const ACT = [L('sigmoid', 'sigmoid'), 'ReLU'];
+partSteps('sc-2', {
+  inputs: [
+    {key: 'lv', label: 'LVEDVI', min: 30, max: 250, step: 0.1, value: 47.1, d: 1, unit: 'mL/m²'},
+    {key: 'wall', label: L('Thickest wall', 'En kalın duvar'), min: 5, max: 35, step: 0.1, value: 18.1, d: 1, unit: 'mm'},
+    {key: 'w1', label: L('Weight w₁ (LVEDVI)', 'Ağırlık w₁ (LVEDVI)'), min: -2, max: 2, step: 0.1, value: -1, d: 1},
+    {key: 'w2', label: L('Weight w₂ (wall)', 'Ağırlık w₂ (duvar)'), min: -2, max: 2, step: 0.1, value: 1.2, d: 1},
+    {key: 'b', label: 'Bias b', min: -2, max: 2, step: 0.1, value: -0.5, d: 1},
+    {key: 'f', label: L('Activation function', 'Aktivasyon fonksiyonu'), options: ACT, value: 0}],
+  presets: [
+    {label: L('Patient 111 (lecture)', '111 numaralı hasta (konu anlatımı)'), values: {lv: 47.1, wall: 18.1, w1: -1, w2: 1.2, b: -0.5, f: 0}},
+    {label: L('Large ventricle, thin wall', 'Büyük ventrikül, ince duvar'), values: {lv: 150, wall: 11, w1: -1, w2: 1.2, b: -0.5, f: 0}},
+    {label: L('Patient 111 with ReLU', 'ReLU ile 111 numaralı hasta'), values: {lv: 47.1, wall: 18.1, w1: -1, w2: 1.2, b: -0.5, f: 1}}],
+  calc: v => { const x1 = R((v.lv - MU[0]) / SD[0], 3), x2 = R((v.wall - MU[1]) / SD[1], 3), p1 = R(v.w1 * x1, 3), p2 = R(v.w2 * x2, 3), z = R(p1 + p2 + v.b, 3);
+    const ez = R(Math.exp(-z), 3), a = v.f ? Math.max(0, z) : R(1 / (1 + ez), 3); return {x1, x2, p1, p2, z, ez, a}; },
+  steps: (v, Q) => [
+    {t: L('Standardise the two measurements', 'İki ölçümün standartlaştırılması'), x: L('With the means and SDs of the 60 training patients.', '60 eğitim hastasının ortalamaları ve standart sapmalarıyla.'),
+     m: TeX`\begin{aligned} x_1 &= \frac{${N(v.lv, 1)} - ${N(MU[0], 2)}}{${N(SD[0], 2)}} = ${N(Q.x1, 3)} \\ x_2 &= \frac{${N(v.wall, 1)} - ${N(MU[1], 2)}}{${N(SD[1], 2)}} = ${N(Q.x2, 3)} \end{aligned}`,
+     q: {label: L('x₁, three decimals:', 'x₁, üç ondalık basamakla:'), ans: Q.x1, tol: 0.0006}},
+    {t: L('The products of the weights and the inputs', 'Ağırlıkların girdilerle çarpımları'),
+     m: TeX`w_1 x_1 = ${N(v.w1, 1)} \times ${P(Q.x1, 3)} = ${N(Q.p1, 3)}${QS}w_2 x_2 = ${N(v.w2, 1)} \times ${P(Q.x2, 3)} = ${N(Q.p2, 3)}`},
+    {t: L('The weighted sum', 'Ağırlıklı toplam'), m: TeX`z = w_1 x_1 + w_2 x_2 + b = ${N(Q.p1, 3)}${S(Q.p2, 3)}${S(v.b, 1)} = ${N(Q.z, 3)}`,
+     q: {label: L('z, three decimals:', 'z, üç ondalık basamakla:'), ans: Q.z, tol: 0.0006}},
+    v.f ? {t: 'ReLU', m: TeX`a = \mathrm{ReLU}(z) = \max(0${AS}${NB(N(Q.z, 3))}) = ${NS(Q.a, 3)}`,
+       r: L(`With ReLU, the output is ${T(Q.a, 3)}: a strength of the answer, not a probability.`, `ReLU ile çıktı ${T(Q.a, 3)} olmaktadır: Bu değer bir olasılık değil, yanıtın gücüdür.`)}
+      : {t: L('The sigmoid', 'Sigmoid'), m: TeX`a = \sigma(z) = \frac{1}{1 + e^{${N(-Q.z, 3)}}} = \frac{1}{1 + ${N(Q.ez, 3)}} = ${N(Q.a, 3)}`,
+       q: {label: L('Output a, three decimals:', 'a çıktısı, üç ondalık basamakla:'), ans: Q.a, tol: 0.0006},
+       r: L(`The neuron gives a probability of ${T(Q.a, 3)} that the heart is abnormal.`, `Nöron, kalbin anormal olma olasılığını ${T(Q.a, 3)} olarak vermektedir.`)}
+  ],
+  viz: {aspect: w => w < 560 ? 0.95 : 0.34, label: L('The three terms of the sum and the neuron on its activation function', 'Toplamın üç terimi ve aktivasyon fonksiyonu üzerindeki nöron'),
+    legend: v => [[L('positive term', 'pozitif terim'), 'var(--bad)'], [L('negative term', 'negatif terim'), 'var(--blue)'], ['z', 'var(--accent)'], [ACT[v.f], 'var(--steel)']],
+    draw: (ctx, w, hh, v, Q, k) => {
+      const c = COL(), terms = [Q.p1, Q.p2, v.b], cum = [0, Q.p1, Q.p1 + Q.p2, Q.z];
+      const terms3 = (pw, ph) => {
+        const lo = Math.floor(Math.min(0, ...cum) - 0.3), hi = Math.ceil(Math.max(0, ...cum) + 0.3);
+        const F = frame(ctx, pw, ph, {x0: 0, x1: 4, y0: lo, y1: hi, xt: [], yt: ticks(lo, hi, hi - lo > 6 ? 2 : 1)});
+        const bw = (F.X(1) - F.X(0)) * 0.56, names = ['w₁x₁', 'w₂x₂', 'b', 'z'];
+        line(ctx, [[F.X(0), F.Y(0)], [F.X(4), F.Y(0)]], c.steel, 1);
+        terms.forEach((t, i) => { if (i < 2 ? k < 1 : k < 2) return; const y0 = cum[i], y1 = cum[i] + t;
+          tint(ctx, F.X(i + 0.5) - bw / 2, F.Y(Math.max(y0, y1)), bw, Math.abs(F.Y(y0) - F.Y(y1)), t >= 0 ? c.bad : c.blue, 0.7);
+          if (i < 2) line(ctx, [[F.X(i + 0.5) + bw / 2, F.Y(y1)], [F.X(i + 1.5) - bw / 2, F.Y(y1)]], c.line, 1, [3, 3]); });
+        if (k >= 2) tint(ctx, F.X(3.5) - bw / 2, F.Y(Math.max(0, Q.z)), bw, Math.abs(F.Y(0) - F.Y(Q.z)), c.accent, 0.85);
+        names.forEach((s, i) => text(ctx, s, F.X(i + 0.5), ph - F.p.b + 13, c.steel)); };
+      const curve = (pw, ph) => {
+        const ymax = v.f ? 5 : 1, G = frame(ctx, pw, ph, {x0: -5, x1: 5, y0: 0, y1: ymax, xt: ticks(-5, 5, 1), yt: v.f ? ticks(0, 5, 1) : [0, 0.25, 0.5, 0.75, 1], dy: v.f ? 0 : 2, xl: 'z', yl: 'a', pad: {l: 44}});
+        const pts = []; for (let i = 0; i <= 200; i++) { const z = -5 + i / 20; pts.push([G.X(z), G.Y(v.f ? Math.min(5, Math.max(0, z)) : 1 / (1 + Math.exp(-z)))]); }
+        line(ctx, pts, c.steel, 2);
+        if (k >= 2) { const z = clamp(Q.z, -5, 5), a = v.f ? Math.min(5, Math.max(0, z)) : 1 / (1 + Math.exp(-z));
+          line(ctx, [[G.X(z), G.Y(0)], [G.X(z), G.Y(a)]], c.line, 1, [3, 3]);
+          if (k >= 3) { line(ctx, [[G.X(-5), G.Y(a)], [G.X(z), G.Y(a)]], c.line, 1, [3, 3]); dot(ctx, G.X(z), G.Y(a), 6, c.accent); } } };
+      if (w < 560) { const h1 = Math.round(hh * 0.46); terms3(w, h1); ctx.save(); ctx.translate(0, h1); curve(w, hh - h1); ctx.restore(); }
+      else { const wl = Math.round(w * 0.45); terms3(wl, hh); ctx.save(); ctx.translate(wl, 0); curve(w - wl, hh); ctx.restore(); }
+    }}
+});
+
+/* 3. Sigmoid, ReLU and softmax in the small network of the lecture */
+const W1 = [[1.5, 0.2, 0], [-1.0, 1.2, -0.5], [0.5, -0.8, 0.1]];      /* hidden neuron j: weight of x1, weight of x2, bias */
+const W2 = [[-1.0, -1.2, 0.8, 0.6], [1.0, 1.2, -0.8, -0.6]];           /* output normal, abnormal: weights of h1, h2, h3, bias */
+partSteps('sc-3', {
+  inputs: [
+    {key: 'x1', label: L('x₁, standardised LVEDVI', 'x₁, standartlaştırılmış LVEDVI'), min: -2.5, max: 2.5, step: 0.001, value: -1.068, d: 3},
+    {key: 'x2', label: L('x₂, standardised wall', 'x₂, standartlaştırılmış duvar'), min: -2.5, max: 2.5, step: 0.001, value: 0.734, d: 3}],
+  presets: [
+    {label: L('Patient 111 (lecture)', '111 numaralı hasta (konu anlatımı)'), values: {x1: -1.068, x2: 0.734}},
+    {label: L('Large ventricle, thin wall', 'Büyük ventrikül, ince duvar'), values: {x1: 1.175, x2: -0.786}},
+    {label: L('Average measurements', 'Ortalama ölçümler'), values: {x1: 0, x2: 0}}],
+  calc: v => {
+    const zh = W1.map(r => R(r[0] * v.x1 + r[1] * v.x2 + r[2], 3)), hv = zh.map(z => Math.max(0, z)), s2 = R(Math.exp(-zh[1]), 3), sg = R(1 / (1 + s2), 3);
+    const zo = W2.map(r => R(r[0] * hv[0] + r[1] * hv[1] + r[2] * hv[2] + r[3], 3)), ex = zo.map(z => R(Math.exp(z), 3)), se = R(ex[0] + ex[1], 3);
+    const p = ex.map(e => R(e / se, 3)), d = R(zo[1] - zo[0], 3), ed = R(Math.exp(-d), 3), pd = R(1 / (1 + ed), 3);
+    return {zh, hv, s2, sg, zo, ex, se, p, d, ed, pd}; },
+  steps: (v, Q) => {
+    const zl = j => { const r = W1[j]; return TeX`z_${j + 1} &= ${term(r[0], v.x1, 1, 3, true)}${term(r[1], v.x2, 1, 3)}${r[2] ? S(r[2], 1) : ''} = ${N(Q.zh[j], 3)}`; };
+    const ol = (i, nm) => { const r = W2[i]; return TeX`z_{${nm}} &= ${[0, 1, 2].map(j => term(r[j], Q.hv[j], 1, 3, j === 0, true)).join('')}${S(r[3], 1)} = ${N(Q.zo[i], 3)}`; };
+    return [
+    {t: L('The sums of the three hidden neurons', 'Üç gizli nöronun toplamları'), m: TeX`\begin{aligned} ${zl(0)} \\ ${zl(1)} \\ ${zl(2)} \end{aligned}`},
+    {t: L('ReLU in the hidden layer', 'Gizli katmanda ReLU'), x: L('ReLU keeps the positive sums and sets the negative sums to 0.', 'ReLU pozitif toplamları korumakta, negatif toplamları ise 0 yapmaktadır.'),
+     m: TeX`h = \left(\max(0${AS}${NB(N(Q.zh[0], 3))})${AS}\max(0${AS}${NB(N(Q.zh[1], 3))})${AS}\max(0${AS}${NB(N(Q.zh[2], 3))})\right) = ${VEC(Q.hv, 3)}`},
+    {t: L('The sigmoid for comparison', 'Karşılaştırma için sigmoid'), x: L('With the sigmoid in place of ReLU, neuron 2 would give the output of the single neuron of Section 2.', 'ReLU yerine sigmoid kullanılsaydı 2. nöron, 2. bölümdeki tek nöronun çıktısını verecekti.'),
+     m: TeX`\sigma(z_2) = \frac{1}{1 + e^{${N(-Q.zh[1], 3)}}} = \frac{1}{1 + ${N(Q.s2, 3)}} = ${N(Q.sg, 3)}`},
+    {t: L('The sums of the two output neurons', 'İki çıktı nöronunun toplamları'), m: TeX`\begin{aligned} ${ol(0, 'normal')} \\ ${ol(1, ABN)} \end{aligned}`,
+     q: {label: L('z of the abnormal output, three decimals:', 'Anormal çıktının z değeri, üç ondalık basamakla:'), ans: Q.zo[1], tol: 0.0006}},
+    {t: 'Softmax', m: TeX`\begin{aligned} p_{normal} &= \frac{e^{${N(Q.zo[0], 3)}}}{e^{${N(Q.zo[0], 3)}} + e^{${N(Q.zo[1], 3)}}} = \frac{${N(Q.ex[0], 3)}}{${N(Q.ex[0], 3)} + ${N(Q.ex[1], 3)}} = \frac{${N(Q.ex[0], 3)}}{${N(Q.se, 3)}} = ${N(Q.p[0], 3)} \\ p_{${ABN}} &= \frac{${N(Q.ex[1], 3)}}{${N(Q.se, 3)}} = ${N(Q.p[1], 3)} \end{aligned}`,
+     q: {label: L('Probability of an abnormal heart, three decimals:', 'Anormal kalp olasılığı, üç ondalık basamakla:'), ans: Q.p[1], tol: 0.0006}},
+    {t: L('The same probability from the difference of the outputs', 'Çıktıların farkından aynı olasılık'),
+     x: Q.pd !== Q.p[1] ? L('The last digit differs from the previous step because the steps are rounded.', 'Adımlar yuvarlandığı için son basamak bir önceki adımdan farklıdır.') : null,
+     m: TeX`p_{${ABN}} = \sigma(z_{${ABN}} - z_{normal}) = \frac{1}{1 + e^{${N(-Q.d, 3)}}} = \frac{1}{1 + ${N(Q.ed, 3)}} = ${N(Q.pd, 3)}`,
+     r: L(`The network gives a probability of ${T(Q.p[1], 3)} for an abnormal heart.`, `Ağ, kalbin anormal olma olasılığını ${T(Q.p[1], 3)} olarak vermektedir.`)}
+  ]; },
+  viz: {aspect: w => w < 560 ? 0.8 : 0.42, label: L('The small network with its values', 'Küçük ağ ve değerleri'),
+    legend: () => [[L('positive weight', 'pozitif ağırlık'), 'var(--bad)'], [L('negative weight', 'negatif ağırlık'), 'var(--blue)']],
+    draw: (ctx, w, hh, v, Q, k) => {
+      const c = COL(), narrow = w < 560, rr = Math.max(14, Math.min(24, hh * 0.075)), X = narrow ? [w * 0.14, w * 0.5, w * 0.84] : [w * 0.16, w * 0.5, w * 0.82];
+      const yin = [hh * 0.33, hh * 0.69], yh = [hh * 0.17, hh * 0.5, hh * 0.83], yo = [hh * 0.33, hh * 0.69];
+      const edge = (x0, y0, x1, y1, wt, a) => { ctx.save(); ctx.globalAlpha = a; ctx.strokeStyle = wt > 0 ? c.bad : c.blue; ctx.lineWidth = 0.6 + 1.6 * Math.abs(wt);
+        ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke(); ctx.restore(); };
+      for (let i = 0; i < 2; i++) for (let j = 0; j < 3; j++) edge(X[0], yin[i], X[1], yh[j], W1[j][i], 0.75);
+      for (let j = 0; j < 3; j++) for (let o = 0; o < 2; o++) edge(X[1], yh[j], X[2], yo[o], W2[o][j], k >= 1 && Q.hv[j] <= 0 ? 0.15 : 0.75);
+      const node = (x, y, s, fill, a) => { ctx.save(); ctx.fillStyle = c.panel; ctx.beginPath(); ctx.arc(x, y, rr, 0, 2 * Math.PI); ctx.fill();
+        if (fill) { ctx.globalAlpha = a; ctx.fillStyle = fill; ctx.fill(); ctx.globalAlpha = 1; }
+        ctx.strokeStyle = c.ink; ctx.lineWidth = 1.2; ctx.stroke(); ctx.restore(); if (s) text(ctx, s, x, y, c.ink, 'center', 11); };
+      [v.x1, v.x2].forEach((x, i) => { node(X[0], yin[i], T(x, 3)); text(ctx, i ? L('wall', 'duvar') : 'LVEDVI', X[0], yin[i] - rr - 9, c.steel); });
+      Q.zh.forEach((z, j) => { node(X[1], yh[j], k >= 1 ? T(Q.hv[j], 3) : '', k >= 1 ? (Q.hv[j] > 0 ? c.bad : c.steel) : null, 0.16);
+        text(ctx, 'z = ' + T(z, 3), X[1], yh[j] + rr + 9, c.steel, 'center', 11); });
+      [L('normal', 'normal'), ABN].forEach((s, o) => { node(X[2], yo[o], k >= 4 ? T(Q.p[o], 3) : '', k >= 4 && Q.p[o] > 0.5 ? c.bad : null, 0.16);
+        if (narrow) text(ctx, s, X[2], yo[o] - rr - 9, c.ink); else text(ctx, s, X[2] + rr + 6, yo[o], c.ink, 'left');
+        if (k >= 3) text(ctx, 'z = ' + T(Q.zo[o], 3), X[2], yo[o] + rr + 9, c.steel, 'center', 11); });
+      text(ctx, L('input', 'girdi'), X[0], 10, c.steel); text(ctx, L('hidden layer, ReLU', 'gizli katman, ReLU'), X[1], 10, c.steel); text(ctx, 'softmax', X[2], 10, c.steel);
+    }}
+});
+
+/* 4. The cross-entropy loss and its gradients */
+const LAB = [L('0: normal', '0: normal'), L('1: abnormal', '1: anormal')];
+const fwd = (v, w1, w2, b) => { const z = R(w1 * v.x1 + w2 * v.x2 + b, 3), ez = R(Math.exp(-z), 3), p = R(1 / (1 + ez), 3); return {z, ez, p}; };
+partSteps('sc-4', {
+  inputs: [
+    {key: 'x1', label: 'x₁', min: -2, max: 2, step: 0.1, value: 2, d: 1}, {key: 'x2', label: 'x₂', min: -2, max: 2, step: 0.1, value: 1, d: 1},
+    {key: 'y', label: L('Label y', 'Etiket y'), options: LAB, value: 1},
+    {key: 'w1', label: 'w₁', min: -1.5, max: 1.5, step: 0.1, value: 0.5, d: 1}, {key: 'w2', label: 'w₂', min: -1.5, max: 1.5, step: 0.1, value: 0.5, d: 1},
+    {key: 'b', label: 'b', min: -1.5, max: 1.5, step: 0.1, value: -1, d: 1}],
+  presets: [
+    {label: LEC, values: {x1: 2, x2: 1, y: 1, w1: 0.5, w2: 0.5, b: -1}},
+    {label: L('The same patient with the label 0', 'Aynı hasta, etiket 0'), values: {x1: 2, x2: 1, y: 0, w1: 0.5, w2: 0.5, b: -1}},
+    {label: L('A confident mistake', 'Emin olunan bir hata'), values: {x1: 2, x2: 1, y: 0, w1: 1.5, w2: 1, b: 0}}],
+  calc: v => { const f = fwd(v, v.w1, v.w2, v.b), qq = R(v.y ? f.p : 1 - f.p, 3), Ls = R(-Math.log(qq), 3), e = R(f.p - v.y, 3);
+    return Object.assign(f, {qq, Ls, e, g1: R(e * v.x1, 3), g2: R(e * v.x2, 3)}); },
+  steps: (v, Q) => [
+    {t: L('The weighted sum', 'Ağırlıklı toplam'), m: TeX`z = ${term(v.w1, v.x1, 1, 1, true)}${term(v.w2, v.x2, 1, 1)}${S(v.b, 1)} = ${NS(Q.z, 3)}`},
+    {t: L('The probability', 'Olasılık'), m: TeX`p = \frac{1}{1 + e^{${NS(-Q.z, 3)}}} = \frac{1}{1 + ${N(Q.ez, 3)}} = ${N(Q.p, 3)}`,
+     q: {label: L('p, three decimals:', 'p, üç ondalık basamakla:'), ans: Q.p, tol: 0.0006}},
+    {t: L('The loss', 'Kayıp'), x: v.y ? L('The label is 1: Only the first term counts.', 'Etiket 1\'dir: Yalnızca ilk terim hesaba girmektedir.') : L('The label is 0: Only the second term counts.', 'Etiket 0\'dır: Yalnızca ikinci terim hesaba girmektedir.'),
+     m: TeX`L = -\left[${v.y} \cdot \ln ${N(Q.p, 3)} + ${1 - v.y} \cdot \ln ${N(1 - Q.p, 3)}\right] = -\ln ${N(Q.qq, 3)} = ${N(Q.Ls, 3)}`,
+     q: {label: L('Loss, three decimals:', 'Kayıp, üç ondalık basamakla:'), ans: Q.Ls, tol: 0.0006}},
+    {t: L('The error', 'Hata'), m: TeX`p - y = ${N(Q.p, 3)} - ${v.y} = ${N(Q.e, 3)}`},
+    {t: L('The gradients', 'Gradyanlar'),
+     m: TeX`\frac{\partial L}{\partial w_1} = ${N(Q.e, 3)} \times ${P(v.x1, 1)} = ${N(Q.g1, 3)}${QD}\frac{\partial L}{\partial w_2} = ${N(Q.e, 3)} \times ${P(v.x2, 1)} = ${N(Q.g2, 3)}${QD}\frac{\partial L}{\partial b} = ${N(Q.e, 3)}`,
+     q: {label: L('∂L/∂w₁, three decimals:', '∂L/∂w₁, üç ondalık basamakla:'), ans: Q.g1, tol: 0.0006},
+     r: Q.e < 0 ? L('The error is negative: The neuron gives the true class too little probability. A weight with a positive input has a negative gradient and is raised by the next step.', 'Hata negatiftir: Nöron doğru sınıfa çok düşük bir olasılık vermektedir. Girdisi pozitif olan bir ağırlığın gradyanı negatiftir ve bir sonraki adım bu ağırlığı artırmaktadır.')
+       : L('The error is positive: The neuron gives the wrong class too much probability. A weight with a positive input has a positive gradient and is lowered by the next step.', 'Hata pozitiftir: Nöron yanlış sınıfa çok yüksek bir olasılık vermektedir. Girdisi pozitif olan bir ağırlığın gradyanı pozitiftir ve bir sonraki adım bu ağırlığı azaltmaktadır.')}
+  ],
+  viz: {aspect: 0.34, label: L('The loss against the probability for the two labels', 'İki etiket için kaybın olasılığa göre değişimi'),
+    legend: () => [['y = 1: −ln p', 'var(--accent)'], ['y = 0: −ln(1 − p)', 'var(--blue)'], [L('patient', 'hasta'), 'var(--ink)']],
+    draw: (ctx, w, hh, v, Q, k) => {
+      const c = COL(), F = frame(ctx, w, hh, {x0: 0, x1: 1, y0: 0, y1: 5.6, xt: ticks(0, 1, 0.1), dx: 1, yt: ticks(0, 5, 1), xl: 'p', yl: 'L'});
+      const a = [], b = []; for (let i = 1; i < 400; i++) { const p = i / 400; a.push([F.X(p), F.Y(Math.min(5, -Math.log(p)))]); b.push([F.X(p), F.Y(Math.min(5, -Math.log(1 - p)))]); }
+      line(ctx, a, c.accent, v.y ? 2.4 : 1.2, v.y ? null : [5, 4]); line(ctx, b, c.blue, v.y ? 1.2 : 2.4, v.y ? [5, 4] : null);
+      if (k >= 1) line(ctx, [[F.X(Q.p), F.Y(0)], [F.X(Q.p), F.Y(Math.min(5, Q.Ls))]], c.line, 1, [3, 3]);
+      if (k >= 2) dot(ctx, F.X(Q.p), F.Y(Math.min(5, Q.Ls)), 6, c.ink);
+    }}
+});
+
+/* 5. One step of gradient descent on the patient of the previous section */
+const P0 = {x1: 2, x2: 1, y: 1, w1: 0.5, w2: 0.5, b: -1};
+const step5 = eta => { const f = fwd(P0, P0.w1, P0.w2, P0.b), L0 = R(-Math.log(f.p), 3), e = R(f.p - P0.y, 3), g = [R(e * P0.x1, 3), R(e * P0.x2, 3), e];
+  const d = g.map(t => R(eta * t, 4)), wn = [R(P0.w1 - d[0], 4), R(P0.w2 - d[1], 4), R(P0.b - d[2], 4)], f2 = fwd(P0, wn[0], wn[1], wn[2]), L1 = R(-Math.log(f2.p), 3);
+  return {f, L0, e, g, d, wn, f2, L1}; };
+partSteps('sc-5', {
+  inputs: [{key: 'eta', label: L('Learning rate η', 'Öğrenme hızı η'), min: 0.05, max: 3, step: 0.05, value: 0.5, d: 2}],
+  presets: [{label: L('η = 0.5 (lecture)', 'η = 0,5 (konu anlatımı)'), values: {eta: 0.5}}, {label: L('Small step, η = 0.1', 'Küçük adım, η = 0,1'), values: {eta: 0.1}}, {label: L('Large step, η = 2', 'Büyük adım, η = 2'), values: {eta: 2}}],
+  calc: v => step5(v.eta),
+  steps: (v, Q) => {
+    const up = (nm, w0, gi, i) => TeX`${nm} &\leftarrow ${N(w0, 1)} - ${NS(v.eta, 2)} \times ${P(gi, 3)} = ${N(w0, 1)} + ${NS(-Q.d[i], 4)} = ${NS(Q.wn[i], 4)}`;
+    return [
+    {t: L('The starting point', 'Başlangıç noktası'), x: L('The gradients and the loss of the previous section.', 'Bir önceki bölümdeki gradyanlar ve kayıp.'),
+     m: TeX`\frac{\partial L}{\partial w_1} = ${N(Q.g[0], 3)}${QD}\frac{\partial L}{\partial w_2} = ${N(Q.g[1], 3)}${QD}\frac{\partial L}{\partial b} = ${N(Q.g[2], 3)}${QS}L = ${N(Q.L0, 3)}`},
+    {t: L('The update of the weights', 'Ağırlıkların güncellenmesi'), m: TeX`\begin{aligned} ${up('w_1', P0.w1, Q.g[0], 0)} \\ ${up('w_2', P0.w2, Q.g[1], 1)} \\ ${up('b', P0.b, Q.g[2], 2)} \end{aligned}`,
+     q: {label: L('New w₁:', 'Yeni w₁:'), ans: Q.wn[0], tol: 0.0006}},
+    {t: L('The forward pass with the new weights', 'Yeni ağırlıklarla ileri yayılım'), m: TeX`z = ${NS(Q.wn[0], 4)} \times ${N(P0.x1, 1)}${SS(Q.wn[1], 4)} \times ${N(P0.x2, 1)}${SS(Q.wn[2], 4)} = ${NS(Q.f2.z, 3)}`},
+    {t: L('The new probability', 'Yeni olasılık'), m: TeX`p = \frac{1}{1 + e^{${NS(-Q.f2.z, 3)}}} = \frac{1}{1 + ${N(Q.f2.ez, 3)}} = ${N(Q.f2.p, 3)}`,
+     q: {label: L('New p, three decimals:', 'Yeni p, üç ondalık basamakla:'), ans: Q.f2.p, tol: 0.0006}},
+    {t: L('The new loss', 'Yeni kayıp'), m: TeX`L = -\ln ${N(Q.f2.p, 3)} = ${N(Q.L1, 3)}`,
+     q: {label: L('New loss, three decimals:', 'Yeni kayıp, üç ondalık basamakla:'), ans: Q.L1, tol: 0.0006},
+     r: L(`The step has lowered the loss from ${T(Q.L0, 3)} to ${T(Q.L1, 3)}.`, `Adım kaybı ${T(Q.L0, 3)} değerinden ${T(Q.L1, 3)} değerine indirmiştir.`)}
+  ]; },
+  viz: {aspect: 0.3, label: L('The loss of the patient after a step of each size', 'Her büyüklükteki adımdan sonra hastanın kaybı'),
+    legend: () => [[L('loss after the step', 'adımdan sonraki kayıp'), 'var(--accent)'], [L('loss before the step', 'adımdan önceki kayıp'), 'var(--steel)'], [L('chosen η', 'seçilen η'), 'var(--ink)']],
+    draw: (ctx, w, hh, v, Q, k) => {
+      const c = COL(), F = frame(ctx, w, hh, {x0: 0, x1: 3, y0: 0, y1: 0.56, xt: ticks(0, 3, 0.5), dx: 1, yt: ticks(0, 0.5, 0.1), dy: 1, xl: 'η', yl: 'L'});
+      line(ctx, [[F.X(0), F.Y(Q.L0)], [F.X(3), F.Y(Q.L0)]], c.steel, 1, [5, 4]);
+      const pts = []; for (let i = 0; i <= 150; i++) { const eta = i / 50, w1 = 0.5 - eta * Q.g[0], w2 = 0.5 - eta * Q.g[1], b = -1 - eta * Q.g[2];
+        pts.push([F.X(eta), F.Y(Math.log(1 + Math.exp(-(w1 * 2 + w2 + b))))]); }
+      line(ctx, pts, c.accent, 2);
+      if (k >= 4) { line(ctx, [[F.X(v.eta), F.Y(0)], [F.X(v.eta), F.Y(Q.L1)]], c.line, 1, [3, 3]); dot(ctx, F.X(v.eta), F.Y(Q.L1), 6, c.ink); }
+    }}
+});
+
+/* 6. The output of a convolution at one position */
+const WINS = [[[0.9, 0.9, 0.2], [0.9, 0.8, 0.1], [0.9, 0.9, 0.2]], [[0.9, 0.9, 0.9], [0.9, 0.9, 0.9], [0.9, 0.9, 0.9]],
+  [[0.2, 0.9, 0.9], [0.1, 0.8, 0.9], [0.2, 0.9, 0.9]], [[0.9, 0.9, 0.9], [0.8, 0.9, 0.8], [0.2, 0.1, 0.2]]];
+const FILS = [[[-1, 0, 1], [-2, 0, 2], [-1, 0, 1]], [[-1, -2, -1], [0, 0, 0], [1, 2, 1]], [[0, 1, 0], [1, -4, 1], [0, 1, 0]]];
+partSteps('sc-6', {
+  inputs: [
+    {key: 'win', label: L('Window', 'Pencere'), options: [L('Border of the cavity (lecture)', 'Boşluğun sınırı (konu anlatımı)'), L('Inside the cavity', 'Boşluğun içi'), L('Border from dark to bright', 'Koyudan parlağa sınır'), L('Horizontal border', 'Yatay sınır')], value: 0},
+    {key: 'fil', label: L('Filter', 'Filtre'), options: [L('Vertical edges (lecture)', 'Dikey kenarlar (konu anlatımı)'), L('Horizontal edges', 'Yatay kenarlar'), L('Spots', 'Lekeler')], value: 0},
+    {key: 'b', label: 'Bias b', min: -1, max: 1, step: 0.1, value: 0, d: 1}],
+  presets: [
+    {label: LEC, values: {win: 0, fil: 0, b: 0}},
+    {label: L('Inside the cavity', 'Boşluğun içi'), values: {win: 1, fil: 0, b: 0}},
+    {label: L('Horizontal border, horizontal edges', 'Yatay sınır, yatay kenarlar'), values: {win: 3, fil: 1, b: 0}}],
+  calc: v => { const X = WINS[v.win], K = FILS[v.fil], pr = K.map((r, u) => r.map((t, j) => R(t * X[u][j], 2))), rs = pr.map(r => R(sum(r), 2)), S0 = R(sum(rs), 2);
+    return {X, K, pr, rs, S0, Y: R(S0 + v.b, 2)}; },
+  steps: (v, Q) => {
+    const row = u => ({t: L(`The products of row ${u + 1}`, `${u + 1}. satırın çarpımları`),
+      m: TeX`${Q.K[u].map((t, j) => (j ? ' + ' : '') + PS(t, 0) + ' \\times ' + N(Q.X[u][j], 1)).join('')} = ${plus(Q.pr[u], 2)} = ${NS(Q.rs[u], 2)}`});
+    const S0 = Q.S0, fl = v.fil, r = Math.abs(S0) < 0.05 ? L('The products cancel: The window holds nothing that this filter looks for, and the output is the bias.', 'Çarpımlar birbirini götürmektedir: Pencerede bu filtrenin aradığı bir örüntü yoktur ve çıktı biasa eşittir.')
+      : fl === 0 ? (S0 < 0 ? L('The answer is negative: The image grows darker from left to right.', 'Yanıt negatiftir: Görüntü soldan sağa doğru koyulaşmaktadır.') : L('The answer is positive: The image grows brighter from left to right.', 'Yanıt pozitiftir: Görüntü soldan sağa doğru parlaklaşmaktadır.'))
+      : fl === 1 ? (S0 < 0 ? L('The answer is negative: The image grows darker from top to bottom.', 'Yanıt negatiftir: Görüntü yukarıdan aşağıya doğru koyulaşmaktadır.') : L('The answer is positive: The image grows brighter from top to bottom.', 'Yanıt pozitiftir: Görüntü yukarıdan aşağıya doğru parlaklaşmaktadır.'))
+      : (S0 < 0 ? L('The answer is negative: The centre is brighter than its four neighbours.', 'Yanıt negatiftir: Merkez, dört komşusundan daha parlaktır.') : L('The answer is positive: The centre is darker than its four neighbours.', 'Yanıt pozitiftir: Merkez, dört komşusundan daha koyudur.'));
+    return [row(0), row(1), row(2),
+      {t: L('The output pixel', 'Çıktı pikseli'), m: TeX`Y(i, j) = ${plus(Q.rs, 2)}${SS(v.b, 1)} = ${N(Q.Y, 1)}`,
+       q: {label: L('Output pixel, one decimal:', 'Çıktı pikseli, bir ondalık basamakla:'), ans: Q.Y, tol: 0.05}, r}]; },
+  viz: {aspect: w => w < 560 ? 0.95 : 0.3, label: L('The window, the filter and the nine products', 'Pencere, filtre ve dokuz çarpım'),
+    legend: () => [[L('positive weight or product', 'pozitif ağırlık ya da çarpım'), 'var(--bad)'], [L('negative weight or product', 'negatif ağırlık ya da çarpım'), 'var(--blue)']],
+    draw: (ctx, w, hh, v, Q, k) => {
+      /* wide screens: three grids in a row; narrow screens: window and filter above, products below */
+      const c = COL(), narrow = w < 560, cs = narrow ? Math.min(w / 8.2, (hh - 72) / 6.4) : Math.min((hh - 44) / 3, w / 14.5), gap = cs * 0.9;
+      const x0 = narrow ? Math.max(8, (w - 6 * cs - gap) / 2) : Math.max(8, (w - 9 * cs - 2 * gap - cs * 2.4) / 2), ya = 30, yb = ya + 3 * cs + 34;
+      const G = narrow ? [[x0, ya], [x0 + 3 * cs + gap, ya], [x0, yb]] : [[x0, ya], [x0 + 3 * cs + gap, ya], [x0 + 6 * cs + 2 * gap, ya]], fs = Math.max(10, Math.min(13, cs * 0.3));
+      const grid = (g, vals, kind, title) => { const [gx, gy] = G[g]; text(ctx, title, gx + 1.5 * cs, gy - 16, c.steel);
+        for (let u = 0; u < 3; u++) for (let j = 0; j < 3; j++) { const x = gx + j * cs, y = gy + u * cs, t = vals[u][j];
+          if (t === null) { box(ctx, x, y, cs, cs, c.line, 1, [3, 3]); continue; }
+          if (kind === 'img') { ctx.save(); const g8 = Math.round(255 * t); ctx.fillStyle = `rgb(${g8},${g8},${g8})`; ctx.fillRect(x, y, cs, cs); ctx.restore(); }
+          else if (t !== 0) tint(ctx, x, y, cs, cs, t > 0 ? c.bad : c.blue, Math.min(0.55, 0.12 + 0.12 * Math.abs(t)));
+          box(ctx, x, y, cs, cs, c.line, 1);
+          text(ctx, T(t, kind === 'img' ? 1 : (kind === 'w' ? 0 : 1)), x + cs / 2, y + cs / 2, kind === 'img' ? (t > 0.55 ? '#111' : '#eee') : c.ink, 'center', fs); } };
+      grid(0, Q.X, 'img', L('window X', 'pencere X')); grid(1, Q.K, 'w', L('filter K', 'filtre K'));
+      grid(2, Q.pr.map((r, u) => r.map(t => u <= k ? t : null)), 'p', L('products', 'çarpımlar'));
+      text(ctx, '×', G[1][0] - gap / 2, ya + 1.5 * cs, c.ink, 'center', 18);
+      if (!narrow) text(ctx, '→', G[2][0] - gap / 2, ya + 1.5 * cs, c.ink, 'center', 18);
+      if (k <= 2) [0, 1, 2].forEach(g => box(ctx, G[g][0] - 2, G[g][1] + k * cs - 2, 3 * cs + 4, cs + 4, c.accent, 2.2));
+      if (k >= 3) text(ctx, '= ' + T(Q.Y, 1), G[2][0] + 3 * cs + cs * 0.25, G[2][1] + 1.5 * cs, c.accent, 'left', 18, true);
+    }}
+});
+
+/* 7. The size of the output of a convolution */
+partSteps('sc-7', {
+  inputs: [
+    {key: 'n', label: L('Size of the input n', 'Girdinin boyutu n'), min: 8, max: 64, step: 1, value: 64, unit: L('pixels', 'piksel')},
+    {key: 'k', label: L('Size of the filter k', 'Filtrenin boyutu k'), min: 1, max: 7, step: 2, value: 3},
+    {key: 'p', label: L('Padding p', 'Padding p'), min: 0, max: 3, step: 1, value: 1},
+    {key: 's', label: L('Stride s', 'Stride s'), min: 1, max: 3, step: 1, value: 1}],
+  presets: [{label: LEC, values: {n: 64, k: 3, p: 1, s: 1}}, {label: L('Without padding', 'Padding olmadan'), values: {n: 64, k: 3, p: 0, s: 1}}, {label: L('Stride 2', 'Stride 2'), values: {n: 64, k: 3, p: 1, s: 2}}],
+  calc: v => { const pad = v.n + 2 * v.p, last = pad - v.k, fr = last / v.s, st = Math.floor(fr), out = st + 1, half = (v.k - 1) / 2;
+    return {pad, last, fr, st, out, half, o0: Math.floor((v.n - v.k) / v.s) + 1, oh: Math.floor((v.n + 2 * half - v.k) / v.s) + 1}; },
+  steps: (v, Q) => [
+    {t: L('The side with the padding', 'Padding ile birlikte kenar'), m: TeX`n + 2p = ${v.n} + 2 \times ${v.p} = ${Q.pad}`},
+    {t: L('The last position of the filter', 'Filtrenin son konumu'), x: L('Counted from pixel 0, the filter of k pixels starts at most at pixel n + 2p − k.', '0. pikselden başlayarak sayıldığında k piksellik filtre en fazla n + 2p − k numaralı pikselden başlayabilmektedir.'),
+     m: TeX`n + 2p - k = ${Q.pad} - ${v.k} = ${Q.last}`},
+    {t: L('The steps of the filter', 'Filtrenin adımları'), m: TeX`\left\lfloor \frac{${Q.last}}{${v.s}} \right\rfloor = ${Number.isInteger(Q.fr) ? '' : '\\lfloor ' + NS(Q.fr, 3) + ' \\rfloor = '}${Q.st}`},
+    {t: L('The size of the output', 'Çıktının boyutu'), m: TeX`n_{out} = ${Q.st} + 1 = ${Q.out}`,
+     q: {label: L('Size of the output in pixels:', 'Piksel cinsinden çıktının boyutu:'), ans: Q.out, tol: 0.5},
+     r: Q.out === v.n ? L('The output keeps the size of the input.', 'Çıktı girdinin boyutunu korumaktadır.')
+       : Q.out < v.n ? L(`The output is ${v.n - Q.out} pixels smaller than the input.`, `Çıktı girdiden ${v.n - Q.out} piksel daha küçüktür.`) : L(`The output is ${Q.out - v.n} pixels larger than the input.`, `Çıktı girdiden ${Q.out - v.n} piksel daha büyüktür.`)},
+    {t: L('For comparison', 'Karşılaştırma için'), x: L('Without padding, and with the padding (k − 1)/2 that keeps the size when the stride is 1.', 'Padding olmadan ve stride 1 olduğunda boyutu koruyan (k − 1)/2 değerindeki padding ile.'),
+     m: TeX`p = 0:\ \left\lfloor \frac{${v.n} - ${v.k}}{${v.s}} \right\rfloor + 1 = ${Q.o0}${QS}p = \frac{k - 1}{2} = ${Q.half}:\ \left\lfloor \frac{${v.n} + ${2 * Q.half} - ${v.k}}{${v.s}} \right\rfloor + 1 = ${Q.oh}`}
+  ],
+  viz: {aspect: 0.22, label: L('One row of the input with its padding, the positions of the filter and the output', 'Girdinin padding ile birlikte bir satırı, filtrenin konumları ve çıktı'),
+    legend: () => [[L('input', 'girdi'), 'var(--steel)'], ['padding', 'var(--orange)'], [L('filter', 'filtre'), 'var(--accent)'], [L('output', 'çıktı'), 'var(--blue)']],
+    draw: (ctx, w, hh, v, Q, k) => {
+      const c = COL(), cw = (w - 20) / Q.pad, x0 = 10, ch = Math.min(22, Math.max(10, cw * 1.4)), yin = hh * 0.34, yout = hh * 0.74;
+      for (let i = 0; i < Q.pad; i++) { const isPad = i < v.p || i >= v.p + v.n; tint(ctx, x0 + i * cw, yin, cw, ch, isPad ? c.orange : c.steel, isPad ? 0.45 : 0.18);
+        if (cw > 5) box(ctx, x0 + i * cw, yin, cw, ch, c.panel, 1); }
+      text(ctx, L('input with padding', 'padding ile birlikte girdi'), x0, yin - 10, c.steel, 'left');
+      box(ctx, x0, yin - 4, v.k * cw, ch + 8, c.accent, 2.2);
+      if (k >= 1) box(ctx, x0 + Q.last * cw, yin - 4, v.k * cw, ch + 8, c.accent, 2.2, [4, 3]);
+      if (k >= 2) for (let t = 0; t <= Q.st; t++) dot(ctx, x0 + (t * v.s + v.k / 2) * cw, yin + ch + 10, Math.max(1.5, Math.min(3, cw / 3)), c.accent);
+      if (k >= 3) { for (let t = 0; t < Q.out; t++) { const cx = x0 + (t * v.s + v.k / 2) * cw, ow = Math.max(2, v.s * cw);
+          tint(ctx, cx - ow / 2, yout, ow, ch, c.blue, 0.35); if (ow > 5) box(ctx, cx - ow / 2, yout, ow, ch, c.panel, 1); }
+        text(ctx, L(`output: ${Q.out} pixels`, `çıktı: ${Q.out} piksel`), x0, yout - 10, c.steel, 'left'); }
+    }}
+});
+
+/* 8. Max pooling and average pooling */
+const MAPS = [[[1, 3, 0, 2], [4, 2, 1, 0], [0, 1, 5, 6], [2, 0, 3, 1]], [[3, 1, 2, 0], [2, 4, 0, 1], [1, 0, 6, 5], [0, 2, 1, 3]], [[0, 0, 0, 0], [0, 8, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]]];
+const pool = (X, avg) => [0, 1].map(i => [0, 1].map(j => { const b = [X[2 * i][2 * j], X[2 * i][2 * j + 1], X[2 * i + 1][2 * j], X[2 * i + 1][2 * j + 1]];
+  return {b, s: sum(b), y: avg ? R(sum(b) / 4, 2) : Math.max(...b)}; }));
+partSteps('sc-8', {
+  inputs: [
+    {key: 'map', label: L('Feature map', 'Öznitelik haritası'), options: [L('Map of the lecture', 'Konu anlatımındaki harita'), L('The same values moved within their blocks', 'Bloklarının içinde yer değiştirmiş aynı değerler'), L('One strong answer', 'Tek bir güçlü yanıt')], value: 0},
+    {key: 'avg', label: L('Kind of pooling', 'Pooling türü'), options: ['max pooling', 'average pooling'], value: 0}],
+  presets: [{label: L('Lecture, max pooling', 'Konu anlatımı, max pooling'), values: {map: 0, avg: 0}}, {label: L('Lecture, average pooling', 'Konu anlatımı, average pooling'), values: {map: 0, avg: 1}}, {label: L('One strong answer, average pooling', 'Tek bir güçlü yanıt, average pooling'), values: {map: 2, avg: 1}}],
+  calc: v => ({X: MAPS[v.map], Y: pool(MAPS[v.map], v.avg), Z: pool(MAPS[v.map], !v.avg)}),
+  steps: (v, Q) => {
+    const blk = (i, j) => { const c = Q.Y[i][j], idx = [[2 * i, 2 * j], [2 * i, 2 * j + 1], [2 * i + 1, 2 * j], [2 * i + 1, 2 * j + 1]].map(([a, b]) => `x_{${a},${b}}`).join(AS);
+      return {t: L(`The block of output row ${i}, column ${j}`, `Çıktının ${i}. satır, ${j}. sütunundaki blok`),
+        m: v.avg ? TeX`y_{${i}${j}} = \frac{${c.b.join(' + ')}}{4} = \frac{${c.s}}{4} = ${NS(c.y, 2)}` : TeX`y_{${i}${j}} = \max(${idx}) = \max(${c.b.join(AS)}) = ${c.y}`,
+        q: i === 1 && j === 1 ? {label: L('Lower right value of the pooled map:', 'Pooling sonrasındaki haritanın sağ alt değeri:'), ans: c.y, tol: v.avg ? 0.006 : 0.5} : null}; };
+    const mat = Y => '\\begin{pmatrix} ' + NS(Y[0][0].y, 2) + ' & ' + NS(Y[0][1].y, 2) + ' \\\\ ' + NS(Y[1][0].y, 2) + ' & ' + NS(Y[1][1].y, 2) + ' \\end{pmatrix}';
+    return [blk(0, 0), blk(0, 1), blk(1, 0), blk(1, 1),
+      {t: L('The pooled map', 'Pooling sonrasındaki harita'), m: TeX`Y = ${mat(Q.Y)}`,
+       r: L(`With ${v.avg ? 'max' : 'average'} pooling, the same map would give \\(${mat(Q.Z)}\\).`, `Aynı harita ${v.avg ? 'max' : 'average'} pooling ile \\(${mat(Q.Z)}\\) vermektedir.`)}]; },
+  viz: {aspect: 0.3, label: L('The blocks of the feature map and the pooled map', 'Öznitelik haritasının blokları ve pooling sonrasındaki harita'),
+    draw: (ctx, w, hh, v, Q, k) => {
+      const c = COL(), cs = Math.min((hh - 40) / 4, w / 12), x0 = Math.max(10, (w - (6 * cs + 3 * cs)) / 2), y0 = 30, x1 = x0 + 4 * cs + 3 * cs, mx = Math.max(1, ...Q.X.flat());
+      text(ctx, L('feature map 4 × 4', 'öznitelik haritası 4 × 4'), x0 + 2 * cs, 14, c.steel); text(ctx, L('pooled map 2 × 2', 'pooling sonrası 2 × 2'), x1 + cs, 14, c.steel);
+      for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { const t = Q.X[i][j]; tint(ctx, x0 + j * cs, y0 + i * cs, cs, cs, c.blue, 0.08 + 0.5 * t / mx);
+        box(ctx, x0 + j * cs, y0 + i * cs, cs, cs, c.line, 1); text(ctx, String(t), x0 + j * cs + cs / 2, y0 + i * cs + cs / 2, c.ink, 'center', 13); }
+      for (let i = 0; i < 2; i++) for (let j = 0; j < 2; j++) box(ctx, x0 + 2 * j * cs, y0 + 2 * i * cs, 2 * cs, 2 * cs, c.steel, 1.6);
+      const cur = k <= 3 ? [Math.floor(k / 2), k % 2] : null;
+      if (cur) box(ctx, x0 + 2 * cur[1] * cs - 2, y0 + 2 * cur[0] * cs - 2, 2 * cs + 4, 2 * cs + 4, c.accent, 2.6);
+      text(ctx, '→', x0 + 4 * cs + 1.5 * cs, y0 + 2 * cs, c.ink, 'center', 20);
+      for (let i = 0; i < 2; i++) for (let j = 0; j < 2; j++) { const n = 2 * i + j, x = x1 + j * cs, y = y0 + cs + i * cs;
+        if (k >= n || k >= 4) { tint(ctx, x, y, cs, cs, c.accent, 0.25); text(ctx, T(Q.Y[i][j].y, v.avg ? 2 : 0), x + cs / 2, y + cs / 2, c.ink, 'center', 13); }
+        box(ctx, x, y, cs, cs, c.line, 1); }
+    }}
+});
+
+/* 9. Batch normalisation and dropout */
+const PDROP = [0.25, 0.5, 0.75], ORDER = [1, 2, 0, 3];
+partSteps('sc-9', {
+  inputs: [
+    ...[9, 10, 12, 13].map((t, i) => ({key: 'x' + (i + 1), label: L(`Value ${i + 1}`, `${i + 1}. değer`), min: 0, max: 20, step: 1, value: t})),
+    {key: 'g', label: 'γ', min: 0.5, max: 2, step: 0.1, value: 1, d: 1}, {key: 'be', label: 'β', min: -2, max: 2, step: 0.1, value: 0, d: 1},
+    {key: 'p', label: L('Dropout rate p', 'Dropout oranı p'), options: PDROP.map(t => TS(t, 2)), value: 1}],
+  presets: [
+    {label: LEC, values: {x1: 9, x2: 10, x3: 12, x4: 13, g: 1, be: 0, p: 1}},
+    {label: L('A learned scale and shift', 'Öğrenilmiş ölçek ve kaydırma'), values: {x1: 9, x2: 10, x3: 12, x4: 13, g: 1.5, be: 0.5, p: 1}},
+    {label: L('Four equal values', 'Dört eşit değer'), values: {x1: 11, x2: 11, x3: 11, x4: 11, g: 1, be: 0, p: 1}}],
+  calc: v => { const X = [v.x1, v.x2, v.x3, v.x4], mu = R(sum(X) / 4, 2), dev = X.map(t => R(t - mu, 2)), sq = dev.map(t => R(t * t, 4)), va = R(sum(sq) / 4, 4);
+    const den = R(Math.sqrt(va + 1e-5), 4), xh = dev.map(t => R(t / den, 3)), y = xh.map(t => R(v.g * t + v.be, 3));
+    const p = PDROP[v.p], nd = Math.round(p * 4), mask = [1, 1, 1, 1]; ORDER.slice(0, nd).forEach(i => { mask[i] = 0; });
+    const sc = R(1 / (1 - p), 3), out = mask.map(m => R(m * sc, 3)), mean = R(sum(out) / 4, 3);
+    return {X, mu, dev, sq, va, den, xh, y, p, mask, sc, out, mean}; },
+  steps: (v, Q) => [
+    {t: L('The mean of the mini-batch', 'Mini-batch ortalaması'), m: TeX`\mu_B = \frac{${Q.X.join(' + ')}}{4} = \frac{${sum(Q.X)}}{4} = ${NS(Q.mu, 2)}`},
+    {t: L('The variance of the mini-batch', 'Mini-batch varyansı'), x: L('The sum of the squared deviations is divided by the number of values, 4.', 'Farkların karelerinin toplamı değer sayısına, yani 4\'e bölünmektedir.'),
+     m: TeX`\sigma_B^2 = \frac{${Q.dev.map(t => PS(t, 2) + '^2').join(' + ')}}{4} = \frac{${Q.sq.map(t => NS(t, 4)).join(' + ')}}{4} = ${NS(Q.va, 4)}`,
+     q: {label: L('Variance:', 'Varyans:'), ans: Q.va, tol: 0.006}},
+    {t: L('The denominator', 'Payda'), x: L('The root is kept with four decimals, so that the normalised values keep three correct decimals.', 'Normalleştirilmiş değerlerin üç ondalık basamağı doğru kalsın diye kök dört ondalık basamakla tutulmaktadır.'),
+     m: TeX`\sqrt{\sigma_B^2 + \varepsilon} = \sqrt{${NS(Q.va, 4)} + 10^{-5}} = ${N(Q.den, 4)}`},
+    {t: L('The normalised values', 'Normalleştirilmiş değerler'),
+     m: TeX`\hat{x}_1 = \frac{${Q.X[0]} - ${NS(Q.mu, 2)}}{${N(Q.den, 4)}} = ${N(Q.xh[0], 3)}${QS}\hat{x} = ${VEC(Q.xh, 3)}`,
+     q: {label: L('x̂₁, three decimals:', 'x̂₁, üç ondalık basamakla:'), ans: Q.xh[0], tol: 0.0006}},
+    {t: L('Scale and shift', 'Ölçekleme ve kaydırma'),
+     m: TeX`y_1 = \gamma\,\hat{x}_1 + \beta = ${NS(v.g, 1)} \times ${P(Q.xh[0], 3)}${SS(v.be, 1)} = ${N(Q.y[0], 3)}${QS}y = ${VEC(Q.y, 3)}`},
+    {t: L('Dropout on four units of value 1', 'Değeri 1 olan dört birimde dropout'), x: L('The mask keeps a unit with 1 and drops it with 0.', 'Maske bir birimi 1 ile tutmakta, 0 ile kapatmaktadır.'),
+     m: TeX`m = ${VEC(Q.mask, 0)}${QS}\tilde{a} = \frac{m \cdot 1}{1 - ${NS(Q.p, 2)}} = ${VEC(Q.out, 3)}${QS}\frac{${plus(Q.out, 3)}}{4} = ${N(Q.mean, 3)}`,
+     r: L('The units that remain are scaled up, so their mean stays 1.', 'Kalan birimler büyütüldüğü için ortalama 1\'de kalmaktadır.')}
+  ],
+  viz: {aspect: w => w < 560 ? 1 : 0.3, label: L('The four values before and after batch normalisation, and the units before and after dropout', 'Batch normalization öncesi ve sonrasında dört değer ile dropout öncesi ve sonrasında birimler'),
+    legend: () => [[L('values of the mini-batch', 'mini-batch değerleri'), 'var(--blue)'], [L('after batch normalisation', 'batch normalization sonrası'), 'var(--accent)'], [L('units after dropout', 'dropout sonrası birimler'), 'var(--orange)']],
+    draw: (ctx, w, hh, v, Q, k) => {
+      /* narrow screens: the two number lines in the upper half, the units of the dropout below */
+      const c = COL(), narrow = w < 560, h1 = narrow ? Math.round(hh * 0.52) : hh, wl = narrow ? w : Math.round(w * 0.62), ya = h1 * 0.3, yb = h1 * 0.72, xa0 = 30, xa1 = wl - 20;
+      const lo = Math.min(...Q.X) - 2, hi = Math.max(...Q.X) + 2, A = x => xa0 + (x - lo) / (hi - lo) * (xa1 - xa0), B = x => xa0 + (clamp(x, -3, 3) + 3) / 6 * (xa1 - xa0);
+      line(ctx, [[xa0, ya], [xa1, ya]], c.steel, 1); line(ctx, [[xa0, yb], [xa1, yb]], c.steel, 1);
+      ticks(Math.ceil(lo), Math.floor(hi), hi - lo > 12 ? 4 : 2).forEach(t => { line(ctx, [[A(t), ya - 3], [A(t), ya + 3]], c.steel, 1); text(ctx, T(t, 0), A(t), ya + 13, c.steel, 'center', 11); });
+      [-3, -2, -1, 0, 1, 2, 3].forEach(t => { line(ctx, [[B(t), yb - 3], [B(t), yb + 3]], c.steel, 1); text(ctx, T(t, 0), B(t), yb + 13, c.steel, 'center', 11); });
+      text(ctx, 'x', xa0 - 16, ya, c.steel); text(ctx, k >= 4 ? 'y' : 'x̂', xa0 - 16, yb, c.steel);
+      if (k >= 0) line(ctx, [[A(Q.mu), ya - 12], [A(Q.mu), ya + 3]], c.ink, 1.4);
+      if (k >= 0) text(ctx, 'μ', A(Q.mu), ya - 20, c.ink, 'center', 12);
+      Q.X.forEach((t, i) => { if (k >= 3) line(ctx, [[A(t), ya], [B(k >= 4 ? Q.y[i] : Q.xh[i]), yb]], c.line, 1, [3, 3]);
+        dot(ctx, A(t), ya - 6 * (Q.X.filter((u, j) => j < i && u === t).length), 5, c.blue);
+        if (k >= 3) dot(ctx, B(k >= 4 ? Q.y[i] : Q.xh[i]), yb - 6 * (Q.X.filter((u, j) => j < i && u === t).length), 5, c.accent); });
+      const pw = narrow ? w : w - wl, ph = narrow ? hh - h1 : hh;
+      ctx.save(); ctx.translate(narrow ? 0 : wl, narrow ? h1 : 0);
+      const F = frame(ctx, pw, ph, {x0: 0, x1: 4, y0: 0, y1: 4, xt: [], yt: ticks(0, 4, 1), yl: 'ã', pad: {l: 34}}), bw = (F.X(1) - F.X(0)) * (narrow ? 0.45 : 0.6);
+      for (let i = 0; i < 4; i++) { box(ctx, F.X(i + 0.5) - bw / 2, F.Y(1), bw, F.Y(0) - F.Y(1), c.steel, 1, [3, 3]);
+        if (k >= 5 && Q.out[i] > 0) tint(ctx, F.X(i + 0.5) - bw / 2, F.Y(Q.out[i]), bw, F.Y(0) - F.Y(Q.out[i]), c.orange, 0.75);
+        text(ctx, String(i + 1), F.X(i + 0.5), ph - F.p.b + 13, c.steel); }
+      if (k >= 5) line(ctx, [[F.X(0), F.Y(Q.mean)], [F.X(4), F.Y(Q.mean)]], c.ink, 1.2, [5, 4]);
+      ctx.restore();
+    }}
+});
+
+/* 10. The number of parameters of the network of the course */
+const KS = [1, 3, 5];
+partSteps('sc-10', {
+  inputs: [
+    {key: 'cin', label: L('Input channels', 'Girdi kanalları'), min: 1, max: 4, step: 1, value: 2},
+    {key: 'f1', label: L('Filters of block 1', '1. bloktaki filtreler'), min: 4, max: 32, step: 4, value: 8},
+    {key: 'f2', label: L('Filters of block 2', '2. bloktaki filtreler'), min: 4, max: 64, step: 4, value: 16},
+    {key: 'f3', label: L('Filters of block 3', '3. bloktaki filtreler'), min: 8, max: 128, step: 8, value: 32},
+    {key: 'k', label: L('Size of the filters', 'Filtrelerin boyutu'), options: KS.map(t => t + ' × ' + t), value: 1},
+    {key: 'nc', label: L('Groups', 'Gruplar'), min: 2, max: 5, step: 1, value: 3}],
+  presets: [
+    {label: LEC, values: {cin: 2, f1: 8, f2: 16, f3: 32, k: 1, nc: 3}},
+    {label: L('Filters of 5 × 5', '5 × 5\'lik filtreler'), values: {cin: 2, f1: 8, f2: 16, f3: 32, k: 2, nc: 3}},
+    {label: L('Twice the filters', 'İki kat filtre'), values: {cin: 2, f1: 16, f2: 32, f3: 64, k: 1, nc: 3}}],
+  calc: v => { const kk = KS[v.k], c = [v.cin * v.f1 * kk * kk + v.f1, v.f1 * v.f2 * kk * kk + v.f2, v.f2 * v.f3 * kk * kk + v.f3], bn = [2 * v.f1, 2 * v.f2, 2 * v.f3];
+    const blk = c.map((t, i) => t + bn[i]), nin = v.f3 * 64, cl = nin * v.nc + v.nc, tot = sum(blk) + cl, fc = v.cin * 4096 * 2048 + 2048;
+    return {kk, c, bn, blk, nin, cl, tot, fc, ratio: R(fc / tot, 0)}; },
+  steps: (v, Q) => {
+    const ch = [v.cin, v.f1, v.f2, v.f3];
+    const block = i => ({t: L(`Block ${i + 1}`, `${i + 1}. blok`), m: TeX`P_{conv} = ${ch[i]} \times ${ch[i + 1]} \times ${Q.kk}^2 + ${ch[i + 1]} = ${N(Q.c[i], 0)}${QS}P_{BN} = 2 \times ${ch[i + 1]} = ${Q.bn[i]}`});
+    return [block(0), block(1), block(2),
+      {t: L('The input of the classifier', 'Sınıflandırıcının girdisi'), x: L('Three poolings of 2 × 2 turn 64 × 64 into 8 × 8.', '2 × 2\'lik üç pooling 64 × 64\'ü 8 × 8\'e dönüştürmektedir.'), m: TeX`n_{in} = ${v.f3} \times 8 \times 8 = ${N(Q.nin, 0)}`},
+      {t: L('The classifier', 'Sınıflandırıcı'), m: TeX`P_{linear} = ${N(Q.nin, 0)} \times ${v.nc} + ${v.nc} = ${N(Q.cl, 0)}`},
+      {t: L('The whole network', 'Ağın tamamı'), m: TeX`${Q.c.map((t, i) => '(' + N(t, 0) + ' + ' + Q.bn[i] + ')').join(' + ')} + ${N(Q.cl, 0)} = ${N(Q.tot, 0)}`,
+       q: {label: L('Parameters of the network:', 'Ağın parametre sayısı:'), ans: Q.tot, tol: 0.5}},
+      {t: L('A fully connected first layer for comparison', 'Karşılaştırma için tam bağlantılı bir ilk katman'), x: L('2,048 neurons, each connected with every input value.', 'Her biri bütün girdi değerlerine bağlanan 2.048 nöron.'),
+       m: TeX`${v.cin} \times 64 \times 64 \times 2048 + 2048 = ${N(Q.fc, 0)}`,
+       r: L(`That is ${T(Q.ratio, 0)} times the parameters of the whole network of the course.`, `Bu sayı derste kurulan ağın tamamındaki parametre sayısının ${T(Q.ratio, 0)} katıdır.`)}]; },
+  viz: {aspect: 0.34, label: L('The parameters of the parts of the network on a logarithmic scale', 'Ağın bölümlerindeki parametreler, logaritmik ölçekte'),
+    draw: (ctx, w, hh, v, Q, k) => {
+      const c = COL(), rows = [[L('block 1', '1. blok'), Q.blk[0], 0], [L('block 2', '2. blok'), Q.blk[1], 1], [L('block 3', '3. blok'), Q.blk[2], 2], [L('classifier', 'sınıflandırıcı'), Q.cl, 4], [L('whole network', 'ağın tamamı'), Q.tot, 5], [L('fully connected layer', 'tam bağlantılı katman'), Q.fc, 6]];
+      const sup = ['⁰', '¹', '²', '³', '⁴', '⁵', '⁶', '⁷', '⁸', '⁹'];
+      const F = frame(ctx, w, hh, {x0: 1, x1: 8, y0: 0, y1: rows.length, xt: ticks(1, 8, 1), fx: x => '10' + sup[x], yt: [], pad: {l: 150, r: 20}});
+      const bh = (F.Y(0) - F.Y(1)) * 0.6;
+      rows.forEach(([nm, val, ks], i) => { const y = F.Y(rows.length - i - 0.5); text(ctx, nm, F.p.l - 8, y, c.ink, 'right');
+        if (k >= ks) { const xe = F.X(Math.log10(Math.max(10, val))); tint(ctx, F.X(1), y - bh / 2, xe - F.X(1), bh, i === 5 ? c.orange : (i === 4 ? c.accent : c.blue), 0.7);
+          const s = T(val, 0); ctx.save(); ctx.font = '11px ' + cssv('--sans'); const tw = ctx.measureText(s).width; ctx.restore();
+          if (xe + 6 + tw < w - 2) text(ctx, s, xe + 6, y, c.ink, 'left', 11); else text(ctx, s, xe - 6, y, '#fff', 'right', 11); } });
+    }}
+});
+
+/* 11. Normalisation with the mean and the SD of the training pixels */
+partSteps('sc-11', {
+  inputs: [
+    {key: 'x', label: L('Pixel x', 'Piksel x'), min: 0, max: 1, step: 0.01, value: 0.9, d: 2},
+    {key: 'mu', label: L('Mean of the training pixels μ', 'Eğitim piksellerinin ortalaması μ'), min: 0.05, max: 0.95, step: 0.01, value: 0.4, d: 2},
+    {key: 'sd', label: L('SD of the training pixels σ', 'Eğitim piksellerinin standart sapması σ'), min: 0.05, max: 0.5, step: 0.01, value: 0.25, d: 2}],
+  presets: [
+    {label: L('Bright pixel of the blood pool', 'Kan havuzundaki parlak piksel'), values: {x: 0.9, mu: 0.4, sd: 0.25}},
+    {label: L('Dark pixel of the myocardium', 'Miyokarddaki koyu piksel'), values: {x: 0.15, mu: 0.4, sd: 0.25}},
+    {label: L('Pixel at the mean', 'Ortalamadaki piksel'), values: {x: 0.4, mu: 0.4, sd: 0.25}}],
+  calc: v => { const d = R(v.x - v.mu, 2), xp = R(d / v.sd, 2), back = R(v.mu + v.sd * xp, 2); return {d, xp, back}; },
+  steps: (v, Q) => [
+    {t: L('The distance from the mean', 'Ortalamadan uzaklık'), m: TeX`x - \mu_{train} = ${N(v.x, 2)} - ${N(v.mu, 2)} = ${N(Q.d, 2)}`},
+    {t: L('Division by the standard deviation', 'Standart sapmaya bölme'), m: TeX`x' = \frac{${N(Q.d, 2)}}{${N(v.sd, 2)}} = ${N(Q.xp, 2)}`,
+     q: {label: L("x', two decimals:", "x', iki ondalık basamakla:"), ans: Q.xp, tol: 0.006}},
+    {t: L('Back to the scale of the pixels', 'Piksel ölçeğine geri dönüş'), x: L('The same two numbers undo the normalisation.', 'Aynı iki sayı normalleştirmeyi geri almaktadır.'),
+     m: TeX`x = \mu_{train} + \sigma_{train}\,x' = ${N(v.mu, 2)} + ${N(v.sd, 2)} \times ${P(Q.xp, 2)} = ${N(Q.back, 2)}`,
+     r: Math.abs(Q.xp) < 0.005 ? L('The pixel lies at the mean of the training pixels.', 'Piksel eğitim piksellerinin ortalamasındadır.')
+       : L(`The pixel lies ${T(Math.abs(Q.xp), 2)} standard deviations ${Q.xp > 0 ? 'above' : 'below'} the mean of the training pixels.`, `Piksel eğitim piksellerinin ortalamasının ${T(Math.abs(Q.xp), 2)} standart sapma ${Q.xp > 0 ? 'üzerindedir' : 'altındadır'}.`)}
+  ],
+  viz: {aspect: 0.26, label: L('The scale of the pixels mapped onto the normalised scale', 'Piksel ölçeğinin normalleştirilmiş ölçeğe eşlenmesi'),
+    legend: () => [[L('μ and μ ± σ, μ ± 2σ', 'μ ile μ ± σ, μ ± 2σ'), 'var(--steel)'], [L('pixel', 'piksel'), 'var(--accent)']],
+    draw: (ctx, w, hh, v, Q, k) => {
+      const c = COL(), x0 = 40, x1 = w - 20, ya = hh * 0.3, yb = hh * 0.74, A = x => x0 + x * (x1 - x0), B = z => x0 + (clamp(z, -4, 4) + 4) / 8 * (x1 - x0);
+      line(ctx, [[x0, ya], [x1, ya]], c.steel, 1); line(ctx, [[x0, yb], [x1, yb]], c.steel, 1);
+      ticks(0, 1, 0.1).forEach(t => { line(ctx, [[A(t), ya - 3], [A(t), ya + 3]], c.steel, 1); text(ctx, T(t, 1), A(t), ya - 13, c.steel, 'center', 11); });
+      ticks(-4, 4, 1).forEach(t => { line(ctx, [[B(t), yb - 3], [B(t), yb + 3]], c.steel, 1); text(ctx, T(t, 0), B(t), yb + 14, c.steel, 'center', 11); });
+      text(ctx, 'x', x0 - 18, ya, c.steel); text(ctx, "x'", x0 - 18, yb, c.steel);
+      [-2, -1, 0, 1, 2].forEach(t => { const px = v.mu + t * v.sd; if (px < 0 || px > 1) return; line(ctx, [[A(px), ya], [B(t), yb]], c.line, t ? 1 : 1.6, t ? [3, 3] : null); });
+      dot(ctx, A(v.x), ya, 6, c.accent);
+      if (k >= 1) { line(ctx, [[A(v.x), ya], [B(Q.xp), yb]], c.accent, 2); dot(ctx, B(Q.xp), yb, 6, c.accent); }
+    }}
+});
+
+/* 12. Precision, recall and the F1 score of one class */
+const frac = (a, b, d) => b > 0 ? R(a / b, d) : null;
+partSteps('sc-12', {
+  inputs: [['tp', 'TP', 10], ['fp', 'FP', 2], ['fn', 'FN', 0]].map(([k, l, val]) => ({key: k, label: l, min: 0, max: 100, step: 1, value: val})),
+  presets: [
+    {label: L('Normal class (lecture)', 'Normal sınıfı (konu anlatımı)'), values: {tp: 10, fp: 2, fn: 0}}, {label: L('DCM class', 'DKMP sınıfı'), values: {tp: 10, fp: 0, fn: 0}},
+    {label: L('HCM class', 'HKMP sınıfı'), values: {tp: 8, fp: 0, fn: 2}}, {label: L('Rare disease of the question', 'Sorudaki nadir hastalık'), values: {tp: 19, fp: 1, fn: 76}}],
+  calc: v => { const Pr = frac(v.tp, v.tp + v.fp, 3), Rc = frac(v.tp, v.tp + v.fn, 3), ok = Pr != null && Rc != null && Pr + Rc > 0;
+    const num = ok ? R(2 * Pr * Rc, 3) : null, den = ok ? R(Pr + Rc, 3) : null, fa = ok ? R(num / den, 3) : null, fb = frac(2 * v.tp, 2 * v.tp + v.fp + v.fn, 3);
+    return {Pr, Rc, num, den, fa, fb, am: Pr != null && Rc != null ? R((Pr + Rc) / 2, 3) : null}; },
+  steps: (v, Q) => [
+    {t: L('Precision', 'Kesinlik'), x: L('Of all alarms of the class, the share that is right.', 'Sınıfın bütün alarmları içinde doğru olanların payı.'),
+     m: TeX`P = \frac{TP}{TP + FP} = \frac{${v.tp}}{${v.tp} + ${v.fp}} = \frac{${v.tp}}{${v.tp + v.fp}} = ${fx(Q.Pr, 3)}`, q: Q.Pr == null ? null : {label: L('Precision, three decimals:', 'Kesinlik, üç ondalık basamakla:'), ans: Q.Pr, tol: 0.0006}},
+    {t: L('Recall', 'Duyarlılık'), x: L('Of the patients of the class, the share that is found.', 'Sınıftaki hastalardan bulunanların payı.'),
+     m: TeX`R = \frac{TP}{TP + FN} = \frac{${v.tp}}{${v.tp} + ${v.fn}} = \frac{${v.tp}}{${v.tp + v.fn}} = ${fx(Q.Rc, 3)}`},
+    {t: L('F1 from the precision and the recall', 'Kesinlik ve duyarlılıktan F1'),
+     m: Q.fa == null ? TeX`F1 = \frac{2PR}{P + R} = ${TT(L('undefined', 'tanımsız'))}` : TeX`F1 = \frac{2PR}{P + R} = \frac{2 \times ${N(Q.Pr, 3)} \times ${N(Q.Rc, 3)}}{${N(Q.Pr, 3)} + ${N(Q.Rc, 3)}} = \frac{${N(Q.num, 3)}}{${N(Q.den, 3)}} = ${N(Q.fa, 3)}`},
+    {t: L('F1 from the three counts', 'Üç sayıdan F1'), x: Q.fa != null && Q.fb != null && Q.fa !== Q.fb ? L('The last digit can differ from the previous step because the precision and the recall were rounded.', 'Kesinlik ve duyarlılık yuvarlandığı için son basamak bir önceki adımdan farklı olabilmektedir.') : null,
+     m: TeX`F1 = \frac{2\,TP}{2\,TP + FP + FN} = \frac{2 \times ${v.tp}}{2 \times ${v.tp} + ${v.fp} + ${v.fn}} = \frac{${2 * v.tp}}{${2 * v.tp + v.fp + v.fn}} = ${fx(Q.fb, 3)}`,
+     q: Q.fb == null ? null : {label: L('F1, three decimals:', 'F1, üç ondalık basamakla:'), ans: Q.fb, tol: 0.0006}},
+    {t: L('The arithmetic mean for comparison', 'Karşılaştırma için aritmetik ortalama'),
+     m: Q.am == null ? TeX`\frac{P + R}{2} = ${TT(L('undefined', 'tanımsız'))}` : TeX`\frac{P + R}{2} = \frac{${N(Q.Pr, 3)} + ${N(Q.Rc, 3)}}{2} = ${N(Q.am, 3)}`,
+     r: Q.am == null || Q.fb == null ? L('A count of zero in a denominator leaves a measure undefined.', 'Paydada sıfır olduğunda ölçüt tanımsız kalmaktadır.')
+       : Q.Pr === Q.Rc ? L('The precision and the recall are equal, so the F1 score and the arithmetic mean agree.', 'Kesinlik ve duyarlılık eşit olduğu için F1 skoru ve aritmetik ortalama aynıdır.')
+       : L(`The F1 score of ${T(Q.fb, 3)} lies below the arithmetic mean of ${T(Q.am, 3)}, closer to the smaller of the two values.`, `${T(Q.fb, 3)} değerindeki F1 skoru, ${T(Q.am, 3)} değerindeki aritmetik ortalamanın altında ve iki değerden küçük olana daha yakındır.`)}
+  ],
+  viz: {aspect: 0.24, label: L('Precision, recall, F1 score and arithmetic mean', 'Kesinlik, duyarlılık, F1 skoru ve aritmetik ortalama'),
+    draw: (ctx, w, hh, v, Q, k) => {
+      const c = COL(), rows = [[L('precision', 'kesinlik'), Q.Pr, 0, c.blue], [L('recall', 'duyarlılık'), Q.Rc, 1, c.blue], ['F1', Q.fb, 3, c.accent], [L('arithmetic mean', 'aritmetik ortalama'), Q.am, 4, c.steel]];
+      const F = frame(ctx, w, hh, {x0: 0, x1: 1, y0: 0, y1: 4, xt: ticks(0, 1, 0.1), dx: 1, yt: [], pad: {l: 130, r: 52}}), bh = (F.Y(0) - F.Y(1)) * 0.6;
+      rows.forEach(([nm, val, ks, col], i) => { const y = F.Y(4 - i - 0.5); text(ctx, nm, F.p.l - 8, y, c.ink, 'right');
+        if (k >= ks && val != null) { tint(ctx, F.X(0), y - bh / 2, F.X(val) - F.X(0), bh, col, 0.7); text(ctx, T(val, 3), F.X(val) + 6, y, c.ink, 'left', 11); } });
+    }}
+});
+
+/* 13. The confusion matrix of three groups and the macro F1 */
+const CM = [[[10, 0, 0], [0, 10, 0], [2, 0, 8]], [[30, 0, 0], [2, 28, 0], [1, 0, 29]], [[30, 0, 0], [30, 0, 0], [30, 0, 0]], [[90, 0, 0], [5, 0, 0], [5, 0, 0]]];
+const cmv = M => { const o = {}; M.forEach((r, i) => r.forEach((t, j) => { o['m' + i + j] = t; })); return o; };
+partSteps('sc-13', {
+  inputs: [0, 1, 2].flatMap(i => [0, 1, 2].map(j => ({key: 'm' + i + j, label: L(`True ${G3[i]}, called ${G3[j]}`, `Gerçek: ${G3[i]}, karar: ${G3[j]}`), min: 0, max: 100, step: 1, value: CM[0][i][j]}))),
+  presets: [
+    {label: L('Network, 30 test patients (lecture)', 'Ağ, 30 test hastası (konu anlatımı)'), values: cmv(CM[0])},
+    {label: L('Rules of ACDC, 90 patients', 'ACDC kuralları, 90 hasta'), values: cmv(CM[1])},
+    {label: L('Everyone called normal, 90 patients', 'Herkes normal, 90 hasta'), values: cmv(CM[2])},
+    {label: L('Clinic: one in ten ill, everyone called normal', 'Klinik: Onda bir hasta, herkes normal'), values: cmv(CM[3])}],
+  calc: v => { const M = [0, 1, 2].map(i => [0, 1, 2].map(j => v['m' + i + j]));
+    const cls = [0, 1, 2].map(k => { const tp = M[k][k], fnl = [0, 1, 2].filter(j => j !== k).map(j => M[k][j]), fpl = [0, 1, 2].filter(i => i !== k).map(i => M[i][k]);
+      const fn = sum(fnl), fp = sum(fpl); return {tp, fnl, fpl, fn, fp, f1: frac(2 * tp, 2 * tp + fp + fn, 3)}; });
+    const def = cls.filter(c => c.f1 != null), sf = R(sum(def.map(c => c.f1)), 3), macro = def.length ? R(sf / def.length, 3) : null;
+    const tr = M[0][0] + M[1][1] + M[2][2], n = sum(M.flat()); return {M, cls, def, sf, macro, tr, n, acc: frac(tr, n, 3)}; },
+  steps: (v, Q) => {
+    const nm = k => TT(G3[k]);
+    return [
+    {t: L('The counts of each group', 'Her grubun sayıları'), x: L('TP on the diagonal, FN in the rest of the row, FP in the rest of the column.', 'TP köşegende, FN satırın geri kalanında, FP sütunun geri kalanındadır.'),
+     m: TeX`\begin{aligned} ${[0, 1, 2].map(k => { const c = Q.cls[k]; return `${nm(k)} &:\\quad TP = ${c.tp}, \\quad FP = ${c.fpl.join(' + ')} = ${c.fp}, \\quad FN = ${c.fnl.join(' + ')} = ${c.fn}`; }).join(' \\\\ ')} \end{aligned}`},
+    {t: L('The F1 score of each group', 'Her grubun F1 skoru'),
+     m: TeX`\begin{aligned} ${[0, 1, 2].map(k => { const c = Q.cls[k]; return `F1_{${nm(k)}} &= \\frac{2 \\times ${c.tp}}{2 \\times ${c.tp} + ${c.fp} + ${c.fn}} = \\frac{${2 * c.tp}}{${2 * c.tp + c.fp + c.fn}} = ${fx(c.f1, 3)}`; }).join(' \\\\ ')} \end{aligned}`},
+    {t: L('The macro F1', 'Makro F1'), x: Q.def.length < 3 ? L('A group without patients and without calls has no F1 score and is left out of the mean.', 'Hastası ve kararı olmayan bir grubun F1 skoru yoktur; bu grup ortalamaya katılmamaktadır.') : null,
+     m: Q.macro == null ? TeX`F1_{macro} = ${TT(L('undefined', 'tanımsız'))}` : TeX`F1_{macro} = \frac{${Q.def.map(c => N(c.f1, 3)).join(' + ')}}{${Q.def.length}} = \frac{${N(Q.sf, 3)}}{${Q.def.length}} = ${N(Q.macro, 3)}`,
+     q: Q.macro == null ? null : {label: L('Macro F1, three decimals:', 'Makro F1, üç ondalık basamakla:'), ans: Q.macro, tol: 0.0006}},
+    {t: L('The accuracy for comparison', 'Karşılaştırma için doğruluk'),
+     m: TeX`\frac{${Q.M[0][0]} + ${Q.M[1][1]} + ${Q.M[2][2]}}{${Q.n}} = \frac{${Q.tr}}{${Q.n}} = ${fx(Q.acc, 3)}`,
+     r: Q.macro == null || Q.acc == null ? L('The matrix holds no patients.', 'Matriste hasta bulunmamaktadır.')
+       : Math.abs(Q.macro - Q.acc) < 0.0005 ? L('The macro F1 and the accuracy agree here.', 'Burada makro F1 ve doğruluk aynıdır.')
+       : L(`The macro F1 of ${T(Q.macro, 3)} and the accuracy of ${T(Q.acc, 3)} differ: The macro F1 gives each group the same weight, the accuracy each patient.`, `${T(Q.macro, 3)} değerindeki makro F1 ile ${T(Q.acc, 3)} değerindeki doğruluk farklıdır: Makro F1 her gruba, doğruluk ise her hastaya aynı ağırlığı vermektedir.`)}
+  ]; },
+  viz: {aspect: w => w < 560 ? 0.66 : 0.32, label: L('The confusion matrix and the F1 score of each group', 'Karışıklık matrisi ve her grubun F1 skoru'),
+    legend: () => [[L('right decisions', 'doğru kararlar'), 'color-mix(in srgb, var(--ok) 40%, transparent)'], [L('errors', 'hatalar'), 'color-mix(in srgb, var(--bad) 40%, transparent)']],
+    draw: (ctx, w, hh, v, Q, k) => {
+      const c = COL(), cs = Math.min((hh - 64) / 3, (w - 170) / 3, 70), x0 = Math.max(72, (w - 3 * cs) / 2 - 20), y0 = 34, mx = Math.max(1, ...Q.M.flat()), hf = cs < 50 ? 11 : 12;
+      text(ctx, L('called', 'karar'), x0 + 1.5 * cs, 9, c.steel);
+      for (let i = 0; i < 3; i++) { text(ctx, G3[i], x0 - 8, y0 + i * cs + cs / 2, c.ink, 'right', hf); text(ctx, G3[i], x0 + i * cs + cs / 2, y0 - 10, c.ink, 'center', hf);
+        for (let j = 0; j < 3; j++) { const t = Q.M[i][j], x = x0 + j * cs, y = y0 + i * cs;
+          if (t > 0) tint(ctx, x, y, cs, cs, i === j ? c.ok : c.bad, 0.12 + 0.4 * t / mx); box(ctx, x, y, cs, cs, c.line, 1); text(ctx, String(t), x + cs / 2, y + cs / 2, c.ink, 'center', 13); }
+        if (k >= 1) text(ctx, 'F1 = ' + (Q.cls[i].f1 == null ? '–' : T(Q.cls[i].f1, 3)), x0 + 3 * cs + 12, y0 + i * cs + cs / 2, c.accent, 'left', 12); }
+      ctx.save(); ctx.translate(x0 - 62, y0 + 1.5 * cs); ctx.rotate(-Math.PI / 2); text(ctx, L('true group', 'gerçek grup'), 0, 0, c.steel, 'center', hf); ctx.restore();
+      if (k >= 2 && Q.macro != null) text(ctx, L('macro F1 = ', 'makro F1 = ') + T(Q.macro, 3), x0 + 1.5 * cs, y0 + 3 * cs + 16, c.accent, 'center', 12, true);
+    }}
+});
+
+/* 14. The plain block and the bottleneck block */
+partSteps('sc-14', {
+  inputs: [
+    {key: 'C', label: L('Channels of the block C', 'Bloğun kanal sayısı C'), min: 64, max: 512, step: 64, value: 256},
+    {key: 'B', label: L('Width of the bottleneck', 'Darboğazın genişliği'), min: 16, max: 256, step: 16, value: 64}],
+  presets: [
+    {label: L('256 channels, bottleneck 64 (lecture)', '256 kanal, darboğaz 64 (konu anlatımı)'), values: {C: 256, B: 64}},
+    {label: L('512 channels, bottleneck 128', '512 kanal, darboğaz 128'), values: {C: 512, B: 128}},
+    {label: L('No narrowing: 256 and 256', 'Daralma yok: 256 ve 256'), values: {C: 256, B: 256}}],
+  calc: v => { const one = 9 * v.C * v.C, plain = 2 * one, a = v.C * v.B, bb = 9 * v.B * v.B, cc = v.B * v.C, bot = a + bb + cc; return {one, plain, a, bb, cc, bot, share: R(bot / plain, 3)}; },
+  steps: (v, Q) => [
+    {t: L('One convolution of 3 × 3 on all channels', 'Bütün kanallar üzerinde 3 × 3\'lük bir konvolüsyon'), m: TeX`3 \times 3 \times ${v.C} \times ${v.C} = ${N(Q.one, 0)}`},
+    {t: L('The plain block of two convolutions', 'İki konvolüsyondan oluşan düz blok'), m: TeX`2 \times ${N(Q.one, 0)} = ${N(Q.plain, 0)}`},
+    {t: L('The three convolutions of the bottleneck block', 'Darboğaz bloğundaki üç konvolüsyon'),
+     m: TeX`\begin{aligned} 1 \times 1 &:\quad ${v.C} \times ${v.B} = ${N(Q.a, 0)} \\ 3 \times 3 &:\quad 3 \times 3 \times ${v.B} \times ${v.B} = ${N(Q.bb, 0)} \\ 1 \times 1 &:\quad ${v.B} \times ${v.C} = ${N(Q.cc, 0)} \end{aligned}`},
+    {t: L('The weights of the bottleneck block', 'Darboğaz bloğunun ağırlıkları'), m: TeX`${N(Q.a, 0)} + ${N(Q.bb, 0)} + ${N(Q.cc, 0)} = ${N(Q.bot, 0)}`,
+     q: {label: L('Weights of the bottleneck block:', 'Darboğaz bloğunun ağırlık sayısı:'), ans: Q.bot, tol: 0.5}},
+    {t: L('The share of the plain block', 'Düz bloğa oranı'), m: TeX`\frac{${N(Q.bot, 0)}}{${N(Q.plain, 0)}} = ${N(Q.share, 3)}`,
+     q: {label: L('Share, three decimals:', 'Oran, üç ondalık basamakla:'), ans: Q.share, tol: 0.0006},
+     r: L(`The bottleneck block needs ${Q.share < 1 ? 'about ' + TS(R(Q.share * 100, 1), 1) + ' percent of' : TS(R(Q.share, 2), 2) + ' times'} the weights of the plain block; the skip connection \\(y = F(x) + x\\) adds no weight.`,
+       `Darboğaz bloğu düz bloktaki ağırlıkların ${Q.share < 1 ? 'yaklaşık yüzde ' + TS(R(Q.share * 100, 1), 1) + ' kadarını' : TS(R(Q.share, 2), 2) + ' katını'} gerektirmektedir; \\(y = F(x) + x\\) atlama bağlantısı hiç ağırlık eklememektedir.`)}
+  ],
+  viz: {aspect: 0.22, label: L('The weights of the plain block and of the bottleneck block', 'Düz bloğun ve darboğaz bloğunun ağırlıkları'),
+    legend: () => [[L('convolution of 3 × 3', '3 × 3\'lük konvolüsyon'), 'var(--blue)'], [L('convolution of 1 × 1', '1 × 1\'lik konvolüsyon'), 'var(--orange)']],
+    draw: (ctx, w, hh, v, Q, k) => {
+      const c = COL(), mx = Math.max(Q.plain, Q.bot), step = mx > 2e6 ? 1e6 : (mx > 1e6 ? 2e5 : 1e5), top = Math.ceil(mx / step) * step;
+      const F = frame(ctx, w, hh, {x0: 0, x1: top, y0: 0, y1: 2, xt: ticks(0, top, top / 5), fx: x => T(x / 1000, 0) + L('k', ' bin'), yt: [], pad: {l: 120, r: 84}}), bh = (F.Y(0) - F.Y(1)) * 0.55;
+      const bar = (row, segs, nm) => { const y = F.Y(2 - row - 0.5); text(ctx, nm, F.p.l - 8, y, c.ink, 'right'); let x = 0;
+        segs.forEach(([val, col]) => { tint(ctx, F.X(x), y - bh / 2, F.X(x + val) - F.X(x), bh, col, 0.75); box(ctx, F.X(x), y - bh / 2, F.X(x + val) - F.X(x), bh, c.panel, 1); x += val; });
+        text(ctx, T(x, 0), F.X(x) + 6, y, c.ink, 'left', 11); };
+      bar(0, k >= 1 ? [[Q.one, c.blue], [Q.one, c.blue]] : [[Q.one, c.blue]], L('plain block', 'düz blok'));
+      if (k >= 2) bar(1, [[Q.a, c.orange], [Q.bb, c.blue], [Q.cc, c.orange]], L('bottleneck block', 'darboğaz bloğu'));
+    }}
+});
+})();
+</script>
+</body></html>

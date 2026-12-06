@@ -1,0 +1,771 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 6: Formula guide | AI with Python for Cardiologists</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>:root{
+  --ink:#231A1A; --paper:#FBF7F6; --panel:#FFFFFF; --steel:#5E5454; --line:#E7D9D7; --grid:#F3E8E6;
+  --accent:#9B1B1B; --accent2:#C0392B; --ok:#2E7D4F; --bad:#B0302A; --band:rgba(155,27,27,.07);
+  --blue:#1F5F8B; --orange:#C76A12; --orangebg:#FFF4E8; --bluebg:#EEF4FA; --casebg:#FCEFEF; --teal:#0E7A78; --tealbg:#EAF5F4;
+  --sans:'Atkinson Hyperlegible',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --head:'Barlow Semi Condensed','Arial Narrow','Segoe UI',sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root{
+  --ink:#EEE6E6; --paper:#141012; --panel:#1D1719; --steel:#B5A9A9; --line:#3A2E30; --grid:#2A2124;
+  --accent:#E5797B; --accent2:#F09A8E; --ok:#6CC08F; --bad:#EF8A80; --band:rgba(229,121,123,.12);
+  --blue:#7DB4DD; --orange:#F0A35A; --orangebg:#2B2016; --bluebg:#16222E; --casebg:#2A1A1C; --teal:#5FC4BE; --tealbg:#122322;
+}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.62 var(--sans)}
+a{color:var(--blue);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:940px;margin:0 auto;padding:22px 20px 70px}
+header.top{border-bottom:3px solid var(--accent);padding-bottom:14px;margin-bottom:20px;position:relative}
+header.top .course{margin:0;color:var(--steel);font-size:.92rem}
+header.top h1{font-family:var(--head);font-weight:600;font-size:clamp(1.8rem,4.4vw,2.7rem);line-height:1.08;margin:.3rem 0 .3rem}
+header.top .sub{margin:0 0 .4rem;font-size:1.05rem;color:var(--steel)}
+header.top .who{margin:0;font-size:.9rem;color:var(--steel)}
+header.top nav{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px 14px}
+header.top nav a{font-size:.95rem}
+header.top .lang{position:absolute;right:0;top:0;font-size:.85rem}
+h2{font-family:var(--head);font-weight:600;font-size:1.7rem;line-height:1.15;margin:2.2rem 0 .55rem;scroll-margin-top:40px;color:var(--ink)}
+h2 .num{color:var(--accent);margin-right:.35rem}
+h3{font-family:var(--head);font-weight:600;font-size:1.25rem;margin:1.3rem 0 .4rem;scroll-margin-top:40px}
+p,li{max-width:74ch;overflow-wrap:break-word}
+.small{font-size:.86rem;color:var(--steel)}
+code,pre{font-family:var(--mono);font-size:.86em}
+code{background:var(--band);padding:.06em .3em;border-radius:3px;overflow-wrap:anywhere}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.93rem;background:var(--panel)}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:var(--band)}
+.tablewrap{overflow-x:auto}
+.eq{overflow-x:auto;overflow-y:hidden;margin:.8rem 0;padding:.2rem 0;text-align:center}
+.sym{font-size:.9rem;margin:.3rem 0 1rem}
+.sym td:first-child{white-space:nowrap;width:1%}
+.box{border-radius:8px;padding:12px 16px;margin:1.1rem 0;border:1px solid var(--line)}
+.box p{margin:.35rem 0}
+.box .t{font-family:var(--head);font-weight:600;font-size:1.08rem;margin:0 0 .25rem}
+.btn{display:inline-block;border:1px solid currentColor;border-radius:999px;padding:4px 14px;margin-top:6px;font-size:.92rem;text-decoration:none;cursor:pointer;background:transparent;color:inherit;font-family:var(--sans)}
+ol.refs{font-size:.88rem;padding-left:1.6rem}
+ol.refs li{margin:.35rem 0;max-width:none}
+ol.refs li:target{background:var(--band)}
+footer{margin-top:3rem;border-top:2px solid var(--line);padding-top:1rem;font-size:.86rem;color:var(--steel);text-align:center}
+footer p{max-width:none;margin:.2rem 0}
+mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
+mjx-container:not([display="true"]){max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle}
+@media (max-width:480px){body{font-size:16px}.wrap{padding:16px 14px 60px}th,td{padding:5px 6px}}
+.trbanner{position:sticky;top:0;z-index:20;background:#9B1B1B;color:#fff;text-align:center;padding:9px 14px;font-size:1rem;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.trbanner a{color:#fff;font-weight:700;margin-left:.4rem;white-space:nowrap}
+select{max-width:100%}
+a.nbref{scroll-margin-top:35vh;white-space:normal}
+/* formula guide */
+.intro{max-width:74ch}
+.ftoc{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 16px 8px;margin:1.2rem 0}
+.ftoc .t{font-family:var(--head);font-weight:600;font-size:1.12rem;margin:0 0 .2rem}
+.ftoc .tg{font-family:var(--head);font-weight:600;color:var(--steel);margin:.6rem 0 .1rem}
+.ftoc ol{margin:.1rem 0 .2rem;padding-left:2.1rem}
+.ftoc li{margin:.12rem 0}
+.fsec{border-top:2px solid var(--line);margin-top:2.6rem;scroll-margin-top:40px}
+.fsec>h2{margin-top:1.1rem}
+.fsec .fwhere{font-size:.9rem;color:var(--steel);margin:.15rem 0 .8rem}
+.fsec .fwhere a{white-space:nowrap}
+.fsec .eq{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:.4rem .6rem}
+.calcintro{margin-bottom:.3rem}
+/* step-by-step calculators */
+.stepcalc{background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:8px;padding:12px 14px;margin:12px 0 18px;outline:none}
+.scbench{margin:0 0 10px}
+.scrow{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:flex-end}
+.scc{display:flex;flex-direction:column;gap:2px;min-width:160px;flex:1}
+.scc label{font-size:.86rem;color:var(--steel)}
+.scc output{font-family:var(--mono);font-size:.85rem;color:var(--ink)}
+.scc select{font-family:var(--sans);font-size:.88rem;padding:4px 6px;border-radius:6px;border:1px solid var(--line);background:var(--paper);color:var(--ink)}
+.scc input[type=range]{width:100%;accent-color:var(--accent)}
+.sc-presets{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0 0}
+.sc-presets .btn{font-size:.85rem;padding:3px 10px;margin-top:0}
+.stepcalc .btn{color:var(--accent);margin-top:0}
+.stepcalc .btn.ghost{border-color:var(--line);color:var(--ink)}
+.stepcalc .btn:disabled{opacity:.45;cursor:default}
+canvas.scpaper{display:block;width:100%;background:var(--panel);border:1px solid var(--line);border-radius:6px;margin:4px 0 2px}
+.sclegend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.84rem;color:var(--steel);margin:4px 0 0}
+.sclegend i{display:inline-block;width:14px;height:4px;margin-right:5px;vertical-align:middle;border-radius:2px}
+ol.sc-steps{list-style:none;margin:8px 0 0;padding:0}
+ol.sc-steps li{border:1px solid var(--line);border-left:4px solid var(--line);border-radius:0 6px 6px 0;padding:8px 12px;margin:8px 0;background:var(--paper);max-width:none}
+ol.sc-steps li.cur{border-left-color:var(--accent);background:var(--panel);box-shadow:0 1px 8px rgba(0,0,0,.07)}
+ol.sc-steps li.new{animation:scin .35s ease}
+ol.sc-steps li.chg .sc-m{animation:scflash .9s ease}
+@keyframes scin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes scflash{from{background:var(--band)}to{background:transparent}}
+@media (prefers-reduced-motion:reduce){ol.sc-steps li.new,ol.sc-steps li.chg .sc-m{animation:none}}
+.sc-st{font-weight:700;font-size:.97rem}
+.sc-st .sc-n{display:inline-block;min-width:4.6em;color:var(--accent);font-family:var(--head);font-weight:600}
+.sc-x{font-size:.93rem;color:var(--steel);margin:3px 0}
+.sc-r{font-size:.95rem;margin:3px 0}
+.sc-m{overflow-x:auto;overflow-y:hidden;margin:4px 0;padding:2px 0;border-radius:4px}
+.sc-m mjx-container[display="true"]{margin:.35em 0!important}
+.sc-q{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin-top:6px;font-size:.93rem}
+.sc-q label{font-weight:600}
+.sc-q input{width:7.5rem;padding:.25rem .4rem;border:1px solid var(--line);border-radius:4px;background:var(--panel);color:var(--ink);font-family:var(--mono)}
+.sc-ok{font-size:.86rem;color:var(--ok);font-weight:600}
+.sc-nav{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 4px;padding-top:10px;border-top:1px solid var(--line)}
+.sc-nav .sc-count{margin-left:auto;font-size:.88rem;color:var(--steel)}
+.sc-dots{display:flex;gap:4px;width:100%}
+.sc-dots i{flex:1;height:5px;border-radius:3px;background:var(--line)}
+.sc-dots i.on{background:var(--accent)}
+.sc-score{margin:.2rem 0 0}
+code.tex{white-space:pre-wrap}
+@media (max-width:480px){.sc-m{font-size:.9em}.stepcalc{padding:10px 10px}}
+</style><script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']]},svg:{fontCache:'local'}};</script><script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script></head>
+<body><div class="trbanner"><span>Bu eğitim Türkçe yürütülmektedir.</span> <a href="../../tr/hafta-06/formuller.html">Bu sayfanın Türkçesine geçiniz →</a></div><div class="wrap">
+<header class="top">
+<a class="lang" href="../../tr/hafta-06/formuller.html">Türkçe</a>
+<p class="course">Artificial Intelligence with Python · A Hands-on Training Program for Cardiologists · Turkish Society of Cardiology</p>
+<h1>Week 6: Formula guide</h1>
+<p class="sub">NLP and clinical text mining</p>
+<p class="who">Prof. Dr. Utku Kose</p>
+<nav><a href="lecture.html">Lecture page</a><a href="lab.html">Interactive lab</a><a href="https://github.com/utkukose/ai-cardiology-tkd-NB-lecture/tree/main/en/week-06/">Week page</a></nav>
+</header>
+<p class="intro">This guide takes up the formulas of the lecture page of Week 6 one by one. Each section explains what the formula computes and where it comes from, solves the worked example of the lecture step by step and shows how the result is read. In the step-by-step solutions, the sliders change the numbers of the example, and every step is computed again with the new values. Intermediate values are rounded as in the lecture, and the next step continues with the rounded value. Some steps first ask for the next value: Type it and press «Check», or show the step. The button below each formula of the lecture page opens its section here, and the link at the top of each section leads back to the formula.</p>
+<nav class="ftoc" aria-label="Formulas of the week"><p class="t">Formulas of the week</p><p class="tg">Topic 1: Tokenization and lemmatization</p><ol start="1"><li><a href="#f-1">F1 and macro F1 of a rule</a></li></ol><p class="tg">Topic 2: The concepts of TF-IDF and word embedding</p><ol start="2"><li><a href="#f-2">The TF-IDF weight of a term</a></li><li><a href="#f-3">Pointwise mutual information and cosine similarity</a></li></ol><p class="tg">Topic 3: BERT / BioBERT: Loading from the Hugging Face Hub</p><ol start="4"><li><a href="#f-4">The number of parameters of a BERT model</a></li></ol><p class="tg">Topic 5: Named Entity Recognition (NER): Drug, diagnosis, procedure</p><ol start="5"><li><a href="#f-5">Precision, recall and F1 at the level of entities</a></li></ol><p class="tg">Topic 6: Mini project: Automatic extraction of diagnoses (STEMI, AF, HF) from synthetic Turkish discharge summaries: An NER pipeline</p><ol start="6"><li><a href="#f-6">The similarity of two spellings</a></li></ol></nav>
+<section class="fsec" id="f-1">
+<h2><span class="num">1.</span>F1 and macro F1 of a rule</h2>
+<p class="fwhere">Lecture page: <a href="lecture.html#a-rule-first-searching-for-words-and-its-traps">Topic 1 · A rule first: Searching for words and its traps</a> · <a href="lecture.html#fref-1">↑ Back to the formula</a></p>
+<h3>What the formula computes</h3>
+<p>A rule that searches the discharge summaries for the words of a diagnosis says yes or no for every diagnosis of every summary, and its decisions are compared with the truth of the registry. The F1 combines the sensitivity (Se) and the positive predictive value (PPV) of a diagnosis into one number. The macro F1 is the mean of the F1 values of the $K$ diagnoses.</p>
+<div class="eq">$$F_1 = \frac{2 \cdot \mathrm{Se} \cdot \mathrm{PPV}}{\mathrm{Se} + \mathrm{PPV}} = \frac{2\,TP}{2\,TP + FP + FN}, \qquad \text{macro } F_1 = \frac{1}{K}\sum_{k=1}^{K} F_{1,k}$$</div>
+<div class="tablewrap"><table class="sym"><tr><th>Symbol</th><th>Meaning</th><th>Unit</th></tr><tr><td>$TP,\ FP,\ FN$</td><td>the true positives, false positives and false negatives of a diagnosis</td><td>patients</td></tr><tr><td>$\mathrm{Se}$</td><td>sensitivity: $TP/(TP + FN)$</td><td>none</td></tr><tr><td>$\mathrm{PPV}$</td><td>positive predictive value: $TP/(TP + FP)$</td><td>none</td></tr><tr><td>$F_{1,k}$</td><td>the F1 of diagnosis $k$; it lies between 0 and 1</td><td>none</td></tr><tr><td>$K$</td><td>the number of diagnoses; six in this topic</td><td>none</td></tr></table></div>
+<h3>Where the formula comes from</h3>
+<p>The F1 is the harmonic mean of Se and PPV. Writing $\mathrm{Se} = TP/(TP + FN)$ and $\mathrm{PPV} = TP/(TP + FP)$ into $2\,\mathrm{Se}\,\mathrm{PPV}/(\mathrm{Se} + \mathrm{PPV})$ and cancelling gives $2\,TP/(2\,TP + FP + FN)$. The harmonic mean is pulled toward the smaller of the two values, so a perfect sensitivity cannot hide a poor PPV. The true negatives do not enter the F1 at all: When a diagnosis is rare, the many patients without it keep the specificity high even if most alarms are false. The macro F1 gives every diagnosis the same weight, whether it is common or rare.</p>
+<h3>Step-by-step solution</h3>
+<p>The worked example of the lecture: among 400 summaries, the keyword rule gives 100 alarms for atrial fibrillation, 20 patients have atrial fibrillation, and the rule finds all of them. The presets add the counts of AF and of chronic kidney disease in the 600 test summaries of hospital A, reconstructed from the table of the lecture (patients, sensitivity and PPV). The last step puts the F1 of the counts in place of the chosen diagnosis in the table of hospital A. Change the diagnosis and the four counts; the figure shows the four measures and the six F1 values.</p>
+<div class="stepcalc" id="sc-1"></div>
+<h3>Reading the result</h3>
+<p>The rule finds every patient with atrial fibrillation, a sensitivity of 1.000, but its PPV is 0.200, and the F1 of 0.333 shows that four of every five alarms are wrong. The specificity of 0.789 looks acceptable because the 300 patients without atrial fibrillation who are classified correctly dominate it. In the test set of hospital A, the macro F1 of the keyword rule over the six diagnoses is 0.666; in the summaries of hospital B, it falls to 0.446.</p>
+</section>
+<section class="fsec" id="f-2">
+<h2><span class="num">2.</span>The TF-IDF weight of a term</h2>
+<p class="fwhere">Lecture page: <a href="lecture.html#bag-of-words-and-tf-idf-a-summary-as-a-vector">Topic 2 · Bag of words and TF-IDF: A summary as a vector</a> · <a href="lecture.html#fref-2">↑ Back to the formula</a></p>
+<h3>What the formula computes</h3>
+<p>A bag of words turns a summary into a row of numbers by counting its terms and forgetting their order. The TF-IDF weight multiplies the frequency of a term in a summary by its inverse document frequency, which grows as the term becomes rarer in the corpus [<a href="#ref-1">1</a>]. Every vector is then scaled to length 1, so that a long summary does not weigh more than a short one.</p>
+<div class="eq">$$w_{t,d} = \mathrm{tf}_{t,d} \times \mathrm{idf}_t, \qquad \mathrm{idf}_t = \ln\frac{1 + N}{1 + \mathrm{df}_t} + 1, \qquad \hat{w}_{t,d} = \frac{w_{t,d}}{\sqrt{\sum_{t'} w_{t',d}^2}}$$</div>
+<div class="tablewrap"><table class="sym"><tr><th>Symbol</th><th>Meaning</th><th>Unit</th></tr><tr><td>$\mathrm{tf}_{t,d}$</td><td>the number of times term $t$ occurs in summary $d$</td><td>none</td></tr><tr><td>$N$</td><td>the number of summaries in the training set</td><td>none</td></tr><tr><td>$\mathrm{df}_t$</td><td>the number of summaries in which term $t$ occurs</td><td>none</td></tr><tr><td>$\mathrm{idf}_t$</td><td>the inverse document frequency of term $t$; 1 for a term that occurs in every summary</td><td>none</td></tr><tr><td>$\hat{w}_{t,d}$</td><td>the weight after the vector of the summary is scaled to length 1</td><td>none</td></tr></table></div>
+<h3>Where the formula comes from</h3>
+<p>The inverse document frequency compares the number of summaries $N$ with the number $\mathrm{df}_t$ of summaries that contain the term. The 1 added to both counts acts as if one more summary contained every term once, which prevents a division by zero; the 1 added after the logarithm keeps a term that occurs in every summary at a weight of 1 instead of 0. This smoothed form is the default of scikit-learn [<a href="#ref-2">2</a>]. The length of a vector is the square root of the sum of its squared weights, and dividing every weight by it gives a vector of length 1. The code of the course replaces the frequency by $1 + \ln \mathrm{tf}_{t,d}$, so a term that occurs ten times weighs about 3.3 times as much as a single occurrence.</p>
+<h3>Step-by-step solution</h3>
+<p>The worked example of the lecture: three short summaries, (1) "Atriyal fibrilasyon izlenmedi.", (2) "Atriyal fibrilasyon. Apiksaban başlandı." and (3) "Hipertansiyon. Amlodipin başlandı.", with $N = 3$ and single words as terms. Choose the summary, the number of times its first word occurs, the form of the term frequency and the number of further summaries that contain none of these words; the figure shows the weights of the terms before and after scaling.</p>
+<div class="stepcalc" id="sc-2"></div>
+<h3>Reading the result</h3>
+<p>In summary 1, "atriyal" and "fibrilasyon" occur in two of the three summaries and receive an idf of 1.288, while "izlenmedi" occurs in one only and receives 1.693. The vector has a length of 2.487, and after scaling the weights are 0.518, 0.518 and 0.681: The rarest term carries the largest weight. The weights do not know that "izlenmedi" negates the diagnosis: Summaries 1 and 2 share two of their three terms, and a model sees them as similar. In the course, the vectorizer keeps the 3,887 terms that occur in at least two of the 1,800 training summaries.</p>
+</section>
+<section class="fsec" id="f-3">
+<h2><span class="num">3.</span>Pointwise mutual information and cosine similarity</h2>
+<p class="fwhere">Lecture page: <a href="lecture.html#word-vectors-meaning-from-the-company-of-words">Topic 2 · Word vectors: Meaning from the company of words</a> · <a href="lecture.html#fref-3">↑ Back to the formula</a></p>
+<h3>What the formula computes</h3>
+<p>Words that occur in similar contexts tend to have similar meanings [<a href="#ref-3">3</a>]. Pointwise mutual information (PMI) compares how often two words occur together with how often they would meet by chance. The rows of PMI values are shortened into word vectors, and the closeness of two words is measured by the cosine of the angle between their vectors, which does not depend on the length of the vectors. Word2vec learns such vectors by prediction instead of counting [<a href="#ref-4">4</a>].</p>
+<div class="eq">$$\mathrm{PMI}(a, b) = \ln\frac{P(a, b)}{P(a)\,P(b)}, \qquad \cos(\mathbf{u}, \mathbf{v}) = \frac{\mathbf{u}\cdot\mathbf{v}}{\lVert\mathbf{u}\rVert\,\lVert\mathbf{v}\rVert} = \frac{\sum_i u_i v_i}{\sqrt{\sum_i u_i^2}\,\sqrt{\sum_i v_i^2}}$$</div>
+<div class="tablewrap"><table class="sym"><tr><th>Symbol</th><th>Meaning</th><th>Unit</th></tr><tr><td>$P(a, b)$</td><td>the share of the pair of words $a$ and $b$ among all counted pairs</td><td>none</td></tr><tr><td>$P(a)$</td><td>the share of the counted pairs that contain the word $a$</td><td>none</td></tr><tr><td>$\mathrm{PMI}$</td><td>pointwise mutual information: 0 when the words meet by chance, positive when they meet more often; negative values are set to 0 (PPMI)</td><td>none</td></tr><tr><td>$\mathbf{u}, \mathbf{v}$</td><td>the vectors of two words; each has 50 numbers in the course</td><td>none</td></tr><tr><td>$\cos$</td><td>the cosine of the angle between two vectors: 1 for the same direction, 0 for unrelated words</td><td>none</td></tr></table></div>
+<h3>Where the formula comes from</h3>
+<p>If two words occurred independently, the share of their pairs would be the product of their shares, $P(a)\,P(b)$. The ratio of the observed share to this product tells how many times more often the words meet than by chance, and its logarithm is the PMI: 0 at chance and positive when the words attract each other. A pair that never occurs gives $\ln 0 = -\infty$, so negative values are set to 0, which gives the positive PMI (PPMI) [<a href="#ref-3">3</a>]. The dot product of two vectors divided by the product of their lengths is the cosine of the angle between them: 1 for the same direction, 0 for perpendicular vectors and −1 for opposite ones.</p>
+<h3>Step-by-step solution</h3>
+<p>The worked example of the lecture: among 10,000 counted pairs of neighbouring words, "apiksaban" occurs in 100 and "edoksaban" in 80, and the two are neighbours in 8 pairs; the two vectors are $\mathbf{u} = (0.8, 0.6, 0)$ and $\mathbf{v} = (0.6, 0.8, 0)$. Change the counts and the six components; the figure compares the observed pairs with those expected by chance and draws the angle between the two vectors.</p>
+<div class="stepcalc" id="sc-3"></div>
+<h3>Reading the result</h3>
+<p>The two drugs are neighbours in 8 pairs, while chance would give 0.8: They meet ten times as often as by chance, and the PMI is $\ln 10 = 2.303$. The two vectors have length 1 and a dot product of 0.96, so their cosine is 0.96: Their directions are almost the same. In the course, the nearest neighbours of apixaban with a window of four words are edoxaban, dabigatran and rivaroxaban, the other anticoagulants.</p>
+</section>
+<section class="fsec" id="f-4">
+<h2><span class="num">4.</span>The number of parameters of a BERT model</h2>
+<p class="fwhere">Lecture page: <a href="lecture.html#the-hugging-face-hub-a-model-by-its-name">Topic 3 · The Hugging Face Hub: A model loaded by its name</a> · <a href="lecture.html#fref-4">↑ Back to the formula</a></p>
+<h3>What the formula computes</h3>
+<p>The memory a model needs and its speed depend on its number of parameters, which follows from the values of its configuration file [<a href="#ref-5">5</a>]. The vectors of the tokens, of the positions and of two sentence types are kept in three tables. Every Transformer layer holds four attention matrices, a feed-forward network of two layers and two normalisation layers, and a last layer is added for the first token, which represents the whole sentence.</p>
+<div class="eq">$$P = d\,(V + L + 4) + N\,(4d^2 + 2\,d\,d_{ff} + 9d + d_{ff}) + d^2 + d$$</div>
+<div class="tablewrap"><table class="sym"><tr><th>Symbol</th><th>Meaning</th><th>Unit</th></tr><tr><td>$P$</td><td>the number of parameters of the model</td><td>none</td></tr><tr><td>$V$</td><td>the number of tokens in the vocabulary</td><td>none</td></tr><tr><td>$L$</td><td>the largest number of positions the model can read; 512 in BERT models</td><td>none</td></tr><tr><td>$d$</td><td>the length of the vector of a token</td><td>none</td></tr><tr><td>$d_{ff}$</td><td>the size of the inner layer of the feed-forward network</td><td>none</td></tr><tr><td>$N$</td><td>the number of Transformer layers</td><td>none</td></tr></table></div>
+<h3>Where the formula comes from</h3>
+<p>The three tables hold $d$ numbers for each of the $V$ tokens, the $L$ positions and the 2 sentence types, and the normalisation of the tables adds $2d$: $d\,(V + L + 4)$. In a layer, the matrices of the queries, keys, values and output hold $4d^2$ weights and the feed-forward network $2\,d\,d_{ff}$. The biases and the normalisations add $9d + d_{ff}$: $4d$ biases of the four matrices, $d_{ff}$ and $d$ biases of the two layers of the feed-forward network, and $2d$ in each of the two normalisation layers. The last layer is a $d \times d$ matrix with $d$ biases. The vocabulary enters only the first term, so in a small model most of the parameters sit in the table of the tokens.</p>
+<h3>Step-by-step solution</h3>
+<p>The worked example of the lecture: the small Turkish model of the course, with $V = 32\,000$, $L = 512$, $d = 128$, $d_{ff} = 512$ and $N = 2$ [<a href="#ref-6">6</a>], and BioBERT, with $V = 28\,996$, $d = 768$, $d_{ff} = 3072$ and $N = 12$ [<a href="#ref-7">7</a>]. The third preset gives the small model twelve layers. Change the five values of the configuration; the figure compares the parts of the model.</p>
+<div class="stepcalc" id="sc-4"></div>
+<h3>Reading the result</h3>
+<p>The tables of the small Turkish model hold 4,162,048 parameters, one layer 198,272, the two layers 396,544 and the last layer 16,512, for a total of 4,575,104, about 4.6 million; 91 percent of them sit in the tables of vectors. BioBERT holds 108,310,272 parameters, and 79 percent of them are in its twelve layers.</p>
+</section>
+<section class="fsec" id="f-5">
+<h2><span class="num">5.</span>Precision, recall and F1 at the level of entities</h2>
+<p class="fwhere">Lecture page: <a href="lecture.html#bio-tags-a-label-for-every-token">Topic 5 · BIO tags: A label for every token</a> · <a href="lecture.html#fref-5">↑ Back to the formula</a></p>
+<h3>What the formula computes</h3>
+<p>A model for named entities marks the diagnoses, drugs and other entities of a text by giving every token a BIO label. Its entities are judged by exact match: A predicted entity counts as found only if its type, its first character and its last character are those of the annotation. Precision is the share of predicted entities that are correct, recall the share of annotated entities that are found, and the F1 combines the two.</p>
+<div class="eq">$$\mathrm{precision} = \frac{TP}{TP + FP}, \qquad \mathrm{recall} = \frac{TP}{TP + FN}, \qquad F_1 = \frac{2 \cdot \mathrm{precision} \cdot \mathrm{recall}}{\mathrm{precision} + \mathrm{recall}}$$</div>
+<div class="tablewrap"><table class="sym"><tr><th>Symbol</th><th>Meaning</th><th>Unit</th></tr><tr><td>$TP$</td><td>predicted entities whose type, first and last characters are right</td><td>entities</td></tr><tr><td>$FP$</td><td>predicted entities that match no annotation exactly</td><td>entities</td></tr><tr><td>$FN$</td><td>annotated entities that no prediction matches exactly</td><td>entities</td></tr></table></div>
+<h3>Where the formula comes from</h3>
+<p>The counts are entities, not patients. Under exact match, a predicted entity with a wrong boundary is a false positive, because it matches no annotation, and the annotated entity it was meant to find adds a false negative. A partial match, which accepts an overlap of the right type, would count the same prediction as a true positive. The F1 is the harmonic mean of precision and recall, as in Section 1.</p>
+<h3>Step-by-step solution</h3>
+<p>The worked example of the lecture: a summary with three annotated diagnoses, "Tip 2 diyabetes mellitus", "hipertansiyon" and "kalp yetersizliği", and a dictionary that finds "diyabetes mellitus", "hipertansiyon" and "kalp yetersizliği", that is, two exact matches and one entity with a wrong boundary. Change the numbers of exact matches, of entities with a wrong boundary, of predictions that match nothing and of missed entities, and choose the kind of match; the figure draws the annotated and the predicted entities.</p>
+<div class="stepcalc" id="sc-5"></div>
+<h3>Reading the result</h3>
+<p>Every disease is found, but under exact match the late start of "diyabetes mellitus" gives one false positive and one false negative: Precision, recall and F1 are all $2/3 = 0.667$. A partial match would have counted the entity as found and given 1.000. For the six diagnoses of the course, the exact boundary of an entity matters less than the disease itself and its assertion; for a drug written with its dose, it matters more.</p>
+</section>
+<section class="fsec" id="f-6">
+<h2><span class="num">6.</span>The similarity of two spellings</h2>
+<p class="fwhere">Lecture page: <a href="lecture.html#topic-6">Topic 6 · Topic 6: Mini project: Automatic extraction of diagnoses (STEMI, AF, HF) from synthetic Turkish discharge summaries: An NER pipeline</a> · <a href="lecture.html#fref-6">↑ Back to the formula</a></p>
+<h3>What the formula computes</h3>
+<p>The pipeline of the course links every entity of a diagnosis to a word of its dictionary. When the entity contains no word of the dictionary, for example because it is misspelled or marked incompletely, it is linked to the word whose letters are most similar, provided that the similarity reaches 0.8. The similarity is twice the number $M$ of letters that match in order, divided by the total length of the two spellings.</p>
+<div class="eq">$$\mathrm{similarity}(a, b) = \frac{2M}{|a| + |b|}$$</div>
+<div class="tablewrap"><table class="sym"><tr><th>Symbol</th><th>Meaning</th><th>Unit</th></tr><tr><td>$M$</td><td>the number of letters of $a$ and $b$ that match in order</td><td>letters</td></tr><tr><td>$|a|,\ |b|$</td><td>the lengths of the two spellings</td><td>letters</td></tr></table></div>
+<h3>Where the formula comes from</h3>
+<p>The course computes the similarity with the SequenceMatcher of the difflib module of Python [<a href="#ref-8">8</a>]. It finds the longest run of letters that the two spellings share, then searches the parts to the left and to the right of this run in the same way; $M$ is the sum of the lengths of all runs found. Dividing $2M$ by $|a| + |b|$ gives 1 for identical spellings and 0 for spellings with no letter in common. The measure knows only letters, not meaning.</p>
+<h3>Step-by-step solution</h3>
+<p>The worked example of the lecture: the misspelled "hipertansyon", the incomplete abbreviation "KK" and "hipotansiyon", which a model might mark as a diagnosis; the other spellings are chosen for the example. The entity is compared with the 22 words of the dictionary of the course, and the most similar word is used unless another word is chosen. Change the entity, the word of the dictionary and the threshold; the figure marks the runs of letters that match.</p>
+<div class="stepcalc" id="sc-6"></div>
+<h3>Reading the result</h3>
+<p>"hipertansyon" shares 12 letters in order with "hipertansiyon", and the similarity of 0.96 links it to hypertension. The incomplete "kk" reaches the threshold exactly with 0.8 and is linked to heart failure. "hipotansiyon" reaches 0.88 and is linked to hypertension as well: The threshold that rescues misspellings and abbreviations can also link a word of the opposite meaning, so the entities linked by a pipeline should be checked by hand in a sample.</p>
+</section>
+<h2 id="references">References</h2>
+<ol class="refs"><li id="ref-1">Sparck Jones, K. (1972). A statistical interpretation of term specificity and its application in retrieval. <i>Journal of Documentation, 28</i>(1), 11–21. <a href="https://doi.org/10.1108/eb026526">https://doi.org/10.1108/eb026526</a></li><li id="ref-2">scikit-learn developers. (n.d.). <i>Tf–idf term weighting</i>. scikit-learn user guide, version 1.9.1. Retrieved December 6, 2026, from <a href="https://scikit-learn.org/stable/modules/feature_extraction.html#tfidf-term-weighting">https://scikit-learn.org/stable/modules/feature_extraction.html#tfidf-term-weighting</a></li><li id="ref-3">Turney, P. D., & Pantel, P. (2010). From frequency to meaning: Vector space models of semantics. <i>Journal of Artificial Intelligence Research, 37</i>, 141–188. <a href="https://doi.org/10.1613/jair.2934">https://doi.org/10.1613/jair.2934</a></li><li id="ref-4">Mikolov, T., Chen, K., Corrado, G., & Dean, J. (2013). <i>Efficient estimation of word representations in vector space</i> (arXiv:1301.3781). arXiv. <a href="https://doi.org/10.48550/arXiv.1301.3781">https://doi.org/10.48550/arXiv.1301.3781</a></li><li id="ref-5">Devlin, J., Chang, M.-W., Lee, K., & Toutanova, K. (2019). BERT: Pre-training of deep bidirectional transformers for language understanding. In <i>Proceedings of the 2019 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies, Volume 1 (Long and Short Papers)</i> (pp. 4171–4186). <a href="https://doi.org/10.18653/v1/N19-1423">https://doi.org/10.18653/v1/N19-1423</a></li><li id="ref-6">Kesgin, H. T., Yüce, M. K., & Amasyali, M. F. (2023). <i>Developing and evaluating tiny to medium-sized Turkish BERT models</i> (arXiv:2307.14134). arXiv. <a href="https://doi.org/10.48550/arXiv.2307.14134">https://doi.org/10.48550/arXiv.2307.14134</a></li><li id="ref-7">Lee, J., Yoon, W., Kim, S., Kim, D., Kim, S., So, C. H., & Kang, J. (2020). BioBERT: A pre-trained biomedical language representation model for biomedical text mining. <i>Bioinformatics, 36</i>(4), 1234–1240. <a href="https://doi.org/10.1093/bioinformatics/btz682">https://doi.org/10.1093/bioinformatics/btz682</a></li><li id="ref-8">Python Software Foundation. (n.d.). <i>difflib: Helpers for computing deltas</i>. Python documentation, version 3.15.2. Retrieved December 6, 2026, from <a href="https://docs.python.org/3/library/difflib.html">https://docs.python.org/3/library/difflib.html</a></li></ol>
+<footer><p><b>Prof. Dr. Utku Kose</b></p>
+<p>Full Professor, Department of Computer Engineering, Süleyman Demirel University, Isparta, Türkiye<br>
+Founding Director, Artificial Intelligence Application and Research Center (AIARC / YAZEM), Süleyman Demirel University<br>
+Head of the Computer Science Division, Department of Computer Engineering, Süleyman Demirel University<br>
+Additional affiliations: University of North Dakota (USA), Universidad Panamericana (Mexico City, Mexico), Vel Tech University (Chennai, India)<br>
+IEEE Senior Member, ACM Professional Member</p>
+<p><a href="https://orcid.org/0000-0002-9652-6415">ORCID 0000-0002-9652-6415</a> | <a href="https://www.utkukose.com">utkukose.com</a> | <a href="https://github.com/utkukose">github.com/utkukose</a></p>
+<p><a href="mailto:utkukose@sdu.edu.tr">utkukose@sdu.edu.tr</a> | <a href="mailto:utku.kose@und.edu">utku.kose@und.edu</a> | <a href="mailto:ukose@up.edu.mx">ukose@up.edu.mx</a> | <a href="mailto:utkukose@gmail.com">utkukose@gmail.com</a></p><p>Artificial Intelligence with Python: A Hands-on Training Program for Cardiologists, Turkish Society of Cardiology. First version: November 2026. Content CC BY 4.0, code MIT.</p></footer>
+</div>
+<script>/* Formula guide: step-by-step calculators. The sliders set the numbers of an example; every intermediate value is
+   rounded and the next step continues with the rounded value, as in a calculation done on paper. */
+const LANG = document.documentElement.lang === 'tr' ? 'tr' : 'en';
+const L = (en, tr) => (LANG === 'tr' ? tr : en);
+var SC_ALL = window.SC_ALL = window.SC_ALL || [];
+function h(tag, attrs, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (k === 'class') e.className = v;
+    else if (k === 'html') e.innerHTML = v;
+    else e.setAttribute(k, v);
+  }
+  for (const k of kids.flat()) if (k != null) e.append(k.nodeType ? k : document.createTextNode(String(k)));
+  return e;
+}
+const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
+const reduced = () => !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+const TeX = (s, ...v) => String.raw({raw: s.raw}, ...v);
+const cssv = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const COL = () => ({ink: cssv('--ink'), steel: cssv('--steel'), line: cssv('--line'), grid: cssv('--grid'), panel: cssv('--panel'),
+  accent: cssv('--accent'), ok: cssv('--ok'), bad: cssv('--bad'), blue: cssv('--blue'), orange: cssv('--orange'), teal: cssv('--teal')});
+/* R rounds half away from zero; N writes a number for TeX and T for running text (decimal comma and dotted
+   thousands in Turkish); P puts a negative number in parentheses; S writes a signed term of a sum. */
+function R(x, d) { d = d == null ? 2 : d; const f = Math.pow(10, d), s = x < 0 ? -1 : 1; return s * Math.round(Math.abs(x) * f * (1 + 1e-12)) / f; }
+function fixed(x, d) { d = d == null ? 2 : d; const r = R(x, d); return (r < 0 ? '-' : '') + Math.abs(r).toFixed(d); }
+function grp(i, sep) { return i.replace(/\B(?=(\d{3})+(?!\d))/g, sep); }
+function N(x, d) {
+  const s = fixed(x, d), neg = s[0] === '-'; let [i, f] = (neg ? s.slice(1) : s).split('.');
+  if (i.length > 4) i = grp(i, '\\,');
+  return (neg ? '-' : '') + i + (f ? (LANG === 'tr' ? '{,}' : '.') + f : '');
+}
+function P(x, d) { const s = N(x, d); return s[0] === '-' ? '(' + s + ')' : s; }
+function S(x, d) { return (R(x, d) < 0 ? ' - ' : ' + ') + N(Math.abs(x), d); }
+function T(x, d) {
+  const s = fixed(x, d), neg = s[0] === '-'; let [i, f] = (neg ? s.slice(1) : s).split('.');
+  if (i.length > 3) i = grp(i, LANG === 'tr' ? '.' : ',');
+  return (neg ? '−' : '') + i + (f ? (LANG === 'tr' ? ',' : '.') + f : '');
+}
+/* NS and TS drop trailing zeros; PS puts a negative number in parentheses; VEC writes a vector; AS separates
+   the arguments of a function in TeX (a semicolon in Turkish, where the comma is the decimal sign) */
+function strip0(s) { return s.indexOf('.') >= 0 ? s.replace(/0+$/, '').replace(/\.$/, '') : s; }
+function fmt(s, tex) {
+  if (s === '-0') s = '0';
+  const neg = s[0] === '-'; let [i, f] = (neg ? s.slice(1) : s).split('.');
+  if (tex ? i.length > 4 : i.length > 3) i = grp(i, tex ? '\\,' : (LANG === 'tr' ? '.' : ','));
+  return (neg ? (tex ? '-' : '−') : '') + i + (f ? (LANG === 'tr' ? (tex ? '{,}' : ',') : '.') + f : '');
+}
+function NS(x, d) { return fmt(strip0(fixed(x, d)), true); }
+function TS(x, d) { return fmt(strip0(fixed(x, d)), false); }
+function PS(x, d) { const s = NS(x, d); return s[0] === '-' ? '(' + s + ')' : s; }
+function SS(x, d) { return (R(x, d) < 0 ? ' - ' : ' + ') + NS(Math.abs(x), d); }
+const AS = LANG === 'tr' ? ';\\ ' : ',\\ ';
+const QS = LANG === 'tr' ? ';\\qquad ' : ',\\qquad ';
+const QD = LANG === 'tr' ? ';\\quad ' : ',\\quad ';
+/* NB puts a negative number in braces: after a comma and a space, MathJax would otherwise space its minus as a subtraction */
+function NB(s) { return s[0] === '-' ? '{' + s + '}' : s; }
+function VEC(a, d) { return '(' + a.map(x => NB(NS(x, d))).join(AS) + ')'; }
+const UT = s => '\\ \\text{' + s + '}';
+/* list of numbers in running text: 820, 790 and 805 / 820, 790 ve 805 */
+function TL(a, d, f) { const t = a.map(x => (f || T)(x, d)); return t.length < 2 ? t.join('') : t.slice(0, -1).join(', ') + L(' and ', ' ve ') + t[t.length - 1]; }
+function scTeX(tex, display) {
+  const M = window.MathJax;
+  if (M && typeof M.tex2svg === 'function') { try { return M.tex2svg(tex, {display: !!display}); } catch (e) {} }
+  return h('code', {class: 'tex'}, tex);
+}
+function scInline(el) {
+  const M = window.MathJax; if (!(M && typeof M.tex2svg === 'function')) return;
+  const tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), nodes = [];
+  while (tw.nextNode()) if (tw.currentNode.nodeValue.indexOf('\\(') >= 0) nodes.push(tw.currentNode);
+  nodes.forEach(n => { const f = document.createDocumentFragment();
+    n.nodeValue.split(/\\\(([\s\S]+?)\\\)/).forEach((p, i) => f.append(i % 2 ? scTeX(p, false) : document.createTextNode(p)));
+    n.replaceWith(f); });
+}
+function scWhenMJ(f, t) { t = t || 0; const M = window.MathJax;
+  if (M && M.startup && M.startup.promise) { M.startup.promise.then(f); return; }
+  if (t < 300) setTimeout(() => scWhenMJ(f, t + 1), 100); }
+if (!window.__scInit) { window.__scInit = 1; scWhenMJ(() => SC_ALL.forEach(r => r())); }
+/* canvas that follows the width of its box and the pixel ratio of the screen; the aspect may depend on the width */
+function stage(cv, aspect, draw) {
+  const ctx = cv.getContext('2d');
+  const fit = () => {
+    const w = cv.clientWidth || 600, a = typeof aspect === 'function' ? aspect(w) : aspect, hh = Math.round(clamp(w * a, 170, 380)), d = window.devicePixelRatio || 1;
+    cv.style.height = hh + 'px'; cv.width = Math.round(w * d); cv.height = Math.round(hh * d);
+    ctx.setTransform(d, 0, 0, d, 0, 0); cv._w = w; cv._h = hh; draw(ctx, w, hh);
+  };
+  if (window.ResizeObserver) new ResizeObserver(() => fit()).observe(cv);
+  fit();
+  return {redraw: () => draw(ctx, cv._w, cv._h)};
+}
+/* axes: frame(ctx, w, h, {x0, x1, y0, y1, xt: [ticks], yt: [ticks], xl, yl, pad}) returns {X, Y, p} */
+function frame(ctx, w, hh, o) {
+  const C = COL(), p = Object.assign({l: 50, r: 14, t: 12, b: 36}, o.pad || {});
+  const X = x => p.l + (x - o.x0) / (o.x1 - o.x0) * (w - p.l - p.r);
+  const Y = y => hh - p.b - (y - o.y0) / (o.y1 - o.y0) * (hh - p.t - p.b);
+  ctx.save(); ctx.font = '12px ' + cssv('--sans'); ctx.lineWidth = 1;
+  ctx.strokeStyle = C.grid; ctx.fillStyle = C.steel;
+  (o.yt || []).forEach(y => { ctx.beginPath(); ctx.moveTo(p.l, Y(y)); ctx.lineTo(w - p.r, Y(y)); ctx.stroke();
+    ctx.textAlign = 'right'; ctx.textBaseline = 'middle'; ctx.fillText(o.fy ? o.fy(y) : T(y, o.dy || 0), p.l - 6, Y(y)); });
+  (o.xt || []).forEach(x => { ctx.beginPath(); ctx.moveTo(X(x), p.t); ctx.lineTo(X(x), hh - p.b); ctx.stroke();
+    ctx.textAlign = 'center'; ctx.textBaseline = 'top'; ctx.fillText(o.fx ? o.fx(x) : T(x, o.dx || 0), X(x), hh - p.b + 5); });
+  ctx.strokeStyle = C.steel; ctx.beginPath(); ctx.moveTo(p.l, p.t); ctx.lineTo(p.l, hh - p.b); ctx.lineTo(w - p.r, hh - p.b); ctx.stroke();
+  ctx.fillStyle = C.steel; ctx.textBaseline = 'alphabetic';
+  if (o.xl) { ctx.textAlign = 'right'; ctx.fillText(o.xl, w - p.r, hh - 4); }
+  if (o.yl) { ctx.textAlign = 'left'; ctx.fillText(o.yl, p.l + 6, p.t + 11); }
+  ctx.restore();
+  return {X, Y, p};
+}
+function legend(parent, items) {
+  parent.append(h('div', {class: 'sclegend'}, items.map(([t, c]) => h('span', {}, h('i', {style: 'background:' + c}), t))));
+}
+/* spec: {inputs: [{key, label, min, max, step, value, d, unit} | {key, label, options, value}], presets: [{label, values}],
+   calc(v) -> R, steps(v, R) -> [{t, x, m, r, q: {label, ans, tol}}], viz: {aspect, label, legend: () => [[text, colour]],
+   draw(ctx, w, h, v, R, k, all)}} */
+function partSteps(id, spec) {
+  const root = document.getElementById(id); if (!root) return;
+  const v = {}, set = {}, shown = {}, prevM = [];
+  spec.inputs.forEach(i => { v[i.key] = i.value; });
+  (window.SC_SPECS = window.SC_SPECS || {})[id] = {spec, v};
+  let k = 0, all = false, timer = null, pend = false, first = true, fresh = -1, right = 0, Rs = {}, St = [];
+  const compute = () => { Rs = spec.calc ? spec.calc(v) : {}; St = spec.steps(v, Rs); if (k > St.length - 1) k = St.length - 1; };
+  compute();
+  const row = h('div', {class: 'scrow'});
+  spec.inputs.forEach(i => {
+    if (i.options) {
+      const sel = h('select', {'aria-label': i.label}, i.options.map((o, j) => h('option', {value: String(j)}, o)));
+      sel.value = String(i.value);
+      sel.addEventListener('change', () => { v[i.key] = +sel.value; update(); });
+      set[i.key] = x => { sel.value = String(x); };
+      row.append(h('div', {class: 'scc'}, h('label', {}, i.label), sel));
+    } else {
+      const f = x => T(x, i.d == null ? 0 : i.d) + (i.unit ? ' ' + i.unit : ''), out = h('output', {}, f(i.value));
+      const inp = h('input', {type: 'range', min: i.min, max: i.max, step: i.step || 1, value: i.value, 'aria-label': i.label});
+      inp.addEventListener('input', () => { v[i.key] = parseFloat(inp.value); out.textContent = f(v[i.key]); update(); });
+      set[i.key] = x => { inp.value = x; out.textContent = f(x); };
+      row.append(h('div', {class: 'scc'}, h('label', {}, i.label + ': ', out), inp));
+    }
+  });
+  const bench = h('div', {class: 'scbench'}, row);
+  if (spec.presets) {
+    const pr = h('div', {class: 'sc-presets'}, h('span', {class: 'small'}, L('Start from:', 'Başlangıç değerleri:')));
+    spec.presets.forEach(p => { const b = h('button', {class: 'btn ghost', type: 'button'}, p.label);
+      b.addEventListener('click', () => { Object.keys(p.values).forEach(key => { v[key] = p.values[key]; if (set[key]) set[key](p.values[key]); }); update(); });
+      pr.append(b); });
+    bench.append(pr);
+  }
+  root.append(bench);
+  let stg = null, leg = null;
+  if (spec.viz) {
+    const cv = h('canvas', {class: 'scpaper', role: 'img', 'aria-label': spec.viz.label || ''});
+    root.append(cv);
+    if (spec.viz.legend) { leg = h('div', {}); root.append(leg); }
+    stg = stage(cv, spec.viz.aspect || 0.4, (ctx, w, hh) => { ctx.clearRect(0, 0, w, hh); spec.viz.draw(ctx, w, hh, v, Rs, all ? St.length - 1 : k, all); });
+  }
+  const ol = h('ol', {class: 'sc-steps', 'aria-live': 'polite'});
+  const prev = h('button', {class: 'btn ghost', type: 'button'}, L('◀ Previous', '◀ Önceki adım'));
+  const next = h('button', {class: 'btn', type: 'button'}, L('Next step ▶', 'Sonraki adım ▶'));
+  const play = h('button', {class: 'btn ghost', type: 'button'}, L('Play', 'Oynat'));
+  const allb = h('button', {class: 'btn ghost', type: 'button'});
+  const cnt = h('span', {class: 'sc-count'}), dots = h('div', {class: 'sc-dots', 'aria-hidden': 'true'});
+  const score = h('p', {class: 'small sc-score'});
+  root.append(ol, h('div', {class: 'sc-nav'}, dots, prev, next, play, allb, cnt), score);
+  function render() {
+    compute();
+    ol.textContent = '';
+    const last = all ? St.length - 1 : k;
+    St.forEach((s, i) => {
+      if (i > last) return;
+      const li = h('li', {class: (!all && i === k ? 'cur' : 'done') + (i === fresh ? ' new' : '')});
+      li.append(h('div', {class: 'sc-st'}, h('span', {class: 'sc-n'}, L('Step ', 'Adım ') + (i + 1)), ' ', s.t));
+      if (s.x) { const d = h('div', {class: 'sc-x', html: s.x}); li.append(d); scInline(d); }
+      if (s.q && !all && !shown[i]) {
+        const inp = h('input', {type: 'text', inputmode: 'decimal', 'aria-label': s.q.label});
+        const chk = h('button', {class: 'btn', type: 'button'}, L('Check', 'Kontrol ediniz'));
+        const rev = h('button', {class: 'btn ghost', type: 'button'}, L('Show the step', 'Adımı gösteriniz'));
+        const fb = h('span', {class: 'small', 'aria-live': 'polite'});
+        chk.addEventListener('click', () => {
+          let raw = String(inp.value).trim().replace(/\s/g, '').replace('−', '-');
+          raw = LANG === 'tr' ? raw.replace(/\.(?=\d{3}(\D|$))/g, '').replace(',', '.') : raw.replace(/,(?=\d{3}(\D|$))/g, '').replace(',', '.');
+          const x = parseFloat(raw);
+          if (isNaN(x)) { fb.textContent = L('Type a number first.', 'Önce bir sayı yazınız.'); return; }
+          if (Math.abs(x - s.q.ans) <= (s.q.tol == null ? 0.005 : s.q.tol)) { right++; shown[i] = 'ok'; stop(); render(); }
+          else fb.textContent = L('Not yet. Look at the steps above and try again, or show the step.', 'Henüz doğru değil. Yukarıdaki adımlara bakıp yeniden deneyiniz ya da adımı gösteriniz.');
+        });
+        inp.addEventListener('keydown', e => { if (e.key === 'Enter') chk.click(); });
+        rev.addEventListener('click', () => { shown[i] = true; render(); });
+        li.append(h('div', {class: 'sc-q'}, h('label', {}, s.q.label), inp, chk, rev, fb));
+      } else {
+        if (s.m) { const m = h('div', {class: 'sc-m'}, scTeX(s.m, true));
+          if (!first && prevM[i] !== undefined && prevM[i] !== s.m) li.classList.add('chg'); li.append(m); }
+        if (s.r) { const d = h('div', {class: 'sc-r', html: s.r}); li.append(d); scInline(d); }
+        if (shown[i] === 'ok') li.append(h('div', {class: 'sc-ok'}, L('Your value was right.', 'Değeriniz doğrudur.')));
+      }
+      prevM[i] = s.m;
+      ol.append(li);
+    });
+    dots.textContent = '';
+    St.forEach((_, i) => dots.append(h('i', {class: i <= last ? 'on' : ''})));
+    cnt.textContent = all ? L(`All ${St.length} steps on show`, `${St.length} adımın tamamı gösterilmektedir`) : L(`Step ${k + 1} of ${St.length}`, `Adım ${k + 1} / ${St.length}`);
+    prev.disabled = all || k === 0; next.disabled = all || k >= St.length - 1;
+    allb.textContent = all ? L('Step by step', 'Adım adım ilerleyiniz') : L('Show all steps', 'Bütün adımları gösteriniz');
+    const nq = St.filter(s => s.q).length;
+    score.textContent = nq ? L(`Values you computed right before the step was shown: ${right} of ${nq}.`, `Adım gösterilmeden önce doğru hesapladığınız değerler: ${right} / ${nq}.`) : '';
+    if (leg) { leg.textContent = ''; legend(leg, spec.viz.legend(v, Rs)); }
+    if (stg) stg.redraw();
+    first = false; fresh = -1;
+  }
+  function update() { if (pend) return; pend = true; requestAnimationFrame(() => { pend = false; render(); }); }
+  function stop() { if (timer) { clearInterval(timer); timer = null; play.textContent = L('Play', 'Oynat'); } }
+  function go(d) {
+    const nk = clamp(k + d, 0, St.length - 1); if (nk === k) return;
+    if (d > 0 && St[k].q && !shown[k]) shown[k] = true;
+    k = nk; fresh = d > 0 ? k : -1; render();
+    if (d > 0) { const li = ol.lastElementChild; if (li) li.scrollIntoView({block: 'nearest', behavior: reduced() ? 'auto' : 'smooth'}); }
+  }
+  prev.addEventListener('click', () => { stop(); go(-1); });
+  next.addEventListener('click', () => { stop(); go(1); });
+  allb.addEventListener('click', () => { stop(); all = !all; render(); });
+  play.addEventListener('click', () => {
+    if (timer) { stop(); return; }
+    if (all || k >= St.length - 1) { all = false; k = 0; render(); }
+    play.textContent = L('Pause', 'Durdur');
+    timer = setInterval(() => { if (k >= St.length - 1) { stop(); return; } go(1); if (k >= St.length - 1 || (St[k].q && !shown[k])) stop(); }, spec.ms || 1800);
+  });
+  root.addEventListener('keydown', e => { if (/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return;
+    if (e.key === 'ArrowRight') { e.preventDefault(); stop(); go(1); } else if (e.key === 'ArrowLeft') { e.preventDefault(); stop(); go(-1); } });
+  root.tabIndex = -1;
+  SC_ALL.push(render);
+  render();
+}
+/* shared helpers of the calculators and their figures */
+const sum = a => a.reduce((s, t) => s + t, 0);
+const deg = r => r * 180 / Math.PI;
+const band = c => 'color-mix(in srgb, ' + c + ' 22%, transparent)';
+const TT = s => '\\text{' + s + '}';
+const PCT = x => LANG === 'tr' ? '\\%\\,' + NS(x, 2) : NS(x, 2) + '\\,\\%';
+/* one synthetic beat with its R peak at 0.205 s; the T wave moves with the cycle length */
+function beat(t, rr) {
+  const g = (a, c, s) => a * Math.exp(-0.5 * ((t - c) / s) * ((t - c) / s));
+  return g(0.12, 0.09, 0.022) + g(-0.08, 0.188, 0.008) + g(1.0, 0.205, 0.010) + g(-0.22, 0.222, 0.009) + g(0.28, 0.205 + 0.24 * Math.sqrt(rr), 0.045);
+}
+function line(ctx, pts, col, w, dash) { ctx.save(); ctx.strokeStyle = col; ctx.lineWidth = w || 1.5; if (dash) ctx.setLineDash(dash);
+  ctx.beginPath(); pts.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.stroke(); ctx.restore(); }
+function dot(ctx, x, y, r, col) { ctx.save(); ctx.fillStyle = col; ctx.beginPath(); ctx.arc(x, y, r, 0, 2 * Math.PI); ctx.fill(); ctx.restore(); }
+function label(ctx, s, x, y, col, al, bl) { ctx.save(); ctx.font = '12px ' + cssv('--sans'); ctx.fillStyle = col; ctx.textAlign = al || 'left'; ctx.textBaseline = bl || 'middle'; ctx.fillText(s, x, y); ctx.restore(); }
+function arrow(ctx, x0, y0, x1, y1, col, w) {
+  const a = Math.atan2(y1 - y0, x1 - x0), l = Math.hypot(x1 - x0, y1 - y0); if (l < 2) return;
+  line(ctx, [[x0, y0], [x1, y1]], col, w || 2);
+  ctx.save(); ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(x1, y1);
+  ctx.lineTo(x1 - 9 * Math.cos(a - 0.4), y1 - 9 * Math.sin(a - 0.4)); ctx.lineTo(x1 - 9 * Math.cos(a + 0.4), y1 - 9 * Math.sin(a + 0.4)); ctx.closePath(); ctx.fill(); ctx.restore();
+}
+function ticks(a, b, s) { const r = []; for (let x = Math.ceil(a / s - 1e-9) * s; x <= b + 1e-9; x += s) r.push(R(x, 6)); return r; }
+
+/* normal distribution and the upper tail of the chi-squared distribution (regularised incomplete gamma) */
+function lgamma(x) { const c = [76.18009172947146, -86.50532032941677, 24.01409824083091, -1.231739572450155, 0.1208650973866179e-2, -0.5395239384953e-5];
+  let y = x, t = x + 5.5; t -= (x + 0.5) * Math.log(t); let s = 1.000000000190015; for (let j = 0; j < 6; j++) s += c[j] / ++y; return -t + Math.log(2.5066282746310005 * s / x); }
+function gammq(a, x) {
+  if (x <= 0) return 1;
+  if (x < a + 1) { let ap = a, s = 1 / a, d = s; for (let n = 0; n < 500; n++) { ap += 1; d *= x / ap; s += d; if (Math.abs(d) < Math.abs(s) * 1e-14) break; }
+    return 1 - s * Math.exp(-x + a * Math.log(x) - lgamma(a)); }
+  let b = x + 1 - a, c = 1e300, d = 1 / b, h = d;
+  for (let i = 1; i < 500; i++) { const an = -i * (i - a); b += 2; d = an * d + b; if (Math.abs(d) < 1e-300) d = 1e-300; c = b + an / c; if (Math.abs(c) < 1e-300) c = 1e-300; d = 1 / d; const del = d * c; h *= del; if (Math.abs(del - 1) < 1e-14) break; }
+  return Math.exp(-x + a * Math.log(x) - lgamma(a)) * h;
+}
+const chi2p = (x, df) => gammq(df / 2, x / 2);
+const Phi = z => z < 0 ? 0.5 * gammq(0.5, z * z / 2) : 1 - 0.5 * gammq(0.5, z * z / 2);
+</script>
+<script>/* Week 6: step-by-step calculators of the formula guide */
+(function () {
+const LEC = L('Lecture, worked example', 'Konu anlatımındaki örnek'), UND = TT(L('undefined', 'tanımsız'));
+const AND = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + L(' and ', ' ve ') + a[a.length - 1];
+const Q3 = x => x == null ? UND : N(x, 3);
+function tint(ctx, x, y, w, h, col, a) { ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = col; ctx.fillRect(x, y, w, h); ctx.restore(); }
+function box(ctx, x, y, w, h, col, lw, dash) { ctx.save(); ctx.strokeStyle = col; ctx.lineWidth = lw || 1; if (dash) ctx.setLineDash(dash); ctx.strokeRect(x, y, w, h); ctx.restore(); }
+function text(ctx, s, x, y, col, al, size, bold, font) { ctx.save(); ctx.font = (bold ? '600 ' : '') + (size || 12) + 'px ' + (font || cssv('--sans')); ctx.fillStyle = col; ctx.textAlign = al || 'center'; ctx.textBaseline = 'middle'; ctx.fillText(s, x, y); ctx.restore(); }
+function tw(ctx, s, size) { ctx.save(); ctx.font = (size || 11) + 'px ' + cssv('--sans'); const w = ctx.measureText(s).width; ctx.restore(); return w; }
+function hbars(ctx, w, hh, rows, x0, x1, opt) {
+  const c = COL(), F = frame(ctx, w, hh, Object.assign({x0, x1, y0: 0, y1: rows.length, yt: [], pad: {l: opt.pl || 130, r: 16}}, opt.f || {})), bh = (F.Y(0) - F.Y(1)) * 0.6;
+  rows.forEach(([nm, val, col, show, lab], i) => {
+    const y = F.Y(rows.length - i - 0.5); text(ctx, nm, F.p.l - 8, y, c.ink, 'right');
+    if (!show) return; const xe = F.X(val); tint(ctx, F.X(x0), y - bh / 2, xe - F.X(x0), bh, col, 0.75);
+    const s = lab || T(val, 0); if (xe + 6 + tw(ctx, s) < w - 2) text(ctx, s, xe + 6, y, c.ink, 'left', 11); else text(ctx, s, xe - 6, y, '#fff', 'right', 11);
+  });
+  return F;
+}
+/* two panels side by side on a wide screen, one above the other on a phone */
+function panels(w, hh) { return w >= 560 ? [[0, 0, w / 2 - 8, hh], [w / 2 + 8, 0, w / 2 - 8, hh]] : [[0, 0, w, hh / 2 - 6], [0, hh / 2 + 6, w, hh / 2 - 6]]; }
+function inPanel(ctx, p, f) { ctx.save(); ctx.translate(p[0], p[1]); f(p[2], p[3]); ctx.restore(); }
+
+/* 1. F1 and macro F1 of a rule */
+const DX = [L('HF, heart failure', 'KY, kalp yetersizliği'), L('AF, atrial fibrillation', 'AF, atriyal fibrilasyon'), L('CAD, coronary artery disease', 'KAH, koroner arter hastalığı'),
+  L('HT, hypertension', 'HT, hipertansiyon'), L('DM, diabetes mellitus', 'DM, diyabetes mellitus'), L('CKD, chronic kidney disease', 'KBH, kronik böbrek hastalığı')];
+const DXS = [L('HF', 'KY'), 'AF', L('CAD', 'KAH'), 'HT', 'DM', L('CKD', 'KBH')], F1A = [1.0, 0.32, 0.723, 0.8, 0.587, 0.568];
+const TPN = L('TP', 'DP'), FPN = L('FP', 'YP'), FNN = L('FN', 'YN'), TNN = L('TN', 'DN');
+partSteps('sc-1', {
+  inputs: [
+    {key: 'dx', label: L('Diagnosis', 'Tanı'), options: DX, value: 1},
+    {key: 'tp', label: L('True positives TP', 'Doğru pozitifler DP'), min: 1, max: 400, step: 1, value: 20},
+    {key: 'fp', label: L('False positives FP', 'Yanlış pozitifler YP'), min: 0, max: 400, step: 1, value: 80},
+    {key: 'fn', label: L('False negatives FN', 'Yanlış negatifler YN'), min: 0, max: 400, step: 1, value: 0},
+    {key: 'tn', label: L('True negatives TN', 'Doğru negatifler DN'), min: 1, max: 600, step: 1, value: 300}],
+  presets: [{label: LEC, values: {dx: 1, tp: 20, fp: 80, fn: 0, tn: 300}}, {label: L('AF, hospital A', 'AF, A hastanesi'), values: {dx: 1, tp: 54, fp: 230, fn: 0, tn: 316}},
+    {label: L('CKD, hospital A', 'KBH, A hastanesi'), values: {dx: 5, tp: 27, fp: 0, fn: 41, tn: 532}}],
+  calc: v => { const se = R(v.tp / (v.tp + v.fn), 3), ppv = R(v.tp / (v.tp + v.fp), 3), f1 = R(2 * v.tp / (2 * v.tp + v.fp + v.fn), 3), sp = R(v.tn / (v.tn + v.fp), 3);
+    const f1s = F1A.slice(); f1s[v.dx] = f1; const s6 = R(sum(f1s), 3); return {se, ppv, f1, sp, f1s, s6, mac: R(s6 / 6, 3)}; },
+  steps: (v, Q) => [
+    {t: L('The sensitivity', 'Duyarlılık'), m: TeX`\mathrm{Se} = \frac{${TPN}}{${TPN} + ${FNN}} = \frac{${v.tp}}{${v.tp} + ${v.fn}} = ${N(Q.se, 3)}`},
+    {t: L('The positive predictive value', 'Pozitif öngörü değeri'), m: TeX`\mathrm{PPV} = \frac{${TPN}}{${TPN} + ${FPN}} = \frac{${v.tp}}{${v.tp} + ${v.fp}} = ${N(Q.ppv, 3)}`},
+    {t: 'F1', x: L('The counts give the harmonic mean of Se and PPV without rounding the two first.', 'Sayılarla, Se ve PPV önce yuvarlanmadan bu iki değerin harmonik ortalaması elde edilmektedir.'),
+     m: TeX`F_1 = \frac{2 \times ${v.tp}}{2 \times ${v.tp} + ${v.fp} + ${v.fn}} = \frac{${2 * v.tp}}{${2 * v.tp + v.fp + v.fn}} = ${N(Q.f1, 3)}`,
+     q: {label: L('F1, three decimals:', 'F1, üç ondalık basamakla:'), ans: Q.f1, tol: 0.0006}},
+    {t: L('The specificity for comparison', 'Karşılaştırma için özgüllük'), m: TeX`\mathrm{Sp} = \frac{${TNN}}{${TNN} + ${FPN}} = \frac{${v.tn}}{${v.tn} + ${v.fp}} = ${N(Q.sp, 3)}`,
+     r: L(`Sensitivity ${T(Q.se, 3)}, PPV ${T(Q.ppv, 3)} and specificity ${T(Q.sp, 3)} give an F1 of ${T(Q.f1, 3)}.`, `${T(Q.se, 3)} duyarlılık, ${T(Q.ppv, 3)} PPV ve ${T(Q.sp, 3)} özgüllükle F1 değeri ${T(Q.f1, 3)} olmaktadır.`)},
+    {t: L('The macro F1 of the six diagnoses', 'Altı tanının makro F1 değeri'), x: L(`The F1 above replaces the F1 of ${DXS[v.dx]} in the table of hospital A.`, `Yukarıdaki F1 değeri, A hastanesinin tablosunda ${DXS[v.dx]} için verilen F1 değerinin yerine yazılmaktadır.`),
+     m: TeX`\text{${L('macro', 'makro')}}\ F_1 = \frac{${Q.f1s.map(t => N(t, 3)).join(' + ')}}{6} = \frac{${N(Q.s6, 3)}}{6} = ${N(Q.mac, 3)}`,
+     q: {label: L('Macro F1, three decimals:', 'Makro F1, üç ondalık basamakla:'), ans: Q.mac, tol: 0.0006},
+     r: L(`With this F1 for ${DXS[v.dx]}, the macro F1 is ${T(Q.mac, 3)}; the table of hospital A gives 0.666.`, `${DXS[v.dx]} için bu F1 değeriyle makro F1 ${T(Q.mac, 3)} olmaktadır; A hastanesinin tablosundaki değer 0,666'dır.`)}
+  ],
+  viz: {aspect: w => w < 560 ? 0.95 : 0.34, label: L('The four measures of the diagnosis and the F1 of the six diagnoses', 'Tanının dört ölçütü ve altı tanının F1 değerleri'),
+    legend: () => [[L('this diagnosis', 'bu tanı'), 'var(--accent)'], [L('table of hospital A', 'A hastanesinin tablosu'), 'var(--steel)'], [L('macro F1', 'makro F1'), 'var(--ink)']],
+    draw: (ctx, w, hh, v, Q, k) => {
+      const c = COL(), P = panels(w, hh);
+      inPanel(ctx, P[0], (pw, ph) => hbars(ctx, pw, ph, [['Se', Q.se, c.blue, k >= 0, T(Q.se, 3)], ['PPV', Q.ppv, c.blue, k >= 1, T(Q.ppv, 3)], ['F1', Q.f1, c.accent, k >= 2, T(Q.f1, 3)], ['Sp', Q.sp, c.steel, k >= 3, T(Q.sp, 3)]],
+        0, 1, {pl: 44, f: {xt: ticks(0, 1, 0.25), dx: 2}}));
+      inPanel(ctx, P[1], (pw, ph) => { const X = x => 50 + x * (pw - 66), top = 12, bot = ph - 36;
+        if (k >= 4) { line(ctx, [[X(Q.mac), top], [X(Q.mac), bot]], c.ink, 1.4, [5, 4]); }
+        hbars(ctx, pw, ph, Q.f1s.map((t, i) => [DXS[i], t, i === v.dx ? c.accent : c.steel, true, T(t, 3)]), 0, 1, {pl: 50, f: {xt: ticks(0, 1, 0.25), dx: 2}});
+        if (k >= 4) text(ctx, L('macro ', 'makro ') + T(Q.mac, 3), X(Q.mac), ph - 8, c.ink, 'center', 11, true); });
+    }}
+});
+
+/* 2. The TF-IDF weight of a term */
+const DOCS = [['atriyal', 'fibrilasyon', 'izlenmedi'], ['atriyal', 'fibrilasyon', 'apiksaban', 'başlandı'], ['hipertansiyon', 'amlodipin', 'başlandı']];
+const DF = t => DOCS.filter(d => d.includes(t)).length;
+partSteps('sc-2', {
+  inputs: [
+    {key: 'doc', label: L('Summary', 'Epikriz'), options: [L('1: "Atriyal fibrilasyon izlenmedi."', '1: "Atriyal fibrilasyon izlenmedi."'), L('2: "Atriyal fibrilasyon. Apiksaban başlandı."', '2: "Atriyal fibrilasyon. Apiksaban başlandı."'), L('3: "Hipertansiyon. Amlodipin başlandı."', '3: "Hipertansiyon. Amlodipin başlandı."')], value: 0},
+    {key: 'tf1', label: L('Occurrences of the first word', 'İlk kelimenin geçme sayısı'), min: 1, max: 10, step: 1, value: 1},
+    {key: 'lg', label: L('Term frequency', 'Terim sıklığı'), options: [L('count, as in the formula', 'formüldeki gibi sayı'), L('1 + ln tf, as in the code of the course', 'derste verilen koddaki gibi 1 + ln tf')], value: 0},
+    {key: 'ex', label: L('Further summaries without these words', 'Bu kelimeleri içermeyen ek epikrizler'), min: 0, max: 97, step: 1, value: 0}],
+  presets: [{label: L('Summary 1 (lecture)', '1. epikriz (konu anlatımı)'), values: {doc: 0, tf1: 1, lg: 0, ex: 0}}, {label: L('Summary 2', '2. epikriz'), values: {doc: 1, tf1: 1, lg: 0, ex: 0}},
+    {label: L('"atriyal" ten times, 1 + ln tf', '"atriyal" on kez, 1 + ln tf'), values: {doc: 0, tf1: 10, lg: 1, ex: 0}}],
+  calc: v => { const N0 = 3 + v.ex, terms = DOCS[v.doc], rows = terms.map((t, i) => { const tf = i === 0 ? v.tf1 : 1, tv = v.lg ? R(1 + Math.log(tf), 3) : tf, df = DF(t), idf = R(Math.log((1 + N0) / (1 + df)) + 1, 3), w = R(tv * idf, 3);
+      return {t, tf, tv, df, idf, w, sq: R(w * w, 3)}; });
+    const ss = R(sum(rows.map(r => r.sq)), 3), len = R(Math.sqrt(ss), 3); rows.forEach(r => { r.h = R(r.w / len, 3); });
+    const top = rows.reduce((a, b) => b.h > a.h ? b : a); return {N0, rows, ss, len, top}; },
+  steps: (v, Q) => [
+    {t: L('The inverse document frequencies', 'Ters belge sıklıkları'), x: L(`There are \\(N = ${Q.N0}\\) summaries, and \\(\\mathrm{df}\\) counts the summaries that contain the term.`, `\\(N = ${Q.N0}\\) epikriz bulunmaktadır; \\(\\mathrm{df}\\), terimi içeren epikriz sayısıdır.`),
+     m: TeX`\begin{aligned} ${Q.rows.map(r => `\\mathrm{idf}_{\\text{${r.t}}} &= \\ln\\frac{1 + ${Q.N0}}{1 + ${r.df}} + 1 = ${N(r.idf, 3)}`).join(' \\\\ ')} \end{aligned}`},
+    {t: L('The weights', 'Ağırlıklar'), m: TeX`\begin{aligned} ${Q.rows.map(r => `w_{\\text{${r.t}}} &= ` + (v.lg && r.tf > 1 ? `(1 + \\ln ${r.tf}) \\times ${N(r.idf, 3)} = ${N(r.tv, 3)} \\times ${N(r.idf, 3)}` : `${r.tf} \\times ${N(r.idf, 3)}`) + ` = ${N(r.w, 3)}`).join(' \\\\ ')} \end{aligned}`},
+    {t: L('The length of the vector', 'Vektörün uzunluğu'), m: TeX`\begin{aligned} &\sqrt{${Q.rows.map(r => N(r.w, 3) + '^2').join(' + ')}} \\ &= \sqrt{${Q.rows.map(r => N(r.sq, 3)).join(' + ')}} = \sqrt{${N(Q.ss, 3)}} = ${N(Q.len, 3)} \end{aligned}`,
+     q: {label: L('Length of the vector, three decimals:', 'Vektörün uzunluğu, üç ondalık basamakla:'), ans: Q.len, tol: 0.0006}},
+    {t: L('The scaled weights', 'Ölçeklenmiş ağırlıklar'), m: TeX`\begin{aligned} ${Q.rows.map(r => `\\hat{w}_{\\text{${r.t}}} &= ${N(r.w, 3)} / ${N(Q.len, 3)} = ${N(r.h, 3)}`).join(' \\\\ ')} \end{aligned}`,
+     q: {label: L(`Scaled weight of "${Q.rows[Q.rows.length - 1].t}", three decimals:`, `"${Q.rows[Q.rows.length - 1].t}" teriminin ölçeklenmiş ağırlığı, üç ondalık basamakla:`), ans: Q.rows[Q.rows.length - 1].h, tol: 0.0006},
+     r: L(`The largest weight, ${T(Q.top.h, 3)}, belongs to "${Q.top.t}".`, `En büyük ağırlık ${T(Q.top.h, 3)} ile "${Q.top.t}" teriminde bulunmaktadır.`)}
+  ],
+  viz: {aspect: w => w < 560 ? 0.62 : 0.3, label: L('The weights of the terms before and after scaling', 'Terimlerin ölçeklemeden önceki ve sonraki ağırlıkları'),
+    legend: () => [[L('weight tf × idf', 'ağırlık tf × idf'), 'var(--steel)'], [L('scaled weight', 'ölçeklenmiş ağırlık'), 'var(--accent)']],
+    draw: (ctx, w, hh, v, Q, k) => {
+      const c = COL(), rows = Q.rows, mx = Math.max(1, ...rows.map(r => r.w)), x1 = Math.ceil(mx * 1.15 * 2) / 2;
+      const F = frame(ctx, w, hh, {x0: 0, x1, y0: 0, y1: rows.length, xt: ticks(0, x1, x1 > 6 ? 2 : (x1 > 3 ? 1 : 0.5)), dx: x1 > 3 ? 0 : 1, yt: [], pad: {l: 112, r: 16}}), bh = (F.Y(0) - F.Y(1)) * 0.34;
+      rows.forEach((r, i) => { const y = F.Y(rows.length - i - 0.5); text(ctx, r.t, F.p.l - 8, y, c.ink, 'right');
+        if (k >= 1) { tint(ctx, F.X(0), y - bh - 1, F.X(r.w) - F.X(0), bh, c.steel, 0.6); text(ctx, T(r.w, 3), F.X(r.w) + 5, y - bh / 2 - 1, c.steel, 'left', 11); }
+        if (k >= 3) { tint(ctx, F.X(0), y + 1, F.X(r.h) - F.X(0), bh, c.accent, 0.85); text(ctx, T(r.h, 3), F.X(r.h) + 5, y + bh / 2 + 1, c.accent, 'left', 11, true); } });
+    }}
+});
+
+/* 3. Pointwise mutual information and cosine similarity */
+const NP = 10000;
+partSteps('sc-3', {
+  inputs: [
+    {key: 'nab', label: L('Pairs of a and b', 'a ve b çiftleri'), min: 0, max: 50, step: 1, value: 8},
+    {key: 'na', label: L('Pairs with a ("apiksaban")', 'a içeren çiftler ("apiksaban")'), min: 10, max: 500, step: 10, value: 100},
+    {key: 'nb', label: L('Pairs with b ("edoksaban")', 'b içeren çiftler ("edoksaban")'), min: 10, max: 500, step: 10, value: 80},
+    ...['u₁', 'u₂', 'u₃', 'v₁', 'v₂', 'v₃'].map((s, i) => ({key: 'c' + i, label: s, min: -1, max: 1, step: 0.1, value: [0.8, 0.6, 0, 0.6, 0.8, 0][i], d: 1}))],
+  presets: [{label: LEC, values: {nab: 8, na: 100, nb: 80, c0: 0.8, c1: 0.6, c2: 0, c3: 0.6, c4: 0.8, c5: 0}},
+    {label: L('Meeting by chance, opposite vectors', 'Rastlantıyla karşılaşma, zıt vektörler'), values: {nab: 1, na: 100, nb: 100, c0: 0.8, c1: 0.6, c2: 0, c3: -0.8, c4: -0.6, c5: 0}},
+    {label: L('Never together, perpendicular vectors', 'Hiç bir arada değil, dik vektörler'), values: {nab: 0, na: 100, nb: 80, c0: 0.8, c1: 0.6, c2: 0, c3: 0, c4: 0, c5: 1}}],
+  calc: v => { const pab = v.nab / NP, pa = v.na / NP, pb = v.nb / NP, pp = R(pa * pb, 8), exp = R(v.na * v.nb / NP, 2), ratio = v.nab ? R(pab / pp, 3) : 0, pmi = v.nab ? R(Math.log(ratio), 3) : null;
+    const u = [v.c0, v.c1, v.c2].map(t => R(t, 1)), w = [v.c3, v.c4, v.c5].map(t => R(t, 1)), pr = u.map((t, i) => R(t * w[i], 2)), dot = R(sum(pr), 2);
+    const su = R(sum(u.map(t => t * t)), 2), sv = R(sum(w.map(t => t * t)), 2), lu = R(Math.sqrt(su), 3), lv = R(Math.sqrt(sv), 3), cs = lu && lv ? R(dot / R(lu * lv, 3), 3) : null;
+    return {pab, pa, pb, pp, exp, ratio, pmi, ppmi: pmi == null ? 0 : Math.max(0, pmi), u, w, pr, dot, su, sv, lu, lv, luv: R(lu * lv, 3), cs, ang: cs == null ? null : R(Math.acos(clamp(cs, -1, 1)) * 180 / Math.PI, 1)}; },
+  steps: (v, Q) => [
+    {t: L('The shares of the pairs', 'Çiftlerin oranları'), m: TeX`P(a, b) = \frac{${v.nab}}{${N(NP, 0)}} = ${NS(Q.pab, 6)}${QS}P(a)\,P(b) = ${NS(Q.pa, 4)} \times ${NS(Q.pb, 4)} = ${NS(Q.pp, 8)}`},
+    {t: L('The pointwise mutual information', 'Noktasal karşılıklı bilgi'),
+     x: Q.pmi == null ? L('The pair never occurs: \\(\\ln 0 = -\\infty\\), and the PPMI is set to 0.', 'Çift hiç geçmemektedir: \\(\\ln 0 = -\\infty\\) olduğu için PPMI 0 yapılmaktadır.')
+       : (Q.pmi < 0 ? L('The PMI is negative, so the PPMI is set to 0.', 'PMI negatif olduğu için PPMI 0 yapılmaktadır.') : null),
+     m: Q.pmi == null ? TeX`\mathrm{PMI} = \ln\frac{0}{${NS(Q.pp, 8)}} = -\infty${QS}\mathrm{PPMI} = 0` : TeX`\mathrm{PMI} = \ln\frac{${NS(Q.pab, 6)}}{${NS(Q.pp, 8)}} = \ln ${NS(Q.ratio, 3)} = ${N(Q.pmi, 3)}`,
+     q: Q.pmi == null ? null : {label: L('PMI, three decimals:', 'PMI, üç ondalık basamakla:'), ans: Q.pmi, tol: 0.0006},
+     r: L(`The words meet in ${v.nab} pairs, while chance would give ${TS(Q.exp, 2)}.`, `Kelimeler ${v.nab} çiftte bir arada geçmektedir; rastlantıyla ${TS(Q.exp, 2)} çift beklenmektedir.`)},
+    {t: L('The dot product', 'Skaler çarpım'), m: TeX`\mathbf{u}\cdot\mathbf{v} = ${Q.u.map((t, i) => (i ? ' + ' : '') + P(t, 1) + ' \\times ' + P(Q.w[i], 1)).join('')} = ${Q.pr.map((t, i) => i ? S(t, 2) : N(t, 2)).join('')} = ${N(Q.dot, 2)}`},
+    {t: L('The lengths of the vectors', 'Vektörlerin uzunlukları'), m: TeX`\begin{aligned} \lVert\mathbf{u}\rVert &= \sqrt{${Q.u.map(t => P(t, 1) + '^2').join(' + ')}} = \sqrt{${N(Q.su, 2)}} = ${N(Q.lu, 3)} \\ \lVert\mathbf{v}\rVert &= \sqrt{${Q.w.map(t => P(t, 1) + '^2').join(' + ')}} = \sqrt{${N(Q.sv, 2)}} = ${N(Q.lv, 3)} \end{aligned}`},
+    {t: L('The cosine', 'Kosinüs'), m: Q.cs == null ? TeX`\cos(\mathbf{u}, \mathbf{v}) = \frac{${N(Q.dot, 2)}}{0} \quad ${UND}` : TeX`\cos(\mathbf{u}, \mathbf{v}) = \frac{${N(Q.dot, 2)}}{${N(Q.lu, 3)} \times ${N(Q.lv, 3)}} = \frac{${N(Q.dot, 2)}}{${N(Q.luv, 3)}} = ${N(Q.cs, 3)}`,
+     q: Q.cs == null ? null : {label: L('Cosine, three decimals:', 'Kosinüs, üç ondalık basamakla:'), ans: Q.cs, tol: 0.0006},
+     r: Q.cs == null ? L('A vector of length 0 has no direction, so the cosine is undefined.', 'Uzunluğu 0 olan bir vektörün yönü olmadığı için kosinüs tanımsızdır.')
+       : L(`The angle between the two vectors is ${T(Q.ang, 1)}°.`, `İki vektör arasındaki açı ${T(Q.ang, 1)}°'dir.`)}
+  ],
+  viz: {aspect: w => w < 560 ? 1.0 : 0.36, label: L('Observed and expected pairs, and the angle between the two vectors', 'Gözlenen ve beklenen çiftler ile iki vektör arasındaki açı'),
+    legend: () => [[L('observed pairs', 'gözlenen çiftler'), 'var(--accent)'], [L('expected by chance', 'rastlantıyla beklenen'), 'var(--steel)'], ['u', 'var(--accent)'], ['v', 'var(--blue)']],
+    draw: (ctx, w, hh, v, Q, k) => {
+      const c = COL(), P2 = panels(w, hh);
+      inPanel(ctx, P2[0], (pw, ph) => { const top = Math.max(4, Math.ceil(Math.max(v.nab, Q.exp) * 1.2));
+        const F = frame(ctx, pw, ph, {x0: 0, x1: 2, y0: 0, y1: top, xt: [], yt: ticks(0, top, top > 20 ? 10 : (top > 8 ? 2 : 1)), yl: L('pairs', 'çiftler'), pad: {b: 26}});
+        [[v.nab, c.accent, L('observed', 'gözlenen'), k >= 0], [Q.exp, c.steel, L('chance', 'rastlantı'), k >= 0]].forEach(([val, col, lab, sh], i) => { const x = F.X(i + 0.5), bw = (F.X(1) - F.X(0)) * 0.5;
+          if (sh) { tint(ctx, x - bw / 2, F.Y(val), bw, F.Y(0) - F.Y(val), col, 0.8); text(ctx, TS(val, 2), x, F.Y(val) - 9, c.ink, 'center', 11); } text(ctx, lab, x, ph - 12, c.steel, 'center', 11); });
+        if (k >= 1) text(ctx, Q.pmi == null ? 'PMI = −∞' : 'PMI = ' + T(Q.pmi, 3), pw - 10, 22, c.ink, 'right', 13, true); });
+      inPanel(ctx, P2[1], (pw, ph) => { const cx = pw / 2, cy = ph * 0.62, r = Math.min(pw * 0.34, ph * 0.5);
+        line(ctx, [[cx - r - 10, cy], [cx + r + 10, cy]], c.line, 1); ctx.save(); ctx.strokeStyle = c.grid; ctx.beginPath(); ctx.arc(cx, cy, r, Math.PI, 2 * Math.PI); ctx.stroke(); ctx.restore();
+        arrow(ctx, cx, cy, cx + r, cy, c.accent, 2.4); text(ctx, 'u', cx + r + 4, cy + 12, c.accent, 'left', 13, true);
+        if (Q.cs == null) { text(ctx, L('cosine undefined', 'kosinüs tanımsız'), cx, cy - r / 2, c.bad, 'center', 12, true); return; }
+        if (k >= 2) { const a = Q.ang * Math.PI / 180; arrow(ctx, cx, cy, cx + r * Math.cos(a), cy - r * Math.sin(a), c.blue, 2.4); text(ctx, 'v', cx + (r + 12) * Math.cos(a), cy - (r + 12) * Math.sin(a), c.blue, 'center', 13, true);
+          if (k >= 4) { ctx.save(); ctx.strokeStyle = c.ink; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(cx, cy, r * 0.3, -a, 0); ctx.stroke(); ctx.restore();
+            text(ctx, (LANG === 'tr' ? 'açı ' : 'angle ') + T(Q.ang, 1) + '°', cx, cy + 20, c.ink, 'center', 12); text(ctx, 'cos = ' + T(Q.cs, 3), cx, cy + 38, c.ink, 'center', 12, true); } } });
+    }}
+});
+
+/* 4. The number of parameters of a BERT model */
+const LS = [128, 256, 512], DS = [64, 128, 256, 384, 512, 768, 1024], FFS = [256, 512, 1024, 1536, 2048, 3072, 4096];
+const MIO = x => L(TS(x / 1e6, 2) + ' million', TS(x / 1e6, 2) + ' milyon');
+partSteps('sc-4', {
+  inputs: [
+    {key: 'V', label: L('Tokens in the vocabulary V', 'Sözlükteki token sayısı V'), min: 1000, max: 100000, step: 1, value: 32000},
+    {key: 'L', label: L('Positions L', 'Konum sayısı L'), options: LS.map(String), value: 2},
+    {key: 'd', label: L('Length of a token vector d', 'Token vektörünün boyu d'), options: DS.map(String), value: 1},
+    {key: 'f', label: L('Inner size of the feed-forward network', 'İleri beslemeli ağın ara katmanı'), options: FFS.map(String), value: 1},
+    {key: 'n', label: L('Transformer layers N', 'Transformer katmanları N'), min: 1, max: 24, step: 1, value: 2}],
+  presets: [{label: L('Small Turkish model (lecture)', 'Küçük Türkçe model (konu anlatımı)'), values: {V: 32000, L: 2, d: 1, f: 1, n: 2}},
+    {label: L('BioBERT (lecture)', 'BioBERT (konu anlatımı)'), values: {V: 28996, L: 2, d: 5, f: 5, n: 12}},
+    {label: L('Small model, 12 layers', 'Küçük model, 12 katman'), values: {V: 32000, L: 2, d: 1, f: 1, n: 12}}],
+  calc: v => { const Lp = LS[v.L], d = DS[v.d], ff = FFS[v.f], emb = d * (v.V + Lp + 4), a = 4 * d * d, b = 2 * d * ff, cc = 9 * d, lay = a + b + cc + ff, layers = v.n * lay, pool = d * d + d, P = emb + layers + pool;
+    return {Lp, d, ff, emb, a, b, cc, lay, layers, pool, P, pe: R(emb / P * 100, 1), pl: R(layers / P * 100, 1)}; },
+  steps: (v, Q) => [
+    {t: L('The tables of vectors', 'Vektör tabloları'), m: TeX`d\,(V + L + 4) = ${Q.d} \times (${N(v.V, 0)} + ${Q.Lp} + 4) = ${N(Q.emb, 0)}`},
+    {t: L('One Transformer layer', 'Bir Transformer katmanı'), m: TeX`\begin{aligned} &4 \times ${Q.d}^2 + 2 \times ${Q.d} \times ${Q.ff} + 9 \times ${Q.d} + ${Q.ff} \\ &= ${N(Q.a, 0)} + ${N(Q.b, 0)} + ${N(Q.cc, 0)} + ${N(Q.ff, 0)} = ${N(Q.lay, 0)} \end{aligned}`},
+    {t: L('All layers', 'Bütün katmanlar'), m: TeX`${v.n} \times ${N(Q.lay, 0)} = ${N(Q.layers, 0)}`},
+    {t: L('The last layer', 'Son katman'), m: TeX`d^2 + d = ${Q.d}^2 + ${Q.d} = ${N(Q.pool, 0)}`},
+    {t: L('The total', 'Toplam'), m: TeX`P = ${N(Q.emb, 0)} + ${N(Q.layers, 0)} + ${N(Q.pool, 0)} = ${N(Q.P, 0)}`,
+     q: {label: L('Parameters of the model:', 'Modelin parametre sayısı:'), ans: Q.P, tol: 0.5},
+     r: L(`The model holds about ${MIO(Q.P)} parameters: ${TS(Q.pe, 1)} percent in the tables of vectors and ${TS(Q.pl, 1)} percent in the layers.`,
+       `Modelde yaklaşık ${MIO(Q.P)} parametre bulunmaktadır: Parametrelerin yüzde ${TS(Q.pe, 1)} kadarı vektör tablolarında, yüzde ${TS(Q.pl, 1)} kadarı katmanlardadır.`)}
+  ],
+  viz: {aspect: 0.24, label: L('The parameters in the parts of the model', 'Modelin bölümlerindeki parametreler'),
+    draw: (ctx, w, hh, v, Q, k) => { const c = COL(), mx = Math.max(Q.emb, Q.layers, Q.pool), x1 = mx * 1.02;
+      hbars(ctx, w, hh, [[L('tables of vectors', 'vektör tabloları'), Q.emb, c.blue, k >= 0, MIO(Q.emb)], [L('layers', 'katmanlar'), Q.layers, c.teal, k >= 2, MIO(Q.layers)], [L('last layer', 'son katman'), Q.pool, c.orange, k >= 3, MIO(Q.pool)]],
+        0, x1, {pl: w < 500 ? 104 : 130, f: {xt: [], xl: L('parameters', 'parametreler')}}); }}
+});
+
+/* 5. Precision, recall and F1 at the level of entities */
+partSteps('sc-5', {
+  inputs: [
+    {key: 'c', label: L('Exact matches', 'Tam eşleşmeler'), min: 0, max: 10, step: 1, value: 2},
+    {key: 'b', label: L('Entities with a wrong boundary', 'Sınırı yanlış olan varlıklar'), min: 0, max: 10, step: 1, value: 1},
+    {key: 's', label: L('Predictions that match nothing', 'Hiçbir açıklamayla eşleşmeyen tahminler'), min: 0, max: 10, step: 1, value: 0},
+    {key: 'm', label: L('Missed entities', 'Bulunamayan varlıklar'), min: 0, max: 10, step: 1, value: 0},
+    {key: 'mode', label: L('Match', 'Eşleşme'), options: [L('exact, as in the course', 'derste olduğu gibi tam'), L('partial', 'kısmi')], value: 0}],
+  presets: [{label: LEC, values: {c: 2, b: 1, s: 0, m: 0, mode: 0}}, {label: L('The same with a partial match', 'Kısmi eşleşmeyle aynı örnek'), values: {c: 2, b: 1, s: 0, m: 0, mode: 1}},
+    {label: L('A spurious and a missed entity', 'Fazladan bulunan ve gözden kaçan birer varlık'), values: {c: 6, b: 1, s: 1, m: 1, mode: 0}}],
+  calc: v => { const ex = v.mode === 0, tp = ex ? v.c : v.c + v.b, fp = ex ? v.s + v.b : v.s, fn = ex ? v.m + v.b : v.m;
+    const pr = tp + fp ? R(tp / (tp + fp), 3) : null, rc = tp + fn ? R(tp / (tp + fn), 3) : null, f1 = 2 * tp + fp + fn ? R(2 * tp / (2 * tp + fp + fn), 3) : null; return {ex, tp, fp, fn, pr, rc, f1}; },
+  steps: (v, Q) => [
+    {t: L('The counts', 'Sayılar'), x: Q.ex ? L('Under exact match, an entity with a wrong boundary is a false positive and leaves a false negative.', 'Tam eşleşmede sınırı yanlış olan bir varlık yanlış pozitif sayılmakta ve bir yanlış negatif bırakmaktadır.')
+       : L('Under partial match, an entity with a wrong boundary counts as found.', 'Kısmi eşleşmede sınırı yanlış olan bir varlık bulunmuş sayılmaktadır.'),
+     m: Q.ex ? TeX`${TPN} = ${v.c}${QS}${FPN} = ${v.s} + ${v.b} = ${Q.fp}${QS}${FNN} = ${v.m} + ${v.b} = ${Q.fn}` : TeX`${TPN} = ${v.c} + ${v.b} = ${Q.tp}${QS}${FPN} = ${Q.fp}${QS}${FNN} = ${Q.fn}`},
+    {t: L('The precision', 'Kesinlik'), m: Q.pr == null ? TeX`\mathrm{${L('precision', 'kesinlik')}} = \frac{0}{0} \quad ${UND}` : TeX`\mathrm{${L('precision', 'kesinlik')}} = \frac{${Q.tp}}{${Q.tp} + ${Q.fp}} = ${N(Q.pr, 3)}`},
+    {t: L('The recall', 'Duyarlılık'), m: Q.rc == null ? TeX`\mathrm{${L('recall', 'duyarlılık')}} = \frac{0}{0} \quad ${UND}` : TeX`\mathrm{${L('recall', 'duyarlılık')}} = \frac{${Q.tp}}{${Q.tp} + ${Q.fn}} = ${N(Q.rc, 3)}`},
+    {t: 'F1', m: Q.f1 == null ? TeX`F_1 = \frac{0}{0} \quad ${UND}` : TeX`F_1 = \frac{2 \times ${Q.tp}}{2 \times ${Q.tp} + ${Q.fp} + ${Q.fn}} = \frac{${2 * Q.tp}}{${2 * Q.tp + Q.fp + Q.fn}} = ${N(Q.f1, 3)}`,
+     q: Q.f1 == null ? null : {label: L('F1, three decimals:', 'F1, üç ondalık basamakla:'), ans: Q.f1, tol: 0.0006},
+     r: Q.f1 == null ? L('There is no entity at all, so the three measures are undefined.', 'Hiç varlık bulunmadığı için üç ölçüt de tanımsızdır.')
+       : L(`Precision ${Q.pr == null ? 'undefined' : T(Q.pr, 3)}, recall ${Q.rc == null ? 'undefined' : T(Q.rc, 3)}, F1 ${T(Q.f1, 3)}.`, `Kesinlik ${Q.pr == null ? 'tanımsız' : T(Q.pr, 3)}, duyarlılık ${Q.rc == null ? 'tanımsız' : T(Q.rc, 3)}, F1 ${T(Q.f1, 3)} olmaktadır.`)}
+  ],
+  viz: {aspect: w => w < 560 ? 0.55 : 0.22, label: L('The annotated and the predicted entities', 'Açıklanmış ve tahmin edilen varlıklar'),
+    legend: () => [[L('exact match', 'tam eşleşme'), 'var(--ok)'], [L('wrong boundary', 'yanlış sınır'), 'var(--orange)'], [L('prediction without annotation', 'açıklaması olmayan tahmin'), 'var(--bad)'], [L('missed entity', 'bulunamayan varlık'), 'var(--steel)']],
+    draw: (ctx, w, hh, v, Q, k) => {
+      const c = COL(), items = [...Array(v.c).fill('c'), ...Array(v.b).fill('b'), ...Array(v.s).fill('s'), ...Array(v.m).fill('m')], n = Math.max(items.length, 1);
+      const pl = w < 500 ? 78 : 96, slot = (w - pl - 10) / n, bw = Math.min(46, slot * 0.78), ya = hh * 0.22, yp = hh * 0.62, bh = Math.min(26, hh * 0.2);
+      text(ctx, L('annotation', 'açıklama'), pl - 8, ya + bh / 2, c.ink, 'right', 12); text(ctx, L('prediction', 'tahmin'), pl - 8, yp + bh / 2, c.ink, 'right', 12);
+      items.forEach((t, i) => { const x = pl + slot * i + (slot - bw) / 2, col = {c: c.ok, b: c.orange, s: c.bad, m: c.steel}[t];
+        if (t !== 's') { tint(ctx, x, ya, bw, bh, col, 0.75); }
+        if (t !== 'm') { const dx = t === 'b' ? bw * 0.28 : 0; tint(ctx, x + dx, yp, bw - dx, bh, col, t === 'b' ? 0.55 : 0.75); }
+        if (t === 'c' || t === 'b') { const ok = t === 'c' || !Q.ex; line(ctx, [[x + bw / 2, ya + bh + 2], [x + bw / 2 + (t === 'b' ? bw * 0.14 : 0), yp - 2]], ok ? c.ok : c.bad, 1.6, ok ? null : [3, 3]); } });
+      if (k >= 3 && Q.f1 != null) text(ctx, 'F1 = ' + T(Q.f1, 3), w - 8, hh - 10, c.ink, 'right', 12, true);
+    }}
+});
+
+/* 6. The similarity of two spellings */
+const TERMS = [['kalp yetersizliği', 0], ['kalp yetmezliği', 0], ['konjestif kalp yetmezliği', 0], ['ky', 0], ['kky', 0], ['atriyal fibrilasyon', 1], ['af', 1], ['afib', 1],
+  ['koroner arter hastalığı', 2], ['kah', 2], ['iskemik kalp hastalığı', 2], ['miyokard enfarktüsü', 2], ['akut koroner sendrom', 2], ['hipertansiyon', 3], ['ht', 3],
+  ['diyabet', 4], ['diyabetes mellitus', 4], ['dm', 4], ['kronik böbrek hastalığı', 5], ['kronik böbrek yetmezliği', 5], ['kbh', 5], ['kby', 5]];
+const DXL = [L('heart failure', 'kalp yetersizliği'), L('atrial fibrillation', 'atriyal fibrilasyon'), L('coronary artery disease', 'koroner arter hastalığı'), L('hypertension', 'hipertansiyon'), L('diabetes mellitus', 'diyabetes mellitus'), L('chronic kidney disease', 'kronik böbrek hastalığı')];
+const LAB = ['HF', 'AF', 'CAD', 'HT', 'DM', 'CKD'];
+const ENT = ['hipertansyon', 'kk', 'hipotansiyon', 'miyokard infarktüsü', 'kalp yetmezligi', 'hipertrofi', 'pulmoner hipertansiyon'];
+/* matching runs as in difflib.SequenceMatcher: the longest common run (earliest in a, then in b), then the same on both sides */
+function runs(a, b) {
+  const out = [];
+  (function rec(alo, ahi, blo, bhi) {
+    let bi = alo, bj = blo, bk = 0, j2 = {};
+    for (let i = alo; i < ahi; i++) { const nj = {}; for (let j = blo; j < bhi; j++) if (a[i] === b[j]) { const k = (j2[j - 1] || 0) + 1; nj[j] = k; if (k > bk) { bi = i - k + 1; bj = j - k + 1; bk = k; } } j2 = nj; }
+    if (!bk) return; if (alo < bi && blo < bj) rec(alo, bi, blo, bj); out.push([bi, bj, bk]); if (bi + bk < ahi && bj + bk < bhi) rec(bi + bk, ahi, bj + bk, bhi);
+  })(0, a.length, 0, b.length);
+  const m = []; out.forEach(r => { const p = m[m.length - 1]; if (p && p[0] + p[2] === r[0] && p[1] + p[2] === r[1]) p[2] += r[2]; else m.push(r.slice()); }); return m;
+}
+const ratio = (a, b) => 2 * sum(runs(a, b).map(r => r[2])) / (a.length + b.length);
+partSteps('sc-6', {
+  inputs: [
+    {key: 'e', label: L('Entity found by the model', 'Modelin bulduğu varlık'), options: ENT, value: 0},
+    {key: 't', label: L('Word of the dictionary', 'Sözlük kelimesi'), options: [L('the most similar word, as in the course', 'derste olduğu gibi en benzer kelime'), ...TERMS.map(t => t[0])], value: 0},
+    {key: 'th', label: L('Threshold', 'Eşik'), min: 0.5, max: 1, step: 0.05, value: 0.8, d: 2}],
+  presets: [{label: L('"hipertansyon" (lecture)', '"hipertansyon" (konu anlatımı)'), values: {e: 0, t: 0, th: 0.8}}, {label: L('"kk" (lecture)', '"kk" (konu anlatımı)'), values: {e: 1, t: 0, th: 0.8}},
+    {label: L('"hipotansiyon" (lecture)', '"hipotansiyon" (konu anlatımı)'), values: {e: 2, t: 0, th: 0.8}}],
+  calc: v => { const a = ENT[v.e]; let ti;
+    if (v.t === 0) { let best = -1; TERMS.forEach((t, i) => { const r = ratio(a, t[0]); if (r > best + 1e-12 || (Math.abs(r - best) < 1e-12 && LAB[t[1]] > LAB[TERMS[ti][1]])) { best = r; ti = i; } }); } else ti = v.t - 1;
+    const b = TERMS[ti][0], rs = runs(a, b), M = sum(rs.map(r => r[2])), sim = R(2 * M / (a.length + b.length), 3);
+    return {a, b, dx: TERMS[ti][1], rs, M, sim, ok: sim >= v.th - 1e-9, best: v.t === 0}; },
+  steps: (v, Q) => [
+    {t: L('The two spellings', 'İki yazım'), x: Q.best ? L(`The entity "${Q.a}" is compared with "${Q.b}", the most similar of the 22 words of the dictionary.`, `"${Q.a}" varlığı, sözlükteki 22 kelimenin en benzeri olan "${Q.b}" ile karşılaştırılmaktadır.`)
+       : L(`The entity "${Q.a}" is compared with "${Q.b}".`, `"${Q.a}" varlığı "${Q.b}" ile karşılaştırılmaktadır.`),
+     m: TeX`|a| = ${Q.a.length}${QS}|b| = ${Q.b.length}`},
+    {t: L('The runs of letters that match', 'Eşleşen harf dizileri'), x: Q.rs.length ? L(`The runs ${AND(Q.rs.map(r => '"' + Q.a.substr(r[0], r[2]) + '"'))} match in order.`, `${AND(Q.rs.map(r => '"' + Q.a.substr(r[0], r[2]) + '"'))} ${Q.rs.length > 1 ? 'dizileri' : 'dizisi'} sırasıyla eşleşmektedir.`)
+       : L('No letter matches.', 'Hiçbir harf eşleşmemektedir.'),
+     m: TeX`M = ${Q.rs.length ? Q.rs.map(r => r[2]).join(' + ') : '0'}${Q.rs.length > 1 ? ' = ' + Q.M : ''}`},
+    {t: L('The similarity', 'Benzerlik'), m: TeX`\mathrm{${L('similarity', 'benzerlik')}}(a, b) = \frac{2 \times ${Q.M}}{${Q.a.length} + ${Q.b.length}} = \frac{${2 * Q.M}}{${Q.a.length + Q.b.length}} = ${NS(Q.sim, 3)}`,
+     q: {label: L('Similarity, three decimals:', 'Benzerlik, üç ondalık basamakla:'), ans: Q.sim, tol: 0.0006}},
+    {t: L('The decision', 'Karar'), m: TeX`${NS(Q.sim, 3)} ${Q.ok ? '\\ge' : '<'} ${N(v.th, 2)}`,
+     r: Q.ok ? L(`The entity is linked to "${Q.b}", that is, to ${DXL[Q.dx]}.`, `Varlık "${Q.b}" kelimesine, yani ${DXL[Q.dx]} tanısına bağlanmaktadır.`)
+       : L('The similarity is below the threshold, so the entity is not linked to the dictionary.', 'Benzerlik eşiğin altında kaldığı için varlık sözlüğe bağlanmamaktadır.')}
+  ],
+  viz: {aspect: w => w < 560 ? 0.42 : 0.2, label: L('The letters of the two spellings and the runs that match', 'İki yazımın harfleri ve eşleşen diziler'),
+    draw: (ctx, w, hh, v, Q, k) => {
+      const c = COL(), n = Math.max(Q.a.length, Q.b.length), bw = Math.min(28, (w - 44) / n), x0 = Math.max(24, (w - bw * n) / 2), y1 = hh * 0.18, y2 = hh * 0.62, bh = Math.min(30, hh * 0.22);
+      const cols = [c.accent, c.blue, c.teal, c.orange], ina = Array(Q.a.length).fill(-1), inb = Array(Q.b.length).fill(-1);
+      Q.rs.forEach((r, q) => { for (let i = 0; i < r[2]; i++) { ina[r[0] + i] = q; inb[r[1] + i] = q; } });
+      if (k >= 1) Q.rs.forEach((r, q) => { ctx.save(); ctx.globalAlpha = 0.16; ctx.fillStyle = cols[q % 4]; ctx.beginPath(); ctx.moveTo(x0 + r[0] * bw, y1 + bh); ctx.lineTo(x0 + (r[0] + r[2]) * bw, y1 + bh);
+        ctx.lineTo(x0 + (r[1] + r[2]) * bw, y2); ctx.lineTo(x0 + r[1] * bw, y2); ctx.closePath(); ctx.fill(); ctx.restore(); });
+      const row = (s, y, map) => [...s].forEach((ch, i) => { const q = map[i], x = x0 + i * bw; if (k >= 1 && q >= 0) tint(ctx, x + 1, y, bw - 2, bh, cols[q % 4], 0.75); else box(ctx, x + 1, y, bw - 2, bh, c.line, 1);
+        text(ctx, ch === ' ' ? '·' : ch, x + bw / 2, y + bh / 2, k >= 1 && q >= 0 ? '#fff' : c.ink, 'center', Math.min(15, bw * 0.62), true, 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace'); });
+      row(Q.a, y1, ina); row(Q.b, y2, inb);
+      text(ctx, 'a', x0 - 4, y1 + bh / 2, c.steel, 'right', 12); text(ctx, 'b', x0 - 4, y2 + bh / 2, c.steel, 'right', 12);
+      if (k >= 2) text(ctx, 'M = ' + Q.M + '   ' + L('similarity', 'benzerlik') + ' = ' + TS(Q.sim, 3), w / 2, hh - 10, Q.ok ? c.ok : c.bad, 'center', 12, true);
+    }}
+});
+})();
+</script>
+</body></html>

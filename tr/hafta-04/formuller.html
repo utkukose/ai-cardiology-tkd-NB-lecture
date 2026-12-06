@@ -1,0 +1,844 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hafta 4: Formül rehberi | Kardiyologlar için Python ile Yapay Zekâ</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>:root{
+  --ink:#231A1A; --paper:#FBF7F6; --panel:#FFFFFF; --steel:#5E5454; --line:#E7D9D7; --grid:#F3E8E6;
+  --accent:#9B1B1B; --accent2:#C0392B; --ok:#2E7D4F; --bad:#B0302A; --band:rgba(155,27,27,.07);
+  --blue:#1F5F8B; --orange:#C76A12; --orangebg:#FFF4E8; --bluebg:#EEF4FA; --casebg:#FCEFEF; --teal:#0E7A78; --tealbg:#EAF5F4;
+  --sans:'Atkinson Hyperlegible',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --head:'Barlow Semi Condensed','Arial Narrow','Segoe UI',sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root{
+  --ink:#EEE6E6; --paper:#141012; --panel:#1D1719; --steel:#B5A9A9; --line:#3A2E30; --grid:#2A2124;
+  --accent:#E5797B; --accent2:#F09A8E; --ok:#6CC08F; --bad:#EF8A80; --band:rgba(229,121,123,.12);
+  --blue:#7DB4DD; --orange:#F0A35A; --orangebg:#2B2016; --bluebg:#16222E; --casebg:#2A1A1C; --teal:#5FC4BE; --tealbg:#122322;
+}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.62 var(--sans)}
+a{color:var(--blue);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:940px;margin:0 auto;padding:22px 20px 70px}
+header.top{border-bottom:3px solid var(--accent);padding-bottom:14px;margin-bottom:20px;position:relative}
+header.top .course{margin:0;color:var(--steel);font-size:.92rem}
+header.top h1{font-family:var(--head);font-weight:600;font-size:clamp(1.8rem,4.4vw,2.7rem);line-height:1.08;margin:.3rem 0 .3rem}
+header.top .sub{margin:0 0 .4rem;font-size:1.05rem;color:var(--steel)}
+header.top .who{margin:0;font-size:.9rem;color:var(--steel)}
+header.top nav{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px 14px}
+header.top nav a{font-size:.95rem}
+header.top .lang{position:absolute;right:0;top:0;font-size:.85rem}
+h2{font-family:var(--head);font-weight:600;font-size:1.7rem;line-height:1.15;margin:2.2rem 0 .55rem;scroll-margin-top:40px;color:var(--ink)}
+h2 .num{color:var(--accent);margin-right:.35rem}
+h3{font-family:var(--head);font-weight:600;font-size:1.25rem;margin:1.3rem 0 .4rem;scroll-margin-top:40px}
+p,li{max-width:74ch;overflow-wrap:break-word}
+.small{font-size:.86rem;color:var(--steel)}
+code,pre{font-family:var(--mono);font-size:.86em}
+code{background:var(--band);padding:.06em .3em;border-radius:3px;overflow-wrap:anywhere}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.93rem;background:var(--panel)}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:var(--band)}
+.tablewrap{overflow-x:auto}
+.eq{overflow-x:auto;overflow-y:hidden;margin:.8rem 0;padding:.2rem 0;text-align:center}
+.sym{font-size:.9rem;margin:.3rem 0 1rem}
+.sym td:first-child{white-space:nowrap;width:1%}
+.box{border-radius:8px;padding:12px 16px;margin:1.1rem 0;border:1px solid var(--line)}
+.box p{margin:.35rem 0}
+.box .t{font-family:var(--head);font-weight:600;font-size:1.08rem;margin:0 0 .25rem}
+.btn{display:inline-block;border:1px solid currentColor;border-radius:999px;padding:4px 14px;margin-top:6px;font-size:.92rem;text-decoration:none;cursor:pointer;background:transparent;color:inherit;font-family:var(--sans)}
+ol.refs{font-size:.88rem;padding-left:1.6rem}
+ol.refs li{margin:.35rem 0;max-width:none}
+ol.refs li:target{background:var(--band)}
+footer{margin-top:3rem;border-top:2px solid var(--line);padding-top:1rem;font-size:.86rem;color:var(--steel);text-align:center}
+footer p{max-width:none;margin:.2rem 0}
+mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
+mjx-container:not([display="true"]){max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle}
+@media (max-width:480px){body{font-size:16px}.wrap{padding:16px 14px 60px}th,td{padding:5px 6px}}
+.trbanner{position:sticky;top:0;z-index:20;background:#9B1B1B;color:#fff;text-align:center;padding:9px 14px;font-size:1rem;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.trbanner a{color:#fff;font-weight:700;margin-left:.4rem;white-space:nowrap}
+select{max-width:100%}
+a.nbref{scroll-margin-top:35vh;white-space:normal}
+/* formula guide */
+.intro{max-width:74ch}
+.ftoc{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 16px 8px;margin:1.2rem 0}
+.ftoc .t{font-family:var(--head);font-weight:600;font-size:1.12rem;margin:0 0 .2rem}
+.ftoc .tg{font-family:var(--head);font-weight:600;color:var(--steel);margin:.6rem 0 .1rem}
+.ftoc ol{margin:.1rem 0 .2rem;padding-left:2.1rem}
+.ftoc li{margin:.12rem 0}
+.fsec{border-top:2px solid var(--line);margin-top:2.6rem;scroll-margin-top:40px}
+.fsec>h2{margin-top:1.1rem}
+.fsec .fwhere{font-size:.9rem;color:var(--steel);margin:.15rem 0 .8rem}
+.fsec .fwhere a{white-space:nowrap}
+.fsec .eq{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:.4rem .6rem}
+.calcintro{margin-bottom:.3rem}
+/* step-by-step calculators */
+.stepcalc{background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:8px;padding:12px 14px;margin:12px 0 18px;outline:none}
+.scbench{margin:0 0 10px}
+.scrow{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:flex-end}
+.scc{display:flex;flex-direction:column;gap:2px;min-width:160px;flex:1}
+.scc label{font-size:.86rem;color:var(--steel)}
+.scc output{font-family:var(--mono);font-size:.85rem;color:var(--ink)}
+.scc select{font-family:var(--sans);font-size:.88rem;padding:4px 6px;border-radius:6px;border:1px solid var(--line);background:var(--paper);color:var(--ink)}
+.scc input[type=range]{width:100%;accent-color:var(--accent)}
+.sc-presets{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0 0}
+.sc-presets .btn{font-size:.85rem;padding:3px 10px;margin-top:0}
+.stepcalc .btn{color:var(--accent);margin-top:0}
+.stepcalc .btn.ghost{border-color:var(--line);color:var(--ink)}
+.stepcalc .btn:disabled{opacity:.45;cursor:default}
+canvas.scpaper{display:block;width:100%;background:var(--panel);border:1px solid var(--line);border-radius:6px;margin:4px 0 2px}
+.sclegend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.84rem;color:var(--steel);margin:4px 0 0}
+.sclegend i{display:inline-block;width:14px;height:4px;margin-right:5px;vertical-align:middle;border-radius:2px}
+ol.sc-steps{list-style:none;margin:8px 0 0;padding:0}
+ol.sc-steps li{border:1px solid var(--line);border-left:4px solid var(--line);border-radius:0 6px 6px 0;padding:8px 12px;margin:8px 0;background:var(--paper);max-width:none}
+ol.sc-steps li.cur{border-left-color:var(--accent);background:var(--panel);box-shadow:0 1px 8px rgba(0,0,0,.07)}
+ol.sc-steps li.new{animation:scin .35s ease}
+ol.sc-steps li.chg .sc-m{animation:scflash .9s ease}
+@keyframes scin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes scflash{from{background:var(--band)}to{background:transparent}}
+@media (prefers-reduced-motion:reduce){ol.sc-steps li.new,ol.sc-steps li.chg .sc-m{animation:none}}
+.sc-st{font-weight:700;font-size:.97rem}
+.sc-st .sc-n{display:inline-block;min-width:4.6em;color:var(--accent);font-family:var(--head);font-weight:600}
+.sc-x{font-size:.93rem;color:var(--steel);margin:3px 0}
+.sc-r{font-size:.95rem;margin:3px 0}
+.sc-m{overflow-x:auto;overflow-y:hidden;margin:4px 0;padding:2px 0;border-radius:4px}
+.sc-m mjx-container[display="true"]{margin:.35em 0!important}
+.sc-q{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin-top:6px;font-size:.93rem}
+.sc-q label{font-weight:600}
+.sc-q input{width:7.5rem;padding:.25rem .4rem;border:1px solid var(--line);border-radius:4px;background:var(--panel);color:var(--ink);font-family:var(--mono)}
+.sc-ok{font-size:.86rem;color:var(--ok);font-weight:600}
+.sc-nav{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 4px;padding-top:10px;border-top:1px solid var(--line)}
+.sc-nav .sc-count{margin-left:auto;font-size:.88rem;color:var(--steel)}
+.sc-dots{display:flex;gap:4px;width:100%}
+.sc-dots i{flex:1;height:5px;border-radius:3px;background:var(--line)}
+.sc-dots i.on{background:var(--accent)}
+.sc-score{margin:.2rem 0 0}
+code.tex{white-space:pre-wrap}
+@media (max-width:480px){.sc-m{font-size:.9em}.stepcalc{padding:10px 10px}}
+</style><script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']]},svg:{fontCache:'local'}};</script><script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script></head>
+<body><div class="wrap">
+<header class="top">
+<a class="lang" href="../../en/week-04/formulas.html">English</a>
+<p class="course">Python ile Yapay Zekâ Eğitimi · Kardiyologlar için Uygulamalı Eğitim Programı · Türk Kardiyoloji Derneği</p>
+<h1>Hafta 4: Formül rehberi</h1>
+<p class="sub">Transfer learning: Hazır gücü kardiyolojiye uyarla</p>
+<p class="who">Prof. Dr. Utku Köse</p>
+<nav><a href="ders.html">Ders sayfası</a><a href="lab.html">Etkileşimli lab</a><a href="https://github.com/utkukose/ai-cardiology-tkd-NB-lecture/tree/main/tr/hafta-04/">Hafta sayfası</a></nav>
+</header>
+<p class="intro">Bu rehberde 4. haftanın ders sayfasında geçen formüller tek tek ele alınmaktadır. Her bölümde formülün neyi hesapladığı ve nasıl elde edildiği açıklanmakta, konu anlatımındaki çözümlü örnek adım adım çözülmekte ve sonucun nasıl yorumlanacağı gösterilmektedir. Adım adım çözümlerde kaydırma çubuklarıyla örneğin sayılarını değiştirebilirsiniz: Bütün adımlar yeni değerlerle yeniden hesaplanmaktadır. Ara değerler konu anlatımında olduğu gibi yuvarlanmakta ve bir sonraki adım yuvarlanmış değerle devam etmektedir. Bazı adımlarda bir sonraki değer önce sizden istenmektedir: Değeri yazıp «Kontrol ediniz» düğmesine basınız ya da adımı doğrudan gösteriniz. Ders sayfasında her formülün altındaki düğme bu rehberdeki bölümünü açmakta, her bölümün başındaki bağlantı ise sizi formüle geri götürmektedir.</p>
+<nav class="ftoc" aria-label="Haftanın formülleri"><p class="t">Haftanın formülleri</p><p class="tg">Konu 1: ImageNet üzerinde önceden eğitilmiş modeller (EfficientNet, DenseNet)</p><ol start="1"><li><a href="#f-1">EfficientNet'te bileşik ölçekleme</a></li><li><a href="#f-2">DenseNet'te yoğun bloğun kanalları</a></li></ol><p class="tg">Konu 2: Öznitelik çıkarımı mı, ince ayar mı: Ne zaman?</p><ol start="3"><li><a href="#f-3">Dondurulmuş ve öğrenen ağırlıklar</a></li></ol><p class="tg">Konu 3: Kardiyak hedefler için son katmanların değiştirilmesi</p><ol start="4"><li><a href="#f-4">ImageNet ortalaması ve standart sapmasıyla normalleştirme</a></li></ol><p class="tg">Konu 7: Piksel düzeyinde segmentasyon eğitimi</p><ol start="5"><li><a href="#f-5">Segmentasyonda çapraz entropi</a></li><li><a href="#f-6">Dice katsayısı ve yumuşak Dice kaybı</a></li></ol><p class="tg">Konu 8: Sol ventrikül EF'sinin otomatik ölçümü (Simpson)</p><ol start="7"><li><a href="#f-7">Biplan disk yöntemi (Simpson)</a></li></ol><p class="tg">Konu 9: Klinik doğrulama metodolojisi</p><ol start="8"><li><a href="#f-8">Ortalama fark ve uyum sınırları (Bland-Altman)</a></li></ol></nav>
+<section class="fsec" id="f-1">
+<h2><span class="num">1.</span>EfficientNet'te bileşik ölçekleme</h2>
+<p class="fwhere">Ders sayfası: <a href="ders.html#efficientnet">Konu 1 · EfficientNet: Derinlik, genişlik ve çözünürlük birlikte</a> · <a href="ders.html#fref-1">↑ Formüle dönünüz</a></p>
+<h3>Formülün anlamı</h3>
+<p>Bir ağ üç yönde büyüyebilmektedir: Daha fazla katman (derinlik), katman başına daha fazla kanal (genişlik) ve daha büyük girdi görüntüleri (çözünürlük). Bileşik ölçeklemede bu üç yön birlikte büyümektedir: $\phi$ katsayısıyla derinlik $\alpha^\phi$, genişlik $\beta^\phi$, çözünürlük ise $\gamma^\phi$ ile çarpılmaktadır [<a href="#ref-1">1</a>]. $\alpha = 1{,}2$, $\beta = 1{,}1$ ve $\gamma = 1{,}15$ temel çarpanları, temel ağ olan EfficientNet-B0 üzerinde yapılan küçük bir aramayla bulunmuştur.</p>
+<div class="eq">$$d = \alpha^{\phi}, \quad w = \beta^{\phi}, \quad r = \gamma^{\phi}, \qquad \alpha \cdot \beta^2 \cdot \gamma^2 \approx 2$$</div>
+<div class="tablewrap"><table class="sym"><tr><th>Sembol</th><th>Anlamı</th><th>Birim</th></tr><tr><td>$d, w, r$</td><td>derinlik, genişlik ve çözünürlük çarpanları</td><td>birimsiz</td></tr><tr><td>$\phi$</td><td>bileşik katsayı: ağın ne kadar büyüdüğü</td><td>birimsiz</td></tr><tr><td>$\alpha, \beta, \gamma$</td><td>küçük bir aramayla bulunan temel çarpanlar: 1,2, 1,1 ve 1,15</td><td>birimsiz</td></tr></table></div>
+<h3>Formülün elde edilişi</h3>
+<p>Evrişimli bir ağın aritmetik işlem sayısıyla ölçülen hesaplama maliyeti derinlikle, genişliğin karesiyle ve çözünürlüğün karesiyle orantılı olarak artmaktadır: İki kat kanal her konvolüsyonun girdisini ve çıktısını iki katına çıkarmakta, görüntünün kenarının iki katına çıkması ise piksel sayısını dört katına çıkarmaktadır. Bu nedenle $\phi$'deki bir adım maliyeti $\alpha \beta^2 \gamma^2$ ile çarpmakta, $\alpha \beta^2 \gamma^2 \approx 2$ koşulu da her adımda maliyetin yaklaşık iki katına çıkmasını sağlamaktadır [<a href="#ref-1">1</a>]. $\phi$ adımdan sonra maliyet yaklaşık $2^\phi$ kat artmış olmaktadır.</p>
+<h3>Adım adım çözüm</h3>
+<p>Konu anlatımındaki çözümlü örnekte EfficientNet'in temel çarpanlarıyla bileşik ölçeklemenin bir adımı ($\phi = 1$) kullanılmaktadır. $\phi$ değerini ve üç temel çarpanı değiştirebilirsiniz; şekilde derinlik, genişlik, çözünürlük ve maliyetteki artış karşılaştırılmaktadır.</p>
+<div class="stepcalc" id="sc-1"></div>
+<h3>Sonucun yorumu</h3>
+<p>$\phi = 1$ olduğunda maliyet 1,92 kat artmaktadır; bu değer 2 hedefine yakındır. Aynı maliyet yalnızca derinliğe harcansaydı aynı genişlik ve çözünürlükte 1,92 kat katman, yalnızca genişliğe ya da yalnızca çözünürlüğe harcansaydı 1,39 katlık bir büyüme elde edilecekti. Tan ve Le, büyümenin üç yöne yayılmasının aynı maliyette tek bir yönün büyütülmesinden daha yüksek doğruluk verdiğini göstermiştir [<a href="#ref-1">1</a>]. EfficientNet-B0, torchvision'daki önceden eğitilmiş ağırlıklarıyla 5,3 milyon ağırlık kullanarak ImageNet'te yüzde 77,7'lik bir ilk tahmin (top-1) doğruluğuna ulaşmaktadır.</p>
+</section>
+<section class="fsec" id="f-2">
+<h2><span class="num">2.</span>DenseNet'te yoğun bloğun kanalları</h2>
+<p class="fwhere">Ders sayfası: <a href="ders.html#densenet">Konu 1 · DenseNet: Her katman öncekilerin hepsini görür</a> · <a href="ders.html#fref-2">↑ Formüle dönünüz</a></p>
+<h3>Formülün anlamı</h3>
+<p>Yoğun bir blokta her katmana bloktaki önceki bütün katmanların öznitelik haritaları kanallar boyunca yan yana birleştirilerek verilmekte, her katman da bunlara büyüme hızı (growth rate) adı verilen sabit sayıda, $k$ adet yeni harita eklemektedir [<a href="#ref-2">2</a>]. Bu nedenle kanal sayısı her katmanda $k$ kadar artmaktadır: $\ell$ katmandan sonra blokta $c_0$ girdi kanalı ve $\ell \cdot k$ yeni kanal bulunmaktadır.</p>
+<div class="eq">$$x_\ell = H_\ell\big([x_0, x_1, \ldots, x_{\ell-1}]\big), \qquad c_\ell = c_0 + \ell \cdot k$$</div>
+<div class="tablewrap"><table class="sym"><tr><th>Sembol</th><th>Anlamı</th><th>Birim</th></tr><tr><td>$x_\ell$</td><td>bloğun $\ell$. katmanının çıktısı</td><td>öznitelik haritaları</td></tr><tr><td>$[\ldots]$</td><td>haritaların kanallar boyunca birleştirilmesi</td><td>birimsiz</td></tr><tr><td>$H_\ell$</td><td>$\ell$. katmanın batch normalization, ReLU ve konvolüsyon işlemleri</td><td>birimsiz</td></tr><tr><td>$c_\ell, c_0, k$</td><td>$\ell$. katmandan sonraki, bloğun girdisindeki ve katman başına eklenen kanal sayıları</td><td>kanal</td></tr></table></div>
+<h3>Formülün elde edilişi</h3>
+<p>Bloktaki $j$. katmana bloğun girdisi ve kendisinden önceki $j - 1$ katmanın haritaları, yani $c_0 + (j - 1)\,k$ kanal verilmektedir. Her katman $k$ harita eklediği için $\ell$ katmandan sonra $c_0 + \ell k$ kanal oluşmaktadır. ResNet bir bloğun girdisini çıktısına eklediği için kanal sayısı değişmemektedir; DenseNet ise bunları birleştirdiği için sonraki her katman önceki haritaları doğrudan okuyabilmektedir. DenseNet-121'de iki yoğun blok arasındaki geçiş katmanı, 1 × 1'lik bir konvolüsyonla kanal sayısını, 2 × 2'lik bir pooling ile de haritaların boyutunu yarıya indirmektedir [<a href="#ref-2">2</a>].</p>
+<h3>Adım adım çözüm</h3>
+<p>Konu anlatımındaki çözümlü örnekte DenseNet-121'in ilk yoğun bloğu kullanılmaktadır: $c_0 = 64$ girdi kanalı, 6 katman ve $k = 32$ büyüme hızı. Başlangıç değerleri DenseNet-121'in 12, 24 ve 16 katmanlı sonraki üç bloğunu da içermektedir; bu blokların girdileri geçiş katmanlarından gelmektedir. Üç sayıyı değiştirebilirsiniz; şekilde kanallar katman katman üst üste dizilmektedir.</p>
+<div class="stepcalc" id="sc-2"></div>
+<h3>Sonucun yorumu</h3>
+<p>İlk blok 64 kanalı 256 kanala dönüştürmektedir. Her katman yalnızca 32 harita eklediği için katmanlar ince kalmakta, önceki bütün haritaların yeniden kullanılması da ağı küçük tutmaktadır: DenseNet-121'de, ResNet-50'deki 25,6 milyon ağırlığa karşılık 8,0 milyon ağırlık bulunmaktadır ve torchvision'daki ağırlıklarla ImageNet'teki ilk tahmin (top-1) doğruluğu yüzde 74,4'tür. Son blok 1024 kanalla bitmektedir; global ortalama havuzlama bu kanalları sınıflandırıcının kullandığı 1024 özniteliğe dönüştürmektedir.</p>
+</section>
+<section class="fsec" id="f-3">
+<h2><span class="num">3.</span>Dondurulmuş ve öğrenen ağırlıklar</h2>
+<p class="fwhere">Ders sayfası: <a href="ders.html#topic-2">Konu 2 · Konu 2: Öznitelik çıkarımı mı, ince ayar mı: Ne zaman?</a> · <a href="ders.html#fref-3">↑ Formüle dönünüz</a></p>
+<h3>Formülün anlamı</h3>
+<p>Önceden eğitilmiş bir ağ iki biçimde yeniden kullanılabilmektedir. Öznitelik çıkarımında gövdenin ağırlıkları dondurulmaktadır: Gradyan inişi bu ağırlıkları güncellemenin dışında bırakmakta ve yalnızca yeni son katman öğrenmektedir. İnce ayarda ise bütün ağırlıklar ImageNet ağırlıklarından başlayarak ve küçük bir öğrenme hızıyla yeni görüntülerden öğrenmeyi sürdürmektedir.</p>
+<div class="eq">$$w \leftarrow \begin{cases} w - \eta\, \dfrac{\partial L}{\partial w} &amp; w \text{ eğitilebilirse} \\[4pt] w &amp; w \text{ dondurulmuşsa} \end{cases}$$</div>
+<div class="tablewrap"><table class="sym"><tr><th>Sembol</th><th>Anlamı</th><th>Birim</th></tr><tr><td>$w$</td><td>ağın bir ağırlığı</td><td>birimsiz</td></tr><tr><td>$\eta$</td><td>öğrenme hızı</td><td>birimsiz</td></tr><tr><td>$\partial L / \partial w$</td><td>kaybın ağırlığa göre gradyanı</td><td>birimsiz</td></tr></table></div>
+<h3>Formülün elde edilişi</h3>
+<p>Güncelleme 3. haftadaki gradyan inişidir ve yalnızca öğrenen ağırlıklara uygulanmaktadır; PyTorch'ta bir ağırlık gradyanı kapatılarak (<code>requires_grad = False</code>) dondurulmakta, optimizasyon algoritması da bu ağırlığı değiştirmemektedir. EfficientNet-B0'ın 1280 özniteliği üzerinde $K$ sınıf için kurulan yeni bir son katmanda $1280 \times K$ ağırlık ve $K$ bias bulunmaktadır. Fotoğraflarla eğitilmiş bir ağın ilk katmanları başka görüntülere de taşınabilen kenarları, kontrastları ve dokuları tanımlamakta, sonraki katmanlar ise ImageNet sınıflarına özgü hâle gelmektedir [<a href="#ref-3">3</a>]. İki yol arasındaki seçim, etiketli örneklerin sayısına ve yeni görüntülerin ImageNet fotoğraflarına ne kadar benzediğine bağlıdır.</p>
+<h3>Adım adım çözüm</h3>
+<p>Konu anlatımındaki çözümlü örnekte ACDC'deki üç grup için yeni bir son katman eklenmiş EfficientNet-B0 kullanılmaktadır. Son adımda örnek olarak bir ağırlık, 0,2 gradyan ve 0,001 öğrenme hızıyla bir güncelleme boyunca izlenmektedir. Grup sayısını, ağırlığı, gradyanını ve öğrenme hızını değiştirebilirsiniz; şekilde öğrenen ağırlıkların sayıları logaritmik bir ölçekte karşılaştırılmaktadır.</p>
+<div class="stepcalc" id="sc-3"></div>
+<h3>Sonucun yorumu</h3>
+<p>Öznitelik çıkarımında 3.843, ince ayarda ise 4.011.391 ağırlık öğrenmektedir; ikinci sayı birincinin yaklaşık bin katıdır. 45 eğitim hastası ve 135 kesit düşünüldüğünde ilk sayı makul, ikincisi ise büyüktür; bu nedenle az hastayla öznitelik çıkarımı daha güvenli bir başlangıçtır ve küçük bir öğrenme hızıyla yapılan ince ayar bununla karşılaştırılabilmektedir. Raghu ve arkadaşları, yeterli veri bulunan tıbbi görüntülerde ImageNet üzerinde önceden eğitimin son performansı az iyileştirdiğini, ancak eğitimin daha hızlı yakınsamasını sağladığını bulmuştur [<a href="#ref-4">4</a>].</p>
+</section>
+<section class="fsec" id="f-4">
+<h2><span class="num">4.</span>ImageNet ortalaması ve standart sapmasıyla normalleştirme</h2>
+<p class="fwhere">Ders sayfası: <a href="ders.html#topic-3">Konu 3 · Konu 3: Kardiyak hedefler için son katmanların değiştirilmesi</a> · <a href="ders.html#fref-4">↑ Formüle dönünüz</a></p>
+<h3>Formülün anlamı</h3>
+<p>ImageNet üzerinde önceden eğitilmiş bir ağ, ağırlıklarını üç renk kanalı ImageNet fotoğraflarından hesaplanan ortalama ve standart sapmayla normalleştirilmiş görüntülerde öğrenmiştir. Yeni bir görüntünün de aynı biçimde, kanal kanal normalleştirilmesi gerekmektedir; böylece ağ tanıdığı aralıkta değerler almaktadır. Bu eğitimde diyastol sonu karesi kırmızı kanala, sistol sonu karesi yeşil kanala, bunların ortalaması ise mavi kanala yerleştirilmektedir.</p>
+<div class="eq">$$\tilde{x}_c = \frac{x_c - \mu_c}{\sigma_c}, \qquad \mu = (0{,}485;\ 0{,}456;\ 0{,}406), \quad \sigma = (0{,}229;\ 0{,}224;\ 0{,}225)$$</div>
+<div class="tablewrap"><table class="sym"><tr><th>Sembol</th><th>Anlamı</th><th>Birim</th></tr><tr><td>$x_c$</td><td>$c$ kanalındaki bir pikselin 0-1 aralığına ölçeklenmiş değeri</td><td>birimsiz</td></tr><tr><td>$\mu_c, \sigma_c$</td><td>ImageNet'te $c$ kanalının ortalaması ve standart sapması</td><td>birimsiz</td></tr><tr><td>$\tilde{x}_c$</td><td>ağa verilen normalleştirilmiş değer</td><td>birimsiz</td></tr></table></div>
+<h3>Formülün elde edilişi</h3>
+<p>Formül 2. haftadaki standartlaştırmadır ve her kanala kendi ortalaması ve standart sapmasıyla uygulanmaktadır: Kırmızı, yeşil ve mavi için ortalamalar 0,485, 0,456 ve 0,406, standart sapmalar ise 0,229, 0,224 ve 0,225'tir; torchvision önceden eğitilmiş modellerinde bu değerleri kullanmaktadır. Bu adımdan sonra 0 değerindeki bir piksel yaklaşık −2, 1 değerindeki bir piksel ise yaklaşık 2,2 ile 2,6 arasında bir değer almaktadır; ağırlıklar bu aralıktaki değerlerle öğrenilmiştir. Üç karenin yan yana kullanılması kalbin hareketini de renge katmaktadır: Diyastol sonunda kan, sistol sonunda duvar olan bir piksel kırmızıda parlak, yeşilde koyu görünmektedir.</p>
+<h3>Adım adım çözüm</h3>
+<p>Konu anlatımındaki çözümlü örnekte kan havuzundan, değeri diyastol sonunda, sistol sonunda ve bunların ortalamasında 0,60 olan bir piksel kullanılmaktadır. Başlangıç değerleri diyastol sonunda kan, sistol sonunda duvar olan bir pikseli ve siyah bir pikseli de içermektedir. İki kareyi değiştirebilirsiniz; ortalama bu iki değerden hesaplanmaktadır. Şekilde pikselin rengi ve normalleştirilmiş üç değeri görülmektedir.</p>
+<div class="stepcalc" id="sc-4"></div>
+<h3>Sonucun yorumu</h3>
+<p>Kan havuzundaki piksel üç kanalda 0,502, 0,643 ve 0,862 olmaktadır. Siyah bir piksel −2,118, −2,036 ve −1,804, beyaz bir piksel ise 2,249, 2,429 ve 2,640 değerlerini almaktadır. Bu adım olmadan 0 ile 1, hatta 0 ile 255 arasındaki değerler ilk katmana ağırlıkların öğrenildiği aralığın çok dışından ulaşacak ve dondurulmuş öznitelikler görüntüyü olması gerektiği gibi tanımlayamayacaktı.</p>
+</section>
+<section class="fsec" id="f-5">
+<h2><span class="num">5.</span>Segmentasyonda çapraz entropi</h2>
+<p class="fwhere">Ders sayfası: <a href="ders.html#topic-7">Konu 7 · Konu 7: Piksel düzeyinde segmentasyon eğitimi</a> · <a href="ders.html#fref-5">↑ Formüle dönünüz</a></p>
+<h3>Formülün anlamı</h3>
+<p>Bir U-Net her piksele her sınıf için bir olasılık vermektedir: arka plan, SV boşluğu, miyokard ve sol atriyum. 3. haftadaki çapraz entropi her piksele uygulanmakta ve ortalaması alınmaktadır: Gerçek sınıfı $y_j$ olan $j$ pikselinin kaybı, ağın bu sınıfa verdiği $p_{j, y_j}$ olasılığının negatif logaritmasıdır.</p>
+<div class="eq">$$L_{CE} = -\frac{1}{N} \sum_{j=1}^{N} \ln p_{j, y_j}$$</div>
+<div class="tablewrap"><table class="sym"><tr><th>Sembol</th><th>Anlamı</th><th>Birim</th></tr><tr><td>$N$</td><td>piksel sayısı</td><td>piksel</td></tr><tr><td>$p_{j, y_j}$</td><td>ağın $j$ pikselinin gerçek sınıfına verdiği olasılık</td><td>0-1</td></tr><tr><td>$A, B$</td><td>uzmanın ve ağın çizdiği sınırların içindeki pikseller</td><td>piksel</td></tr><tr><td>$D$</td><td>örtüşme yoksa 0, sınırlar aynıysa 1 olan Dice katsayısı</td><td>0-1</td></tr><tr><td>$p_j, t_j$</td><td>$j$ pikselinde sınıfın olasılığı ve gerçek değeri, 0 ya da 1</td><td>0-1</td></tr></table></div>
+<h3>Formülün elde edilişi</h3>
+<p>Bir pikselin kaybı birden fazla sınıflı bir sınıflandırmanın çapraz entropisidir, yani $-\ln p_{j, y_j}$'dir; karenin kaybı ise bütün $N$ pikselin ortalamasıdır ve her piksel aynı ağırlıkta sayılmaktadır. Apikal bir karede piksellerin çoğu arka plandadır: 201 numaralı hastanın diyastol sonundaki 4CH karesinde boşluk piksellerin yalnızca yüzde 14'ünü kaplamaktadır. Bu nedenle arka planı iyi bulan bir ağın kaybı, boşluğun sınırını kötü çizse bile küçüktür. Derste bir sonraki bölümdeki yumuşak Dice kaybının da eklenmesinin nedeni budur; bu kayıp her yapıyı büyüklüğü ne olursa olsun değerlendirmektedir [<a href="#ref-5">5</a>].</p>
+<h3>Adım adım çözüm</h3>
+<p>Konu anlatımındaki oranla kurulan bir örnekte iki sınıflı, yani arka plan ve boşluktan oluşan 100 piksellik bir kare kullanılmaktadır; boşluk piksellerin yüzde 14'ünü kaplamaktadır. Ağ her arka plan pikselinde gerçek sınıfa 0,95, her boşluk pikselinde ise yalnızca 0,40 olasılık vermektedir. Boşluğun oranını ve iki olasılığı değiştirebilirsiniz; son adımda karşılaştırma için boşluğun yumuşak Dice kaybı hesaplanmaktadır. Şekilde her sınıfın kayba katkısı görülmektedir.</p>
+<div class="stepcalc" id="sc-5"></div>
+<h3>Sonucun yorumu</h3>
+<p>Ağ boşluk piksellerine yalnızca 0,40 olasılık vermesine rağmen çapraz entropi 0,172 gibi küçük bir değerdir. Boşluğun yumuşak Dice kaybı ise 0,510'dur: Bu kayıp boşluğu büyüklüğü ne olursa olsun tek başına değerlendirmekte ve sınırın kötü olduğunu hemen göstermektedir. İki kayıp birlikte ağın hem arka planı hem de küçük yapıları öğrenmesini sağlamaktadır; derste kurulan U-Net bu iki kaybın toplamıyla eğitilmektedir.</p>
+</section>
+<section class="fsec" id="f-6">
+<h2><span class="num">6.</span>Dice katsayısı ve yumuşak Dice kaybı</h2>
+<p class="fwhere">Ders sayfası: <a href="ders.html#topic-7">Konu 7 · Konu 7: Piksel düzeyinde segmentasyon eğitimi</a> · <a href="ders.html#fref-6">↑ Formüle dönünüz</a></p>
+<h3>Formülün anlamı</h3>
+<p>Dice katsayısı iki sınırın örtüşmesini ölçmektedir: İki sınırın ortak piksel sayısının iki katı, iki alanın toplamına bölünmektedir. Örtüşme yoksa katsayı 0, sınırlar aynıysa 1'dir. Yumuşak Dice kaybı ağın sınırı yerine olasılıklarını kullandığı için gradyan inişiyle öğrenilebilmektedir [<a href="#ref-5">5</a>].</p>
+<div class="eq">$$D = \frac{2\,|A \cap B|}{|A| + |B|}, \qquad L_{D} = 1 - \frac{2 \sum_j p_j t_j + 1}{\sum_j p_j + \sum_j t_j + 1}$$</div>
+<div class="tablewrap"><table class="sym"><tr><th>Sembol</th><th>Anlamı</th><th>Birim</th></tr><tr><td>$N$</td><td>piksel sayısı</td><td>piksel</td></tr><tr><td>$p_{j, y_j}$</td><td>ağın $j$ pikselinin gerçek sınıfına verdiği olasılık</td><td>0-1</td></tr><tr><td>$A, B$</td><td>uzmanın ve ağın çizdiği sınırların içindeki pikseller</td><td>piksel</td></tr><tr><td>$D$</td><td>örtüşme yoksa 0, sınırlar aynıysa 1 olan Dice katsayısı</td><td>0-1</td></tr><tr><td>$p_j, t_j$</td><td>$j$ pikselinde sınıfın olasılığı ve gerçek değeri, 0 ya da 1</td><td>0-1</td></tr></table></div>
+<h3>Formülün elde edilişi</h3>
+<p>Ağ uzmanın sınırını tam olarak çizseydi $|A \cap B| = |A| = |B|$ olacak ve $D = 2|A|/(2|A|) = 1$ elde edilecekti. Dice katsayısı, 3. haftadaki F1 skorunun piksellere uygulanmış biçimidir: $|A \cap B|$ TP, $|B| - |A \cap B|$ FP, $|A| - |A \cap B|$ ise FN olduğu için $2\,TP/(2\,TP + FP + FN)$ aynı formüldür. Yumuşak biçimde örtüşmenin yerini, ağın uzman piksellerindeki olasılıklarının toplamı olan $\sum_j p_j t_j$, ağın alanının yerini ise $\sum_j p_j$ almaktadır; pay ve paydaya eklenen 1, yapının bulunmadığı bir karede de kaybın tanımlı kalmasını sağlamaktadır.</p>
+<h3>Adım adım çözüm</h3>
+<p>Konu anlatımındaki çözümlü örnekte uzman 1.000 piksellik, ağ ise 950 piksellik bir boşluk sınırı çizmektedir ve 900 piksel iki sınırın içindedir. Başlangıç değerleri ağın aynı sınırının yalnızca 800 piksel örtüşecek biçimde kaydırıldığı durumu da içermektedir. Son adımlarda ağın kendi sınırının içinde $q$, dışında 0 olasılık verdiği durum için yumuşak Dice kaybı hesaplanmaktadır. Alanları, örtüşmeyi ve $q$ değerini değiştirebilirsiniz; şekilde iki sınır doğru alanlara sahip daireler olarak çizilmektedir.</p>
+<div class="stepcalc" id="sc-6"></div>
+<h3>Sonucun yorumu</h3>
+<p>Dice katsayısı 0,923'tür. Ağ aynı 950 pikseli yalnızca 800 piksel örtüşecek biçimde kaydırarak çizseydi $D = 0{,}821$ olacaktı: Alan aynıdır, ancak sınır yanlış yerdedir ve Dice katsayısı bunu yakalamaktadır. CAMUS veri setindeki test karelerinde derste kurulan U-Net boşluk için 0,922, miyokard için 0,849, sol atriyum için ise 0,895 Dice değerine ulaşmaktadır.</p>
+</section>
+<section class="fsec" id="f-7">
+<h2><span class="num">7.</span>Biplan disk yöntemi (Simpson)</h2>
+<p class="fwhere">Ders sayfası: <a href="ders.html#topic-8">Konu 8 · Konu 8: Sol ventrikül EF'sinin otomatik ölçümü (Simpson)</a> · <a href="ders.html#fref-7">↑ Formüle dönünüz</a></p>
+<h3>Formülün anlamı</h3>
+<p>Ekokardiyografi kılavuzlarında SV hacimlerinin biplan disk yöntemiyle, yani modifiye Simpson kuralıyla ölçülmesi önerilmektedir [<a href="#ref-6">6</a>]. Boşluğun sınırları apikal 4CH ve 2CH görüntülerde çizilmekte, uzun eksen 20 eşit parçaya bölünmekte ve her parça, iki çapı iki görüntüden gelen eliptik kesitli bir disk olmaktadır. Hacim 20 diskin toplamıdır; EF ise diyastol sonu ve sistol sonu hacimlerinden hesaplanmaktadır.</p>
+<div class="eq">$$V = \frac{\pi}{4} \sum_{i=1}^{20} a_i\, b_i\, \frac{L}{20}, \qquad EF = 100 \cdot \frac{EDV - ESV}{EDV}$$</div>
+<div class="tablewrap"><table class="sym"><tr><th>Sembol</th><th>Anlamı</th><th>Birim</th></tr><tr><td>$a_i, b_i$</td><td>$i$. diskin 2CH ve 4CH görüntülerdeki çapları</td><td>mm</td></tr><tr><td>$L$</td><td>uzun eksenin uzunluğu</td><td>mm</td></tr><tr><td>$V$</td><td>boşluğun hacmi; mL için 1000'e bölünür</td><td>mm³</td></tr><tr><td>$EDV, ESV$</td><td>diyastol sonu ve sistol sonu hacmi</td><td>mL</td></tr><tr><td>$EF$</td><td>ejeksiyon fraksiyonu</td><td>%</td></tr></table></div>
+<h3>Formülün elde edilişi</h3>
+<p>Çapları $a$ ve $b$ olan bir elipsin alanı $\pi a b/4$'tür. Bu kesite ve $L/20$ kalınlığına sahip bir disk $\pi a b L/80$ hacim tutmaktadır; 20 diskin toplamı da $V = (\pi/4) \sum a_i b_i L/20$ formülünü vermektedir. İki görüntü birbirine dik olduğu için $a_i$ ve $b_i$ boşluğu iki yönde tanımlamaktadır; tek bir görüntüyle çalışıldığında kesitin daire olduğu varsayılmak zorundadır. CAMUS veri setiyle yayımlanan referans kodda iki hacim için de dört sınırın en uzun ekseninden hesaplanan $L/20$ kalınlığı kullanılmaktadır; çoğu klinik yazılımda ise her hacim kendi fazındaki uzun eksenle hesaplanmaktadır.</p>
+<h3>Adım adım çözüm</h3>
+<p>Konu anlatımındaki çözümlü örnekte CAMUS veri setindeki 201 numaralı hasta kullanılmaktadır; her görüntü ve fazdaki 20 çap uzmanın çizdiği sınırlardan elde edilmiştir. Diyastol sonundaki 8. diskin çapları 53,25 ve 61,25 mm'dir; dört eksenin en uzunu ise 89,58 mm'dir. Fazı, diski ve kalınlık kuralını seçebilirsiniz; şekilde diskler iki görüntüde gösterilmekte, diğer fazın sınırı ise kesikli çizgiyle çizilmektedir.</p>
+<div class="stepcalc" id="sc-7"></div>
+<h3>Sonucun yorumu</h3>
+<p>201 numaralı hastanın 20 diski 157,4 mL'lik bir EDV ve 91,1 mL'lik bir ESV vermektedir; EF yüzde 42,1'dir ve CAMUS veri setinde bu hasta için yüzde 42 verilmektedir. Her fazın kendi kalınlığı kullanıldığında ESV 78,9 mL'ye düşmekte, EF ise yüzde 49,9'a yükselmektedir, çünkü kalp sistol sonunda daha kısadır. Kurallardan hiçbiri yanlış değildir; ancak uzman ve ağ aynı kuralla ölçülmelidir ve bu eğitimde CAMUS kuralı kullanılmaktadır.</p>
+</section>
+<section class="fsec" id="f-8">
+<h2><span class="num">8.</span>Ortalama fark ve uyum sınırları (Bland-Altman)</h2>
+<p class="fwhere">Ders sayfası: <a href="ders.html#topic-9">Konu 9 · Konu 9: Klinik doğrulama metodolojisi</a> · <a href="ders.html#fref-8">↑ Formüle dönünüz</a></p>
+<h3>Formülün anlamı</h3>
+<p>Otomatik bir ölçüm bir uzmanın ölçümünün yerini aldığı için asıl soru iki ölçümün ilişkili olup olmadığı değil, uyuşup uyuşmadığıdır. Bland ve Altman farklara bakılmasını önermiştir: Farkların ortalaması ortalama farktır (bias); ortalama farkın, farkların standart sapmasının 1,96 katı kadar altı ve üstü ise farkların yaklaşık yüzde 95'ini içeren uyum sınırlarını vermektedir [<a href="#ref-7">7</a>].</p>
+<div class="eq">$$\bar{d} = \frac{1}{n} \sum_{i=1}^{n} d_i, \qquad s_d = \sqrt{\frac{\sum_i (d_i - \bar{d})^2}{n - 1}}, \qquad \text{UyS} = \bar{d} \pm 1{,}96\, s_d$$</div>
+<div class="tablewrap"><table class="sym"><tr><th>Sembol</th><th>Anlamı</th><th>Birim</th></tr><tr><td>$d_i$</td><td>$i$. hastanın farkı: ağ eksi uzman</td><td>ölçümün birimi</td></tr><tr><td>$\bar{d}$</td><td>ortalama fark (bias)</td><td>ölçümün birimi</td></tr><tr><td>$s_d$</td><td>farkların standart sapması</td><td>ölçümün birimi</td></tr></table></div>
+<h3>Formülün elde edilişi</h3>
+<p>Farklar normal dağılıma uyuyorsa yüzde 95'i ortalamalarından en fazla 1,96 standart sapma uzaktadır. Her örneklemde olduğu gibi standart sapma $n - 1$'e bölünerek hesaplanmaktadır: Sapmalar aynı verinin ortalamasından ölçüldüğü için gerçek ortalamadan ölçülen sapmalardan biraz küçük olmaktadır. Uyum zayıf olduğu hâlde korelasyon yüksek olabilmektedir: EF'yi her zaman 10 puan düşük ölçen bir ağ uzmanla kusursuz bir korelasyon göstermekte, −10 puanlık ortalama farkı ise farklarda hemen görülmektedir.</p>
+<h3>Adım adım çözüm</h3>
+<p>Konu anlatımındaki çözümlü örnekte beş hastanın ağ eksi uzman EF farkları kullanılmaktadır: −3, 5, −7, 1 ve −1 puan. Beş farkı değiştirebilirsiniz; şekilde farklar ortalama fark ve uyum sınırlarıyla birlikte görülmektedir.</p>
+<div class="stepcalc" id="sc-8"></div>
+<h3>Sonucun yorumu</h3>
+<p>Ortalama fark −1,0 puandır ve uyum sınırları −9,8 ile 7,8 puan arasındadır: Yeni bir hastada ağın uzmandan iki yönde de yaklaşık 10 puana kadar farklı ölçmesi beklenebilir. CAMUS veri setindeki 50 test hastasında ağın EF'si uzmanınkinden ortalama 4,1 puan düşüktür ve uyum sınırları −18,5 ile 10,4 puan arasındadır; oysa iki ölçüm arasındaki korelasyon 0,82'dir.</p>
+</section>
+<h2 id="references">Kaynaklar</h2>
+<ol class="refs"><li id="ref-1">Tan, M., & Le, Q. (2019). EfficientNet: Rethinking model scaling for convolutional neural networks. In <i>Proceedings of the 36th International Conference on Machine Learning, PMLR 97</i> (pp. 6105–6114). <a href="https://proceedings.mlr.press/v97/tan19a.html">https://proceedings.mlr.press/v97/tan19a.html</a></li><li id="ref-2">Huang, G., Liu, Z., van der Maaten, L., & Weinberger, K. Q. (2017). Densely connected convolutional networks. In <i>Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR)</i> (pp. 2261–2269). <a href="https://doi.org/10.1109/CVPR.2017.243">https://doi.org/10.1109/CVPR.2017.243</a></li><li id="ref-3">Yosinski, J., Clune, J., Bengio, Y., & Lipson, H. (2014). How transferable are features in deep neural networks? In <i>Advances in Neural Information Processing Systems 27</i> (pp. 3320–3328). <a href="https://proceedings.neurips.cc/paper_files/paper/2014/hash/532a2f85b6977104bc93f8580abbb330-Abstract.html">https://proceedings.neurips.cc/paper_files/paper/2014/hash/532a2f85b6977104bc93f8580abbb330-Abstract.html</a></li><li id="ref-4">Raghu, M., Zhang, C., Kleinberg, J., & Bengio, S. (2019). Transfusion: Understanding transfer learning for medical imaging. In <i>Advances in Neural Information Processing Systems 32</i> (pp. 3347–3357). <a href="https://proceedings.neurips.cc/paper/2019/hash/eb1e78328c46506b46a4ac4a1e378b91-Abstract.html">https://proceedings.neurips.cc/paper/2019/hash/eb1e78328c46506b46a4ac4a1e378b91-Abstract.html</a></li><li id="ref-5">Milletari, F., Navab, N., & Ahmadi, S.-A. (2016). V-Net: Fully convolutional neural networks for volumetric medical image segmentation. In <i>2016 Fourth International Conference on 3D Vision (3DV)</i> (pp. 565–571). <a href="https://doi.org/10.1109/3DV.2016.79">https://doi.org/10.1109/3DV.2016.79</a></li><li id="ref-6">Lang, R. M., Badano, L. P., Mor-Avi, V., Afilalo, J., Armstrong, A., Ernande, L., Flachskampf, F. A., Foster, E., Goldstein, S. A., Kuznetsova, T., Lancellotti, P., Muraru, D., Picard, M. H., Rietzschel, E. R., Rudski, L., Spencer, K. T., Tsang, W., & Voigt, J.-U. (2015). Recommendations for cardiac chamber quantification by echocardiography in adults: An update from the American Society of Echocardiography and the European Association of Cardiovascular Imaging. <i>Journal of the American Society of Echocardiography, 28</i>(1), 1–39.e14. <a href="https://doi.org/10.1016/j.echo.2014.10.003">https://doi.org/10.1016/j.echo.2014.10.003</a></li><li id="ref-7">Bland, J. M., & Altman, D. G. (1986). Statistical methods for assessing agreement between two methods of clinical measurement. <i>The Lancet, 327</i>(8476), 307–310. <a href="https://doi.org/10.1016/S0140-6736(86)90837-8">https://doi.org/10.1016/S0140-6736(86)90837-8</a></li></ol>
+<footer><p><b>Prof. Dr. Utku Köse</b></p>
+<p>Profesör, Bilgisayar Mühendisliği Bölümü, Süleyman Demirel Üniversitesi, Isparta, Türkiye<br>
+Kurucu Müdür, Yapay Zekâ Uygulama ve Araştırma Merkezi (YAZEM), Süleyman Demirel Üniversitesi<br>
+Bilgisayar Bilimleri Anabilim Dalı Başkanı, Bilgisayar Mühendisliği Bölümü, Süleyman Demirel Üniversitesi<br>
+Diğer kurumlar: University of North Dakota (ABD), Universidad Panamericana (Meksiko, Meksika), Vel Tech University (Chennai, Hindistan)<br>
+IEEE Kıdemli Üyesi, ACM Profesyonel Üyesi</p>
+<p><a href="https://orcid.org/0000-0002-9652-6415">ORCID 0000-0002-9652-6415</a> | <a href="https://www.utkukose.com">utkukose.com</a> | <a href="https://github.com/utkukose">github.com/utkukose</a></p>
+<p><a href="mailto:utkukose@sdu.edu.tr">utkukose@sdu.edu.tr</a> | <a href="mailto:utku.kose@und.edu">utku.kose@und.edu</a> | <a href="mailto:ukose@up.edu.mx">ukose@up.edu.mx</a> | <a href="mailto:utkukose@gmail.com">utkukose@gmail.com</a></p><p>Python ile Yapay Zekâ Eğitimi: Kardiyologlar için Uygulamalı Eğitim Programı, Türk Kardiyoloji Derneği. İlk sürüm: Kasım 2026. İçerik CC BY 4.0, kod MIT.</p></footer>
+</div>
+<script>/* Formula guide: step-by-step calculators. The sliders set the numbers of an example; every intermediate value is
+   rounded and the next step continues with the rounded value, as in a calculation done on paper. */
+const LANG = document.documentElement.lang === 'tr' ? 'tr' : 'en';
+const L = (en, tr) => (LANG === 'tr' ? tr : en);
+var SC_ALL = window.SC_ALL = window.SC_ALL || [];
+function h(tag, attrs, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (k === 'class') e.className = v;
+    else if (k === 'html') e.innerHTML = v;
+    else e.setAttribute(k, v);
+  }
+  for (const k of kids.flat()) if (k != null) e.append(k.nodeType ? k : document.createTextNode(String(k)));
+  return e;
+}
+const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
+const reduced = () => !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+const TeX = (s, ...v) => String.raw({raw: s.raw}, ...v);
+const cssv = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const COL = () => ({ink: cssv('--ink'), steel: cssv('--steel'), line: cssv('--line'), grid: cssv('--grid'), panel: cssv('--panel'),
+  accent: cssv('--accent'), ok: cssv('--ok'), bad: cssv('--bad'), blue: cssv('--blue'), orange: cssv('--orange'), teal: cssv('--teal')});
+/* R rounds half away from zero; N writes a number for TeX and T for running text (decimal comma and dotted
+   thousands in Turkish); P puts a negative number in parentheses; S writes a signed term of a sum. */
+function R(x, d) { d = d == null ? 2 : d; const f = Math.pow(10, d), s = x < 0 ? -1 : 1; return s * Math.round(Math.abs(x) * f * (1 + 1e-12)) / f; }
+function fixed(x, d) { d = d == null ? 2 : d; const r = R(x, d); return (r < 0 ? '-' : '') + Math.abs(r).toFixed(d); }
+function grp(i, sep) { return i.replace(/\B(?=(\d{3})+(?!\d))/g, sep); }
+function N(x, d) {
+  const s = fixed(x, d), neg = s[0] === '-'; let [i, f] = (neg ? s.slice(1) : s).split('.');
+  if (i.length > 4) i = grp(i, '\\,');
+  return (neg ? '-' : '') + i + (f ? (LANG === 'tr' ? '{,}' : '.') + f : '');
+}
+function P(x, d) { const s = N(x, d); return s[0] === '-' ? '(' + s + ')' : s; }
+function S(x, d) { return (R(x, d) < 0 ? ' - ' : ' + ') + N(Math.abs(x), d); }
+function T(x, d) {
+  const s = fixed(x, d), neg = s[0] === '-'; let [i, f] = (neg ? s.slice(1) : s).split('.');
+  if (i.length > 3) i = grp(i, LANG === 'tr' ? '.' : ',');
+  return (neg ? '−' : '') + i + (f ? (LANG === 'tr' ? ',' : '.') + f : '');
+}
+/* NS and TS drop trailing zeros; PS puts a negative number in parentheses; VEC writes a vector; AS separates
+   the arguments of a function in TeX (a semicolon in Turkish, where the comma is the decimal sign) */
+function strip0(s) { return s.indexOf('.') >= 0 ? s.replace(/0+$/, '').replace(/\.$/, '') : s; }
+function fmt(s, tex) {
+  if (s === '-0') s = '0';
+  const neg = s[0] === '-'; let [i, f] = (neg ? s.slice(1) : s).split('.');
+  if (tex ? i.length > 4 : i.length > 3) i = grp(i, tex ? '\\,' : (LANG === 'tr' ? '.' : ','));
+  return (neg ? (tex ? '-' : '−') : '') + i + (f ? (LANG === 'tr' ? (tex ? '{,}' : ',') : '.') + f : '');
+}
+function NS(x, d) { return fmt(strip0(fixed(x, d)), true); }
+function TS(x, d) { return fmt(strip0(fixed(x, d)), false); }
+function PS(x, d) { const s = NS(x, d); return s[0] === '-' ? '(' + s + ')' : s; }
+function SS(x, d) { return (R(x, d) < 0 ? ' - ' : ' + ') + NS(Math.abs(x), d); }
+const AS = LANG === 'tr' ? ';\\ ' : ',\\ ';
+const QS = LANG === 'tr' ? ';\\qquad ' : ',\\qquad ';
+const QD = LANG === 'tr' ? ';\\quad ' : ',\\quad ';
+/* NB puts a negative number in braces: after a comma and a space, MathJax would otherwise space its minus as a subtraction */
+function NB(s) { return s[0] === '-' ? '{' + s + '}' : s; }
+function VEC(a, d) { return '(' + a.map(x => NB(NS(x, d))).join(AS) + ')'; }
+const UT = s => '\\ \\text{' + s + '}';
+/* list of numbers in running text: 820, 790 and 805 / 820, 790 ve 805 */
+function TL(a, d, f) { const t = a.map(x => (f || T)(x, d)); return t.length < 2 ? t.join('') : t.slice(0, -1).join(', ') + L(' and ', ' ve ') + t[t.length - 1]; }
+function scTeX(tex, display) {
+  const M = window.MathJax;
+  if (M && typeof M.tex2svg === 'function') { try { return M.tex2svg(tex, {display: !!display}); } catch (e) {} }
+  return h('code', {class: 'tex'}, tex);
+}
+function scInline(el) {
+  const M = window.MathJax; if (!(M && typeof M.tex2svg === 'function')) return;
+  const tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), nodes = [];
+  while (tw.nextNode()) if (tw.currentNode.nodeValue.indexOf('\\(') >= 0) nodes.push(tw.currentNode);
+  nodes.forEach(n => { const f = document.createDocumentFragment();
+    n.nodeValue.split(/\\\(([\s\S]+?)\\\)/).forEach((p, i) => f.append(i % 2 ? scTeX(p, false) : document.createTextNode(p)));
+    n.replaceWith(f); });
+}
+function scWhenMJ(f, t) { t = t || 0; const M = window.MathJax;
+  if (M && M.startup && M.startup.promise) { M.startup.promise.then(f); return; }
+  if (t < 300) setTimeout(() => scWhenMJ(f, t + 1), 100); }
+if (!window.__scInit) { window.__scInit = 1; scWhenMJ(() => SC_ALL.forEach(r => r())); }
+/* canvas that follows the width of its box and the pixel ratio of the screen; the aspect may depend on the width */
+function stage(cv, aspect, draw) {
+  const ctx = cv.getContext('2d');
+  const fit = () => {
+    const w = cv.clientWidth || 600, a = typeof aspect === 'function' ? aspect(w) : aspect, hh = Math.round(clamp(w * a, 170, 380)), d = window.devicePixelRatio || 1;
+    cv.style.height = hh + 'px'; cv.width = Math.round(w * d); cv.height = Math.round(hh * d);
+    ctx.setTransform(d, 0, 0, d, 0, 0); cv._w = w; cv._h = hh; draw(ctx, w, hh);
+  };
+  if (window.ResizeObserver) new ResizeObserver(() => fit()).observe(cv);
+  fit();
+  return {redraw: () => draw(ctx, cv._w, cv._h)};
+}
+/* axes: frame(ctx, w, h, {x0, x1, y0, y1, xt: [ticks], yt: [ticks], xl, yl, pad}) returns {X, Y, p} */
+function frame(ctx, w, hh, o) {
+  const C = COL(), p = Object.assign({l: 50, r: 14, t: 12, b: 36}, o.pad || {});
+  const X = x => p.l + (x - o.x0) / (o.x1 - o.x0) * (w - p.l - p.r);
+  const Y = y => hh - p.b - (y - o.y0) / (o.y1 - o.y0) * (hh - p.t - p.b);
+  ctx.save(); ctx.font = '12px ' + cssv('--sans'); ctx.lineWidth = 1;
+  ctx.strokeStyle = C.grid; ctx.fillStyle = C.steel;
+  (o.yt || []).forEach(y => { ctx.beginPath(); ctx.moveTo(p.l, Y(y)); ctx.lineTo(w - p.r, Y(y)); ctx.stroke();
+    ctx.textAlign = 'right'; ctx.textBaseline = 'middle'; ctx.fillText(o.fy ? o.fy(y) : T(y, o.dy || 0), p.l - 6, Y(y)); });
+  (o.xt || []).forEach(x => { ctx.beginPath(); ctx.moveTo(X(x), p.t); ctx.lineTo(X(x), hh - p.b); ctx.stroke();
+    ctx.textAlign = 'center'; ctx.textBaseline = 'top'; ctx.fillText(o.fx ? o.fx(x) : T(x, o.dx || 0), X(x), hh - p.b + 5); });
+  ctx.strokeStyle = C.steel; ctx.beginPath(); ctx.moveTo(p.l, p.t); ctx.lineTo(p.l, hh - p.b); ctx.lineTo(w - p.r, hh - p.b); ctx.stroke();
+  ctx.fillStyle = C.steel; ctx.textBaseline = 'alphabetic';
+  if (o.xl) { ctx.textAlign = 'right'; ctx.fillText(o.xl, w - p.r, hh - 4); }
+  if (o.yl) { ctx.textAlign = 'left'; ctx.fillText(o.yl, p.l + 6, p.t + 11); }
+  ctx.restore();
+  return {X, Y, p};
+}
+function legend(parent, items) {
+  parent.append(h('div', {class: 'sclegend'}, items.map(([t, c]) => h('span', {}, h('i', {style: 'background:' + c}), t))));
+}
+/* spec: {inputs: [{key, label, min, max, step, value, d, unit} | {key, label, options, value}], presets: [{label, values}],
+   calc(v) -> R, steps(v, R) -> [{t, x, m, r, q: {label, ans, tol}}], viz: {aspect, label, legend: () => [[text, colour]],
+   draw(ctx, w, h, v, R, k, all)}} */
+function partSteps(id, spec) {
+  const root = document.getElementById(id); if (!root) return;
+  const v = {}, set = {}, shown = {}, prevM = [];
+  spec.inputs.forEach(i => { v[i.key] = i.value; });
+  (window.SC_SPECS = window.SC_SPECS || {})[id] = {spec, v};
+  let k = 0, all = false, timer = null, pend = false, first = true, fresh = -1, right = 0, Rs = {}, St = [];
+  const compute = () => { Rs = spec.calc ? spec.calc(v) : {}; St = spec.steps(v, Rs); if (k > St.length - 1) k = St.length - 1; };
+  compute();
+  const row = h('div', {class: 'scrow'});
+  spec.inputs.forEach(i => {
+    if (i.options) {
+      const sel = h('select', {'aria-label': i.label}, i.options.map((o, j) => h('option', {value: String(j)}, o)));
+      sel.value = String(i.value);
+      sel.addEventListener('change', () => { v[i.key] = +sel.value; update(); });
+      set[i.key] = x => { sel.value = String(x); };
+      row.append(h('div', {class: 'scc'}, h('label', {}, i.label), sel));
+    } else {
+      const f = x => T(x, i.d == null ? 0 : i.d) + (i.unit ? ' ' + i.unit : ''), out = h('output', {}, f(i.value));
+      const inp = h('input', {type: 'range', min: i.min, max: i.max, step: i.step || 1, value: i.value, 'aria-label': i.label});
+      inp.addEventListener('input', () => { v[i.key] = parseFloat(inp.value); out.textContent = f(v[i.key]); update(); });
+      set[i.key] = x => { inp.value = x; out.textContent = f(x); };
+      row.append(h('div', {class: 'scc'}, h('label', {}, i.label + ': ', out), inp));
+    }
+  });
+  const bench = h('div', {class: 'scbench'}, row);
+  if (spec.presets) {
+    const pr = h('div', {class: 'sc-presets'}, h('span', {class: 'small'}, L('Start from:', 'Başlangıç değerleri:')));
+    spec.presets.forEach(p => { const b = h('button', {class: 'btn ghost', type: 'button'}, p.label);
+      b.addEventListener('click', () => { Object.keys(p.values).forEach(key => { v[key] = p.values[key]; if (set[key]) set[key](p.values[key]); }); update(); });
+      pr.append(b); });
+    bench.append(pr);
+  }
+  root.append(bench);
+  let stg = null, leg = null;
+  if (spec.viz) {
+    const cv = h('canvas', {class: 'scpaper', role: 'img', 'aria-label': spec.viz.label || ''});
+    root.append(cv);
+    if (spec.viz.legend) { leg = h('div', {}); root.append(leg); }
+    stg = stage(cv, spec.viz.aspect || 0.4, (ctx, w, hh) => { ctx.clearRect(0, 0, w, hh); spec.viz.draw(ctx, w, hh, v, Rs, all ? St.length - 1 : k, all); });
+  }
+  const ol = h('ol', {class: 'sc-steps', 'aria-live': 'polite'});
+  const prev = h('button', {class: 'btn ghost', type: 'button'}, L('◀ Previous', '◀ Önceki adım'));
+  const next = h('button', {class: 'btn', type: 'button'}, L('Next step ▶', 'Sonraki adım ▶'));
+  const play = h('button', {class: 'btn ghost', type: 'button'}, L('Play', 'Oynat'));
+  const allb = h('button', {class: 'btn ghost', type: 'button'});
+  const cnt = h('span', {class: 'sc-count'}), dots = h('div', {class: 'sc-dots', 'aria-hidden': 'true'});
+  const score = h('p', {class: 'small sc-score'});
+  root.append(ol, h('div', {class: 'sc-nav'}, dots, prev, next, play, allb, cnt), score);
+  function render() {
+    compute();
+    ol.textContent = '';
+    const last = all ? St.length - 1 : k;
+    St.forEach((s, i) => {
+      if (i > last) return;
+      const li = h('li', {class: (!all && i === k ? 'cur' : 'done') + (i === fresh ? ' new' : '')});
+      li.append(h('div', {class: 'sc-st'}, h('span', {class: 'sc-n'}, L('Step ', 'Adım ') + (i + 1)), ' ', s.t));
+      if (s.x) { const d = h('div', {class: 'sc-x', html: s.x}); li.append(d); scInline(d); }
+      if (s.q && !all && !shown[i]) {
+        const inp = h('input', {type: 'text', inputmode: 'decimal', 'aria-label': s.q.label});
+        const chk = h('button', {class: 'btn', type: 'button'}, L('Check', 'Kontrol ediniz'));
+        const rev = h('button', {class: 'btn ghost', type: 'button'}, L('Show the step', 'Adımı gösteriniz'));
+        const fb = h('span', {class: 'small', 'aria-live': 'polite'});
+        chk.addEventListener('click', () => {
+          let raw = String(inp.value).trim().replace(/\s/g, '').replace('−', '-');
+          raw = LANG === 'tr' ? raw.replace(/\.(?=\d{3}(\D|$))/g, '').replace(',', '.') : raw.replace(/,(?=\d{3}(\D|$))/g, '').replace(',', '.');
+          const x = parseFloat(raw);
+          if (isNaN(x)) { fb.textContent = L('Type a number first.', 'Önce bir sayı yazınız.'); return; }
+          if (Math.abs(x - s.q.ans) <= (s.q.tol == null ? 0.005 : s.q.tol)) { right++; shown[i] = 'ok'; stop(); render(); }
+          else fb.textContent = L('Not yet. Look at the steps above and try again, or show the step.', 'Henüz doğru değil. Yukarıdaki adımlara bakıp yeniden deneyiniz ya da adımı gösteriniz.');
+        });
+        inp.addEventListener('keydown', e => { if (e.key === 'Enter') chk.click(); });
+        rev.addEventListener('click', () => { shown[i] = true; render(); });
+        li.append(h('div', {class: 'sc-q'}, h('label', {}, s.q.label), inp, chk, rev, fb));
+      } else {
+        if (s.m) { const m = h('div', {class: 'sc-m'}, scTeX(s.m, true));
+          if (!first && prevM[i] !== undefined && prevM[i] !== s.m) li.classList.add('chg'); li.append(m); }
+        if (s.r) { const d = h('div', {class: 'sc-r', html: s.r}); li.append(d); scInline(d); }
+        if (shown[i] === 'ok') li.append(h('div', {class: 'sc-ok'}, L('Your value was right.', 'Değeriniz doğrudur.')));
+      }
+      prevM[i] = s.m;
+      ol.append(li);
+    });
+    dots.textContent = '';
+    St.forEach((_, i) => dots.append(h('i', {class: i <= last ? 'on' : ''})));
+    cnt.textContent = all ? L(`All ${St.length} steps on show`, `${St.length} adımın tamamı gösterilmektedir`) : L(`Step ${k + 1} of ${St.length}`, `Adım ${k + 1} / ${St.length}`);
+    prev.disabled = all || k === 0; next.disabled = all || k >= St.length - 1;
+    allb.textContent = all ? L('Step by step', 'Adım adım ilerleyiniz') : L('Show all steps', 'Bütün adımları gösteriniz');
+    const nq = St.filter(s => s.q).length;
+    score.textContent = nq ? L(`Values you computed right before the step was shown: ${right} of ${nq}.`, `Adım gösterilmeden önce doğru hesapladığınız değerler: ${right} / ${nq}.`) : '';
+    if (leg) { leg.textContent = ''; legend(leg, spec.viz.legend(v, Rs)); }
+    if (stg) stg.redraw();
+    first = false; fresh = -1;
+  }
+  function update() { if (pend) return; pend = true; requestAnimationFrame(() => { pend = false; render(); }); }
+  function stop() { if (timer) { clearInterval(timer); timer = null; play.textContent = L('Play', 'Oynat'); } }
+  function go(d) {
+    const nk = clamp(k + d, 0, St.length - 1); if (nk === k) return;
+    if (d > 0 && St[k].q && !shown[k]) shown[k] = true;
+    k = nk; fresh = d > 0 ? k : -1; render();
+    if (d > 0) { const li = ol.lastElementChild; if (li) li.scrollIntoView({block: 'nearest', behavior: reduced() ? 'auto' : 'smooth'}); }
+  }
+  prev.addEventListener('click', () => { stop(); go(-1); });
+  next.addEventListener('click', () => { stop(); go(1); });
+  allb.addEventListener('click', () => { stop(); all = !all; render(); });
+  play.addEventListener('click', () => {
+    if (timer) { stop(); return; }
+    if (all || k >= St.length - 1) { all = false; k = 0; render(); }
+    play.textContent = L('Pause', 'Durdur');
+    timer = setInterval(() => { if (k >= St.length - 1) { stop(); return; } go(1); if (k >= St.length - 1 || (St[k].q && !shown[k])) stop(); }, spec.ms || 1800);
+  });
+  root.addEventListener('keydown', e => { if (/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return;
+    if (e.key === 'ArrowRight') { e.preventDefault(); stop(); go(1); } else if (e.key === 'ArrowLeft') { e.preventDefault(); stop(); go(-1); } });
+  root.tabIndex = -1;
+  SC_ALL.push(render);
+  render();
+}
+/* shared helpers of the calculators and their figures */
+const sum = a => a.reduce((s, t) => s + t, 0);
+const deg = r => r * 180 / Math.PI;
+const band = c => 'color-mix(in srgb, ' + c + ' 22%, transparent)';
+const TT = s => '\\text{' + s + '}';
+const PCT = x => LANG === 'tr' ? '\\%\\,' + NS(x, 2) : NS(x, 2) + '\\,\\%';
+/* one synthetic beat with its R peak at 0.205 s; the T wave moves with the cycle length */
+function beat(t, rr) {
+  const g = (a, c, s) => a * Math.exp(-0.5 * ((t - c) / s) * ((t - c) / s));
+  return g(0.12, 0.09, 0.022) + g(-0.08, 0.188, 0.008) + g(1.0, 0.205, 0.010) + g(-0.22, 0.222, 0.009) + g(0.28, 0.205 + 0.24 * Math.sqrt(rr), 0.045);
+}
+function line(ctx, pts, col, w, dash) { ctx.save(); ctx.strokeStyle = col; ctx.lineWidth = w || 1.5; if (dash) ctx.setLineDash(dash);
+  ctx.beginPath(); pts.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.stroke(); ctx.restore(); }
+function dot(ctx, x, y, r, col) { ctx.save(); ctx.fillStyle = col; ctx.beginPath(); ctx.arc(x, y, r, 0, 2 * Math.PI); ctx.fill(); ctx.restore(); }
+function label(ctx, s, x, y, col, al, bl) { ctx.save(); ctx.font = '12px ' + cssv('--sans'); ctx.fillStyle = col; ctx.textAlign = al || 'left'; ctx.textBaseline = bl || 'middle'; ctx.fillText(s, x, y); ctx.restore(); }
+function arrow(ctx, x0, y0, x1, y1, col, w) {
+  const a = Math.atan2(y1 - y0, x1 - x0), l = Math.hypot(x1 - x0, y1 - y0); if (l < 2) return;
+  line(ctx, [[x0, y0], [x1, y1]], col, w || 2);
+  ctx.save(); ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(x1, y1);
+  ctx.lineTo(x1 - 9 * Math.cos(a - 0.4), y1 - 9 * Math.sin(a - 0.4)); ctx.lineTo(x1 - 9 * Math.cos(a + 0.4), y1 - 9 * Math.sin(a + 0.4)); ctx.closePath(); ctx.fill(); ctx.restore();
+}
+function ticks(a, b, s) { const r = []; for (let x = Math.ceil(a / s - 1e-9) * s; x <= b + 1e-9; x += s) r.push(R(x, 6)); return r; }
+
+/* normal distribution and the upper tail of the chi-squared distribution (regularised incomplete gamma) */
+function lgamma(x) { const c = [76.18009172947146, -86.50532032941677, 24.01409824083091, -1.231739572450155, 0.1208650973866179e-2, -0.5395239384953e-5];
+  let y = x, t = x + 5.5; t -= (x + 0.5) * Math.log(t); let s = 1.000000000190015; for (let j = 0; j < 6; j++) s += c[j] / ++y; return -t + Math.log(2.5066282746310005 * s / x); }
+function gammq(a, x) {
+  if (x <= 0) return 1;
+  if (x < a + 1) { let ap = a, s = 1 / a, d = s; for (let n = 0; n < 500; n++) { ap += 1; d *= x / ap; s += d; if (Math.abs(d) < Math.abs(s) * 1e-14) break; }
+    return 1 - s * Math.exp(-x + a * Math.log(x) - lgamma(a)); }
+  let b = x + 1 - a, c = 1e300, d = 1 / b, h = d;
+  for (let i = 1; i < 500; i++) { const an = -i * (i - a); b += 2; d = an * d + b; if (Math.abs(d) < 1e-300) d = 1e-300; c = b + an / c; if (Math.abs(c) < 1e-300) c = 1e-300; d = 1 / d; const del = d * c; h *= del; if (Math.abs(del - 1) < 1e-14) break; }
+  return Math.exp(-x + a * Math.log(x) - lgamma(a)) * h;
+}
+const chi2p = (x, df) => gammq(df / 2, x / 2);
+const Phi = z => z < 0 ? 0.5 * gammq(0.5, z * z / 2) : 1 - 0.5 * gammq(0.5, z * z / 2);
+</script>
+<script>/* Week 4: step-by-step calculators of the formula guide */
+(function () {
+const LEC = L('Lecture, worked example', 'Konu anlatımındaki örnek');
+const plus = (a, d) => a.map((t, i) => i ? SS(t, d) : NS(t, d)).join('');
+const pct1 = x => LANG === 'tr' ? '\\%\\,' + N(x, 1) : N(x, 1) + '\\,\\%';
+function tint(ctx, x, y, w, h, col, a) { ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = col; ctx.fillRect(x, y, w, h); ctx.restore(); }
+function box(ctx, x, y, w, h, col, lw, dash) { ctx.save(); ctx.strokeStyle = col; ctx.lineWidth = lw || 1; if (dash) ctx.setLineDash(dash); ctx.strokeRect(x, y, w, h); ctx.restore(); }
+function text(ctx, s, x, y, col, al, size, bold) { ctx.save(); ctx.font = (bold ? '600 ' : '') + (size || 12) + 'px ' + cssv('--sans'); ctx.fillStyle = col; ctx.textAlign = al || 'center'; ctx.textBaseline = 'middle'; ctx.fillText(s, x, y); ctx.restore(); }
+function tw(ctx, s, size) { ctx.save(); ctx.font = (size || 11) + 'px ' + cssv('--sans'); const w = ctx.measureText(s).width; ctx.restore(); return w; }
+/* horizontal bars with a label on the left and the value after the bar (inside its end when there is no room) */
+function hbars(ctx, w, hh, rows, x0, x1, opt) {
+  const c = COL(), F = frame(ctx, w, hh, Object.assign({x0, x1, y0: 0, y1: rows.length, yt: [], pad: {l: opt.pl || 130, r: 16}}, opt.f || {})), bh = (F.Y(0) - F.Y(1)) * 0.6;
+  rows.forEach(([nm, val, col, show, lab], i) => { const y = F.Y(rows.length - i - 0.5); text(ctx, nm, F.p.l - 8, y, c.ink, 'right');
+    if (!show) return; const xe = opt.X ? F.X(opt.X(val)) : F.X(val); tint(ctx, F.X(x0), y - bh / 2, xe - F.X(x0), bh, col, 0.72);
+    const s = lab || T(val, 0); if (xe + 6 + tw(ctx, s) < w - 2) text(ctx, s, xe + 6, y, c.ink, 'left', 11); else text(ctx, s, xe - 6, y, '#fff', 'right', 11); });
+  return F;
+}
+
+/* 1. Compound scaling of EfficientNet */
+partSteps('sc-1', {
+  inputs: [
+    {key: 'phi', label: 'φ', min: 0, max: 7, step: 1, value: 1},
+    {key: 'al', label: L('α (depth)', 'α (derinlik)'), min: 1, max: 2, step: 0.01, value: 1.2, d: 2},
+    {key: 'be', label: L('β (width)', 'β (genişlik)'), min: 1, max: 1.5, step: 0.01, value: 1.1, d: 2},
+    {key: 'ga', label: L('γ (resolution)', 'γ (çözünürlük)'), min: 1, max: 1.5, step: 0.01, value: 1.15, d: 2}],
+  presets: [
+    {label: L('φ = 1 (lecture)', 'φ = 1 (konu anlatımı)'), values: {phi: 1, al: 1.2, be: 1.1, ga: 1.15}},
+    {label: 'φ = 3', values: {phi: 3, al: 1.2, be: 1.1, ga: 1.15}},
+    {label: L('Only deeper, about the same cost', 'Yalnızca derinlik, yaklaşık aynı maliyet'), values: {phi: 1, al: 1.92, be: 1, ga: 1}}],
+  calc: v => { const d = R(Math.pow(v.al, v.phi), 3), w = R(Math.pow(v.be, v.phi), 3), r = R(Math.pow(v.ga, v.phi), 3), b2 = R(v.be * v.be, 4), g2 = R(v.ga * v.ga, 4);
+    const c1 = R(v.al * b2 * g2, 2), cp = R(Math.pow(c1, v.phi), 2), sq = R(Math.sqrt(cp), 2); return {d, w, r, b2, g2, c1, cp, sq}; },
+  steps: (v, Q) => [
+    {t: L('The factors of depth, width and resolution', 'Derinlik, genişlik ve çözünürlük çarpanları'),
+     m: TeX`d = \alpha^{\phi} = ${NS(v.al, 2)}^{${v.phi}} = ${NS(Q.d, 3)}${QS}w = \beta^{\phi} = ${NS(v.be, 2)}^{${v.phi}} = ${NS(Q.w, 3)}${QS}r = \gamma^{\phi} = ${NS(v.ga, 2)}^{${v.phi}} = ${NS(Q.r, 3)}`},
+    {t: L('The cost of one step of φ', 'φ\'deki bir adımın maliyeti'), x: L('The cost grows with the depth and with the squares of the width and of the resolution.', 'Maliyet derinlikle, genişliğin ve çözünürlüğün kareleriyle birlikte artmaktadır.'),
+     m: TeX`\alpha \cdot \beta^2 \cdot \gamma^2 = ${NS(v.al, 2)} \times ${NS(v.be, 2)}^2 \times ${NS(v.ga, 2)}^2 = ${NS(v.al, 2)} \times ${NS(Q.b2, 4)} \times ${NS(Q.g2, 4)} = ${N(Q.c1, 2)}`,
+     q: {label: L('Cost of one step, two decimals:', 'Bir adımın maliyeti, iki ondalık basamakla:'), ans: Q.c1, tol: 0.006}},
+    {t: L('The cost after φ steps', 'φ adımdan sonraki maliyet'),
+     m: TeX`\left(\alpha \beta^2 \gamma^2\right)^{\phi} = ${N(Q.c1, 2)}^{${v.phi}} = ${N(Q.cp, 2)}${QS}2^{${v.phi}} = ${Math.pow(2, v.phi)}`},
+    {t: L('The same cost in one direction only', 'Aynı maliyetin tek bir yöne harcanması'),
+     m: TeX`${TT(L('depth only', 'yalnızca derinlik'))}:\ ${N(Q.cp, 2)}${QS}${TT(L('width or resolution only', 'yalnızca genişlik ya da çözünürlük'))}:\ \sqrt{${N(Q.cp, 2)}} = ${N(Q.sq, 2)}`,
+     r: L(`Compound scaling spreads a cost of ${T(Q.cp, 2)} over the three directions: ${T(Q.d, 2)} times the depth, ${T(Q.w, 2)} times the width and ${T(Q.r, 2)} times the resolution.`,
+       `Bileşik ölçekleme ${T(Q.cp, 2)} katlık maliyeti üç yöne yaymaktadır: Derinlik ${T(Q.d, 2)}, genişlik ${T(Q.w, 2)}, çözünürlük ise ${T(Q.r, 2)} kat artmaktadır.`)}
+  ],
+  viz: {aspect: 0.26, label: L('The growth of depth, width, resolution and cost', 'Derinlik, genişlik, çözünürlük ve maliyetteki artış'),
+    draw: (ctx, w, hh, v, Q, k) => { const c = COL(), top = Math.max(2, Math.ceil(Q.cp + 0.2));
+      hbars(ctx, w, hh, [[L('depth d', 'derinlik d'), Q.d, c.blue, true, T(Q.d, 2)], [L('width w', 'genişlik w'), Q.w, c.blue, true, T(Q.w, 2)], [L('resolution r', 'çözünürlük r'), Q.r, c.blue, true, T(Q.r, 2)],
+        [L('cost', 'maliyet'), Q.cp, c.accent, k >= 2, T(Q.cp, 2)]], 0, top, {pl: 110, f: {xt: ticks(0, top, top > 20 ? 20 : (top > 8 ? 2 : 1)), dx: 0}}); }}
+});
+
+/* 2. The channels of a dense block */
+partSteps('sc-2', {
+  inputs: [
+    {key: 'c0', label: L('Input channels c₀', 'Girdi kanalları c₀'), min: 16, max: 512, step: 16, value: 64},
+    {key: 'l', label: L('Layers of the block ℓ', 'Bloktaki katmanlar ℓ'), min: 1, max: 24, step: 1, value: 6},
+    {key: 'k', label: L('Growth rate k', 'Büyüme hızı k'), min: 8, max: 64, step: 8, value: 32}],
+  presets: [
+    {label: L('Block 1 of DenseNet-121 (lecture)', 'DenseNet-121, 1. blok (konu anlatımı)'), values: {c0: 64, l: 6, k: 32}},
+    {label: L('Block 2', '2. blok'), values: {c0: 128, l: 12, k: 32}}, {label: L('Block 3', '3. blok'), values: {c0: 256, l: 24, k: 32}}, {label: L('Block 4', '4. blok'), values: {c0: 512, l: 16, k: 32}}],
+  calc: v => { const ins = []; for (let j = 1; j <= v.l; j++) ins.push(v.c0 + (j - 1) * v.k); return {ins, out: v.c0 + v.l * v.k, nw: v.l * v.k}; },
+  steps: (v, Q) => {
+    const li = Q.ins.length <= 8 ? Q.ins.join(AS) : Q.ins.slice(0, 3).join(AS) + AS + '\\ldots' + AS + Q.ins.slice(-2).join(AS);
+    const last = v.c0 === 512 && v.l === 16 && v.k === 32;
+    return [
+    {t: L('The input of each layer', 'Her katmanın girdisi'), x: L('Layer j receives the input of the block and the maps of the j − 1 layers before it.', 'j. katmana bloğun girdisi ve kendisinden önceki j − 1 katmanın haritaları verilmektedir.'),
+     m: TeX`c_0 + (j - 1)\,k:\quad ${li}`},
+    {t: L('The output of the block', 'Bloğun çıktısı'), m: TeX`c_{\ell} = c_0 + \ell \cdot k = ${v.c0} + ${v.l} \times ${v.k} = ${N(Q.out, 0)}`,
+     q: {label: L('Channels at the output:', 'Çıktıdaki kanal sayısı:'), ans: Q.out, tol: 0.5}},
+    {t: L('After the block', 'Bloktan sonra'),
+     x: last ? L('This is the last block of DenseNet-121: Global average pooling turns its channels into the features of the classifier.', 'Bu blok DenseNet-121\'in son bloğudur: Global ortalama havuzlama kanalları sınıflandırıcının özniteliklerine dönüştürmektedir.')
+       : L('Between two dense blocks of DenseNet-121, a transition layer halves the channels.', 'DenseNet-121\'de iki yoğun blok arasındaki geçiş katmanı kanal sayısını yarıya indirmektedir.'),
+     m: last ? TeX`${N(Q.out, 0)}\ ${TT(L('features', 'öznitelik'))}` : TeX`\frac{${N(Q.out, 0)}}{2} = ${N(Q.out / 2, 0)}`,
+     r: L(`Of the ${TS(Q.out, 0)} channels, ${TS(Q.nw, 0)} are new maps of the ${v.l} layers; each layer adds only ${v.k}.`, `${TS(Q.out, 0)} kanalın ${TS(Q.nw, 0)} tanesi ${v.l} katmanın yeni haritalarıdır; her katman yalnızca ${v.k} harita eklemektedir.`)}
+  ]; },
+  viz: {aspect: 0.2, label: L('The channels of the block, layer by layer', 'Bloğun kanalları, katman katman'),
+    legend: () => [[L('input of the block', 'bloğun girdisi'), 'var(--steel)'], [L('maps added by the layers', 'katmanların eklediği haritalar'), 'var(--blue)']],
+    draw: (ctx, w, hh, v, Q, k) => {
+      const c = COL(), top = Math.ceil(Q.out / 128) * 128 || 128, F = frame(ctx, w, hh, {x0: 0, x1: top, y0: 0, y1: 1, xt: ticks(0, top, top > 768 ? 256 : 128), yt: [], xl: L('channels', 'kanal'), pad: {l: 14, r: 18}});
+      const y = F.Y(0.75), bh = F.Y(0.25) - F.Y(0.75);
+      tint(ctx, F.X(0), y, F.X(v.c0) - F.X(0), bh, c.steel, 0.45); text(ctx, 'c₀', (F.X(0) + F.X(v.c0)) / 2, y + bh / 2, c.ink, 'center', 11);
+      if (k >= 1) for (let j = 0; j < v.l; j++) { const x0 = F.X(v.c0 + j * v.k); tint(ctx, x0, y, F.X(v.c0 + (j + 1) * v.k) - x0, bh, j % 2 ? c.blue : c.teal, 0.6); box(ctx, x0, y, F.X(v.c0 + (j + 1) * v.k) - x0, bh, c.panel, 1); }
+      if (k >= 1) text(ctx, T(Q.out, 0), Math.min(F.X(Q.out) + 6, w - 30), y + bh / 2, c.ink, 'left', 11);
+    }}
+});
+
+/* 3. Frozen and trainable weights */
+const ETA = [0.0001, 0.001, 0.01], BODY = 4007548;
+partSteps('sc-3', {
+  inputs: [
+    {key: 'K', label: L('Classes of the new task', 'Yeni görevin sınıfları'), min: 2, max: 5, step: 1, value: 3},
+    {key: 'w', label: L('A weight w', 'Bir ağırlık w'), min: -1, max: 1, step: 0.01, value: 0.5, d: 2},
+    {key: 'g', label: L('Its gradient ∂L/∂w', 'Gradyanı ∂L/∂w'), min: -1, max: 1, step: 0.01, value: 0.2, d: 2},
+    {key: 'eta', label: L('Learning rate η', 'Öğrenme hızı η'), options: ETA.map(t => TS(t, 4)), value: 1}],
+  presets: [{label: L('Three groups of ACDC (lecture)', 'ACDC\'deki üç grup (konu anlatımı)'), values: {K: 3, w: 0.5, g: 0.2, eta: 1}}, {label: L('Reduced EF or not: two classes', 'EF düşük mü: İki sınıf'), values: {K: 2, w: 0.5, g: 0.2, eta: 1}}],
+  calc: v => { const last = 1280 * v.K + v.K, all = BODY + last, eta = ETA[v.eta]; return {last, all, ratio: R(all / last, 0), eta, step: R(eta * v.g, 6), upd: R(v.w - eta * v.g, 6)}; },
+  steps: (v, Q) => [
+    {t: L('The weights of the new last layer', 'Yeni son katmanın ağırlıkları'), x: L('1280 features times the classes, plus one bias per class.', '1280 öznitelik çarpı sınıf sayısı, artı her sınıf için bir bias.'),
+     m: TeX`1280 \times ${v.K} + ${v.K} = ${N(Q.last, 0)}`},
+    {t: L('Fine-tuning: all weights learn', 'İnce ayar: Bütün ağırlıklar öğrenmektedir'), m: TeX`${N(BODY, 0)} + ${N(Q.last, 0)} = ${N(Q.all, 0)}`,
+     q: {label: L('Weights that learn in fine-tuning:', 'İnce ayarda öğrenen ağırlıklar:'), ans: Q.all, tol: 0.5}},
+    {t: L('The ratio of the two', 'İkisinin oranı'), m: TeX`\frac{${N(Q.all, 0)}}{${N(Q.last, 0)}} = ${N(Q.ratio, 0)}`},
+    {t: L('One update of one weight', 'Bir ağırlığın bir güncellemesi'),
+     m: TeX`\begin{aligned} ${TT(L('trainable', 'öğrenen'))}&:\quad w \leftarrow ${N(v.w, 2)} - ${NS(Q.eta, 4)} \times ${P(v.g, 2)} = ${NS(Q.upd, 6)} \\ ${TT(L('frozen', 'dondurulmuş'))}&:\quad w \leftarrow ${N(v.w, 2)} \end{aligned}`,
+     r: L(`Feature extraction trains ${TS(Q.last, 0)} weights, fine-tuning ${TS(Q.all, 0)}: about ${TS(Q.ratio, 0)} times as many.`, `Öznitelik çıkarımında ${TS(Q.last, 0)}, ince ayarda ${TS(Q.all, 0)} ağırlık öğrenmektedir; ikinci sayı birincinin yaklaşık ${TS(Q.ratio, 0)} katıdır.`)}
+  ],
+  viz: {aspect: 0.18, label: L('The numbers of weights that learn, on a logarithmic scale', 'Öğrenen ağırlıkların sayıları, logaritmik ölçekte'),
+    draw: (ctx, w, hh, v, Q, k) => { const c = COL(), sup = ['⁰', '¹', '²', '³', '⁴', '⁵', '⁶', '⁷'];
+      hbars(ctx, w, hh, [[L('feature extraction', 'öznitelik çıkarımı'), Q.last, c.blue, true, T(Q.last, 0)], [L('fine-tuning', 'ince ayar'), Q.all, c.orange, k >= 1, T(Q.all, 0)]], 0, 7,
+        {pl: 130, X: x => Math.log10(Math.max(1, x)), f: {xt: ticks(0, 7, 1), fx: x => '10' + sup[x]}}); }}
+});
+
+/* 4. Normalisation with the mean and the SD of ImageNet */
+const MU = [0.485, 0.456, 0.406], SG = [0.229, 0.224, 0.225], CH = [L('red', 'kırmızı'), L('green', 'yeşil'), L('blue', 'mavi')], SUB = ['R', 'G', 'B'];
+const nrm = (x, i) => R(R(x - MU[i], 3) / SG[i], 3), V3 = a => '(' + a.map(x => NB(N(x, 3))).join(AS) + ')';
+partSteps('sc-4', {
+  inputs: [
+    {key: 'ed', label: L('Pixel at end-diastole', 'Diyastol sonunda piksel'), min: 0, max: 1, step: 0.01, value: 0.6, d: 2},
+    {key: 'es', label: L('Pixel at end-systole', 'Sistol sonunda piksel'), min: 0, max: 1, step: 0.01, value: 0.6, d: 2}],
+  presets: [
+    {label: L('Blood pool (lecture)', 'Kan havuzu (konu anlatımı)'), values: {ed: 0.6, es: 0.6}},
+    {label: L('Blood at ED, wall at ES', 'ED\'de kan, ES\'de duvar'), values: {ed: 0.6, es: 0.15}},
+    {label: L('Black pixel', 'Siyah piksel'), values: {ed: 0, es: 0}}],
+  calc: v => { const x = [v.ed, v.es, R((v.ed + v.es) / 2, 3)], dif = x.map((t, i) => R(t - MU[i], 3)), z = x.map((t, i) => nrm(t, i));
+    return {x, dif, z, black: MU.map((m, i) => nrm(0, i)), white: MU.map((m, i) => nrm(1, i))}; },
+  steps: (v, Q) => {
+    const xm = R(Q.x[2], 2) === Q.x[2] ? N(Q.x[2], 2) : N(Q.x[2], 3);
+    const ch = i => ({t: L(`The ${CH[i]} channel`, `${CH[i][0].toUpperCase() + CH[i].slice(1)} kanal`),
+      m: TeX`\tilde{x}_${SUB[i]} = \frac{${i < 2 ? N(Q.x[i], 2) : xm} - ${N(MU[i], 3)}}{${N(SG[i], 3)}} = \frac{${N(Q.dif[i], 3)}}{${N(SG[i], 3)}} = ${N(Q.z[i], 3)}`,
+      q: i === 0 ? {label: L('Red channel, three decimals:', 'Kırmızı kanal, üç ondalık basamakla:'), ans: Q.z[0], tol: 0.0006} : null});
+    return [
+    {t: L('The three channels', 'Üç kanal'), x: L('End-diastole in red, end-systole in green and their mean in blue.', 'Diyastol sonu kırmızıda, sistol sonu yeşilde, bunların ortalaması ise mavide.'),
+     m: TeX`x_R = ${N(v.ed, 2)}${QS}x_G = ${N(v.es, 2)}${QS}x_B = \frac{${N(v.ed, 2)} + ${N(v.es, 2)}}{2} = ${xm}`},
+    ch(0), ch(1), ch(2),
+    {t: L('The range of the values', 'Değerlerin aralığı'), x: L('A black and a white pixel mark the two ends of the range.', 'Siyah ve beyaz bir piksel aralığın iki ucunu göstermektedir.'),
+     m: TeX`${TT(L('black', 'siyah'))}:\ ${V3(Q.black)}${QS}${TT(L('white', 'beyaz'))}:\ ${V3(Q.white)}`,
+     r: L(`The network receives the pixel as (${TL(Q.z, 3)}), within the range of about −2.1 to 2.6 on which its weights were learned.`, `Ağ pikseli (${Q.z.map(t => T(t, 3)).join('; ')}) olarak almaktadır; bu değerler ağırlıkların öğrenildiği yaklaşık −2,1 ile 2,6 aralığındadır.`)}
+  ]; },
+  viz: {aspect: 0.3, label: L('The colour of the pixel and its three normalised values', 'Pikselin rengi ve normalleştirilmiş üç değeri'),
+    draw: (ctx, w, hh, v, Q, k) => {
+      const c = COL(), sw = Math.min(hh - 40, w * 0.16), x0 = 16 + sw + 64, x1 = w - 20, A = z => x0 + (clamp(z, -2.5, 2.8) + 2.5) / 5.3 * (x1 - x0);
+      ctx.save(); ctx.fillStyle = `rgb(${Q.x.map(t => Math.round(255 * clamp(t, 0, 1))).join(',')})`; ctx.fillRect(16, 26, sw, sw); ctx.restore(); box(ctx, 16, 26, sw, sw, c.line, 1);
+      text(ctx, L('pixel in colour', 'renkli piksel'), 16 + sw / 2, 12, c.steel);
+      const cols = ['#c0392b', '#2e8b57', '#2f6fb0'];
+      [0, 1, 2].forEach(i => { const y = 30 + i * (hh - 58) / 2; line(ctx, [[x0, y], [x1, y]], c.steel, 1);
+        ticks(-2, 2, 1).forEach(t => { line(ctx, [[A(t), y - 3], [A(t), y + 3]], c.steel, 1); text(ctx, T(t, 0), A(t), y + 13, c.steel, 'center', 10); });
+        text(ctx, CH[i], x0 - 8, y, cols[i], 'right', 11);
+        if (k >= i + 1) { dot(ctx, A(Q.z[i]), y, 6, cols[i]); text(ctx, T(Q.z[i], 3), A(Q.z[i]), y - 13, c.ink, 'center', 11); } });
+    }}
+});
+
+/* 5. The pixel-wise cross-entropy of a frame */
+partSteps('sc-5', {
+  inputs: [
+    {key: 'sh', label: L('Share of the cavity', 'Boşluğun oranı'), min: 5, max: 50, step: 1, value: 14, unit: '%'},
+    {key: 'pb', label: L('Probability of the true class, background', 'Gerçek sınıfın olasılığı, arka plan'), min: 0.5, max: 0.99, step: 0.01, value: 0.95, d: 2},
+    {key: 'pc', label: L('Probability of the true class, cavity', 'Gerçek sınıfın olasılığı, boşluk'), min: 0.05, max: 0.99, step: 0.01, value: 0.4, d: 2}],
+  presets: [
+    {label: L('14 percent cavity, poor cavity', 'Yüzde 14 boşluk, kötü boşluk'), values: {sh: 14, pb: 0.95, pc: 0.4}},
+    {label: L('14 percent cavity, good cavity', 'Yüzde 14 boşluk, iyi boşluk'), values: {sh: 14, pb: 0.95, pc: 0.9}},
+    {label: L('40 percent cavity, poor cavity', 'Yüzde 40 boşluk, kötü boşluk'), values: {sh: 40, pb: 0.95, pc: 0.4}}],
+  calc: v => { const nc = v.sh, nb = 100 - v.sh, lb = R(-Math.log(v.pb), 3), lc = R(-Math.log(v.pc), 3), sb = R(nb * lb, 3), sc = R(nc * lc, 3), tot = R(sb + sc, 3), Lce = R(tot / 100, 3);
+    const spt = R(nc * v.pc, 2), pbg = R(1 - v.pb, 2), sp = R(spt + nb * pbg, 2), ratio = R((2 * spt + 1) / (sp + nc + 1), 3);
+    return {nc, nb, lb, lc, sb, sc, tot, Lce, spt, pbg, sp, ratio, Ld: R(1 - ratio, 3), shc: R(sc / tot, 3)}; },
+  steps: (v, Q) => [
+    {t: L('The pixels of each class', 'Her sınıfın pikselleri'), m: TeX`N = 100:\quad ${Q.nb}\ ${TT(L('background', 'arka plan'))}${QS}${Q.nc}\ ${TT(L('cavity', 'boşluk'))}`},
+    {t: L('The loss of one pixel of each class', 'Her sınıfın bir pikselinin kaybı'), m: TeX`-\ln ${N(v.pb, 2)} = ${N(Q.lb, 3)}${QS}-\ln ${N(v.pc, 2)} = ${N(Q.lc, 3)}`},
+    {t: L('The sum over all pixels', 'Bütün piksellerin toplamı'), m: TeX`${Q.nb} \times ${N(Q.lb, 3)} + ${Q.nc} \times ${N(Q.lc, 3)} = ${N(Q.sb, 3)} + ${N(Q.sc, 3)} = ${N(Q.tot, 3)}`},
+    {t: L('The mean', 'Ortalama'), m: TeX`L_{CE} = \frac{${N(Q.tot, 3)}}{100} = ${N(Q.Lce, 3)}`,
+     q: {label: L('Cross-entropy, three decimals:', 'Çapraz entropi, üç ondalık basamakla:'), ans: Q.Lce, tol: 0.0006}},
+    {t: L('The soft Dice loss of the cavity for comparison', 'Karşılaştırma için boşluğun yumuşak Dice kaybı'),
+     x: L(`With two classes, the network gives the cavity the probability 1 − ${T(v.pb, 2)} = ${T(Q.pbg, 2)} at a background pixel.`, `İki sınıf olduğunda ağ bir arka plan pikselinde boşluğa 1 − ${T(v.pb, 2)} = ${T(Q.pbg, 2)} olasılık vermektedir.`),
+     m: TeX`\begin{aligned} \textstyle\sum_j p_j t_j &= ${Q.nc} \times ${N(v.pc, 2)} = ${NS(Q.spt, 2)}${QS}\textstyle\sum_j p_j = ${NS(Q.spt, 2)} + ${Q.nb} \times ${N(Q.pbg, 2)} = ${NS(Q.sp, 2)}${QS}\textstyle\sum_j t_j = ${Q.nc} \\ L_D &= 1 - \frac{2 \times ${NS(Q.spt, 2)} + 1}{${NS(Q.sp, 2)} + ${Q.nc} + 1} = 1 - ${N(Q.ratio, 3)} = ${N(Q.Ld, 3)} \end{aligned}`,
+     q: {label: L('Soft Dice loss, three decimals:', 'Yumuşak Dice kaybı, üç ondalık basamakla:'), ans: Q.Ld, tol: 0.0006},
+     r: L(`The cavity covers ${Q.nc} percent of the pixels but brings ${TS(R(Q.shc * 100, 1), 1)} percent of the cross-entropy of ${T(Q.Lce, 3)}; its soft Dice loss is ${T(Q.Ld, 3)}.`,
+       `Boşluk piksellerin yüzde ${Q.nc} kadarını kaplamakta, ancak ${T(Q.Lce, 3)} değerindeki çapraz entropinin yüzde ${TS(R(Q.shc * 100, 1), 1)} kadarını getirmektedir; yumuşak Dice kaybı ise ${T(Q.Ld, 3)} değerindedir.`)}
+  ],
+  viz: {aspect: 0.2, label: L('The share of each class in the pixels and in the loss', 'Her sınıfın piksellerdeki ve kayıptaki payı'),
+    legend: () => [[L('background', 'arka plan'), 'var(--steel)'], [L('cavity', 'boşluk'), 'var(--accent)']],
+    draw: (ctx, w, hh, v, Q, k) => {
+      const c = COL(), F = frame(ctx, w, hh, {x0: 0, x1: 100, y0: 0, y1: 2, xt: ticks(0, 100, 10), yt: [], xl: '%', pad: {l: 110, r: 16}}), bh = (F.Y(0) - F.Y(1)) * 0.55;
+      const row = (i, nm, a, b, show) => { const y = F.Y(2 - i - 0.5); text(ctx, nm, F.p.l - 8, y, c.ink, 'right'); if (!show) return;
+        tint(ctx, F.X(0), y - bh / 2, F.X(a) - F.X(0), bh, c.steel, 0.5); tint(ctx, F.X(a), y - bh / 2, F.X(100) - F.X(a), bh, c.accent, 0.75);
+        if (F.X(a) - F.X(0) > 40) text(ctx, TS(R(a, 1), 1) + ' %', (F.X(0) + F.X(a)) / 2, y, c.ink, 'center', 11);
+        if (F.X(100) - F.X(a) > 40) text(ctx, TS(R(b, 1), 1) + ' %', (F.X(a) + F.X(100)) / 2, y, '#fff', 'center', 11); };
+      row(0, L('pixels', 'pikseller'), Q.nb, Q.nc, true);
+      row(1, L('cross-entropy', 'çapraz entropi'), 100 - Q.shc * 100, Q.shc * 100, k >= 2);
+    }}
+});
+
+/* 6. The Dice coefficient and the soft Dice loss */
+function lens(d, r1, r2) {
+  if (d >= r1 + r2) return 0; if (d <= Math.abs(r1 - r2)) return Math.PI * Math.min(r1, r2) ** 2;
+  const a = r1 * r1 * Math.acos((d * d + r1 * r1 - r2 * r2) / (2 * d * r1)), b = r2 * r2 * Math.acos((d * d + r2 * r2 - r1 * r1) / (2 * d * r2));
+  return a + b - 0.5 * Math.sqrt((-d + r1 + r2) * (d + r1 - r2) * (d - r1 + r2) * (d + r1 + r2));
+}
+partSteps('sc-6', {
+  inputs: [
+    {key: 'a', label: L('Area of the expert |A|', 'Uzmanın alanı |A|'), min: 200, max: 2000, step: 10, value: 1000, unit: L('pixels', 'piksel')},
+    {key: 'b', label: L('Area of the network |B|', 'Ağın alanı |B|'), min: 200, max: 2000, step: 10, value: 950, unit: L('pixels', 'piksel')},
+    {key: 'ov', label: L('Overlap |A ∩ B|', 'Örtüşme |A ∩ B|'), min: 0, max: 2000, step: 10, value: 900, unit: L('pixels', 'piksel')},
+    {key: 'q', label: L('Probability q inside the outline of the network', 'Ağın sınırı içindeki q olasılığı'), min: 0.5, max: 1, step: 0.05, value: 1, d: 2}],
+  presets: [
+    {label: LEC, values: {a: 1000, b: 950, ov: 900, q: 1}},
+    {label: L('The same outline, shifted', 'Aynı sınır, kaydırılmış'), values: {a: 1000, b: 950, ov: 800, q: 1}},
+    {label: L('A less confident network', 'Daha az emin bir ağ'), values: {a: 1000, b: 950, ov: 900, q: 0.8}}],
+  calc: v => { const ov = Math.min(v.ov, v.a, v.b), num = 2 * ov, den = v.a + v.b, D = R(num / den, 3), spt = R(v.q * ov, 1), sp = R(v.q * v.b, 1);
+    const ratio = R((2 * spt + 1) / (sp + v.a + 1), 3); return {ov, cut: ov < v.ov, num, den, D, spt, sp, ratio, Ld: R(1 - ratio, 3)}; },
+  steps: (v, Q) => [
+    {t: L('Twice the overlap', 'Örtüşmenin iki katı'), x: Q.cut ? L(`The overlap cannot be larger than the smaller outline, so it is set to ${TS(Q.ov, 0)} pixels.`, `Örtüşme küçük sınırdan büyük olamayacağı için ${TS(Q.ov, 0)} piksel alınmaktadır.`) : null,
+     m: TeX`2\,|A \cap B| = 2 \times ${N(Q.ov, 0)} = ${N(Q.num, 0)}`},
+    {t: L('The sum of the two areas', 'İki alanın toplamı'), m: TeX`|A| + |B| = ${N(v.a, 0)} + ${N(v.b, 0)} = ${N(Q.den, 0)}`},
+    {t: L('The Dice coefficient', 'Dice katsayısı'), m: TeX`D = \frac{${N(Q.num, 0)}}{${N(Q.den, 0)}} = ${N(Q.D, 3)}`,
+     q: {label: L('Dice coefficient, three decimals:', 'Dice katsayısı, üç ondalık basamakla:'), ans: Q.D, tol: 0.0006}},
+    {t: L('The soft sums', 'Yumuşak toplamlar'), x: L(`The network gives the probability ${T(v.q, 2)} inside its outline and 0 outside.`, `Ağ kendi sınırının içinde ${T(v.q, 2)}, dışında 0 olasılık vermektedir.`),
+     m: TeX`\textstyle\sum_j p_j t_j = ${NS(v.q, 2)} \times ${N(Q.ov, 0)} = ${NS(Q.spt, 1)}${QS}\sum_j p_j = ${NS(v.q, 2)} \times ${N(v.b, 0)} = ${NS(Q.sp, 1)}${QS}\sum_j t_j = ${N(v.a, 0)}`},
+    {t: L('The soft Dice loss', 'Yumuşak Dice kaybı'), m: TeX`L_D = 1 - \frac{2 \times ${NS(Q.spt, 1)} + 1}{${NS(Q.sp, 1)} + ${N(v.a, 0)} + 1} = 1 - ${N(Q.ratio, 3)} = ${N(Q.Ld, 3)}`,
+     r: v.q >= 1 ? L('With probabilities of 0 and 1, the soft Dice is the Dice coefficient apart from the two 1s.', 'Olasılıklar 0 ve 1 olduğunda yumuşak Dice, eklenen iki 1 dışında Dice katsayısının aynısıdır.')
+       : L('A less confident network has a larger loss for the same outline: The soft Dice loss also rewards certainty.', 'Daha az emin bir ağın aynı sınır için kaybı daha büyüktür: Yumuşak Dice kaybı kesinliği de ödüllendirmektedir.')}
+  ],
+  viz: {aspect: 0.32, label: L('The two outlines as circles of the right areas', 'Doğru alanlara sahip daireler olarak iki sınır'),
+    legend: () => [[L('expert A', 'uzman A'), 'var(--orange)'], [L('network B', 'ağ B'), 'var(--blue)']],
+    draw: (ctx, w, hh, v, Q, k) => {
+      const c = COL(), r1 = Math.sqrt(v.a / Math.PI), r2 = Math.sqrt(v.b / Math.PI);
+      let lo = Math.abs(r1 - r2), hi = r1 + r2; for (let i = 0; i < 60; i++) { const m = (lo + hi) / 2; if (lens(m, r1, r2) > Q.ov) lo = m; else hi = m; }
+      const d = Q.ov <= 0 ? r1 + r2 + 2 : (lo + hi) / 2, s = Math.min((hh - 48) / (2 * Math.max(r1, r2)), (w - 40) / (r1 + d + r2));
+      const x1 = w / 2 - (d + r2 - r1) * s / 2, cy = hh / 2 + 12, x2 = x1 + d * s;
+      ctx.save(); ctx.globalAlpha = 0.22; ctx.fillStyle = c.orange; ctx.beginPath(); ctx.arc(x1, cy, r1 * s, 0, 2 * Math.PI); ctx.fill();
+      ctx.fillStyle = c.blue; ctx.beginPath(); ctx.arc(x2, cy, r2 * s, 0, 2 * Math.PI); ctx.fill(); ctx.restore();
+      ctx.save(); ctx.lineWidth = 2; ctx.strokeStyle = c.orange; ctx.beginPath(); ctx.arc(x1, cy, r1 * s, 0, 2 * Math.PI); ctx.stroke();
+      ctx.strokeStyle = c.blue; ctx.setLineDash([5, 3]); ctx.beginPath(); ctx.arc(x2, cy, r2 * s, 0, 2 * Math.PI); ctx.stroke(); ctx.restore();
+      text(ctx, '|A| = ' + T(v.a, 0), x1 - r1 * s * 0.45, cy, c.ink, 'center', 11); text(ctx, '|B| = ' + T(v.b, 0), x2 + r2 * s * 0.45, cy, c.ink, 'center', 11);
+      if (k >= 2) text(ctx, 'D = ' + T(Q.D, 3), w / 2, 12, c.accent, 'center', 13, true);
+    }}
+});
+
+/* 7. The biplane method of discs for patient 201 */
+const DISC = {
+  a: [[40.5, 48.5, 53.25, 55.25, 55.75, 55.5, 54.75, 53.25, 51.5, 49.5, 47.5, 44.75, 42.5, 40.0, 37.0, 33.75, 29.75, 25.5, 20.0, 11.0],
+      [31.75, 37.25, 40.5, 41.75, 42.25, 41.25, 39.25, 38.0, 36.5, 35.75, 34.25, 33.25, 32.0, 30.75, 28.5, 26.25, 23.75, 21.75, 18.75, 12.25]],
+  b: [[41.5, 51.0, 55.5, 57.75, 59.5, 61.25, 61.75, 61.25, 60.25, 59.0, 57.0, 54.0, 51.25, 48.25, 45.75, 42.0, 38.25, 33.0, 27.5, 17.25],
+      [35.75, 40.5, 44.25, 46.75, 48.0, 48.25, 47.75, 46.5, 44.5, 43.25, 41.75, 40.5, 38.5, 36.5, 34.5, 31.5, 28.75, 24.75, 19.75, 12.25]],
+  L: [[88.05, 89.58], [77.59, 75.94]]};             /* long axis of the 2CH and the 4CH outline, at ED and at ES */
+const PH = [L('end-diastole', 'diyastol sonu'), L('end-systole', 'sistol sonu')], PHT = ['diyastol sonundaki', 'sistol sonundaki'];
+const volume = (p, t) => { const ar = DISC.a[p].map((x, i) => R(Math.PI / 4 * x * DISC.b[p][i], 1)), vo = ar.map(x => R(x * t, 0)), mm = sum(vo); return {ar, vo, mm, ml: R(mm / 1000, 1)}; };
+partSteps('sc-7', {
+  inputs: [
+    {key: 'ph', label: L('Phase', 'Faz'), options: PH, value: 0},
+    {key: 'i', label: L('Disc', 'Disk'), min: 1, max: 20, step: 1, value: 8},
+    {key: 'rule', label: L('Thickness of the discs', 'Disklerin kalınlığı'), options: [L('CAMUS: longest of the four axes', 'CAMUS: Dört eksenin en uzunu'), L('Each phase: its own longest axis', 'Her faz: Kendi en uzun ekseni')], value: 0}],
+  presets: [{label: L('Disc 8 at end-diastole (lecture)', 'Diyastol sonunda 8. disk (konu anlatımı)'), values: {ph: 0, i: 8, rule: 0}}, {label: L('End-systole, rule of CAMUS', 'Sistol sonu, CAMUS kuralı'), values: {ph: 1, i: 8, rule: 0}}, {label: L('End-systole, rule of each phase', 'Sistol sonu, her fazın kuralı'), values: {ph: 1, i: 8, rule: 1}}],
+  calc: v => { const Lmax = Math.max(...DISC.L[0], ...DISC.L[1]), Lp = [Math.max(...DISC.L[0]), Math.max(...DISC.L[1])], Lu = v.rule ? Lp : [Lmax, Lmax], t = Lu.map(x => R(x / 20, 3));
+    const V = [volume(0, t[0]), volume(1, t[1])], ef = R(100 * R(V[0].ml - V[1].ml, 1) / V[0].ml, 1); return {Lu, t, V, ef, dv: R(V[0].ml - V[1].ml, 1)}; },
+  steps: (v, Q) => {
+    const p = v.ph, i = v.i - 1, Vp = Q.V[p], rows = [0, 5, 10, 15].map(s => Vp.vo.slice(s, s + 5).map(x => N(x, 0)).join(' + '));
+    return [
+    {t: L('The thickness of a disc', 'Bir diskin kalınlığı'), x: v.rule ? L(`Each phase uses its own longest axis; here the axis at ${PH[p]}.`, `Her faz kendi en uzun eksenini kullanmaktadır; burada ${PHT[p]} eksen alınmaktadır.`) : L('The rule of CAMUS: the longest of the four axes, for both phases.', 'CAMUS kuralı: İki faz için de dört eksenin en uzunu.'),
+     m: TeX`\frac{L}{20} = \frac{${N(Q.Lu[p], 2)}}{20} = ${N(Q.t[p], 3)}\ \text{mm}`},
+    {t: L(`The area of disc ${v.i}`, `${v.i}. diskin alanı`), m: TeX`\frac{\pi}{4} \times a_{${v.i}} \times b_{${v.i}} = \frac{\pi}{4} \times ${N(DISC.a[p][i], 2)} \times ${N(DISC.b[p][i], 2)} = ${N(Vp.ar[i], 1)}\ \text{mm}^2`},
+    {t: L(`The volume of disc ${v.i}`, `${v.i}. diskin hacmi`), m: TeX`${N(Vp.ar[i], 1)} \times ${N(Q.t[p], 3)} = ${N(Vp.vo[i], 0)}\ \text{mm}^3 = ${N(R(Vp.vo[i] / 1000, 2), 2)}\ \text{mL}`,
+     q: {label: L('Volume of the disc in mL, two decimals:', 'mL cinsinden diskin hacmi, iki ondalık basamakla:'), ans: R(Vp.vo[i] / 1000, 2), tol: 0.006}},
+    {t: L(`The 20 discs at ${PH[p]}`, ['Diyastol sonunda 20 disk', 'Sistol sonunda 20 disk'][p]), x: L('The volumes of the discs in mm³, from the mitral annulus to the apex.', 'Mitral halkadan apekse doğru disklerin mm³ cinsinden hacimleri.'),
+     m: TeX`\begin{aligned} ${p ? 'ESV' : 'EDV'} &= ${rows[0]} \\ &\quad + ${rows[1]} \\ &\quad + ${rows[2]} \\ &\quad + ${rows[3]} \\ &= ${N(Vp.mm, 0)}\ \text{mm}^3 = ${N(Vp.ml, 1)}\ \text{mL} \end{aligned}`},
+    {t: L('The ejection fraction', 'Ejeksiyon fraksiyonu'), x: L(`The ${p ? 'EDV' : 'ESV'} follows in the same way: ${T(Q.V[1 - p].ml, 1)} mL.`, `${p ? 'EDV' : 'ESV'} de aynı biçimde hesaplanmaktadır: ${T(Q.V[1 - p].ml, 1)} mL.`),
+     m: TeX`EF = 100 \cdot \frac{${N(Q.V[0].ml, 1)} - ${N(Q.V[1].ml, 1)}}{${N(Q.V[0].ml, 1)}} = 100 \cdot \frac{${N(Q.dv, 1)}}{${N(Q.V[0].ml, 1)}} = ${pct1(Q.ef)}`,
+     q: {label: L('EF in percent, one decimal:', 'Yüzde cinsinden EF, bir ondalık basamakla:'), ans: Q.ef, tol: 0.06},
+     r: v.rule ? L(`With the thickness of each phase, the EF of patient 201 is ${T(Q.ef, 1)} percent.`, `Her fazın kendi kalınlığıyla 201 numaralı hastanın EF'si yüzde ${T(Q.ef, 1)} olmaktadır.`)
+       : L(`With the rule of CAMUS, the EF of patient 201 is ${T(Q.ef, 1)} percent; CAMUS gives 42 percent.`, `CAMUS kuralıyla 201 numaralı hastanın EF'si yüzde ${T(Q.ef, 1)} olmaktadır; CAMUS veri setinde bu değer yüzde 42'dir.`)}
+  ]; },
+  viz: {aspect: w => w < 560 ? 0.85 : 0.42, label: L('The discs of patient 201 in the two views', '201 numaralı hastanın iki görüntüdeki diskleri'),
+    legend: v => [[L(`discs at ${PH[v.ph]}`, `${PH[v.ph]} diskleri`), 'var(--blue)'], [L('chosen disc', 'seçilen disk'), 'var(--accent)'], [L(`outline at ${PH[1 - v.ph]}`, `${PH[1 - v.ph]} sınırı`), 'var(--steel)']],
+    draw: (ctx, w, hh, v, Q, k) => {
+      const c = COL(), p = v.ph, o = 1 - p, s = Math.min((hh - 44) / 90, (w / 2 - 30) / 64), base = hh - 26, cxs = [w * 0.27, w * 0.73];
+      [[DISC.b, '4CH (b)'], [DISC.a, '2CH (a)']].forEach(([D, nm], j) => { const cx = cxs[j];
+        text(ctx, nm, cx, 12, c.steel);
+        D[o].forEach((d, i) => box(ctx, cx - d * s / 2, base - (i + 1) * Q.t[o] * s, d * s, Q.t[o] * s, c.steel, 1, [3, 3]));
+        D[p].forEach((d, i) => { const y = base - (i + 1) * Q.t[p] * s, on = i === v.i - 1 && k >= 1;
+          tint(ctx, cx - d * s / 2, y, d * s, Q.t[p] * s, on ? c.accent : c.blue, on ? 0.85 : 0.35); box(ctx, cx - d * s / 2, y, d * s, Q.t[p] * s, c.panel, 0.6); });
+        line(ctx, [[cx - 40 * s, base], [cx + 40 * s, base]], c.ink, 1.2); });
+      text(ctx, L('mitral annulus', 'mitral halka'), w / 2, base + 12, c.steel, 'center', 11);
+    }}
+});
+
+/* 8. Bias and limits of agreement */
+partSteps('sc-8', {
+  inputs: [-3, 5, -7, 1, -1].map((t, i) => ({key: 'd' + (i + 1), label: L(`Difference of patient ${i + 1}`, `${i + 1}. hastanın farkı`), min: -15, max: 15, step: 1, value: t, unit: L('points', 'puan')})),
+  presets: [
+    {label: LEC, values: {d1: -3, d2: 5, d3: -7, d4: 1, d5: -1}},
+    {label: L('Always 10 points too low', 'Her zaman 10 puan düşük'), values: {d1: -10, d2: -10, d3: -10, d4: -10, d5: -10}},
+    {label: L('Wider scatter', 'Daha geniş yayılım'), values: {d1: -12, d2: 9, d3: -8, d4: 11, d5: -5}}],
+  calc: v => { const d = [v.d1, v.d2, v.d3, v.d4, v.d5], s = sum(d), m = R(s / 5, 1), dev = d.map(t => R(t - m, 1)), sq = dev.map(t => R(t * t, 2)), ss = R(sum(sq), 2), vr = R(ss / 4, 2), sd = R(Math.sqrt(vr), 2);
+    const half = R(1.96 * sd, 2); return {d, s, m, dev, sq, ss, vr, sd, half, lo: R(m - half, 2), hi: R(m + half, 2)}; },
+  steps: (v, Q) => [
+    {t: L('The bias', 'Ortalama fark'), m: TeX`\bar{d} = \frac{${plus(Q.d, 0)}}{5} = \frac{${NS(Q.s, 0)}}{5} = ${N(Q.m, 1)}`,
+     q: {label: L('Bias in points, one decimal:', 'Puan cinsinden ortalama fark, bir ondalık basamakla:'), ans: Q.m, tol: 0.06}},
+    {t: L('The deviations from the bias', 'Ortalama farktan sapmalar'), m: TeX`d_i - \bar{d}:\quad ${Q.dev.map(t => NB(NS(t, 1))).join(AS)}`},
+    {t: L('The squares and their sum', 'Kareler ve toplamları'), m: TeX`\sum_i (d_i - \bar{d})^2 = ${Q.sq.map(t => NS(t, 2)).join(' + ')} = ${NS(Q.ss, 2)}`},
+    {t: L('The standard deviation of the differences', 'Farkların standart sapması'), m: TeX`s_d = \sqrt{\frac{${NS(Q.ss, 2)}}{5 - 1}} = \sqrt{${NS(Q.vr, 2)}} = ${N(Q.sd, 2)}`,
+     q: {label: L('Standard deviation, two decimals:', 'Standart sapma, iki ondalık basamakla:'), ans: Q.sd, tol: 0.006}},
+    {t: L('The limits of agreement', 'Uyum sınırları'),
+     m: TeX`${N(1.96, 2)} \times ${N(Q.sd, 2)} = ${N(Q.half, 2)}: \qquad ${TT(L('LoA', 'UyS'))} = ${N(Q.m, 1)} \pm ${N(Q.half, 2)}${QD}${NB(N(Q.m, 1))} - ${N(Q.half, 2)} = ${N(Q.lo, 2)}${QD}${NB(N(Q.m, 1))} + ${N(Q.half, 2)} = ${N(Q.hi, 2)}`,
+     q: {label: L('Lower limit, two decimals:', 'Alt sınır, iki ondalık basamakla:'), ans: Q.lo, tol: 0.006},
+     r: Q.sd === 0 ? L(`All differences are equal: The limits coincide with the bias of ${T(Q.m, 1)} points, although such a network would correlate perfectly with the expert.`, `Bütün farklar eşittir: Sınırlar ${T(Q.m, 1)} puanlık ortalama farkla çakışmaktadır; oysa böyle bir ağ uzmanla kusursuz bir korelasyon gösterecektir.`)
+       : L(`About 95 percent of the differences are expected between ${T(Q.lo, 1)} and ${T(Q.hi, 1)} points.`, `Farkların yaklaşık yüzde 95'inin ${T(Q.lo, 1)} ile ${T(Q.hi, 1)} puan arasında olması beklenmektedir.`)}
+  ],
+  viz: {aspect: 0.3, label: L('The five differences with the bias and the limits of agreement', 'Beş fark, ortalama fark ve uyum sınırları'),
+    legend: () => [[L('differences', 'farklar'), 'var(--blue)'], [L('bias', 'ortalama fark'), 'var(--accent)'], [L('limits of agreement', 'uyum sınırları'), 'var(--steel)']],
+    draw: (ctx, w, hh, v, Q, k) => {
+      const c = COL(), top = Math.max(20, Math.ceil(Math.max(Math.abs(Q.lo), Math.abs(Q.hi), ...Q.d.map(Math.abs)) / 5) * 5 + 5);
+      const F = frame(ctx, w, hh, {x0: 0.5, x1: 5.5, y0: -top, y1: top, xt: [1, 2, 3, 4, 5], yt: ticks(-top, top, top > 20 ? 10 : 5), xl: L('patient', 'hasta'), yl: L('difference (points)', 'fark (puan)')});
+      line(ctx, [[F.X(0.5), F.Y(0)], [F.X(5.5), F.Y(0)]], c.line, 1);
+      if (k >= 4) { tint(ctx, F.X(0.5), F.Y(Q.hi), F.X(5.5) - F.X(0.5), F.Y(Q.lo) - F.Y(Q.hi), c.steel, 0.12);
+        [Q.lo, Q.hi].forEach(t => line(ctx, [[F.X(0.5), F.Y(t)], [F.X(5.5), F.Y(t)]], c.steel, 1.4, [6, 4])); }
+      if (k >= 0) line(ctx, [[F.X(0.5), F.Y(Q.m)], [F.X(5.5), F.Y(Q.m)]], c.accent, 2);
+      Q.d.forEach((t, i) => dot(ctx, F.X(i + 1), F.Y(t), 6, c.blue));
+    }}
+});
+})();
+</script>
+</body></html>

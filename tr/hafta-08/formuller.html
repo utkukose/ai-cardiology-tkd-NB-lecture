@@ -1,0 +1,662 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hafta 8: Formül rehberi | Kardiyologlar için Python ile Yapay Zekâ</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>:root{
+  --ink:#231A1A; --paper:#FBF7F6; --panel:#FFFFFF; --steel:#5E5454; --line:#E7D9D7; --grid:#F3E8E6;
+  --accent:#9B1B1B; --accent2:#C0392B; --ok:#2E7D4F; --bad:#B0302A; --band:rgba(155,27,27,.07);
+  --blue:#1F5F8B; --orange:#C76A12; --orangebg:#FFF4E8; --bluebg:#EEF4FA; --casebg:#FCEFEF; --teal:#0E7A78; --tealbg:#EAF5F4;
+  --sans:'Atkinson Hyperlegible',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --head:'Barlow Semi Condensed','Arial Narrow','Segoe UI',sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root{
+  --ink:#EEE6E6; --paper:#141012; --panel:#1D1719; --steel:#B5A9A9; --line:#3A2E30; --grid:#2A2124;
+  --accent:#E5797B; --accent2:#F09A8E; --ok:#6CC08F; --bad:#EF8A80; --band:rgba(229,121,123,.12);
+  --blue:#7DB4DD; --orange:#F0A35A; --orangebg:#2B2016; --bluebg:#16222E; --casebg:#2A1A1C; --teal:#5FC4BE; --tealbg:#122322;
+}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.62 var(--sans)}
+a{color:var(--blue);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:940px;margin:0 auto;padding:22px 20px 70px}
+header.top{border-bottom:3px solid var(--accent);padding-bottom:14px;margin-bottom:20px;position:relative}
+header.top .course{margin:0;color:var(--steel);font-size:.92rem}
+header.top h1{font-family:var(--head);font-weight:600;font-size:clamp(1.8rem,4.4vw,2.7rem);line-height:1.08;margin:.3rem 0 .3rem}
+header.top .sub{margin:0 0 .4rem;font-size:1.05rem;color:var(--steel)}
+header.top .who{margin:0;font-size:.9rem;color:var(--steel)}
+header.top nav{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px 14px}
+header.top nav a{font-size:.95rem}
+header.top .lang{position:absolute;right:0;top:0;font-size:.85rem}
+h2{font-family:var(--head);font-weight:600;font-size:1.7rem;line-height:1.15;margin:2.2rem 0 .55rem;scroll-margin-top:40px;color:var(--ink)}
+h2 .num{color:var(--accent);margin-right:.35rem}
+h3{font-family:var(--head);font-weight:600;font-size:1.25rem;margin:1.3rem 0 .4rem;scroll-margin-top:40px}
+p,li{max-width:74ch;overflow-wrap:break-word}
+.small{font-size:.86rem;color:var(--steel)}
+code,pre{font-family:var(--mono);font-size:.86em}
+code{background:var(--band);padding:.06em .3em;border-radius:3px;overflow-wrap:anywhere}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.93rem;background:var(--panel)}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:var(--band)}
+.tablewrap{overflow-x:auto}
+.eq{overflow-x:auto;overflow-y:hidden;margin:.8rem 0;padding:.2rem 0;text-align:center}
+.sym{font-size:.9rem;margin:.3rem 0 1rem}
+.sym td:first-child{white-space:nowrap;width:1%}
+.box{border-radius:8px;padding:12px 16px;margin:1.1rem 0;border:1px solid var(--line)}
+.box p{margin:.35rem 0}
+.box .t{font-family:var(--head);font-weight:600;font-size:1.08rem;margin:0 0 .25rem}
+.btn{display:inline-block;border:1px solid currentColor;border-radius:999px;padding:4px 14px;margin-top:6px;font-size:.92rem;text-decoration:none;cursor:pointer;background:transparent;color:inherit;font-family:var(--sans)}
+ol.refs{font-size:.88rem;padding-left:1.6rem}
+ol.refs li{margin:.35rem 0;max-width:none}
+ol.refs li:target{background:var(--band)}
+footer{margin-top:3rem;border-top:2px solid var(--line);padding-top:1rem;font-size:.86rem;color:var(--steel);text-align:center}
+footer p{max-width:none;margin:.2rem 0}
+mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
+mjx-container:not([display="true"]){max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle}
+@media (max-width:480px){body{font-size:16px}.wrap{padding:16px 14px 60px}th,td{padding:5px 6px}}
+.trbanner{position:sticky;top:0;z-index:20;background:#9B1B1B;color:#fff;text-align:center;padding:9px 14px;font-size:1rem;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.trbanner a{color:#fff;font-weight:700;margin-left:.4rem;white-space:nowrap}
+select{max-width:100%}
+a.nbref{scroll-margin-top:35vh;white-space:normal}
+/* formula guide */
+.intro{max-width:74ch}
+.ftoc{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 16px 8px;margin:1.2rem 0}
+.ftoc .t{font-family:var(--head);font-weight:600;font-size:1.12rem;margin:0 0 .2rem}
+.ftoc .tg{font-family:var(--head);font-weight:600;color:var(--steel);margin:.6rem 0 .1rem}
+.ftoc ol{margin:.1rem 0 .2rem;padding-left:2.1rem}
+.ftoc li{margin:.12rem 0}
+.fsec{border-top:2px solid var(--line);margin-top:2.6rem;scroll-margin-top:40px}
+.fsec>h2{margin-top:1.1rem}
+.fsec .fwhere{font-size:.9rem;color:var(--steel);margin:.15rem 0 .8rem}
+.fsec .fwhere a{white-space:nowrap}
+.fsec .eq{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:.4rem .6rem}
+.calcintro{margin-bottom:.3rem}
+/* step-by-step calculators */
+.stepcalc{background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:8px;padding:12px 14px;margin:12px 0 18px;outline:none}
+.scbench{margin:0 0 10px}
+.scrow{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:flex-end}
+.scc{display:flex;flex-direction:column;gap:2px;min-width:160px;flex:1}
+.scc label{font-size:.86rem;color:var(--steel)}
+.scc output{font-family:var(--mono);font-size:.85rem;color:var(--ink)}
+.scc select{font-family:var(--sans);font-size:.88rem;padding:4px 6px;border-radius:6px;border:1px solid var(--line);background:var(--paper);color:var(--ink)}
+.scc input[type=range]{width:100%;accent-color:var(--accent)}
+.sc-presets{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0 0}
+.sc-presets .btn{font-size:.85rem;padding:3px 10px;margin-top:0}
+.stepcalc .btn{color:var(--accent);margin-top:0}
+.stepcalc .btn.ghost{border-color:var(--line);color:var(--ink)}
+.stepcalc .btn:disabled{opacity:.45;cursor:default}
+canvas.scpaper{display:block;width:100%;background:var(--panel);border:1px solid var(--line);border-radius:6px;margin:4px 0 2px}
+.sclegend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.84rem;color:var(--steel);margin:4px 0 0}
+.sclegend i{display:inline-block;width:14px;height:4px;margin-right:5px;vertical-align:middle;border-radius:2px}
+ol.sc-steps{list-style:none;margin:8px 0 0;padding:0}
+ol.sc-steps li{border:1px solid var(--line);border-left:4px solid var(--line);border-radius:0 6px 6px 0;padding:8px 12px;margin:8px 0;background:var(--paper);max-width:none}
+ol.sc-steps li.cur{border-left-color:var(--accent);background:var(--panel);box-shadow:0 1px 8px rgba(0,0,0,.07)}
+ol.sc-steps li.new{animation:scin .35s ease}
+ol.sc-steps li.chg .sc-m{animation:scflash .9s ease}
+@keyframes scin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes scflash{from{background:var(--band)}to{background:transparent}}
+@media (prefers-reduced-motion:reduce){ol.sc-steps li.new,ol.sc-steps li.chg .sc-m{animation:none}}
+.sc-st{font-weight:700;font-size:.97rem}
+.sc-st .sc-n{display:inline-block;min-width:4.6em;color:var(--accent);font-family:var(--head);font-weight:600}
+.sc-x{font-size:.93rem;color:var(--steel);margin:3px 0}
+.sc-r{font-size:.95rem;margin:3px 0}
+.sc-m{overflow-x:auto;overflow-y:hidden;margin:4px 0;padding:2px 0;border-radius:4px}
+.sc-m mjx-container[display="true"]{margin:.35em 0!important}
+.sc-q{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin-top:6px;font-size:.93rem}
+.sc-q label{font-weight:600}
+.sc-q input{width:7.5rem;padding:.25rem .4rem;border:1px solid var(--line);border-radius:4px;background:var(--panel);color:var(--ink);font-family:var(--mono)}
+.sc-ok{font-size:.86rem;color:var(--ok);font-weight:600}
+.sc-nav{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 4px;padding-top:10px;border-top:1px solid var(--line)}
+.sc-nav .sc-count{margin-left:auto;font-size:.88rem;color:var(--steel)}
+.sc-dots{display:flex;gap:4px;width:100%}
+.sc-dots i{flex:1;height:5px;border-radius:3px;background:var(--line)}
+.sc-dots i.on{background:var(--accent)}
+.sc-score{margin:.2rem 0 0}
+code.tex{white-space:pre-wrap}
+@media (max-width:480px){.sc-m{font-size:.9em}.stepcalc{padding:10px 10px}}
+</style><script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']]},svg:{fontCache:'local'}};</script><script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script></head>
+<body><div class="wrap">
+<header class="top">
+<a class="lang" href="../../en/week-08/formulas.html">English</a>
+<p class="course">Python ile Yapay Zekâ Eğitimi · Kardiyologlar için Uygulamalı Eğitim Programı · Türk Kardiyoloji Derneği</p>
+<h1>Hafta 8: Formül rehberi</h1>
+<p class="sub">Çok modlu yapay zekâ ve veri füzyonu</p>
+<p class="who">Prof. Dr. Utku Köse</p>
+<nav><a href="ders.html">Ders sayfası</a><a href="lab.html">Etkileşimli lab</a><a href="https://github.com/utkukose/ai-cardiology-tkd-NB-lecture/tree/main/tr/hafta-08/">Hafta sayfası</a></nav>
+</header>
+<p class="intro">Bu rehberde 8. haftanın ders sayfasında geçen formüller tek tek ele alınmaktadır. Her bölümde formülün neyi hesapladığı ve nasıl elde edildiği açıklanmakta, konu anlatımındaki çözümlü örnek adım adım çözülmekte ve sonucun nasıl yorumlanacağı gösterilmektedir. Adım adım çözümlerde kaydırma çubuklarıyla örneğin sayılarını değiştirebilirsiniz: Bütün adımlar yeni değerlerle yeniden hesaplanmaktadır. Ara değerler konu anlatımında olduğu gibi yuvarlanmakta ve bir sonraki adım yuvarlanmış değerle devam etmektedir. Bazı adımlarda bir sonraki değer önce sizden istenmektedir: Değeri yazıp «Kontrol ediniz» düğmesine basınız ya da adımı doğrudan gösteriniz. Ders sayfasında her formülün altındaki düğme bu rehberdeki bölümünü açmakta, her bölümün başındaki bağlantı ise sizi formüle geri götürmektedir.</p>
+<nav class="ftoc" aria-label="Haftanın formülleri"><p class="t">Haftanın formülleri</p><p class="tg">Konu 1: Erken füzyon vs geç füzyon vs hibrit füzyon</p><ol start="1"><li><a href="#f-1">Erken, geç ve hibrit füzyon</a></li></ol><p class="tg">Konu 3: Attention tabanlı füzyon mekanizmaları</p><ol start="2"><li><a href="#f-2">Maskeli dikkatle modalitelerin birleştirilmesi</a></li></ol><p class="tg">Konu 7: Şüpheli AKS erken uyarı modeli</p><ol start="3"><li><a href="#f-3">Bir eşik olasılığında net yarar</a></li></ol><p class="tg">Konu 9: Kalibrasyon ve güven aralıklarının önemi</p><ol start="4"><li><a href="#f-4">Kalibrasyon ve Brier skoru</a></li><li><a href="#f-5">Bir oranın Wilson aralığı</a></li></ol></nav>
+<section class="fsec" id="f-1">
+<h2><span class="num">1.</span>Erken, geç ve hibrit füzyon</h2>
+<p class="fwhere">Ders sayfası: <a href="ders.html#topic-1">Konu 1 · Konu 1: Erken füzyon vs geç füzyon vs hibrit füzyon</a> · <a href="ders.html#fref-1">↑ Formüle dönünüz</a></p>
+<h3>Formülün anlamı</h3>
+<p>Bir hastanın modaliteleri, burada klinik tablo, troponin, ekokardiyogram, EKG ve triyaj notu, üç noktada bir araya getirilebilmektedir [<a href="#ref-1">1</a>, <a href="#ref-2">2</a>]. Erken füzyonda bütün modalitelerin sayıları tek bir model için tek bir satırda yan yana dizilmektedir. Geç füzyonda her modalite için ayrı bir model kurulmakta ve modellerin logitleri ya ortalamayla ya da istiflemeyle, yani doğrulama kümesinde kurulan ikinci ve küçük bir lojistik regresyonla birleştirilmektedir [<a href="#ref-3">3</a>]. Hibrit füzyonda her modaliteye kendi kodlayıcısı verilmekte ve kodlayıcılar ortak bir karar katmanıyla birlikte eğitilmektedir.</p>
+<div class="eq">$$\text{erken: } z = \beta_0 + \beta^{\top}[\,x_1; x_2; \ldots; x_M\,], \qquad \text{geç: } z = \frac{1}{M}\sum_{m=1}^{M} z_m \;\text{ ya da }\; z = b + \sum_{m=1}^{M} w_m z_m, \qquad \text{hibrit: } z = g\big([\,f_1(x_1); \ldots; f_M(x_M)\,]\big)$$</div>
+<div class="tablewrap"><table class="sym"><tr><th>Sembol</th><th>Anlamı</th><th>Birim</th></tr><tr><td>$x_m$</td><td>$m$ modalitesinin modele giren sayıları; örneğin troponinin 4 sayısı</td><td>yok</td></tr><tr><td>$\beta_0, \beta$</td><td>erken füzyonun lojistik regresyonunun sabit terimi ve katsayıları; satırdaki her sayı için bir katsayı</td><td>yok</td></tr><tr><td>$[\,x_1; \ldots; x_M\,]$</td><td>bütün sayıların tek bir satırda yan yana dizilmesi</td><td>yok</td></tr><tr><td>$z, z_m$</td><td>logit, $\ln(p/(1 - p))$: Birleştirilmiş modelin ve $m$ modalitesinin modelinin logiti</td><td>yok</td></tr><tr><td>$w_m, b$</td><td>istiflemenin doğrulama kümesinde öğrenilen ağırlıkları ve sabit terimi</td><td>yok</td></tr><tr><td>$f_m, g$</td><td>$m$ modalitesinin kodlayıcısı ve ortak karar katmanı; birlikte eğitilmektedir</td><td>yok</td></tr><tr><td>$M$</td><td>modalite sayısı; göğüs ağrısı ünitesinde 5</td><td>yok</td></tr></table></div>
+<h3>Formülün elde edilişi</h3>
+<p>Logit, yani $z = \ln(p/(1 - p))$, bir olasılığı kanıtların toplanabildiği açık bir ölçekteki sayıya dönüştürmektedir; $p = 1/(1 + e^{-z})$ ile olasılığa geri dönülmektedir. Logitlerin ortalamasında beş model, aynı ağırlığa sahip beş görüş gibi ele alındığı için birbiriyle çelişen modaliteler sonucu ortaya doğru çekmektedir. İstiflemede ise her görüşün ağırlığı doğrulama kümesinden öğrenilmektedir; ağırlıkların toplamının 1 olması gerekmediği için modalitelerin kanıtlarının ortalaması alınmak yerine kanıtlar toplanabilmekte, sabit terimle de beş logitin her birinde ayrı ayrı bulunan temel risk düzeltilmektedir.</p>
+<h3>Adım adım çözüm</h3>
+<p>Konu anlatımındaki çözümlü örnekte CP-3204 numaralı test başvurusu ele alınmaktadır: Beş tek modaliteli model bu hastaya 0,224 (klinik tablo), 0,218 (troponin), 0,575 (ekokardiyogram), 0,555 (EKG ağı) ve 0,710 (triyaj notu) olasılığını, yani −1,245; −1,279; 0,304; 0,221 ve 0,893 logitlerini vermektedir. İstiflemede doğrulama kümesinde öğrenilen 2,673 sabit terimi ile 0,517; 0,859; 0,346; 0,557 ve 0,620 ağırlıkları kullanılmaktadır. Beş logiti değiştirebilirsiniz; şekilde logitler, iki birleştirmenin logitleriyle birlikte görülmektedir.</p>
+<div class="stepcalc" id="sc-1"></div>
+<h3>Sonucun yorumu</h3>
+<p>Logitlerin ortalaması −0,221'dir ve 0,445 olasılığa karşılık gelmektedir: Troponinin ve klinik tablonun düşük logitleri ekokardiyogramın, EKG'nin ve notun etkisini zayıflatmaktadır. İstiflemeyle 1,713, yani 0,847 olasılık bulunmaktadır; en büyük ağırlık 0,859 ile troponin modelindedir. Ağırlıkların toplamı 2,90'dır. CP-3204 numaralı hastanın tanısı NSTEMI'dir ve 30 gün içinde MACE görülmüştür: Aynı beş sayıdan, yalnızca birleştirilme biçimine bağlı olarak 0,445 ya da 0,847 elde edilmektedir.</p>
+</section>
+<section class="fsec" id="f-2">
+<h2><span class="num">2.</span>Maskeli dikkatle modalitelerin birleştirilmesi</h2>
+<p class="fwhere">Ders sayfası: <a href="ders.html#topic-3">Konu 3 · Konu 3: Attention tabanlı füzyon mekanizmaları</a> · <a href="ders.html#fref-2">↑ Formüle dönünüz</a></p>
+<h3>Formülün anlamı</h3>
+<p>7. haftadaki Transformer modelinde dikkat modaliteler üzerinde de uygulanabilmektedir: Her modalite bir token'a dönüştürülmekte ve sınıf token'ı bunların her birine, her hasta için ayrı ayrı hesaplanan bir ağırlık vermektedir [<a href="#ref-4">4</a>]. Eksik bir modalite bir maskeyle ($k_m$) ele alınmaktadır: Bu modalitenin puanı softmax'tan önce eksi sonsuz yapıldığı için ağırlığı 0 olmakta, var olan modalitelerin ağırlıkları ise toplamları yeniden 1 olana kadar büyümektedir.</p>
+<div class="eq">$$a_m = \frac{k_m\, e^{s_m}}{\sum_{j=1}^{M} k_j\, e^{s_j}}, \qquad s_m = \frac{q_{\mathrm{cls}} \cdot k_m^{\mathrm{key}}}{\sqrt{d_k}}, \qquad h_{\mathrm{cls}} = \sum_{m=1}^{M} a_m\, v_m$$</div>
+<div class="tablewrap"><table class="sym"><tr><th>Sembol</th><th>Anlamı</th><th>Birim</th></tr><tr><td>$s_m$</td><td>$m$ modalitesinin sınıf token'ı için puanı: 7. haftadaki gibi ölçeklenmiş sorgu ile anahtarın çarpımı</td><td>yok</td></tr><tr><td>$k_m$</td><td>maske: $m$ modalitesi varsa 1, eksikse 0</td><td>yok</td></tr><tr><td>$a_m$</td><td>$m$ modalitesinin dikkat ağırlığı; var olan modalitelerin ağırlıklarının toplamı 1'dir</td><td>yok</td></tr><tr><td>$v_m$</td><td>$m$ modalitesinin token'ının değeri</td><td>yok</td></tr><tr><td>$h_{\mathrm{cls}}$</td><td>sınıf token'ının modalitelerden aldığı, ağırlıklı değerlerin toplamı</td><td>yok</td></tr></table></div>
+<h3>Formülün elde edilişi</h3>
+<p>Eksik bir modalitenin puanı eksi sonsuz yapıldığında üstel değeri $e^{-\infty} = 0$ olmaktadır; bu, üstel değerin 0 olan bir maskeyle çarpılmasıyla aynıdır. Var olan modalitelerin ağırlıkları, üstel değerlerinin yalnızca var olan modaliteler üzerinden alınan toplama bölünmesiyle bulunmaktadır; bu yüzden eksik modalitenin ağırlığı ötekilere üstel değerleriyle orantılı olarak geçmekte ve ağırlıkların birbirine oranı değişmemektedir. Ağ eksik modalite için bir değere ihtiyaç duymamakta ve bu modalitenin normal olduğunu da varsaymamaktadır. Eğitim sırasında modalite dropout'uyla var olan modaliteler rastgele gizlenmektedir; derste her modalite yüzde 15 olasılıkla maskelenmekte ve ağ her birinin yokluğunda da karar vermeyi öğrenmektedir.</p>
+<h3>Adım adım çözüm</h3>
+<p>Konu anlatımındaki çözümlü örnekte sınıf token'ı üç modalite token'ına 1,2 (troponin), 0,4 (EKG) ve −0,4 (ekokardiyogram) puanlarını vermektedir; her biri tek bir sayıyla gösterilen değerler ise 2,0; −1,0 ve 0,5'tir. Ardından ekokardiyogram eksik kabul edilmektedir. Puanları, değerleri ve eksik modaliteyi değiştirebilirsiniz; şekilde modalitelerin ağırlıkları görülmektedir.</p>
+<div class="stepcalc" id="sc-2"></div>
+<h3>Sonucun yorumu</h3>
+<p>Üçü de var olduğunda ağırlıklar 0,606; 0,272 ve 0,122'dir ve sınıf token'ı 1,001 değerini almaktadır. Ekokardiyogram eksik olduğunda paydada yalnızca $3{,}320 + 1{,}492 = 4{,}812$ kalmakta, ağırlıklar 0,690 ve 0,310 olmakta ve sınıf token'ı 1,070 değerini almaktadır: Eksik modalitenin ağırlığı ötekilere puanlarıyla orantılı olarak geçmiştir. Derste klinik tablo, troponin ve ekokardiyogramı üç token olarak alan dikkat tabanlı ağ test kümesinde 0,901 AUC değerine ulaşmaktadır.</p>
+</section>
+<section class="fsec" id="f-3">
+<h2><span class="num">3.</span>Bir eşik olasılığında net yarar</h2>
+<p class="fwhere">Ders sayfası: <a href="ders.html#topic-7">Konu 7 · Konu 7: Şüpheli AKS erken uyarı modeli</a> · <a href="ders.html#fref-3">↑ Formüle dönünüz</a></p>
+<h3>Formülün anlamı</h3>
+<p>Bir model bir karara ancak bir eşik aracılığıyla katkı sağlamaktadır. Riski yüzde 20 olan bir hastayı yatıran, ancak riski yüzde 19 olanı yatırmayan bir kardiyolog bir olayı yakalamak için dört gereksiz yatışı kabul etmektedir: $t$ eşiğinin odds'u $t/(1 - t) = 0{,}20/0{,}80 = 1/4$'tür. Net yararda eşikte ya da üstünde bulunan doğru pozitifler sayılmakta ve yanlış pozitifler bu odds ile ağırlıklandırılarak çıkarılmaktadır [<a href="#ref-5">5</a>].</p>
+<div class="eq">$$\mathrm{NB}(t) = \frac{\mathrm{TP}(t)}{n} - \frac{\mathrm{FP}(t)}{n} \cdot \frac{t}{1 - t}$$</div>
+<div class="tablewrap"><table class="sym"><tr><th>Sembol</th><th>Anlamı</th><th>Birim</th></tr><tr><td>$t$</td><td>eşik olasılığı: Yatırmanın ve yatırmamanın eşit görüldüğü risk</td><td>yok</td></tr><tr><td>$\mathrm{TP}(t), \mathrm{FP}(t)$</td><td>$t$ eşiğinde ya da üstünde MACE görülen ve görülmeyen başvurular</td><td>başvuru</td></tr><tr><td>$n$</td><td>başvuru sayısı</td><td>başvuru</td></tr></table></div>
+<h3>Formülün elde edilişi</h3>
+<p>$t$ eşiğinde yatırmak ve yatırmamak eşit görüldüğü için bir gereksiz yatışın zararı, bir doğru yatışın yararının $t/(1 - t)$ katıdır. $n$ değerine bölündüğünde, doğru yatış biriminde hasta başına net yarar elde edilmektedir. Hiç kimseyi yatırmamanın net yararı 0'dır; herkesi yatırmanın net yararı ise olay görülen hastaların oranı $\pi$ olmak üzere $\pi - (1 - \pi)\,t/(1 - t)$'dir. Bir model, ikisinden de daha iyi olduğu eşiklerde işe yaramaktadır. Karar eğrisinde bu hesap bütün eşikler için tekrarlanmaktadır [<a href="#ref-5">5</a>].</p>
+<h3>Adım adım çözüm</h3>
+<p>Konu anlatımındaki çözümlü örnekte 200 MACE içeren 1.000 başvuru, yüzde 20'lik bir eşik ve 250 başvurunun riskini eşikte ya da üstünde bulan bir model ele alınmaktadır; bu başvuruların 160'ında MACE görülmekte, 90'ında görülmemektedir. Olay sayısını, doğru ve yanlış pozitifleri ve eşiği değiştirebilirsiniz; şekilde herkesi yatırmanın net yararı eşiğe göre, modelin net yararıyla birlikte çizilmektedir.</p>
+<div class="stepcalc" id="sc-3"></div>
+<h3>Sonucun yorumu</h3>
+<p>Modelin net yararı $0{,}160 - 0{,}090 \times 0{,}25 = 0{,}1375$'tir; bu değer, her 1.000 başvuruda gereksiz yatışlar düşüldükten sonra 137,5 doğru yatışa eşdeğer bir yarara karşılık gelmektedir. Herkesi yatırmanın net yararı $0{,}200 - 0{,}800 \times 0{,}25 = 0$'dır ve hiç kimseyi yatırmamakla aynıdır; bu yüzden model bu eşikte iki varsayılan stratejiden de iyidir.</p>
+</section>
+<section class="fsec" id="f-4">
+<h2><span class="num">4.</span>Kalibrasyon ve Brier skoru</h2>
+<p class="fwhere">Ders sayfası: <a href="ders.html#calibration-do-the-probabilities-mean-what-they-say">Konu 9 · Kalibrasyon: Olasılıklar söylediklerini ifade ediyor mu?</a> · <a href="ders.html#fref-4">↑ Formüle dönünüz</a></p>
+<h3>Formülün anlamı</h3>
+<p>Kalibrasyonda tahmin edilen risklerin söyledikleri anlamı taşıyıp taşımadığı sorulmaktadır: Her birine yüzde 20 risk verilen 100 hastanın yaklaşık 20'sinde olay görülmelidir [<a href="#ref-6">6</a>, <a href="#ref-7">7</a>]. Logit ölçeğinde kalibrasyon sabiti ($a$) tahminleri sonuçlarla uyumlu hâle getiren kaydırma, kalibrasyon eğimi ($b$) ise çarpandır; kalibre bir modelde $a = 0$ ve $b = 1$'dir. Brier skoru, tahmin edilen riskler ile sonuçlar arasındaki uzaklıkların karelerinin ortalamasıdır.</p>
+<div class="eq">$$\mathrm{logit}\,P(y_i = 1) = a + b\, z_i, \qquad \text{Brier} = \frac{1}{n} \sum_{i=1}^{n} (p_i - y_i)^2$$</div>
+<div class="tablewrap"><table class="sym"><tr><th>Sembol</th><th>Anlamı</th><th>Birim</th></tr><tr><td>$z_i$</td><td>$i$ hastasının tahmin edilen riski olan $p_i$ değerinin logiti</td><td>yok</td></tr><tr><td>$a$</td><td>kalibrasyon sabiti: $b$ 1'e sabitlenerek hesaplanmaktadır; ortalama tahmin edilen risk gözlenen orana eşitse 0 olmaktadır</td><td>yok</td></tr><tr><td>$b$</td><td>kalibrasyon eğimi: Kalibre bir model için 1</td><td>yok</td></tr><tr><td>$y_i$</td><td>$i$ hastasının sonucu: MACE için 1, aksi hâlde 0</td><td>yok</td></tr><tr><td>$n$</td><td>hasta sayısı</td><td>hasta</td></tr></table></div>
+<h3>Formülün elde edilişi</h3>
+<p>$a$ ve $b$ ile yeniden kalibrasyonda her $z_i$ logiti $a + b\,z_i$ değerine, ardından yeniden riske dönüştürülmektedir: Pozitif bir $a$ bütün riskleri yükseltmekte, $b > 1$ riskleri 0'a ve 1'e doğru itmekte, $b < 1$ ise aşırı öğrenmeden sonra görüldüğü gibi ortaya doğru çekmektedir. $b > 0$ olduğu sürece hastaların sırası değişmediği için AUC aynı kalmakta, Brier skoru ise değişmektedir. $(p_i - y_i)^2$ terimi, olay görülen bir hastaya yüksek, olay görülmeyen bir hastaya düşük risk verildiğinde küçüktür; herkese olay oranını, burada 0,5'i veren bir modelin skoru 0,25'tir.</p>
+<h3>Adım adım çözüm</h3>
+<p>Konu anlatımındaki çözümlü örnekte 0,10; 0,30; 0,60 ve 0,80 risk verilen ve son ikisinde MACE görülen dört hasta ile aynı hastalara 0,40; 0,45; 0,50 ve 0,55 veren temkinli bir model ele alınmaktadır. Dört riski ve logitlerin kaydırılmasını ($a$) ve gerilmesini ($b$) değiştirebilirsiniz; şekilde yeniden kalibre edilen riskler ve sonuçlar görülmektedir.</p>
+<div class="stepcalc" id="sc-4"></div>
+<h3>Sonucun yorumu</h3>
+<p>İlk modelin Brier skoru $(0{,}01 + 0{,}09 + 0{,}16 + 0{,}04)/4 = 0{,}075$, temkinli modelinki ise 0,204'tür; oysa iki model de hastaları aynı sırada dizmekte ve AUC değerleri 1,0'dır. A hastanesindeki test kümesinde beş modelin logitlerinin ortalamasında eğim 2,76, Brier skoru 0,088'dir: Bu modelin logitlerinin yaklaşık 2,8 ile çarpılması gerekmektedir ve bu sayı istiflemenin beş ağırlığının toplamına (2,90) yakındır. Erken füzyonun kalibrasyon sabiti −0,03, eğimi 0,76, Brier skoru 0,069'dur.</p>
+</section>
+<section class="fsec" id="f-5">
+<h2><span class="num">5.</span>Bir oranın Wilson aralığı</h2>
+<p class="fwhere">Ders sayfası: <a href="ders.html#intervals-how-sure-is-a-difference">Konu 9 · Aralıklar: Bir farktan ne kadar emin olunabilir?</a> · <a href="ders.html#fref-5">↑ Formüle dönünüz</a></p>
+<h3>Formülün anlamı</h3>
+<p>Bu haftanın her oranı birkaç yüz başvuruya ve daha az sayıda olaya dayanmaktadır. Eve gönderilen hastalardaki MACE oranı gibi az olay içeren bir oranda basit aralık, yani $\hat p \pm z\sqrt{\hat p(1 - \hat p)/n}$, 0'ın altına inebilmekte ve gereğinden dar olabilmektedir. Wilson aralığı 0 ile 1 arasında kalmakta ve az olay olduğunda belirsizliğin büyük bölümünün bulunduğu tarafa doğru kaymaktadır [<a href="#ref-8">8</a>].</p>
+<div class="eq">$$\frac{\hat p + \frac{z^2}{2n}}{1 + \frac{z^2}{n}} \;\pm\; \frac{z}{1 + \frac{z^2}{n}} \sqrt{\frac{\hat p (1 - \hat p)}{n} + \frac{z^2}{4n^2}}$$</div>
+<div class="tablewrap"><table class="sym"><tr><th>Sembol</th><th>Anlamı</th><th>Birim</th></tr><tr><td>$\hat p$</td><td>gözlenen oran $k/n$; örneğin eve gönderilen hastalardaki olay oranı</td><td>yok</td></tr><tr><td>$n$</td><td>gruptaki hasta sayısı</td><td>hasta</td></tr><tr><td>$z$</td><td>yüzde 95 aralık için 1,96</td><td>yok</td></tr></table></div>
+<h3>Formülün elde edilişi</h3>
+<p>Wilson aralığında, gözlenen oranın şaşırtıcı olmayacağı gerçek oran ($p$) değerleri, yani $|\hat p - p| \le z\sqrt{p(1 - p)/n}$ eşitsizliğini sağlayan değerler toplanmaktadır. İki tarafın karesi alındığında $p$ için ikinci dereceden bir denklem elde edilmektedir ve bu denklemin iki kökü formülü vermektedir. Merkez, yani $(\hat p + z^2/2n)/(1 + z^2/n)$, gözlenen oranı biraz 0,5'e doğru kaydırmakta; kökün altındaki $z^2/4n^2$ terimi de $\hat p$ 0 olduğunda aralığın sıfır genişliğe inmesini önlemektedir [<a href="#ref-8">8</a>].</p>
+<h3>Adım adım çözüm</h3>
+<p>Konu anlatımındaki çözümlü örnekte HEART 0-3 ile eve gönderilen 376 başvuruda görülen 8 olay ve yüzde 95 aralık için $z = 1{,}96$ kullanılmaktadır. Olay sayısını, başvuru sayısını ve aralığın düzeyini değiştirebilirsiniz; şekilde Wilson aralığı basit aralıkla karşılaştırılmaktadır.</p>
+<div class="stepcalc" id="sc-5"></div>
+<h3>Sonucun yorumu</h3>
+<p>Gözlenen oran 0,0213'tür ve Wilson aralığı $0{,}0261 \pm 0{,}0153$, yani yüzde 1,1 ile 4,1 arasıdır. Gözlenen değeri merkeze alan basit formül $0{,}0213 \pm 0{,}0146$, yani yüzde 0,7 ile 3,6 arasını verirdi. HEART 0-3 ile eve gönderilen başvurulardaki MACE oranı yüzde 1 kadar düşük ya da yüzde 4 kadar yüksek olabilmektedir.</p>
+</section>
+<h2 id="references">Kaynaklar</h2>
+<ol class="refs"><li id="ref-1">Baltrušaitis, T., Ahuja, C., & Morency, L.-P. (2019). Multimodal machine learning: A survey and taxonomy. <i>IEEE Transactions on Pattern Analysis and Machine Intelligence, 41</i>(2), 423–443. <a href="https://doi.org/10.1109/TPAMI.2018.2798607">https://doi.org/10.1109/TPAMI.2018.2798607</a></li><li id="ref-2">Huang, S.-C., Pareek, A., Seyyedi, S., Banerjee, I., & Lungren, M. P. (2020). Fusion of medical imaging and electronic health records using deep learning: A systematic review and implementation guidelines. <i>npj Digital Medicine, 3</i>, Article 136. <a href="https://doi.org/10.1038/s41746-020-00341-z">https://doi.org/10.1038/s41746-020-00341-z</a></li><li id="ref-3">Wolpert, D. H. (1992). Stacked generalization. <i>Neural Networks, 5</i>(2), 241–259. <a href="https://doi.org/10.1016/S0893-6080(05)80023-1">https://doi.org/10.1016/S0893-6080(05)80023-1</a></li><li id="ref-4">Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A. N., Kaiser, Ł., & Polosukhin, I. (2017). Attention is all you need. In <i>Advances in Neural Information Processing Systems 30</i> (pp. 5998–6008). <a href="https://proceedings.neurips.cc/paper/2017/hash/3f5ee243547dee91fbd053c1c4a845aa-Abstract.html">https://proceedings.neurips.cc/paper/2017/hash/3f5ee243547dee91fbd053c1c4a845aa-Abstract.html</a></li><li id="ref-5">Vickers, A. J., & Elkin, E. B. (2006). Decision curve analysis: A novel method for evaluating prediction models. <i>Medical Decision Making, 26</i>(6), 565–574. <a href="https://doi.org/10.1177/0272989X06295361">https://doi.org/10.1177/0272989X06295361</a></li><li id="ref-6">Steyerberg, E. W., & Vergouwe, Y. (2014). Towards better clinical prediction models: Seven steps for development and an ABCD for validation. <i>European Heart Journal, 35</i>(29), 1925–1931. <a href="https://doi.org/10.1093/eurheartj/ehu207">https://doi.org/10.1093/eurheartj/ehu207</a></li><li id="ref-7">Van Calster, B., McLernon, D. J., van Smeden, M., Wynants, L., Steyerberg, E. W., & Topic Group ‘Evaluating diagnostic tests and prediction models’ of the STRATOS initiative. (2019). Calibration: The Achilles heel of predictive analytics. <i>BMC Medicine, 17</i>, Article 230. <a href="https://doi.org/10.1186/s12916-019-1466-7">https://doi.org/10.1186/s12916-019-1466-7</a></li><li id="ref-8">Wilson, E. B. (1927). Probable inference, the law of succession, and statistical inference. <i>Journal of the American Statistical Association, 22</i>(158), 209–212. <a href="https://doi.org/10.1080/01621459.1927.10502953">https://doi.org/10.1080/01621459.1927.10502953</a></li></ol>
+<footer><p><b>Prof. Dr. Utku Köse</b></p>
+<p>Profesör, Bilgisayar Mühendisliği Bölümü, Süleyman Demirel Üniversitesi, Isparta, Türkiye<br>
+Kurucu Müdür, Yapay Zekâ Uygulama ve Araştırma Merkezi (YAZEM), Süleyman Demirel Üniversitesi<br>
+Bilgisayar Bilimleri Anabilim Dalı Başkanı, Bilgisayar Mühendisliği Bölümü, Süleyman Demirel Üniversitesi<br>
+Diğer kurumlar: University of North Dakota (ABD), Universidad Panamericana (Meksiko, Meksika), Vel Tech University (Chennai, Hindistan)<br>
+IEEE Kıdemli Üyesi, ACM Profesyonel Üyesi</p>
+<p><a href="https://orcid.org/0000-0002-9652-6415">ORCID 0000-0002-9652-6415</a> | <a href="https://www.utkukose.com">utkukose.com</a> | <a href="https://github.com/utkukose">github.com/utkukose</a></p>
+<p><a href="mailto:utkukose@sdu.edu.tr">utkukose@sdu.edu.tr</a> | <a href="mailto:utku.kose@und.edu">utku.kose@und.edu</a> | <a href="mailto:ukose@up.edu.mx">ukose@up.edu.mx</a> | <a href="mailto:utkukose@gmail.com">utkukose@gmail.com</a></p><p>Python ile Yapay Zekâ Eğitimi: Kardiyologlar için Uygulamalı Eğitim Programı, Türk Kardiyoloji Derneği. İlk sürüm: Kasım 2026. İçerik CC BY 4.0, kod MIT.</p></footer>
+</div>
+<script>/* Formula guide: step-by-step calculators. The sliders set the numbers of an example; every intermediate value is
+   rounded and the next step continues with the rounded value, as in a calculation done on paper. */
+const LANG = document.documentElement.lang === 'tr' ? 'tr' : 'en';
+const L = (en, tr) => (LANG === 'tr' ? tr : en);
+var SC_ALL = window.SC_ALL = window.SC_ALL || [];
+function h(tag, attrs, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (k === 'class') e.className = v;
+    else if (k === 'html') e.innerHTML = v;
+    else e.setAttribute(k, v);
+  }
+  for (const k of kids.flat()) if (k != null) e.append(k.nodeType ? k : document.createTextNode(String(k)));
+  return e;
+}
+const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
+const reduced = () => !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+const TeX = (s, ...v) => String.raw({raw: s.raw}, ...v);
+const cssv = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const COL = () => ({ink: cssv('--ink'), steel: cssv('--steel'), line: cssv('--line'), grid: cssv('--grid'), panel: cssv('--panel'),
+  accent: cssv('--accent'), ok: cssv('--ok'), bad: cssv('--bad'), blue: cssv('--blue'), orange: cssv('--orange'), teal: cssv('--teal')});
+/* R rounds half away from zero; N writes a number for TeX and T for running text (decimal comma and dotted
+   thousands in Turkish); P puts a negative number in parentheses; S writes a signed term of a sum. */
+function R(x, d) { d = d == null ? 2 : d; const f = Math.pow(10, d), s = x < 0 ? -1 : 1; return s * Math.round(Math.abs(x) * f * (1 + 1e-12)) / f; }
+function fixed(x, d) { d = d == null ? 2 : d; const r = R(x, d); return (r < 0 ? '-' : '') + Math.abs(r).toFixed(d); }
+function grp(i, sep) { return i.replace(/\B(?=(\d{3})+(?!\d))/g, sep); }
+function N(x, d) {
+  const s = fixed(x, d), neg = s[0] === '-'; let [i, f] = (neg ? s.slice(1) : s).split('.');
+  if (i.length > 4) i = grp(i, '\\,');
+  return (neg ? '-' : '') + i + (f ? (LANG === 'tr' ? '{,}' : '.') + f : '');
+}
+function P(x, d) { const s = N(x, d); return s[0] === '-' ? '(' + s + ')' : s; }
+function S(x, d) { return (R(x, d) < 0 ? ' - ' : ' + ') + N(Math.abs(x), d); }
+function T(x, d) {
+  const s = fixed(x, d), neg = s[0] === '-'; let [i, f] = (neg ? s.slice(1) : s).split('.');
+  if (i.length > 3) i = grp(i, LANG === 'tr' ? '.' : ',');
+  return (neg ? '−' : '') + i + (f ? (LANG === 'tr' ? ',' : '.') + f : '');
+}
+/* NS and TS drop trailing zeros; PS puts a negative number in parentheses; VEC writes a vector; AS separates
+   the arguments of a function in TeX (a semicolon in Turkish, where the comma is the decimal sign) */
+function strip0(s) { return s.indexOf('.') >= 0 ? s.replace(/0+$/, '').replace(/\.$/, '') : s; }
+function fmt(s, tex) {
+  if (s === '-0') s = '0';
+  const neg = s[0] === '-'; let [i, f] = (neg ? s.slice(1) : s).split('.');
+  if (tex ? i.length > 4 : i.length > 3) i = grp(i, tex ? '\\,' : (LANG === 'tr' ? '.' : ','));
+  return (neg ? (tex ? '-' : '−') : '') + i + (f ? (LANG === 'tr' ? (tex ? '{,}' : ',') : '.') + f : '');
+}
+function NS(x, d) { return fmt(strip0(fixed(x, d)), true); }
+function TS(x, d) { return fmt(strip0(fixed(x, d)), false); }
+function PS(x, d) { const s = NS(x, d); return s[0] === '-' ? '(' + s + ')' : s; }
+function SS(x, d) { return (R(x, d) < 0 ? ' - ' : ' + ') + NS(Math.abs(x), d); }
+const AS = LANG === 'tr' ? ';\\ ' : ',\\ ';
+const QS = LANG === 'tr' ? ';\\qquad ' : ',\\qquad ';
+const QD = LANG === 'tr' ? ';\\quad ' : ',\\quad ';
+/* NB puts a negative number in braces: after a comma and a space, MathJax would otherwise space its minus as a subtraction */
+function NB(s) { return s[0] === '-' ? '{' + s + '}' : s; }
+function VEC(a, d) { return '(' + a.map(x => NB(NS(x, d))).join(AS) + ')'; }
+const UT = s => '\\ \\text{' + s + '}';
+/* list of numbers in running text: 820, 790 and 805 / 820, 790 ve 805 */
+function TL(a, d, f) { const t = a.map(x => (f || T)(x, d)); return t.length < 2 ? t.join('') : t.slice(0, -1).join(', ') + L(' and ', ' ve ') + t[t.length - 1]; }
+function scTeX(tex, display) {
+  const M = window.MathJax;
+  if (M && typeof M.tex2svg === 'function') { try { return M.tex2svg(tex, {display: !!display}); } catch (e) {} }
+  return h('code', {class: 'tex'}, tex);
+}
+function scInline(el) {
+  const M = window.MathJax; if (!(M && typeof M.tex2svg === 'function')) return;
+  const tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), nodes = [];
+  while (tw.nextNode()) if (tw.currentNode.nodeValue.indexOf('\\(') >= 0) nodes.push(tw.currentNode);
+  nodes.forEach(n => { const f = document.createDocumentFragment();
+    n.nodeValue.split(/\\\(([\s\S]+?)\\\)/).forEach((p, i) => f.append(i % 2 ? scTeX(p, false) : document.createTextNode(p)));
+    n.replaceWith(f); });
+}
+function scWhenMJ(f, t) { t = t || 0; const M = window.MathJax;
+  if (M && M.startup && M.startup.promise) { M.startup.promise.then(f); return; }
+  if (t < 300) setTimeout(() => scWhenMJ(f, t + 1), 100); }
+if (!window.__scInit) { window.__scInit = 1; scWhenMJ(() => SC_ALL.forEach(r => r())); }
+/* canvas that follows the width of its box and the pixel ratio of the screen; the aspect may depend on the width */
+function stage(cv, aspect, draw) {
+  const ctx = cv.getContext('2d');
+  const fit = () => {
+    const w = cv.clientWidth || 600, a = typeof aspect === 'function' ? aspect(w) : aspect, hh = Math.round(clamp(w * a, 170, 380)), d = window.devicePixelRatio || 1;
+    cv.style.height = hh + 'px'; cv.width = Math.round(w * d); cv.height = Math.round(hh * d);
+    ctx.setTransform(d, 0, 0, d, 0, 0); cv._w = w; cv._h = hh; draw(ctx, w, hh);
+  };
+  if (window.ResizeObserver) new ResizeObserver(() => fit()).observe(cv);
+  fit();
+  return {redraw: () => draw(ctx, cv._w, cv._h)};
+}
+/* axes: frame(ctx, w, h, {x0, x1, y0, y1, xt: [ticks], yt: [ticks], xl, yl, pad}) returns {X, Y, p} */
+function frame(ctx, w, hh, o) {
+  const C = COL(), p = Object.assign({l: 50, r: 14, t: 12, b: 36}, o.pad || {});
+  const X = x => p.l + (x - o.x0) / (o.x1 - o.x0) * (w - p.l - p.r);
+  const Y = y => hh - p.b - (y - o.y0) / (o.y1 - o.y0) * (hh - p.t - p.b);
+  ctx.save(); ctx.font = '12px ' + cssv('--sans'); ctx.lineWidth = 1;
+  ctx.strokeStyle = C.grid; ctx.fillStyle = C.steel;
+  (o.yt || []).forEach(y => { ctx.beginPath(); ctx.moveTo(p.l, Y(y)); ctx.lineTo(w - p.r, Y(y)); ctx.stroke();
+    ctx.textAlign = 'right'; ctx.textBaseline = 'middle'; ctx.fillText(o.fy ? o.fy(y) : T(y, o.dy || 0), p.l - 6, Y(y)); });
+  (o.xt || []).forEach(x => { ctx.beginPath(); ctx.moveTo(X(x), p.t); ctx.lineTo(X(x), hh - p.b); ctx.stroke();
+    ctx.textAlign = 'center'; ctx.textBaseline = 'top'; ctx.fillText(o.fx ? o.fx(x) : T(x, o.dx || 0), X(x), hh - p.b + 5); });
+  ctx.strokeStyle = C.steel; ctx.beginPath(); ctx.moveTo(p.l, p.t); ctx.lineTo(p.l, hh - p.b); ctx.lineTo(w - p.r, hh - p.b); ctx.stroke();
+  ctx.fillStyle = C.steel; ctx.textBaseline = 'alphabetic';
+  if (o.xl) { ctx.textAlign = 'right'; ctx.fillText(o.xl, w - p.r, hh - 4); }
+  if (o.yl) { ctx.textAlign = 'left'; ctx.fillText(o.yl, p.l + 6, p.t + 11); }
+  ctx.restore();
+  return {X, Y, p};
+}
+function legend(parent, items) {
+  parent.append(h('div', {class: 'sclegend'}, items.map(([t, c]) => h('span', {}, h('i', {style: 'background:' + c}), t))));
+}
+/* spec: {inputs: [{key, label, min, max, step, value, d, unit} | {key, label, options, value}], presets: [{label, values}],
+   calc(v) -> R, steps(v, R) -> [{t, x, m, r, q: {label, ans, tol}}], viz: {aspect, label, legend: () => [[text, colour]],
+   draw(ctx, w, h, v, R, k, all)}} */
+function partSteps(id, spec) {
+  const root = document.getElementById(id); if (!root) return;
+  const v = {}, set = {}, shown = {}, prevM = [];
+  spec.inputs.forEach(i => { v[i.key] = i.value; });
+  (window.SC_SPECS = window.SC_SPECS || {})[id] = {spec, v};
+  let k = 0, all = false, timer = null, pend = false, first = true, fresh = -1, right = 0, Rs = {}, St = [];
+  const compute = () => { Rs = spec.calc ? spec.calc(v) : {}; St = spec.steps(v, Rs); if (k > St.length - 1) k = St.length - 1; };
+  compute();
+  const row = h('div', {class: 'scrow'});
+  spec.inputs.forEach(i => {
+    if (i.options) {
+      const sel = h('select', {'aria-label': i.label}, i.options.map((o, j) => h('option', {value: String(j)}, o)));
+      sel.value = String(i.value);
+      sel.addEventListener('change', () => { v[i.key] = +sel.value; update(); });
+      set[i.key] = x => { sel.value = String(x); };
+      row.append(h('div', {class: 'scc'}, h('label', {}, i.label), sel));
+    } else {
+      const f = x => T(x, i.d == null ? 0 : i.d) + (i.unit ? ' ' + i.unit : ''), out = h('output', {}, f(i.value));
+      const inp = h('input', {type: 'range', min: i.min, max: i.max, step: i.step || 1, value: i.value, 'aria-label': i.label});
+      inp.addEventListener('input', () => { v[i.key] = parseFloat(inp.value); out.textContent = f(v[i.key]); update(); });
+      set[i.key] = x => { inp.value = x; out.textContent = f(x); };
+      row.append(h('div', {class: 'scc'}, h('label', {}, i.label + ': ', out), inp));
+    }
+  });
+  const bench = h('div', {class: 'scbench'}, row);
+  if (spec.presets) {
+    const pr = h('div', {class: 'sc-presets'}, h('span', {class: 'small'}, L('Start from:', 'Başlangıç değerleri:')));
+    spec.presets.forEach(p => { const b = h('button', {class: 'btn ghost', type: 'button'}, p.label);
+      b.addEventListener('click', () => { Object.keys(p.values).forEach(key => { v[key] = p.values[key]; if (set[key]) set[key](p.values[key]); }); update(); });
+      pr.append(b); });
+    bench.append(pr);
+  }
+  root.append(bench);
+  let stg = null, leg = null;
+  if (spec.viz) {
+    const cv = h('canvas', {class: 'scpaper', role: 'img', 'aria-label': spec.viz.label || ''});
+    root.append(cv);
+    if (spec.viz.legend) { leg = h('div', {}); root.append(leg); }
+    stg = stage(cv, spec.viz.aspect || 0.4, (ctx, w, hh) => { ctx.clearRect(0, 0, w, hh); spec.viz.draw(ctx, w, hh, v, Rs, all ? St.length - 1 : k, all); });
+  }
+  const ol = h('ol', {class: 'sc-steps', 'aria-live': 'polite'});
+  const prev = h('button', {class: 'btn ghost', type: 'button'}, L('◀ Previous', '◀ Önceki adım'));
+  const next = h('button', {class: 'btn', type: 'button'}, L('Next step ▶', 'Sonraki adım ▶'));
+  const play = h('button', {class: 'btn ghost', type: 'button'}, L('Play', 'Oynat'));
+  const allb = h('button', {class: 'btn ghost', type: 'button'});
+  const cnt = h('span', {class: 'sc-count'}), dots = h('div', {class: 'sc-dots', 'aria-hidden': 'true'});
+  const score = h('p', {class: 'small sc-score'});
+  root.append(ol, h('div', {class: 'sc-nav'}, dots, prev, next, play, allb, cnt), score);
+  function render() {
+    compute();
+    ol.textContent = '';
+    const last = all ? St.length - 1 : k;
+    St.forEach((s, i) => {
+      if (i > last) return;
+      const li = h('li', {class: (!all && i === k ? 'cur' : 'done') + (i === fresh ? ' new' : '')});
+      li.append(h('div', {class: 'sc-st'}, h('span', {class: 'sc-n'}, L('Step ', 'Adım ') + (i + 1)), ' ', s.t));
+      if (s.x) { const d = h('div', {class: 'sc-x', html: s.x}); li.append(d); scInline(d); }
+      if (s.q && !all && !shown[i]) {
+        const inp = h('input', {type: 'text', inputmode: 'decimal', 'aria-label': s.q.label});
+        const chk = h('button', {class: 'btn', type: 'button'}, L('Check', 'Kontrol ediniz'));
+        const rev = h('button', {class: 'btn ghost', type: 'button'}, L('Show the step', 'Adımı gösteriniz'));
+        const fb = h('span', {class: 'small', 'aria-live': 'polite'});
+        chk.addEventListener('click', () => {
+          let raw = String(inp.value).trim().replace(/\s/g, '').replace('−', '-');
+          raw = LANG === 'tr' ? raw.replace(/\.(?=\d{3}(\D|$))/g, '').replace(',', '.') : raw.replace(/,(?=\d{3}(\D|$))/g, '').replace(',', '.');
+          const x = parseFloat(raw);
+          if (isNaN(x)) { fb.textContent = L('Type a number first.', 'Önce bir sayı yazınız.'); return; }
+          if (Math.abs(x - s.q.ans) <= (s.q.tol == null ? 0.005 : s.q.tol)) { right++; shown[i] = 'ok'; stop(); render(); }
+          else fb.textContent = L('Not yet. Look at the steps above and try again, or show the step.', 'Henüz doğru değil. Yukarıdaki adımlara bakıp yeniden deneyiniz ya da adımı gösteriniz.');
+        });
+        inp.addEventListener('keydown', e => { if (e.key === 'Enter') chk.click(); });
+        rev.addEventListener('click', () => { shown[i] = true; render(); });
+        li.append(h('div', {class: 'sc-q'}, h('label', {}, s.q.label), inp, chk, rev, fb));
+      } else {
+        if (s.m) { const m = h('div', {class: 'sc-m'}, scTeX(s.m, true));
+          if (!first && prevM[i] !== undefined && prevM[i] !== s.m) li.classList.add('chg'); li.append(m); }
+        if (s.r) { const d = h('div', {class: 'sc-r', html: s.r}); li.append(d); scInline(d); }
+        if (shown[i] === 'ok') li.append(h('div', {class: 'sc-ok'}, L('Your value was right.', 'Değeriniz doğrudur.')));
+      }
+      prevM[i] = s.m;
+      ol.append(li);
+    });
+    dots.textContent = '';
+    St.forEach((_, i) => dots.append(h('i', {class: i <= last ? 'on' : ''})));
+    cnt.textContent = all ? L(`All ${St.length} steps on show`, `${St.length} adımın tamamı gösterilmektedir`) : L(`Step ${k + 1} of ${St.length}`, `Adım ${k + 1} / ${St.length}`);
+    prev.disabled = all || k === 0; next.disabled = all || k >= St.length - 1;
+    allb.textContent = all ? L('Step by step', 'Adım adım ilerleyiniz') : L('Show all steps', 'Bütün adımları gösteriniz');
+    const nq = St.filter(s => s.q).length;
+    score.textContent = nq ? L(`Values you computed right before the step was shown: ${right} of ${nq}.`, `Adım gösterilmeden önce doğru hesapladığınız değerler: ${right} / ${nq}.`) : '';
+    if (leg) { leg.textContent = ''; legend(leg, spec.viz.legend(v, Rs)); }
+    if (stg) stg.redraw();
+    first = false; fresh = -1;
+  }
+  function update() { if (pend) return; pend = true; requestAnimationFrame(() => { pend = false; render(); }); }
+  function stop() { if (timer) { clearInterval(timer); timer = null; play.textContent = L('Play', 'Oynat'); } }
+  function go(d) {
+    const nk = clamp(k + d, 0, St.length - 1); if (nk === k) return;
+    if (d > 0 && St[k].q && !shown[k]) shown[k] = true;
+    k = nk; fresh = d > 0 ? k : -1; render();
+    if (d > 0) { const li = ol.lastElementChild; if (li) li.scrollIntoView({block: 'nearest', behavior: reduced() ? 'auto' : 'smooth'}); }
+  }
+  prev.addEventListener('click', () => { stop(); go(-1); });
+  next.addEventListener('click', () => { stop(); go(1); });
+  allb.addEventListener('click', () => { stop(); all = !all; render(); });
+  play.addEventListener('click', () => {
+    if (timer) { stop(); return; }
+    if (all || k >= St.length - 1) { all = false; k = 0; render(); }
+    play.textContent = L('Pause', 'Durdur');
+    timer = setInterval(() => { if (k >= St.length - 1) { stop(); return; } go(1); if (k >= St.length - 1 || (St[k].q && !shown[k])) stop(); }, spec.ms || 1800);
+  });
+  root.addEventListener('keydown', e => { if (/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return;
+    if (e.key === 'ArrowRight') { e.preventDefault(); stop(); go(1); } else if (e.key === 'ArrowLeft') { e.preventDefault(); stop(); go(-1); } });
+  root.tabIndex = -1;
+  SC_ALL.push(render);
+  render();
+}
+/* shared helpers of the calculators and their figures */
+const sum = a => a.reduce((s, t) => s + t, 0);
+const deg = r => r * 180 / Math.PI;
+const band = c => 'color-mix(in srgb, ' + c + ' 22%, transparent)';
+const TT = s => '\\text{' + s + '}';
+const PCT = x => LANG === 'tr' ? '\\%\\,' + NS(x, 2) : NS(x, 2) + '\\,\\%';
+/* one synthetic beat with its R peak at 0.205 s; the T wave moves with the cycle length */
+function beat(t, rr) {
+  const g = (a, c, s) => a * Math.exp(-0.5 * ((t - c) / s) * ((t - c) / s));
+  return g(0.12, 0.09, 0.022) + g(-0.08, 0.188, 0.008) + g(1.0, 0.205, 0.010) + g(-0.22, 0.222, 0.009) + g(0.28, 0.205 + 0.24 * Math.sqrt(rr), 0.045);
+}
+function line(ctx, pts, col, w, dash) { ctx.save(); ctx.strokeStyle = col; ctx.lineWidth = w || 1.5; if (dash) ctx.setLineDash(dash);
+  ctx.beginPath(); pts.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.stroke(); ctx.restore(); }
+function dot(ctx, x, y, r, col) { ctx.save(); ctx.fillStyle = col; ctx.beginPath(); ctx.arc(x, y, r, 0, 2 * Math.PI); ctx.fill(); ctx.restore(); }
+function label(ctx, s, x, y, col, al, bl) { ctx.save(); ctx.font = '12px ' + cssv('--sans'); ctx.fillStyle = col; ctx.textAlign = al || 'left'; ctx.textBaseline = bl || 'middle'; ctx.fillText(s, x, y); ctx.restore(); }
+function arrow(ctx, x0, y0, x1, y1, col, w) {
+  const a = Math.atan2(y1 - y0, x1 - x0), l = Math.hypot(x1 - x0, y1 - y0); if (l < 2) return;
+  line(ctx, [[x0, y0], [x1, y1]], col, w || 2);
+  ctx.save(); ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(x1, y1);
+  ctx.lineTo(x1 - 9 * Math.cos(a - 0.4), y1 - 9 * Math.sin(a - 0.4)); ctx.lineTo(x1 - 9 * Math.cos(a + 0.4), y1 - 9 * Math.sin(a + 0.4)); ctx.closePath(); ctx.fill(); ctx.restore();
+}
+function ticks(a, b, s) { const r = []; for (let x = Math.ceil(a / s - 1e-9) * s; x <= b + 1e-9; x += s) r.push(R(x, 6)); return r; }
+
+/* normal distribution and the upper tail of the chi-squared distribution (regularised incomplete gamma) */
+function lgamma(x) { const c = [76.18009172947146, -86.50532032941677, 24.01409824083091, -1.231739572450155, 0.1208650973866179e-2, -0.5395239384953e-5];
+  let y = x, t = x + 5.5; t -= (x + 0.5) * Math.log(t); let s = 1.000000000190015; for (let j = 0; j < 6; j++) s += c[j] / ++y; return -t + Math.log(2.5066282746310005 * s / x); }
+function gammq(a, x) {
+  if (x <= 0) return 1;
+  if (x < a + 1) { let ap = a, s = 1 / a, d = s; for (let n = 0; n < 500; n++) { ap += 1; d *= x / ap; s += d; if (Math.abs(d) < Math.abs(s) * 1e-14) break; }
+    return 1 - s * Math.exp(-x + a * Math.log(x) - lgamma(a)); }
+  let b = x + 1 - a, c = 1e300, d = 1 / b, h = d;
+  for (let i = 1; i < 500; i++) { const an = -i * (i - a); b += 2; d = an * d + b; if (Math.abs(d) < 1e-300) d = 1e-300; c = b + an / c; if (Math.abs(c) < 1e-300) c = 1e-300; d = 1 / d; const del = d * c; h *= del; if (Math.abs(del - 1) < 1e-14) break; }
+  return Math.exp(-x + a * Math.log(x) - lgamma(a)) * h;
+}
+const chi2p = (x, df) => gammq(df / 2, x / 2);
+const Phi = z => z < 0 ? 0.5 * gammq(0.5, z * z / 2) : 1 - 0.5 * gammq(0.5, z * z / 2);
+</script>
+<script>/* Week 8: step-by-step calculators of the formula guide. The triage note is read by a model of its own language, so the note
+   logit and the stacking weights differ between the English and the Turkish course; each page uses the numbers of its own lecture. */
+(function () {
+const LEC = L('Lecture, worked example', 'Konu anlatımındaki örnek');
+function tint(ctx, x, y, w, h, col, a) { ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = col; ctx.fillRect(x, y, w, h); ctx.restore(); }
+function text(ctx, s, x, y, col, al, size, bold) { ctx.save(); ctx.font = (bold ? '600 ' : '') + (size || 12) + 'px ' + cssv('--sans'); ctx.fillStyle = col; ctx.textAlign = al || 'center'; ctx.textBaseline = 'middle'; ctx.fillText(s, x, y); ctx.restore(); }
+function tw(ctx, s, size) { ctx.save(); ctx.font = (size || 11) + 'px ' + cssv('--sans'); const w = ctx.measureText(s).width; ctx.restore(); return w; }
+function hbars(ctx, w, hh, rows, x0, x1, opt) {
+  const c = COL(), F = frame(ctx, w, hh, Object.assign({x0, x1, y0: 0, y1: rows.length, yt: [], pad: {l: opt.pl || 130, r: 16}}, opt.f || {})), bh = (F.Y(0) - F.Y(1)) * 0.6;
+  rows.forEach(([nm, val, col, show, lab], i) => {
+    const y = F.Y(rows.length - i - 0.5); text(ctx, nm, F.p.l - 8, y, c.ink, 'right');
+    if (!show) return; const xe = F.X(val); tint(ctx, F.X(x0), y - bh / 2, xe - F.X(x0), bh, col, 0.75);
+    const s = lab || T(val, 0); if (xe + 6 + tw(ctx, s) < w - 2) text(ctx, s, xe + 6, y, c.ink, 'left', 11); else text(ctx, s, xe - 6, y, '#fff', 'right', 11);
+  });
+  return F;
+}
+const F3p = x => R(x, 3) === x ? N(x, 3) : NS(x, 5);
+const plus4 = a => a.map((t, i) => i ? S(t, 4) : N(t, 4)).join('');
+
+/* 1. Early, late and hybrid fusion */
+const MODN = [L('clinical table', 'klinik tablo'), 'troponin', L('echocardiogram', 'ekokardiyogram'), L('ECG network', 'EKG ağı'), L('triage note', 'triyaj notu')];
+const Z0 = [-1.245, -1.279, 0.304, 0.221, L(-0.374, 0.893)], SW = L([0.475, 0.834, 0.355, 0.567, 0.635], [0.517, 0.859, 0.346, 0.557, 0.62]), SB = L(2.621, 2.673);
+const zv = a => ({z1: a[0], z2: a[1], z3: a[2], z4: a[3], z5: a[4]});
+partSteps('sc-1', {
+  inputs: Z0.map((t, i) => ({key: 'z' + (i + 1), label: L(`Logit, ${MODN[i]}`, `${MODN[i][0].toUpperCase() + MODN[i].slice(1)} logiti`), min: -4, max: 4, step: 0.001, value: t, d: 3})),
+  presets: [{label: L('CP-3204 (lecture)', 'CP-3204 (konu anlatımı)'), values: zv(Z0)}, {label: L('All five logits 0', 'Beş logit de 0'), values: zv([0, 0, 0, 0, 0])},
+    {label: L('Troponin raised to 2.0', 'Troponin 2,0\'a yükseltilmiş'), values: zv([Z0[0], 2, Z0[2], Z0[3], Z0[4]])}],
+  calc: v => { const z = [v.z1, v.z2, v.z3, v.z4, v.z5].map(t => R(t, 3)), s = R(sum(z), 3), mean = R(s / 5, 4), em = R(Math.exp(-mean), 3), pm = R(1 / (1 + em), 3);
+    const pr = SW.map((w, i) => R(w * z[i], 4)), zs = R(R(SB + sum(pr), 4), 3), es = R(Math.exp(-zs), 3), ps = R(1 / (1 + es), 3);
+    return {z, s, mean, em, pm, pr, zs, es, ps, sw: R(sum(SW), 3)}; },
+  steps: (v, Q) => [
+    {t: L('The mean of the logits', 'Logitlerin ortalaması'), m: TeX`\bar z = \frac{${Q.z.map((t, i) => (i ? ' + ' : '') + P(t, 3)).join('')}}{5} = \frac{${N(Q.s, 3)}}{5} = ${N(Q.mean, 4)}`},
+    {t: L('Its probability', 'Olasılığı'), m: TeX`p = \frac{1}{1 + e^{${N(-Q.mean, 4)}}} = \frac{1}{1 + ${N(Q.em, 3)}} = ${N(Q.pm, 3)}`,
+     q: {label: L('Probability by the mean of the logits, three decimals:', 'Logitlerin ortalamasıyla olasılık, üç ondalık basamakla:'), ans: Q.pm, tol: 0.0006}},
+    {t: L('Stacking', 'İstifleme'), x: L('Every product is kept with four decimals.', 'Her çarpım dört ondalık basamakla alınmaktadır.'),
+     m: TeX`\begin{aligned} z &= ${N(SB, 3)} + ${SW.slice(0, 3).map((w, i) => N(w, 3) + ' \\times ' + P(Q.z[i], 3)).join(' + ')} \\ &\quad + ${SW.slice(3).map((w, i) => N(w, 3) + ' \\times ' + P(Q.z[i + 3], 3)).join(' + ')} \\ &= ${N(SB, 3)}${Q.pr.map(t => S(t, 4)).join('')} = ${N(Q.zs, 3)} \end{aligned}`},
+    {t: L('Its probability', 'Olasılığı'), m: TeX`p = \frac{1}{1 + e^{${N(-Q.zs, 3)}}} = \frac{1}{1 + ${N(Q.es, 3)}} = ${N(Q.ps, 3)}`,
+     q: {label: L('Probability by stacking, three decimals:', 'İstiflemeyle olasılık, üç ondalık basamakla:'), ans: Q.ps, tol: 0.0006}},
+    {t: L('The weights of stacking', 'İstiflemenin ağırlıkları'), m: TeX`\textstyle\sum_m w_m = ${SW.map(w => N(w, 3)).join(' + ')} = ${N(Q.sw, 3)}`,
+     r: L(`The same five logits give ${T(Q.pm, 3)} by their mean and ${T(Q.ps, 3)} by stacking.`, `Aynı beş logitten ortalamayla ${T(Q.pm, 3)}, istiflemeyle ${T(Q.ps, 3)} elde edilmektedir.`)}
+  ],
+  viz: {aspect: w => w < 560 ? 0.75 : 0.34, label: L('The five logits and the two combined logits', 'Beş logit ve iki birleştirmenin logitleri'),
+    draw: (ctx, w, hh, v, Q, k) => {
+      const c = COL(), mx = Math.max(4, Math.ceil(Math.max(...Q.z.map(Math.abs), Math.abs(Q.zs)))), rows = [...MODN.map((nm, i) => [nm, Q.z[i], c.blue, true]), [L('mean of the logits', 'logit ortalaması'), Q.mean, c.steel, k >= 0], [L('stacking', 'istifleme'), Q.zs, c.accent, k >= 2]];
+      const F = frame(ctx, w, hh, {x0: -mx, x1: mx, y0: 0, y1: rows.length, xt: ticks(-mx, mx, mx > 4 ? 2 : 1), yt: [], xl: 'logit', pad: {l: w < 500 ? 118 : 140, r: 16}}), bh = (F.Y(0) - F.Y(1)) * 0.56;
+      line(ctx, [[F.X(0), F.Y(0)], [F.X(0), F.Y(rows.length)]], c.steel, 1.2);
+      rows.forEach(([nm, val, col, show], i) => { const y = F.Y(rows.length - i - 0.5); text(ctx, nm, F.p.l - 8, y, c.ink, 'right'); if (!show) return;
+        const x0 = F.X(Math.min(0, val)), x1 = F.X(Math.max(0, val)); tint(ctx, x0, y - bh / 2, x1 - x0, bh, col, 0.78);
+        text(ctx, T(val, i === 5 ? 4 : 3), val >= 0 ? x1 + 5 : x0 - 5, y, c.ink, val >= 0 ? 'left' : 'right', 11); });
+    }}
+});
+
+/* 2. Attention over modalities with a mask */
+const M3 = ['troponin', L('ECG', 'EKG'), L('echocardiogram', 'ekokardiyogram')];
+partSteps('sc-2', {
+  inputs: [
+    ...[1.2, 0.4, -0.4].map((t, i) => ({key: 's' + (i + 1), label: L(`Score, ${M3[i]}`, `${M3[i][0].toUpperCase() + M3[i].slice(1)} puanı`), min: -3, max: 3, step: 0.1, value: t, d: 1})),
+    ...[2, -1, 0.5].map((t, i) => ({key: 'v' + (i + 1), label: L(`Value, ${M3[i]}`, `${M3[i][0].toUpperCase() + M3[i].slice(1)} değeri`), min: -3, max: 3, step: 0.1, value: t, d: 1})),
+    {key: 'miss', label: L('Missing modality', 'Eksik modalite'), options: [L('none', 'yok'), ...M3], value: 0}],
+  presets: [{label: L('All three present (lecture)', 'Üçü de var (konu anlatımı)'), values: {s1: 1.2, s2: 0.4, s3: -0.4, v1: 2, v2: -1, v3: 0.5, miss: 0}},
+    {label: L('Echocardiogram missing (lecture)', 'Ekokardiyogram eksik (konu anlatımı)'), values: {s1: 1.2, s2: 0.4, s3: -0.4, v1: 2, v2: -1, v3: 0.5, miss: 3}},
+    {label: L('Troponin missing', 'Troponin eksik'), values: {s1: 1.2, s2: 0.4, s3: -0.4, v1: 2, v2: -1, v3: 0.5, miss: 1}}],
+  calc: v => { const s = [v.s1, v.s2, v.s3].map(t => R(t, 1)), val = [v.v1, v.v2, v.v3].map(t => R(t, 1)), km = [1, 1, 1]; if (v.miss) km[v.miss - 1] = 0;
+    const e = s.map(t => R(Math.exp(t), 3)), ke = e.map((t, i) => km[i] * t), den = R(sum(ke), 3), a = ke.map(t => R(t / den, 3)), pr = a.map((t, i) => R(t * val[i], 3)), h = R(sum(pr), 3);
+    return {s, val, km, e, ke, den, a, pr, h, on: [0, 1, 2].filter(i => km[i])}; },
+  steps: (v, Q) => [
+    {t: L('The masked exponentials', 'Maskelenmiş üstel değerler'), m: TeX`\begin{aligned} ${[0, 1, 2].map(i => `k_${i + 1} e^{s_${i + 1}} &= ${Q.km[i]} \\times e^{${N(Q.s[i], 1)}} = ${Q.km[i] ? N(Q.ke[i], 3) : '0'}`).join(' \\\\ ')} \end{aligned}`},
+    {t: L('The denominator', 'Payda'), m: TeX`\textstyle\sum_j k_j e^{s_j} = ${Q.on.map(i => N(Q.e[i], 3)).join(' + ')} = ${N(Q.den, 3)}`},
+    {t: L('The weights', 'Ağırlıklar'), m: TeX`\begin{aligned} ${[0, 1, 2].map(i => `a_${i + 1} &= ${Q.km[i] ? '\\frac{' + N(Q.e[i], 3) + '}{' + N(Q.den, 3) + '} = ' + N(Q.a[i], 3) : '0'}`).join(' \\\\ ')} \end{aligned}`,
+     q: Q.km[0] ? {label: L('Weight of troponin, three decimals:', 'Troponinin ağırlığı, üç ondalık basamakla:'), ans: Q.a[0], tol: 0.0006} : null},
+    {t: L('What the class token receives', 'Sınıf token\'ının aldığı değer'), m: TeX`h_{\mathrm{cls}} = ${Q.on.map((i, j) => (j ? ' + ' : '') + N(Q.a[i], 3) + ' \\times ' + P(Q.val[i], 1)).join('')} = ${N(Q.h, 3)}`,
+     q: {label: L('Value received, three decimals:', 'Alınan değer, üç ondalık basamakla:'), ans: Q.h, tol: 0.0006},
+     r: v.miss ? L(`The weight of the missing ${M3[v.miss - 1]} passed to the others in proportion to their exponentials.`, `Eksik modalitenin (${M3[v.miss - 1]}) ağırlığı ötekilere üstel değerleriyle orantılı olarak geçmiştir.`)
+       : L('The three weights add up to 1.', 'Üç ağırlığın toplamı 1\'dir.')}
+  ],
+  viz: {aspect: 0.22, label: L('The attention weights of the three modalities', 'Üç modalitenin dikkat ağırlıkları'),
+    draw: (ctx, w, hh, v, Q, k) => { const c = COL(), cols = [c.accent, c.blue, c.teal];
+      const F = hbars(ctx, w, hh, M3.map((nm, i) => [nm, Q.a[i], cols[i], k >= 2 && Q.km[i] === 1, T(Q.a[i], 3)]), 0, 1, {pl: 120, f: {xt: ticks(0, 1, w < 500 ? 0.25 : 0.1), dx: w < 500 ? 2 : 1}});
+      if (v.miss) text(ctx, L('missing', 'eksik'), F.X(0) + 8, F.Y(3 - (v.miss - 1) - 0.5), c.bad, 'left', 12, true); }}
+});
+
+/* 3. Net benefit at a threshold probability */
+const NN = 1000;
+partSteps('sc-3', {
+  inputs: [
+    {key: 'ev', label: L('Presentations with MACE', 'MACE görülen başvurular'), min: 50, max: 500, step: 10, value: 200},
+    {key: 'tp', label: L('At or above the threshold, with MACE', 'Eşikte ya da üstünde, MACE görülen'), min: 0, max: 500, step: 1, value: 160},
+    {key: 'fp', label: L('At or above the threshold, without MACE', 'Eşikte ya da üstünde, MACE görülmeyen'), min: 0, max: 950, step: 1, value: 90},
+    {key: 't', label: L('Threshold probability t', 'Eşik olasılığı t'), min: 0.01, max: 0.6, step: 0.01, value: 0.2, d: 2}],
+  presets: [{label: LEC, values: {ev: 200, tp: 160, fp: 90, t: 0.2}}, {label: L('A threshold of 10 percent', 'Yüzde 10 eşik'), values: {ev: 200, tp: 185, fp: 300, t: 0.1}},
+    {label: L('A threshold of 40 percent', 'Yüzde 40 eşik'), values: {ev: 200, tp: 110, fp: 30, t: 0.4}}],
+  calc: v => { const tp = Math.min(v.tp, v.ev), fp = Math.min(v.fp, NN - v.ev), od = R(v.t / (1 - v.t), 4), a1 = R(tp / NN, 4), a2 = R(fp / NN, 4), m2 = R(a2 * od, 5), nb = R(a1 - m2, 5);
+    const b1 = R(v.ev / NN, 4), b2 = R((NN - v.ev) / NN, 4), mb = R(b2 * od, 5), nba = R(b1 - mb, 5); return {tp, fp, cl: tp < v.tp || fp < v.fp, od, a1, a2, m2, nb, b1, b2, mb, nba}; },
+  steps: (v, Q) => [
+    {t: L('The odds of the threshold', 'Eşiğin odds\'u'), m: TeX`\frac{t}{1 - t} = \frac{${N(v.t, 2)}}{${N(1 - v.t, 2)}} = ${NS(Q.od, 4)}`},
+    {t: L('The net benefit of the model', 'Modelin net yararı'), x: Q.cl ? L('The counts are limited to the presentations with and without MACE.', 'Sayılar, MACE görülen ve görülmeyen başvuruların sayısıyla sınırlandırılmıştır.') : null,
+     m: TeX`\mathrm{NB} = \frac{${Q.tp}}{${N(NN, 0)}} - \frac{${Q.fp}}{${N(NN, 0)}} \times ${NS(Q.od, 4)} = ${F3p(Q.a1)} - ${F3p(Q.m2)} = ${F3p(Q.nb)}`,
+     q: {label: L('Net benefit of the model, four decimals:', 'Modelin net yararı, dört ondalık basamakla:'), ans: Q.nb, tol: 0.00006}},
+    {t: L('Admitting everyone', 'Herkesin yatırılması'), m: TeX`\mathrm{NB}_{${L('\\text{all}', '\\text{hepsi}')}} = \frac{${v.ev}}{${N(NN, 0)}} - \frac{${NN - v.ev}}{${N(NN, 0)}} \times ${NS(Q.od, 4)} = ${F3p(Q.b1)} - ${F3p(Q.mb)} = ${Q.nba === 0 ? '0' : F3p(Q.nba)}`},
+    {t: L('Admitting no one', 'Hiç kimsenin yatırılmaması'), m: TeX`\mathrm{NB}_{${L('\\text{none}', '\\text{hiçbiri}')}} = 0`,
+     r: (Q.nb > Math.max(0, Q.nba) ? L(`At this threshold the model, with ${TS(R(Q.nb * 1000, 1), 1)} correct admissions per 1,000 presentations after the deduction, is better than both default strategies.`, `Bu eşikte model, düşüş sonrasında her 1.000 başvuruda ${TS(R(Q.nb * 1000, 1), 1)} doğru yatışa eşdeğer yararla iki varsayılan stratejiden de iyidir.`)
+       : L('At this threshold the model is not better than both default strategies.', 'Bu eşikte model iki varsayılan stratejiden birden daha iyi değildir.'))}
+  ],
+  viz: {aspect: 0.34, label: L('The net benefit of admitting everyone against the threshold, with the model', 'Herkesi yatırmanın net yararının eşiğe göre değişimi ve model'),
+    legend: () => [[L('admit everyone', 'herkesi yatır'), 'var(--steel)'], [L('admit no one', 'hiç kimseyi yatırma'), 'var(--line)'], [L('model at the threshold', 'eşikte model'), 'var(--accent)']],
+    draw: (ctx, w, hh, v, Q, k) => {
+      const c = COL(), pi = v.ev / NN, top = Math.max(0.1, Math.ceil(pi * 10 + 1) / 10), F = frame(ctx, w, hh, {x0: 0, x1: 0.6, y0: -0.1, y1: top, xt: ticks(0, 0.6, 0.1), dx: 1, yt: ticks(-0.1, top, 0.1), dy: 1, xl: 't', yl: 'NB'});
+      line(ctx, [[F.X(0), F.Y(0)], [F.X(0.6), F.Y(0)]], c.line, 2);
+      const pts = []; for (let i = 0; i <= 120; i++) { const t = i / 200, nb = pi - (1 - pi) * t / (1 - t); if (nb >= -0.1) pts.push([F.X(t), F.Y(nb)]); } line(ctx, pts, c.steel, 2);
+      line(ctx, [[F.X(v.t), F.Y(-0.1)], [F.X(v.t), F.Y(top)]], c.line, 1, [3, 3]);
+      if (k >= 2) dot(ctx, F.X(v.t), F.Y(Math.max(-0.1, Q.nba)), 5, c.steel); if (k >= 1) dot(ctx, F.X(v.t), F.Y(Math.max(-0.1, Q.nb)), 6.5, c.accent);
+    }}
+});
+
+/* 4. Calibration and the Brier score */
+const YB = [0, 0, 1, 1];
+partSteps('sc-4', {
+  inputs: [
+    ...[0.1, 0.3, 0.6, 0.8].map((t, i) => ({key: 'p' + (i + 1), label: L(`Risk of patient ${i + 1}` + (i > 1 ? ' (MACE)' : ''), `${i + 1}. hastanın riski` + (i > 1 ? ' (MACE)' : '')), min: 0.01, max: 0.99, step: 0.01, value: t, d: 2})),
+    {key: 'a', label: L('Shift of the logits a', 'Logitlerin kaydırılması a'), min: -2, max: 2, step: 0.1, value: 0, d: 1},
+    {key: 'b', label: L('Stretch of the logits b', 'Logitlerin gerilmesi b'), min: 0, max: 4, step: 0.1, value: 1, d: 1}],
+  presets: [{label: LEC, values: {p1: 0.1, p2: 0.3, p3: 0.6, p4: 0.8, a: 0, b: 1}}, {label: L('Cautious model (lecture)', 'Temkinli model (konu anlatımı)'), values: {p1: 0.4, p2: 0.45, p3: 0.5, p4: 0.55, a: 0, b: 1}},
+    {label: L('Cautious model stretched, b = 2.7', 'Gerilmiş temkinli model, b = 2,7'), values: {p1: 0.4, p2: 0.45, p3: 0.5, p4: 0.55, a: 0, b: 2.7}}],
+  calc: v => { const p = [v.p1, v.p2, v.p3, v.p4].map(t => R(t, 2)), a = R(v.a, 1), b = R(v.b, 1), z = p.map(t => R(Math.log(t / (1 - t)), 3)), zz = z.map(t => R(a + b * t, 3));
+    const same = a === 0 && b === 1, pp = same ? p : zz.map(t => R(1 / (1 + Math.exp(-t)), 3)), sq = pp.map((t, i) => R((t - YB[i]) * (t - YB[i]), 4)), ss = R(sum(sq), 4), br = R(ss / 4, 3);
+    let auc = 0; [2, 3].forEach(i => [0, 1].forEach(j => { auc += pp[i] > pp[j] ? 1 : (pp[i] === pp[j] ? 0.5 : 0); })); return {p, a, b, z, zz, same, pp, sq, ss, br, auc: auc / 4}; },
+  steps: (v, Q) => [
+    {t: L('The logits of the risks', 'Risklerin logitleri'), m: TeX`\begin{aligned} ${Q.p.map((t, i) => `z_${i + 1} &= \\ln\\frac{${N(t, 2)}}{${N(1 - t, 2)}} = ${N(Q.z[i], 3)}`).join(' \\\\ ')} \end{aligned}`},
+    {t: L('The recalibrated risks', 'Yeniden kalibre edilen riskler'), x: Q.same ? L('With \\(a = 0\\) and \\(b = 1\\), the risks stay the same.', '\\(a = 0\\) ve \\(b = 1\\) olduğunda riskler değişmemektedir.') : null,
+     m: Q.same ? TeX`p'_i = p_i:\quad ${Q.pp.map(t => N(t, 2)).join(AS)}` : TeX`\begin{aligned} ${Q.zz.map((t, i) => `p'_${i + 1} &= \\frac{1}{1 + e^{-(${N(Q.a, 1)} + ${N(Q.b, 1)} \\times ${P(Q.z[i], 3)})}} = \\frac{1}{1 + e^{${N(-t, 3)}}} = ${N(Q.pp[i], 3)}`).join(' \\\\ ')} \end{aligned}`},
+    {t: L('The squared distances', 'Uzaklıkların kareleri'), x: L('Patients 3 and 4 had MACE, \\(y = 1\\); patients 1 and 2 did not, \\(y = 0\\).', '3. ve 4. hastalarda MACE görülmüştür (\\(y = 1\\)); 1. ve 2. hastalarda görülmemiştir (\\(y = 0\\)).'),
+     m: TeX`\begin{aligned} ${Q.pp.map((t, i) => `(${N(t, Q.same ? 2 : 3)} - ${YB[i]})^2 &= ${NS(Q.sq[i], 4)}`).join(' \\\\ ')} \end{aligned}`},
+    {t: L('The Brier score', 'Brier skoru'), m: TeX`\text{Brier} = \frac{${Q.sq.map(t => NS(t, 4)).join(' + ')}}{4} = \frac{${NS(Q.ss, 4)}}{4} = ${N(Q.br, 3)}`,
+     q: {label: L('Brier score, three decimals:', 'Brier skoru, üç ondalık basamakla:'), ans: Q.br, tol: 0.0006},
+     r: L(`The AUC of the four patients is ${T(Q.auc, 2)}, and the Brier score is ${T(Q.br, 3)}.`, `Dört hastada AUC ${T(Q.auc, 2)}, Brier skoru ise ${T(Q.br, 3)} olmaktadır.`)}
+  ],
+  viz: {aspect: 0.32, label: L('The risks of the four patients and their outcomes', 'Dört hastanın riskleri ve sonuçları'),
+    legend: () => [[L('risk given', 'verilen risk'), 'var(--steel)'], [L('recalibrated risk', 'yeniden kalibre edilen risk'), 'var(--accent)'], [L('outcome', 'sonuç'), 'var(--ink)']],
+    draw: (ctx, w, hh, v, Q, k) => {
+      const c = COL(), F = frame(ctx, w, hh, {x0: 0.5, x1: 4.5, y0: 0, y1: 1, xt: [1, 2, 3, 4], yt: [0, 0.25, 0.5, 0.75, 1], dy: 2, xl: L('patient', 'hasta'), yl: L('risk', 'risk'), pad: {t: 30}}), bw = (F.X(1) - F.X(0)) * 0.26;
+      Q.p.forEach((t, i) => { const x = F.X(i + 1); tint(ctx, x - bw - 2, F.Y(t), bw, F.Y(0) - F.Y(t), c.steel, 0.55); if (k >= 1) tint(ctx, x + 2, F.Y(Q.pp[i]), bw, F.Y(0) - F.Y(Q.pp[i]), c.accent, 0.8);
+        if (k >= 2) { line(ctx, [[x + 2 + bw / 2, F.Y(Q.pp[i])], [x + 2 + bw / 2, F.Y(YB[i])]], c.ink, 1, [3, 3]); }
+        dot(ctx, x, F.Y(YB[i]), 5.5, c.ink); });
+      if (k >= 3) text(ctx, 'Brier = ' + T(Q.br, 3), w - 16, 13, c.ink, 'right', 13, true);
+    }}
+});
+
+/* 5. The Wilson interval of a share */
+const ZS = [1.645, 1.96, 2.576];
+partSteps('sc-5', {
+  inputs: [
+    {key: 'k', label: L('Events k', 'Olay sayısı k'), min: 0, max: 60, step: 1, value: 8},
+    {key: 'n', label: L('Presentations n', 'Başvuru sayısı n'), min: 20, max: 1000, step: 1, value: 376},
+    {key: 'z', label: L('Interval', 'Aralık'), options: [L('90 percent, z = 1.645', 'yüzde 90, z = 1,645'), L('95 percent, z = 1.96', 'yüzde 95, z = 1,96'), L('99 percent, z = 2.576', 'yüzde 99, z = 2,576')], value: 1}],
+  presets: [{label: L('8 of 376 (lecture)', '376\'da 8 (konu anlatımı)'), values: {k: 8, n: 376, z: 1}}, {label: L('No event among 100', '100\'de olay yok'), values: {k: 0, n: 100, z: 1}}, {label: L('8 of 376, 99 percent', '376\'da 8, yüzde 99'), values: {k: 8, n: 376, z: 2}}],
+  calc: v => { const n = v.n, k = Math.min(v.k, n), z = ZS[v.z], ph = R(k / n, 4), z2 = R(z * z, 2), zn = R(z2 / n, 4), z2n = R(z2 / (2 * n), 4), den = R(1 + zn, 4), cen = R((ph + z2n) / den, 4);
+    const v1 = R(ph * (1 - ph) / n, 7), v2 = R(z2 / (4 * n * n), 7), vs = R(v1 + v2, 7), sq = R(Math.sqrt(vs), 4), hw = R(z * sq / den, 4), lo = R(cen - hw, 4), hi = R(cen + hw, 4);
+    const ssq = R(Math.sqrt(v1), 5), shw = R(z * ssq, 4), slo = R(ph - shw, 4), shi = R(ph + shw, 4); return {n, k, z, ph, z2, zn, z2n, den, cen, v1, v2, vs, sq, hw, lo, hi, ssq, shw, slo, shi, cut: k < v.k}; },
+  steps: (v, Q) => [
+    {t: L('The share and z²', 'Oran ve z²'), x: Q.cut ? L('The events cannot exceed the presentations.', 'Olay sayısı başvuru sayısını aşamamaktadır.') : null,
+     m: TeX`\hat p = \frac{${Q.k}}{${Q.n}} = ${NS(Q.ph, 4)}${QS}z^2 = ${N(Q.z2, 2)}${QS}\frac{z^2}{n} = \frac{${N(Q.z2, 2)}}{${Q.n}} = ${NS(Q.zn, 4)}`},
+    {t: L('The centre', 'Merkez'), m: TeX`\frac{${NS(Q.ph, 4)} + ${N(Q.z2, 2)}/${2 * Q.n}}{${NS(Q.den, 4)}} = \frac{${NS(Q.ph, 4)} + ${NS(Q.z2n, 4)}}{${NS(Q.den, 4)}} = ${NS(Q.cen, 4)}`},
+    {t: L('Under the root', 'Kökün altı'), m: TeX`\begin{aligned} \frac{${NS(Q.ph, 4)} \times ${NS(R(1 - Q.ph, 4), 4)}}{${Q.n}} &= ${NS(Q.v1, 7)} \\ \frac{${N(Q.z2, 2)}}{4 \times ${Q.n}^2} &= ${NS(Q.v2, 7)} \\ \sqrt{${NS(Q.v1, 7)} + ${NS(Q.v2, 7)}} &= \sqrt{${NS(Q.vs, 7)}} = ${NS(Q.sq, 4)} \end{aligned}`},
+    {t: L('The half-width', 'Yarı genişlik'), m: TeX`\frac{${NS(Q.z, 3)} \times ${NS(Q.sq, 4)}}{${NS(Q.den, 4)}} = ${NS(Q.hw, 4)}`, q: {label: L('Half-width, four decimals:', 'Yarı genişlik, dört ondalık basamakla:'), ans: Q.hw, tol: 0.00006}},
+    {t: L('The interval', 'Aralık'), x: L('The second line is the simple formula, centred on the observed share.', 'İkinci satırda gözlenen oranı merkeze alan basit formül görülmektedir.'),
+     m: TeX`\begin{aligned} &${NS(Q.cen, 4)} \pm ${NS(Q.hw, 4)} = [${NS(Q.lo, 4)}${AS}${NS(Q.hi, 4)}] \\ &${NS(Q.ph, 4)} \pm ${NS(Q.z, 3)} \sqrt{${NS(Q.v1, 7)}} = ${NS(Q.ph, 4)} \pm ${NS(Q.shw, 4)} = [${NB(NS(Q.slo, 4))}${AS}${NS(Q.shi, 4)}] \end{aligned}`,
+     r: L(`The Wilson interval runs from ${TS(R(Q.lo * 100, 1), 1)} to ${TS(R(Q.hi * 100, 1), 1)} percent, the simple one from ${TS(R(Q.slo * 100, 1), 1)} to ${TS(R(Q.shi * 100, 1), 1)} percent.`,
+       `Wilson aralığı yüzde ${TS(R(Q.lo * 100, 1), 1)} ile ${TS(R(Q.hi * 100, 1), 1)}, basit aralık ise yüzde ${TS(R(Q.slo * 100, 1), 1)} ile ${TS(R(Q.shi * 100, 1), 1)} arasındadır.`)}
+  ],
+  viz: {aspect: 0.24, label: L('The Wilson interval and the simple interval', 'Wilson aralığı ve basit aralık'),
+    legend: () => [[L('Wilson interval', 'Wilson aralığı'), 'var(--accent)'], [L('simple interval', 'basit aralık'), 'var(--steel)'], [L('observed share', 'gözlenen oran'), 'var(--ink)']],
+    draw: (ctx, w, hh, v, Q, k) => {
+      const c = COL(), top = Math.max(2, Math.ceil(Math.max(Q.hi, Q.shi) * 100 * 1.25)), lo0 = Math.min(0, Math.floor(Q.slo * 100) - 0.5);
+      const F = frame(ctx, w, hh, {x0: lo0, x1: top, y0: 0, y1: 2, xt: ticks(Math.ceil(lo0), top, top > 20 ? 5 : (top > 8 ? 2 : 1)), yt: [], xl: L('percent', 'yüzde'), pad: {l: 96, r: 16}});
+      line(ctx, [[F.X(0), F.Y(0)], [F.X(0), F.Y(2)]], c.steel, 1, [3, 3]);
+      [[L('Wilson', 'Wilson'), Q.lo, Q.hi, Q.cen, c.accent, k >= 4], [L('simple', 'basit'), Q.slo, Q.shi, Q.ph, c.steel, k >= 4]].forEach(([nm, a, b, m, col, sh], i) => { const y = F.Y(1.5 - i); text(ctx, nm, F.p.l - 8, y, c.ink, 'right');
+        if (sh) { line(ctx, [[F.X(a * 100), y], [F.X(b * 100), y]], col, 6); dot(ctx, F.X(m * 100), y, 5, c.ink); } else if (i === 0 && k >= 1) dot(ctx, F.X(Q.cen * 100), y, 5, col); });
+    }}
+});
+})();
+</script>
+</body></html>

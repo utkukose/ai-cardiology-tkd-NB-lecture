@@ -1,0 +1,823 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hafta 7: Formül rehberi | Kardiyologlar için Python ile Yapay Zekâ</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>:root{
+  --ink:#231A1A; --paper:#FBF7F6; --panel:#FFFFFF; --steel:#5E5454; --line:#E7D9D7; --grid:#F3E8E6;
+  --accent:#9B1B1B; --accent2:#C0392B; --ok:#2E7D4F; --bad:#B0302A; --band:rgba(155,27,27,.07);
+  --blue:#1F5F8B; --orange:#C76A12; --orangebg:#FFF4E8; --bluebg:#EEF4FA; --casebg:#FCEFEF; --teal:#0E7A78; --tealbg:#EAF5F4;
+  --sans:'Atkinson Hyperlegible',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --head:'Barlow Semi Condensed','Arial Narrow','Segoe UI',sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root{
+  --ink:#EEE6E6; --paper:#141012; --panel:#1D1719; --steel:#B5A9A9; --line:#3A2E30; --grid:#2A2124;
+  --accent:#E5797B; --accent2:#F09A8E; --ok:#6CC08F; --bad:#EF8A80; --band:rgba(229,121,123,.12);
+  --blue:#7DB4DD; --orange:#F0A35A; --orangebg:#2B2016; --bluebg:#16222E; --casebg:#2A1A1C; --teal:#5FC4BE; --tealbg:#122322;
+}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.62 var(--sans)}
+a{color:var(--blue);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:940px;margin:0 auto;padding:22px 20px 70px}
+header.top{border-bottom:3px solid var(--accent);padding-bottom:14px;margin-bottom:20px;position:relative}
+header.top .course{margin:0;color:var(--steel);font-size:.92rem}
+header.top h1{font-family:var(--head);font-weight:600;font-size:clamp(1.8rem,4.4vw,2.7rem);line-height:1.08;margin:.3rem 0 .3rem}
+header.top .sub{margin:0 0 .4rem;font-size:1.05rem;color:var(--steel)}
+header.top .who{margin:0;font-size:.9rem;color:var(--steel)}
+header.top nav{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px 14px}
+header.top nav a{font-size:.95rem}
+header.top .lang{position:absolute;right:0;top:0;font-size:.85rem}
+h2{font-family:var(--head);font-weight:600;font-size:1.7rem;line-height:1.15;margin:2.2rem 0 .55rem;scroll-margin-top:40px;color:var(--ink)}
+h2 .num{color:var(--accent);margin-right:.35rem}
+h3{font-family:var(--head);font-weight:600;font-size:1.25rem;margin:1.3rem 0 .4rem;scroll-margin-top:40px}
+p,li{max-width:74ch;overflow-wrap:break-word}
+.small{font-size:.86rem;color:var(--steel)}
+code,pre{font-family:var(--mono);font-size:.86em}
+code{background:var(--band);padding:.06em .3em;border-radius:3px;overflow-wrap:anywhere}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.93rem;background:var(--panel)}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:var(--band)}
+.tablewrap{overflow-x:auto}
+.eq{overflow-x:auto;overflow-y:hidden;margin:.8rem 0;padding:.2rem 0;text-align:center}
+.sym{font-size:.9rem;margin:.3rem 0 1rem}
+.sym td:first-child{white-space:nowrap;width:1%}
+.box{border-radius:8px;padding:12px 16px;margin:1.1rem 0;border:1px solid var(--line)}
+.box p{margin:.35rem 0}
+.box .t{font-family:var(--head);font-weight:600;font-size:1.08rem;margin:0 0 .25rem}
+.btn{display:inline-block;border:1px solid currentColor;border-radius:999px;padding:4px 14px;margin-top:6px;font-size:.92rem;text-decoration:none;cursor:pointer;background:transparent;color:inherit;font-family:var(--sans)}
+ol.refs{font-size:.88rem;padding-left:1.6rem}
+ol.refs li{margin:.35rem 0;max-width:none}
+ol.refs li:target{background:var(--band)}
+footer{margin-top:3rem;border-top:2px solid var(--line);padding-top:1rem;font-size:.86rem;color:var(--steel);text-align:center}
+footer p{max-width:none;margin:.2rem 0}
+mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
+mjx-container:not([display="true"]){max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle}
+@media (max-width:480px){body{font-size:16px}.wrap{padding:16px 14px 60px}th,td{padding:5px 6px}}
+.trbanner{position:sticky;top:0;z-index:20;background:#9B1B1B;color:#fff;text-align:center;padding:9px 14px;font-size:1rem;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.trbanner a{color:#fff;font-weight:700;margin-left:.4rem;white-space:nowrap}
+select{max-width:100%}
+a.nbref{scroll-margin-top:35vh;white-space:normal}
+/* formula guide */
+.intro{max-width:74ch}
+.ftoc{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 16px 8px;margin:1.2rem 0}
+.ftoc .t{font-family:var(--head);font-weight:600;font-size:1.12rem;margin:0 0 .2rem}
+.ftoc .tg{font-family:var(--head);font-weight:600;color:var(--steel);margin:.6rem 0 .1rem}
+.ftoc ol{margin:.1rem 0 .2rem;padding-left:2.1rem}
+.ftoc li{margin:.12rem 0}
+.fsec{border-top:2px solid var(--line);margin-top:2.6rem;scroll-margin-top:40px}
+.fsec>h2{margin-top:1.1rem}
+.fsec .fwhere{font-size:.9rem;color:var(--steel);margin:.15rem 0 .8rem}
+.fsec .fwhere a{white-space:nowrap}
+.fsec .eq{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:.4rem .6rem}
+.calcintro{margin-bottom:.3rem}
+/* step-by-step calculators */
+.stepcalc{background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:8px;padding:12px 14px;margin:12px 0 18px;outline:none}
+.scbench{margin:0 0 10px}
+.scrow{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:flex-end}
+.scc{display:flex;flex-direction:column;gap:2px;min-width:160px;flex:1}
+.scc label{font-size:.86rem;color:var(--steel)}
+.scc output{font-family:var(--mono);font-size:.85rem;color:var(--ink)}
+.scc select{font-family:var(--sans);font-size:.88rem;padding:4px 6px;border-radius:6px;border:1px solid var(--line);background:var(--paper);color:var(--ink)}
+.scc input[type=range]{width:100%;accent-color:var(--accent)}
+.sc-presets{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0 0}
+.sc-presets .btn{font-size:.85rem;padding:3px 10px;margin-top:0}
+.stepcalc .btn{color:var(--accent);margin-top:0}
+.stepcalc .btn.ghost{border-color:var(--line);color:var(--ink)}
+.stepcalc .btn:disabled{opacity:.45;cursor:default}
+canvas.scpaper{display:block;width:100%;background:var(--panel);border:1px solid var(--line);border-radius:6px;margin:4px 0 2px}
+.sclegend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.84rem;color:var(--steel);margin:4px 0 0}
+.sclegend i{display:inline-block;width:14px;height:4px;margin-right:5px;vertical-align:middle;border-radius:2px}
+ol.sc-steps{list-style:none;margin:8px 0 0;padding:0}
+ol.sc-steps li{border:1px solid var(--line);border-left:4px solid var(--line);border-radius:0 6px 6px 0;padding:8px 12px;margin:8px 0;background:var(--paper);max-width:none}
+ol.sc-steps li.cur{border-left-color:var(--accent);background:var(--panel);box-shadow:0 1px 8px rgba(0,0,0,.07)}
+ol.sc-steps li.new{animation:scin .35s ease}
+ol.sc-steps li.chg .sc-m{animation:scflash .9s ease}
+@keyframes scin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes scflash{from{background:var(--band)}to{background:transparent}}
+@media (prefers-reduced-motion:reduce){ol.sc-steps li.new,ol.sc-steps li.chg .sc-m{animation:none}}
+.sc-st{font-weight:700;font-size:.97rem}
+.sc-st .sc-n{display:inline-block;min-width:4.6em;color:var(--accent);font-family:var(--head);font-weight:600}
+.sc-x{font-size:.93rem;color:var(--steel);margin:3px 0}
+.sc-r{font-size:.95rem;margin:3px 0}
+.sc-m{overflow-x:auto;overflow-y:hidden;margin:4px 0;padding:2px 0;border-radius:4px}
+.sc-m mjx-container[display="true"]{margin:.35em 0!important}
+.sc-q{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin-top:6px;font-size:.93rem}
+.sc-q label{font-weight:600}
+.sc-q input{width:7.5rem;padding:.25rem .4rem;border:1px solid var(--line);border-radius:4px;background:var(--panel);color:var(--ink);font-family:var(--mono)}
+.sc-ok{font-size:.86rem;color:var(--ok);font-weight:600}
+.sc-nav{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 4px;padding-top:10px;border-top:1px solid var(--line)}
+.sc-nav .sc-count{margin-left:auto;font-size:.88rem;color:var(--steel)}
+.sc-dots{display:flex;gap:4px;width:100%}
+.sc-dots i{flex:1;height:5px;border-radius:3px;background:var(--line)}
+.sc-dots i.on{background:var(--accent)}
+.sc-score{margin:.2rem 0 0}
+code.tex{white-space:pre-wrap}
+@media (max-width:480px){.sc-m{font-size:.9em}.stepcalc{padding:10px 10px}}
+</style><script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']]},svg:{fontCache:'local'}};</script><script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script></head>
+<body><div class="wrap">
+<header class="top">
+<a class="lang" href="../../en/week-07/formulas.html">English</a>
+<p class="course">Python ile Yapay Zekâ Eğitimi · Kardiyologlar için Uygulamalı Eğitim Programı · Türk Kardiyoloji Derneği</p>
+<h1>Hafta 7: Formül rehberi</h1>
+<p class="sub">Vision Transformer (ViT): Görüntü işlemede yeni nesil</p>
+<p class="who">Prof. Dr. Utku Köse</p>
+<nav><a href="ders.html">Ders sayfası</a><a href="lab.html">Etkileşimli lab</a><a href="https://github.com/utkukose/ai-cardiology-tkd-NB-lecture/tree/main/tr/hafta-07/">Hafta sayfası</a></nav>
+</header>
+<p class="intro">Bu rehberde 7. haftanın ders sayfasında geçen formüller tek tek ele alınmaktadır. Her bölümde formülün neyi hesapladığı ve nasıl elde edildiği açıklanmakta, konu anlatımındaki çözümlü örnek adım adım çözülmekte ve sonucun nasıl yorumlanacağı gösterilmektedir. Adım adım çözümlerde kaydırma çubuklarıyla örneğin sayılarını değiştirebilirsiniz: Bütün adımlar yeni değerlerle yeniden hesaplanmaktadır. Ara değerler konu anlatımında olduğu gibi yuvarlanmakta ve bir sonraki adım yuvarlanmış değerle devam etmektedir. Bazı adımlarda bir sonraki değer önce sizden istenmektedir: Değeri yazıp «Kontrol ediniz» düğmesine basınız ya da adımı doğrudan gösteriniz. Ders sayfasında her formülün altındaki düğme bu rehberdeki bölümünü açmakta, her bölümün başındaki bağlantı ise sizi formüle geri götürmektedir.</p>
+<nav class="ftoc" aria-label="Haftanın formülleri"><p class="t">Haftanın formülleri</p><p class="tg">Konu 1: CNN'in sınırları: Global bağlam eksikliği</p><ol start="1"><li><a href="#f-1">Evrişimli bir ağın alıcı alanı</a></li></ol><p class="tg">Konu 2: Self-attention: Görüntünün farklı bölgeleri arası ilişki</p><ol start="2"><li><a href="#f-2">Sorgu, anahtar ve değerle dikkat</a></li><li><a href="#f-3">Bir Transformer bloğunun ağırlıkları</a></li></ol><p class="tg">Konu 3: Patch embedding: Görüntüyü 16×16 parçalara ayırma</p><ol start="4"><li><a href="#f-4">Bir görüntüden token dizisine</a></li><li><a href="#f-5">Dikkat aktarımı</a></li></ol><p class="tg">Konu 6: Swin Transformer: Shifted window attention</p><ol start="6"><li><a href="#f-6">Global dikkatin ve pencere dikkatinin maliyeti</a></li></ol><p class="tg">Konu 8: Koroner anjiyografi analizi: Stenoz tespiti</p><ol start="7"><li><a href="#f-7">Kesişimin birleşime oranı ve pozitif öngörü değeri</a></li></ol><p class="tg">Konu 9: Attention haritalarının görselleştirilmesi ve klinik yorum</p><ol start="8"><li><a href="#f-8">Dikkat haritasında ortadaki token'ların payı</a></li></ol></nav>
+<section class="fsec" id="f-1">
+<h2><span class="num">1.</span>Evrişimli bir ağın alıcı alanı</h2>
+<p class="fwhere">Ders sayfası: <a href="ders.html#the-field-of-view-of-a-convolution-the-receptive-field">Konu 1 · Evrişimin görüş alanı: Alıcı alan</a> · <a href="ders.html#fref-1">↑ Formüle dönünüz</a></p>
+<h3>Formülün anlamı</h3>
+<p>Bir katmandaki bir konumun girdide gördüğü bölgeye alıcı alan denmektedir. $k \times k$ piksellik bir evrişim, görüş alanını alttaki katmanın komşu konumları arasındaki $k - 1$ aralık kadar genişletmekte; adımı 2 olan $2 \times 2$ pooling katmanı ise komşu konumlar arasındaki $j$ uzaklığını iki katına çıkarmaktadır. Eğitimde kurulan küçük evrişimli ağda her biri bir $3 \times 3$ evrişim ve bir $2 \times 2$ pooling katmanından oluşan dört blok bulunmaktadır.</p>
+<div class="eq">$$r_l = r_{l-1} + (k_l - 1)\, j_{l-1}, \qquad j_l = j_{l-1}\, s_l, \qquad r_0 = j_0 = 1$$</div>
+<div class="tablewrap"><table class="sym"><tr><th>Sembol</th><th>Anlamı</th><th>Birim</th></tr><tr><td>$r_l$</td><td>$l$. katmandan sonraki alıcı alan: Bir konumun gördüğü girdi genişliği</td><td>piksel</td></tr><tr><td>$k_l$</td><td>$l$. katmanın filtre ya da pooling penceresi boyutu</td><td>piksel</td></tr><tr><td>$s_l$</td><td>$l$. katmanın adımı: Eğitimdeki evrişimlerde 1, pooling katmanlarında 2</td><td>yok</td></tr><tr><td>$j_l$</td><td>$l$. katmandaki iki komşu konum arasındaki uzaklık, girdi pikseli cinsinden</td><td>piksel</td></tr></table></div>
+<h3>Formülün elde edilişi</h3>
+<p>Formül 5. haftadakiyle aynıdır; burada bir görüntünün her kenarı boyunca uygulanmaktadır. Adımı 1 olan bir evrişim alana $(k - 1) \times j$ piksel eklemekte ve $j$ değerini değiştirmemektedir; $2 \times 2$ pooling katmanı ise $1 \times j$ piksel eklemekte ve $j$ değerini iki katına çıkarmaktadır. Bu yüzden her blok alanı, pooling ile büyümüş olan $j$ uzaklığıyla orantılı olarak genişletmektedir: Alanı hızla büyüten, katman sayısı değil adımdır. Alıcı alan bir üst sınırdır: Merkeze yakın pikseller kenardakilerden çok daha fazla ağırlık taşımaktadır ve etkin alıcı alan katman sayısının yalnızca karekökü kadar büyümektedir [<a href="#ref-1">1</a>].</p>
+<h3>Adım adım çözüm</h3>
+<p>Konu anlatımındaki çözümlü örnekte küçük evrişimli ağın dört bloğu, yani her biri adımı 1 olan bir 3 × 3 evrişim ve bir 2 × 2 pooling katmanından oluşan bloklar, 64 × 64 piksellik yamalar üzerinde kullanılmaktadır. Blok sayısını, filtrenin boyutunu, pooling katmanını ve görüntüyü değiştirebilirsiniz; şekilde her bloktan sonraki alıcı alan görüntünün üzerine çizilmektedir.</p>
+<div class="stepcalc" id="sc-1"></div>
+<h3>Sonucun yorumu</h3>
+<p>Dört bloktan sonra bir konum, 64 × 64 piksellik yamanın 46 × 46 pikselini görmektedir ve $j = 16$'dır; beşinci bir blok alanı 94 piksele genişletecekti. Pooling olmadan 3 × 3 evrişimlerden oluşan bir yığında, bir konumun 512 piksellik bir anjiyogramın bir ucundan öbür ucunu görebilmesi için 256 katman gerekecekti. Evrişimli bir ağda görüntünün uzak bölgeleri geç ve zayıf biçimde ilişkilendirilmektedir; global bağlam eksikliği denilen sınır budur.</p>
+</section>
+<section class="fsec" id="f-2">
+<h2><span class="num">2.</span>Sorgu, anahtar ve değerle dikkat</h2>
+<p class="fwhere">Ders sayfası: <a href="ders.html#topic-2">Konu 2 · Konu 2: Self-attention: Görüntünün farklı bölgeleri arası ilişki</a> · <a href="ders.html#fref-2">↑ Formüle dönünüz</a></p>
+<h3>Formülün anlamı</h3>
+<p>Dikkatte her token öteki her token'a tek adımda bakmakta ve bu bakışın ağırlıkları token'ların içeriğinden hesaplanmaktadır [<a href="#ref-2">2</a>]. Her token'dan bir sorgu (ne aradığı), bir anahtar (ne sunduğu) ve bir değer (aktardığı içerik) elde edilmektedir. Bir sorgunun bir anahtara benzerliği, ikisinin iç çarpımının $\sqrt{d_k}$ değerine bölünmesiyle bulunmaktadır; softmax bu benzerlikleri pozitif olan ve toplamı 1 eden ağırlıklara dönüştürmekte, çıktı da değerlerin bu ağırlıklarla alınan ortalaması olmaktadır.</p>
+<div class="eq">$$\mathrm{Attention}(Q, K, V) = \mathrm{softmax}\!\left(\frac{Q K^{\top}}{\sqrt{d_k}}\right) V, \qquad \mathrm{softmax}(s)_j = \frac{e^{s_j}}{\sum_{k} e^{s_k}}$$</div>
+<div class="tablewrap"><table class="sym"><tr><th>Sembol</th><th>Anlamı</th><th>Birim</th></tr><tr><td>$Q$</td><td>sorgular; her token için $d_k$ sayıdan oluşan bir satır</td><td>yok</td></tr><tr><td>$K$</td><td>anahtarlar; her token için bir satır</td><td>yok</td></tr><tr><td>$V$</td><td>değerler; her token için bir satır</td><td>yok</td></tr><tr><td>$d_k$</td><td>bir anahtarın uzunluğu: ViT-B/16'nın her başında 64, eğitimde kurulan küçük ağların her başında 16</td><td>yok</td></tr><tr><td>$\mathrm{softmax}$</td><td>her puan satırını ($s$) pozitif olan ve toplamı 1 eden ağırlıklara dönüştüren fonksiyon</td><td>yok</td></tr></table></div>
+<h3>Formülün elde edilişi</h3>
+<p>Softmax'ta her puanın üstel değeri alınmakta ve toplama bölünmektedir; böylece ağırlıklar pozitif olmakta, toplamları 1 etmekte ve daha büyük bir puan her zaman daha büyük bir ağırlık almaktadır. Bir sorgunun ve bir anahtarın sayıları ortalaması 0, varyansı 1 olan bağımsız sayılar olduğunda iç çarpımlarının varyansı $d_k$'dır; bu yüzden iç çarpımın tipik büyüklüğü $\sqrt{d_k}$ gibi büyümektedir [<a href="#ref-2">2</a>]. Büyük puanlar softmax'ı o kadar keskinleştirmektedir ki ağırlığın neredeyse tamamı tek bir token'a gitmekte ve öteki token'ların gradyanları kaybolmaktadır; $\sqrt{d_k}$ değerine bölme, anahtarların uzunluğu ne olursa olsun puanları benzer büyüklükte tutmaktadır. Çıktı değerlerin ağırlıklı ortalaması olduğu için değerlerin arasında, anahtarı sorguyla aynı yöne bakan token'ın değerine en yakın yerde bulunmaktadır.</p>
+<h3>Adım adım çözüm</h3>
+<p>Konu anlatımındaki çözümlü örnekte $q = (1, 0)$ sorgusu, anahtarları $k_1 = (2, 0)$, $k_2 = (0, 2)$ ve $k_3 = (1, 1)$, değerleri $v_1 = (1, 0)$, $v_2 = (0, 1)$ ve $v_3 = (0{,}5;\ 0{,}5)$ olan üç token'la karşılaşmaktadır; burada $d_k = 2$'dir. Uzunluğu 1 olan sorguyu döndürebilir, $\sqrt{d_k}$ değerine bölmeyi açıp kapatabilirsiniz; şekilde anahtarlar, sorgu ve üç token'ın ağırlıkları görülmektedir.</p>
+<div class="stepcalc" id="sc-2"></div>
+<h3>Sonucun yorumu</h3>
+<p>İç çarpımlar 2, 0 ve 1'dir; $\sqrt{2} = 1{,}414$ değerine bölündüğünde puanlar 1,414; 0,000 ve 0,707 olmakta, softmax ise 0,576; 0,140 ve 0,284 ağırlıklarını vermektedir. Çıktı $(0{,}718;\ 0{,}282)$'dir: Sorgu çıktısının büyük bölümünü, anahtarı kendisiyle aynı yöne bakan token'dan almaktadır. Bölme yapılmasaydı ağırlıklar daha keskin olacak ve 0,665; 0,090 ve 0,245 değerlerini alacaktı.</p>
+</section>
+<section class="fsec" id="f-3">
+<h2><span class="num">3.</span>Bir Transformer bloğunun ağırlıkları</h2>
+<p class="fwhere">Ders sayfası: <a href="ders.html#self-attention-with-several-heads-and-the-transformer-block">Konu 2 · Çok başlı öz dikkat ve Transformer bloğu</a> · <a href="ders.html#fref-3">↑ Formüle dönünüz</a></p>
+<h3>Formülün anlamı</h3>
+<p>Bir Transformer bloğunda $H$ başlı öz dikkat ve küçük bir ileri beslemeli ağ art arda yer almaktadır. Her bölüm katman normalleştirmesiyle başlamakta ve bölümün çıktısı, ResNet'teki gibi bir artık bağlantıyla girdisine eklenmektedir [<a href="#ref-3">3</a>]. Öz dikkatte sorgular, anahtarlar ve değerler aynı token'ların öğrenilmiş doğrusal dönüşümleridir; başların çıktıları son bir $W_O$ matrisiyle birleştirilmektedir.</p>
+<div class="eq">$$X' = X + \mathrm{MHA}\big(\mathrm{LN}(X)\big), \qquad X'' = X' + \mathrm{MLP}\big(\mathrm{LN}(X')\big), \qquad \mathrm{MHA}(Y) = [\,h_1, \ldots, h_H\,]\, W_O, \quad h_i = \mathrm{Attention}(Y W_Q^{i}, Y W_K^{i}, Y W_V^{i})$$</div>
+<div class="tablewrap"><table class="sym"><tr><th>Sembol</th><th>Anlamı</th><th>Birim</th></tr><tr><td>$X$</td><td>bloğa giren token'lar; her biri $d$ sayılık bir satır, ViT-B/16'da $d = 768$</td><td>yok</td></tr><tr><td>$\mathrm{LN}$</td><td>her token'ın katman normalleştirmesi</td><td>yok</td></tr><tr><td>$\mathrm{MHA}$</td><td>$H$ başlı öz dikkat; ViT-B/16'da $H = 12$</td><td>yok</td></tr><tr><td>$\mathrm{MLP}$</td><td>GELU içeren iki doğrusal katmanlı ileri beslemeli ağ</td><td>yok</td></tr><tr><td>$W_Q^{i}, W_K^{i}, W_V^{i}, W_O$</td><td>$i$. başın ve çıktının öğrenilen matrisleri</td><td>yok</td></tr></table></div>
+<h3>Formülün elde edilişi</h3>
+<p>Ağırlıklar boyutlardan hesaplanmaktadır. $H$ baş birlikte sorgular, anahtarlar ve değerler için üç $d \times d$ matris kullanmakta, $W_O$ dördüncü matrisi eklemektedir; her matriste $d$ sabit terim bulunmaktadır: $4\,(d^2 + d)$. Baş sayısı bu sayıyı değiştirmemekte, yalnızca $d$ sütunun başlar arasında nasıl paylaştırıldığını, yani $d_k = d/H$ değerini belirlemektedir. İleri beslemeli ağın gizli katmanı token'dan $r$ kat geniştir: Bu ağın ilk katmanında $d \cdot rd + rd$, ikinci katmanında $rd \cdot d + d$ ağırlık bulunmaktadır. İki katman normalleştirmesinin her birinde $d$ ölçek ve $d$ kaydırma değeri yer almaktadır. ViT-B/16'daki bir blokta, 6. haftadaki BERT modelinin bir katmanındaki kadar ağırlık bulunmaktadır.</p>
+<h3>Adım adım çözüm</h3>
+<p>Konu anlatımındaki çözümlü örnekte ViT-B/16'nın bir bloğu ($d = 768$ sayılık token'lar, 12 baş ve dört kat geniş bir ileri beslemeli ağ) ve modelin 12 bloğu ele alınmaktadır. Başlangıç değerleri, eğitimde kurulan küçük Vision Transformer'ı ($d = 64$, iki kat geniş bir ağ ve dört blok) ve ViT-L/16'yı ($d = 1024$ ve 24 blok) da içermektedir [<a href="#ref-4">4</a>]. Token'ların uzunluğunu, ağın genişliğini ve blok sayısını değiştirebilirsiniz; şekilde bir bloğun üç bölümü karşılaştırılmaktadır.</p>
+<div class="stepcalc" id="sc-3"></div>
+<h3>Sonucun yorumu</h3>
+<p>Öz dikkatte 2.362.368, ileri beslemeli ağda 4.722.432, iki normalleştirmede 3.072 ağırlık bulunmaktadır; böylece bir blokta 7.087.872 ağırlık yer almaktadır: Ağırlıkların üçte ikisi dikkatte değil ileri beslemeli ağdadır. ViT-B/16'daki 12 blokta 85.054.464 ağırlık bulunmaktadır. 65 token üzerinde 4 başla çalışan bir katmanda bir görüntü için $4 \times 65 \times 65 = 16\,900$ dikkat ağırlığı hesaplanmaktadır: Bu sayı bloğun ağırlıklarıyla değil, token sayısının karesiyle büyümektedir.</p>
+</section>
+<section class="fsec" id="f-4">
+<h2><span class="num">4.</span>Bir görüntüden token dizisine</h2>
+<p class="fwhere">Ders sayfası: <a href="ders.html#topic-3">Konu 3 · Konu 3: Patch embedding: Görüntüyü 16×16 parçalara ayırma</a> · <a href="ders.html#fref-4">↑ Formüle dönünüz</a></p>
+<h3>Formülün anlamı</h3>
+<p>Vision Transformer (ViT) modelinde $H \times W$ piksellik bir görüntü, $P \times P$ piksellik $N$ kare yamaya bölünmektedir [<a href="#ref-4">4</a>]. $P \times P \times C$ sayıdan oluşan bir satır olan her yama, öğrenilmiş tek bir $E$ doğrusal dönüşümüyle, yani yama gömmeyle $d$ sayılık bir token'a dönüştürülmektedir. $N$ token'ın önüne öğrenilmiş bir sınıf token'ı eklenmekte ve dikkat hesabında bir token'ın nereden geldiği bilgisi bulunmadığı için $N + 1$ token'ın her birine öğrenilmiş bir konum vektörü eklenmektedir.</p>
+<div class="eq">$$z_0 = \big[\,x_{\mathrm{cls}};\; x_1 E;\; x_2 E;\; \ldots;\; x_N E\,\big] + E_{\mathrm{pos}}, \qquad N = \frac{H}{P} \times \frac{W}{P}$$</div>
+<div class="tablewrap"><table class="sym"><tr><th>Sembol</th><th>Anlamı</th><th>Birim</th></tr><tr><td>$x_i$</td><td>$P \times P \times C$ sayıdan oluşan bir satır olarak $i$. yama</td><td>yok</td></tr><tr><td>$E$</td><td>bir yamayı $d$ sayılık bir token'a dönüştüren öğrenilmiş doğrusal dönüşüm</td><td>yok</td></tr><tr><td>$x_{\mathrm{cls}}$</td><td>öğrenilmiş sınıf token'ı</td><td>yok</td></tr><tr><td>$E_{\mathrm{pos}}$</td><td>öğrenilmiş konumlar; $N + 1$ yerin her biri için bir vektör</td><td>yok</td></tr><tr><td>$H, W, P, C$</td><td>görüntünün yüksekliği ve genişliği, bir yamanın kenarı ve kanal sayısı; ViT-B/16'da 224, 224, 16 ve 3</td><td>piksel</td></tr></table></div>
+<h3>Formülün elde edilişi</h3>
+<p>Görüntüde $H/P$ satır ve $W/P$ sütun yama bulunduğu için $N = (H/P) \times (W/P)$'dir; $P$ kenarı tam bölmediğinde kenarda artan pikseller kullanılmamaktadır. Yama gömme, $P^2 C$ sayıyı $d$ sayıya dönüştüren ve $d$ sabit terimi olan doğrusal bir dönüşümdür; sınıf token'ında $d$, konumlarda $(N + 1) \times d$ sayı bulunmaktadır. Bir yamanın kenarı yarıya indirildiğinde token sayısı yaklaşık dört katına, token sayısının karesiyle büyüyen dikkat ağırlıkları ise yaklaşık on altı katına çıkmaktadır.</p>
+<h3>Adım adım çözüm</h3>
+<p>Konu anlatımındaki çözümlü örnekte 224 × 224 piksellik üç renkli bir görüntü üzerinde ViT-B/16 kullanılmaktadır: 16 × 16 piksellik yamalar, 768 sayılık token'lar, 12 blok ve ImageNet veri setindeki 1.000 sınıf için bir son katman [<a href="#ref-5">5</a>]. Başlangıç değerleri, eğitimde kurulan küçük Vision Transformer'ı 64 × 64 piksellik gri yamalar üzerinde ve ViT-B/16'yı 8 × 8 piksellik yamalarla da içermektedir. Görüntüyü, yamaları, kanalları ve modeli değiştirebilirsiniz; şekilde görüntü yamalarına bölünmektedir.</p>
+<div class="stepcalc" id="sc-4"></div>
+<h3>Sonucun yorumu</h3>
+<p>Görüntüden $14 \times 14 = 196$ yama, sınıf token'ıyla birlikte 197 token elde edilmektedir. Yama gömmede 590.592, sınıf token'ında 768, konumlarda 151.296, 12 blokta 85.054.464, son katman normalleştirmesinde 1.536 ve son katmanda 769.000 ağırlık bulunmaktadır; toplam 86.567.656 ağırlıktır. Her katmanda bir görüntü için $12 \times 197^2 = 465\,708$ dikkat ağırlığı hesaplanmaktadır; 8 × 8 piksellik yamalarla görüntüden 784 yama ve yaklaşık 16 kat daha fazla dikkat ağırlığı elde edilmektedir.</p>
+</section>
+<section class="fsec" id="f-5">
+<h2><span class="num">5.</span>Dikkat aktarımı</h2>
+<p class="fwhere">Ders sayfası: <a href="ders.html#attention-through-the-layers-attention-rollout">Konu 3 · Katmanlar boyunca dikkat: Dikkat aktarımı</a> · <a href="ders.html#fref-5">↑ Formüle dönünüz</a></p>
+<h3>Formülün anlamı</h3>
+<p>Son katmandaki dikkat, önceki katmanlarda birbirine zaten karışmış token'lar üzerinde çalışmaktadır; artık bağlantılarla da bilgi dikkatin dışından aktarılmaktadır. Dikkat aktarımında dikkat bütün katmanlar boyunca izlenmektedir [<a href="#ref-6">6</a>]: Artık bağlantı için her katmanın dikkatine birim matris eklenmekte, her satır toplamı 1 olacak biçimde ölçeklenmekte ve katmanlar ilkinden sonuncusuna doğru çarpılmaktadır. Sonuçta sınıf token'ına ait satır, görüntünün üzerine çizilen haritadır.</p>
+<div class="eq">$$\tilde{A}_l = \mathrm{rows}\!\left(\tfrac{1}{2} A_l + \tfrac{1}{2} I\right), \qquad R = \tilde{A}_L \, \tilde{A}_{L-1} \cdots \tilde{A}_1$$</div>
+<div class="tablewrap"><table class="sym"><tr><th>Sembol</th><th>Anlamı</th><th>Birim</th></tr><tr><td>$A_l$</td><td>$l$. katmanın dikkati, başlarının ortalaması: Her token için bir ağırlık satırı</td><td>yok</td></tr><tr><td>$I$</td><td>artık bağlantı için birim matris</td><td>yok</td></tr><tr><td>$\mathrm{rows}$</td><td>her satırı toplamı 1 olacak biçimde ölçekleyen işlem</td><td>yok</td></tr><tr><td>$R$</td><td>dikkat aktarımı; sınıf token'ının satırı görüntünün üzerine çizilen haritadır</td><td>yok</td></tr></table></div>
+<h3>Formülün elde edilişi</h3>
+<p>Bir blokta token kendi içeriğini artık bağlantıyla korumakta ve dikkatin getirdiğini buna eklemektedir; iki yola ağırlığın yarısı verildiğinde $\tfrac{1}{2} A_l + \tfrac{1}{2} I$ elde edilmektedir. $A_l$ matrisinin her satırının toplamı zaten 1 olduğu için karışımın satır toplamları da 1'dir; ölçekleme yalnızca yuvarlama farklarını gidermektedir. Bu tür iki matrisin çarpımında bütün ara token'lar üzerinden toplam alınmaktadır: İki katmandan sonra $j$ token'ının $i$ token'ındaki payı $\sum_m \tilde{A}_2[i, m]\,\tilde{A}_1[m, j]$'dir, yani $j$'den $m$ üzerinden $i$'ye giden bütün yolların toplamıdır. Böylece dikkat aktarımında dikkat yolları sayılmakta, ağın bu yollardan ne sonuç çıkardığı ise gösterilmemektedir.</p>
+<h3>Adım adım çözüm</h3>
+<p>Konu anlatımında dikkat aktarımı için sayısal bir örnek verilmemektedir; örnekte bir sınıf token'ı ve iki yama, örnek için seçilmiş dikkat değerleriyle iki katmanda ele alınmaktadır. 1. katmanda sınıf token'ı kendisine 0,2, her yamaya 0,4 dikkat etmekte; her yama ise kendisine 0,8, öteki her token'a 0,1 dikkat etmektedir. 2. katmanda sınıf token'ı kendisine 0,2 dikkat etmekte ve kalan 0,8'i yamalar arasında paylaştırmaktadır; başlangıçta 1. yamaya 0,6 düşmektedir. Yamaların satırları ikinci adımda verilmektedir. Bu payı değiştirebilirsiniz; şekilde iki matris ve harita görülmektedir.</p>
+<div class="stepcalc" id="sc-5"></div>
+<h3>Sonucun yorumu</h3>
+<p>Yalnızca son katmana bakıldığında sınıf token'ının dikkatinin 0,6'sı 1. yamaya, 0,2'si 2. yamaya gitmektedir; 1. yamanın payı 0,750'dir. Dikkat aktarımında ise sınıf token'ına 0,380, 1. yamaya 0,395 ve 2. yamaya 0,225 düşmektedir: İki yama içinde 1. yamanın payı 0,637'dir. Artık bağlantılar ve 1. katmandaki karışma haritayı yaymaktadır; bu yüzden yalnızca son katmana bakıldığında, sınıf token'ının 1. yamadan ne kadar bilgi aldığı olduğundan büyük görünmektedir.</p>
+</section>
+<section class="fsec" id="f-6">
+<h2><span class="num">6.</span>Global dikkatin ve pencere dikkatinin maliyeti</h2>
+<p class="fwhere">Ders sayfası: <a href="ders.html#topic-6">Konu 6 · Konu 6: Swin Transformer: Shifted window attention</a> · <a href="ders.html#fref-6">↑ Formüle dönünüz</a></p>
+<h3>Formülün anlamı</h3>
+<p>Global dikkatte her token öteki her token'la karşılaştırıldığı için maliyet token sayısının karesiyle büyümektedir. Swin Transformer'da dikkat yalnızca $M \times M$ token'lık, örtüşmeyen pencerelerin içinde hesaplanmaktadır; böylece maliyet görüntünün büyüklüğüyle doğrusal olarak büyümektedir. Bilginin pencere sınırlarını geçebilmesi için her ikinci katmanda pencereler yarım pencere kaydırılmaktadır [<a href="#ref-7">7</a>]. Bir dikkat katmanındaki çarpma sayısı ($\Omega$) bu farkı göstermektedir.</p>
+<div class="eq">$$\Omega(\mathrm{MSA}) = 4hwC^2 + 2(hw)^2C, \qquad \Omega(\mathrm{W\text{-}MSA}) = 4hwC^2 + 2M^2hwC$$</div>
+<div class="tablewrap"><table class="sym"><tr><th>Sembol</th><th>Anlamı</th><th>Birim</th></tr><tr><td>$h, w$</td><td>görüntünün yama cinsinden yüksekliği ve genişliği</td><td>yama</td></tr><tr><td>$C$</td><td>ilk aşamada token başına sayı; en küçük model Swin-T'de 96</td><td>yok</td></tr><tr><td>$M$</td><td>pencerenin token cinsinden kenarı; varsayılan değer 7</td><td>token</td></tr><tr><td>$\Omega$</td><td>bir dikkat katmanının çarpma sayısı; global (MSA) ya da pencerelerde (W-MSA)</td><td>yok</td></tr></table></div>
+<h3>Formülün elde edilişi</h3>
+<p>İki dikkat türünde de $C$ sayılık $hw$ token sorgulara, anahtarlara ve değerlere dönüştürülmekte ve sonuç geri dönüştürülmektedir; bunun için $hw$ token'a dört $C \times C$ matris uygulanmakta ve $4hwC^2$ çarpma yapılmaktadır. Global dikkatte ardından her biri $C$ çarpımdan oluşan $(hw)^2$ puan hesaplanmakta ve değerler aynı sayıda ağırlıkla karıştırılmaktadır: $2(hw)^2C$. Pencerelerde ise her token yalnızca kendi penceresindeki $M^2$ token'la karşılaştırılmaktadır: $2M^2 hwC$. İlk terim iki türde de aynıdır ve farkı ikinci terim belirlemektedir: Bu terim global dikkatte token sayısının karesiyle, pencerelerde ise doğrusal olarak büyümektedir.</p>
+<h3>Adım adım çözüm</h3>
+<p>Konu anlatımındaki çözümlü örnekte 224 × 224 piksellik bir görüntü 4 × 4 piksellik yamalara bölünmektedir; böylece Swin-T'nin ilk aşamasında $C = 96$ sayılık 56 × 56 token elde edilmektedir ve pencerenin kenarı $M = 7$ token'dır. Başlangıç değerleri 512 × 512 piksellik bir anjiyogramı da içermektedir. Görüntüyü, token başına sayıyı ve pencereyi değiştirebilirsiniz; şekilde iki maliyet görüntünün büyüklüğüne göre çizilmektedir.</p>
+<div class="stepcalc" id="sc-6"></div>
+<h3>Sonucun yorumu</h3>
+<p>3.136 token için bir global dikkat katmanında 2,00 milyar, bir pencere dikkati katmanında ise 13,8 kat daha az, yani 0,145 milyar çarpma gerekmektedir. 16.384 token'lık 512 × 512 piksellik bir anjiyogramda bu oran 68,8'e yükselmektedir. 29 milyon ağırlığı olan Swin-T, ImageNet-1K üzerinde yüzde 81,3'lük top-1 doğruluğa ulaşmıştır [<a href="#ref-7">7</a>].</p>
+</section>
+<section class="fsec" id="f-7">
+<h2><span class="num">7.</span>Kesişimin birleşime oranı ve pozitif öngörü değeri</h2>
+<p class="fwhere">Ders sayfası: <a href="ders.html#topic-8">Konu 8 · Konu 8: Koroner anjiyografi analizi: Stenoz tespiti</a> · <a href="ders.html#fref-7">↑ Formüle dönünüz</a></p>
+<h3>Formülün anlamı</h3>
+<p>Bir darlığın çevresine çizilen kutu, uzmanın kutusuyla örtüşmesine göre değerlendirilmektedir: Kesişimin birleşime oranı (IoU), iki kutunun ortak alanının birlikte kapladıkları alana bölümüdür ve tahmin edilen bir kutu genellikle 0,5 IoU değerinden itibaren isabet sayılmaktadır. Bir alarmın doğru olma olasılığı, yani pozitif öngörü değeri (PPV), duyarlılığa ve özgüllüğe ve ayrıca bulgunun incelenen olgular arasında ne kadar sık olduğuna bağlıdır.</p>
+<div class="eq">$$\mathrm{IoU} = \frac{|A \cap B|}{|A \cup B|}, \qquad \mathrm{PPV} = \frac{\mathrm{Se} \cdot p}{\mathrm{Se} \cdot p + (1 - \mathrm{Sp})(1 - p)}$$</div>
+<div class="tablewrap"><table class="sym"><tr><th>Sembol</th><th>Anlamı</th><th>Birim</th></tr><tr><td>$A, B$</td><td>uzmanın kutusu ve tahmin edilen kutu</td><td>piksel</td></tr><tr><td>$\mathrm{Se}, \mathrm{Sp}$</td><td>bir kararın duyarlılığı ve özgüllüğü</td><td>yok</td></tr><tr><td>$p$</td><td>prevalans: İncelenen olgular içinde bulgunun bulunduğu olguların oranı</td><td>yok</td></tr><tr><td>$\mathrm{PPV}$</td><td>pozitif öngörü değeri: Alarmların doğru olanlarının oranı</td><td>yok</td></tr></table></div>
+<h3>Formülün elde edilişi</h3>
+<p>Birleşim, iki alanın toplamından, aksi hâlde iki kez sayılacak olan kesişimin çıkarılmasıyla bulunmaktadır. Doğru kutunun içinde kalan bir kutu küçük olduğu için, doğru boyuttaki bir kutu ise kaydığı için cezalandırılmaktadır. PPV, 2. haftadaki gibi hesaplanmaktadır: Bütün olgular içinde $\mathrm{Se} \cdot p$ payı doğru alarm, $(1 - \mathrm{Sp})(1 - p)$ payı yanlış alarm vermektedir; PPV, bütün alarmlar içinde doğru alarmların payıdır. Bulgu seyrek olduğunda, iyi bir ağda bile çok sayıdaki negatif olgunun yanlış alarmları doğru alarmlardan fazla olmaktadır.</p>
+<h3>Adım adım çözüm</h3>
+<p>Konu anlatımındaki çözümlü örnekte duyarlılığı ve özgüllüğü 0,90 olan bir yama sınıflandırıcısı ele alınmaktadır: Dört yamadan birinin darlık üzerinde bulunduğu test yamalarında $p = 0{,}25$'tir; 256 pencereyle taranan ve bir darlığın belki 4 pencereyi kapladığı bütün bir anjiyogramda ise $p = 0{,}016$'dır. IoU için 30 × 30 piksellik tahmin edilen kutu, uzmanın 40 × 40 piksellik kutusunun içinde yer almaktadır. Tahmin edilen kutuyu, duyarlılığı, özgüllüğü ve prevalansı değiştirebilirsiniz; şekilde iki kutu ve PPV'nin prevalansa göre değişimi çizilmektedir.</p>
+<div class="stepcalc" id="sc-7"></div>
+<h3>Sonucun yorumu</h3>
+<p>Tahmin edilen kutu uzmanın kutusuyla 900 pikseli paylaşmakta, ikisi birlikte 1.600 piksel kaplamaktadır; bu yüzden IoU 0,5625'tir: Küçük kutu cezalandırılmakta, ancak olağan 0,5 sınırında yine isabet sayılmaktadır. Test yamalarında PPV 0,750'dir: Her dört alarmdan üçü doğrudur. Bütün bir anjiyogramda aynı ağ 256 pencerede yaklaşık 29 alarm vermekte, bunların yaklaşık 25'i yanlış olmakta ve PPV 0,128'e düşmektedir: Yaklaşık her sekiz alarmdan biri doğrudur. Eşik, kararın verildiği yerde, yani bütün doğrulama anjiyogramları üzerinde seçilmelidir.</p>
+</section>
+<section class="fsec" id="f-8">
+<h2><span class="num">8.</span>Dikkat haritasında ortadaki token'ların payı</h2>
+<p class="fwhere">Ders sayfası: <a href="ders.html#topic-9">Konu 9 · Konu 9: Attention haritalarının görselleştirilmesi ve klinik yorum</a> · <a href="ders.html#fref-8">↑ Formüle dönünüz</a></p>
+<h3>Formülün anlamı</h3>
+<p>Eğitimde kullanılan yamalarda darlık, varsa, yamanın merkezindedir. Bir dikkat haritasının merkeze bakıp bakmadığını ölçmenin basit bir yolu, 5. bölümdeki dikkat aktarımında 8 × 8 token'ın ortadaki 4 × 4 token'ının aldığı payın ($\pi$) hesaplanmasıdır. Dikkat 64 token'a eşit dağılsaydı bu pay $16/64 = 0{,}25$ olurdu.</p>
+<div class="eq">$$\pi = \frac{\sum_{(i,j) \in C} R_{\mathrm{cls},(i,j)}}{\sum_{(i,j)} R_{\mathrm{cls},(i,j)}}, \qquad C = \{2, 3, 4, 5\} \times \{2, 3, 4, 5\}$$</div>
+<div class="tablewrap"><table class="sym"><tr><th>Sembol</th><th>Anlamı</th><th>Birim</th></tr><tr><td>$R_{\mathrm{cls},(i,j)}$</td><td>dikkat aktarımında sınıf token'ının $i$. satır ve $j$. sütundaki token'a giden payı</td><td>yok</td></tr><tr><td>$C$</td><td>8 × 8 token'lık ızgaranın ortadaki 16 token'ı</td><td>yok</td></tr><tr><td>$\pi$</td><td>ortadaki token'ların payı; eşit bir dağılımda 0,25</td><td>yok</td></tr></table></div>
+<h3>Formülün elde edilişi</h3>
+<p>Formülün payında ortadaki 16 token'ın, yani 0'dan sayıldığında 2-5. satır ve sütunlardaki token'ların dikkat aktarımı değerleri, paydasında ise 64 token'ın tamamının değerleri toplanmaktadır; bu yüzden $\pi$, sınıf token'ının dikkatinin ne kadarını kendisine ayırdığından bağımsızdır. 0,25'in üzerindeki bir pay, ağın merkezden eşit dağılımdakinden daha fazla bilgi topladığını göstermektedir; bu bilginin bir darlık olup olmadığını ise göstermemektedir. Çok farklı dikkat dağılımlarıyla aynı tahmin elde edilebildiği için bir harita bir açıklama değil, görüntü üzerinde denetlenmesi gereken bir hipotezdir [<a href="#ref-8">8</a>].</p>
+<h3>Adım adım çözüm</h3>
+<p>Konu anlatımında sayılarla verilmiş bir harita bulunmamaktadır; örnekte 8 × 8 token'lık haritalar, çan biçimli bir dikkat lekesinin eşit bir dağılımla karıştırılmasıyla oluşturulmaktadır. Lekenin genişliğini, merkezden kaymasını ve eşit dağılımın payını değiştirebilirsiniz; şekilde ortadaki token'ları çerçevelenmiş harita çizilmektedir.</p>
+<div class="stepcalc" id="sc-8"></div>
+<h3>Sonucun yorumu</h3>
+<p>Eşit dağılımda pay 0,25'tir; merkezdeki bir leke daha büyük, örneğin katetere doğru kenara kaymış bir leke ise daha küçük bir pay vermektedir. ARCADE veri setindeki yamalarla eğitilen küçük Vision Transformer test yamalarında 0,930 AUC değerine ulaşmaktadır [<a href="#ref-9">9</a>]; ortadaki 16 token'ın payı darlık içeren yamalarda 0,323, darlık içermeyen yamalarda ise 0,311'dir. Ağ iki tür yamada da damara bakmaktadır ve harita, bir darlığın damarın darlık içermeyen bir kesiminden nasıl ayırt edildiğini göstermemektedir.</p>
+</section>
+<h2 id="references">Kaynaklar</h2>
+<ol class="refs"><li id="ref-1">Luo, W., Li, Y., Urtasun, R., & Zemel, R. (2016). Understanding the effective receptive field in deep convolutional neural networks. In <i>Advances in Neural Information Processing Systems 29</i> (pp. 4898–4906). <a href="https://proceedings.neurips.cc/paper/2016/hash/c8067ad1937f728f51288b3eb986afaa-Abstract.html">https://proceedings.neurips.cc/paper/2016/hash/c8067ad1937f728f51288b3eb986afaa-Abstract.html</a></li><li id="ref-2">Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A. N., Kaiser, Ł., & Polosukhin, I. (2017). Attention is all you need. In <i>Advances in Neural Information Processing Systems 30</i> (pp. 5998–6008). <a href="https://proceedings.neurips.cc/paper/2017/hash/3f5ee243547dee91fbd053c1c4a845aa-Abstract.html">https://proceedings.neurips.cc/paper/2017/hash/3f5ee243547dee91fbd053c1c4a845aa-Abstract.html</a></li><li id="ref-3">He, K., Zhang, X., Ren, S., & Sun, J. (2016). Deep residual learning for image recognition. In <i>Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR)</i> (pp. 770–778). <a href="https://doi.org/10.1109/CVPR.2016.90">https://doi.org/10.1109/CVPR.2016.90</a></li><li id="ref-4">Dosovitskiy, A., Beyer, L., Kolesnikov, A., Weissenborn, D., Zhai, X., Unterthiner, T., Dehghani, M., Minderer, M., Heigold, G., Gelly, S., Uszkoreit, J., & Houlsby, N. (2021). An image is worth 16x16 words: Transformers for image recognition at scale. In <i>9th International Conference on Learning Representations (ICLR 2021)</i>. <a href="https://openreview.net/forum?id=YicbFdNTTy">https://openreview.net/forum?id=YicbFdNTTy</a></li><li id="ref-5">Deng, J., Dong, W., Socher, R., Li, L.-J., Li, K., & Fei-Fei, L. (2009). ImageNet: A large-scale hierarchical image database. In <i>2009 IEEE Conference on Computer Vision and Pattern Recognition</i> (pp. 248–255). <a href="https://doi.org/10.1109/CVPR.2009.5206848">https://doi.org/10.1109/CVPR.2009.5206848</a></li><li id="ref-6">Abnar, S., & Zuidema, W. (2020). Quantifying attention flow in transformers. In <i>Proceedings of the 58th Annual Meeting of the Association for Computational Linguistics</i> (pp. 4190–4197). <a href="https://doi.org/10.18653/v1/2020.acl-main.385">https://doi.org/10.18653/v1/2020.acl-main.385</a></li><li id="ref-7">Liu, Z., Lin, Y., Cao, Y., Hu, H., Wei, Y., Zhang, Z., Lin, S., & Guo, B. (2021). Swin Transformer: Hierarchical vision transformer using shifted windows. In <i>Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV)</i> (pp. 10012–10022). <a href="https://doi.org/10.1109/ICCV48922.2021.00986">https://doi.org/10.1109/ICCV48922.2021.00986</a></li><li id="ref-8">Jain, S., & Wallace, B. C. (2019). Attention is not explanation. In <i>Proceedings of the 2019 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies, Volume 1 (Long and Short Papers)</i> (pp. 3543–3556). <a href="https://doi.org/10.18653/v1/N19-1357">https://doi.org/10.18653/v1/N19-1357</a></li><li id="ref-9">Popov, M., Amanturdieva, A., Zhaksylyk, N., Alkanov, A., Saniyazbekov, A., Aimyshev, T., Ismailov, E., Bulegenov, A., Kuzhukeyev, A., Kulanbayeva, A., Kalzhanov, A., Temenov, N., Kolesnikov, A., Sakhov, O., & Fazli, S. (2024). Dataset for automatic region-based coronary artery disease diagnostics using X-ray angiography images. <i>Scientific Data, 11</i>, Article 20. <a href="https://doi.org/10.1038/s41597-023-02871-z">https://doi.org/10.1038/s41597-023-02871-z</a></li></ol>
+<footer><p><b>Prof. Dr. Utku Köse</b></p>
+<p>Profesör, Bilgisayar Mühendisliği Bölümü, Süleyman Demirel Üniversitesi, Isparta, Türkiye<br>
+Kurucu Müdür, Yapay Zekâ Uygulama ve Araştırma Merkezi (YAZEM), Süleyman Demirel Üniversitesi<br>
+Bilgisayar Bilimleri Anabilim Dalı Başkanı, Bilgisayar Mühendisliği Bölümü, Süleyman Demirel Üniversitesi<br>
+Diğer kurumlar: University of North Dakota (ABD), Universidad Panamericana (Meksiko, Meksika), Vel Tech University (Chennai, Hindistan)<br>
+IEEE Kıdemli Üyesi, ACM Profesyonel Üyesi</p>
+<p><a href="https://orcid.org/0000-0002-9652-6415">ORCID 0000-0002-9652-6415</a> | <a href="https://www.utkukose.com">utkukose.com</a> | <a href="https://github.com/utkukose">github.com/utkukose</a></p>
+<p><a href="mailto:utkukose@sdu.edu.tr">utkukose@sdu.edu.tr</a> | <a href="mailto:utku.kose@und.edu">utku.kose@und.edu</a> | <a href="mailto:ukose@up.edu.mx">ukose@up.edu.mx</a> | <a href="mailto:utkukose@gmail.com">utkukose@gmail.com</a></p><p>Python ile Yapay Zekâ Eğitimi: Kardiyologlar için Uygulamalı Eğitim Programı, Türk Kardiyoloji Derneği. İlk sürüm: Kasım 2026. İçerik CC BY 4.0, kod MIT.</p></footer>
+</div>
+<script>/* Formula guide: step-by-step calculators. The sliders set the numbers of an example; every intermediate value is
+   rounded and the next step continues with the rounded value, as in a calculation done on paper. */
+const LANG = document.documentElement.lang === 'tr' ? 'tr' : 'en';
+const L = (en, tr) => (LANG === 'tr' ? tr : en);
+var SC_ALL = window.SC_ALL = window.SC_ALL || [];
+function h(tag, attrs, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (k === 'class') e.className = v;
+    else if (k === 'html') e.innerHTML = v;
+    else e.setAttribute(k, v);
+  }
+  for (const k of kids.flat()) if (k != null) e.append(k.nodeType ? k : document.createTextNode(String(k)));
+  return e;
+}
+const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
+const reduced = () => !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+const TeX = (s, ...v) => String.raw({raw: s.raw}, ...v);
+const cssv = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const COL = () => ({ink: cssv('--ink'), steel: cssv('--steel'), line: cssv('--line'), grid: cssv('--grid'), panel: cssv('--panel'),
+  accent: cssv('--accent'), ok: cssv('--ok'), bad: cssv('--bad'), blue: cssv('--blue'), orange: cssv('--orange'), teal: cssv('--teal')});
+/* R rounds half away from zero; N writes a number for TeX and T for running text (decimal comma and dotted
+   thousands in Turkish); P puts a negative number in parentheses; S writes a signed term of a sum. */
+function R(x, d) { d = d == null ? 2 : d; const f = Math.pow(10, d), s = x < 0 ? -1 : 1; return s * Math.round(Math.abs(x) * f * (1 + 1e-12)) / f; }
+function fixed(x, d) { d = d == null ? 2 : d; const r = R(x, d); return (r < 0 ? '-' : '') + Math.abs(r).toFixed(d); }
+function grp(i, sep) { return i.replace(/\B(?=(\d{3})+(?!\d))/g, sep); }
+function N(x, d) {
+  const s = fixed(x, d), neg = s[0] === '-'; let [i, f] = (neg ? s.slice(1) : s).split('.');
+  if (i.length > 4) i = grp(i, '\\,');
+  return (neg ? '-' : '') + i + (f ? (LANG === 'tr' ? '{,}' : '.') + f : '');
+}
+function P(x, d) { const s = N(x, d); return s[0] === '-' ? '(' + s + ')' : s; }
+function S(x, d) { return (R(x, d) < 0 ? ' - ' : ' + ') + N(Math.abs(x), d); }
+function T(x, d) {
+  const s = fixed(x, d), neg = s[0] === '-'; let [i, f] = (neg ? s.slice(1) : s).split('.');
+  if (i.length > 3) i = grp(i, LANG === 'tr' ? '.' : ',');
+  return (neg ? '−' : '') + i + (f ? (LANG === 'tr' ? ',' : '.') + f : '');
+}
+/* NS and TS drop trailing zeros; PS puts a negative number in parentheses; VEC writes a vector; AS separates
+   the arguments of a function in TeX (a semicolon in Turkish, where the comma is the decimal sign) */
+function strip0(s) { return s.indexOf('.') >= 0 ? s.replace(/0+$/, '').replace(/\.$/, '') : s; }
+function fmt(s, tex) {
+  if (s === '-0') s = '0';
+  const neg = s[0] === '-'; let [i, f] = (neg ? s.slice(1) : s).split('.');
+  if (tex ? i.length > 4 : i.length > 3) i = grp(i, tex ? '\\,' : (LANG === 'tr' ? '.' : ','));
+  return (neg ? (tex ? '-' : '−') : '') + i + (f ? (LANG === 'tr' ? (tex ? '{,}' : ',') : '.') + f : '');
+}
+function NS(x, d) { return fmt(strip0(fixed(x, d)), true); }
+function TS(x, d) { return fmt(strip0(fixed(x, d)), false); }
+function PS(x, d) { const s = NS(x, d); return s[0] === '-' ? '(' + s + ')' : s; }
+function SS(x, d) { return (R(x, d) < 0 ? ' - ' : ' + ') + NS(Math.abs(x), d); }
+const AS = LANG === 'tr' ? ';\\ ' : ',\\ ';
+const QS = LANG === 'tr' ? ';\\qquad ' : ',\\qquad ';
+const QD = LANG === 'tr' ? ';\\quad ' : ',\\quad ';
+/* NB puts a negative number in braces: after a comma and a space, MathJax would otherwise space its minus as a subtraction */
+function NB(s) { return s[0] === '-' ? '{' + s + '}' : s; }
+function VEC(a, d) { return '(' + a.map(x => NB(NS(x, d))).join(AS) + ')'; }
+const UT = s => '\\ \\text{' + s + '}';
+/* list of numbers in running text: 820, 790 and 805 / 820, 790 ve 805 */
+function TL(a, d, f) { const t = a.map(x => (f || T)(x, d)); return t.length < 2 ? t.join('') : t.slice(0, -1).join(', ') + L(' and ', ' ve ') + t[t.length - 1]; }
+function scTeX(tex, display) {
+  const M = window.MathJax;
+  if (M && typeof M.tex2svg === 'function') { try { return M.tex2svg(tex, {display: !!display}); } catch (e) {} }
+  return h('code', {class: 'tex'}, tex);
+}
+function scInline(el) {
+  const M = window.MathJax; if (!(M && typeof M.tex2svg === 'function')) return;
+  const tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), nodes = [];
+  while (tw.nextNode()) if (tw.currentNode.nodeValue.indexOf('\\(') >= 0) nodes.push(tw.currentNode);
+  nodes.forEach(n => { const f = document.createDocumentFragment();
+    n.nodeValue.split(/\\\(([\s\S]+?)\\\)/).forEach((p, i) => f.append(i % 2 ? scTeX(p, false) : document.createTextNode(p)));
+    n.replaceWith(f); });
+}
+function scWhenMJ(f, t) { t = t || 0; const M = window.MathJax;
+  if (M && M.startup && M.startup.promise) { M.startup.promise.then(f); return; }
+  if (t < 300) setTimeout(() => scWhenMJ(f, t + 1), 100); }
+if (!window.__scInit) { window.__scInit = 1; scWhenMJ(() => SC_ALL.forEach(r => r())); }
+/* canvas that follows the width of its box and the pixel ratio of the screen; the aspect may depend on the width */
+function stage(cv, aspect, draw) {
+  const ctx = cv.getContext('2d');
+  const fit = () => {
+    const w = cv.clientWidth || 600, a = typeof aspect === 'function' ? aspect(w) : aspect, hh = Math.round(clamp(w * a, 170, 380)), d = window.devicePixelRatio || 1;
+    cv.style.height = hh + 'px'; cv.width = Math.round(w * d); cv.height = Math.round(hh * d);
+    ctx.setTransform(d, 0, 0, d, 0, 0); cv._w = w; cv._h = hh; draw(ctx, w, hh);
+  };
+  if (window.ResizeObserver) new ResizeObserver(() => fit()).observe(cv);
+  fit();
+  return {redraw: () => draw(ctx, cv._w, cv._h)};
+}
+/* axes: frame(ctx, w, h, {x0, x1, y0, y1, xt: [ticks], yt: [ticks], xl, yl, pad}) returns {X, Y, p} */
+function frame(ctx, w, hh, o) {
+  const C = COL(), p = Object.assign({l: 50, r: 14, t: 12, b: 36}, o.pad || {});
+  const X = x => p.l + (x - o.x0) / (o.x1 - o.x0) * (w - p.l - p.r);
+  const Y = y => hh - p.b - (y - o.y0) / (o.y1 - o.y0) * (hh - p.t - p.b);
+  ctx.save(); ctx.font = '12px ' + cssv('--sans'); ctx.lineWidth = 1;
+  ctx.strokeStyle = C.grid; ctx.fillStyle = C.steel;
+  (o.yt || []).forEach(y => { ctx.beginPath(); ctx.moveTo(p.l, Y(y)); ctx.lineTo(w - p.r, Y(y)); ctx.stroke();
+    ctx.textAlign = 'right'; ctx.textBaseline = 'middle'; ctx.fillText(o.fy ? o.fy(y) : T(y, o.dy || 0), p.l - 6, Y(y)); });
+  (o.xt || []).forEach(x => { ctx.beginPath(); ctx.moveTo(X(x), p.t); ctx.lineTo(X(x), hh - p.b); ctx.stroke();
+    ctx.textAlign = 'center'; ctx.textBaseline = 'top'; ctx.fillText(o.fx ? o.fx(x) : T(x, o.dx || 0), X(x), hh - p.b + 5); });
+  ctx.strokeStyle = C.steel; ctx.beginPath(); ctx.moveTo(p.l, p.t); ctx.lineTo(p.l, hh - p.b); ctx.lineTo(w - p.r, hh - p.b); ctx.stroke();
+  ctx.fillStyle = C.steel; ctx.textBaseline = 'alphabetic';
+  if (o.xl) { ctx.textAlign = 'right'; ctx.fillText(o.xl, w - p.r, hh - 4); }
+  if (o.yl) { ctx.textAlign = 'left'; ctx.fillText(o.yl, p.l + 6, p.t + 11); }
+  ctx.restore();
+  return {X, Y, p};
+}
+function legend(parent, items) {
+  parent.append(h('div', {class: 'sclegend'}, items.map(([t, c]) => h('span', {}, h('i', {style: 'background:' + c}), t))));
+}
+/* spec: {inputs: [{key, label, min, max, step, value, d, unit} | {key, label, options, value}], presets: [{label, values}],
+   calc(v) -> R, steps(v, R) -> [{t, x, m, r, q: {label, ans, tol}}], viz: {aspect, label, legend: () => [[text, colour]],
+   draw(ctx, w, h, v, R, k, all)}} */
+function partSteps(id, spec) {
+  const root = document.getElementById(id); if (!root) return;
+  const v = {}, set = {}, shown = {}, prevM = [];
+  spec.inputs.forEach(i => { v[i.key] = i.value; });
+  (window.SC_SPECS = window.SC_SPECS || {})[id] = {spec, v};
+  let k = 0, all = false, timer = null, pend = false, first = true, fresh = -1, right = 0, Rs = {}, St = [];
+  const compute = () => { Rs = spec.calc ? spec.calc(v) : {}; St = spec.steps(v, Rs); if (k > St.length - 1) k = St.length - 1; };
+  compute();
+  const row = h('div', {class: 'scrow'});
+  spec.inputs.forEach(i => {
+    if (i.options) {
+      const sel = h('select', {'aria-label': i.label}, i.options.map((o, j) => h('option', {value: String(j)}, o)));
+      sel.value = String(i.value);
+      sel.addEventListener('change', () => { v[i.key] = +sel.value; update(); });
+      set[i.key] = x => { sel.value = String(x); };
+      row.append(h('div', {class: 'scc'}, h('label', {}, i.label), sel));
+    } else {
+      const f = x => T(x, i.d == null ? 0 : i.d) + (i.unit ? ' ' + i.unit : ''), out = h('output', {}, f(i.value));
+      const inp = h('input', {type: 'range', min: i.min, max: i.max, step: i.step || 1, value: i.value, 'aria-label': i.label});
+      inp.addEventListener('input', () => { v[i.key] = parseFloat(inp.value); out.textContent = f(v[i.key]); update(); });
+      set[i.key] = x => { inp.value = x; out.textContent = f(x); };
+      row.append(h('div', {class: 'scc'}, h('label', {}, i.label + ': ', out), inp));
+    }
+  });
+  const bench = h('div', {class: 'scbench'}, row);
+  if (spec.presets) {
+    const pr = h('div', {class: 'sc-presets'}, h('span', {class: 'small'}, L('Start from:', 'Başlangıç değerleri:')));
+    spec.presets.forEach(p => { const b = h('button', {class: 'btn ghost', type: 'button'}, p.label);
+      b.addEventListener('click', () => { Object.keys(p.values).forEach(key => { v[key] = p.values[key]; if (set[key]) set[key](p.values[key]); }); update(); });
+      pr.append(b); });
+    bench.append(pr);
+  }
+  root.append(bench);
+  let stg = null, leg = null;
+  if (spec.viz) {
+    const cv = h('canvas', {class: 'scpaper', role: 'img', 'aria-label': spec.viz.label || ''});
+    root.append(cv);
+    if (spec.viz.legend) { leg = h('div', {}); root.append(leg); }
+    stg = stage(cv, spec.viz.aspect || 0.4, (ctx, w, hh) => { ctx.clearRect(0, 0, w, hh); spec.viz.draw(ctx, w, hh, v, Rs, all ? St.length - 1 : k, all); });
+  }
+  const ol = h('ol', {class: 'sc-steps', 'aria-live': 'polite'});
+  const prev = h('button', {class: 'btn ghost', type: 'button'}, L('◀ Previous', '◀ Önceki adım'));
+  const next = h('button', {class: 'btn', type: 'button'}, L('Next step ▶', 'Sonraki adım ▶'));
+  const play = h('button', {class: 'btn ghost', type: 'button'}, L('Play', 'Oynat'));
+  const allb = h('button', {class: 'btn ghost', type: 'button'});
+  const cnt = h('span', {class: 'sc-count'}), dots = h('div', {class: 'sc-dots', 'aria-hidden': 'true'});
+  const score = h('p', {class: 'small sc-score'});
+  root.append(ol, h('div', {class: 'sc-nav'}, dots, prev, next, play, allb, cnt), score);
+  function render() {
+    compute();
+    ol.textContent = '';
+    const last = all ? St.length - 1 : k;
+    St.forEach((s, i) => {
+      if (i > last) return;
+      const li = h('li', {class: (!all && i === k ? 'cur' : 'done') + (i === fresh ? ' new' : '')});
+      li.append(h('div', {class: 'sc-st'}, h('span', {class: 'sc-n'}, L('Step ', 'Adım ') + (i + 1)), ' ', s.t));
+      if (s.x) { const d = h('div', {class: 'sc-x', html: s.x}); li.append(d); scInline(d); }
+      if (s.q && !all && !shown[i]) {
+        const inp = h('input', {type: 'text', inputmode: 'decimal', 'aria-label': s.q.label});
+        const chk = h('button', {class: 'btn', type: 'button'}, L('Check', 'Kontrol ediniz'));
+        const rev = h('button', {class: 'btn ghost', type: 'button'}, L('Show the step', 'Adımı gösteriniz'));
+        const fb = h('span', {class: 'small', 'aria-live': 'polite'});
+        chk.addEventListener('click', () => {
+          let raw = String(inp.value).trim().replace(/\s/g, '').replace('−', '-');
+          raw = LANG === 'tr' ? raw.replace(/\.(?=\d{3}(\D|$))/g, '').replace(',', '.') : raw.replace(/,(?=\d{3}(\D|$))/g, '').replace(',', '.');
+          const x = parseFloat(raw);
+          if (isNaN(x)) { fb.textContent = L('Type a number first.', 'Önce bir sayı yazınız.'); return; }
+          if (Math.abs(x - s.q.ans) <= (s.q.tol == null ? 0.005 : s.q.tol)) { right++; shown[i] = 'ok'; stop(); render(); }
+          else fb.textContent = L('Not yet. Look at the steps above and try again, or show the step.', 'Henüz doğru değil. Yukarıdaki adımlara bakıp yeniden deneyiniz ya da adımı gösteriniz.');
+        });
+        inp.addEventListener('keydown', e => { if (e.key === 'Enter') chk.click(); });
+        rev.addEventListener('click', () => { shown[i] = true; render(); });
+        li.append(h('div', {class: 'sc-q'}, h('label', {}, s.q.label), inp, chk, rev, fb));
+      } else {
+        if (s.m) { const m = h('div', {class: 'sc-m'}, scTeX(s.m, true));
+          if (!first && prevM[i] !== undefined && prevM[i] !== s.m) li.classList.add('chg'); li.append(m); }
+        if (s.r) { const d = h('div', {class: 'sc-r', html: s.r}); li.append(d); scInline(d); }
+        if (shown[i] === 'ok') li.append(h('div', {class: 'sc-ok'}, L('Your value was right.', 'Değeriniz doğrudur.')));
+      }
+      prevM[i] = s.m;
+      ol.append(li);
+    });
+    dots.textContent = '';
+    St.forEach((_, i) => dots.append(h('i', {class: i <= last ? 'on' : ''})));
+    cnt.textContent = all ? L(`All ${St.length} steps on show`, `${St.length} adımın tamamı gösterilmektedir`) : L(`Step ${k + 1} of ${St.length}`, `Adım ${k + 1} / ${St.length}`);
+    prev.disabled = all || k === 0; next.disabled = all || k >= St.length - 1;
+    allb.textContent = all ? L('Step by step', 'Adım adım ilerleyiniz') : L('Show all steps', 'Bütün adımları gösteriniz');
+    const nq = St.filter(s => s.q).length;
+    score.textContent = nq ? L(`Values you computed right before the step was shown: ${right} of ${nq}.`, `Adım gösterilmeden önce doğru hesapladığınız değerler: ${right} / ${nq}.`) : '';
+    if (leg) { leg.textContent = ''; legend(leg, spec.viz.legend(v, Rs)); }
+    if (stg) stg.redraw();
+    first = false; fresh = -1;
+  }
+  function update() { if (pend) return; pend = true; requestAnimationFrame(() => { pend = false; render(); }); }
+  function stop() { if (timer) { clearInterval(timer); timer = null; play.textContent = L('Play', 'Oynat'); } }
+  function go(d) {
+    const nk = clamp(k + d, 0, St.length - 1); if (nk === k) return;
+    if (d > 0 && St[k].q && !shown[k]) shown[k] = true;
+    k = nk; fresh = d > 0 ? k : -1; render();
+    if (d > 0) { const li = ol.lastElementChild; if (li) li.scrollIntoView({block: 'nearest', behavior: reduced() ? 'auto' : 'smooth'}); }
+  }
+  prev.addEventListener('click', () => { stop(); go(-1); });
+  next.addEventListener('click', () => { stop(); go(1); });
+  allb.addEventListener('click', () => { stop(); all = !all; render(); });
+  play.addEventListener('click', () => {
+    if (timer) { stop(); return; }
+    if (all || k >= St.length - 1) { all = false; k = 0; render(); }
+    play.textContent = L('Pause', 'Durdur');
+    timer = setInterval(() => { if (k >= St.length - 1) { stop(); return; } go(1); if (k >= St.length - 1 || (St[k].q && !shown[k])) stop(); }, spec.ms || 1800);
+  });
+  root.addEventListener('keydown', e => { if (/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return;
+    if (e.key === 'ArrowRight') { e.preventDefault(); stop(); go(1); } else if (e.key === 'ArrowLeft') { e.preventDefault(); stop(); go(-1); } });
+  root.tabIndex = -1;
+  SC_ALL.push(render);
+  render();
+}
+/* shared helpers of the calculators and their figures */
+const sum = a => a.reduce((s, t) => s + t, 0);
+const deg = r => r * 180 / Math.PI;
+const band = c => 'color-mix(in srgb, ' + c + ' 22%, transparent)';
+const TT = s => '\\text{' + s + '}';
+const PCT = x => LANG === 'tr' ? '\\%\\,' + NS(x, 2) : NS(x, 2) + '\\,\\%';
+/* one synthetic beat with its R peak at 0.205 s; the T wave moves with the cycle length */
+function beat(t, rr) {
+  const g = (a, c, s) => a * Math.exp(-0.5 * ((t - c) / s) * ((t - c) / s));
+  return g(0.12, 0.09, 0.022) + g(-0.08, 0.188, 0.008) + g(1.0, 0.205, 0.010) + g(-0.22, 0.222, 0.009) + g(0.28, 0.205 + 0.24 * Math.sqrt(rr), 0.045);
+}
+function line(ctx, pts, col, w, dash) { ctx.save(); ctx.strokeStyle = col; ctx.lineWidth = w || 1.5; if (dash) ctx.setLineDash(dash);
+  ctx.beginPath(); pts.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.stroke(); ctx.restore(); }
+function dot(ctx, x, y, r, col) { ctx.save(); ctx.fillStyle = col; ctx.beginPath(); ctx.arc(x, y, r, 0, 2 * Math.PI); ctx.fill(); ctx.restore(); }
+function label(ctx, s, x, y, col, al, bl) { ctx.save(); ctx.font = '12px ' + cssv('--sans'); ctx.fillStyle = col; ctx.textAlign = al || 'left'; ctx.textBaseline = bl || 'middle'; ctx.fillText(s, x, y); ctx.restore(); }
+function arrow(ctx, x0, y0, x1, y1, col, w) {
+  const a = Math.atan2(y1 - y0, x1 - x0), l = Math.hypot(x1 - x0, y1 - y0); if (l < 2) return;
+  line(ctx, [[x0, y0], [x1, y1]], col, w || 2);
+  ctx.save(); ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(x1, y1);
+  ctx.lineTo(x1 - 9 * Math.cos(a - 0.4), y1 - 9 * Math.sin(a - 0.4)); ctx.lineTo(x1 - 9 * Math.cos(a + 0.4), y1 - 9 * Math.sin(a + 0.4)); ctx.closePath(); ctx.fill(); ctx.restore();
+}
+function ticks(a, b, s) { const r = []; for (let x = Math.ceil(a / s - 1e-9) * s; x <= b + 1e-9; x += s) r.push(R(x, 6)); return r; }
+
+/* normal distribution and the upper tail of the chi-squared distribution (regularised incomplete gamma) */
+function lgamma(x) { const c = [76.18009172947146, -86.50532032941677, 24.01409824083091, -1.231739572450155, 0.1208650973866179e-2, -0.5395239384953e-5];
+  let y = x, t = x + 5.5; t -= (x + 0.5) * Math.log(t); let s = 1.000000000190015; for (let j = 0; j < 6; j++) s += c[j] / ++y; return -t + Math.log(2.5066282746310005 * s / x); }
+function gammq(a, x) {
+  if (x <= 0) return 1;
+  if (x < a + 1) { let ap = a, s = 1 / a, d = s; for (let n = 0; n < 500; n++) { ap += 1; d *= x / ap; s += d; if (Math.abs(d) < Math.abs(s) * 1e-14) break; }
+    return 1 - s * Math.exp(-x + a * Math.log(x) - lgamma(a)); }
+  let b = x + 1 - a, c = 1e300, d = 1 / b, h = d;
+  for (let i = 1; i < 500; i++) { const an = -i * (i - a); b += 2; d = an * d + b; if (Math.abs(d) < 1e-300) d = 1e-300; c = b + an / c; if (Math.abs(c) < 1e-300) c = 1e-300; d = 1 / d; const del = d * c; h *= del; if (Math.abs(del - 1) < 1e-14) break; }
+  return Math.exp(-x + a * Math.log(x) - lgamma(a)) * h;
+}
+const chi2p = (x, df) => gammq(df / 2, x / 2);
+const Phi = z => z < 0 ? 0.5 * gammq(0.5, z * z / 2) : 1 - 0.5 * gammq(0.5, z * z / 2);
+</script>
+<script>/* Week 7: step-by-step calculators of the formula guide */
+(function () {
+const LEC = L('Lecture, worked example', 'Konu anlatımındaki örnek');
+function tint(ctx, x, y, w, h, col, a) { ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = col; ctx.fillRect(x, y, w, h); ctx.restore(); }
+function box(ctx, x, y, w, h, col, lw, dash) { ctx.save(); ctx.strokeStyle = col; ctx.lineWidth = lw || 1; if (dash) ctx.setLineDash(dash); ctx.strokeRect(x, y, w, h); ctx.restore(); }
+function text(ctx, s, x, y, col, al, size, bold) { ctx.save(); ctx.font = (bold ? '600 ' : '') + (size || 12) + 'px ' + cssv('--sans'); ctx.fillStyle = col; ctx.textAlign = al || 'center'; ctx.textBaseline = 'middle'; ctx.fillText(s, x, y); ctx.restore(); }
+function tw(ctx, s, size) { ctx.save(); ctx.font = (size || 11) + 'px ' + cssv('--sans'); const w = ctx.measureText(s).width; ctx.restore(); return w; }
+function hbars(ctx, w, hh, rows, x0, x1, opt) {
+  const c = COL(), F = frame(ctx, w, hh, Object.assign({x0, x1, y0: 0, y1: rows.length, yt: [], pad: {l: opt.pl || 130, r: 16}}, opt.f || {})), bh = (F.Y(0) - F.Y(1)) * 0.6;
+  rows.forEach(([nm, val, col, show, lab], i) => {
+    const y = F.Y(rows.length - i - 0.5); text(ctx, nm, F.p.l - 8, y, c.ink, 'right');
+    if (!show) return; const xe = F.X(val); tint(ctx, F.X(x0), y - bh / 2, xe - F.X(x0), bh, col, 0.75);
+    const s = lab || T(val, 0); if (xe + 6 + tw(ctx, s) < w - 2) text(ctx, s, xe + 6, y, c.ink, 'left', 11); else text(ctx, s, xe - 6, y, '#fff', 'right', 11);
+  });
+  return F;
+}
+function panels(w, hh) { return w >= 560 ? [[0, 0, w / 2 - 8, hh], [w / 2 + 8, 0, w / 2 - 8, hh]] : [[0, 0, w, hh / 2 - 6], [0, hh / 2 + 6, w, hh / 2 - 6]]; }
+function inPanel(ctx, p, f) { ctx.save(); ctx.translate(p[0], p[1]); f(p[2], p[3]); ctx.restore(); }
+const F34 = x => R(x, 3) === x ? N(x, 3) : NS(x, 4);
+const PAL = () => { const c = COL(); return [c.blue, c.teal, c.orange, c.accent, c.steel, c.ok]; };
+const MIO = x => L(TS(x / 1e6, 2) + ' million', TS(x / 1e6, 2) + ' milyon'), BIL = x => L(TS(x / 1e9, 3) + ' billion', TS(x / 1e9, 3) + ' milyar');
+
+/* 1. The receptive field of a convolutional network */
+const KS7 = [3, 5, 7], IMG = [64, 512];
+partSteps('sc-1', {
+  inputs: [
+    {key: 'nb', label: L('Blocks', 'Blok sayısı'), min: 1, max: 6, step: 1, value: 4},
+    {key: 'k', label: L('Size of the filter', 'Filtrenin boyutu'), options: KS7.map(t => t + ' × ' + t), value: 0},
+    {key: 'pool', label: 'Pooling', options: [L('2 × 2, stride 2', '2 × 2, adım 2'), L('none', 'yok')], value: 0},
+    {key: 'img', label: L('Image', 'Görüntü'), options: [L('patch of 64 × 64 pixels', '64 × 64 piksellik yama'), L('angiogram of 512 × 512 pixels', '512 × 512 piksellik anjiyogram')], value: 0}],
+  presets: [{label: LEC, values: {nb: 4, k: 0, pool: 0, img: 0}}, {label: L('A fifth block', 'Beşinci bir blok'), values: {nb: 5, k: 0, pool: 0, img: 0}},
+    {label: L('No pooling, angiogram', 'Pooling olmadan, anjiyogram'), values: {nb: 4, k: 0, pool: 1, img: 1}}],
+  calc: v => { const k = KS7[v.k], S = IMG[v.img], B = []; let r = 1, j = 1;
+    for (let b = 1; b <= v.nb; b++) { const r0 = r, j0 = j; r = r + (k - 1) * j; const rc = r; let rp = null; if (!v.pool) { rp = r + j; r = rp; j = j * 2; } B.push({r0, j0, rc, rp, j1: j}); }
+    return {k, S, B, r, j, need: Math.ceil((S - 1) / (k - 1)), frac: R(r / S, 2)}; },
+  steps: (v, Q) => [
+    ...Q.B.map((b, i) => ({t: L(`Block ${i + 1}`, `${i + 1}. blok`),
+      m: v.pool ? TeX`r = ${b.r0} + (${Q.k} - 1) \times ${b.j0} = ${b.rc}`
+        : TeX`\begin{aligned} \text{${L('convolution', 'evrişim')}}:\ r &= ${b.r0} + (${Q.k} - 1) \times ${b.j0} = ${b.rc} \\ \text{pooling}:\ r &= ${b.rc} + 1 \times ${b.j0} = ${b.rp}${QS}j = ${b.j0} \times 2 = ${b.j1} \end{aligned}`,
+      q: i === Q.B.length - 1 ? {label: L(`Receptive field after block ${i + 1} in pixels:`, `${i + 1}. bloktan sonraki alıcı alan, piksel:`), ans: Q.r, tol: 0.5} : null})),
+    {t: L('The view at the end', 'Sondaki görüş alanı'), x: L('The second line counts the convolutions that a stack without pooling would need to see across the image.', 'İkinci satırda, pooling olmayan bir yığının görüntünün bir ucundan öbür ucunu görebilmesi için gereken evrişim sayısı hesaplanmaktadır.'),
+     m: TeX`\begin{aligned} \frac{r}{S} &= \frac{${Q.r}}{${Q.S}} = ${N(Q.frac, 2)} \\ L_{${L('\\text{no pooling}', '\\text{pooling yok}')}} &= \left\lceil \frac{${Q.S} - 1}{${Q.k} - 1} \right\rceil = \left\lceil \frac{${Q.S - 1}}{${Q.k - 1}} \right\rceil = ${Q.need} \end{aligned}`,
+     r: Q.r >= Q.S ? L(`A position at the end sees the whole image of ${Q.S} × ${Q.S} pixels.`, `Sondaki bir konum ${Q.S} × ${Q.S} piksellik görüntünün tamamını görmektedir.`)
+       : L(`A position at the end sees ${Q.r} × ${Q.r} of the ${Q.S} × ${Q.S} pixels.`, `Sondaki bir konum ${Q.S} × ${Q.S} pikselin ${Q.r} × ${Q.r} kadarını görmektedir.`)}
+  ],
+  viz: {aspect: w => w < 560 ? 0.92 : 0.5, label: L('The receptive field after each block, drawn on the image', 'Her bloktan sonraki alıcı alan, görüntünün üzerinde'),
+    draw: (ctx, w, hh, v, Q, k) => {
+      const c = COL(), side = Math.min(hh - 40, w - 150), x0 = (w - side) / 2 - 50, y0 = 12, cx = x0 + side / 2, cy = y0 + side / 2, P = PAL();
+      tint(ctx, x0, y0, side, side, c.steel, 0.08); box(ctx, x0, y0, side, side, c.steel, 1.2);
+      text(ctx, Q.S + ' × ' + Q.S, x0 + side / 2, y0 + side + 10, c.steel, 'center', 11);
+      const shown = Math.min(k + 1, Q.B.length);
+      for (let i = shown - 1; i >= 0; i--) { const r = Math.min(Q.B[i].rp || Q.B[i].rc, Q.S), s = r / Q.S * side;
+        tint(ctx, cx - s / 2, cy - s / 2, s, s, P[i % 6], 0.18); box(ctx, cx - s / 2, cy - s / 2, s, s, P[i % 6], 1.6); }
+      dot(ctx, cx, cy, 3, c.ink);
+      for (let i = 0; i < shown; i++) { const r = Q.B[i].rp || Q.B[i].rc; text(ctx, L(`block ${i + 1}: ${r} px`, `${i + 1}. blok: ${r} px`), x0 + side + 16, y0 + 14 + i * 20, P[i % 6], 'left', 12, true); }
+    }}
+});
+
+/* 2. Attention with queries, keys and values */
+const K3 = [[2, 0], [0, 2], [1, 1]], V3 = [[1, 0], [0, 1], [0.5, 0.5]];
+partSteps('sc-2', {
+  inputs: [{key: 'a', label: L('Direction of the query', 'Sorgunun yönü'), min: 0, max: 355, step: 5, value: 0, unit: '°'},
+    {key: 'sc', label: L('Division by the square root of d_k', 'd_k değerinin kareköküne bölme'), options: [L('on', 'açık'), L('off', 'kapalı')], value: 0}],
+  presets: [{label: LEC, values: {a: 0, sc: 0}}, {label: L('Without the division', 'Bölme olmadan'), values: {a: 0, sc: 1}}, {label: L('Query at 45°', '45°\'lik sorgu'), values: {a: 45, sc: 0}}],
+  calc: v => { const t = v.a * Math.PI / 180, q = [R(Math.cos(t), 3), R(Math.sin(t), 3)], dots = K3.map(k => R(q[0] * k[0] + q[1] * k[1], 3));
+    const s = v.sc === 0 ? dots.map(d => R(d / 1.4142, 4)) : dots, e = s.map(x => R(Math.exp(x), 3)), se = R(sum(e), 3), wt = e.map(x => R(x / se, 3));
+    const out = [0, 1].map(c => R(sum(wt.map((a, i) => a * V3[i][c])), 3)); return {q, dots, s, e, se, wt, out, top: wt.indexOf(Math.max(...wt))}; },
+  steps: (v, Q) => [
+    {t: L('The dot products', 'İç çarpımlar'), m: TeX`\begin{aligned} q &= ${VEC(Q.q, 3)} \\ ${K3.map((k, i) => `q \\cdot k_${i + 1} &= ${PS(Q.q[0], 3)} \\times ${k[0]} + ${PS(Q.q[1], 3)} \\times ${k[1]} = ${NS(Q.dots[i], 3)}`).join(' \\\\ ')} \end{aligned}`},
+    {t: L('The scores', 'Puanlar'), x: v.sc === 0 ? L('Here \\(d_k = 2\\), and \\(\\sqrt{2}\\) is taken with four decimals, 1.4142.', 'Burada \\(d_k = 2\\)\'dir ve \\(\\sqrt{2}\\) dört ondalık basamakla, 1,4142 olarak alınmaktadır.') : L('Without the division, the scores are the dot products themselves.', 'Bölme olmadığında puanlar iç çarpımların kendisidir.'),
+     m: v.sc === 0 ? TeX`\begin{aligned} ${Q.dots.map((d, i) => `s_${i + 1} &= \\frac{${NS(d, 3)}}{${N(1.4142, 4)}} = ${N(Q.s[i], 4)}`).join(' \\\\ ')} \end{aligned}` : TeX`s_1,\ s_2,\ s_3:\quad ${Q.s.map(t => NB(N(t, 3))).join(AS)}`},
+    {t: L('The exponentials', 'Üstel değerler'), m: TeX`\begin{aligned} ${Q.s.map((t, i) => `e^{s_${i + 1}} &= e^{${v.sc === 0 ? N(t, 4) : NS(t, 3)}} = ${N(Q.e[i], 3)}`).join(' \\\\ ')} \\ \textstyle\sum &= ${Q.e.map(t => N(t, 3)).join(' + ')} = ${N(Q.se, 3)} \end{aligned}`},
+    {t: L('The weights', 'Ağırlıklar'), m: TeX`\begin{aligned} ${Q.e.map((t, i) => `a_${i + 1} &= \\frac{${N(t, 3)}}{${N(Q.se, 3)}} = ${N(Q.wt[i], 3)}`).join(' \\\\ ')} \end{aligned}`,
+     q: {label: L('Weight of token 1, three decimals:', '1. token\'ın ağırlığı, üç ondalık basamakla:'), ans: Q.wt[0], tol: 0.0006}},
+    {t: L('The output', 'Çıktı'), m: TeX`\begin{aligned} o &= ${Q.wt.map((a, i) => (i ? ' + ' : '') + N(a, 3) + ' \\times ' + VEC(V3[i], 1)).join('')} \\ &= ${VEC(Q.out, 3)} \end{aligned}`,
+     q: {label: L('First number of the output, three decimals:', 'Çıktının ilk sayısı, üç ondalık basamakla:'), ans: Q.out[0], tol: 0.0006},
+     r: L(`The largest weight, ${T(Q.wt[Q.top], 3)}, goes to token ${Q.top + 1}.`, `En büyük ağırlık (${T(Q.wt[Q.top], 3)}) ${Q.top + 1}. token'a gitmektedir.`)}
+  ],
+  viz: {aspect: w => w < 560 ? 1.05 : 0.42, label: L('The keys, the query and the weights of the three tokens', 'Anahtarlar, sorgu ve üç token\'ın ağırlıkları'),
+    legend: () => [[L('query', 'sorgu'), 'var(--accent)'], [L('output', 'çıktı'), 'var(--ink)'], ['k₁', 'var(--blue)'], ['k₂', 'var(--teal)'], ['k₃', 'var(--orange)']],
+    draw: (ctx, w, hh, v, Q, k) => {
+      const c = COL(), P2 = panels(w, hh), cols = [c.blue, c.teal, c.orange];
+      inPanel(ctx, P2[0], (pw, ph) => { const u = Math.min((pw - 44) / 5, (ph - 38) / 5), hx = (pw - 44) / (2 * u), hy = (ph - 38) / (2 * u);
+        const F = frame(ctx, pw, ph, {x0: -hx, x1: hx, y0: -hy, y1: hy, xt: ticks(-Math.floor(hx), Math.floor(hx), 1), yt: ticks(-Math.floor(hy), Math.floor(hy), 1), pad: {l: 30, b: 26}});
+        line(ctx, [[F.X(-hx), F.Y(0)], [F.X(hx), F.Y(0)]], c.line, 1); line(ctx, [[F.X(0), F.Y(-hy)], [F.X(0), F.Y(hy)]], c.line, 1);
+        K3.forEach((kk, i) => { arrow(ctx, F.X(0), F.Y(0), F.X(kk[0]), F.Y(kk[1]), cols[i], 2); text(ctx, 'k' + '₁₂₃'[i], F.X(kk[0]) + 10, F.Y(kk[1]) - 8, cols[i], 'left', 12, true); });
+        arrow(ctx, F.X(0), F.Y(0), F.X(Q.q[0]), F.Y(Q.q[1]), c.accent, 2.6); text(ctx, 'q', F.X(Q.q[0] * 0.55 + Q.q[1] * 0.3), F.Y(Q.q[1] * 0.55 - Q.q[0] * 0.3), c.accent, 'center', 13, true);
+        if (k >= 4) { dot(ctx, F.X(Q.out[0]), F.Y(Q.out[1]), 5, c.ink); text(ctx, 'o', F.X(Q.out[0]) + 9, F.Y(Q.out[1]) + 9, c.ink, 'left', 12, true); } });
+      inPanel(ctx, P2[1], (pw, ph) => hbars(ctx, pw, ph, Q.wt.map((a, i) => [L('token ' + (i + 1), (i + 1) + '. token'), a, cols[i], k >= 3, T(a, 3)]), 0, 1, {pl: 64, f: {xt: ticks(0, 1, 0.25), dx: 2}}));
+    }}
+});
+
+/* 3. The weights of a transformer block */
+const DS3 = [64, 128, 192, 384, 768, 1024], RT = [2, 4];
+const blockW = (d, r) => { const ff = r * d, att = 4 * (d * d + d), m1 = d * ff + ff, m2 = ff * d + d, ln = 4 * d; return {ff, att, m1, m2, mlp: m1 + m2, ln, blk: att + m1 + m2 + ln}; };
+partSteps('sc-3', {
+  inputs: [
+    {key: 'd', label: L('Length of a token d', 'Bir token\'ın uzunluğu d'), options: DS3.map(String), value: 4},
+    {key: 'r', label: L('Width of the network r', 'Ağın genişliği r'), options: RT.map(t => t + ' × d'), value: 1},
+    {key: 'nb', label: L('Blocks', 'Blok sayısı'), min: 1, max: 24, step: 1, value: 12}],
+  presets: [{label: L('ViT-B/16 (lecture)', 'ViT-B/16 (konu anlatımı)'), values: {d: 4, r: 1, nb: 12}}, {label: L('Small vision transformer of the course', 'Eğitimdeki küçük Vision Transformer'), values: {d: 0, r: 0, nb: 4}},
+    {label: 'ViT-L/16', values: {d: 5, r: 1, nb: 24}}],
+  calc: v => { const d = DS3[v.d], W = blockW(d, RT[v.r]); return Object.assign({d, all: v.nb * W.blk, share: R(W.mlp / W.blk * 100, 1)}, W); },
+  steps: (v, Q) => [
+    {t: L('Self-attention', 'Öz dikkat'), m: TeX`4 \times (${Q.d} \times ${Q.d} + ${Q.d}) = 4 \times ${N(Q.d * Q.d + Q.d, 0)} = ${N(Q.att, 0)}`},
+    {t: L('The feed-forward network', 'İleri beslemeli ağ'), m: TeX`\begin{aligned} ${Q.d} \times ${Q.ff} + ${Q.ff} &= ${N(Q.m1, 0)} \\ ${Q.ff} \times ${Q.d} + ${Q.d} &= ${N(Q.m2, 0)} \\ ${N(Q.m1, 0)} + ${N(Q.m2, 0)} &= ${N(Q.mlp, 0)} \end{aligned}`},
+    {t: L('The two layer normalisations', 'İki katman normalleştirmesi'), m: TeX`2 \times 2 \times ${Q.d} = ${N(Q.ln, 0)}`},
+    {t: L('One block', 'Bir blok'), m: TeX`${N(Q.att, 0)} + ${N(Q.mlp, 0)} + ${N(Q.ln, 0)} = ${N(Q.blk, 0)}`,
+     q: {label: L('Weights of one block:', 'Bir bloktaki ağırlık sayısı:'), ans: Q.blk, tol: 0.5},
+     r: L(`${TS(Q.share, 1)} percent of the weights of the block lie in the feed-forward network.`, `Bloktaki ağırlıkların yüzde ${TS(Q.share, 1)} kadarı ileri beslemeli ağdadır.`)},
+    {t: L('All blocks', 'Bütün bloklar'), m: TeX`${v.nb} \times ${N(Q.blk, 0)} = ${N(Q.all, 0)}`,
+     r: L(`The ${v.nb} blocks carry about ${MIO(Q.all)} weights.`, `${v.nb} blokta yaklaşık ${MIO(Q.all)} ağırlık bulunmaktadır.`)}
+  ],
+  viz: {aspect: 0.22, label: L('The three parts of one block', 'Bir bloğun üç bölümü'),
+    draw: (ctx, w, hh, v, Q, k) => { const c = COL(), x1 = Q.mlp * 1.04;
+      const lab = x => { const f = x / Q.blk * 100, p = f < 1 ? TS(R(f, 2), 2) : TS(R(f, 1), 1); return TS(x, 0) + (LANG === 'tr' ? ' (%' + p + ')' : ' (' + p + ' %)'); };
+      hbars(ctx, w, hh, [[L('self-attention', 'öz dikkat'), Q.att, c.blue, k >= 0, lab(Q.att)], [L('feed-forward network', 'ileri beslemeli ağ'), Q.mlp, c.teal, k >= 1, lab(Q.mlp)], [L('normalisations', 'normalleştirmeler'), Q.ln, c.orange, k >= 2, lab(Q.ln)]],
+        0, x1, {pl: w < 500 ? 120 : 150, f: {xt: []}}); }}
+});
+
+/* 4. From an image to a sequence of tokens */
+const IMG4 = [64, 224, 512], PSZ = [8, 14, 16, 28, 32], CH = [1, 3];
+const MOD = [{n: 'ViT-B/16', d: 768, nb: 12, r: 4, h: 12, cls: 1000}, {n: L('small ViT', 'küçük ViT'), d: 64, nb: 4, r: 2, h: 4, cls: 1}];
+partSteps('sc-4', {
+  inputs: [
+    {key: 'img', label: L('Image', 'Görüntü'), options: IMG4.map(t => t + ' × ' + t), value: 1},
+    {key: 'p', label: L('Side of a patch P', 'Yamanın kenarı P'), options: PSZ.map(String), value: 2},
+    {key: 'ch', label: L('Channels C', 'Kanal sayısı C'), options: [L('1 (grey)', '1 (gri)'), L('3 (colour)', '3 (renkli)')], value: 1},
+    {key: 'mod', label: L('Model', 'Model'), options: [L('ViT-B/16: d = 768, 12 blocks, 12 heads, 1,000 classes', 'ViT-B/16: d = 768, 12 blok, 12 baş, 1.000 sınıf'), L('small ViT of the course: d = 64, 4 blocks, 4 heads, 1 output', 'eğitimdeki küçük ViT: d = 64, 4 blok, 4 baş, 1 çıktı')], value: 0}],
+  presets: [{label: L('ViT-B/16 (lecture)', 'ViT-B/16 (konu anlatımı)'), values: {img: 1, p: 2, ch: 1, mod: 0}}, {label: L('Small ViT on grey patches', 'Gri yamalarda küçük ViT'), values: {img: 0, p: 0, ch: 0, mod: 1}},
+    {label: L('ViT-B/16 with patches of 8 × 8', '8 × 8 yamalarla ViT-B/16'), values: {img: 1, p: 0, ch: 1, mod: 0}}],
+  calc: v => { const S = IMG4[v.img], P = PSZ[v.p], C = CH[v.ch], M = MOD[v.mod], g = Math.floor(S / P), Nn = g * g, Tt = Nn + 1, inn = P * P * C, pe = inn * M.d + M.d, pos = Tt * M.d;
+    const blk = blockW(M.d, M.r).blk, blocks = M.nb * blk, fln = 2 * M.d, head = M.d * M.cls + M.cls, tot = pe + M.d + pos + blocks + fln + head;
+    return {S, P, C, M, g, Nn, Tt, inn, pe, pos, blk, blocks, fln, head, tot, left: S - g * P, att: M.h * Tt * Tt}; },
+  steps: (v, Q) => [
+    {t: L('The patches', 'Yamalar'), x: Q.left ? L(`The ${Q.left} pixels left over at the edge are dropped.`, `Kenarda artan ${Q.left} piksel kullanılmamaktadır.`) : null,
+     m: TeX`N = \left\lfloor \frac{${Q.S}}{${Q.P}} \right\rfloor \times \left\lfloor \frac{${Q.S}}{${Q.P}} \right\rfloor = ${Q.g} \times ${Q.g} = ${N(Q.Nn, 0)}${QS}N + 1 = ${N(Q.Tt, 0)}`},
+    {t: L('The patch embedding', 'Yama gömme'), m: TeX`\begin{aligned} P \times P \times C &= ${Q.P} \times ${Q.P} \times ${Q.C} = ${N(Q.inn, 0)} \\ ${N(Q.inn, 0)} \times ${Q.M.d} + ${Q.M.d} &= ${N(Q.pe, 0)} \end{aligned}`},
+    {t: L('The class token and the positions', 'Sınıf token\'ı ve konumlar'), m: TeX`${Q.M.d} + ${N(Q.Tt, 0)} \times ${Q.M.d} = ${Q.M.d} + ${N(Q.pos, 0)} = ${N(Q.M.d + Q.pos, 0)}`},
+    {t: L('The blocks and the last layers', 'Bloklar ve son katmanlar'), m: TeX`\begin{aligned} ${Q.M.nb} \times ${N(Q.blk, 0)} &= ${N(Q.blocks, 0)} \\ 2 \times ${Q.M.d} &= ${N(Q.fln, 0)} \\ ${Q.M.d} \times ${N(Q.M.cls, 0)} + ${N(Q.M.cls, 0)} &= ${N(Q.head, 0)} \end{aligned}`},
+    {t: L('The total', 'Toplam'), m: TeX`${N(Q.pe, 0)} + ${Q.M.d} + ${N(Q.pos, 0)} + ${N(Q.blocks, 0)} + ${N(Q.fln, 0)} + ${N(Q.head, 0)} = ${N(Q.tot, 0)}`,
+     q: {label: L('Weights of the model:', 'Modeldeki ağırlık sayısı:'), ans: Q.tot, tol: 0.5}},
+    {t: L('The attention weights of one layer', 'Bir katmandaki dikkat ağırlıkları'), m: TeX`${Q.M.h} \times ${N(Q.Tt, 0)}^2 = ${N(Q.att, 0)}`,
+     r: L(`For one image, every layer computes ${TS(Q.att, 0)} attention weights over ${TS(Q.Tt, 0)} tokens.`, `Her katmanda bir görüntü için ${TS(Q.Tt, 0)} token üzerinden ${TS(Q.att, 0)} dikkat ağırlığı hesaplanmaktadır.`)}
+  ],
+  viz: {aspect: w => w < 560 ? 1.25 : 0.42, label: L('The image cut into its patches', 'Yamalarına bölünmüş görüntü'),
+    draw: (ctx, w, hh, v, Q, k) => {
+      const c = COL(), nar = w < 560, side = nar ? Math.min(w - 20, hh - 124) : Math.min(hh - 30, w - 170), x0 = nar ? (w - side) / 2 : Math.max(10, (w - side) / 2 - 70), y0 = 10, cell = side / Q.S * Q.P;
+      tint(ctx, x0, y0, side, side, c.steel, 0.1); box(ctx, x0, y0, side, side, c.steel, 1.2);
+      ctx.save(); ctx.strokeStyle = c.accent; ctx.lineWidth = Q.g > 40 ? 0.4 : 1; ctx.globalAlpha = 0.8; ctx.beginPath();
+      for (let i = 0; i <= Q.g; i++) { ctx.moveTo(x0 + i * cell, y0); ctx.lineTo(x0 + i * cell, y0 + Q.g * cell); ctx.moveTo(x0, y0 + i * cell); ctx.lineTo(x0 + Q.g * cell, y0 + i * cell); } ctx.stroke(); ctx.restore();
+      if (Q.left) tint(ctx, x0 + Q.g * cell, y0, side - Q.g * cell, side, c.bad, 0.25);
+      if (Q.g <= 16) tint(ctx, x0, y0, cell, cell, c.accent, 0.35);
+      const tx = nar ? 10 : x0 + side + 18, ty = nar ? y0 + side + 16 : y0 + 12, dy = nar ? 21 : 22;
+      text(ctx, Q.S + ' × ' + Q.S + ' px', tx, ty, c.steel, 'left', 12);
+      text(ctx, L(`${Q.g} × ${Q.g} = ${TS(Q.Nn, 0)} patches`, `${Q.g} × ${Q.g} = ${TS(Q.Nn, 0)} yama`), tx, ty + dy, c.ink, 'left', 12, true);
+      if (k >= 2) text(ctx, L(`+ class token = ${TS(Q.Tt, 0)} tokens`, `+ sınıf token'ı = ${TS(Q.Tt, 0)} token`), tx, ty + 2 * dy, c.ink, 'left', 12);
+      if (k >= 4) text(ctx, L(`${MIO(Q.tot)} weights`, `${MIO(Q.tot)} ağırlık`), tx, ty + 3 * dy, c.accent, 'left', 12, true);
+      if (k >= 5) text(ctx, L(`${TS(Q.att, 0)} attention weights per layer`, `katman başına ${TS(Q.att, 0)} dikkat ağırlığı`), tx, ty + 4 * dy, c.ink, 'left', 12);
+    }}
+});
+
+/* 5. Attention rollout */
+const A1 = [[0.2, 0.4, 0.4], [0.1, 0.8, 0.1], [0.1, 0.1, 0.8]], A2R = [[0.1, 0.5, 0.4], [0.1, 0.3, 0.6]];
+const mix = A => A.map((r, i) => r.map((x, j) => R(0.5 * x + (i === j ? 0.5 : 0), 3)));
+const PM = (A, d) => '\\begin{pmatrix} ' + A.map(r => r.map(x => N(x, d)).join(' & ')).join(' \\\\ ') + ' \\end{pmatrix}';
+partSteps('sc-5', {
+  inputs: [{key: 'a', label: L('Layer 2: attention of the class token to patch 1', '2. katman: sınıf token\'ının 1. yamaya dikkati'), min: 0, max: 0.8, step: 0.05, value: 0.6, d: 2}],
+  presets: [{label: L('0.6 to patch 1', '1. yamaya 0,6'), values: {a: 0.6}}, {label: L('Equal shares, 0.4 each', 'Eşit paylar, her birine 0,4'), values: {a: 0.4}}, {label: L('All to patch 1', 'Tamamı 1. yamaya'), values: {a: 0.8}}],
+  calc: v => { const a = R(v.a, 2), A2 = [[0.2, a, R(0.8 - a, 2)], ...A2R], T1 = mix(A1), T2 = mix(A2);
+    const rc = [0, 1, 2].map(j => R(sum([0, 1, 2].map(m => T2[0][m] * T1[m][j])), 3)), s1 = R(rc[1] / (rc[1] + rc[2]), 3), last = R(a / 0.8, 3);
+    return {a, A2, T1, T2, rc, s1, s2: R(1 - s1, 3), last}; },
+  steps: (v, Q) => [
+    {t: L('Layer 1 with the residual connection', 'Artık bağlantıyla 1. katman'), x: L('Rows and columns: class token, patch 1, patch 2.', 'Satırlar ve sütunlar sırasıyla sınıf token\'ını, 1. yamayı ve 2. yamayı göstermektedir.'),
+     m: TeX`\begin{aligned} \tilde{A}_1 &= \tfrac{1}{2} ${PM(A1, 1)} + \tfrac{1}{2} I \\ &= ${PM(Q.T1, 3)} \end{aligned}`},
+    {t: L('Layer 2 with the residual connection', 'Artık bağlantıyla 2. katman'), m: TeX`\begin{aligned} \tilde{A}_2 &= \tfrac{1}{2} ${PM(Q.A2, 2)} + \tfrac{1}{2} I \\ &= ${PM(Q.T2, 3)} \end{aligned}`},
+    {t: L('The row of the class token in the rollout', 'Dikkat aktarımında sınıf token\'ının satırı'), x: L('The first row of the second matrix is multiplied by each column of the first.', 'İkinci matrisin ilk satırı, ilk matrisin her sütunuyla çarpılmaktadır.'),
+     m: TeX`\begin{aligned} ${[0, 1, 2].map(j => `R_{\\mathrm{cls},${j}} &= ${[0, 1, 2].map(m => N(Q.T2[0][m], 3) + ' \\times ' + N(Q.T1[m][j], 3)).join(' + ')} = ${N(Q.rc[j], 3)}`).join(' \\\\ ')} \end{aligned}`},
+    {t: L('The map over the two patches', 'İki yama üzerindeki harita'), m: TeX`\frac{${N(Q.rc[1], 3)}}{${N(Q.rc[1], 3)} + ${N(Q.rc[2], 3)}} = ${N(Q.s1, 3)}${QS}\frac{${N(Q.rc[2], 3)}}{${N(Q.rc[1], 3)} + ${N(Q.rc[2], 3)}} = ${N(Q.s2, 3)}`,
+     q: {label: L('Share of patch 1, three decimals:', '1. yamanın payı, üç ondalık basamakla:'), ans: Q.s1, tol: 0.0006},
+     r: L(`The last layer alone would give patch 1 a share of ${T(Q.last, 3)}; the rollout gives ${T(Q.s1, 3)}.`, `Yalnızca son katmana bakıldığında 1. yamanın payı ${T(Q.last, 3)} olacaktı; dikkat aktarımında ise bu pay ${T(Q.s1, 3)} olmaktadır.`)}
+  ],
+  viz: {aspect: w => w < 560 ? 1.0 : 0.38, label: L('The two matrices with the residual connection and the map', 'Artık bağlantılı iki matris ve harita'),
+    legend: () => [[L('rollout', 'dikkat aktarımı'), 'var(--accent)'], [L('last layer alone', 'yalnızca son katman'), 'var(--steel)']],
+    draw: (ctx, w, hh, v, Q, k) => {
+      const c = COL(), P2 = panels(w, hh), names = [L('cls', 'cls'), L('p1', 'y1'), L('p2', 'y2')];
+      inPanel(ctx, P2[0], (pw, ph) => { const cs = Math.min((pw - 70) / 6.6, (ph - 40) / 3.4), gx = [26, 26 + cs * 3 + 24], gy = 24;
+        [Q.T1, Q.T2].forEach((M, g) => { if (g === 1 && k < 1) return; text(ctx, g ? 'Ã₂' : 'Ã₁', gx[g] + cs * 1.5, 10, c.ink, 'center', 12, true);
+          M.forEach((row, i) => row.forEach((x, j) => { const X = gx[g] + j * cs, Y = gy + i * cs; tint(ctx, X, Y, cs - 2, cs - 2, c.accent, 0.12 + 0.8 * x); text(ctx, T(x, 2), X + cs / 2 - 1, Y + cs / 2 - 1, x > 0.5 ? '#fff' : c.ink, 'center', Math.min(12, cs * 0.3)); }));
+          if (g === 0) names.forEach((nm, i) => text(ctx, nm, gx[0] - 6, gy + i * cs + cs / 2, c.steel, 'right', 10)); }); });
+      inPanel(ctx, P2[1], (pw, ph) => hbars(ctx, pw, ph, [[L('patch 1, rollout', '1. yama, aktarım'), Q.s1, c.accent, k >= 3, T(Q.s1, 3)], [L('patch 2, rollout', '2. yama, aktarım'), Q.s2, c.accent, k >= 3, T(Q.s2, 3)],
+        [L('patch 1, last layer', '1. yama, son katman'), Q.last, c.steel, true, T(Q.last, 3)], [L('patch 2, last layer', '2. yama, son katman'), R(1 - Q.last, 3), c.steel, true, T(R(1 - Q.last, 3), 3)]], 0, 1, {pl: 138, f: {xt: ticks(0, 1, 0.25), dx: 2}}));
+    }}
+});
+
+/* 6. The cost of global and window attention */
+const SIDES = [224, 384, 512, 1024], CS = [96, 128], MS = [4, 7, 8, 12];
+const omega = (side, C, M) => { const h = Math.floor(side / 4), t = h * h, a = 4 * t * C * C, b = 2 * t * t * C, cc = 2 * M * M * t * C; return {h, t, a, b, c: cc, msa: a + b, wm: a + cc}; };
+partSteps('sc-6', {
+  inputs: [
+    {key: 's', label: L('Image', 'Görüntü'), options: SIDES.map(t => t + ' × ' + t), value: 0},
+    {key: 'C', label: L('Numbers per token C', 'Token başına sayı C'), options: CS.map(String), value: 0},
+    {key: 'M', label: L('Side of a window M', 'Pencerenin kenarı M'), options: MS.map(String), value: 1}],
+  presets: [{label: L('224 × 224 (lecture)', '224 × 224 (konu anlatımı)'), values: {s: 0, C: 0, M: 1}}, {label: L('Angiogram of 512 × 512 (lecture)', '512 × 512 anjiyogram (konu anlatımı)'), values: {s: 2, C: 0, M: 1}},
+    {label: L('Larger windows, M = 12', 'Daha büyük pencereler, M = 12'), values: {s: 2, C: 0, M: 3}}],
+  calc: v => { const side = SIDES[v.s], C = CS[v.C], M = MS[v.M], O = omega(side, C, M); return Object.assign({side, C, M, ratio: R(O.msa / O.wm, 1)}, O); },
+  steps: (v, Q) => [
+    {t: L('The tokens', 'Token\'lar'), m: TeX`h \times w = \frac{${Q.side}}{4} \times \frac{${Q.side}}{4} = ${Q.h} \times ${Q.h} = ${N(Q.t, 0)}`},
+    {t: L('The maps to queries, keys and values', 'Sorgulara, anahtarlara ve değerlere dönüşüm'), m: TeX`4hwC^2 = 4 \times ${N(Q.t, 0)} \times ${Q.C}^2 = ${N(Q.a, 0)}`},
+    {t: L('Global attention', 'Global dikkat'), m: TeX`\begin{aligned} 2(hw)^2C &= 2 \times ${N(Q.t, 0)}^2 \times ${Q.C} = ${N(Q.b, 0)} \\ \Omega(\mathrm{MSA}) &= ${N(Q.a, 0)} + ${N(Q.b, 0)} = ${N(Q.msa, 0)} \end{aligned}`},
+    {t: L('Window attention', 'Pencere dikkati'), m: TeX`\begin{aligned} 2M^2hwC &= 2 \times ${Q.M}^2 \times ${N(Q.t, 0)} \times ${Q.C} = ${N(Q.c, 0)} \\ \Omega(\mathrm{W\text{-}MSA}) &= ${N(Q.a, 0)} + ${N(Q.c, 0)} = ${N(Q.wm, 0)} \end{aligned}`},
+    {t: L('The ratio', 'Oran'), m: TeX`\frac{${N(Q.msa, 0)}}{${N(Q.wm, 0)}} = ${N(Q.ratio, 1)}`, q: {label: L('Ratio, one decimal:', 'Oran, bir ondalık basamakla:'), ans: Q.ratio, tol: 0.06},
+     r: L(`Global attention needs ${BIL(Q.msa)} multiplications and window attention ${BIL(Q.wm)}, ${TS(Q.ratio, 1)} times fewer.`, `Global dikkatte ${BIL(Q.msa)}, pencere dikkatinde ise ${TS(Q.ratio, 1)} kat daha az, yani ${BIL(Q.wm)} çarpma gerekmektedir.`)}
+  ],
+  viz: {aspect: 0.36, label: L('The multiplications of one layer against the side of the image', 'Bir katmandaki çarpma sayısının görüntünün kenarına göre değişimi'),
+    legend: () => [[L('global attention', 'global dikkat'), 'var(--accent)'], [L('window attention', 'pencere dikkati'), 'var(--blue)']],
+    draw: (ctx, w, hh, v, Q, k) => {
+      const c = COL(), F = frame(ctx, w, hh, {x0: 64, x1: 1024, y0: 6, y1: 13, xt: w < 560 ? [256, 512, 768, 1024] : [128, 256, 384, 512, 640, 768, 896, 1024], yt: [6, 7, 8, 9, 10, 11, 12, 13], fy: y => '10' + String(y).split('').map(ch => '⁰¹²³⁴⁵⁶⁷⁸⁹'[+ch]).join(''), xl: L('side of the image (pixels)', 'görüntünün kenarı (piksel)'), yl: 'Ω', pad: {l: 44}});
+      const g = [], wn = []; for (let s = 64; s <= 1024; s += 8) { const O = omega(s, Q.C, Q.M); g.push([F.X(s), F.Y(Math.log10(O.msa))]); wn.push([F.X(s), F.Y(Math.log10(O.wm))]); }
+      line(ctx, g, c.accent, 2); line(ctx, wn, c.blue, 2); line(ctx, [[F.X(Q.side), F.Y(6)], [F.X(Q.side), F.Y(13)]], c.line, 1, [3, 3]);
+      if (k >= 2) dot(ctx, F.X(Q.side), F.Y(Math.log10(Q.msa)), 5.5, c.accent); if (k >= 3) dot(ctx, F.X(Q.side), F.Y(Math.log10(Q.wm)), 5.5, c.blue);
+    }}
+});
+
+/* 7. Intersection over union and the positive predictive value */
+partSteps('sc-7', {
+  inputs: [
+    {key: 'a', label: L('Side of the predicted box', 'Tahmin edilen kutunun kenarı'), min: 10, max: 60, step: 1, value: 30, unit: 'px'},
+    {key: 'dx', label: L('Shift to the right', 'Sağa kayma'), min: -40, max: 40, step: 1, value: 5, unit: 'px'},
+    {key: 'dy', label: L('Shift downward', 'Aşağıya kayma'), min: -40, max: 40, step: 1, value: 5, unit: 'px'},
+    {key: 'se', label: L('Sensitivity', 'Duyarlılık'), min: 0.5, max: 1, step: 0.01, value: 0.9, d: 2},
+    {key: 'sp', label: L('Specificity', 'Özgüllük'), min: 0.5, max: 1, step: 0.01, value: 0.9, d: 2},
+    {key: 'p', label: L('Prevalence p', 'Prevalans p'), min: 0.005, max: 0.5, step: 0.001, value: 0.25, d: 3}],
+  presets: [{label: L('Test patches, p = 0.25 (lecture)', 'Test yamaları, p = 0,25 (konu anlatımı)'), values: {a: 30, dx: 5, dy: 5, se: 0.9, sp: 0.9, p: 0.25}},
+    {label: L('Whole angiogram, p = 0.016 (lecture)', 'Bütün anjiyogram, p = 0,016 (konu anlatımı)'), values: {a: 30, dx: 5, dy: 5, se: 0.9, sp: 0.9, p: 0.016}},
+    {label: L('Right size, shifted by half', 'Doğru boyut, yarım kutu kaymış'), values: {a: 40, dx: 20, dy: 0, se: 0.9, sp: 0.9, p: 0.25}}],
+  calc: v => { const ix = Math.max(0, Math.min(40, v.dx + v.a) - Math.max(0, v.dx)), iy = Math.max(0, Math.min(40, v.dy + v.a) - Math.max(0, v.dy)), inter = ix * iy, uni = 1600 + v.a * v.a - inter;
+    const iou = R(inter / uni, 4), tp = R(v.se * v.p, 4), q1 = R(1 - v.sp, 2), q2 = R(1 - v.p, 3), fp = R(q1 * q2, 4), ppv = R(tp / (tp + fp), 3);
+    return {ix, iy, inter, uni, iou, tp, q1, q2, fp, den: R(tp + fp, 4), ppv, al: R(256 * (tp + fp), 1), fa: R(256 * fp, 1)}; },
+  steps: (v, Q) => [
+    {t: L('The intersection', 'Kesişim'), m: TeX`|A \cap B| = ${Q.ix} \times ${Q.iy} = ${N(Q.inter, 0)}`},
+    {t: L('The union', 'Birleşim'), m: TeX`|A \cup B| = 40^2 + ${v.a}^2 - ${N(Q.inter, 0)} = ${N(1600, 0)} + ${N(v.a * v.a, 0)} - ${N(Q.inter, 0)} = ${N(Q.uni, 0)}`},
+    {t: 'IoU', m: TeX`\mathrm{IoU} = \frac{${N(Q.inter, 0)}}{${N(Q.uni, 0)}} = ${NS(Q.iou, 4)}`, q: {label: L('IoU, two decimals or more:', 'IoU, en az iki ondalık basamakla:'), ans: Q.iou, tol: 0.006},
+     r: Q.iou >= 0.5 ? L('The box counts as a hit at the usual limit of 0.5.', 'Kutu olağan 0,5 sınırında isabet sayılmaktadır.') : L('The box does not count as a hit at the usual limit of 0.5.', 'Kutu olağan 0,5 sınırında isabet sayılmamaktadır.')},
+    {t: L('The positive predictive value', 'Pozitif öngörü değeri'), m: TeX`\mathrm{PPV} = \frac{${N(v.se, 2)} \times ${NS(v.p, 3)}}{${N(v.se, 2)} \times ${NS(v.p, 3)} + ${N(Q.q1, 2)} \times ${NS(Q.q2, 3)}} = \frac{${F34(Q.tp)}}{${F34(Q.den)}} = ${N(Q.ppv, 3)}`,
+     q: {label: L('PPV, three decimals:', 'PPV, üç ondalık basamakla:'), ans: Q.ppv, tol: 0.0006},
+     r: L(`On 256 windows of one angiogram, the network gives about ${TS(Q.al, 1)} alarms, about ${TS(Q.fa, 1)} of them false.`, `Bir anjiyogramın 256 penceresinde ağ yaklaşık ${TS(Q.al, 1)} alarm vermekte, bunların yaklaşık ${TS(Q.fa, 1)} kadarı yanlış olmaktadır.`)}
+  ],
+  viz: {aspect: w => w < 560 ? 1.0 : 0.38, label: L('The two boxes and the PPV against the prevalence', 'İki kutu ve PPV\'nin prevalansa göre değişimi'),
+    legend: () => [[L('box of the expert', 'uzmanın kutusu'), 'var(--orange)'], [L('predicted box', 'tahmin edilen kutu'), 'var(--blue)'], ['PPV', 'var(--accent)']],
+    draw: (ctx, w, hh, v, Q, k) => {
+      const c = COL(), P2 = panels(w, hh);
+      inPanel(ctx, P2[0], (pw, ph) => { const sc = Math.min(pw, ph) / 150, ox = pw / 2 - 20 * sc, oy = ph / 2 - 20 * sc;
+        box(ctx, ox - 40 * sc, oy - 40 * sc, 120 * sc, 120 * sc, c.grid, 1);
+        tint(ctx, ox, oy, 40 * sc, 40 * sc, c.orange, 0.25); box(ctx, ox, oy, 40 * sc, 40 * sc, c.orange, 2);
+        tint(ctx, ox + v.dx * sc, oy + v.dy * sc, v.a * sc, v.a * sc, c.blue, 0.2); box(ctx, ox + v.dx * sc, oy + v.dy * sc, v.a * sc, v.a * sc, c.blue, 2, [5, 3]);
+        if (k >= 0 && Q.inter) { const x = ox + Math.max(0, v.dx) * sc, y = oy + Math.max(0, v.dy) * sc; tint(ctx, x, y, Q.ix * sc, Q.iy * sc, c.accent, 0.35); }
+        if (k >= 2) text(ctx, 'IoU = ' + TS(Q.iou, 4), pw / 2, ph - 10, c.ink, 'center', 12, true); });
+      inPanel(ctx, P2[1], (pw, ph) => { const F = frame(ctx, pw, ph, {x0: Math.log10(0.005), x1: Math.log10(0.5), y0: 0, y1: 1, xt: [-2, -1], fx: x => T(Math.pow(10, x), -x), yt: [0, 0.25, 0.5, 0.75, 1], dy: 2, xl: L('prevalence (log)', 'prevalans (log)'), yl: 'PPV', pad: {l: 44}});
+        const pts = []; for (let i = 0; i <= 160; i++) { const lp = Math.log10(0.005) + i / 160 * 2, p = Math.pow(10, lp); pts.push([F.X(lp), F.Y(v.se * p / (v.se * p + (1 - v.sp) * (1 - p)))]); }
+        line(ctx, pts, c.accent, 2); const lx = Math.log10(v.p); line(ctx, [[F.X(lx), F.Y(0)], [F.X(lx), F.Y(1)]], c.line, 1, [3, 3]); if (k >= 3) dot(ctx, F.X(lx), F.Y(Q.ppv), 5.5, c.ink); });
+    }}
+});
+
+/* 8. The share of the central tokens in an attention map */
+const gmap = v => { const G = []; for (let i = 0; i < 8; i++) for (let j = 0; j < 8; j++) G.push(Math.exp(-((i - 3.5) * (i - 3.5) + (j - 3.5 - v.sh) * (j - 3.5 - v.sh)) / (2 * v.sg * v.sg)));
+  const s = sum(G); return G.map(g => (1 - v.u) * g / s + v.u / 64); };
+partSteps('sc-8', {
+  inputs: [
+    {key: 'sg', label: L('Width of the spot', 'Lekenin genişliği'), min: 0.5, max: 6, step: 0.5, value: 1.5, d: 1, unit: L('tokens', 'token')},
+    {key: 'sh', label: L('Shift of the spot to the right', 'Lekenin sağa kayması'), min: 0, max: 4, step: 0.5, value: 0, d: 1, unit: L('tokens', 'token')},
+    {key: 'u', label: L('Share of the even spread', 'Eşit dağılımın payı'), min: 0, max: 1, step: 0.05, value: 0.5, d: 2}],
+  presets: [{label: L('Even spread', 'Eşit dağılım'), values: {sg: 1.5, sh: 0, u: 1}}, {label: L('Spot on the centre', 'Merkezde leke'), values: {sg: 1.5, sh: 0, u: 0.5}},
+    {label: L('Spot at the edge', 'Kenarda leke'), values: {sg: 1, sh: 3.5, u: 0.5}}],
+  calc: v => { const M = gmap(v); let cs = 0; M.forEach((x, n) => { const i = Math.floor(n / 8), j = n % 8; if (i >= 2 && i <= 5 && j >= 2 && j <= 5) cs += x; });
+    const cen = R(cs, 3), tot = R(sum(M), 3), pi = R(cen / tot, 3); return {M, cen, tot, pi, ratio: R(pi / 0.25, 2)}; },
+  steps: (v, Q) => [
+    {t: L('The central tokens', 'Ortadaki token\'lar'), x: L('The 16 tokens in rows and columns 2 to 5, counted from 0.', '0\'dan sayıldığında 2-5. satır ve sütunlardaki 16 token.'), m: TeX`\sum_{(i,j) \in C} R_{\mathrm{cls},(i,j)} = ${N(Q.cen, 3)}`},
+    {t: L('All tokens', 'Bütün token\'lar'), m: TeX`\sum_{(i,j)} R_{\mathrm{cls},(i,j)} = ${N(Q.tot, 3)}`},
+    {t: L('The share of the centre', 'Merkezin payı'), m: TeX`\pi = \frac{${N(Q.cen, 3)}}{${N(Q.tot, 3)}} = ${N(Q.pi, 3)}`, q: {label: L('Share π, three decimals:', 'π payı, üç ondalık basamakla:'), ans: Q.pi, tol: 0.0006}},
+    {t: L('Comparison with an even spread', 'Eşit dağılımla karşılaştırma'), m: TeX`\frac{\pi}{${N(0.25, 2)}} = \frac{${N(Q.pi, 3)}}{${N(0.25, 2)}} = ${N(Q.ratio, 2)}`,
+     r: L(`The centre receives ${TS(Q.ratio, 2)} times the share of an even spread.`, `Merkez, eşit dağılımdaki payın ${TS(Q.ratio, 2)} katını almaktadır.`)}
+  ],
+  viz: {aspect: w => w < 560 ? 0.9 : 0.42, label: L('The map of 8 × 8 tokens with the central tokens outlined', 'Ortadaki token\'ları çerçevelenmiş 8 × 8 token\'lık harita'),
+    draw: (ctx, w, hh, v, Q, k) => {
+      const c = COL(), side = Math.min(hh - 16, w - 150), cs = side / 8, x0 = Math.max(8, (w - side) / 2 - 60), y0 = 8, mx = Math.max(...Q.M);
+      Q.M.forEach((x, n) => { const i = Math.floor(n / 8), j = n % 8; tint(ctx, x0 + j * cs, y0 + i * cs, cs - 1, cs - 1, c.accent, 0.08 + 0.85 * x / mx);
+        if (cs >= 30) text(ctx, T(x * 100, 1), x0 + j * cs + cs / 2, y0 + i * cs + cs / 2, x / mx > 0.55 ? '#fff' : c.ink, 'center', 10); });
+      box(ctx, x0 + 2 * cs, y0 + 2 * cs, 4 * cs - 1, 4 * cs - 1, c.ink, 2.2);
+      const tx = x0 + side + 16; text(ctx, L('shares in percent', 'yüzde paylar'), tx, y0 + 10, c.steel, 'left', 11);
+      if (k >= 0) text(ctx, L('centre: ', 'merkez: ') + T(Q.cen, 3), tx, y0 + 34, c.ink, 'left', 12);
+      if (k >= 2) text(ctx, 'π = ' + T(Q.pi, 3), tx, y0 + 58, c.accent, 'left', 14, true);
+      if (k >= 3) text(ctx, L('even spread: 0.25', 'eşit dağılım: 0,25'), tx, y0 + 82, c.steel, 'left', 12);
+    }}
+});
+})();
+</script>
+</body></html>

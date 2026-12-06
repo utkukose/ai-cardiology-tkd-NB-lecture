@@ -5159,6 +5159,28 @@
     ]
   },
   {
+    "key": "mosteller1987",
+    "type": "article",
+    "authors": [
+      {
+        "family": "Mosteller",
+        "given": "R. D."
+      }
+    ],
+    "year": "1987",
+    "title": "Simplified calculation of body-surface area",
+    "container": "New England Journal of Medicine",
+    "volume": "317",
+    "issue": "17",
+    "pages": "1098",
+    "doi": "10.1056/NEJM198710223171717",
+    "url": "https://doi.org/10.1056/NEJM198710223171717",
+    "apa": "Mosteller, R. D. (1987). Simplified calculation of body-surface area. *New England Journal of Medicine, 317*(17), 1098. https://doi.org/10.1056/NEJM198710223171717",
+    "used_in": [
+      "Week 3: formula guide"
+    ]
+  },
+  {
     "key": "muehlematter2021",
     "type": "article",
     "authors": [
@@ -5268,6 +5290,27 @@
     "apa": "Noseworthy, P. A., Attia, Z. I., Behnken, E. M., Giblon, R. E., Bews, K. A., Liu, S., Gosse, T. A., Linn, Z. D., Deng, Y., Yin, J., Gersh, B. J., Graff-Radford, J., Rabinstein, A. A., Siontis, K. C., Friedman, P. A., & Yao, X. (2022). Artificial intelligence-guided screening for atrial fibrillation using electrocardiogram during sinus rhythm: A prospective non-randomised interventional trial. *The Lancet, 400*(10359), 1206–1212. https://doi.org/10.1016/S0140-6736(22)01637-3",
     "used_in": [
       "Week 11: lecture page and Jupyter notebook"
+    ]
+  },
+  {
+    "key": "numpydocs",
+    "type": "web",
+    "authors": [
+      {
+        "literal": "NumPy Developers"
+      }
+    ],
+    "year": "n.d.",
+    "title": "numpy.std",
+    "container": "NumPy manual, version 2.5",
+    "volume": "",
+    "issue": "",
+    "pages": "",
+    "doi": "",
+    "url": "https://numpy.org/doc/stable/reference/generated/numpy.std.html",
+    "apa": "NumPy Developers. (n.d.). *numpy.std*. NumPy manual, version 2.5. Retrieved December 6, 2026, from https://numpy.org/doc/stable/reference/generated/numpy.std.html",
+    "used_in": [
+      "Week 1: formula guide"
     ]
   },
   {
@@ -5433,6 +5476,27 @@
     "apa": "Pan, J., & Tompkins, W. J. (1985). A real-time QRS detection algorithm. *IEEE Transactions on Biomedical Engineering, BME-32*(3), 230–236. https://doi.org/10.1109/TBME.1985.325532",
     "used_in": [
       "Week 1: lecture page, Jupyter notebook and course documents"
+    ]
+  },
+  {
+    "key": "pandasdocs",
+    "type": "web",
+    "authors": [
+      {
+        "literal": "The pandas development team"
+      }
+    ],
+    "year": "n.d.",
+    "title": "pandas.Series.std",
+    "container": "pandas documentation, version 3.1.2",
+    "volume": "",
+    "issue": "",
+    "pages": "",
+    "doi": "",
+    "url": "https://pandas.pydata.org/docs/reference/api/pandas.Series.std.html",
+    "apa": "The pandas development team. (n.d.). *pandas.Series.std*. pandas documentation, version 3.1.2. Retrieved December 6, 2026, from https://pandas.pydata.org/docs/reference/api/pandas.Series.std.html",
+    "used_in": [
+      "Week 1: formula guide"
     ]
   },
   {
@@ -5878,6 +5942,27 @@
     "apa": "Popov, M., Amanturdieva, A., Zhaksylyk, N., Alkanov, A., Saniyazbekov, A., Aimyshev, T., Ismailov, E., Bulegenov, A., Kuzhukeyev, A., Kulanbayeva, A., Kalzhanov, A., Temenov, N., Kolesnikov, A., Sakhov, O., & Fazli, S. (2024). Dataset for automatic region-based coronary artery disease diagnostics using X-ray angiography images. *Scientific Data, 11*, Article 20. https://doi.org/10.1038/s41597-023-02871-z",
     "used_in": [
       "Week 7: lecture page and Jupyter notebook"
+    ]
+  },
+  {
+    "key": "difflibdocs",
+    "type": "web",
+    "authors": [
+      {
+        "literal": "Python Software Foundation"
+      }
+    ],
+    "year": "n.d.",
+    "title": "difflib: Helpers for computing deltas",
+    "container": "Python documentation, version 3.15.2",
+    "volume": "",
+    "issue": "",
+    "pages": "",
+    "doi": "",
+    "url": "https://docs.python.org/3/library/difflib.html",
+    "apa": "Python Software Foundation. (n.d.). *difflib: Helpers for computing deltas*. Python documentation, version 3.15.2. Retrieved December 6, 2026, from https://docs.python.org/3/library/difflib.html",
+    "used_in": [
+      "Week 6: formula guide"
     ]
   },
   {
@@ -6531,6 +6616,27 @@
     "apa": "Schweter, S. (2020). *BERTurk - BERT models for Turkish (version 1.0.0)* [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.3770924",
     "used_in": [
       "Week 6: lecture page and Jupyter notebook"
+    ]
+  },
+  {
+    "key": "sklearndocs",
+    "type": "web",
+    "authors": [
+      {
+        "literal": "scikit-learn developers"
+      }
+    ],
+    "year": "n.d.",
+    "title": "Tf–idf term weighting",
+    "container": "scikit-learn user guide, version 1.9.1",
+    "volume": "",
+    "issue": "",
+    "pages": "",
+    "doi": "",
+    "url": "https://scikit-learn.org/stable/modules/feature_extraction.html#tfidf-term-weighting",
+    "apa": "scikit-learn developers. (n.d.). *Tf–idf term weighting*. scikit-learn user guide, version 1.9.1. Retrieved December 6, 2026, from https://scikit-learn.org/stable/modules/feature_extraction.html#tfidf-term-weighting",
+    "used_in": [
+      "Week 6: formula guide"
     ]
   },
   {

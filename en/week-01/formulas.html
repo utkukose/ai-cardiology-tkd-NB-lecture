@@ -1,0 +1,1175 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 1: Formula guide | AI with Python for Cardiologists</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>:root{
+  --ink:#231A1A; --paper:#FBF7F6; --panel:#FFFFFF; --steel:#5E5454; --line:#E7D9D7; --grid:#F3E8E6;
+  --accent:#9B1B1B; --accent2:#C0392B; --ok:#2E7D4F; --bad:#B0302A; --band:rgba(155,27,27,.07);
+  --blue:#1F5F8B; --orange:#C76A12; --orangebg:#FFF4E8; --bluebg:#EEF4FA; --casebg:#FCEFEF; --teal:#0E7A78; --tealbg:#EAF5F4;
+  --sans:'Atkinson Hyperlegible',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --head:'Barlow Semi Condensed','Arial Narrow','Segoe UI',sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root{
+  --ink:#EEE6E6; --paper:#141012; --panel:#1D1719; --steel:#B5A9A9; --line:#3A2E30; --grid:#2A2124;
+  --accent:#E5797B; --accent2:#F09A8E; --ok:#6CC08F; --bad:#EF8A80; --band:rgba(229,121,123,.12);
+  --blue:#7DB4DD; --orange:#F0A35A; --orangebg:#2B2016; --bluebg:#16222E; --casebg:#2A1A1C; --teal:#5FC4BE; --tealbg:#122322;
+}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.62 var(--sans)}
+a{color:var(--blue);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:940px;margin:0 auto;padding:22px 20px 70px}
+header.top{border-bottom:3px solid var(--accent);padding-bottom:14px;margin-bottom:20px;position:relative}
+header.top .course{margin:0;color:var(--steel);font-size:.92rem}
+header.top h1{font-family:var(--head);font-weight:600;font-size:clamp(1.8rem,4.4vw,2.7rem);line-height:1.08;margin:.3rem 0 .3rem}
+header.top .sub{margin:0 0 .4rem;font-size:1.05rem;color:var(--steel)}
+header.top .who{margin:0;font-size:.9rem;color:var(--steel)}
+header.top nav{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px 14px}
+header.top nav a{font-size:.95rem}
+header.top .lang{position:absolute;right:0;top:0;font-size:.85rem}
+h2{font-family:var(--head);font-weight:600;font-size:1.7rem;line-height:1.15;margin:2.2rem 0 .55rem;scroll-margin-top:40px;color:var(--ink)}
+h2 .num{color:var(--accent);margin-right:.35rem}
+h3{font-family:var(--head);font-weight:600;font-size:1.25rem;margin:1.3rem 0 .4rem;scroll-margin-top:40px}
+p,li{max-width:74ch;overflow-wrap:break-word}
+.small{font-size:.86rem;color:var(--steel)}
+code,pre{font-family:var(--mono);font-size:.86em}
+code{background:var(--band);padding:.06em .3em;border-radius:3px;overflow-wrap:anywhere}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.93rem;background:var(--panel)}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:var(--band)}
+.tablewrap{overflow-x:auto}
+.eq{overflow-x:auto;overflow-y:hidden;margin:.8rem 0;padding:.2rem 0;text-align:center}
+.sym{font-size:.9rem;margin:.3rem 0 1rem}
+.sym td:first-child{white-space:nowrap;width:1%}
+.box{border-radius:8px;padding:12px 16px;margin:1.1rem 0;border:1px solid var(--line)}
+.box p{margin:.35rem 0}
+.box .t{font-family:var(--head);font-weight:600;font-size:1.08rem;margin:0 0 .25rem}
+.btn{display:inline-block;border:1px solid currentColor;border-radius:999px;padding:4px 14px;margin-top:6px;font-size:.92rem;text-decoration:none;cursor:pointer;background:transparent;color:inherit;font-family:var(--sans)}
+ol.refs{font-size:.88rem;padding-left:1.6rem}
+ol.refs li{margin:.35rem 0;max-width:none}
+ol.refs li:target{background:var(--band)}
+footer{margin-top:3rem;border-top:2px solid var(--line);padding-top:1rem;font-size:.86rem;color:var(--steel);text-align:center}
+footer p{max-width:none;margin:.2rem 0}
+mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
+mjx-container:not([display="true"]){max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle}
+@media (max-width:480px){body{font-size:16px}.wrap{padding:16px 14px 60px}th,td{padding:5px 6px}}
+.trbanner{position:sticky;top:0;z-index:20;background:#9B1B1B;color:#fff;text-align:center;padding:9px 14px;font-size:1rem;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.trbanner a{color:#fff;font-weight:700;margin-left:.4rem;white-space:nowrap}
+select{max-width:100%}
+a.nbref{scroll-margin-top:35vh;white-space:normal}
+/* formula guide */
+.intro{max-width:74ch}
+.ftoc{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 16px 8px;margin:1.2rem 0}
+.ftoc .t{font-family:var(--head);font-weight:600;font-size:1.12rem;margin:0 0 .2rem}
+.ftoc .tg{font-family:var(--head);font-weight:600;color:var(--steel);margin:.6rem 0 .1rem}
+.ftoc ol{margin:.1rem 0 .2rem;padding-left:2.1rem}
+.ftoc li{margin:.12rem 0}
+.fsec{border-top:2px solid var(--line);margin-top:2.6rem;scroll-margin-top:40px}
+.fsec>h2{margin-top:1.1rem}
+.fsec .fwhere{font-size:.9rem;color:var(--steel);margin:.15rem 0 .8rem}
+.fsec .fwhere a{white-space:nowrap}
+.fsec .eq{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:.4rem .6rem}
+.calcintro{margin-bottom:.3rem}
+/* step-by-step calculators */
+.stepcalc{background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:8px;padding:12px 14px;margin:12px 0 18px;outline:none}
+.scbench{margin:0 0 10px}
+.scrow{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:flex-end}
+.scc{display:flex;flex-direction:column;gap:2px;min-width:160px;flex:1}
+.scc label{font-size:.86rem;color:var(--steel)}
+.scc output{font-family:var(--mono);font-size:.85rem;color:var(--ink)}
+.scc select{font-family:var(--sans);font-size:.88rem;padding:4px 6px;border-radius:6px;border:1px solid var(--line);background:var(--paper);color:var(--ink)}
+.scc input[type=range]{width:100%;accent-color:var(--accent)}
+.sc-presets{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0 0}
+.sc-presets .btn{font-size:.85rem;padding:3px 10px;margin-top:0}
+.stepcalc .btn{color:var(--accent);margin-top:0}
+.stepcalc .btn.ghost{border-color:var(--line);color:var(--ink)}
+.stepcalc .btn:disabled{opacity:.45;cursor:default}
+canvas.scpaper{display:block;width:100%;background:var(--panel);border:1px solid var(--line);border-radius:6px;margin:4px 0 2px}
+.sclegend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.84rem;color:var(--steel);margin:4px 0 0}
+.sclegend i{display:inline-block;width:14px;height:4px;margin-right:5px;vertical-align:middle;border-radius:2px}
+ol.sc-steps{list-style:none;margin:8px 0 0;padding:0}
+ol.sc-steps li{border:1px solid var(--line);border-left:4px solid var(--line);border-radius:0 6px 6px 0;padding:8px 12px;margin:8px 0;background:var(--paper);max-width:none}
+ol.sc-steps li.cur{border-left-color:var(--accent);background:var(--panel);box-shadow:0 1px 8px rgba(0,0,0,.07)}
+ol.sc-steps li.new{animation:scin .35s ease}
+ol.sc-steps li.chg .sc-m{animation:scflash .9s ease}
+@keyframes scin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes scflash{from{background:var(--band)}to{background:transparent}}
+@media (prefers-reduced-motion:reduce){ol.sc-steps li.new,ol.sc-steps li.chg .sc-m{animation:none}}
+.sc-st{font-weight:700;font-size:.97rem}
+.sc-st .sc-n{display:inline-block;min-width:4.6em;color:var(--accent);font-family:var(--head);font-weight:600}
+.sc-x{font-size:.93rem;color:var(--steel);margin:3px 0}
+.sc-r{font-size:.95rem;margin:3px 0}
+.sc-m{overflow-x:auto;overflow-y:hidden;margin:4px 0;padding:2px 0;border-radius:4px}
+.sc-m mjx-container[display="true"]{margin:.35em 0!important}
+.sc-q{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin-top:6px;font-size:.93rem}
+.sc-q label{font-weight:600}
+.sc-q input{width:7.5rem;padding:.25rem .4rem;border:1px solid var(--line);border-radius:4px;background:var(--panel);color:var(--ink);font-family:var(--mono)}
+.sc-ok{font-size:.86rem;color:var(--ok);font-weight:600}
+.sc-nav{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 4px;padding-top:10px;border-top:1px solid var(--line)}
+.sc-nav .sc-count{margin-left:auto;font-size:.88rem;color:var(--steel)}
+.sc-dots{display:flex;gap:4px;width:100%}
+.sc-dots i{flex:1;height:5px;border-radius:3px;background:var(--line)}
+.sc-dots i.on{background:var(--accent)}
+.sc-score{margin:.2rem 0 0}
+code.tex{white-space:pre-wrap}
+@media (max-width:480px){.sc-m{font-size:.9em}.stepcalc{padding:10px 10px}}
+</style><script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']]},svg:{fontCache:'local'}};</script><script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script></head>
+<body><div class="trbanner"><span>Bu eğitim Türkçe yürütülmektedir.</span> <a href="../../tr/hafta-01/formuller.html">Bu sayfanın Türkçesine geçiniz →</a></div><div class="wrap">
+<header class="top">
+<a class="lang" href="../../tr/hafta-01/formuller.html">Türkçe</a>
+<p class="course">Artificial Intelligence with Python · A Hands-on Training Program for Cardiologists · Turkish Society of Cardiology</p>
+<h1>Week 1: Formula guide</h1>
+<p class="sub">Python and cardiology data basics</p>
+<p class="who">Prof. Dr. Utku Kose</p>
+<nav><a href="lecture.html">Lecture page</a><a href="lab.html">Interactive lab</a><a href="https://github.com/utkukose/ai-cardiology-tkd-NB-lecture/tree/main/en/week-01/">Week page</a></nav>
+</header>
+<p class="intro">This guide takes up the formulas of the lecture page of Week 1 one by one. Each section explains what the formula computes and where it comes from, solves the worked example of the lecture step by step and shows how the result is read. In the step-by-step solutions, the sliders change the numbers of the example, and every step is computed again with the new values. Intermediate values are rounded as in the lecture, and the next step continues with the rounded value. Some steps first ask for the next value: Type it and press «Check», or show the step. The button below each formula of the lecture page opens its section here, and the link at the top of each section leads back to the formula.</p>
+<nav class="ftoc" aria-label="Formulas of the week"><p class="t">Formulas of the week</p><p class="tg">Topic 1: Anaconda, Jupyter Notebook and the first lines of Python</p><ol start="1"><li><a href="#f-1">Heart rate from the RR interval in milliseconds</a></li></ol><p class="tg">Topic 2: Patient tables with pandas and a first cardiological plot with Matplotlib</p><ol start="2"><li><a href="#f-2">Mean and standard deviation of a patient variable</a></li></ol><p class="tg">Topic 4: The ECG as data</p><ol start="3"><li><a href="#f-3">Sample number, time and duration in a sampled ECG</a></li><li><a href="#f-4">The voltage of a lead as a projection of the heart vector</a></li><li><a href="#f-5">The frontal QRS axis from leads I and aVF</a></li><li><a href="#f-6">Heart rate from the RR interval in seconds and on ECG paper</a></li><li><a href="#f-7">The end of the T wave by the tangent method</a></li><li><a href="#f-8">Bias and limits of agreement of two methods of measurement</a></li><li><a href="#f-9">QT correction for heart rate: Bazett and Fridericia</a></li></ol><p class="tg">Topic 6: R-peak detection and heart rate variability</p><ol start="10"><li><a href="#f-10">The moving-window integration of the Pan-Tompkins detector</a></li><li><a href="#f-11">Sensitivity and positive predictive value of a beat detector</a></li><li><a href="#f-12">SDNN and RMSSD of heart rate variability</a></li></ol></nav>
+<section class="fsec" id="f-1">
+<h2><span class="num">1.</span>Heart rate from the RR interval in milliseconds</h2>
+<p class="fwhere">Lecture page: <a href="lecture.html#variables-lists-and-loops">Topic 1 · Variables, lists and loops with medical examples</a> · <a href="lecture.html#fref-1">↑ Back to the formula</a></p>
+<h3>What the formula computes</h3>
+<p>The RR interval is the time between two consecutive R peaks, that is, the duration of one cardiac cycle. The heart rate is the number of cycles in one minute. If one cycle lasts $RR$ milliseconds, one minute of 60,000 ms holds $60\,000/RR$ cycles. Each RR interval thus gives the heart rate of one cycle, and a list of RR intervals gives a list of heart rates.</p>
+<div class="eq">$$HR = \frac{60\,000}{RR}$$</div>
+<div class="tablewrap"><table class="sym"><tr><th>Symbol</th><th>Meaning</th><th>Unit</th></tr><tr><td>$HR$</td><td>heart rate</td><td>bpm</td></tr><tr><td>$RR$</td><td>RR interval, the time between two consecutive R peaks</td><td>ms</td></tr></table></div>
+<h3>Where the formula comes from</h3>
+<p>The units show why the formula holds. One minute is $60 \times 1000 = 60\,000$ ms, and one cycle, one beat, lasts $RR$ ms. The milliseconds cancel in the division, and beats per minute remain:</p>
+<div class="eq">$$HR = \frac{60\,000\ \text{ms/min}}{RR\ \text{ms/beat}} = \frac{60\,000}{RR}\ \text{beats/min}$$</div>
+<p>The relation can also be turned around: $RR = 60\,000/HR$. A heart rate of 75 bpm thus corresponds to an RR interval of $60\,000/75 = 800$ ms.</p>
+<h3>Step-by-step solution</h3>
+<p>The worked example of the lecture: three consecutive RR intervals of one patient, 820, 790 and 805 ms. The sliders change the three intervals.</p>
+<div class="stepcalc" id="sc-1"></div>
+<h3>Reading the result</h3>
+<p>In the lecture, each rate is compared with 100 bpm, and a faster rate counts as tachycardia. For slow rates, the 2018 guideline of the American College of Cardiology (ACC), the American Heart Association (AHA) and the Heart Rhythm Society (HRS) defines sinus bradycardia as a sinus rate below 50 bpm [<a href="#ref-1">1</a>]. A rate computed from one RR interval describes one cycle only: In an irregular rhythm, consecutive cycles give different rates, and the rate of a recording is reported over many cycles.</p>
+<p>The unit of the RR interval decides the numerator of the fraction. This formula expects milliseconds. For an RR interval in seconds, the numerator is 60 instead of 60,000; mixing the two units gives a rate 1,000 times too large or too small.</p>
+</section>
+<section class="fsec" id="f-2">
+<h2><span class="num">2.</span>Mean and standard deviation of a patient variable</h2>
+<p class="fwhere">Lecture page: <a href="lecture.html#patient-tables-with-pandas">Topic 2 · Reading and processing a patient table with pandas</a> · <a href="lecture.html#fref-2">↑ Back to the formula</a></p>
+<h3>What the formula computes</h3>
+<p>The mean shows where the values of a column lie, and the standard deviation (SD) shows how widely they spread around the mean. For the left ventricular ejection fraction (LVEF) of a group of patients, the mean describes the group as a whole, and the SD describes how much the patients differ from one another. The SD has the unit of the variable itself, here percent. In a pandas table, the methods <code>mean()</code> and <code>std()</code> of a column compute the two values.</p>
+<div class="eq">$$\bar{x} = \frac{1}{n}\sum_{i=1}^{n} x_i, \qquad s = \sqrt{\frac{1}{n-1}\sum_{i=1}^{n}\left(x_i-\bar{x}\right)^2}$$</div>
+<div class="tablewrap"><table class="sym"><tr><th>Symbol</th><th>Meaning</th><th>Unit</th></tr><tr><td>$x_i$</td><td>value of patient $i$</td><td>unit of the variable</td></tr><tr><td>$n$</td><td>number of patients</td><td>none</td></tr><tr><td>$\bar{x}$</td><td>mean</td><td>unit of the variable</td></tr><tr><td>$s$</td><td>sample standard deviation, with $n-1$ in the denominator</td><td>unit of the variable</td></tr></table></div>
+<h3>Where the formula comes from</h3>
+<p>The deviations of the values from their mean always add up to zero, so their plain average says nothing about the spread. Squaring makes every deviation positive and gives large deviations more weight. The average of the squared deviations is the variance $s^2$, and its square root, the SD, returns to the unit of the variable.</p>
+<p>The denominator is $n-1$ rather than $n$. The deviations are measured from the mean of the same values, which lies closer to them than the true mean of the population does, so the squared deviations come out slightly too small. Dividing by $n-1$ corrects this bias of the variance; the correction is known as Bessel's correction [<a href="#ref-2">2</a>]. pandas divides by $n-1$ by default [<a href="#ref-3">3</a>], while NumPy divides by $n$ unless the argument <code>ddof=1</code> is given [<a href="#ref-2">2</a>].</p>
+<h3>Step-by-step solution</h3>
+<p>The worked example of the lecture: the LVEF of the first five patients of the registry, 61, 65, 59, 66 and 54 percent. The sliders change the five values. The figure shows the values, their mean and the band of one SD on each side of the mean.</p>
+<div class="stepcalc" id="sc-2"></div>
+<h3>Reading the result</h3>
+<p>Mean and SD describe the data well when the values are spread roughly symmetrically around the mean. When a few patients lie far from the others, both values move toward them; the median of the lecture example, the middle value of the sorted list, then describes the typical patient better. With only five values, the SD itself is uncertain: As the presets show, one different patient changes it considerably.</p>
+</section>
+<section class="fsec" id="f-3">
+<h2><span class="num">3.</span>Sample number, time and duration in a sampled ECG</h2>
+<p class="fwhere">Lecture page: <a href="lecture.html#sampling-an-ecg-made-of-numbers">Topic 4 · Sampling: An ECG made of numbers</a> · <a href="lecture.html#fref-3">↑ Back to the formula</a></p>
+<h3>What the formula computes</h3>
+<p>An ECG file stores the voltage at equally spaced moments, the samples. The sampling frequency $f_s$ is the number of samples per second, so two samples lie $\Delta t = 1/f_s$ apart. Counting starts at zero: Sample $n = 0$ is taken at $t = 0$, and sample $n$ at $t_n = n \cdot \Delta t = n/f_s$. An interval of duration $\Delta T$, such as an RR interval, spans $N = \Delta T \cdot f_s$ samples. With the three relations, the row numbers of an ECG file become seconds and durations become numbers of rows.</p>
+<div class="eq">$$t_n = \frac{n}{f_s}, \qquad \Delta t = \frac{1}{f_s}, \qquad N = \Delta T \cdot f_s$$</div>
+<div class="tablewrap"><table class="sym"><tr><th>Symbol</th><th>Meaning</th><th>Unit</th></tr><tr><td>$n$</td><td>sample number, counted from 0</td><td>none</td></tr><tr><td>$f_s$</td><td>sampling frequency</td><td>Hz (samples per second)</td></tr><tr><td>$t_n$</td><td>time of sample $n$</td><td>s</td></tr><tr><td>$\Delta t$</td><td>time between two samples</td><td>s</td></tr><tr><td>$\Delta T$</td><td>duration of an interval</td><td>s</td></tr><tr><td>$N$</td><td>number of samples in the interval</td><td>none</td></tr></table></div>
+<h3>Where the formula comes from</h3>
+<p>The third relation follows from the first two. An interval of $N$ samples lasts $N$ steps of $\Delta t$: $\Delta T = N \cdot \Delta t = N/f_s$, and solving for $N$ gives $N = \Delta T \cdot f_s$. Because counting starts at zero, a recording of 10 s at 500 Hz holds 5,000 samples numbered from 0 to 4,999, and the last sample lies at $4999/500 = 9.998$ s, not at 10 s.</p>
+<p>The sampling frequency must be high enough for the steep edges of the QRS complex. By the Nyquist criterion, a signal must be sampled at more than twice its highest frequency to be reconstructed without distortion. The recommendations of the AHA describe the technology of the digital ECG, from the electrodes to signal processing [<a href="#ref-4">4</a>].</p>
+<h3>Step-by-step solution</h3>
+<p>The worked example of the lecture: VC-0317 has a heart rate of 85 bpm, and its file is sampled at 500 Hz. The calculation also finds the time of one sample of the file, sample 886. Change the heart rate, the sampling frequency and the sample number. At 100 Hz, the samples in the figure miss the top of the R peak.</p>
+<div class="stepcalc" id="sc-3"></div>
+<h3>Reading the result</h3>
+<p>At 500 Hz, two samples lie 2 ms apart, which is fine enough for the intervals of the ECG: A QRS complex of 90 ms spans 45 samples. At 100 Hz, the samples lie 10 ms apart and can miss the top of a narrow R peak, as the figure of the lecture shows. When an interval is converted to samples, the product $\Delta T \cdot f_s$ is rarely a whole number. The nearest whole number of samples is then used, and a duration can be resolved only to one sampling step, $\Delta t$.</p>
+</section>
+<section class="fsec" id="f-4">
+<h2><span class="num">4.</span>The voltage of a lead as a projection of the heart vector</h2>
+<p class="fwhere">Lecture page: <a href="lecture.html#the-heart-as-a-vector">Topic 4 · The heart as a vector: Twelve leads, one source</a> · <a href="lecture.html#fref-4">↑ Back to the formula</a></p>
+<h3>What the formula computes</h3>
+<p>In the dipole model, the electrical activity of the heart at one moment is a single vector, the heart vector $\mathbf{H}$ [<a href="#ref-5">5</a>]. A lead does not see this vector as a whole. It records only the part of the vector that lies along its own direction, multiplied by its strength, the length of its lead vector $\mathbf{L}$. In mathematics, this operation is the dot product. Written with components, it multiplies the matching components of the two vectors and adds the products. Written with lengths and an angle, it is the product of the two lengths and the cosine of the angle $\theta$ between the vectors.</p>
+<div class="eq">$$V_L(t) = \mathbf{L}\cdot\mathbf{H}(t) = L_x H_x(t) + L_y H_y(t) + L_z H_z(t) = |\mathbf{L}|\,|\mathbf{H}(t)|\cos\theta$$</div>
+<div class="tablewrap"><table class="sym"><tr><th>Symbol</th><th>Meaning</th><th>Unit</th></tr><tr><td>$\mathbf{H}$</td><td>heart vector</td><td>mV</td></tr><tr><td>$\mathbf{L}$</td><td>lead vector; its length is the strength of the lead</td><td>none</td></tr><tr><td>$x,\ y,\ z$</td><td>axes toward the patient's left, toward the feet and toward the front of the chest</td><td>none</td></tr><tr><td>$\theta$</td><td>angle between the two vectors</td><td>degrees</td></tr><tr><td>$V_L$</td><td>voltage of lead $L$</td><td>mV</td></tr></table></div>
+<h3>Where the formula comes from</h3>
+<p>The lead vectors of the limb leads follow from their angles in the hexaxial system. A lead at the angle $\varphi$ with the strength $|\mathbf{L}|$ has the vector $\mathbf{L} = |\mathbf{L}|\,(\cos\varphi,\ \sin\varphi,\ 0)$. Leads I, II and III have the strength 1: Lead II at 60° gives $(\cos 60°,\ \sin 60°,\ 0) = (0.5,\ 0.866,\ 0)$. The augmented leads are combinations of the bipolar leads: $\mathrm{aVF} = (\mathrm{II} + \mathrm{III})/2$, $\mathrm{aVL} = (\mathrm{I} - \mathrm{III})/2$ and $\mathrm{aVR} = -(\mathrm{I} + \mathrm{II})/2$. Their vectors therefore have the strength 0.866; the vector of aVF, for example, is $(0,\ 0.866,\ 0)$. The vectors of aVR, aVL and aVF add up to the zero vector, which is Goldberger's relation [<a href="#ref-5">5</a>].</p>
+<h3>Step-by-step solution</h3>
+<p>The worked example of the lecture: the heart vector $\mathbf{H} = (0.6,\ 0.8,\ -0.2)$ mV. Choose a lead and change the three components of the vector. The figure shows the vector and the chosen lead in the frontal plane (left) and in the horizontal plane (right); the dashed line drops the tip of the vector onto the direction of the lead.</p>
+<div class="stepcalc" id="sc-4"></div>
+<h3>Reading the result</h3>
+<p>The sign of the result is the sign of $\cos\theta$. A lead records a positive deflection when the vector points along it ($\theta < 90°$), a negative one when the vector points away ($\theta > 90°$) and almost nothing when the two are perpendicular. The size of the deflection grows with the length of the heart vector and with the strength of the lead. Because every lead is a projection of the same vector, the leads are not independent: Einthoven's law, $V_{II} = V_{I} + V_{III}$, holds at every moment [<a href="#ref-5">5</a>]. The last step of the calculation checks it for the current vector.</p>
+</section>
+<section class="fsec" id="f-5">
+<h2><span class="num">5.</span>The frontal QRS axis from leads I and aVF</h2>
+<p class="fwhere">Lecture page: <a href="lecture.html#the-heart-as-a-vector">Topic 4 · The heart as a vector: Twelve leads, one source</a> · <a href="lecture.html#fref-5">↑ Back to the formula</a></p>
+<h3>What the formula computes</h3>
+<p>The frontal QRS axis is the direction of the mean QRS vector in the frontal plane, measured from the direction of lead I, the patient's left, toward the feet. Leads I and aVF are perpendicular to each other: Lead I lies at 0° and aVF at 90°. The net QRS voltage of lead I, the height of the R wave minus the depths of the Q and S waves, is therefore the $x$ component of the vector. The net voltage of aVF, divided by the strength of the lead, 0.866, is its $y$ component. The angle of the point $(H_x, H_y)$ is the axis.</p>
+<div class="eq">$$H_x = V_{I}, \qquad H_y = \frac{V_{aVF}}{0.866}, \qquad \alpha = \operatorname{atan2}\left(H_y, H_x\right)$$</div>
+<div class="tablewrap"><table class="sym"><tr><th>Symbol</th><th>Meaning</th><th>Unit</th></tr><tr><td>$V_{I},\ V_{aVF}$</td><td>net QRS voltages of leads I and aVF</td><td>mV</td></tr><tr><td>$\operatorname{atan2}$</td><td>the angle of the point $(H_x, H_y)$, from −180° to 180°</td><td>none</td></tr><tr><td>$\alpha$</td><td>frontal QRS axis</td><td>degrees</td></tr></table></div>
+<h3>Where the formula comes from</h3>
+<p>The factor 0.866 comes from the lead vector of aVF, $(0,\ 0.866,\ 0)$: Its dot product with the heart vector is $V_{aVF} = 0.866\,H_y$, so $H_y = V_{aVF}/0.866$. Lead I has the vector $(1,\ 0,\ 0)$, so $V_{I} = H_x$ directly.</p>
+<p>The angle needs the function $\operatorname{atan2}$ rather than the plain arctangent of $H_y/H_x$, because the ratio loses the signs of the two components. The points $(0.5,\ 0.5)$ and $(-0.5,\ -0.5)$ have the same ratio, 1, but they lie at 45° and at −135°. The function $\operatorname{atan2}(H_y, H_x)$ looks at both signs and returns an angle between −180° and 180°. When $H_x > 0$, it equals $\arctan(H_y/H_x)$; when $H_x < 0$, 180° is added for $H_y \ge 0$ and subtracted for $H_y < 0$.</p>
+<h3>Step-by-step solution</h3>
+<p>The worked example of the lecture: $V_{I} = 0.6$ mV and $V_{aVF} = 0.693$ mV. Change the two net voltages or start from an axis deviation. The figure shows the vector on the circle of the frontal plane with the adult ranges of the recommendations [<a href="#ref-6">6</a>].</p>
+<div class="stepcalc" id="sc-5"></div>
+<h3>Reading the result</h3>
+<p>For adults, the recommendations of the AHA, the American College of Cardiology Foundation (ACCF) and the HRS take an axis between −30° and 90° as normal. An axis below −30° is left axis deviation, moderate down to −45° and marked from −45° to −90°. An axis above 90° is right axis deviation, moderate up to 120° and marked from 120° to 180° [<a href="#ref-6">6</a>]. An axis deviation is a finding, not a diagnosis: The same recommendations list, for example, a frontal axis between −45° and −90° among the criteria of left anterior fascicular block, together with other criteria [<a href="#ref-6">6</a>].</p>
+<p>The axis of this formula is an estimate from two leads, and the net QRS voltages themselves are measured on the trace. Small errors in them shift the angle most when the net voltages are small, that is, when the QRS vector is short in the frontal plane.</p>
+</section>
+<section class="fsec" id="f-6">
+<h2><span class="num">6.</span>Heart rate from the RR interval in seconds and on ECG paper</h2>
+<p class="fwhere">Lecture page: <a href="lecture.html#intervals-pr-qrs-and-qt">Topic 4 · Intervals: PR, QRS and QT</a> · <a href="lecture.html#fref-6">↑ Back to the formula</a></p>
+<h3>What the formula computes</h3>
+<p>This formula is the heart rate of Topic 1 with the RR interval in seconds: One minute holds 60 seconds, and one cycle lasts $RR$ seconds. In the Python code of the course, the time axis of a sampled ECG, $t_n = n/f_s$, is in seconds, so the RR intervals found on it are in seconds too. On ECG paper, the same rule becomes a count of boxes.</p>
+<div class="eq">$$HR = \frac{60}{RR}$$</div>
+<div class="tablewrap"><table class="sym"><tr><th>Symbol</th><th>Meaning</th><th>Unit</th></tr><tr><td>$HR$</td><td>heart rate</td><td>bpm</td></tr><tr><td>$RR$</td><td>RR interval</td><td>s</td></tr></table></div>
+<h3>Where the formula comes from</h3>
+<p>At the usual paper speed of 25 mm/s, one small box of 1 mm stands for 0.04 s and one large box of 5 mm for 0.2 s. One minute therefore holds $60/0.2 = 300$ large boxes or $60/0.04 = 1500$ small boxes. With $n$ large boxes between two R peaks, $RR = 0.2\,n$ s; with $m$ small boxes, $RR = 0.04\,m$ s. Putting these into the formula gives the two rules of ECG paper:</p>
+<div class="eq">$$HR = \frac{60}{0.2\,n} = \frac{300}{n}, \qquad HR = \frac{60}{0.04\,m} = \frac{1500}{m}$$</div>
+<h3>Step-by-step solution</h3>
+<p>The example of the lecture: VC-0317 has an RR interval of 0.706 s. The slider changes the RR interval, and the figure draws two R peaks on ECG paper at 25 mm/s.</p>
+<div class="stepcalc" id="sc-6"></div>
+<h3>Reading the result</h3>
+<p>Without rounding, the three ways give the same rate. In practice, the boxes are counted by eye, and a large box is 0.2 s wide: An error of half a large box changes the rate considerably at high rates. At 150 bpm, the RR interval is two large boxes; one large box more or less gives 100 or 300 bpm. The rule of 300 is therefore a quick estimate, while the RR interval measured in seconds gives the exact rate.</p>
+</section>
+<section class="fsec" id="f-7">
+<h2><span class="num">7.</span>The end of the T wave by the tangent method</h2>
+<p class="fwhere">Lecture page: <a href="lecture.html#intervals-pr-qrs-and-qt">Topic 4 · Intervals: PR, QRS and QT</a> · <a href="lecture.html#fref-7">↑ Back to the formula</a></p>
+<h3>What the formula computes</h3>
+<p>The T wave returns to the baseline slowly, so its end is the hardest point of the QT interval to read. The tangent method replaces the slow tail of the wave by a straight line. The line touches the falling limb of the T wave at its steepest point, at the time $t_s$, and continues downward until it meets the baseline $b$. The time of this crossing is taken as the end of the T wave [<a href="#ref-7">7</a>].</p>
+<div class="eq">$$t_{end} = t_s + \frac{b - x(t_s)}{x'(t_s)}$$</div>
+<div class="tablewrap"><table class="sym"><tr><th>Symbol</th><th>Meaning</th><th>Unit</th></tr><tr><td>$t_s$</td><td>time of the steepest point of the falling limb</td><td>s</td></tr><tr><td>$x(t_s)$</td><td>voltage at that point</td><td>mV</td></tr><tr><td>$x'(t_s)$</td><td>slope at that point, negative on a falling limb</td><td>mV/s</td></tr><tr><td>$b$</td><td>baseline, taken just before the QRS onset</td><td>mV</td></tr><tr><td>$t_{end}$</td><td>end of the T wave</td><td>s</td></tr></table></div>
+<h3>Where the formula comes from</h3>
+<p>The tangent at $t_s$ is the straight line through the point $(t_s,\ x(t_s))$ with the slope $x'(t_s)$:</p>
+<div class="eq">$$y(t) = x(t_s) + x'(t_s)\,(t - t_s)$$</div>
+<p>It crosses the baseline at the time at which $y(t) = b$. Setting $y(t_{end}) = b$ gives $x'(t_s)\,(t_{end} - t_s) = b - x(t_s)$, and dividing both sides by the slope gives the formula. On a falling limb, the slope is negative, and the numerator $b - x(t_s)$ is negative too, because the point lies above the baseline. The fraction is therefore positive, and the end lies after $t_s$.</p>
+<h3>Step-by-step solution</h3>
+<p>The worked example of the lecture: the third beat of VC-0317 in lead II. The sliders change the point of the tangent, its slope, the baseline and the QRS onset. The figure draws a T wave with the same steepest point and the tangent through it.</p>
+<div class="stepcalc" id="sc-7"></div>
+<h3>Reading the result</h3>
+<p>The tangent method uses the steepest part of the wave rather than the slow tail that disappears in the noise, so its result is reproducible. It still depends on the measurement. A flatter falling limb, that is, a slope closer to zero, moves the crossing further away from $t_s$. An error in the baseline shifts the end by the error divided by the slope: In the worked example, an error of 0.01 mV shifts the end by $0.01/3.86 = 0.003$ s, about 3 ms.</p>
+</section>
+<section class="fsec" id="f-8">
+<h2><span class="num">8.</span>Bias and limits of agreement of two methods of measurement</h2>
+<p class="fwhere">Lecture page: <a href="lecture.html#intervals-pr-qrs-and-qt">Topic 4 · Intervals: PR, QRS and QT</a> · <a href="lecture.html#fref-8">↑ Back to the formula</a></p>
+<h3>What the formula computes</h3>
+<p>When a method of measurement, such as calipers or a computer program, is compared with a reference, the question is not whether the two results are related but how far apart they lie. The Bland-Altman analysis answers it with the differences $d_i$ of the paired measurements [<a href="#ref-8">8</a>]. Their mean, the bias, shows how far the method lies from the reference on average. The limits of agreement show the range in which about 95 percent of the differences are expected to lie.</p>
+<div class="eq">$$\bar{d} = \frac{1}{n}\sum_{i=1}^{n} d_i, \qquad LoA = \bar{d} \pm 1.96\, s_d$$</div>
+<div class="tablewrap"><table class="sym"><tr><th>Symbol</th><th>Meaning</th><th>Unit</th></tr><tr><td>$d_i$</td><td>difference between the two methods for patient $i$</td><td>ms</td></tr><tr><td>$\bar{d}$</td><td>bias, the mean difference</td><td>ms</td></tr><tr><td>$s_d$</td><td>standard deviation of the differences</td><td>ms</td></tr><tr><td>$LoA$</td><td>95 percent limits of agreement</td><td>ms</td></tr></table></div>
+<h3>Where the formula comes from</h3>
+<p>If the differences follow roughly a normal distribution, about 95 percent of them lie within 1.96 standard deviations of their mean. The bias is the mean of the differences, and $s_d$ is their standard deviation with the denominator $n-1$, computed in the same way as the SD of a patient variable:</p>
+<div class="eq">$$s_d = \sqrt{\frac{1}{n-1}\sum_{i=1}^{n}\left(d_i - \bar{d}\right)^2}$$</div>
+<p>Bland and Altman plot each difference against the mean of the two measurements, so that a change of the difference with the size of the measurement becomes visible [<a href="#ref-8">8</a>].</p>
+<h3>Step-by-step solution</h3>
+<p>The worked example of the lecture: five QT measurements made with calipers differ from the reference by $+12$, $-4$, $+8$, $+20$ and $+4$ ms. The sliders change the five differences. The figure shows each difference with the bias and the two limits of agreement.</p>
+<div class="stepcalc" id="sc-8"></div>
+<h3>Reading the result</h3>
+<p>A positive bias means that the method measures longer than the reference on average; in the example, the calipers measure the QT 8 ms longer. Whether the agreement is good enough is a clinical judgement, not a statistical one: The limits of agreement are compared with the difference that is acceptable in clinical practice [<a href="#ref-8">8</a>]. For the QT interval, limits from −9.5 to 25.5 ms mean that a single caliper measurement can lie more than 20 ms away from the reference. With only five differences, the limits themselves are uncertain; a real comparison uses many more patients.</p>
+</section>
+<section class="fsec" id="f-9">
+<h2><span class="num">9.</span>QT correction for heart rate: Bazett and Fridericia</h2>
+<p class="fwhere">Lecture page: <a href="lecture.html#correcting-the-qt-for-heart-rate">Topic 4 · Correcting the QT for heart rate</a> · <a href="lecture.html#fref-9">↑ Back to the formula</a></p>
+<h3>What the formula computes</h3>
+<p>The QT interval shortens as the heart rate rises, so a measured QT can be compared with a limit only after the effect of the heart rate has been removed. Correction formulas convert the QT to the value it would have at 60 bpm, where $RR = 1$ s. Bazett divided the QT by the square root of the RR interval [<a href="#ref-9">9</a>], and Fridericia by its cube root [<a href="#ref-10">10</a>].</p>
+<div class="eq">$$QT_{cB} = \frac{QT}{\sqrt{RR}}, \qquad QT_{cF} = \frac{QT}{\sqrt[3]{RR}}$$</div>
+<div class="tablewrap"><table class="sym"><tr><th>Symbol</th><th>Meaning</th><th>Unit</th></tr><tr><td>$QT$</td><td>measured QT interval</td><td>ms</td></tr><tr><td>$RR$</td><td>RR interval, always in seconds</td><td>s</td></tr><tr><td>$QT_{cB},\ QT_{cF}$</td><td>QT corrected with Bazett's and with Fridericia's formula</td><td>ms</td></tr></table></div>
+<h3>Where the formula comes from</h3>
+<p>Both formulas assume that the QT changes with a power of the RR interval, $QT = QT_c \cdot RR^{k}$, where $QT_c$ is the QT at $RR = 1$ s. Solving for $QT_c$ gives $QT_c = QT/RR^{k}$, with $k = 1/2$ for Bazett and $k = 1/3$ for Fridericia. At $RR = 1$ s, every power of RR is 1, so both formulas leave the QT unchanged at 60 bpm. Above 60 bpm, the RR interval is shorter than 1 s, its square root is smaller than its cube root, and Bazett's formula gives the longer QTc. Below 60 bpm, the order is reversed.</p>
+<h3>Step-by-step solution</h3>
+<p>The worked example of the lecture: VC-0317 has a QT of 391 ms at 85 bpm. Change the QT, the heart rate and the sex of the patient, which sets the threshold. The figure shows the values that the two formulas would give if the same QT had been measured at other heart rates.</p>
+<div class="stepcalc" id="sc-9"></div>
+<h3>Reading the result</h3>
+<p>The recommendations of the AHA, the ACCF and the HRS define a prolonged QTc as 460 ms or longer in women and 450 ms or longer in men. They note that values corrected with Bazett's formula may be substantially in error, particularly at high heart rates, and recommend linear regression functions instead [<a href="#ref-7">7</a>]. In the ECGs of 6,609 patients of a university hospital, the formulas of Fridericia and Framingham corrected best for heart rate and Bazett's formula worst [<a href="#ref-11">11</a>]. The worked example shows why the choice matters: At 85 bpm, the two formulas differ by 26 ms and fall on different sides of the threshold for women.</p>
+</section>
+<section class="fsec" id="f-10">
+<h2><span class="num">10.</span>The moving-window integration of the Pan-Tompkins detector</h2>
+<p class="fwhere">Lecture page: <a href="lecture.html#r-peak-detection-with-neurokit2">Topic 6 · R-peak detection with NeuroKit2</a> · <a href="lecture.html#fref-10">↑ Back to the formula</a></p>
+<h3>What the formula computes</h3>
+<p>The detector of Pan and Tompkins finds the QRS complexes where the slope of the signal is large for a short time [<a href="#ref-12">12</a>]. After a band-pass filter, a derivative estimates the slope $y'[n]$ at every sample. Squaring makes all values positive and enhances the large slopes of the QRS complex over the smaller slopes of the P and T waves. The moving window then averages the squared slope over the last $N$ samples. A QRS complex, with several large slopes in a short time, produces a broad hump in $w[n]$, and a threshold on $w[n]$ marks the beats.</p>
+<div class="eq">$$w[n] = \frac{1}{N}\sum_{k=0}^{N-1}\left(y'[n-k]\right)^2, \qquad N = 0.150 \cdot f_s$$</div>
+<div class="tablewrap"><table class="sym"><tr><th>Symbol</th><th>Meaning</th><th>Unit</th></tr><tr><td>$y'[n]$</td><td>slope of the band-passed signal at sample $n$</td><td>mV/s</td></tr><tr><td>$N$</td><td>length of the window in samples</td><td>none</td></tr><tr><td>$w[n]$</td><td>integrated signal; its peaks mark the QRS complexes</td><td>(mV/s)²</td></tr></table></div>
+<h3>Where the formula comes from</h3>
+<p>The window is set in time, about 150 ms, and its length in samples depends on the sampling frequency: $N = 0.150 \cdot f_s$. In the original work, the ECG was sampled at 200 samples per second, and the window was 30 samples wide [<a href="#ref-12">12</a>]. At 360 Hz, the sampling frequency of the MIT-BIH recordings, the window is 54 samples long, and at 500 Hz, 75 samples. The sum runs from $k = 0$ to $N-1$, that is, over the current sample $n$ and the $N-1$ samples before it. The window thus looks only back in time, and the detector can work in real time.</p>
+<h3>Step-by-step solution</h3>
+<p>The first step finds the length of the window for a sampling frequency. A window of 54 or 75 samples is too long to add up by hand, so the remaining steps use a short window of five samples on a QRS complex. The sliders change the five slopes. The figure shows the slopes, their squares and the average of the window.</p>
+<div class="stepcalc" id="sc-10"></div>
+<h3>Reading the result</h3>
+<p>Squaring changes the unit to (mV/s)² and makes a negative slope count as much as a positive one: The steep downstroke of the R wave adds to the hump just as the upstroke does. The width of the window is a compromise. Pan and Tompkins chose it to be about the width of the widest possible QRS complex: A window that is too wide merges the QRS complex with the T wave, and one that is too narrow can split one QRS complex into several peaks [<a href="#ref-12">12</a>]. After the integration, a threshold and a refractory period of 200 ms, in which no second beat is accepted, turn the humps into detections [<a href="#ref-12">12</a>].</p>
+</section>
+<section class="fsec" id="f-11">
+<h2><span class="num">11.</span>Sensitivity and positive predictive value of a beat detector</h2>
+<p class="fwhere">Lecture page: <a href="lecture.html#r-peak-detection-with-neurokit2">Topic 6 · R-peak detection with NeuroKit2</a> · <a href="lecture.html#fref-11">↑ Back to the formula</a></p>
+<h3>What the formula computes</h3>
+<p>A beat detector is judged against reference annotations, beat by beat. A detection that lies close enough to an annotated beat, within 150 ms in the default setting of the beat-by-beat comparator of the WFDB software, is a true positive [<a href="#ref-13">13</a>]. An annotated beat without a matching detection is a false negative, and a detection without a matching annotation is a false positive. Sensitivity is the share of the annotated beats that the detector found, and the positive predictive value is the share of the detections that are real beats.</p>
+<div class="eq">$$Se = \frac{TP}{TP + FN}, \qquad PPV = \frac{TP}{TP + FP}$$</div>
+<div class="tablewrap"><table class="sym"><tr><th>Symbol</th><th>Meaning</th><th>Unit</th></tr><tr><td>$TP$</td><td>true positives: detections that match a reference beat</td><td>beats</td></tr><tr><td>$FN$</td><td>false negatives: reference beats that were missed</td><td>beats</td></tr><tr><td>$FP$</td><td>false positives: detections without a reference beat</td><td>beats</td></tr><tr><td>$Se,\ PPV$</td><td>sensitivity and positive predictive value</td><td>percent</td></tr></table></div>
+<h3>Where the formula comes from</h3>
+<p>The three groups follow from three counts: the annotated beats $A$, the detections $D$ and the matched pairs $TP$. Every annotated beat is either found or missed, so $A = TP + FN$; every detection is either right or wrong, so $D = TP + FP$. The two measures therefore share the numerator and differ in the denominator:</p>
+<div class="eq">$$Se = \frac{TP}{A} = \frac{TP}{TP + FN}, \qquad PPV = \frac{TP}{D} = \frac{TP}{TP + FP}$$</div>
+<p>True negatives, moments without a beat and without a detection, cannot be counted in a continuous signal. For this reason, specificity is not used for beat detectors, and the positive predictive value takes its place.</p>
+<h3>Step-by-step solution</h3>
+<p>The worked example of the lecture: a recording with 1,800 annotated beats, 1,812 detections and 1,795 matches. Change the three counts or start from another case. The number of matches cannot exceed the number of annotated beats or the number of detections.</p>
+<div class="stepcalc" id="sc-11"></div>
+<h3>Reading the result</h3>
+<p>The two measures fail in different ways. A detector that raises many detections on tall T waves keeps its sensitivity, because it misses no beat, but its positive predictive value falls. A detector with a high threshold makes few false detections but misses small beats, so its sensitivity falls. A useful detector needs both values close to 100 percent. On record 100 of MIT-BIH, NeuroKit2 reaches a sensitivity of 99.87 percent and a positive predictive value of 100 percent, as the lecture shows; the preset «Record 100, NeuroKit2» repeats this calculation.</p>
+</section>
+<section class="fsec" id="f-12">
+<h2><span class="num">12.</span>SDNN and RMSSD of heart rate variability</h2>
+<p class="fwhere">Lecture page: <a href="lecture.html#heart-rate-variability">Topic 6 · Heart rate variability (HRV) calculation</a> · <a href="lecture.html#fref-12">↑ Back to the formula</a></p>
+<h3>What the formula computes</h3>
+<p>Heart rate variability (HRV) describes how the intervals between normal beats, the NN intervals, change from beat to beat. SDNN is the standard deviation of the NN intervals; it reflects all sources of variation in the recording, slow ones included. RMSSD is the root mean square of the differences between successive intervals; it follows the fast changes from one beat to the next [<a href="#ref-14">14</a>].</p>
+<div class="eq">$$SDNN = \sqrt{\frac{1}{N-1}\sum_{i=1}^{N}\left(RR_i-\overline{RR}\right)^2}, \qquad RMSSD = \sqrt{\frac{1}{N-1}\sum_{i=1}^{N-1}\left(RR_{i+1}-RR_i\right)^2}$$</div>
+<div class="tablewrap"><table class="sym"><tr><th>Symbol</th><th>Meaning</th><th>Unit</th></tr><tr><td>$RR_i$</td><td>the $i$-th NN interval</td><td>ms</td></tr><tr><td>$\overline{RR}$</td><td>mean NN interval</td><td>ms</td></tr><tr><td>$N$</td><td>number of NN intervals</td><td>none</td></tr><tr><td>$SDNN$</td><td>standard deviation of the NN intervals</td><td>ms</td></tr><tr><td>$RMSSD$</td><td>root mean square of the successive differences</td><td>ms</td></tr></table></div>
+<h3>Where the formula comes from</h3>
+<p>SDNN is the formula of the standard deviation applied to the NN intervals: The deviations from the mean are squared, summed, divided by $N-1$ and put under the square root. RMSSD does not use the mean. It takes the $N-1$ differences between neighbouring intervals, squares them, averages them and takes the square root; its name lists these steps backwards: root, mean, square, successive differences. A slow drift of the intervals, such as a gradual slowing of the heart, raises SDNN but hardly changes RMSSD, because neighbouring intervals still lie close to each other.</p>
+<h3>Step-by-step solution</h3>
+<p>The worked example of the lecture: six RR intervals, 812, 845, 830, 798, 860 and 841 ms. The sliders change the six intervals; the preset with a premature beat shows how a single short and long pair raises both measures. The figure is the tachogram of the six intervals with their mean.</p>
+<div class="stepcalc" id="sc-12"></div>
+<h3>Reading the result</h3>
+<p>The Task Force recommended recordings of 5 minutes for short-term analysis [<a href="#ref-14">14</a>]. Values from recordings of different length should not be compared, because a longer recording collects more slow variation. The intervals around premature beats have to be removed first: As the lecture shows, all intervals of the first five minutes of record 100 of MIT-BIH give an SDNN of 38.6 ms and an RMSSD of 55.7 ms, while its 362 NN intervals give 25.4 and 26.0 ms. Six intervals, as in this example, show only how the calculation works; a real measurement uses the hundreds of intervals of a five-minute recording.</p>
+</section>
+<h2 id="references">References</h2>
+<ol class="refs"><li id="ref-1">Kusumoto, F. M., Schoenfeld, M. H., Barrett, C., Edgerton, J. R., Ellenbogen, K. A., Gold, M. R., Goldschlager, N. F., Hamilton, R. M., Joglar, J. A., Kim, R. J., Lee, R., Marine, J. E., McLeod, C. J., Oken, K. R., Patton, K. K., Pellegrini, C. N., Selzman, K. A., Thompson, A., & Varosy, P. D. (2019). 2018 ACC/AHA/HRS guideline on the evaluation and management of patients with bradycardia and cardiac conduction delay: A report of the American College of Cardiology/American Heart Association Task Force on Clinical Practice Guidelines and the Heart Rhythm Society. <i>Circulation, 140</i>(8), e382–e482. <a href="https://doi.org/10.1161/CIR.0000000000000628">https://doi.org/10.1161/CIR.0000000000000628</a></li><li id="ref-2">NumPy Developers. (n.d.). <i>numpy.std</i>. NumPy manual, version 2.5. Retrieved December 6, 2026, from <a href="https://numpy.org/doc/stable/reference/generated/numpy.std.html">https://numpy.org/doc/stable/reference/generated/numpy.std.html</a></li><li id="ref-3">The pandas development team. (n.d.). <i>pandas.Series.std</i>. pandas documentation, version 3.1.2. Retrieved December 6, 2026, from <a href="https://pandas.pydata.org/docs/reference/api/pandas.Series.std.html">https://pandas.pydata.org/docs/reference/api/pandas.Series.std.html</a></li><li id="ref-4">Kligfield, P., Gettes, L. S., Bailey, J. J., Childers, R., Deal, B. J., Hancock, E. W., van Herpen, G., Kors, J. A., Macfarlane, P., Mirvis, D. M., Pahlm, O., Rautaharju, P., & Wagner, G. S. (2007). Recommendations for the standardization and interpretation of the electrocardiogram: Part I: The electrocardiogram and its technology: A scientific statement from the American Heart Association Electrocardiography and Arrhythmias Committee, Council on Clinical Cardiology; the American College of Cardiology Foundation; and the Heart Rhythm Society. Endorsed by the International Society for Computerized Electrocardiology. <i>Circulation, 115</i>(10), 1306–1324. <a href="https://doi.org/10.1161/CIRCULATIONAHA.106.180200">https://doi.org/10.1161/CIRCULATIONAHA.106.180200</a></li><li id="ref-5">Malmivuo, J., & Plonsey, R. (1995). <i>Bioelectromagnetism: Principles and applications of bioelectric and biomagnetic fields</i>. Oxford University Press. <a href="https://doi.org/10.1093/acprof:oso/9780195058239.001.0001">https://doi.org/10.1093/acprof:oso/9780195058239.001.0001</a></li><li id="ref-6">Surawicz, B., Childers, R., Deal, B. J., & Gettes, L. S. (2009). AHA/ACCF/HRS recommendations for the standardization and interpretation of the electrocardiogram: Part III: Intraventricular conduction disturbances: A scientific statement from the American Heart Association Electrocardiography and Arrhythmias Committee, Council on Clinical Cardiology; the American College of Cardiology Foundation; and the Heart Rhythm Society. Endorsed by the International Society for Computerized Electrocardiology. <i>Circulation, 119</i>(10), e235–e240. <a href="https://doi.org/10.1161/CIRCULATIONAHA.108.191095">https://doi.org/10.1161/CIRCULATIONAHA.108.191095</a></li><li id="ref-7">Rautaharju, P. M., Surawicz, B., & Gettes, L. S. (2009). AHA/ACCF/HRS recommendations for the standardization and interpretation of the electrocardiogram: Part IV: The ST segment, T and U waves, and the QT interval: A scientific statement from the American Heart Association Electrocardiography and Arrhythmias Committee, Council on Clinical Cardiology; the American College of Cardiology Foundation; and the Heart Rhythm Society. Endorsed by the International Society for Computerized Electrocardiology. <i>Circulation, 119</i>(10), e241–e250. <a href="https://doi.org/10.1161/CIRCULATIONAHA.108.191096">https://doi.org/10.1161/CIRCULATIONAHA.108.191096</a></li><li id="ref-8">Bland, J. M., & Altman, D. G. (1986). Statistical methods for assessing agreement between two methods of clinical measurement. <i>The Lancet, 327</i>(8476), 307–310. <a href="https://doi.org/10.1016/S0140-6736(86)90837-8">https://doi.org/10.1016/S0140-6736(86)90837-8</a></li><li id="ref-9">Bazett, H. C. (1997). An analysis of the time-relations of electrocardiograms. <i>Annals of Noninvasive Electrocardiology, 2</i>(2), 177–194. (Original work published 1920) <a href="https://doi.org/10.1111/j.1542-474X.1997.tb00325.x">https://doi.org/10.1111/j.1542-474X.1997.tb00325.x</a></li><li id="ref-10">Fridericia, L. S. (1920). Die Systolendauer im Elektrokardiogramm bei normalen Menschen und bei Herzkranken. <i>Acta Medica Scandinavica, 53</i>(1), 469–486. <a href="https://doi.org/10.1111/j.0954-6820.1920.tb18266.x">https://doi.org/10.1111/j.0954-6820.1920.tb18266.x</a></li><li id="ref-11">Vandenberk, B., Vandael, E., Robyns, T., Vandenberghe, J., Garweg, C., Foulon, V., Ector, J., & Willems, R. (2016). Which QT correction formulae to use for QT monitoring? <i>Journal of the American Heart Association, 5</i>(6), Article e003264. <a href="https://doi.org/10.1161/JAHA.116.003264">https://doi.org/10.1161/JAHA.116.003264</a></li><li id="ref-12">Pan, J., & Tompkins, W. J. (1985). A real-time QRS detection algorithm. <i>IEEE Transactions on Biomedical Engineering, BME-32</i>(3), 230–236. <a href="https://doi.org/10.1109/TBME.1985.325532">https://doi.org/10.1109/TBME.1985.325532</a></li><li id="ref-13">Moody, G. B. (2002). bxb: ANSI/AAMI-standard beat-by-beat annotation comparator. In <i>WFDB applications guide</i>. PhysioNet. <a href="https://physionet.org/physiotools/wag/bxb-1.htm">https://physionet.org/physiotools/wag/bxb-1.htm</a></li><li id="ref-14">Task Force of the European Society of Cardiology and the North American Society of Pacing and Electrophysiology. (1996). Heart rate variability: Standards of measurement, physiological interpretation, and clinical use. <i>Circulation, 93</i>(5), 1043–1065. <a href="https://doi.org/10.1161/01.CIR.93.5.1043">https://doi.org/10.1161/01.CIR.93.5.1043</a></li></ol>
+<footer><p><b>Prof. Dr. Utku Kose</b></p>
+<p>Full Professor, Department of Computer Engineering, Süleyman Demirel University, Isparta, Türkiye<br>
+Founding Director, Artificial Intelligence Application and Research Center (AIARC / YAZEM), Süleyman Demirel University<br>
+Head of the Computer Science Division, Department of Computer Engineering, Süleyman Demirel University<br>
+Additional affiliations: University of North Dakota (USA), Universidad Panamericana (Mexico City, Mexico), Vel Tech University (Chennai, India)<br>
+IEEE Senior Member, ACM Professional Member</p>
+<p><a href="https://orcid.org/0000-0002-9652-6415">ORCID 0000-0002-9652-6415</a> | <a href="https://www.utkukose.com">utkukose.com</a> | <a href="https://github.com/utkukose">github.com/utkukose</a></p>
+<p><a href="mailto:utkukose@sdu.edu.tr">utkukose@sdu.edu.tr</a> | <a href="mailto:utku.kose@und.edu">utku.kose@und.edu</a> | <a href="mailto:ukose@up.edu.mx">ukose@up.edu.mx</a> | <a href="mailto:utkukose@gmail.com">utkukose@gmail.com</a></p><p>Artificial Intelligence with Python: A Hands-on Training Program for Cardiologists, Turkish Society of Cardiology. First version: November 2026. Content CC BY 4.0, code MIT.</p></footer>
+</div>
+<script>/* Formula guide: step-by-step calculators. The sliders set the numbers of an example; every intermediate value is
+   rounded and the next step continues with the rounded value, as in a calculation done on paper. */
+const LANG = document.documentElement.lang === 'tr' ? 'tr' : 'en';
+const L = (en, tr) => (LANG === 'tr' ? tr : en);
+var SC_ALL = window.SC_ALL = window.SC_ALL || [];
+function h(tag, attrs, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (k === 'class') e.className = v;
+    else if (k === 'html') e.innerHTML = v;
+    else e.setAttribute(k, v);
+  }
+  for (const k of kids.flat()) if (k != null) e.append(k.nodeType ? k : document.createTextNode(String(k)));
+  return e;
+}
+const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
+const reduced = () => !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+const TeX = (s, ...v) => String.raw({raw: s.raw}, ...v);
+const cssv = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const COL = () => ({ink: cssv('--ink'), steel: cssv('--steel'), line: cssv('--line'), grid: cssv('--grid'), panel: cssv('--panel'),
+  accent: cssv('--accent'), ok: cssv('--ok'), bad: cssv('--bad'), blue: cssv('--blue'), orange: cssv('--orange'), teal: cssv('--teal')});
+/* R rounds half away from zero; N writes a number for TeX and T for running text (decimal comma and dotted
+   thousands in Turkish); P puts a negative number in parentheses; S writes a signed term of a sum. */
+function R(x, d) { d = d == null ? 2 : d; const f = Math.pow(10, d), s = x < 0 ? -1 : 1; return s * Math.round(Math.abs(x) * f * (1 + 1e-12)) / f; }
+function fixed(x, d) { d = d == null ? 2 : d; const r = R(x, d); return (r < 0 ? '-' : '') + Math.abs(r).toFixed(d); }
+function grp(i, sep) { return i.replace(/\B(?=(\d{3})+(?!\d))/g, sep); }
+function N(x, d) {
+  const s = fixed(x, d), neg = s[0] === '-'; let [i, f] = (neg ? s.slice(1) : s).split('.');
+  if (i.length > 4) i = grp(i, '\\,');
+  return (neg ? '-' : '') + i + (f ? (LANG === 'tr' ? '{,}' : '.') + f : '');
+}
+function P(x, d) { const s = N(x, d); return s[0] === '-' ? '(' + s + ')' : s; }
+function S(x, d) { return (R(x, d) < 0 ? ' - ' : ' + ') + N(Math.abs(x), d); }
+function T(x, d) {
+  const s = fixed(x, d), neg = s[0] === '-'; let [i, f] = (neg ? s.slice(1) : s).split('.');
+  if (i.length > 3) i = grp(i, LANG === 'tr' ? '.' : ',');
+  return (neg ? '−' : '') + i + (f ? (LANG === 'tr' ? ',' : '.') + f : '');
+}
+/* NS and TS drop trailing zeros; PS puts a negative number in parentheses; VEC writes a vector; AS separates
+   the arguments of a function in TeX (a semicolon in Turkish, where the comma is the decimal sign) */
+function strip0(s) { return s.indexOf('.') >= 0 ? s.replace(/0+$/, '').replace(/\.$/, '') : s; }
+function fmt(s, tex) {
+  if (s === '-0') s = '0';
+  const neg = s[0] === '-'; let [i, f] = (neg ? s.slice(1) : s).split('.');
+  if (tex ? i.length > 4 : i.length > 3) i = grp(i, tex ? '\\,' : (LANG === 'tr' ? '.' : ','));
+  return (neg ? (tex ? '-' : '−') : '') + i + (f ? (LANG === 'tr' ? (tex ? '{,}' : ',') : '.') + f : '');
+}
+function NS(x, d) { return fmt(strip0(fixed(x, d)), true); }
+function TS(x, d) { return fmt(strip0(fixed(x, d)), false); }
+function PS(x, d) { const s = NS(x, d); return s[0] === '-' ? '(' + s + ')' : s; }
+function SS(x, d) { return (R(x, d) < 0 ? ' - ' : ' + ') + NS(Math.abs(x), d); }
+const AS = LANG === 'tr' ? ';\\ ' : ',\\ ';
+const QS = LANG === 'tr' ? ';\\qquad ' : ',\\qquad ';
+const QD = LANG === 'tr' ? ';\\quad ' : ',\\quad ';
+/* NB puts a negative number in braces: after a comma and a space, MathJax would otherwise space its minus as a subtraction */
+function NB(s) { return s[0] === '-' ? '{' + s + '}' : s; }
+function VEC(a, d) { return '(' + a.map(x => NB(NS(x, d))).join(AS) + ')'; }
+const UT = s => '\\ \\text{' + s + '}';
+/* list of numbers in running text: 820, 790 and 805 / 820, 790 ve 805 */
+function TL(a, d, f) { const t = a.map(x => (f || T)(x, d)); return t.length < 2 ? t.join('') : t.slice(0, -1).join(', ') + L(' and ', ' ve ') + t[t.length - 1]; }
+function scTeX(tex, display) {
+  const M = window.MathJax;
+  if (M && typeof M.tex2svg === 'function') { try { return M.tex2svg(tex, {display: !!display}); } catch (e) {} }
+  return h('code', {class: 'tex'}, tex);
+}
+function scInline(el) {
+  const M = window.MathJax; if (!(M && typeof M.tex2svg === 'function')) return;
+  const tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), nodes = [];
+  while (tw.nextNode()) if (tw.currentNode.nodeValue.indexOf('\\(') >= 0) nodes.push(tw.currentNode);
+  nodes.forEach(n => { const f = document.createDocumentFragment();
+    n.nodeValue.split(/\\\(([\s\S]+?)\\\)/).forEach((p, i) => f.append(i % 2 ? scTeX(p, false) : document.createTextNode(p)));
+    n.replaceWith(f); });
+}
+function scWhenMJ(f, t) { t = t || 0; const M = window.MathJax;
+  if (M && M.startup && M.startup.promise) { M.startup.promise.then(f); return; }
+  if (t < 300) setTimeout(() => scWhenMJ(f, t + 1), 100); }
+if (!window.__scInit) { window.__scInit = 1; scWhenMJ(() => SC_ALL.forEach(r => r())); }
+/* canvas that follows the width of its box and the pixel ratio of the screen; the aspect may depend on the width */
+function stage(cv, aspect, draw) {
+  const ctx = cv.getContext('2d');
+  const fit = () => {
+    const w = cv.clientWidth || 600, a = typeof aspect === 'function' ? aspect(w) : aspect, hh = Math.round(clamp(w * a, 170, 380)), d = window.devicePixelRatio || 1;
+    cv.style.height = hh + 'px'; cv.width = Math.round(w * d); cv.height = Math.round(hh * d);
+    ctx.setTransform(d, 0, 0, d, 0, 0); cv._w = w; cv._h = hh; draw(ctx, w, hh);
+  };
+  if (window.ResizeObserver) new ResizeObserver(() => fit()).observe(cv);
+  fit();
+  return {redraw: () => draw(ctx, cv._w, cv._h)};
+}
+/* axes: frame(ctx, w, h, {x0, x1, y0, y1, xt: [ticks], yt: [ticks], xl, yl, pad}) returns {X, Y, p} */
+function frame(ctx, w, hh, o) {
+  const C = COL(), p = Object.assign({l: 50, r: 14, t: 12, b: 36}, o.pad || {});
+  const X = x => p.l + (x - o.x0) / (o.x1 - o.x0) * (w - p.l - p.r);
+  const Y = y => hh - p.b - (y - o.y0) / (o.y1 - o.y0) * (hh - p.t - p.b);
+  ctx.save(); ctx.font = '12px ' + cssv('--sans'); ctx.lineWidth = 1;
+  ctx.strokeStyle = C.grid; ctx.fillStyle = C.steel;
+  (o.yt || []).forEach(y => { ctx.beginPath(); ctx.moveTo(p.l, Y(y)); ctx.lineTo(w - p.r, Y(y)); ctx.stroke();
+    ctx.textAlign = 'right'; ctx.textBaseline = 'middle'; ctx.fillText(o.fy ? o.fy(y) : T(y, o.dy || 0), p.l - 6, Y(y)); });
+  (o.xt || []).forEach(x => { ctx.beginPath(); ctx.moveTo(X(x), p.t); ctx.lineTo(X(x), hh - p.b); ctx.stroke();
+    ctx.textAlign = 'center'; ctx.textBaseline = 'top'; ctx.fillText(o.fx ? o.fx(x) : T(x, o.dx || 0), X(x), hh - p.b + 5); });
+  ctx.strokeStyle = C.steel; ctx.beginPath(); ctx.moveTo(p.l, p.t); ctx.lineTo(p.l, hh - p.b); ctx.lineTo(w - p.r, hh - p.b); ctx.stroke();
+  ctx.fillStyle = C.steel; ctx.textBaseline = 'alphabetic';
+  if (o.xl) { ctx.textAlign = 'right'; ctx.fillText(o.xl, w - p.r, hh - 4); }
+  if (o.yl) { ctx.textAlign = 'left'; ctx.fillText(o.yl, p.l + 6, p.t + 11); }
+  ctx.restore();
+  return {X, Y, p};
+}
+function legend(parent, items) {
+  parent.append(h('div', {class: 'sclegend'}, items.map(([t, c]) => h('span', {}, h('i', {style: 'background:' + c}), t))));
+}
+/* spec: {inputs: [{key, label, min, max, step, value, d, unit} | {key, label, options, value}], presets: [{label, values}],
+   calc(v) -> R, steps(v, R) -> [{t, x, m, r, q: {label, ans, tol}}], viz: {aspect, label, legend: () => [[text, colour]],
+   draw(ctx, w, h, v, R, k, all)}} */
+function partSteps(id, spec) {
+  const root = document.getElementById(id); if (!root) return;
+  const v = {}, set = {}, shown = {}, prevM = [];
+  spec.inputs.forEach(i => { v[i.key] = i.value; });
+  (window.SC_SPECS = window.SC_SPECS || {})[id] = {spec, v};
+  let k = 0, all = false, timer = null, pend = false, first = true, fresh = -1, right = 0, Rs = {}, St = [];
+  const compute = () => { Rs = spec.calc ? spec.calc(v) : {}; St = spec.steps(v, Rs); if (k > St.length - 1) k = St.length - 1; };
+  compute();
+  const row = h('div', {class: 'scrow'});
+  spec.inputs.forEach(i => {
+    if (i.options) {
+      const sel = h('select', {'aria-label': i.label}, i.options.map((o, j) => h('option', {value: String(j)}, o)));
+      sel.value = String(i.value);
+      sel.addEventListener('change', () => { v[i.key] = +sel.value; update(); });
+      set[i.key] = x => { sel.value = String(x); };
+      row.append(h('div', {class: 'scc'}, h('label', {}, i.label), sel));
+    } else {
+      const f = x => T(x, i.d == null ? 0 : i.d) + (i.unit ? ' ' + i.unit : ''), out = h('output', {}, f(i.value));
+      const inp = h('input', {type: 'range', min: i.min, max: i.max, step: i.step || 1, value: i.value, 'aria-label': i.label});
+      inp.addEventListener('input', () => { v[i.key] = parseFloat(inp.value); out.textContent = f(v[i.key]); update(); });
+      set[i.key] = x => { inp.value = x; out.textContent = f(x); };
+      row.append(h('div', {class: 'scc'}, h('label', {}, i.label + ': ', out), inp));
+    }
+  });
+  const bench = h('div', {class: 'scbench'}, row);
+  if (spec.presets) {
+    const pr = h('div', {class: 'sc-presets'}, h('span', {class: 'small'}, L('Start from:', 'Başlangıç değerleri:')));
+    spec.presets.forEach(p => { const b = h('button', {class: 'btn ghost', type: 'button'}, p.label);
+      b.addEventListener('click', () => { Object.keys(p.values).forEach(key => { v[key] = p.values[key]; if (set[key]) set[key](p.values[key]); }); update(); });
+      pr.append(b); });
+    bench.append(pr);
+  }
+  root.append(bench);
+  let stg = null, leg = null;
+  if (spec.viz) {
+    const cv = h('canvas', {class: 'scpaper', role: 'img', 'aria-label': spec.viz.label || ''});
+    root.append(cv);
+    if (spec.viz.legend) { leg = h('div', {}); root.append(leg); }
+    stg = stage(cv, spec.viz.aspect || 0.4, (ctx, w, hh) => { ctx.clearRect(0, 0, w, hh); spec.viz.draw(ctx, w, hh, v, Rs, all ? St.length - 1 : k, all); });
+  }
+  const ol = h('ol', {class: 'sc-steps', 'aria-live': 'polite'});
+  const prev = h('button', {class: 'btn ghost', type: 'button'}, L('◀ Previous', '◀ Önceki adım'));
+  const next = h('button', {class: 'btn', type: 'button'}, L('Next step ▶', 'Sonraki adım ▶'));
+  const play = h('button', {class: 'btn ghost', type: 'button'}, L('Play', 'Oynat'));
+  const allb = h('button', {class: 'btn ghost', type: 'button'});
+  const cnt = h('span', {class: 'sc-count'}), dots = h('div', {class: 'sc-dots', 'aria-hidden': 'true'});
+  const score = h('p', {class: 'small sc-score'});
+  root.append(ol, h('div', {class: 'sc-nav'}, dots, prev, next, play, allb, cnt), score);
+  function render() {
+    compute();
+    ol.textContent = '';
+    const last = all ? St.length - 1 : k;
+    St.forEach((s, i) => {
+      if (i > last) return;
+      const li = h('li', {class: (!all && i === k ? 'cur' : 'done') + (i === fresh ? ' new' : '')});
+      li.append(h('div', {class: 'sc-st'}, h('span', {class: 'sc-n'}, L('Step ', 'Adım ') + (i + 1)), ' ', s.t));
+      if (s.x) { const d = h('div', {class: 'sc-x', html: s.x}); li.append(d); scInline(d); }
+      if (s.q && !all && !shown[i]) {
+        const inp = h('input', {type: 'text', inputmode: 'decimal', 'aria-label': s.q.label});
+        const chk = h('button', {class: 'btn', type: 'button'}, L('Check', 'Kontrol ediniz'));
+        const rev = h('button', {class: 'btn ghost', type: 'button'}, L('Show the step', 'Adımı gösteriniz'));
+        const fb = h('span', {class: 'small', 'aria-live': 'polite'});
+        chk.addEventListener('click', () => {
+          let raw = String(inp.value).trim().replace(/\s/g, '').replace('−', '-');
+          raw = LANG === 'tr' ? raw.replace(/\.(?=\d{3}(\D|$))/g, '').replace(',', '.') : raw.replace(/,(?=\d{3}(\D|$))/g, '').replace(',', '.');
+          const x = parseFloat(raw);
+          if (isNaN(x)) { fb.textContent = L('Type a number first.', 'Önce bir sayı yazınız.'); return; }
+          if (Math.abs(x - s.q.ans) <= (s.q.tol == null ? 0.005 : s.q.tol)) { right++; shown[i] = 'ok'; stop(); render(); }
+          else fb.textContent = L('Not yet. Look at the steps above and try again, or show the step.', 'Henüz doğru değil. Yukarıdaki adımlara bakıp yeniden deneyiniz ya da adımı gösteriniz.');
+        });
+        inp.addEventListener('keydown', e => { if (e.key === 'Enter') chk.click(); });
+        rev.addEventListener('click', () => { shown[i] = true; render(); });
+        li.append(h('div', {class: 'sc-q'}, h('label', {}, s.q.label), inp, chk, rev, fb));
+      } else {
+        if (s.m) { const m = h('div', {class: 'sc-m'}, scTeX(s.m, true));
+          if (!first && prevM[i] !== undefined && prevM[i] !== s.m) li.classList.add('chg'); li.append(m); }
+        if (s.r) { const d = h('div', {class: 'sc-r', html: s.r}); li.append(d); scInline(d); }
+        if (shown[i] === 'ok') li.append(h('div', {class: 'sc-ok'}, L('Your value was right.', 'Değeriniz doğrudur.')));
+      }
+      prevM[i] = s.m;
+      ol.append(li);
+    });
+    dots.textContent = '';
+    St.forEach((_, i) => dots.append(h('i', {class: i <= last ? 'on' : ''})));
+    cnt.textContent = all ? L(`All ${St.length} steps on show`, `${St.length} adımın tamamı gösterilmektedir`) : L(`Step ${k + 1} of ${St.length}`, `Adım ${k + 1} / ${St.length}`);
+    prev.disabled = all || k === 0; next.disabled = all || k >= St.length - 1;
+    allb.textContent = all ? L('Step by step', 'Adım adım ilerleyiniz') : L('Show all steps', 'Bütün adımları gösteriniz');
+    const nq = St.filter(s => s.q).length;
+    score.textContent = nq ? L(`Values you computed right before the step was shown: ${right} of ${nq}.`, `Adım gösterilmeden önce doğru hesapladığınız değerler: ${right} / ${nq}.`) : '';
+    if (leg) { leg.textContent = ''; legend(leg, spec.viz.legend(v, Rs)); }
+    if (stg) stg.redraw();
+    first = false; fresh = -1;
+  }
+  function update() { if (pend) return; pend = true; requestAnimationFrame(() => { pend = false; render(); }); }
+  function stop() { if (timer) { clearInterval(timer); timer = null; play.textContent = L('Play', 'Oynat'); } }
+  function go(d) {
+    const nk = clamp(k + d, 0, St.length - 1); if (nk === k) return;
+    if (d > 0 && St[k].q && !shown[k]) shown[k] = true;
+    k = nk; fresh = d > 0 ? k : -1; render();
+    if (d > 0) { const li = ol.lastElementChild; if (li) li.scrollIntoView({block: 'nearest', behavior: reduced() ? 'auto' : 'smooth'}); }
+  }
+  prev.addEventListener('click', () => { stop(); go(-1); });
+  next.addEventListener('click', () => { stop(); go(1); });
+  allb.addEventListener('click', () => { stop(); all = !all; render(); });
+  play.addEventListener('click', () => {
+    if (timer) { stop(); return; }
+    if (all || k >= St.length - 1) { all = false; k = 0; render(); }
+    play.textContent = L('Pause', 'Durdur');
+    timer = setInterval(() => { if (k >= St.length - 1) { stop(); return; } go(1); if (k >= St.length - 1 || (St[k].q && !shown[k])) stop(); }, spec.ms || 1800);
+  });
+  root.addEventListener('keydown', e => { if (/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return;
+    if (e.key === 'ArrowRight') { e.preventDefault(); stop(); go(1); } else if (e.key === 'ArrowLeft') { e.preventDefault(); stop(); go(-1); } });
+  root.tabIndex = -1;
+  SC_ALL.push(render);
+  render();
+}
+/* shared helpers of the calculators and their figures */
+const sum = a => a.reduce((s, t) => s + t, 0);
+const deg = r => r * 180 / Math.PI;
+const band = c => 'color-mix(in srgb, ' + c + ' 22%, transparent)';
+const TT = s => '\\text{' + s + '}';
+const PCT = x => LANG === 'tr' ? '\\%\\,' + NS(x, 2) : NS(x, 2) + '\\,\\%';
+/* one synthetic beat with its R peak at 0.205 s; the T wave moves with the cycle length */
+function beat(t, rr) {
+  const g = (a, c, s) => a * Math.exp(-0.5 * ((t - c) / s) * ((t - c) / s));
+  return g(0.12, 0.09, 0.022) + g(-0.08, 0.188, 0.008) + g(1.0, 0.205, 0.010) + g(-0.22, 0.222, 0.009) + g(0.28, 0.205 + 0.24 * Math.sqrt(rr), 0.045);
+}
+function line(ctx, pts, col, w, dash) { ctx.save(); ctx.strokeStyle = col; ctx.lineWidth = w || 1.5; if (dash) ctx.setLineDash(dash);
+  ctx.beginPath(); pts.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.stroke(); ctx.restore(); }
+function dot(ctx, x, y, r, col) { ctx.save(); ctx.fillStyle = col; ctx.beginPath(); ctx.arc(x, y, r, 0, 2 * Math.PI); ctx.fill(); ctx.restore(); }
+function label(ctx, s, x, y, col, al, bl) { ctx.save(); ctx.font = '12px ' + cssv('--sans'); ctx.fillStyle = col; ctx.textAlign = al || 'left'; ctx.textBaseline = bl || 'middle'; ctx.fillText(s, x, y); ctx.restore(); }
+function arrow(ctx, x0, y0, x1, y1, col, w) {
+  const a = Math.atan2(y1 - y0, x1 - x0), l = Math.hypot(x1 - x0, y1 - y0); if (l < 2) return;
+  line(ctx, [[x0, y0], [x1, y1]], col, w || 2);
+  ctx.save(); ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(x1, y1);
+  ctx.lineTo(x1 - 9 * Math.cos(a - 0.4), y1 - 9 * Math.sin(a - 0.4)); ctx.lineTo(x1 - 9 * Math.cos(a + 0.4), y1 - 9 * Math.sin(a + 0.4)); ctx.closePath(); ctx.fill(); ctx.restore();
+}
+function ticks(a, b, s) { const r = []; for (let x = Math.ceil(a / s - 1e-9) * s; x <= b + 1e-9; x += s) r.push(R(x, 6)); return r; }
+
+/* normal distribution and the upper tail of the chi-squared distribution (regularised incomplete gamma) */
+function lgamma(x) { const c = [76.18009172947146, -86.50532032941677, 24.01409824083091, -1.231739572450155, 0.1208650973866179e-2, -0.5395239384953e-5];
+  let y = x, t = x + 5.5; t -= (x + 0.5) * Math.log(t); let s = 1.000000000190015; for (let j = 0; j < 6; j++) s += c[j] / ++y; return -t + Math.log(2.5066282746310005 * s / x); }
+function gammq(a, x) {
+  if (x <= 0) return 1;
+  if (x < a + 1) { let ap = a, s = 1 / a, d = s; for (let n = 0; n < 500; n++) { ap += 1; d *= x / ap; s += d; if (Math.abs(d) < Math.abs(s) * 1e-14) break; }
+    return 1 - s * Math.exp(-x + a * Math.log(x) - lgamma(a)); }
+  let b = x + 1 - a, c = 1e300, d = 1 / b, h = d;
+  for (let i = 1; i < 500; i++) { const an = -i * (i - a); b += 2; d = an * d + b; if (Math.abs(d) < 1e-300) d = 1e-300; c = b + an / c; if (Math.abs(c) < 1e-300) c = 1e-300; d = 1 / d; const del = d * c; h *= del; if (Math.abs(del - 1) < 1e-14) break; }
+  return Math.exp(-x + a * Math.log(x) - lgamma(a)) * h;
+}
+const chi2p = (x, df) => gammq(df / 2, x / 2);
+const Phi = z => z < 0 ? 0.5 * gammq(0.5, z * z / 2) : 1 - 0.5 * gammq(0.5, z * z / 2);
+</script>
+<script>/* Week 1: step-by-step calculators of the formula guide */
+(function () {
+const BPM = L('bpm', 'atım/dk'), LEC = L('Lecture, worked example', 'Konu anlatımındaki örnek');
+/* 1. Heart rate from the RR interval in milliseconds */
+partSteps('sc-1', {
+  inputs: [
+    {key: 'a', label: L('First RR interval', 'Birinci RR aralığı'), min: 300, max: 2000, step: 5, value: 820, unit: 'ms'},
+    {key: 'b', label: L('Second RR interval', 'İkinci RR aralığı'), min: 300, max: 2000, step: 5, value: 790, unit: 'ms'},
+    {key: 'c', label: L('Third RR interval', 'Üçüncü RR aralığı'), min: 300, max: 2000, step: 5, value: 805, unit: 'ms'}],
+  presets: [
+    {label: LEC, values: {a: 820, b: 790, c: 805}},
+    {label: L('A fast rhythm', 'Hızlı bir ritim'), values: {a: 560, b: 545, c: 590}},
+    {label: L('A slow rhythm', 'Yavaş bir ritim'), values: {a: 1150, b: 1260, c: 1190}}],
+  calc: v => { const rr = [v.a, v.b, v.c]; return {rr, hr: rr.map(x => R(60000 / x, 1))}; },
+  steps: (v, Q) => {
+    const [h1, h2, h3] = Q.hr, [r1, r2, r3] = Q.rr;
+    const cmp = (i, x) => x > 100 ? TeX`HR_${i} = ${N(x, 1)} > 100` : x < 50 ? TeX`HR_${i} = ${N(x, 1)} < 50` : TeX`50 \le HR_${i} = ${N(x, 1)} \le 100`;
+    const fast = Q.hr.filter(x => x > 100).length, slow = Q.hr.filter(x => x < 50).length;
+    const W = [L('none', 'hiçbiri'), L('One', 'Biri'), L('Two', 'İkisi'), L('All three', 'Üçü de')];
+    let r = fast === 3 ? L('All three rates lie above 100 bpm: The rhythm counts as tachycardia.', "Üç hızın üçü de 100 atım/dk değerinin üzerindedir: Ritim taşikardi olarak değerlendirilmektedir.")
+      : fast ? L(`${W[fast]} of the three rates ${fast === 1 ? 'lies' : 'lie'} above 100 bpm: In ${fast === 1 ? 'this cycle' : 'these cycles'}, the rate counts as tachycardia.`, `Üç hızdan ${W[fast].toLowerCase()} 100 atım/dk değerinin üzerindedir: ${fast === 1 ? 'Bu döngüde' : 'Bu döngülerde'} hız taşikardi olarak değerlendirilmektedir.`)
+      : L('None of the rates lies above 100 bpm, so there is no tachycardia.', 'Hızlardan hiçbiri 100 atım/dk değerinin üzerinde olmadığı için taşikardi bulunmamaktadır.');
+    if (slow) r += ' ' + (slow === 3 ? L('All three rates lie below 50 bpm, the limit of sinus bradycardia in the 2018 guideline of the ACC, the AHA and the HRS.', "Üç hızın üçü de ACC, AHA ve HRS'nin 2018 kılavuzundaki sinüs bradikardisi sınırı olan 50 atım/dk değerinin altındadır.")
+      : L(`${W[slow]} of the three rates ${slow === 1 ? 'lies' : 'lie'} below 50 bpm, the limit of sinus bradycardia in the 2018 guideline of the ACC, the AHA and the HRS.`, `Üç hızdan ${W[slow].toLowerCase()}, ACC, AHA ve HRS'nin 2018 kılavuzundaki sinüs bradikardisi sınırı olan 50 atım/dk değerinin altındadır.`));
+    return [
+      {t: L('One minute in milliseconds', 'Bir dakikanın milisaniye karşılığı'),
+       x: L('The RR intervals are in milliseconds, so the minute is written in milliseconds too.', 'RR aralıkları milisaniye cinsinden olduğu için dakika da milisaniyeye çevrilmektedir.'),
+       m: TeX`1\ ${TT(L('min', 'dk'))} = 60\ \text{s} = 60 \times 1000\ \text{ms} = 60\,000\ \text{ms}`},
+      {t: L('The heart rate of the first interval', 'Birinci aralığın kalp hızı'),
+       x: L('The minute is divided by the duration of one cycle.', 'Dakika, bir döngünün süresine bölünmektedir.'),
+       m: TeX`HR_1 = \frac{60\,000}{RR_1} = \frac{60\,000}{${N(r1, 0)}} = ${N(h1, 1)}` + UT(BPM),
+       q: {label: L('Heart rate of the first interval, one decimal:', 'Birinci aralığın kalp hızı, bir ondalık basamakla:'), ans: h1, tol: 0.051}},
+      {t: L('The other two intervals', 'Diğer iki aralık'),
+       x: L('In the program, a loop repeats the same division for every interval of the list.', 'Programda bir döngü aynı bölme işlemini listedeki her aralık için yinelemektedir.'),
+       m: TeX`\begin{aligned} HR_2 &= \frac{60\,000}{${N(r2, 0)}} = ${N(h2, 1)}` + UT(BPM) + TeX` \\ HR_3 &= \frac{60\,000}{${N(r3, 0)}} = ${N(h3, 1)}` + UT(BPM) + TeX` \end{aligned}`,
+       q: {label: L('Heart rate of the third interval, one decimal:', 'Üçüncü aralığın kalp hızı, bir ondalık basamakla:'), ans: h3, tol: 0.051}},
+      {t: L('Comparison with the limits', 'Sınırlarla karşılaştırma'),
+       x: L('Each rate is compared with 100 bpm, the limit of the lecture, and with 50 bpm.', 'Her hız, konu anlatımındaki sınır olan 100 atım/dk ile ve 50 atım/dk ile karşılaştırılmaktadır.'),
+       m: TeX`\begin{gathered} ` + [cmp(1, h1), cmp(2, h2), cmp(3, h3)].join(' \\\\ ') + TeX` \end{gathered}`,
+       r: r}
+    ];
+  }
+});
+
+/* 2. Mean and standard deviation */
+partSteps('sc-2', {
+  inputs: ['a', 'b', 'c', 'd', 'e'].map((k, i) => ({key: k, label: L(`LVEF of patient ${i + 1}`, `${i + 1}. hastanın LVEF değeri`), min: 15, max: 80, step: 1, value: [61, 65, 59, 66, 54][i], unit: '%'})),
+  presets: [
+    {label: LEC, values: {a: 61, b: 65, c: 59, d: 66, e: 54}},
+    {label: L('Reduced ejection fraction', 'Düşük ejeksiyon fraksiyonu'), values: {a: 35, b: 28, c: 40, d: 31, e: 25}},
+    {label: L('One patient far from the others', 'Diğerlerinden uzak bir hasta'), values: {a: 61, b: 65, c: 59, d: 66, e: 25}}],
+  calc: v => {
+    const x = [v.a, v.b, v.c, v.d, v.e], s = sum(x), mean = R(s / 5, 1);
+    const dev = x.map(t => R(t - mean, 1)), sq = dev.map(t => R(t * t, 2)), ss = R(sum(sq), 2);
+    const vr = R(ss / 4, 2), sd = R(Math.sqrt(vr), 2), vr0 = R(ss / 5, 2), sd0 = R(Math.sqrt(vr0), 2);
+    const lo = R(mean - sd, 2), hi = R(mean + sd, 2), inside = x.filter(t => t >= lo && t <= hi).length;
+    return {x, s, mean, dev, sq, ss, vr, sd, vr0, sd0, lo, hi, inside, dsum: R(sum(dev), 1)};
+  },
+  steps: (v, Q) => [
+    {t: L('The sum of the values', 'Değerlerin toplamı'),
+     m: TeX`\sum_{i=1}^{5} x_i = ` + Q.x.map(t => NS(t, 0)).join(' + ') + TeX` = ${NS(Q.s, 0)}`},
+    {t: L('The mean', 'Ortalama'),
+     x: L('The sum is divided by the number of patients, \\(n = 5\\).', 'Toplam, hasta sayısına, yani \\(n = 5\\) değerine bölünmektedir.'),
+     m: TeX`\bar{x} = \frac{${NS(Q.s, 0)}}{5} = ${N(Q.mean, 1)}`,
+     q: {label: L('Mean, one decimal:', 'Ortalama, bir ondalık basamakla:'), ans: Q.mean, tol: 0.051}},
+    {t: L('The deviations from the mean', 'Ortalamadan farklar'),
+     x: L('The mean is subtracted from each value. The deviations add up to zero, so their plain average says nothing about the spread.', 'Her değerden ortalama çıkarılmaktadır. Farkların toplamı sıfırdır; bu nedenle farkların doğrudan ortalaması yayılım hakkında bilgi vermemektedir.'),
+     m: TeX`x_i - \bar{x}:\quad ` + Q.dev.map(t => NB(NS(t, 1))).join(AS) + TeX`${QS}\sum_{i=1}^{5} (x_i - \bar{x}) = ${NS(Q.dsum, 1)}`},
+    {t: L('The squared deviations and their sum', 'Farkların kareleri ve toplamları'),
+     m: TeX`\sum_{i=1}^{5} (x_i - \bar{x})^2 = ` + Q.sq.map(t => NS(t, 2)).join(' + ') + TeX` = ${NS(Q.ss, 2)}`},
+    {t: L('The variance', 'Varyans'),
+     x: L('The sum of squares is divided by \\(n - 1 = 4\\).', 'Kareler toplamı \\(n - 1 = 4\\) değerine bölünmektedir.'),
+     m: TeX`s^2 = \frac{${NS(Q.ss, 2)}}{5 - 1} = ${NS(Q.vr, 2)}`,
+     q: {label: L('Variance, two decimals:', 'Varyans, iki ondalık basamakla:'), ans: Q.vr, tol: 0.006}},
+    {t: L('The standard deviation', 'Standart sapma'),
+     x: L('The square root returns to the unit of the variable, percent.', 'Karekök, yeniden değişkenin birimini, yani yüzdeyi vermektedir.'),
+     m: TeX`s = \sqrt{${NS(Q.vr, 2)}} = ${N(Q.sd, 2)}`,
+     q: {label: L('Standard deviation, two decimals:', 'Standart sapma, iki ondalık basamakla:'), ans: Q.sd, tol: 0.006}},
+    {t: L('One standard deviation around the mean', 'Ortalamanın çevresinde bir standart sapma'),
+     m: TeX`\bar{x} \pm s = ${N(Q.mean, 1)} \pm ${N(Q.sd, 2)}: \quad \left[${NB(N(Q.lo, 2))}${AS}${NB(N(Q.hi, 2))}\right]`,
+     r: L(`${Q.inside} of the 5 values lie in this band.`, `Beş değerden ${Q.inside} tanesi bu bandın içindedir.`)},
+    {t: L('With n instead of n − 1', 'n − 1 yerine n ile'),
+     x: L('NumPy divides by \\(n\\) unless <code>ddof=1</code> is given; pandas divides by \\(n - 1\\).', 'NumPy, <code>ddof=1</code> verilmedikçe \\(n\\) ile, pandas ise \\(n - 1\\) ile bölmektedir.'),
+     m: TeX`\sqrt{\frac{${NS(Q.ss, 2)}}{5}} = \sqrt{${NS(Q.vr0, 2)}} = ${N(Q.sd0, 2)}`,
+     r: L(`<code>np.std(x)</code> gives ${T(Q.sd0, 2)}, while the pandas method <code>std()</code> gives ${T(Q.sd, 2)}.`, `<code>np.std(x)</code> ${T(Q.sd0, 2)} değerini, pandas'taki <code>std()</code> metodu ise ${T(Q.sd, 2)} değerini vermektedir.`)}
+  ],
+  viz: {aspect: 0.24, label: L('The five values, their mean and the band of one standard deviation', 'Beş değer, ortalamaları ve bir standart sapma genişliğindeki bant'),
+    legend: () => [[L('values', 'değerler'), 'var(--blue)'], [L('mean', 'ortalama'), 'var(--accent)'], [L('mean ± one standard deviation', 'ortalama ± bir standart sapma'), band('var(--accent)')]],
+    draw: (ctx, w, hh, v, Q, k) => {
+      const c = COL(), F = frame(ctx, w, hh, {x0: 10, x1: 90, y0: 0, y1: 6, xt: ticks(10, 90, 10), yt: [], xl: 'LVEF (%)', pad: {l: 14, r: 14, t: 8, b: 34}});
+      if (k >= 6) { ctx.save(); ctx.fillStyle = c.accent; ctx.globalAlpha = 0.14; ctx.fillRect(F.X(Q.lo), F.Y(6), F.X(Q.hi) - F.X(Q.lo), F.Y(0) - F.Y(6)); ctx.restore(); }
+      if (k >= 1) line(ctx, [[F.X(Q.mean), F.Y(0)], [F.X(Q.mean), F.Y(6)]], c.accent, 2);
+      Q.x.forEach((t, i) => { const y = F.Y(i + 1);
+        if (k >= 2) line(ctx, [[F.X(Q.mean), y], [F.X(t), y]], c.steel, 1, [3, 3]);
+        dot(ctx, F.X(t), y, 5, c.blue); });
+    }}
+});
+
+/* 3. Sampling */
+const FS = [100, 250, 360, 500, 1000];
+partSteps('sc-3', {
+  inputs: [
+    {key: 'hr', label: L('Heart rate', 'Kalp hızı'), min: 40, max: 180, step: 1, value: 85, unit: BPM},
+    {key: 'fs', label: L('Sampling frequency', 'Örnekleme frekansı'), options: FS.map(f => f + ' Hz'), value: 3},
+    {key: 'n', label: L('Sample number n', 'Örnek numarası n'), min: 0, max: 4999, step: 1, value: 886}],
+  presets: [
+    {label: L('VC-0317 at 500 Hz', 'VC-0317, 500 Hz'), values: {hr: 85, fs: 3, n: 886}},
+    {label: L('VC-0317 at 360 Hz', 'VC-0317, 360 Hz'), values: {hr: 85, fs: 2, n: 886}},
+    {label: L('Too slow: 100 Hz', 'Çok yavaş: 100 Hz'), values: {hr: 85, fs: 0, n: 886}}],
+  calc: v => {
+    const fs = FS[v.fs], rr = R(60 / v.hr, 3), dt = R(1 / fs, 5), dtms = R(1000 / fs, 2), Nf = R(rr * fs, 2), Nr = Math.round(Nf);
+    const last = 10 * fs - 1, n = Math.min(v.n, last), tn = R(n / fs, 4), tl = R(last / fs, 4);
+    return {fs, rr, dt, dtms, Nf, Nr, n, clipped: v.n > last, tn, last, tl};
+  },
+  steps: (v, Q) => [
+    {t: L('The RR interval', 'RR aralığı'),
+     x: L('The heart rate gives the duration of one cycle in seconds.', 'Kalp hızından bir döngünün saniye cinsinden süresi bulunmaktadır.'),
+     m: TeX`RR = \frac{60}{HR} = \frac{60}{${NS(v.hr, 0)}} = ${N(Q.rr, 3)}\ \text{s}`,
+     q: {label: L('RR interval in seconds, three decimals:', 'Saniye cinsinden RR aralığı, üç ondalık basamakla:'), ans: Q.rr, tol: 0.0006}},
+    {t: L('The time between two samples', 'İki örnek arasındaki süre'),
+     m: TeX`\Delta t = \frac{1}{f_s} = \frac{1}{${NS(Q.fs, 0)}} = ${NS(Q.dt, 5)}\ \text{s} = ${NS(Q.dtms, 2)}\ \text{ms}`},
+    {t: L('The number of samples in the RR interval', 'RR aralığındaki örnek sayısı'),
+     m: TeX`N = \Delta T \cdot f_s = ${N(Q.rr, 3)} \times ${NS(Q.fs, 0)} = ${NS(Q.Nf, 2)}` + (Q.Nf !== Q.Nr ? TeX` \approx ${NS(Q.Nr, 0)}` : ''),
+     q: {label: L('Number of samples, two decimals:', 'Örnek sayısı, iki ondalık basamakla:'), ans: Q.Nf, tol: 0.006},
+     r: Q.Nf === Q.Nr ? L(`One RR interval spans ${TS(Q.Nr, 0)} samples, that is, ${TS(Q.Nr, 0)} rows of the file.`, `Bir RR aralığı ${TS(Q.Nr, 0)} örnekten, yani dosyadaki ${TS(Q.Nr, 0)} satırdan oluşmaktadır.`)
+       : L(`The product is not a whole number: One RR interval spans about ${TS(Q.Nr, 0)} samples.`, `Çarpım tam sayı değildir: Bir RR aralığı yaklaşık ${TS(Q.Nr, 0)} örnekten oluşmaktadır.`)},
+    {t: L('The time of sample n', 'n numaralı örneğin zamanı'),
+     x: Q.clipped ? L(`A recording of 10 s at ${Q.fs} Hz ends with sample ${TS(Q.last, 0)}, so this last sample is used.`, `${Q.fs} Hz'de kaydedilmiş 10 saniyelik bir kayıt ${TS(Q.last, 0)} numaralı örnekle bittiği için bu son örnek kullanılmaktadır.`)
+       : L('Counting starts with sample 0, which is taken at \\(t = 0\\).', 'Sayma, \\(t = 0\\) anında alınan 0 numaralı örnekle başlamaktadır.'),
+     m: TeX`t_{${NS(Q.n, 0)}} = \frac{n}{f_s} = \frac{${NS(Q.n, 0)}}{${NS(Q.fs, 0)}} = ${NS(Q.tn, 4)}\ \text{s}`},
+    {t: L('The whole recording of 10 seconds', '10 saniyelik kaydın tamamı'),
+     m: TeX`10 \times ${NS(Q.fs, 0)} = ${NS(10 * Q.fs, 0)}\ ${TT(L('samples', 'örnek'))}${QS}t_{${NS(Q.last, 0)}} = \frac{${NS(Q.last, 0)}}{${NS(Q.fs, 0)}} = ${NS(Q.tl, 4)}\ \text{s}`,
+     r: L(`The samples are numbered from 0 to ${TS(Q.last, 0)}, and the last one lies just before 10 s.`, `Örneklerin numaraları 0 ile ${TS(Q.last, 0)} arasındadır ve son örnek 10 saniyenin hemen öncesindedir.`)}
+  ],
+  viz: {aspect: 0.3, label: L('One RR interval of an ECG with the samples of the chosen sampling frequency', 'Seçilen örnekleme frekansındaki örneklerle bir EKG\'nin bir RR aralığı'),
+    legend: () => [[L('ECG', 'EKG'), 'var(--steel)'], [L('samples', 'örnekler'), 'var(--accent)']],
+    draw: (ctx, w, hh, v, Q, k) => {
+      const c = COL(), rr = Q.rr, t0 = 0.205, e = t => beat(t, rr) + beat(t - rr, rr) + beat(t + rr, rr);
+      const F = frame(ctx, w, hh, {x0: t0 - 0.02, x1: t0 + rr + 0.02, y0: -0.4, y1: 1.25, xt: ticks(t0 - 0.02, t0 + rr + 0.02, rr > 1 ? 0.2 : 0.1), dx: 1, yt: [-0.4, 0, 0.4, 0.8, 1.2], dy: 1, xl: L('time (s)', 'zaman (s)'), yl: 'mV', pad: {t: 22}});
+      const pts = []; for (let i = 0; i <= 600; i++) { const t = t0 - 0.02 + (rr + 0.04) * i / 600; pts.push([F.X(t), F.Y(e(t))]); }
+      line(ctx, pts, c.steel, 1.4);
+      if (k >= 1) for (let n = Math.ceil(t0 * Q.fs); n / Q.fs <= t0 + rr; n++) { const t = n / Q.fs; dot(ctx, F.X(t), F.Y(e(t)), Q.fs >= 500 ? 1.6 : 2.6, c.accent); }
+      if (k >= 2) { const y = F.Y(1.25) - 10; line(ctx, [[F.X(t0), y], [F.X(t0 + rr), y]], c.blue, 1.5);
+        line(ctx, [[F.X(t0), y - 4], [F.X(t0), y + 4]], c.blue, 1.5); line(ctx, [[F.X(t0 + rr), y - 4], [F.X(t0 + rr), y + 4]], c.blue, 1.5);
+        label(ctx, 'RR = ' + T(rr, 3) + ' s, N ≈ ' + TS(Q.Nr, 0), F.X(t0 + rr / 2), y - 9, c.blue, 'center'); }
+    }}
+});
+
+/* 4. The voltage of a lead */
+const LEADS = [['I', 'D1', [1, 0, 0], 0, 1], ['II', 'D2', [0.5, 0.866, 0], 60, 1], ['III', 'D3', [-0.5, 0.866, 0], 120, 1],
+  ['aVR', 'aVR', [-0.75, -0.433, 0], -150, 0.866], ['aVL', 'aVL', [0.75, -0.433, 0], -30, 0.866], ['aVF', 'aVF', [0, 0.866, 0], 90, 0.866], ['V1', 'V1', [-0.507, 0, 1.088], null, null]];
+const lname = i => L(LEADS[i][0], LEADS[i][1]);
+partSteps('sc-4', {
+  inputs: [
+    {key: 'lead', label: L('Lead', 'Derivasyon'), options: LEADS.map((x, i) => lname(i)), value: 1},
+    {key: 'hx', label: L('Hx, toward the left', 'Hx, sola doğru'), min: -1.5, max: 1.5, step: 0.1, value: 0.6, d: 1, unit: 'mV'},
+    {key: 'hy', label: L('Hy, toward the feet', 'Hy, ayaklara doğru'), min: -1.5, max: 1.5, step: 0.1, value: 0.8, d: 1, unit: 'mV'},
+    {key: 'hz', label: L('Hz, toward the front', 'Hz, öne doğru'), min: -1.5, max: 1.5, step: 0.1, value: -0.2, d: 1, unit: 'mV'}],
+  presets: [
+    {label: L('Lecture, lead II', 'Konu anlatımı, D2'), values: {lead: 1, hx: 0.6, hy: 0.8, hz: -0.2}},
+    {label: L('Lecture, lead V1', 'Konu anlatımı, V1'), values: {lead: 6, hx: 0.6, hy: 0.8, hz: -0.2}},
+    {label: L('Lecture, lead aVR', 'Konu anlatımı, aVR'), values: {lead: 3, hx: 0.6, hy: 0.8, hz: -0.2}}],
+  calc: v => {
+    const Lv = LEADS[v.lead][2], H = [R(v.hx, 1), R(v.hy, 1), R(v.hz, 1)];
+    const p = Lv.map((l, i) => R(l * H[i], 3)), V = R(sum(p), 3);
+    const sqL = R(sum(Lv.map(l => l * l)), 3), lenL = R(Math.sqrt(sqL), 3), sqH = R(sum(H.map(t => t * t)), 2), lenH = R(Math.sqrt(sqH), 3);
+    const cos = lenH > 0 ? R(V / (lenL * lenH), 3) : null, th = cos == null ? null : R(deg(Math.acos(clamp(cos, -1, 1))), 1);
+    const vI = R(H[0], 3), a = R(-0.5 * H[0], 3), b = R(0.5 * H[0], 3), cy = R(0.866 * H[1], 3);
+    return {Lv, H, p, V, sqL, lenL, sqH, lenH, cos, th, vI, vIII: R(a + cy, 3), vII: R(b + cy, 3), a, b, cy};
+  },
+  steps: (v, Q) => {
+    const nm = LEADS[v.lead][0], ang = LEADS[v.lead][3], st = LEADS[v.lead][4];
+    const orig = ang == null ? L('The lead vector of V1 in the virtual clinic points to the right and to the front of the chest.', 'Sanal klinikteki V1 derivasyon vektörü sağa ve göğsün önüne doğru yönelmektedir.')
+      : L(`Lead ${lname(v.lead)} lies at ${ang}° in the frontal plane with the strength ${T(st, 3)}.`, `${lname(v.lead)} derivasyonu frontal düzlemde ${ang}° açısında yer almaktadır ve gücü ${T(st, 3)} değerindedir.`);
+    const sgn = Q.V > 0.0005 ? L('The voltage is positive: The vector points along the lead, and the lead records a positive deflection.', 'Gerilim pozitiftir: Vektör derivasyon yönündedir ve derivasyonda pozitif bir defleksiyon görülmektedir.')
+      : Q.V < -0.0005 ? L('The voltage is negative: The vector points away from the lead, and the lead records a negative deflection.', 'Gerilim negatiftir: Vektör derivasyonun ters yönündedir ve derivasyonda negatif bir defleksiyon görülmektedir.')
+      : L('The voltage is zero: The vector is perpendicular to the lead, and the lead records almost nothing.', 'Gerilim sıfırdır: Vektör derivasyona diktir ve derivasyonda neredeyse hiçbir şey kaydedilmemektedir.');
+    const cc = ['x', 'y', 'z'];
+    return [
+      {t: L('The lead vector and the heart vector', 'Derivasyon vektörü ve kalp vektörü'), x: orig,
+       m: TeX`\mathbf{L}_{${nm}} = ${VEC(Q.Lv, 3)}${QS}\mathbf{H} = ${VEC(Q.H, 1)}\ \text{mV}`},
+      {t: L('The products of the matching components', 'Karşılık gelen bileşenlerin çarpımları'),
+       m: TeX`\begin{aligned} ` + cc.map((s, i) => TeX`L_${s} H_${s} &= ${PS(Q.Lv[i], 3)} \times ${PS(Q.H[i], 1)} = ${NS(Q.p[i], 3)}`).join(' \\\\ ') + TeX` \end{aligned}`},
+      {t: L('The sum: the voltage of the lead', 'Toplam: Derivasyonun gerilimi'),
+       m: TeX`V_{${nm}} = ${NS(Q.p[0], 3)}${SS(Q.p[1], 3)}${SS(Q.p[2], 3)} = ${N(Q.V, 3)}\ \text{mV}`,
+       q: {label: L('Voltage of the lead in mV, three decimals:', 'Derivasyonun gerilimi (mV), üç ondalık basamakla:'), ans: Q.V, tol: 0.0006}},
+      {t: L('The lengths of the two vectors', 'İki vektörün uzunlukları'),
+       m: TeX`\begin{aligned} |\mathbf{L}| &= \sqrt{` + Q.Lv.map(l => PS(l, 3) + '^2').join(' + ') + TeX`} = ${N(Q.lenL, 3)} \\ |\mathbf{H}| &= \sqrt{` + Q.H.map(t => PS(t, 1) + '^2').join(' + ') + TeX`} = \sqrt{${NS(Q.sqH, 2)}} = ${N(Q.lenH, 3)}\ \text{mV} \end{aligned}`},
+      {t: L('The angle between the vectors', 'Vektörler arasındaki açı'),
+       x: L('The angle form of the dot product, solved for the cosine.', 'Skaler çarpımın açılı biçimi kosinüs için çözülmektedir.'),
+       m: Q.cos == null ? TeX`|\mathbf{H}| = 0` : TeX`\cos\theta = \frac{V_{${nm}}}{|\mathbf{L}|\,|\mathbf{H}|} = \frac{${N(Q.V, 3)}}{${N(Q.lenL, 3)} \times ${N(Q.lenH, 3)}} = ${N(Q.cos, 3)}${QS}\theta = \arccos(${N(Q.cos, 3)}) = ${N(Q.th, 1)}°`,
+       r: sgn},
+      {t: L("A check with Einthoven's law", 'Einthoven yasasıyla denetim'),
+       x: L('The same vector in leads I, II and III: \\(V_{II} = V_{I} + V_{III}\\).', 'Aynı vektörün D1, D2 ve D3 derivasyonlarındaki gerilimleri: \\(V_{II} = V_{I} + V_{III}\\).'),
+       m: TeX`\begin{aligned} V_{I} &= ${NS(Q.vI, 3)}${QD}V_{III} = ${NS(Q.a, 3)}${SS(Q.cy, 3)} = ${N(Q.vIII, 3)}${QD}V_{II} = ${NS(Q.b, 3)}${SS(Q.cy, 3)} = ${N(Q.vII, 3)} \\ V_{I} + V_{III} &= ${NS(Q.vI, 3)}${SS(Q.vIII, 3)} = ${N(R(Q.vI + Q.vIII, 3), 3)} = V_{II} \end{aligned}`}
+    ];
+  },
+  viz: {aspect: 0.5, label: L('The heart vector and the chosen lead in the frontal and in the horizontal plane', 'Kalp vektörü ve seçilen derivasyon, frontal ve yatay düzlemde'),
+    legend: () => [[L('heart vector', 'kalp vektörü'), 'var(--accent)'], [L('chosen lead', 'seçilen derivasyon'), 'var(--blue)'], [L('projection', 'izdüşüm'), 'var(--orange)']],
+    draw: (ctx, w, hh, v, Q, k) => {
+      const c = COL(), pw = w / 2, r = Math.min(pw, hh) * 0.33, sc = r / 1.5, sel = v.lead;
+      const panel = (cx, cy, title, words, leads, hv) => {
+        label(ctx, title, cx, 12, c.steel, 'center');
+        ctx.save(); ctx.strokeStyle = c.line; ctx.beginPath(); ctx.arc(cx, cy, r * 1.08, 0, 2 * Math.PI); ctx.stroke(); ctx.restore();
+        words.forEach(([s, x, y, al]) => label(ctx, s, cx + x * r, cy + y * r, c.steel, al));
+        leads.forEach(([i, ux, uy]) => { const on = i === sel, l = Math.hypot(ux, uy); if (l < 1e-6) return;
+          const ex = ux / l, ey = uy / l;
+          line(ctx, [[cx - ex * r, cy - ey * r], [cx + ex * r, cy + ey * r]], on ? c.blue : c.line, on ? 2.4 : 1, on ? null : [4, 4]);
+          label(ctx, lname(i), cx + ex * r * 1.2, cy + ey * r * 1.2, on ? c.blue : c.steel, 'center'); });
+        const [hx, hy] = hv; arrow(ctx, cx, cy, cx + hx * sc, cy + hy * sc, c.accent, 2.4);
+        const own = leads.find(x => x[0] === sel);
+        if (own && k >= 2) { const l = Math.hypot(own[1], own[2]); if (l > 1e-6) { const ex = own[1] / l, ey = own[2] / l, d = hx * ex + hy * ey;
+          line(ctx, [[cx + hx * sc, cy + hy * sc], [cx + d * ex * sc, cy + d * ey * sc]], c.orange, 1.4, [4, 3]);
+          line(ctx, [[cx, cy], [cx + d * ex * sc, cy + d * ey * sc]], c.orange, 4); } }
+      };
+      const fr = [0, 1, 2, 3, 4, 5].map(i => [i, LEADS[i][2][0], LEADS[i][2][1]]);
+      panel(pw * 0.5, hh * 0.55, L('Frontal plane', 'Frontal düzlem'), [], fr, [Q.H[0], Q.H[1]]);
+      const hz = [[6, LEADS[6][2][0], -LEADS[6][2][2]]].concat(sel < 6 ? [[sel, LEADS[sel][2][0], 0]] : []);
+      panel(pw * 1.5, hh * 0.55, L('Horizontal plane', 'Yatay düzlem'), [[L('left →', 'sol →'), 0.95, 0.13, 'right'], [L('↑ front', '↑ ön'), 0.06, -0.9, 'left']], hz, [Q.H[0], -Q.H[2]]);
+    }}
+});
+
+/* 5. The frontal QRS axis */
+const axisClass = a => a == null ? L('undefined: Both components are zero.', 'tanımsızdır: İki bileşen de sıfırdır.')
+  : a >= -30 && a <= 90 ? L('a normal axis', 'normal bir eksendir')
+  : a < -30 && a >= -45 ? L('a moderate left axis deviation', 'orta derecede sol eksen sapmasıdır')
+  : a < -45 && a >= -90 ? L('a marked left axis deviation', 'belirgin sol eksen sapmasıdır')
+  : a > 90 && a <= 120 ? L('a moderate right axis deviation', 'orta derecede sağ eksen sapmasıdır')
+  : a > 120 ? L('a marked right axis deviation', 'belirgin sağ eksen sapmasıdır')
+  : L('between −90° and −180°, outside the adult ranges of the recommendations', '−90° ile −180° arasındadır ve önerilerdeki erişkin aralıklarının dışında kalmaktadır');
+partSteps('sc-5', {
+  inputs: [
+    {key: 'vi', label: L('Net QRS voltage of lead I', 'D1 derivasyonundaki net QRS gerilimi'), min: -1.5, max: 1.5, step: 0.01, value: 0.6, d: 2, unit: 'mV'},
+    {key: 'vf', label: L('Net QRS voltage of aVF', 'aVF derivasyonundaki net QRS gerilimi'), min: -1.5, max: 1.5, step: 0.001, value: 0.693, d: 3, unit: 'mV'}],
+  presets: [
+    {label: LEC, values: {vi: 0.6, vf: 0.693}},
+    {label: L('Left axis deviation', 'Sol eksen sapması'), values: {vi: 0.5, vf: -0.6}},
+    {label: L('Right axis deviation', 'Sağ eksen sapması'), values: {vi: -0.3, vf: 0.8}}],
+  calc: v => {
+    const hx = R(v.vi, 2), hy = R(v.vf / 0.866, 3); let ratio = null, at = null, a = null;
+    if (hx !== 0) { ratio = R(hy / hx, 3); at = R(deg(Math.atan(ratio)), 1); a = hx > 0 ? at : (hy >= 0 ? R(at + 180, 1) : R(at - 180, 1)); }
+    else if (hy !== 0) a = hy > 0 ? 90 : -90;
+    return {hx, hy, ratio, at, a};
+  },
+  steps: (v, Q) => {
+    const quad = Q.hx > 0 ? (Q.hy >= 0 ? TeX`0° \le \alpha < 90°` : TeX`-90° < \alpha < 0°`) : Q.hx < 0 ? (Q.hy >= 0 ? TeX`90° < \alpha \le 180°` : TeX`-180° < \alpha < -90°`) : (Q.hy > 0 ? TeX`\alpha = 90°` : Q.hy < 0 ? TeX`\alpha = -90°` : TeX`\text{—}`);
+    const corr = Q.hx > 0 ? L('Because \\(H_x > 0\\), the arctangent is already the angle.', '\\(H_x > 0\\) olduğu için arktanjant doğrudan açıyı vermektedir.')
+      : Q.hx < 0 ? (Q.hy >= 0 ? L('Because \\(H_x < 0\\) and \\(H_y \\ge 0\\), 180° is added.', '\\(H_x < 0\\) ve \\(H_y \\ge 0\\) olduğu için 180° eklenmektedir.') : L('Because \\(H_x < 0\\) and \\(H_y < 0\\), 180° is subtracted.', '\\(H_x < 0\\) ve \\(H_y < 0\\) olduğu için 180° çıkarılmaktadır.'))
+      : L('Because \\(H_x = 0\\), the vector lies on the vertical axis.', '\\(H_x = 0\\) olduğu için vektör dikey eksen üzerindedir.');
+    const am = Q.hx > 0 ? TeX`\alpha = \operatorname{atan2}(${NB(N(Q.hy, 3))}${AS}${NB(NS(Q.hx, 2))}) = ${N(Q.a, 1)}°`
+      : Q.hx < 0 ? TeX`\alpha = \operatorname{atan2}(${NB(N(Q.hy, 3))}${AS}${NB(NS(Q.hx, 2))}) = ${N(Q.at, 1)}° ${Q.hy >= 0 ? '+' : '-'} 180° = ${N(Q.a, 1)}°`
+      : (Q.a == null ? TeX`\alpha\ ${TT(L('is undefined', 'tanımsız'))}` : TeX`\alpha = ${N(Q.a, 0)}°`);
+    return [
+      {t: L('The x component', 'x bileşeni'), x: L('Lead I points to the left, along the \\(x\\) axis.', 'D1 derivasyonu \\(x\\) ekseni boyunca sola yönelmektedir.'),
+       m: TeX`H_x = V_{I} = ${NS(Q.hx, 2)}\ \text{mV}`},
+      {t: L('The y component', 'y bileşeni'), x: L('The net voltage of aVF is divided by the strength of the lead.', 'aVF derivasyonundaki net gerilim derivasyonun gücüne bölünmektedir.'),
+       m: TeX`H_y = \frac{V_{aVF}}{${N(0.866, 3)}} = \frac{${N(v.vf, 3)}}{${N(0.866, 3)}} = ${N(Q.hy, 3)}\ \text{mV}`,
+       q: {label: L('Hy in mV, three decimals:', 'mV cinsinden Hy, üç ondalık basamakla:'), ans: Q.hy, tol: 0.0006}},
+      {t: L('The quarter of the circle', 'Çemberin çeyreği'), x: L('The signs of the two components decide the quarter in which the axis lies.', 'Eksenin hangi çeyrekte olduğunu iki bileşenin işaretleri belirlemektedir.'),
+       m: TeX`H_x ${Q.hx > 0 ? '> 0' : Q.hx < 0 ? '< 0' : '= 0'}${QD}H_y ${Q.hy > 0 ? '> 0' : Q.hy < 0 ? '< 0' : '= 0'} \quad \Rightarrow \quad ` + quad},
+      {t: L('The arctangent of the ratio', 'Oranın arktanjantı'),
+       m: Q.hx !== 0 ? TeX`\arctan\frac{H_y}{H_x} = \arctan\frac{${N(Q.hy, 3)}}{${NS(Q.hx, 2)}} = \arctan(${N(Q.ratio, 3)}) = ${N(Q.at, 1)}°` : TeX`\frac{H_y}{H_x}\ ${TT(L('is not defined', 'tanımsızdır'))}`},
+      {t: L('The axis', 'Eksen'), x: corr, m: am,
+       q: Q.a == null ? null : {label: L('Axis in degrees, one decimal:', 'Derece cinsinden eksen, bir ondalık basamakla:'), ans: Q.a, tol: 0.051}},
+      {t: L('The classification', 'Sınıflandırma'),
+       x: L('Adult ranges of the recommendations of the AHA, the ACCF and the HRS.', 'AHA, ACCF ve HRS önerilerindeki erişkin aralıkları.'),
+       m: TeX`\begin{gathered} -30° \le \alpha \le 90°:\ ${TT(L('normal axis', 'normal eksen'))} \\ -90° \le \alpha < -30°:\ ${TT(L('left axis deviation', 'sol eksen sapması'))} \\ 90° < \alpha \le 180°:\ ${TT(L('right axis deviation', 'sağ eksen sapması'))} \end{gathered}`,
+       r: Q.a == null ? L('The axis is undefined.', 'Eksen tanımsızdır.') : L(`An axis of ${T(Q.a, 1)}° is ${axisClass(Q.a)}.`, `${T(Q.a, 1)}° değerindeki eksen ${axisClass(Q.a)}.`)}
+    ];
+  },
+  viz: {aspect: 0.5, label: L('The axis on the circle of the frontal plane with the adult ranges', 'Erişkin aralıklarıyla birlikte frontal düzlemin çemberi üzerindeki eksen'),
+    legend: () => [[L('normal', 'normal'), band('var(--ok)')], [L('left axis deviation', 'sol eksen sapması'), band('var(--orange)')], [L('right axis deviation', 'sağ eksen sapması'), band('var(--blue)')], [L('axis', 'eksen'), 'var(--accent)']],
+    draw: (ctx, w, hh, v, Q, k) => {
+      const c = COL(), cx = w / 2, cy = hh / 2 + 4, r = Math.min(w, hh) * 0.38, rad = d => d * Math.PI / 180;
+      const sector = (a0, a1, col) => { ctx.save(); ctx.fillStyle = col; ctx.globalAlpha = 0.16; ctx.beginPath(); ctx.moveTo(cx, cy); ctx.arc(cx, cy, r, rad(a0), rad(a1)); ctx.closePath(); ctx.fill(); ctx.restore(); };
+      sector(-30, 90, c.ok); sector(-90, -30, c.orange); sector(90, 180, c.blue);
+      ctx.save(); ctx.strokeStyle = c.line; ctx.beginPath(); ctx.arc(cx, cy, r, 0, 2 * Math.PI); ctx.stroke(); ctx.restore();
+      line(ctx, [[cx - r, cy], [cx + r, cy]], c.line, 1); line(ctx, [[cx, cy - r], [cx, cy + r]], c.line, 1);
+      [[0, '0° (I)'], [90, '90° (aVF)'], [180, '180°'], [-90, '−90°'], [-30, '−30°'], [120, '120°'], [-45, '−45°']].forEach(([a, s]) => {
+        const x = cx + Math.cos(rad(a)) * (r + 16), y = cy + Math.sin(rad(a)) * (r + 12);
+        label(ctx, a === 0 ? L(s, '0° (D1)') : s, x, y, c.steel, Math.abs(Math.cos(rad(a))) < 0.3 ? 'center' : Math.cos(rad(a)) > 0 ? 'left' : 'right'); });
+      if (Q.a == null) return;
+      const m = Math.hypot(Q.hx, Q.hy), sc = r * 0.9 / Math.max(m, 1e-6), ex = cx + Q.hx * sc, ey = cy + Q.hy * sc;
+      if (k >= 1) { line(ctx, [[ex, ey], [ex, cy]], c.steel, 1, [3, 3]); line(ctx, [[ex, ey], [cx, ey]], c.steel, 1, [3, 3]); }
+      if (k >= 4) { ctx.save(); ctx.strokeStyle = c.accent; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(cx, cy, r * 0.28, 0, rad(Q.a), Q.a < 0); ctx.stroke(); ctx.restore();
+        label(ctx, T(Q.a, 1) + '°', cx + Math.cos(rad(Q.a / 2)) * r * 0.42, cy + Math.sin(rad(Q.a / 2)) * r * 0.42, c.accent, 'center'); }
+      arrow(ctx, cx, cy, ex, ey, c.accent, 2.6);
+    }}
+});
+
+/* 6. Heart rate from the RR interval in seconds and on ECG paper */
+partSteps('sc-6', {
+  inputs: [{key: 'rr', label: L('RR interval', 'RR aralığı'), min: 0.3, max: 2.0, step: 0.002, value: 0.706, d: 3, unit: 's'}],
+  presets: [{label: 'VC-0317', values: {rr: 0.706}}, {label: '60 ' + BPM, values: {rr: 1.0}}, {label: '150 ' + BPM, values: {rr: 0.4}}],
+  calc: v => { const rr = R(v.rr, 3), ms = R(rr * 1000, 0), hr = R(60 / rr, 1), n = R(rr / 0.2, 2), h3 = R(300 / n, 1), m = R(rr / 0.04, 2), h15 = R(1500 / m, 1); return {rr, ms, hr, n, h3, m, h15}; },
+  steps: (v, Q) => [
+    {t: L('The RR interval in seconds', 'Saniye cinsinden RR aralığı'), m: TeX`RR = ${N(Q.rr, 3)}\ \text{s} = ${NS(Q.ms, 0)}\ \text{ms}`},
+    {t: L('The heart rate', 'Kalp hızı'), x: L('The 60 seconds of a minute are divided by the RR interval.', 'Bir dakikadaki 60 saniye RR aralığına bölünmektedir.'),
+     m: TeX`HR = \frac{60}{RR} = \frac{60}{${N(Q.rr, 3)}} = ${N(Q.hr, 1)}` + UT(BPM),
+     q: {label: L('Heart rate, one decimal:', 'Kalp hızı, bir ondalık basamakla:'), ans: Q.hr, tol: 0.051}},
+    {t: L('Large boxes on ECG paper', 'EKG kâğıdında büyük kareler'), x: L('At 25 mm/s, one large box of 5 mm is 0.2 s.', '25 mm/s hızda 5 mm\'lik bir büyük kare 0,2 s\'dir.'),
+     m: TeX`n = \frac{${N(Q.rr, 3)}}{${N(0.2, 1)}} = ${N(Q.n, 2)}${QS}HR = \frac{300}{n} = \frac{300}{${N(Q.n, 2)}} = ${N(Q.h3, 1)}` + UT(BPM)},
+    {t: L('Small boxes on ECG paper', 'EKG kâğıdında küçük kareler'), x: L('One small box of 1 mm is 0.04 s.', '1 mm\'lik bir küçük kare 0,04 s\'dir.'),
+     m: TeX`m = \frac{${N(Q.rr, 3)}}{${N(0.04, 2)}} = ${N(Q.m, 2)}${QS}HR = \frac{1500}{m} = \frac{1500}{${N(Q.m, 2)}} = ${N(Q.h15, 1)}` + UT(BPM),
+     r: Q.hr === Q.h3 && Q.hr === Q.h15 ? L(`The three ways give the same rate, ${T(Q.hr, 1)} bpm.`, `Üç yol da aynı hızı, ${T(Q.hr, 1)} atım/dk değerini vermektedir.`)
+       : L('The small differences come from rounding the box counts to two decimals.', 'Küçük farklar, kare sayılarının iki ondalık basamağa yuvarlanmasından kaynaklanmaktadır.')}
+  ],
+  viz: {aspect: 0.3, label: L('Two R peaks on ECG paper at 25 mm/s', '25 mm/s hızındaki EKG kâğıdı üzerinde iki R tepesi'),
+    legend: () => [[L('ECG', 'EKG'), 'var(--ink)'], [L('RR interval', 'RR aralığı'), 'var(--blue)']],
+    draw: (ctx, w, hh, v, Q, k) => {
+      const c = COL(), t1 = 0.25, t2 = t1 + Q.rr, x1 = Math.max(2.0, t2 + 0.45), pad = {l: 10, r: 10, t: 24, b: 10};
+      const X = t => pad.l + t / x1 * (w - pad.l - pad.r), Y = y => hh - pad.b - (y + 0.5) / 2.0 * (hh - pad.t - pad.b);
+      ctx.save(); ctx.lineWidth = 1;
+      for (let t = 0; t <= x1 + 1e-9; t += 0.04) { const big = Math.abs(t / 0.2 - Math.round(t / 0.2)) < 1e-6; ctx.strokeStyle = c.accent; ctx.globalAlpha = big ? 0.35 : 0.12;
+        ctx.beginPath(); ctx.moveTo(X(t), Y(-0.5)); ctx.lineTo(X(t), Y(1.5)); ctx.stroke(); }
+      for (let y = -0.5; y <= 1.5 + 1e-9; y += 0.1) { const big = Math.abs(y / 0.5 - Math.round(y / 0.5)) < 1e-6; ctx.strokeStyle = c.accent; ctx.globalAlpha = big ? 0.35 : 0.12;
+        ctx.beginPath(); ctx.moveTo(X(0), Y(y)); ctx.lineTo(X(x1), Y(y)); ctx.stroke(); }
+      ctx.restore();
+      const e = t => beat(t - t1 + 0.205, 0.8) + beat(t - t2 + 0.205, 0.8), pts = [];
+      for (let i = 0; i <= 900; i++) { const t = x1 * i / 900; pts.push([X(t), Y(e(t))]); }
+      line(ctx, pts, c.ink, 1.6);
+      if (k >= 2) { const y = Y(1.5) - 10; line(ctx, [[X(t1), y], [X(t2), y]], c.blue, 1.5);
+        line(ctx, [[X(t1), y - 4], [X(t1), y + 4]], c.blue, 1.5); line(ctx, [[X(t2), y - 4], [X(t2), y + 4]], c.blue, 1.5);
+        label(ctx, 'RR = ' + T(Q.rr, 3) + ' s = ' + T(Q.n, 2) + L(' large boxes', ' büyük kare'), X((t1 + t2) / 2), y - 9, c.blue, 'center'); }
+    }}
+});
+
+/* 7. The end of the T wave by the tangent method */
+partSteps('sc-7', {
+  inputs: [
+    {key: 'ts', label: L('Time of the steepest point tₛ', 'En dik noktanın zamanı tₛ'), min: 2.05, max: 2.25, step: 0.001, value: 2.136, d: 3, unit: 's'},
+    {key: 'x', label: L('Voltage at that point x(tₛ)', 'Bu noktadaki gerilim x(tₛ)'), min: 0.02, max: 0.3, step: 0.001, value: 0.078, d: 3, unit: 'mV'},
+    {key: 'sl', label: L('Slope x′(tₛ)', 'Eğim x′(tₛ)'), min: -8, max: -1, step: 0.01, value: -3.86, d: 2, unit: 'mV/s'},
+    {key: 'b', label: L('Baseline b', 'İzoelektrik çizgi b'), min: -0.05, max: 0.05, step: 0.001, value: -0.021, d: 3, unit: 'mV'},
+    {key: 'on', label: L('QRS onset', 'QRS başlangıcı'), min: 1.7, max: 1.85, step: 0.001, value: 1.772, d: 3, unit: 's'}],
+  presets: [
+    {label: LEC, values: {ts: 2.136, x: 0.078, sl: -3.86, b: -0.021, on: 1.772}},
+    {label: L('A flatter falling limb', 'Daha yatık bir inen kol'), values: {ts: 2.136, x: 0.078, sl: -2.0, b: -0.021, on: 1.772}},
+    {label: L('A baseline 0.01 mV higher', '0,01 mV daha yüksek izoelektrik çizgi'), values: {ts: 2.136, x: 0.078, sl: -3.86, b: -0.011, on: 1.772}}],
+  calc: v => { const ts = R(v.ts, 3), x = R(v.x, 3), s = R(v.sl, 2), b = R(v.b, 3), on = R(v.on, 3);
+    const num = R(b - x, 3), dt = R(num / s, 3), te = R(ts + dt, 3), qt = R(te - on, 3);
+    return {ts, x, s, b, on, num, dt, te, qt, qtms: R(qt * 1000, 0)}; },
+  steps: (v, Q) => [
+    {t: L('The tangent at the steepest point', 'En dik noktadaki teğet'), x: L('The straight line through the point of the falling limb, with the slope of the limb at that point.', 'İnen koldaki noktadan geçen ve o noktadaki eğime sahip olan doğru.'),
+     m: TeX`y(t) = x(t_s) + x'(t_s)\,(t - t_s) = ${N(Q.x, 3)} + ${P(Q.s, 2)}\,(t - ${N(Q.ts, 3)})`},
+    {t: L('Where the tangent meets the baseline', 'Teğetin izoelektrik çizgiyi kestiği yer'), x: L('The end of the T wave is the time at which \\(y(t) = b\\); solving for this time gives the formula.', 'T dalgasının sonu \\(y(t) = b\\) eşitliğinin sağlandığı andır; bu an için çözüm formülü vermektedir.'),
+     m: TeX`t_{end} = t_s + \frac{b - x(t_s)}{x'(t_s)}`},
+    {t: L('The numerator', 'Pay'), m: TeX`b - x(t_s) = ${N(Q.b, 3)} - ${N(Q.x, 3)} = ${N(Q.num, 3)}\ \text{mV}`},
+    {t: L('The fraction', 'Kesir'), x: L('Volts divided by volts per second leave seconds.', 'Gerilimin, saniyedeki gerilime bölümü saniye vermektedir.'),
+     m: TeX`\frac{${N(Q.num, 3)}}{${N(Q.s, 2)}} = ${N(Q.dt, 3)}\ \text{s}`,
+     q: {label: L('The fraction in seconds, three decimals:', 'Saniye cinsinden kesir, üç ondalık basamakla:'), ans: Q.dt, tol: 0.0006}},
+    {t: L('The end of the T wave', 'T dalgasının sonu'), m: TeX`t_{end} = ${N(Q.ts, 3)}${S(Q.dt, 3)} = ${N(Q.te, 3)}\ \text{s}`},
+    {t: L('The QT interval', 'QT aralığı'), x: L('From the QRS onset to the end of the T wave.', 'QRS başlangıcından T dalgasının sonuna kadar.'),
+     m: TeX`QT = t_{end} - t_{QRS} = ${N(Q.te, 3)} - ${N(Q.on, 3)} = ${N(Q.qt, 3)}\ \text{s} = ${NS(Q.qtms, 0)}\ \text{ms}`,
+     q: {label: L('QT in milliseconds:', 'Milisaniye cinsinden QT:'), ans: Q.qtms, tol: 0.51}}
+  ],
+  viz: {aspect: 0.36, label: L('A T wave with the tangent at its steepest point', 'En dik noktasındaki teğetle birlikte bir T dalgası'),
+    legend: () => [[L('ECG', 'EKG'), 'var(--steel)'], [L('tangent', 'teğet'), 'var(--accent)'], [L('baseline', 'izoelektrik çizgi'), 'var(--ink)'], ['QT', 'var(--blue)']],
+    draw: (ctx, w, hh, v, Q, k) => {
+      const c = COL(), sg = (Q.x - Q.b) / (-Q.s), x0 = Q.on - 0.04, x1 = Math.max(Q.te, Q.ts) + 0.1;
+      const F = frame(ctx, w, hh, {x0, x1, y0: -0.12, y1: 0.36, xt: ticks(x0, x1, 0.1), dx: 1, yt: [-0.1, 0, 0.1, 0.2, 0.3], dy: 1, xl: L('time (s)', 'zaman (s)'), yl: 'mV', pad: {l: 46, b: 34}});
+      const g = (t, a, m, s) => a * Math.exp(-0.5 * ((t - m) / s) * ((t - m) / s));
+      const e = t => Q.b + g(t, -0.1, Q.on + 0.012, 0.007) + g(t, 1.0, Q.on + 0.035, 0.01) + g(t, -0.25, Q.on + 0.058, 0.009) + (sg > 0.003 ? g(t, (Q.x - Q.b) * Math.exp(0.5), Q.ts - sg, sg) : 0);
+      ctx.save(); ctx.beginPath(); ctx.rect(F.p.l, F.p.t, w - F.p.l - F.p.r, hh - F.p.t - F.p.b); ctx.clip();
+      const pts = []; for (let i = 0; i <= 700; i++) { const t = x0 + (x1 - x0) * i / 700; pts.push([F.X(t), F.Y(e(t))]); }
+      line(ctx, [[F.X(x0), F.Y(Q.b)], [F.X(x1), F.Y(Q.b)]], c.ink, 1, [5, 4]);
+      line(ctx, pts, c.steel, 1.5);
+      if (k >= 0) dot(ctx, F.X(Q.ts), F.Y(Q.x), 4.5, c.accent);
+      if (k >= 1) { const ta = Q.ts - 0.06, tb = Q.te + 0.02; line(ctx, [[F.X(ta), F.Y(Q.x + Q.s * (ta - Q.ts))], [F.X(tb), F.Y(Q.x + Q.s * (tb - Q.ts))]], c.accent, 1.8); }
+      if (k >= 4) { dot(ctx, F.X(Q.te), F.Y(Q.b), 4.5, c.ink); line(ctx, [[F.X(Q.te), F.Y(Q.b) - 30], [F.X(Q.te), F.Y(-0.12)]], c.ink, 1, [2, 3]); }
+      ctx.restore();
+      if (k >= 5) { const y = F.Y(-0.12) - 10; line(ctx, [[F.X(Q.on), y], [F.X(Q.te), y]], c.blue, 2);
+        line(ctx, [[F.X(Q.on), y - 5], [F.X(Q.on), y + 5]], c.blue, 2); line(ctx, [[F.X(Q.te), y - 5], [F.X(Q.te), y + 5]], c.blue, 2);
+        label(ctx, 'QT = ' + TS(Q.qtms, 0) + ' ms', F.X((Q.on + Q.te) / 2), y - 10, c.blue, 'center'); }
+    }}
+});
+
+/* 8. Bland-Altman */
+partSteps('sc-8', {
+  inputs: [1, 2, 3, 4, 5].map(i => ({key: 'd' + i, label: L(`Difference ${i}`, `${i}. fark`), min: -30, max: 30, step: 1, value: [12, -4, 8, 20, 4][i - 1], unit: 'ms'})),
+  presets: [
+    {label: LEC, values: {d1: 12, d2: -4, d3: 8, d4: 20, d5: 4}},
+    {label: L('No bias', 'Sistematik hata yok'), values: {d1: -6, d2: 4, d3: 2, d4: -3, d5: 3}},
+    {label: L('Large scatter', 'Geniş saçılım'), values: {d1: 25, d2: -18, d3: 10, d4: -12, d5: 30}}],
+  calc: v => { const d = [v.d1, v.d2, v.d3, v.d4, v.d5], s = sum(d), bias = R(s / 5, 1);
+    const dev = d.map(t => R(t - bias, 1)), sq = dev.map(t => R(t * t, 2)), ss = R(sum(sq), 2), vr = R(ss / 4, 2), sd = R(Math.sqrt(vr), 2), half = R(1.96 * sd, 2);
+    return {d, s, bias, dev, sq, ss, vr, sd, half, lo: R(bias - half, 2), hi: R(bias + half, 2)}; },
+  steps: (v, Q) => [
+    {t: L('The sum of the differences', 'Farkların toplamı'), m: TeX`\sum_{i=1}^{5} d_i = ` + Q.d.map((t, i) => i ? SS(t, 0) : NS(t, 0)).join('') + TeX` = ${NS(Q.s, 0)}\ \text{ms}`},
+    {t: L('The bias', 'Sistematik hata'), x: L('The mean of the differences.', 'Farkların ortalaması.'),
+     m: TeX`\bar{d} = \frac{${NS(Q.s, 0)}}{5} = ${N(Q.bias, 1)}\ \text{ms}`,
+     q: {label: L('Bias in ms, one decimal:', 'ms cinsinden sistematik hata, bir ondalık basamakla:'), ans: Q.bias, tol: 0.051}},
+    {t: L('The deviations from the bias', 'Sistematik hatadan sapmalar'), m: TeX`d_i - \bar{d}:\quad ` + Q.dev.map(t => NB(NS(t, 1))).join(AS)},
+    {t: L('The squares and their sum', 'Kareler ve toplamları'), m: TeX`\sum_{i=1}^{5} (d_i - \bar{d})^2 = ` + Q.sq.map(t => NS(t, 2)).join(' + ') + TeX` = ${NS(Q.ss, 2)}`},
+    {t: L('The standard deviation of the differences', 'Farkların standart sapması'),
+     m: TeX`s_d = \sqrt{\frac{${NS(Q.ss, 2)}}{5 - 1}} = \sqrt{${NS(Q.vr, 2)}} = ${N(Q.sd, 2)}\ \text{ms}`,
+     q: {label: L('Standard deviation in ms, two decimals:', 'ms cinsinden standart sapma, iki ondalık basamakla:'), ans: Q.sd, tol: 0.006}},
+    {t: L('1.96 standard deviations', '1,96 standart sapma'), m: TeX`${N(1.96, 2)} \times ${N(Q.sd, 2)} = ${N(Q.half, 2)}\ \text{ms}`},
+    {t: L('The limits of agreement', 'Uyum sınırları'),
+     m: TeX`LoA = ${N(Q.bias, 1)} \pm ${N(Q.half, 2)}: \quad ${NB(N(Q.bias, 1))} - ${N(Q.half, 2)} = ${N(Q.lo, 2)}${QD}${NB(N(Q.bias, 1))} + ${N(Q.half, 2)} = ${N(Q.hi, 2)}\ \text{ms}`,
+     q: {label: L('Lower limit in ms, two decimals:', 'ms cinsinden alt sınır, iki ondalık basamakla:'), ans: Q.lo, tol: 0.006},
+     r: L(`About 95 percent of the differences are expected between ${T(Q.lo, 2)} and ${T(Q.hi, 2)} ms.`, `Farkların yaklaşık yüzde 95'inin ${T(Q.lo, 2)} ile ${T(Q.hi, 2)} ms arasında olması beklenmektedir.`)}
+  ],
+  viz: {aspect: 0.32, label: L('The five differences with the bias and the limits of agreement', 'Sistematik hata ve uyum sınırlarıyla birlikte beş fark'),
+    legend: () => [[L('differences', 'farklar'), 'var(--blue)'], [L('bias', 'sistematik hata'), 'var(--accent)'], [L('limits of agreement', 'uyum sınırları'), 'var(--orange)']],
+    draw: (ctx, w, hh, v, Q, k) => {
+      const c = COL(), F = frame(ctx, w, hh, {x0: 0.5, x1: 5.5, y0: -50, y1: 70, xt: [1, 2, 3, 4, 5], yt: [-40, -20, 0, 20, 40, 60], xl: L('measurement', 'ölçüm'), yl: L('difference (ms)', 'fark (ms)')});
+      line(ctx, [[F.X(0.5), F.Y(0)], [F.X(5.5), F.Y(0)]], c.steel, 1);
+      if (k >= 1) line(ctx, [[F.X(0.5), F.Y(Q.bias)], [F.X(5.5), F.Y(Q.bias)]], c.accent, 2);
+      if (k >= 6) [Q.lo, Q.hi].forEach(y => line(ctx, [[F.X(0.5), F.Y(y)], [F.X(5.5), F.Y(y)]], c.orange, 1.6, [6, 4]));
+      Q.d.forEach((t, i) => dot(ctx, F.X(i + 1), F.Y(t), 5, c.blue));
+    }}
+});
+
+/* 9. QT correction */
+partSteps('sc-9', {
+  inputs: [
+    {key: 'qt', label: L('Measured QT', 'Ölçülen QT'), min: 300, max: 550, step: 1, value: 391, unit: 'ms'},
+    {key: 'hr', label: L('Heart rate', 'Kalp hızı'), min: 40, max: 150, step: 1, value: 85, unit: BPM},
+    {key: 'sex', label: L('Sex of the patient', 'Hastanın cinsiyeti'), options: [L('woman: threshold 460 ms', 'kadın: eşik 460 ms'), L('man: threshold 450 ms', 'erkek: eşik 450 ms')], value: 0}],
+  presets: [
+    {label: 'VC-0317', values: {qt: 391, hr: 85, sex: 0}},
+    {label: '60 ' + BPM, values: {qt: 400, hr: 60, sex: 0}},
+    {label: L('A fast rate', 'Yüksek bir hız'), values: {qt: 330, hr: 120, sex: 1}},
+    {label: L('A slow rate', 'Düşük bir hız'), values: {qt: 450, hr: 48, sex: 1}}],
+  calc: v => { const rr = R(60 / v.hr, 3), sq = R(Math.sqrt(rr), 3), cb = R(Math.cbrt(rr), 3), b = R(v.qt / sq, 1), f = R(v.qt / cb, 1), thr = v.sex ? 450 : 460;
+    return {rr, sq, cb, b, f, thr, diff: R(b - f, 1)}; },
+  steps: (v, Q) => {
+    const who = v.sex ? L('men', 'erkekler') : L('women', 'kadınlar');
+    const st = x => x >= Q.thr ? L('at or above the threshold', 'eşikte ya da eşiğin üzerinde') : L('below the threshold', 'eşiğin altında');
+    return [
+      {t: L('The RR interval in seconds', 'Saniye cinsinden RR aralığı'), x: L('Both formulas take the RR interval in seconds.', 'İki formülde de RR aralığı saniye cinsindendir.'),
+       m: TeX`RR = \frac{60}{HR} = \frac{60}{${NS(v.hr, 0)}} = ${N(Q.rr, 3)}\ \text{s}`,
+       q: {label: L('RR interval in seconds, three decimals:', 'Saniye cinsinden RR aralığı, üç ondalık basamakla:'), ans: Q.rr, tol: 0.0006}},
+      {t: L('The square root of RR', 'RR aralığının karekökü'), m: TeX`\sqrt{${N(Q.rr, 3)}} = ${N(Q.sq, 3)}`},
+      {t: L("Bazett's QTc", 'Bazett QTc değeri'), m: TeX`QT_{cB} = \frac{QT}{\sqrt{RR}} = \frac{${NS(v.qt, 0)}}{${N(Q.sq, 3)}} = ${N(Q.b, 1)}\ \text{ms}`,
+       q: {label: L("Bazett's QTc in ms, one decimal:", 'ms cinsinden Bazett QTc değeri, bir ondalık basamakla:'), ans: Q.b, tol: 0.051}},
+      {t: L('The cube root of RR', 'RR aralığının küpkökü'), m: TeX`\sqrt[3]{${N(Q.rr, 3)}} = ${N(Q.cb, 3)}`},
+      {t: L("Fridericia's QTc", 'Fridericia QTc değeri'), m: TeX`QT_{cF} = \frac{QT}{\sqrt[3]{RR}} = \frac{${NS(v.qt, 0)}}{${N(Q.cb, 3)}} = ${N(Q.f, 1)}\ \text{ms}`,
+       q: {label: L("Fridericia's QTc in ms, one decimal:", 'ms cinsinden Fridericia QTc değeri, bir ondalık basamakla:'), ans: Q.f, tol: 0.051}},
+      {t: L('Comparison with the threshold', 'Eşikle karşılaştırma'), x: L(`A QTc of ${Q.thr} ms or longer counts as prolonged in ${who}.`, `${who.charAt(0).toUpperCase() + who.slice(1)} için ${Q.thr} ms ya da daha uzun bir QTc uzamış kabul edilmektedir.`),
+       m: TeX`QT_{cB} - QT_{cF} = ${N(Q.b, 1)} - ${N(Q.f, 1)} = ${N(Q.diff, 1)}\ \text{ms}`,
+       r: L(`Bazett's value is ${st(Q.b)}, and Fridericia's value is ${st(Q.f)}.`, `Bazett değeri ${st(Q.b)}, Fridericia değeri ise ${st(Q.f)} kalmaktadır.`)}
+    ];
+  },
+  viz: {aspect: 0.36, label: L('QTc by the two formulas for the same measured QT at other heart rates', 'Aynı ölçülen QT için iki formülün farklı kalp hızlarındaki QTc değerleri'),
+    legend: () => [['Bazett', 'var(--accent)'], ['Fridericia', 'var(--blue)'], [L('threshold', 'eşik'), 'var(--orange)']],
+    draw: (ctx, w, hh, v, Q, k) => {
+      const c = COL(), F = frame(ctx, w, hh, {x0: 40, x1: 150, y0: 300, y1: 650, xt: ticks(40, 150, 10), yt: ticks(300, 650, 50), xl: L('heart rate (bpm)', 'kalp hızı (atım/dk)'), yl: 'QTc (ms)'});
+      const cb = [], cf = []; for (let hr = 40; hr <= 150; hr += 1) { const rr = 60 / hr; cb.push([F.X(hr), F.Y(clamp(v.qt / Math.sqrt(rr), 300, 650))]); cf.push([F.X(hr), F.Y(clamp(v.qt / Math.cbrt(rr), 300, 650))]); }
+      line(ctx, [[F.X(40), F.Y(Q.thr)], [F.X(150), F.Y(Q.thr)]], c.orange, 1.4, [6, 4]);
+      line(ctx, [[F.X(v.hr), F.Y(300)], [F.X(v.hr), F.Y(650)]], c.line, 1, [2, 3]);
+      line(ctx, cf, c.blue, 2); line(ctx, cb, c.accent, 2);
+      if (k >= 2) dot(ctx, F.X(v.hr), F.Y(clamp(Q.b, 300, 650)), 5, c.accent);
+      if (k >= 4) dot(ctx, F.X(v.hr), F.Y(clamp(Q.f, 300, 650)), 5, c.blue);
+    }}
+});
+
+/* 10. Moving-window integration */
+const FS2 = [200, 250, 360, 500, 1000];
+partSteps('sc-10', {
+  inputs: [{key: 'fs', label: L('Sampling frequency', 'Örnekleme frekansı'), options: FS2.map(f => f + ' Hz'), value: 2}]
+    .concat([1, 2, 3, 4, 5].map(i => ({key: 'y' + i, label: L('Slope', 'Eğim') + ' y′[n' + (i < 5 ? '−' + (5 - i) : '') + ']', min: -15, max: 15, step: 0.5, value: [1.5, 6, 12.5, -9, -4.5][i - 1], d: 1, unit: 'mV/s'}))),
+  presets: [
+    {label: L('MIT-BIH, 360 Hz', 'MIT-BIH, 360 Hz'), values: {fs: 2, y1: 1.5, y2: 6, y3: 12.5, y4: -9, y5: -4.5}},
+    {label: L('Original work, 200 Hz', 'Özgün çalışma, 200 Hz'), values: {fs: 0, y1: 1.5, y2: 6, y3: 12.5, y4: -9, y5: -4.5}},
+    {label: L('A T wave: small slopes', 'Bir T dalgası: Küçük eğimler'), values: {fs: 3, y1: 0.5, y2: 1, y3: 1.5, y4: 1, y5: -0.5}}],
+  calc: v => { const fs = FS2[v.fs], Nf = R(0.15 * fs, 2), Nr = Math.round(Nf), y = [v.y1, v.y2, v.y3, v.y4, v.y5].map(t => R(t, 1)), sq = y.map(t => R(t * t, 2)), s = R(sum(sq), 2);
+    return {fs, Nf, Nr, y, sq, s, w: R(s / 5, 2)}; },
+  steps: (v, Q) => [
+    {t: L('The length of the window', 'Pencerenin uzunluğu'), x: L('A window of 150 ms at the chosen sampling frequency.', 'Seçilen örnekleme frekansında 150 ms\'lik bir pencere.'),
+     m: TeX`N = ${N(0.15, 3)} \cdot f_s = ${N(0.15, 3)} \times ${NS(Q.fs, 0)} = ${NS(Q.Nf, 2)}` + (Q.Nf !== Q.Nr ? TeX` \approx ${NS(Q.Nr, 0)}` : '') + TeX`\ ${TT(L('samples', 'örnek'))}`,
+     q: {label: L('Window length in samples:', 'Örnek cinsinden pencere uzunluğu:'), ans: Q.Nf, tol: 0.51}},
+    {t: L('A short window of five samples', 'Beş örneklik kısa bir pencere'),
+     x: L('For the calculation by hand, the window is shortened to \\(N = 5\\): the current sample \\(n\\) and the four samples before it.', 'Manuel hesap için pencere \\(N = 5\\) örneğe kısaltılmaktadır: O anki \\(n\\) örneği ve ondan önceki dört örnek.'),
+     m: TeX`y'[n-4] = ${NS(Q.y[0], 1)}${QD}y'[n-3] = ${NS(Q.y[1], 1)}${QD}y'[n-2] = ${NS(Q.y[2], 1)}${QD}y'[n-1] = ${NS(Q.y[3], 1)}${QD}y'[n] = ${NS(Q.y[4], 1)}`},
+    {t: L('The squares', 'Kareler'), x: L('Squaring makes the negative slopes positive.', 'Kare alma işlemi negatif eğimleri pozitif yapmaktadır.'),
+     m: TeX`\left(y'\right)^2:\quad ` + Q.sq.map(t => NS(t, 2)).join(AS)},
+    {t: L('The sum over the window', 'Pencere üzerindeki toplam'), m: TeX`\sum_{k=0}^{4}\left(y'[n-k]\right)^2 = ` + Q.sq.map(t => NS(t, 2)).join(' + ') + TeX` = ${NS(Q.s, 2)}`},
+    {t: L('The average of the window', 'Pencerenin ortalaması'), m: TeX`w[n] = \frac{1}{5} \times ${NS(Q.s, 2)} = ${N(Q.w, 2)}\ (\text{mV/s})^2`,
+     q: {label: L('w[n], two decimals:', 'w[n], iki ondalık basamakla:'), ans: Q.w, tol: 0.006},
+     r: L('A QRS complex gives a large average; the small slopes of a T wave give a small one, as the third preset shows.', 'Bir QRS kompleksi büyük, bir T dalgasının küçük eğimleri ise küçük bir ortalama vermektedir; üçüncü başlangıç değerleri bunu göstermektedir.')}
+  ],
+  viz: {aspect: 0.32, label: L('The five slopes, their squares and the average of the window', 'Beş eğim, kareleri ve pencerenin ortalaması'),
+    legend: () => [[L('slope (left axis)', 'eğim (sol eksen)'), 'var(--blue)'], [L('square (right axis)', 'kare (sağ eksen)'), band('var(--accent)')], ['w[n]', 'var(--accent)']],
+    draw: (ctx, w, hh, v, Q, k) => {
+      const c = COL(), top = Math.max(50, Math.ceil(Math.max(...Q.sq) / 50) * 50);
+      const F = frame(ctx, w, hh, {x0: 0.4, x1: 5.6, y0: -top, y1: top, xt: [], yt: [-top, -top / 2, 0, top / 2, top], fy: y => T(y * 15 / top, 1), yl: 'mV/s', pad: {r: 48}});
+      ['n−4', 'n−3', 'n−2', 'n−1', 'n'].forEach((s, i) => label(ctx, s, F.X(i + 1), F.Y(-top) + 14, c.steel, 'center'));
+      [0, top / 2, top].forEach(y => label(ctx, TS(y, 0), w - 44, F.Y(y), c.accent, 'left'));
+      line(ctx, [[F.X(0.4), F.Y(0)], [F.X(5.6), F.Y(0)]], c.steel, 1);
+      Q.y.forEach((t, i) => { const x = F.X(i + 1);
+        if (k >= 2) { ctx.save(); ctx.fillStyle = c.accent; ctx.globalAlpha = 0.25; ctx.fillRect(x - 16, F.Y(Q.sq[i]), 32, F.Y(0) - F.Y(Q.sq[i])); ctx.restore(); }
+        ctx.save(); ctx.fillStyle = c.blue; ctx.fillRect(x - 6, Math.min(F.Y(0), F.Y(t * top / 15)), 12, Math.abs(F.Y(t * top / 15) - F.Y(0))); ctx.restore(); });
+      if (k >= 4) { line(ctx, [[F.X(0.6), F.Y(Q.w)], [F.X(5.4), F.Y(Q.w)]], c.accent, 2, [6, 4]); label(ctx, 'w[n] = ' + T(Q.w, 2), F.X(0.6), F.Y(Q.w) - 9, c.accent, 'left'); }
+    }}
+});
+
+/* 11. Sensitivity and positive predictive value */
+partSteps('sc-11', {
+  inputs: [
+    {key: 'a', label: L('Annotated beats A', 'İşaretli atımlar A'), min: 100, max: 3000, step: 1, value: 1800},
+    {key: 'd', label: L('Detections D', 'Tespitler D'), min: 100, max: 3000, step: 1, value: 1812},
+    {key: 'tp', label: L('Matched pairs TP', 'Eşleşen çiftler TP'), min: 0, max: 3000, step: 1, value: 1795}],
+  presets: [
+    {label: LEC, values: {a: 1800, d: 1812, tp: 1795}},
+    {label: L('Record 100, NeuroKit2', '100 numaralı kayıt, NeuroKit2'), values: {a: 2273, d: 2270, tp: 2270}},
+    {label: L('Detections on tall T waves', 'Yüksek T dalgalarında tespitler'), values: {a: 1800, d: 2400, tp: 1800}}],
+  calc: v => { const tp = Math.min(v.tp, v.a, v.d), fn = v.a - tp, fp = v.d - tp, se = R(tp / v.a, 4), ppv = R(tp / v.d, 4);
+    return {tp, clipped: tp < v.tp, fn, fp, se, ppv, sep: R(se * 100, 2), ppvp: R(ppv * 100, 2)}; },
+  steps: (v, Q) => [
+    {t: L('True positives', 'Doğru pozitifler'),
+     x: Q.clipped ? L('The matches cannot exceed the annotated beats or the detections, so the smaller count is used.', 'Eşleşme sayısı işaretli atım ya da tespit sayısını geçemeyeceği için küçük olan sayı kullanılmaktadır.') : L('Every match of a detection with an annotated beat.', 'Bir tespitin bir işaretli atımla her eşleşmesi.'),
+     m: TeX`TP = ${NS(Q.tp, 0)}`},
+    {t: L('False negatives', 'Yanlış negatifler'), x: L('Annotated beats without a matching detection.', 'Eşleşen bir tespiti olmayan işaretli atımlar.'),
+     m: TeX`FN = A - TP = ${NS(v.a, 0)} - ${NS(Q.tp, 0)} = ${NS(Q.fn, 0)}`},
+    {t: L('False positives', 'Yanlış pozitifler'), x: L('Detections without a matching annotated beat.', 'Eşleşen bir işaretli atımı olmayan tespitler.'),
+     m: TeX`FP = D - TP = ${NS(v.d, 0)} - ${NS(Q.tp, 0)} = ${NS(Q.fp, 0)}`},
+    {t: L('Sensitivity', 'Duyarlılık'), m: TeX`Se = \frac{TP}{TP + FN} = \frac{${NS(Q.tp, 0)}}{${NS(Q.tp, 0)} + ${NS(Q.fn, 0)}} = ${N(Q.se, 4)} = ${PCT(Q.sep)}`,
+     q: {label: L('Sensitivity in percent, two decimals:', 'Yüzde cinsinden duyarlılık, iki ondalık basamakla:'), ans: Q.sep, tol: 0.006}},
+    {t: L('Positive predictive value', 'Pozitif öngörü değeri'), m: TeX`PPV = \frac{TP}{TP + FP} = \frac{${NS(Q.tp, 0)}}{${NS(Q.tp, 0)} + ${NS(Q.fp, 0)}} = ${N(Q.ppv, 4)} = ${PCT(Q.ppvp)}`,
+     q: {label: L('Positive predictive value in percent, two decimals:', 'Yüzde cinsinden pozitif öngörü değeri, iki ondalık basamakla:'), ans: Q.ppvp, tol: 0.006},
+     r: L(`The detector found ${TS(Q.sep, 2)} percent of the annotated beats, and ${TS(Q.ppvp, 2)} percent of the detections are real beats.`, `İşaretli atımlardan bulunanların oranı yüzde ${TS(Q.sep, 2)}, tespitlerden gerçek atım olanların oranı ise yüzde ${TS(Q.ppvp, 2)} düzeyindedir.`)}
+  ],
+  viz: {aspect: 0.2, label: L('Annotated beats and detections split into their groups', 'Gruplarına ayrılmış işaretli atımlar ve tespitler'),
+    legend: () => [['TP', 'var(--ok)'], ['FN', 'var(--bad)'], ['FP', 'var(--orange)']],
+    draw: (ctx, w, hh, v, Q, k) => {
+      const c = COL(), l = 130, r = 16, mx = Math.max(v.a, v.d), X = x => l + x / mx * (w - l - r), bh = Math.min(22, hh * 0.2);
+      const bar = (y, parts, name) => { label(ctx, name, l - 8, y + bh / 2, c.ink, 'right'); let x = 0;
+        parts.forEach(([n, col, show]) => { if (show && n > 0) { ctx.save(); ctx.fillStyle = col; ctx.fillRect(X(x), y, X(x + n) - X(x), bh); ctx.restore(); } x += n; }); };
+      bar(hh * 0.22, [[Q.tp, c.ok, true], [Q.fn, c.bad, k >= 1]], L('annotated beats', 'işaretli atımlar'));
+      bar(hh * 0.58, [[Q.tp, c.ok, true], [Q.fp, c.orange, k >= 2]], L('detections', 'tespitler'));
+    }}
+});
+
+/* 12. SDNN and RMSSD */
+partSteps('sc-12', {
+  inputs: [1, 2, 3, 4, 5, 6].map(i => ({key: 'r' + i, label: 'RR' + ['₁', '₂', '₃', '₄', '₅', '₆'][i - 1], min: 500, max: 1200, step: 1, value: [812, 845, 830, 798, 860, 841][i - 1], unit: 'ms'})),
+  presets: [
+    {label: LEC, values: {r1: 812, r2: 845, r3: 830, r4: 798, r5: 860, r6: 841}},
+    {label: L('A premature beat', 'Erken bir atım'), values: {r1: 812, r2: 845, r3: 560, r4: 1100, r5: 830, r6: 841}},
+    {label: L('A slow drift', 'Yavaş bir kayma'), values: {r1: 780, r2: 800, r3: 820, r4: 840, r5: 860, r6: 880}}],
+  calc: v => { const x = [v.r1, v.r2, v.r3, v.r4, v.r5, v.r6], s = sum(x), mean = R(s / 6, 1), dev = x.map(t => R(t - mean, 1)), sq = dev.map(t => R(t * t, 2)), ss = R(sum(sq), 2);
+    const v1 = R(ss / 5, 2), sdnn = R(Math.sqrt(v1), 2), d = x.slice(1).map((t, i) => t - x[i]), sqd = d.map(t => t * t), ssd = sum(sqd), v2 = R(ssd / 5, 2), rmssd = R(Math.sqrt(v2), 2);
+    return {x, s, mean, dev, sq, ss, v1, sdnn, d, sqd, ssd, v2, rmssd}; },
+  steps: (v, Q) => [
+    {t: L('The mean NN interval', 'Ortalama NN aralığı'), m: TeX`\overline{RR} = \frac{` + Q.x.map(t => NS(t, 0)).join(' + ') + TeX`}{6} = \frac{${NS(Q.s, 0)}}{6} = ${N(Q.mean, 1)}\ \text{ms}`,
+     q: {label: L('Mean in ms, one decimal:', 'ms cinsinden ortalama, bir ondalık basamakla:'), ans: Q.mean, tol: 0.051}},
+    {t: L('The deviations from the mean', 'Ortalamadan farklar'), m: TeX`RR_i - \overline{RR}:\quad ` + Q.dev.map(t => NB(NS(t, 1))).join(AS)},
+    {t: L('The squares and their sum', 'Kareler ve toplamları'), m: TeX`\sum_{i=1}^{6} \left(RR_i - \overline{RR}\right)^2 = ` + Q.sq.map(t => NS(t, 2)).join(' + ') + TeX` = ${NS(Q.ss, 2)}`},
+    {t: 'SDNN', x: L('The sum of squares is divided by \\(N - 1 = 5\\).', 'Kareler toplamı \\(N - 1 = 5\\) değerine bölünmektedir.'),
+     m: TeX`SDNN = \sqrt{\frac{${NS(Q.ss, 2)}}{5}} = \sqrt{${NS(Q.v1, 2)}} = ${N(Q.sdnn, 2)}\ \text{ms}`,
+     q: {label: L('SDNN in ms, two decimals:', 'ms cinsinden SDNN, iki ondalık basamakla:'), ans: Q.sdnn, tol: 0.006}},
+    {t: L('The successive differences', 'Ardışık farklar'), x: L('Each interval minus the one before it: five differences.', 'Her aralıktan bir önceki aralık çıkarılmaktadır: Beş fark.'),
+     m: TeX`RR_{i+1} - RR_i:\quad ` + Q.d.map(t => NB(NS(t, 0))).join(AS)},
+    {t: L('The squares and their sum', 'Kareler ve toplamları'), m: TeX`\sum_{i=1}^{5} \left(RR_{i+1} - RR_i\right)^2 = ` + Q.sqd.map(t => NS(t, 0)).join(' + ') + TeX` = ${NS(Q.ssd, 0)}`},
+    {t: 'RMSSD', x: L('The mean of the five squares and its square root.', 'Beş karenin ortalaması ve bu ortalamanın karekökü.'),
+     m: TeX`RMSSD = \sqrt{\frac{${NS(Q.ssd, 0)}}{5}} = \sqrt{${NS(Q.v2, 2)}} = ${N(Q.rmssd, 2)}\ \text{ms}`,
+     q: {label: L('RMSSD in ms, two decimals:', 'ms cinsinden RMSSD, iki ondalık basamakla:'), ans: Q.rmssd, tol: 0.006},
+     r: L(`SDNN = ${T(Q.sdnn, 2)} ms and RMSSD = ${T(Q.rmssd, 2)} ms.`, `SDNN = ${T(Q.sdnn, 2)} ms ve RMSSD = ${T(Q.rmssd, 2)} ms.`)}
+  ],
+  viz: {aspect: 0.32, label: L('Tachogram of the six intervals', 'Altı aralığın takogramı'),
+    legend: () => [[L('RR intervals', 'RR aralıkları'), 'var(--blue)'], [L('mean', 'ortalama'), 'var(--accent)'], [L('successive differences', 'ardışık farklar'), 'var(--orange)']],
+    draw: (ctx, w, hh, v, Q, k) => {
+      const c = COL(), lo = Math.floor((Math.min(...Q.x) - 30) / 50) * 50, hi = Math.ceil((Math.max(...Q.x) + 30) / 50) * 50;
+      const F = frame(ctx, w, hh, {x0: 0.5, x1: 6.5, y0: lo, y1: hi, xt: [1, 2, 3, 4, 5, 6], yt: ticks(lo, hi, hi - lo > 400 ? 100 : 50), xl: L('interval', 'aralık'), yl: 'ms'});
+      line(ctx, Q.x.map((t, i) => [F.X(i + 1), F.Y(t)]), c.line, 1);
+      line(ctx, [[F.X(0.5), F.Y(Q.mean)], [F.X(6.5), F.Y(Q.mean)]], c.accent, 1.8);
+      if (k >= 1 && k <= 3) Q.x.forEach((t, i) => line(ctx, [[F.X(i + 1), F.Y(Q.mean)], [F.X(i + 1), F.Y(t)]], c.accent, 1, [3, 3]));
+      if (k >= 4) Q.d.forEach((t, i) => line(ctx, [[F.X(i + 1) + 4, F.Y(Q.x[i])], [F.X(i + 1) + 4, F.Y(Q.x[i + 1])]], c.orange, 2.4));
+      Q.x.forEach((t, i) => dot(ctx, F.X(i + 1), F.Y(t), 4.5, c.blue));
+    }}
+});
+})();
+</script>
+</body></html>

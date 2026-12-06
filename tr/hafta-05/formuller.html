@@ -1,0 +1,1098 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hafta 5: Formül rehberi | Kardiyologlar için Python ile Yapay Zekâ</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Semi+Condensed:wght@500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>:root{
+  --ink:#231A1A; --paper:#FBF7F6; --panel:#FFFFFF; --steel:#5E5454; --line:#E7D9D7; --grid:#F3E8E6;
+  --accent:#9B1B1B; --accent2:#C0392B; --ok:#2E7D4F; --bad:#B0302A; --band:rgba(155,27,27,.07);
+  --blue:#1F5F8B; --orange:#C76A12; --orangebg:#FFF4E8; --bluebg:#EEF4FA; --casebg:#FCEFEF; --teal:#0E7A78; --tealbg:#EAF5F4;
+  --sans:'Atkinson Hyperlegible',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --head:'Barlow Semi Condensed','Arial Narrow','Segoe UI',sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root{
+  --ink:#EEE6E6; --paper:#141012; --panel:#1D1719; --steel:#B5A9A9; --line:#3A2E30; --grid:#2A2124;
+  --accent:#E5797B; --accent2:#F09A8E; --ok:#6CC08F; --bad:#EF8A80; --band:rgba(229,121,123,.12);
+  --blue:#7DB4DD; --orange:#F0A35A; --orangebg:#2B2016; --bluebg:#16222E; --casebg:#2A1A1C; --teal:#5FC4BE; --tealbg:#122322;
+}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.62 var(--sans)}
+a{color:var(--blue);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:940px;margin:0 auto;padding:22px 20px 70px}
+header.top{border-bottom:3px solid var(--accent);padding-bottom:14px;margin-bottom:20px;position:relative}
+header.top .course{margin:0;color:var(--steel);font-size:.92rem}
+header.top h1{font-family:var(--head);font-weight:600;font-size:clamp(1.8rem,4.4vw,2.7rem);line-height:1.08;margin:.3rem 0 .3rem}
+header.top .sub{margin:0 0 .4rem;font-size:1.05rem;color:var(--steel)}
+header.top .who{margin:0;font-size:.9rem;color:var(--steel)}
+header.top nav{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px 14px}
+header.top nav a{font-size:.95rem}
+header.top .lang{position:absolute;right:0;top:0;font-size:.85rem}
+h2{font-family:var(--head);font-weight:600;font-size:1.7rem;line-height:1.15;margin:2.2rem 0 .55rem;scroll-margin-top:40px;color:var(--ink)}
+h2 .num{color:var(--accent);margin-right:.35rem}
+h3{font-family:var(--head);font-weight:600;font-size:1.25rem;margin:1.3rem 0 .4rem;scroll-margin-top:40px}
+p,li{max-width:74ch;overflow-wrap:break-word}
+.small{font-size:.86rem;color:var(--steel)}
+code,pre{font-family:var(--mono);font-size:.86em}
+code{background:var(--band);padding:.06em .3em;border-radius:3px;overflow-wrap:anywhere}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.93rem;background:var(--panel)}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:var(--band)}
+.tablewrap{overflow-x:auto}
+.eq{overflow-x:auto;overflow-y:hidden;margin:.8rem 0;padding:.2rem 0;text-align:center}
+.sym{font-size:.9rem;margin:.3rem 0 1rem}
+.sym td:first-child{white-space:nowrap;width:1%}
+.box{border-radius:8px;padding:12px 16px;margin:1.1rem 0;border:1px solid var(--line)}
+.box p{margin:.35rem 0}
+.box .t{font-family:var(--head);font-weight:600;font-size:1.08rem;margin:0 0 .25rem}
+.btn{display:inline-block;border:1px solid currentColor;border-radius:999px;padding:4px 14px;margin-top:6px;font-size:.92rem;text-decoration:none;cursor:pointer;background:transparent;color:inherit;font-family:var(--sans)}
+ol.refs{font-size:.88rem;padding-left:1.6rem}
+ol.refs li{margin:.35rem 0;max-width:none}
+ol.refs li:target{background:var(--band)}
+footer{margin-top:3rem;border-top:2px solid var(--line);padding-top:1rem;font-size:.86rem;color:var(--steel);text-align:center}
+footer p{max-width:none;margin:.2rem 0}
+mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
+mjx-container:not([display="true"]){max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle}
+@media (max-width:480px){body{font-size:16px}.wrap{padding:16px 14px 60px}th,td{padding:5px 6px}}
+.trbanner{position:sticky;top:0;z-index:20;background:#9B1B1B;color:#fff;text-align:center;padding:9px 14px;font-size:1rem;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.trbanner a{color:#fff;font-weight:700;margin-left:.4rem;white-space:nowrap}
+select{max-width:100%}
+a.nbref{scroll-margin-top:35vh;white-space:normal}
+/* formula guide */
+.intro{max-width:74ch}
+.ftoc{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 16px 8px;margin:1.2rem 0}
+.ftoc .t{font-family:var(--head);font-weight:600;font-size:1.12rem;margin:0 0 .2rem}
+.ftoc .tg{font-family:var(--head);font-weight:600;color:var(--steel);margin:.6rem 0 .1rem}
+.ftoc ol{margin:.1rem 0 .2rem;padding-left:2.1rem}
+.ftoc li{margin:.12rem 0}
+.fsec{border-top:2px solid var(--line);margin-top:2.6rem;scroll-margin-top:40px}
+.fsec>h2{margin-top:1.1rem}
+.fsec .fwhere{font-size:.9rem;color:var(--steel);margin:.15rem 0 .8rem}
+.fsec .fwhere a{white-space:nowrap}
+.fsec .eq{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:.4rem .6rem}
+.calcintro{margin-bottom:.3rem}
+/* step-by-step calculators */
+.stepcalc{background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:8px;padding:12px 14px;margin:12px 0 18px;outline:none}
+.scbench{margin:0 0 10px}
+.scrow{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:flex-end}
+.scc{display:flex;flex-direction:column;gap:2px;min-width:160px;flex:1}
+.scc label{font-size:.86rem;color:var(--steel)}
+.scc output{font-family:var(--mono);font-size:.85rem;color:var(--ink)}
+.scc select{font-family:var(--sans);font-size:.88rem;padding:4px 6px;border-radius:6px;border:1px solid var(--line);background:var(--paper);color:var(--ink)}
+.scc input[type=range]{width:100%;accent-color:var(--accent)}
+.sc-presets{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0 0}
+.sc-presets .btn{font-size:.85rem;padding:3px 10px;margin-top:0}
+.stepcalc .btn{color:var(--accent);margin-top:0}
+.stepcalc .btn.ghost{border-color:var(--line);color:var(--ink)}
+.stepcalc .btn:disabled{opacity:.45;cursor:default}
+canvas.scpaper{display:block;width:100%;background:var(--panel);border:1px solid var(--line);border-radius:6px;margin:4px 0 2px}
+.sclegend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.84rem;color:var(--steel);margin:4px 0 0}
+.sclegend i{display:inline-block;width:14px;height:4px;margin-right:5px;vertical-align:middle;border-radius:2px}
+ol.sc-steps{list-style:none;margin:8px 0 0;padding:0}
+ol.sc-steps li{border:1px solid var(--line);border-left:4px solid var(--line);border-radius:0 6px 6px 0;padding:8px 12px;margin:8px 0;background:var(--paper);max-width:none}
+ol.sc-steps li.cur{border-left-color:var(--accent);background:var(--panel);box-shadow:0 1px 8px rgba(0,0,0,.07)}
+ol.sc-steps li.new{animation:scin .35s ease}
+ol.sc-steps li.chg .sc-m{animation:scflash .9s ease}
+@keyframes scin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes scflash{from{background:var(--band)}to{background:transparent}}
+@media (prefers-reduced-motion:reduce){ol.sc-steps li.new,ol.sc-steps li.chg .sc-m{animation:none}}
+.sc-st{font-weight:700;font-size:.97rem}
+.sc-st .sc-n{display:inline-block;min-width:4.6em;color:var(--accent);font-family:var(--head);font-weight:600}
+.sc-x{font-size:.93rem;color:var(--steel);margin:3px 0}
+.sc-r{font-size:.95rem;margin:3px 0}
+.sc-m{overflow-x:auto;overflow-y:hidden;margin:4px 0;padding:2px 0;border-radius:4px}
+.sc-m mjx-container[display="true"]{margin:.35em 0!important}
+.sc-q{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin-top:6px;font-size:.93rem}
+.sc-q label{font-weight:600}
+.sc-q input{width:7.5rem;padding:.25rem .4rem;border:1px solid var(--line);border-radius:4px;background:var(--panel);color:var(--ink);font-family:var(--mono)}
+.sc-ok{font-size:.86rem;color:var(--ok);font-weight:600}
+.sc-nav{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 4px;padding-top:10px;border-top:1px solid var(--line)}
+.sc-nav .sc-count{margin-left:auto;font-size:.88rem;color:var(--steel)}
+.sc-dots{display:flex;gap:4px;width:100%}
+.sc-dots i{flex:1;height:5px;border-radius:3px;background:var(--line)}
+.sc-dots i.on{background:var(--accent)}
+.sc-score{margin:.2rem 0 0}
+code.tex{white-space:pre-wrap}
+@media (max-width:480px){.sc-m{font-size:.9em}.stepcalc{padding:10px 10px}}
+</style><script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']]},svg:{fontCache:'local'}};</script><script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script></head>
+<body><div class="wrap">
+<header class="top">
+<a class="lang" href="../../en/week-05/formulas.html">English</a>
+<p class="course">Python ile Yapay Zekâ Eğitimi · Kardiyologlar için Uygulamalı Eğitim Programı · Türk Kardiyoloji Derneği</p>
+<h1>Hafta 5: Formül rehberi</h1>
+<p class="sub">Zaman serisi analizi ve EKG yapay zekâsı</p>
+<p class="who">Prof. Dr. Utku Köse</p>
+<nav><a href="ders.html">Ders sayfası</a><a href="lab.html">Etkileşimli lab</a><a href="https://github.com/utkukose/ai-cardiology-tkd-NB-lecture/tree/main/tr/hafta-05/">Hafta sayfası</a></nav>
+</header>
+<p class="intro">Bu rehberde 5. haftanın ders sayfasında geçen formüller tek tek ele alınmaktadır. Her bölümde formülün neyi hesapladığı ve nasıl elde edildiği açıklanmakta, konu anlatımındaki çözümlü örnek adım adım çözülmekte ve sonucun nasıl yorumlanacağı gösterilmektedir. Adım adım çözümlerde kaydırma çubuklarıyla örneğin sayılarını değiştirebilirsiniz: Bütün adımlar yeni değerlerle yeniden hesaplanmaktadır. Ara değerler konu anlatımında olduğu gibi yuvarlanmakta ve bir sonraki adım yuvarlanmış değerle devam etmektedir. Bazı adımlarda bir sonraki değer önce sizden istenmektedir: Değeri yazıp «Kontrol ediniz» düğmesine basınız ya da adımı doğrudan gösteriniz. Ders sayfasında her formülün altındaki düğme bu rehberdeki bölümünü açmakta, her bölümün başındaki bağlantı ise sizi formüle geri götürmektedir.</p>
+<nav class="ftoc" aria-label="Haftanın formülleri"><p class="t">Haftanın formülleri</p><p class="tg">Konu 1: EKG'nin zaman serisi olarak modellenmesi</p><ol start="1"><li><a href="#f-1">EKG'nin örneklenmesi</a></li></ol><p class="tg">Konu 2: 1D CNN ile aritmi tespiti (AF, VT, SVT)</p><ol start="2"><li><a href="#f-2">RR aralıklarının değişim katsayısı</a></li><li><a href="#f-3">Zaman boyunca tek boyutlu evrişim</a></li><li><a href="#f-4">Art arda evrişim katmanlarının alıcı alanı</a></li></ol><p class="tg">Konu 3: LSTM ile temporal bağımlılıkların yakalanması</p><ol start="5"><li><a href="#f-5">Basit bir tekrarlayan ağda durum</a></li><li><a href="#f-6">LSTM'deki üç kapı</a></li><li><a href="#f-7">LSTM'de hücre durumu ve bellek</a></li><li><a href="#f-8">GRU'da güncelleme kapısı</a></li></ol><p class="tg">Konu 4: Çok etiketli sınıflandırma (multi-label)</p><ol start="9"><li><a href="#f-9">Birden fazla etiket için sigmoid çıktılar ve kayıp</a></li></ol><p class="tg">Konu 6: ST yükselmesi ve çökmesinin otomatik tespiti (AMI)</p><ol start="10"><li><a href="#f-10">Hasar vektörünün izdüşümü olarak ST sapması</a></li><li><a href="#f-11">Medyan atım ve J noktasındaki ST sapması</a></li></ol><p class="tg">Konu 7: QTc uzaması risk algoritması</p><ol start="12"><li><a href="#f-12">Bazett ve Fridericia formülleriyle QT düzeltmesi</a></li></ol><p class="tg">Konu 8: Holter analizi: Uzun dönem yapay zekâ izlemi</p><ol start="13"><li><a href="#f-13">AF yükü ve bir alarmın pozitif öngörü değeri</a></li></ol></nav>
+<section class="fsec" id="f-1">
+<h2><span class="num">1.</span>EKG'nin örneklenmesi</h2>
+<p class="fwhere">Ders sayfası: <a href="ders.html#topic-1">Konu 1 · Konu 1: EKG'nin zaman serisi olarak modellenmesi</a> · <a href="ders.html#fref-1">↑ Formüle dönünüz</a></p>
+<h3>Formülün anlamı</h3>
+<p>Modern bir elektrokardiyograf her derivasyonun voltajını saniyede $f_s$ kez, sabit anlarda ölçmekte ve değerleri sıralarıyla saklamaktadır; bu dizi bir zaman serisidir. $\ell$ derivasyonunun $n$. örneği, kaydın başından $n\,\Delta t$ saniye sonraki voltajdır; burada $\Delta t = 1/f_s$ örnekleme aralığıdır. $T$ saniyelik bir kayıtta her derivasyon için $N = f_s \times T$ örnek bulunmaktadır.</p>
+<div class="eq">$$x_\ell[n] = x_\ell(n\,\Delta t), \qquad \Delta t = \frac{1}{f_s}, \qquad N = f_s \times T$$</div>
+<div class="tablewrap"><table class="sym"><tr><th>Sembol</th><th>Anlamı</th><th>Birim</th></tr><tr><td>$x_\ell[n]$</td><td>$\ell$ derivasyonunun $n$. örnekteki değeri</td><td>mV</td></tr><tr><td>$\Delta t$</td><td>örnekleme aralığı, iki örnek arasındaki süre</td><td>s</td></tr><tr><td>$f_s$</td><td>örnekleme frekansı, saniyedeki örnek sayısı</td><td>Hz</td></tr><tr><td>$T$</td><td>kaydın uzunluğu</td><td>s</td></tr><tr><td>$N$</td><td>bir derivasyondaki örnek sayısı</td><td>yok</td></tr></table></div>
+<h3>Formülün elde edilişi</h3>
+<p>Her $\Delta t$ saniyede bir örnek alındığı için bir saniyede $f_s$, $T$ saniyede ise $f_s T$ örnek bulunmaktadır. $d$ süreli bir dalga yaklaşık $d/\Delta t = d \times f_s$ örnekle kaplanmaktadır: Örnekleme ne kadar hızlıysa kayıtta dalganın o kadar ince ayrıntısı korunmaktadır. Saniyede $f$ kez salınan bir bileşenin kayıtta korunabilmesi için örneklemenin bundan iki kat daha hızlı, yani $f_s > 2f$ olması gerekmektedir. PTB-XL veri setinde her kayıt 500 Hz ile ve ikinci bir kopya olarak 100 Hz ile bulunmaktadır [<a href="#ref-1">1</a>]. 100 Hz'lik kopyada ritim ve dalgaların biçimi korunmakta, QRS kompleksindeki ince çentikler için ise daha hızlı örnekleme gerekmektedir.</p>
+<h3>Adım adım çözüm</h3>
+<p>Konu anlatımındaki çözümlü örnekte 100 Hz ile örneklenmiş 12 derivasyonlu, 10 saniyelik bir kayıt, 90 ms'lik bir QRS kompleksi, değer başına iki bayt ve eğitimde kullanılan dört kattaki 8.737 kayıt ele alınmaktadır. Örnekleme frekansını, kaydın uzunluğunu, derivasyon sayısını ve dalganın süresini değiştirebilirsiniz; şekilde sentetik bir atım örneklenmektedir.</p>
+<div class="stepcalc" id="sc-1"></div>
+<h3>Sonucun yorumu</h3>
+<p>100 Hz ile 10 saniyelik bir kayıtta her derivasyon için 1.000 örnek, toplamda ise 12.000 sayı bulunmaktadır; eğitimde kullanılan 8.737 kayıt yaklaşık 210 MB yer kaplamaktadır. 90 ms'lik bir QRS kompleksi 100 Hz ile 9, 500 Hz ile 45 örnekle kaplanmaktadır. Bu eğitimde beş kat daha küçük olan ve ritim için gerekenleri koruyan 100 Hz'lik kopya kullanılmaktadır.</p>
+</section>
+<section class="fsec" id="f-2">
+<h2><span class="num">2.</span>RR aralıklarının değişim katsayısı</h2>
+<p class="fwhere">Ders sayfası: <a href="ders.html#a-rule-first-rr-intervals-and-atrial-fibrillation">Konu 2 · Önce bir kural: RR aralıkları ve atriyal fibrilasyon</a> · <a href="ders.html#fref-2">↑ Formüle dönünüz</a></p>
+<h3>Formülün anlamı</h3>
+<p>AF'de RR aralıkları düzensiz biçimde düzensizdir [<a href="#ref-2">2</a>]. Bu düzensizlik değişim katsayısıyla (DK) ölçülmektedir: Aralıkların standart sapması ortalamalarına bölünmektedir. DK birimsiz olduğu için yavaş ve hızlı atan kalpler aynı ölçekte karşılaştırılabilmektedir. Basit bir kurala göre DK bir eşiğin, örneğin 0,10'un üzerinde olduğunda kayıt AF olarak değerlendirilmektedir.</p>
+<div class="eq">$$\mathrm{DK} = \frac{s_{RR}}{\overline{RR}}, \qquad s_{RR} = \sqrt{\frac{1}{m-1}\sum_{i=1}^{m}\left(RR_i - \overline{RR}\right)^2}$$</div>
+<div class="tablewrap"><table class="sym"><tr><th>Sembol</th><th>Anlamı</th><th>Birim</th></tr><tr><td>$RR_i$</td><td>ardışık iki R tepesi arasındaki $i$. aralık</td><td>s</td></tr><tr><td>$m$</td><td>kayıttaki RR aralığı sayısı</td><td>yok</td></tr><tr><td>$\overline{RR}$</td><td>aralıkların ortalaması</td><td>s</td></tr><tr><td>$s_{RR}$</td><td>aralıkların standart sapması</td><td>s</td></tr><tr><td>$\mathrm{DK}$</td><td>aralıkların değişim katsayısı (DK)</td><td>yok</td></tr></table></div>
+<h3>Formülün elde edilişi</h3>
+<p>Standart sapma bir örneklemden hesaplandığı için paydada $m - 1$ bulunmaktadır. Ortalamaya bölme, birimi ve kalp hızının etkisini ortadan kaldırmaktadır: Yaklaşık 0,40 s olup 0,02 s değişen aralıklarla yaklaşık 1,20 s olup 0,06 s değişen aralıkların DK değeri aynıdır ve 0,05'tir. Kuralda yalnızca düzensizlik dikkate alınmakta, düzensizliğin nedeni ayırt edilmemektedir: Tek bir erken vuru, uzun bir duraklama ya da kaçırılan bir R tepesi de DK'yı yükseltmektedir. Klinik kuralın ikinci yarısı olan P dalgalarının yokluğu ise RR aralıklarından anlaşılamamaktadır.</p>
+<h3>Adım adım çözüm</h3>
+<p>Konu anlatımındaki çözümlü örnekte sinüs ritminde beş RR aralığı (0,82; 0,80; 0,84; 0,81 ve 0,83 s) ve AF'de beş RR aralığı (0,62; 0,95; 0,48; 0,81 ve 0,54 s) kullanılmaktadır. Üçüncü başlangıç değerinde sinüs ritmine tek bir erken vuru eklenmiştir. Beş aralığı değiştirebilirsiniz; şekilde aralıklar, ortalamaları ve bir standart sapmalık bantla birlikte görülmektedir.</p>
+<div class="stepcalc" id="sc-2"></div>
+<h3>Sonucun yorumu</h3>
+<p>DK sinüs ritminde 0,019, AF'de ise bunun on beş katı olan 0,288'dir; "DK > 0,10 ise AF" kuralı bu iki kaydı kolayca ayırmaktadır. Tek bir erken vuru da sinüs ritmindeki DK'yı 0,10'un üzerine çıkarmaktadır. Test katındaki 2.198 kayıtta bu kuralla AF bulunan 152 kaydın 139'u yakalanmış (duyarlılık 0,914), öteki 2.046 kaydın 1.787'si doğru değerlendirilmiştir (özgüllük 0,873). Verilen 398 alarmın 259'u ise yanlıştır ve bu yanlış alarmların çoğu erken vuru ya da sinüs aritmisi olan kayıtlarda ortaya çıkmıştır.</p>
+</section>
+<section class="fsec" id="f-3">
+<h2><span class="num">3.</span>Zaman boyunca tek boyutlu evrişim</h2>
+<p class="fwhere">Ders sayfası: <a href="ders.html#one-dimensional-convolution-a-kernel-that-slides-along-time">Konu 2 · Tek boyutlu evrişim: Zaman boyunca kayan bir çekirdek</a> · <a href="ders.html#fref-3">↑ Formüle dönünüz</a></p>
+<h3>Formülün anlamı</h3>
+<p>Bir EKG boyunca evrişimli bir ağdaki çekirdek yalnızca tek bir yönde, zaman ekseninde kaymaktadır. Her konumda, $C_{in}$ girdi kanalının her birinde çekirdeğin altında kalan $k$ örnek çekirdeğin ağırlıklarıyla çarpılmakta, çarpımlar bir sabit terimle birlikte toplanmakta ve sonuç öznitelik haritasına tek bir değer olarak yazılmaktadır. $C_{out}$ çekirdekten oluşan bir katmanda $C_{in} \times C_{out} \times k$ ağırlık ve $C_{out}$ sabit terim bulunmaktadır.</p>
+<div class="eq">$$y[n] = b + \sum_{c=1}^{C_{in}} \sum_{j=1}^{k} w_{c,j}\, x_c\!\left[n + j - 1 - \lfloor k/2 \rfloor\right], \qquad P_{conv} = C_{in} \times C_{out} \times k + C_{out}$$</div>
+<div class="tablewrap"><table class="sym"><tr><th>Sembol</th><th>Anlamı</th><th>Birim</th></tr><tr><td>$x_c[n]$</td><td>$c$ kanalının $n$. örnekteki girdisi; ilk katmanda kanallar 12 derivasyondur</td><td>mV</td></tr><tr><td>$w_{c,j},\ b$</td><td>çekirdeğin ağırlıkları ve sabit terimi</td><td>yok</td></tr><tr><td>$k$</td><td>çekirdeğin örnek cinsinden uzunluğu</td><td>yok</td></tr><tr><td>$y[n]$</td><td>çekirdeğin $n$. örnekteki çıktısı; öznitelik haritasının bir değeri</td><td>yok</td></tr><tr><td>$C_{in},\ C_{out}$</td><td>girdi kanallarının ve çekirdeklerin sayısı; her çekirdek bir çıktı kanalı verir</td><td>yok</td></tr><tr><td>$P_{conv}$</td><td>katmanın parametre sayısı</td><td>yok</td></tr></table></div>
+<h3>Formülün elde edilişi</h3>
+<p>$n + j - 1 - \lfloor k/2 \rfloor$ indisiyle çekirdek $n$. örneğin üzerine ortalanmaktadır: $k = 3$ için $w_1$, $w_2$ ve $w_3$ ağırlıkları $n - 1$, $n$ ve $n + 1$ numaralı örneklerle çarpılmaktadır. $(-1, 0, 1)$ çekirdeğiyle bir sonraki örnekten bir önceki örnek çıkarılmaktadır. Bu fark iki örnekleme aralığı boyunca oluştuğu için çıktı $2\,\Delta t$'ye bölündüğünde sinyalin eğimi elde edilmektedir. Bir çekirdek 12 derivasyonu birlikte kapsamakta ve her konumda aynı ağırlıklar kullanılmaktadır; bu nedenle QRS kompleksinin dik yükselişi gibi bir örüntü 10 saniyenin neresinde olursa olsun bulunabilmektedir.</p>
+<h3>Adım adım çözüm</h3>
+<p>Konu anlatımındaki çözümlü örnekte D2 derivasyonundan 10 ms arayla alınmış ardışık beş örnek (0,10; 0,12; 0,45; 1,20 ve 0,40 mV), yani bir R dalgasının yükselişi ve tepesi, $(-1, 0, 1)$ eğim çekirdeğiyle birlikte kullanılmaktadır. Son adımda derste kurulan ağdaki ilk katmanın parametreleri sayılmaktadır. Çekirdeği ve konumu seçebilir, katmanı değiştirebilirsiniz; şekilde örnekler, çekirdek ve öznitelik haritası görülmektedir.</p>
+<div class="stepcalc" id="sc-3"></div>
+<h3>Sonucun yorumu</h3>
+<p>Eğim çekirdeğiyle ikinci örnekte 0,35, üçüncü örnekte en dik yükselişi gösteren 1,08, dördüncü örnekte ise tepe geçildiği için −0,05 elde edilmektedir; 20 ms'de 1,08 mV'luk artış 54 mV/s'lik bir eğime karşılık gelmektedir. Derste kurulan ağdaki ilk katmanda 12 derivasyon üzerinde 7 örneklik 32 çekirdek, yani 2.720 parametre bulunmaktadır; ağ bu parametreleri etiketlerden öğrenmektedir.</p>
+</section>
+<section class="fsec" id="f-4">
+<h2><span class="num">4.</span>Art arda evrişim katmanlarının alıcı alanı</h2>
+<p class="fwhere">Ders sayfası: <a href="ders.html#one-dimensional-convolution-a-kernel-that-slides-along-time">Konu 2 · Tek boyutlu evrişim: Zaman boyunca kayan bir çekirdek</a> · <a href="ders.html#fref-4">↑ Formüle dönünüz</a></p>
+<h3>Formülün anlamı</h3>
+<p>Evrişimli bir ağda her katmanın girdisi bir önceki katmanın öznitelik haritasıdır; bu nedenle bir çıktının bağlı olduğu girdi parçası, yani alıcı alan (receptive field) her katmanla büyümektedir. Adım (stride) 2 olduğunda çekirdek her seferinde iki örnek ilerlemekte ve öznitelik haritasının uzunluğu yarıya inmektedir. Bu durumda komşu iki çıktı arasındaki, girdi örneği cinsinden $j$ uzaklığı da iki katına çıkmakta ve bir sonraki katmanda alan daha hızlı genişlemektedir.</p>
+<div class="eq">$$r_l = r_{l-1} + (k_l - 1) \times j_{l-1}, \qquad j_l = j_{l-1} \times s_l, \qquad r_0 = 1,\ j_0 = 1$$</div>
+<div class="tablewrap"><table class="sym"><tr><th>Sembol</th><th>Anlamı</th><th>Birim</th></tr><tr><td>$r_l$</td><td>$l$. katmandan sonraki alıcı alan</td><td>örnek</td></tr><tr><td>$k_l,\ s_l$</td><td>$l$. katmandaki çekirdeklerin uzunluğu ve adımı</td><td>örnek</td></tr><tr><td>$j_l$</td><td>$l$. katmanın komşu iki çıktısı arasındaki uzaklık; girdi örneği cinsinden</td><td>örnek</td></tr></table></div>
+<h3>Formülün elde edilişi</h3>
+<p>$k_l$ örneklik bir çekirdeğin ilk ve son girdisi arasında $k_l - 1$ aralık bulunmaktadır; $l - 1$. katmandaki komşu iki çıktı ise girdide $j_{l-1}$ örnek uzaklıktadır. Bu nedenle alan $(k_l - 1) \times j_{l-1}$ örnek kadar büyümektedir. Her katmanda bu uzaklık adımla çarpılmaktadır: $j_l = j_{l-1} \times s_l$. Adım 1 olsaydı her katman alana yalnızca $k_l - 1$ örnek ekleyecekti; her katmanda adım 2 olduğunda ise alan katmandan katmana yaklaşık iki katına çıkmaktadır. Her öznitelik haritasının uzunluğu, dolgu (padding) $p = \lfloor k/2 \rfloor$ olmak üzere 3. haftadaki $\lfloor (n + 2p - k)/s \rfloor + 1$ formülüyle hesaplanmaktadır.</p>
+<h3>Adım adım çözüm</h3>
+<p>Konu anlatımındaki çözümlü örnekte derste kurulan ağdaki dört katman kullanılmaktadır: 100 Hz ile örneklenmiş 1.000 örneklik kayıtlar üzerinde 7, 5, 5 ve 3 örneklik çekirdekler ve her katmanda 2'lik adım. Çekirdekleri, adımları ve örnekleme frekansını değiştirebilirsiniz; şekilde alan, 90 ms'lik bir QRS kompleksi ve 800 ms'lik bir RR aralığıyla karşılaştırılmaktadır.</p>
+<div class="stepcalc" id="sc-4"></div>
+<h3>Sonucun yorumu</h3>
+<p>Son katmanın alıcı alanı 47 örnektir, yani 100 Hz'de 470 ms'dir; öznitelik haritaları 1.000 örnekten 500, 250, 125 ve 63 örneğe küçülmektedir. Dakikada 75 atımlık kalp hızında RR aralığı 800 ms'dir ve bu alandan uzundur: Hiçbir çıktı iki R tepesini birlikte görmemektedir. 10 saniyedeki atım sayısı ancak bütün çıktıların ortalaması alındığında anlaşılabilmektedir.</p>
+</section>
+<section class="fsec" id="f-5">
+<h2><span class="num">5.</span>Basit bir tekrarlayan ağda durum</h2>
+<p class="fwhere">Ders sayfası: <a href="ders.html#topic-3">Konu 3 · Konu 3: LSTM ile temporal bağımlılıkların yakalanması</a> · <a href="ders.html#fref-5">↑ Formüle dönünüz</a></p>
+<h3>Formülün anlamı</h3>
+<p>Tekrarlayan bir ağ (recurrent neural network) bir diziyi adım adım işlemekte ve o ana kadar işlediği bilgiyi bir durum (state) içinde taşımaktadır. Her adımda yeni durum ($h_t$), o adımın girdisinden ($x_t$) ve bir önceki durumdan ($h_{t-1}$) hesaplanmaktadır. Aynı ağırlıklar her adımda kullanıldığı için ağ, örneğin bir kaydın RR aralıkları gibi uzunluğu ne olursa olsun bir diziyi işleyebilmektedir.</p>
+<div class="eq">$$h_t = \tanh\left(W x_t + U h_{t-1} + b\right)$$</div>
+<div class="tablewrap"><table class="sym"><tr><th>Sembol</th><th>Anlamı</th><th>Birim</th></tr><tr><td>$x_t$</td><td>$t$. adımdaki girdi; örneğin $t$. RR aralığı</td><td>s</td></tr><tr><td>$h_t$</td><td>$t$. adımdan sonraki durum; $h_0 = 0$</td><td>yok</td></tr><tr><td>$W,\ U,\ b$</td><td>girdinin ağırlıkları, önceki durumun ağırlıkları ve sabit terim; her adımda aynıdır</td><td>yok</td></tr></table></div>
+<h3>Formülün elde edilişi</h3>
+<p>Hiperbolik tanjant durumu −1 ile 1 arasında tutmaktadır. İlk girdiden sonraki girdiler 0 olduğunda her adımda durum yaklaşık $U$ ile çarpılmaktadır, çünkü küçük $u$ değerleri için $\tanh(u) \approx u$'dur: İlk girdinin izi $U^{t}$ gibi küçülmektedir. Eğitim sırasında ilk adımlara ulaşan gradyanlar da aynı biçimde çarpılarak sönümlenmektedir; bu yüzden uzun diziler basit bir tekrarlayan ağ için zordur. LSTM'deki kapılar bu soruna karşı geliştirilmiştir [<a href="#ref-3">3</a>].</p>
+<h3>Adım adım çözüm</h3>
+<p>Konu anlatımındaki çözümlü örnekte tek sayıdan oluşan bir durum, $W = 0{,}8$, $U = 0{,}5$ ve $b = 0$ değerleri ile 1, 0 ve 0 girdileri kullanılmaktadır. Ağırlıkları ve üç girdiyi değiştirebilirsiniz; şekilde durum on adım boyunca izlenmekte ve üçüncü adımdan sonraki girdiler 0 olarak alınmaktadır.</p>
+<div class="stepcalc" id="sc-5"></div>
+<h3>Sonucun yorumu</h3>
+<p>Durum ilk girdiden sonra 0,664, ardından 0,320 ve 0,159 olmaktadır: İlk girdinin izi her adımda yarıya inmekte ve on adımdan sonra yaklaşık 0,001'i kalmaktadır. 7. bölümde görüldüğü gibi unutma kapısı 0,95 olan bir LSTM'de ise 20 adımdan sonra belleğin 0,358'i hâlâ korunmaktadır.</p>
+</section>
+<section class="fsec" id="f-6">
+<h2><span class="num">6.</span>LSTM'deki üç kapı</h2>
+<p class="fwhere">Ders sayfası: <a href="ders.html#topic-3">Konu 3 · Konu 3: LSTM ile temporal bağımlılıkların yakalanması</a> · <a href="ders.html#fref-6">↑ Formüle dönünüz</a></p>
+<h3>Formülün anlamı</h3>
+<p>Uzun kısa süreli bellek (LSTM), belleğini her adımda yeniden hesaplanan ve 0 ile 1 arasında değer alan üç kapıyla denetlemektedir [<a href="#ref-3">3</a>]. Unutma kapısı ($f_t$) eski hücre durumunun ne kadarının korunacağına, girdi kapısı ($i_t$) aday belleğin ne kadarının yazılacağına, çıktı kapısı ($o_t$) ise hücre durumunun ne kadarının $h_t$ durumu olarak dışarı verileceğine karar vermektedir. Her kapı, girdiyle önceki durumun kendi ağırlıklarıyla oluşturulan toplamının sigmoididir; unutma kapısı Gers ve arkadaşları tarafından eklenmiştir [<a href="#ref-4">4</a>].</p>
+<div class="eq">$$f_t = \sigma\left(W_f x_t + U_f h_{t-1} + b_f\right), \qquad i_t = \sigma\left(W_i x_t + U_i h_{t-1} + b_i\right), \qquad o_t = \sigma\left(W_o x_t + U_o h_{t-1} + b_o\right)$$</div>
+<div class="tablewrap"><table class="sym"><tr><th>Sembol</th><th>Anlamı</th><th>Birim</th></tr><tr><td>$f_t,\ i_t,\ o_t$</td><td>unutma kapısı, girdi kapısı ve çıktı kapısı; her biri 0 ile 1 arasındadır</td><td>yok</td></tr><tr><td>$c_t$</td><td>hücre durumu, LSTM'in uzun belleği</td><td>yok</td></tr><tr><td>$\tilde{c}_t$</td><td>$t$. adımın aday belleği</td><td>yok</td></tr><tr><td>$W_\ast,\ U_\ast,\ b_\ast$</td><td>girdinin ağırlıkları, önceki durumun ağırlıkları ve sabit terim; her kapıda ayrı değerler kullanılmaktadır</td><td>yok</td></tr><tr><td>$\sigma$</td><td>sigmoid fonksiyonu, $1/(1 + e^{-x})$</td><td>yok</td></tr><tr><td>$\odot$</td><td>eleman eleman çarpım</td><td>yok</td></tr></table></div>
+<h3>Formülün elde edilişi</h3>
+<p>Sigmoid her toplamı 0 ile 1 arasına sıkıştırdığı için bir kapı vana gibi çalışmaktadır: 0 kapıyı kapatmakta, 1 ise tamamen açmaktadır. Kapıların ağırlıkları diğer ağırlıklar gibi öğrenildiği için ağ, neyi ne zaman koruyacağını ve neyi ne zaman unutacağını veriden öğrenmektedir; örneğin unutma kapısındaki büyük bir sabit terim belleği varsayılan olarak korumaktadır. Üç kapı aynı girdiyi ve aynı önceki durumu kullanmakta, ancak her birinin kendi ağırlıkları olduğu için aynı adımda farklı değerler alabilmektedir.</p>
+<h3>Adım adım çözüm</h3>
+<p>Konu anlatımında kapılar için ağırlık değerleri verilmemektedir; örnekte tek sayıdan oluşan bir hücre için manuel olarak seçilmiş ağırlıklar kullanılmaktadır: $W_f = 1{,}0$, $U_f = 0{,}5$ ve $b_f = 2{,}0$; $W_i = 2{,}0$, $U_i = 0{,}5$ ve $b_i = -1{,}0$; $W_o = 1{,}0$, $U_o = 1{,}0$ ve $b_o = 0$. Girdi 0,80 s'lik bir RR aralığı, önceki durum ise 0,20'dir. Aralığı ve durumu değiştirebilirsiniz; şekilde üç kapı görülmektedir.</p>
+<div class="stepcalc" id="sc-6"></div>
+<h3>Sonucun yorumu</h3>
+<p>Bu ağırlıklarla unutma kapısı 0,948'dir ve bir sonraki bölümdeki 0,95'e yakındır: Hücre belleğinin büyük bölümünü korumaktadır. Girdi kapısı 0,668, çıktı kapısı ise 0,731'dir. 1,50 s'lik uzun bir duraklama üç kapıyı da daha fazla açmaktadır; böylece yeni aralığın daha büyük bir kısmı yazılmakta ve durumun daha büyük bir kısmı dışarı verilmektedir. Eğitilmiş bir LSTM bu tür davranışları veriden öğrenmektedir.</p>
+</section>
+<section class="fsec" id="f-7">
+<h2><span class="num">7.</span>LSTM'de hücre durumu ve bellek</h2>
+<p class="fwhere">Ders sayfası: <a href="ders.html#topic-3">Konu 3 · Konu 3: LSTM ile temporal bağımlılıkların yakalanması</a> · <a href="ders.html#fref-7">↑ Formüle dönünüz</a></p>
+<h3>Formülün anlamı</h3>
+<p>Hücre durumu ($c_t$) LSTM'in uzun belleğidir. Her adımda eski hücre durumunun $f_t$ kadarı korunmakta ve aday belleğin ($\tilde{c}_t$) $i_t$ kadarı eklenmektedir; $h_t$ durumu ise hiperbolik tanjanttan geçirilen hücre durumunun $o_t$ kadarıdır. Hücre durumu adımdan adıma ağırlıklarla tekrar tekrar çarpılarak değil, toplama yoluyla aktarıldığı için bellek uzun süre korunabilmektedir.</p>
+<div class="eq">$$\tilde{c}_t = \tanh\left(W_c x_t + U_c h_{t-1} + b_c\right), \qquad c_t = f_t \odot c_{t-1} + i_t \odot \tilde{c}_t, \qquad h_t = o_t \odot \tanh(c_t)$$</div>
+<div class="tablewrap"><table class="sym"><tr><th>Sembol</th><th>Anlamı</th><th>Birim</th></tr><tr><td>$f_t,\ i_t,\ o_t$</td><td>unutma kapısı, girdi kapısı ve çıktı kapısı; her biri 0 ile 1 arasındadır</td><td>yok</td></tr><tr><td>$c_t$</td><td>hücre durumu, LSTM'in uzun belleği</td><td>yok</td></tr><tr><td>$\tilde{c}_t$</td><td>$t$. adımın aday belleği</td><td>yok</td></tr><tr><td>$W_\ast,\ U_\ast,\ b_\ast$</td><td>girdinin ağırlıkları, önceki durumun ağırlıkları ve sabit terim; her kapıda ayrı değerler kullanılmaktadır</td><td>yok</td></tr><tr><td>$\sigma$</td><td>sigmoid fonksiyonu, $1/(1 + e^{-x})$</td><td>yok</td></tr><tr><td>$\odot$</td><td>eleman eleman çarpım</td><td>yok</td></tr></table></div>
+<h3>Formülün elde edilişi</h3>
+<p>Yeni bir şey yazılmadığında, yani $i_t \tilde{c}_t = 0$ olduğunda, her adımda hücre durumu unutma kapısıyla çarpılmaktadır ve $n$ adımdan sonra hücre durumunun $f^n$ kadarı kalmaktadır. Her adımda sabit bir $w = i_t \tilde{c}_t$ yazıldığında adımlar geometrik bir dizi oluşturmaktadır: $c_{n+1} = f^n c_1 + w\,(1 - f^n)/(1 - f)$; hücre durumu da sonunda $w/(1 - f)$ değerine yerleşmektedir. 1'e yakın bir unutma kapısı belleği çok sayıda adım boyunca korumaktadır; basit bir tekrarlayan ağ ise belleğini birkaç adımda kaybetmektedir.</p>
+<h3>Adım adım çözüm</h3>
+<p>Konu anlatımındaki çözümlü örnekte ilk RR aralığından sonra $c_1 = 1$ değerine sahip, tek sayıdan oluşan bir hücre durumu, 0,95'lik bir unutma kapısı ve hücre durumuna yeni hiçbir şey yazmayan girdiler kullanılmaktadır. 0,73'lük çıktı kapısı bir önceki bölümden alınmıştır. Unutma kapısını, her adımda yazılan yeni belleği, çıktı kapısını ve adım sayısını değiştirebilirsiniz; şekilde bellek adım adım izlenmektedir.</p>
+<div class="stepcalc" id="sc-7"></div>
+<h3>Sonucun yorumu</h3>
+<p>20 adımdan sonra unutma kapısı 0,95 olduğunda belleğin 0,358'i, 0,99 olduğunda ise 0,818'i kalmaktadır: Belleğin büyük bölümü, dakikada 120 atım hızındaki bir kaydın 20 aralığı boyunca korunmaktadır. $U = 0{,}5$ olan basit bir tekrarlayan ağda ise on adımdan sonra ilk girdinin yaklaşık 0,001'i kalmaktadır. Bu eğitimde durum boyutu 16 olan ve yalnızca RR aralıklarını işleyen LSTM ile test katında altı etiket için ortalama 0,945 AUC değerine ulaşılmıştır.</p>
+</section>
+<section class="fsec" id="f-8">
+<h2><span class="num">8.</span>GRU'da güncelleme kapısı</h2>
+<p class="fwhere">Ders sayfası: <a href="ders.html#topic-3">Konu 3 · Konu 3: LSTM ile temporal bağımlılıkların yakalanması</a> · <a href="ders.html#fref-8">↑ Formüle dönünüz</a></p>
+<h3>Formülün anlamı</h3>
+<p>Kapılı tekrarlayan birim (GRU), iki kapısı olan ve hücre durumu bulunmayan daha sade bir yapıdır [<a href="#ref-5">5</a>]. Güncelleme kapısı ($z_t$) eski durumla aday durumu ($\tilde{h}_t$) karıştırmaktadır: $z_t$ 0'a yakın olduğunda durum neredeyse değişmeden aktarılmakta, 1'e yakın olduğunda ise yerini aday duruma bırakmaktadır. Sıfırlama kapısı ($r_t$) eski durumun ne kadarının adaya gireceğine karar vermektedir.</p>
+<div class="eq">$$z_t = \sigma\left(W_z x_t + U_z h_{t-1} + b_z\right), \qquad \tilde{h}_t = \tanh\left(W x_t + U (r_t \odot h_{t-1}) + b\right), \qquad h_t = (1 - z_t) \odot h_{t-1} + z_t \odot \tilde{h}_t$$</div>
+<div class="tablewrap"><table class="sym"><tr><th>Sembol</th><th>Anlamı</th><th>Birim</th></tr><tr><td>$z_t,\ r_t$</td><td>güncelleme kapısı ve sıfırlama kapısı; ikisi de 0 ile 1 arasındadır ve $r_t$, $z_t$ gibi kendi ağırlıklarıyla hesaplanır</td><td>yok</td></tr><tr><td>$\tilde{h}_t$</td><td>aday durum</td><td>yok</td></tr></table></div>
+<h3>Formülün elde edilişi</h3>
+<p>Yeni durum, yani $h_t = (1 - z_t)\,h_{t-1} + z_t\,\tilde{h}_t$, eski durumla adayın ağırlıklı ortalaması olduğu için ikisinin arasında, eski durumdan adaya giden yolun $z_t$ kadar ilerisinde yer almaktadır. Böylece güncelleme kapısı LSTM'deki unutma ve girdi kapılarının işini birlikte görmektedir: Korunan pay ile yazılan payın toplamı 1'dir. Bu yüzden GRU, aynı büyüklükteki bir LSTM'den daha az ağırlıkla benzer bir belleğe sahip olabilmektedir [<a href="#ref-5">5</a>].</p>
+<h3>Adım adım çözüm</h3>
+<p>Konu anlatımında GRU için ağırlık değerleri verilmemektedir; örnekte tek sayıdan oluşan bir durum için manuel olarak seçilmiş ağırlıklar kullanılmaktadır: $W_z = 1{,}0$ ve $U_z = 0{,}5$; $W_r = 1{,}0$, $U_r = 1{,}0$ ve $b_r = 0$; $W = 1{,}5$, $U = 1{,}0$ ve $b = -1{,}0$. Güncelleme kapısının sabit terimi ($b_z$) bir kaydırma çubuğuyla ayarlanmaktadır ve başlangıçta −2,0'dır. Girdi 0,80 s'lik bir RR aralığı, önceki durum ise 0,20'dir. Aralığı, durumu ve $b_z$ değerini değiştirebilirsiniz; şekilde yeni durum, eski durumla adayın arasına yerleştirilmektedir.</p>
+<div class="stepcalc" id="sc-8"></div>
+<h3>Sonucun yorumu</h3>
+<p>$b_z = -2{,}0$ olduğunda güncelleme kapısı 0,250'dir; bu nedenle 0,233 değerindeki yeni durum, 0,200 değerindeki eski durumdan 0,333 değerindeki adaya giden yolun dörtte biri kadar ilerisindedir. Çok negatif bir sabit terim $z_t$'yi 0'a yaklaştırmakta ve durumu çok sayıda adım boyunca neredeyse değişmeden korumaktadır. Bu eğitimde durum boyutu 16 olan ve yalnızca RR aralıklarını işleyen GRU'da 1.014 ağırlık bulunmaktadır; bu ağla test katında altı etiket için ortalama 0,940 AUC değerine ulaşılmıştır.</p>
+</section>
+<section class="fsec" id="f-9">
+<h2><span class="num">9.</span>Birden fazla etiket için sigmoid çıktılar ve kayıp</h2>
+<p class="fwhere">Ders sayfası: <a href="ders.html#topic-4">Konu 4 · Konu 4: Çok etiketli sınıflandırma (multi-label)</a> · <a href="ders.html#fref-9">↑ Formüle dönünüz</a></p>
+<h3>Formülün anlamı</h3>
+<p>12 derivasyonlu bir EKG'de aynı anda birden fazla bulgu bulunabilmektedir; örneğin sinüs ritmi ve ventriküler erken vurular bir arada görülebilmektedir. Çok etiketli sınıflandırmada her etiket ayrı bir evet ya da hayır sorusudur: Her etiketin $z_k$ skoru kendi sigmoidiyle bir olasılığa dönüştürülmekte, kayıp ise $K$ etiketin ikili çapraz entropilerinin ortalaması olarak hesaplanmaktadır.</p>
+<div class="eq">$$p_k = \sigma(z_k) = \frac{1}{1 + e^{-z_k}}, \qquad \mathcal{L} = -\frac{1}{K} \sum_{k=1}^{K} \left[\, y_k \ln p_k + (1 - y_k) \ln (1 - p_k) \,\right]$$</div>
+<div class="tablewrap"><table class="sym"><tr><th>Sembol</th><th>Anlamı</th><th>Birim</th></tr><tr><td>$z_k$</td><td>son katmanın $k$ etiketi için verdiği skor</td><td>yok</td></tr><tr><td>$p_k$</td><td>$k$ etiketinin olasılığı</td><td>yok</td></tr><tr><td>$y_k$</td><td>$k$ etiketinin gerçek değeri: Kardiyologlar bu etiketi verdiyse 1, vermediyse 0</td><td>yok</td></tr><tr><td>$K$</td><td>etiket sayısı</td><td>yok</td></tr><tr><td>$\mathcal{L}$</td><td>bir kaydın ikili çapraz entropisi</td><td>yok</td></tr></table></div>
+<h3>Formülün elde edilişi</h3>
+<p>Softmax, etiketler birbirini dışlıyormuş gibi olasılıkların toplamını 1'e eşitleyecekti; sigmoidler ise birbirinden bağımsız olduğu için olasılıkların toplamı 1'den büyük olabilmektedir. Kaybın her terimi, bir etiket için 3. haftadaki ikili çapraz entropidir. $z_k$ skoruna göre gradyan $(p_k - y_k)/K$ olduğu için bir etiketin hatası diğer etiketlerin olasılıklarını etkilememektedir. Her etiket için doğrulama katında bir eşik seçilmektedir ve bu eşik de modelin bir parçasıdır.</p>
+<h3>Adım adım çözüm</h3>
+<p>Konu anlatımındaki çözümlü örnekte sinüs ritmi (SR) bulunan, AF ve ventriküler erken vurular (PVC) bulunmayan bir kayıt, yani $y = (1;\ 0;\ 0)$, ve ağın verdiği $z = (2{,}2;\ {-1{,}5};\ 0{,}3)$ skorları kullanılmaktadır. Skorları, gerçek etiketleri ve eşiği değiştirebilirsiniz; şekilde üç olasılık eşikle birlikte görülmektedir.</p>
+<div class="stepcalc" id="sc-9"></div>
+<h3>Sonucun yorumu</h3>
+<p>Olasılıklar 0,900; 0,182 ve 0,574'tür ve toplamları 1,656'dır; çok etiketli sınıflandırmada bu mümkündür. Kayıp 0,386'dır ve bunun en büyük kısmı, yani 0,853, kayıtta bulunmadığı hâlde olasılığı yüksek çıkan PVC etiketinden gelmektedir. Her etiket için 0,5'lik eşik kullanıldığında kayıt SR ve PVC olarak değerlendirilmektedir. Derste kurulan ağ ile test katında altı etiket için ortalama 0,878 AUC değerine ulaşılmıştır.</p>
+</section>
+<section class="fsec" id="f-10">
+<h2><span class="num">10.</span>Hasar vektörünün izdüşümü olarak ST sapması</h2>
+<p class="fwhere">Ders sayfası: <a href="ders.html#st-elevation-and-depression-the-criteria-of-the-universal-definition">Konu 6 · ST yükselmesi ve çökmesi: Evrensel tanımın ölçütleri</a> · <a href="ders.html#fref-10">↑ Formüle dönünüz</a></p>
+<h3>Formülün anlamı</h3>
+<p>Bir koroner arter akut olarak tıkandığında ST segmenti boyunca hasarlı ve sağlıklı miyokard arasında bir hasar akımı oluşmakta ve hasarlı duvara doğru yönelen bir hasar vektörü ($\mathbf{S}$) eklenmektedir. 1. haftada olduğu gibi her derivasyon bu vektörün kendi derivasyon vektörü üzerindeki izdüşümünü kaydetmektedir: Hasarlı duvara bakan derivasyonlarda ST yükselmesi, karşı taraftaki derivasyonlarda ise karşılık (resiprokal) değişiklik olan ST çökmesi görülmektedir. Standart kâğıtta 0,1 mV, 1 mm'dir.</p>
+<div class="eq">$$\mathrm{ST}_\ell = \mathbf{L}_\ell \cdot \mathbf{S} = L_x S_x + L_y S_y + L_z S_z, \qquad 0{,}1\ \mathrm{mV} = 1\ \mathrm{mm}$$</div>
+<div class="tablewrap"><table class="sym"><tr><th>Sembol</th><th>Anlamı</th><th>Birim</th></tr><tr><td>$\mathbf{S}$</td><td>ST segmenti boyunca hasar vektörü</td><td>mV</td></tr><tr><td>$\mathbf{L}_\ell$</td><td>1. haftadaki gibi $\ell$ derivasyonunun derivasyon vektörü</td><td>yok</td></tr><tr><td>$\mathrm{ST}_\ell$</td><td>$\ell$ derivasyonunun ST sapması; standart kâğıtta 0,1 mV 1 mm'dir</td><td>mV</td></tr></table></div>
+<h3>Formülün elde edilişi</h3>
+<p>İzdüşüm skaler çarpımdır: Derivasyon vektörünün üç bileşeni hasar vektörünün bileşenleriyle çarpılmakta ve toplanmaktadır. $x$ hastanın soluna, $y$ aşağıya ve $z$ öne doğru olduğunda inferior bir hasar vektörü aşağıyı göstermekte; D2, D3 ve aVF'de pozitif, aVL'de ise negatif değerler vermektedir. Miyokard enfarktüsünün dördüncü evrensel tanımına göre J noktasındaki bir yükselmenin anlamlı sayılması için iki ardışık derivasyonda, yani aynı gruptaki iki derivasyonda bulunması gerekmektedir; eşikler derivasyona, cinsiyete ve yaşa bağlıdır [<a href="#ref-6">6</a>]. Konu anlatımındaki derivasyon vektörleri idealleştirilmiştir.</p>
+<h3>Adım adım çözüm</h3>
+<p>Örnekte konu anlatımındaki etkileşimli sahne izlenmektedir: Yönü tıkanan artere göre belirlenen 0,20 mV'luk bir hasar vektörü ve idealleştirilmiş derivasyon vektörleri. Anterior duvar (LAD) için vektör frontal düzlemde −40°'yi göstermekte ve öne doğru 55° eğilmektedir. Arteri, vektörün büyüklüğünü, bir derivasyonu ve hastayı seçebilirsiniz; şekilde on iki derivasyonun ST sapmaları eşikleriyle birlikte görülmektedir.</p>
+<div class="stepcalc" id="sc-10"></div>
+<h3>Sonucun yorumu</h3>
+<p>Anterior hasar vektörü V1-V5'te ST segmentini eşiklerin üzerine çıkarmakta, D3 ve aVF'de ise düşürmektedir; 40 yaş ve üstündeki bir erkekte alarm çalmakta ve alarmda anterior derivasyonlar bildirilmektedir. Sol dal bloğu, sol ventrikül hipertrofisi, erken repolarizasyon, perikardit ve pace ritmi bir tıkanma olmadan da ST segmentini yükseltebilmektedir. ST yükselmesi olmayan miyokard enfarktüsü hastalarının yüzde 24-35'inde ise arter tamamen tıkalıdır [<a href="#ref-7">7</a>]. Yalnızca eşikleri kopyalayan otomatik bir alarm bu iki sınırlılığı da devralmaktadır.</p>
+</section>
+<section class="fsec" id="f-11">
+<h2><span class="num">11.</span>Medyan atım ve J noktasındaki ST sapması</h2>
+<p class="fwhere">Ders sayfası: <a href="ders.html#measuring-the-st-segment-automatically-the-median-beat-and-the-j-point">Konu 6 · ST segmentinin otomatik ölçümü: Medyan atım ve J noktası</a> · <a href="ders.html#fref-11">↑ Formüle dönünüz</a></p>
+<h3>Formülün anlamı</h3>
+<p>Bir elektrokardiyograf ST segmentini medyan atım üzerinde ölçmektedir. Atımlar R tepelerine göre hizalanmakta ve atımın her $\tau$ anında atımların medyanı alınmaktadır. Bir derivasyonun ST sapması, medyan atımın QRS kompleksinin bittiği J noktasındaki değerinden PR segmentinin sonundaki değerin, yani QRS başlangıcından hemen önceki izoelektrik düzeyin çıkarılmasıyla bulunmaktadır.</p>
+<div class="eq">$$\tilde{x}_\ell(\tau) = \operatorname{median}_{i}\; x_\ell(t_i + \tau), \qquad \mathrm{ST}_\ell = \tilde{x}_\ell(\tau_J) - \tilde{x}_\ell(\tau_{PR})$$</div>
+<div class="tablewrap"><table class="sym"><tr><th>Sembol</th><th>Anlamı</th><th>Birim</th></tr><tr><td>$t_i$</td><td>$i$. R tepesinin zamanı</td><td>s</td></tr><tr><td>$\tau$</td><td>R tepesine göre zaman</td><td>s</td></tr><tr><td>$\tilde{x}_\ell(\tau)$</td><td>$\ell$ derivasyonunun medyan atımı</td><td>mV</td></tr><tr><td>$\tau_J,\ \tau_{PR}$</td><td>J noktasının ve PR segmentinin sonunun zamanı</td><td>s</td></tr><tr><td>$\mathrm{ST}_\ell$</td><td>$\ell$ derivasyonunun J noktasındaki ST sapması</td><td>mV</td></tr></table></div>
+<h3>Formülün elde edilişi</h3>
+<p>Medyan, sıralanmış atımların ortadaki değeridir; beş atımda üçüncü değerdir. Medyan alındığında tek bir erken vuru ya da kısa süreli bir kas gürültüsü sonucu etkilememektedir, çünkü tek bir uç değer sıralı listenin sonuna gitmekte ve ortadaki değer değişmemektedir; ortalama ise bu uç değerden etkilenmektedir. PR segmentindeki düzeyin çıkarılmasıyla taban çizgisindeki kayma ortadan kalkmakta ve sapma aynı medyan atımın izoelektrik düzeyine göre ölçülmektedir. J noktası, 1. haftada olduğu gibi bütün derivasyonların toplam eğiminin yeniden düşük bir düzeye indiği yerde bulunmaktadır.</p>
+<h3>Adım adım çözüm</h3>
+<p>Konu anlatımındaki çözümlü örnekte 58 yaşında bir erkek ele alınmaktadır: V2'nin medyan atımında J noktasındaki değer 0,21 mV, PR segmentinin sonundaki değer −0,02 mV'tur; V3 ve V4'teki ST sapmaları 2,8 ve 1,2 mm'dir. V2'nin J noktasındaki beş atım değeri örnek için seçilmiştir ve bunlardan birinde kas gürültüsü bulunmaktadır. Beş atımı, PR düzeyini, V3 ve V4 değerlerini ve hastayı değiştirebilirsiniz; şekilde atımlar, medyanları ve ortalamalarıyla birlikte görülmektedir.</p>
+<div class="stepcalc" id="sc-11"></div>
+<h3>Sonucun yorumu</h3>
+<p>Beş atımın medyanı 0,21 mV'tur; ortalama ise gürültülü atımın etkisiyle 0,334 mV'a yükselmektedir. V2'de 0,23 mV'luk, yani 2,3 mm'lik bir ST yükselmesi bulunmaktadır. V3 (2,8 mm) ve V4 (1,2 mm) ile birlikte üç anterior derivasyon 40 yaş ve üstündeki bir erkek için eşiklere ulaştığından alarm çalmaktadır. Hasta 35 yaşında bir erkek olsaydı V2 için 2,5 mm gerekecek ve V2 eşiği geçemeyecekti; ancak V3 ve V4 yine iki ardışık derivasyon oluşturacağı için alarm yine çalacaktı.</p>
+</section>
+<section class="fsec" id="f-12">
+<h2><span class="num">12.</span>Bazett ve Fridericia formülleriyle QT düzeltmesi</h2>
+<p class="fwhere">Ders sayfası: <a href="ders.html#topic-7">Konu 7 · Konu 7: QTc uzaması risk algoritması</a> · <a href="ders.html#fref-12">↑ Formüle dönünüz</a></p>
+<h3>Formülün anlamı</h3>
+<p>Kalp hızı arttıkça QT aralığı kısaldığı için farklı hızlarda çekilmiş iki EKG'deki QT aralıkları ancak bir düzeltmeden sonra karşılaştırılabilmektedir. Bazett ve Fridericia formüllerinde QT, saniye cinsinden RR aralığının kareköküne ve küpköküne bölünmektedir. Erkeklerde 450 ms ve üzeri, kadınlarda 460 ms ve üzeri QTc uzamış sayılmaktadır [<a href="#ref-8">8</a>]; 500 ms'nin üzerindeki bir QTc ise torsade de pointes için yüksek riski göstermektedir [<a href="#ref-9">9</a>].</p>
+<div class="eq">$$\mathrm{QTc}_B = \frac{\mathrm{QT}}{\sqrt{RR}}, \qquad \mathrm{QTc}_F = \frac{\mathrm{QT}}{\sqrt[3]{RR}}$$</div>
+<div class="tablewrap"><table class="sym"><tr><th>Sembol</th><th>Anlamı</th><th>Birim</th></tr><tr><td>$\mathrm{QT}$</td><td>QT aralığı</td><td>ms</td></tr><tr><td>$RR$</td><td>saniye cinsinden RR aralığı</td><td>s</td></tr><tr><td>$\mathrm{QTc}_B,\ \mathrm{QTc}_F$</td><td>Bazett ve Fridericia formülleriyle düzeltilmiş QT</td><td>ms</td></tr></table></div>
+<h3>Formülün elde edilişi</h3>
+<p>Dakikada 60 atımda RR aralığı 1 s'dir ve 1'in karekökü de küpkökü de 1 olduğu için iki formülle de QT değişmemektedir: Formüller yalnızca dakikada 60 atımdan uzaklaşıldığında farklılaşmaktadır. RR aralığı 1 s'den kısa olduğunda karekök küpkökten küçüktür; bu yüzden Bazett formülünde QT daha küçük bir sayıya bölünmekte ve daha fazla düzeltilmektedir. Hızlı kalp hızlarında Bazett formülüyle fazla düzeltme yapılmakta ve bu formülü kullanan bir alarm daha sık çalmaktadır. Bu nedenle 4. haftada hacimlerin hesaplanmasında kullanılan kuralda olduğu gibi, otomatik bir QT alarmında kullanılan formül de belirtilmelidir.</p>
+<h3>Adım adım çözüm</h3>
+<p>Konu anlatımındaki çözümlü örnekte kalp hızı dakikada 100, QT aralığı 400 ms olan bir kadın ele alınmaktadır. QT'yi, kalp hızını ve cinsiyeti değiştirebilirsiniz; şekilde aynı QT için iki düzeltme kalp hızına göre çizilmektedir.</p>
+<div class="stepcalc" id="sc-12"></div>
+<h3>Sonucun yorumu</h3>
+<p>Dakikada 100 atımda Bazett formülüyle QTc 516 ms bulunmakta ve 500 ms eşiğini aşmaktadır; Fridericia formülüyle bulunan 474 ms ise bir kadın için uzamış olmakla birlikte 500 ms'nin altındadır. 9. ve 10. katlarda QT aralığı ölçülebilen 4.327 kayıtta bu eğitimde ölçülen QTc'nin medyanı Bazett formülüyle 407 ms, Fridericia formülüyle 395 ms'dir. Bazett formülüyle 272 kayıtta, Fridericia formülüyle ise 218 kayıtta 500 ms ve üzeri QTc bulunmaktadır.</p>
+</section>
+<section class="fsec" id="f-13">
+<h2><span class="num">13.</span>AF yükü ve bir alarmın pozitif öngörü değeri</h2>
+<p class="fwhere">Ders sayfası: <a href="ders.html#topic-8">Konu 8 · Konu 8: Holter analizi: Uzun dönem yapay zekâ izlemi</a> · <a href="ders.html#fref-13">↑ Formüle dönünüz</a></p>
+<h3>Formülün anlamı</h3>
+<p>Uzun dönem izlemde kayıt sabit uzunluktaki pencereler hâlinde okunmakta ve her pencere için bir karar verilmektedir. AF yükü, kaydın AF içinde geçen bölümünün oranıdır ve algoritmanın AF bulduğu pencerelerden tahmin edilmektedir. Pozitif öngörü değeri (PPV), alarmlar içinde doğru olanların payıdır; alarmın bir pencere için duyarlılığına ve özgüllüğüne ve AF içeren pencerelerin $p$ oranına bağlıdır.</p>
+<div class="eq">$$\widehat{B} = \frac{n_{AF} \times L}{T}, \qquad \mathrm{PPV} = \frac{Se \times p}{Se \times p + (1 - Sp)(1 - p)}$$</div>
+<div class="tablewrap"><table class="sym"><tr><th>Sembol</th><th>Anlamı</th><th>Birim</th></tr><tr><td>$n_{AF}$</td><td>algoritmanın AF bulduğu pencere sayısı</td><td>yok</td></tr><tr><td>$L,\ T$</td><td>bir pencerenin ve kaydın uzunluğu</td><td>s</td></tr><tr><td>$\widehat{B}$</td><td>tahmin edilen AF yükü</td><td>yok</td></tr><tr><td>$Se,\ Sp$</td><td>alarmın bir pencere için duyarlılığı ve özgüllüğü</td><td>yok</td></tr><tr><td>$p$</td><td>AF içeren pencerelerin oranı, yani prevalans</td><td>yok</td></tr><tr><td>$\mathrm{PPV}$</td><td>pozitif öngörü değeri, yani doğru alarmların oranı</td><td>yok</td></tr></table></div>
+<h3>Formülün elde edilişi</h3>
+<p>Her alarm penceresi $L$ saniyelik AF'yi temsil ettiği için $n_{AF}$ alarm penceresiyle $T$ saniyenin $n_{AF} \times L$ saniyesi tahmin edilmektedir. PPV için rastgele seçilen bir pencere düşünülebilir: Pencerede $p$ olasılıkla AF bulunmakta ve $Se \times p$ olasılıkla doğru bir alarm verilmektedir; pencerede $1 - p$ olasılıkla AF bulunmamakta ve $(1 - Sp)(1 - p)$ olasılıkla yanlış bir alarm verilmektedir. PPV, bütün alarmlar içinde doğru alarmların payıdır ve 2. haftadaki formülün pencerelerin prevalansıyla yazılmış hâlidir.</p>
+<h3>Adım adım çözüm</h3>
+<p>Konu anlatımındaki çözümlü örnekte duyarlılığı 0,98, özgüllüğü 0,99 olan ve pencerelerin yüzde 1'inde AF bulunan bir toplulukta kullanılan bir alarm ele alınmaktadır. Ayrıca VC-0128 numaralı hastanın 30 saniyelik pencereler hâlinde okunan 24 saatlik kaydında 519 pencerede alarm verilmektedir. Başlangıç değerleri, sinyal kalitesi kuralıyla birlikte 60 saniyelik pencereleri ve daha fazla AF bulunan bir topluluğu da içermektedir. Pencereleri, alarmları, duyarlılığı, özgüllüğü ve prevalansı değiştirebilirsiniz; şekilde AF yükü bir şerit üzerinde gösterilmekte, PPV ise prevalansa göre çizilmektedir.</p>
+<div class="stepcalc" id="sc-13"></div>
+<h3>Sonucun yorumu</h3>
+<p>519 alarm penceresinden yüzde 18,0'lık bir AF yükü tahmin edilmektedir; doğrulanmış ataklar ise günün yüzde 15,4'ünü kaplamaktadır. Sinyal kalitesi kuralıyla 60 saniyelik pencereler kullanıldığında tahmin yüzde 15,5 olmaktadır. Alarmın PPV değeri 0,497'dir: Alarm 100 kararın 99'unda doğru olduğu hâlde alarmların yarısı yanlıştır. Pencerelerin yüzde 10'unda AF bulunduğunda aynı alarmın PPV değeri 0,916'ya yükselmektedir. Apple Heart Study'de bildirim alan ve analiz edilebilir bir EKG yaması kaydı gönderen katılımcıların yüzde 34'ünde AF doğrulanmıştır [<a href="#ref-10">10</a>].</p>
+</section>
+<h2 id="references">Kaynaklar</h2>
+<ol class="refs"><li id="ref-1">Wagner, P., Strodthoff, N., Bousseljot, R.-D., Kreiseler, D., Lunze, F. I., Samek, W., & Schaeffter, T. (2020). PTB-XL, a large publicly available electrocardiography dataset. <i>Scientific Data, 7</i>(1), Article 154. <a href="https://doi.org/10.1038/s41597-020-0495-6">https://doi.org/10.1038/s41597-020-0495-6</a></li><li id="ref-2">Van Gelder, I. C., Rienstra, M., Bunting, K. V., Casado-Arroyo, R., Caso, V., Crijns, H. J. G. M., De Potter, T. J. R., Dwight, J., Guasti, L., Hanke, T., Jaarsma, T., Lettino, M., Løchen, M.-L., Lumbers, R. T., Maesen, B., Mølgaard, I., Rosano, G. M. C., Sanders, P., Schnabel, R. B., Suwalski, P., Svennberg, E., Tamargo, J., Tica, O., Traykov, V., Tzeis, S., Kotecha, D., & ESC Scientific Document Group. (2024). 2024 ESC Guidelines for the management of atrial fibrillation developed in collaboration with the European Association for Cardio-Thoracic Surgery (EACTS). <i>European Heart Journal, 45</i>(36), 3314–3414. <a href="https://doi.org/10.1093/eurheartj/ehae176">https://doi.org/10.1093/eurheartj/ehae176</a></li><li id="ref-3">Hochreiter, S., & Schmidhuber, J. (1997). Long short-term memory. <i>Neural Computation, 9</i>(8), 1735–1780. <a href="https://doi.org/10.1162/neco.1997.9.8.1735">https://doi.org/10.1162/neco.1997.9.8.1735</a></li><li id="ref-4">Gers, F. A., Schmidhuber, J., & Cummins, F. (2000). Learning to forget: Continual prediction with LSTM. <i>Neural Computation, 12</i>(10), 2451–2471. <a href="https://doi.org/10.1162/089976600300015015">https://doi.org/10.1162/089976600300015015</a></li><li id="ref-5">Cho, K., van Merriënboer, B., Gulcehre, C., Bahdanau, D., Bougares, F., Schwenk, H., & Bengio, Y. (2014). Learning phrase representations using RNN encoder–decoder for statistical machine translation. In <i>Proceedings of the 2014 Conference on Empirical Methods in Natural Language Processing (EMNLP)</i> (pp. 1724–1734). <a href="https://doi.org/10.3115/v1/D14-1179">https://doi.org/10.3115/v1/D14-1179</a></li><li id="ref-6">Thygesen, K., Alpert, J. S., Jaffe, A. S., Chaitman, B. R., Bax, J. J., Morrow, D. A., White, H. D., & Executive Group on behalf of the Joint European Society of Cardiology (ESC)/American College of Cardiology (ACC)/American Heart Association (AHA)/World Heart Federation (WHF) Task Force for the Universal Definition of Myocardial Infarction. (2018). Fourth universal definition of myocardial infarction (2018). <i>Circulation, 138</i>(20), e618–e651. <a href="https://doi.org/10.1161/CIR.0000000000000617">https://doi.org/10.1161/CIR.0000000000000617</a></li><li id="ref-7">Al-Zaiti, S. S., Martin-Gill, C., Zègre-Hemsey, J. K., Bouzid, Z., Faramand, Z., Alrawashdeh, M. O., Gregg, R. E., Helman, S., Riek, N. T., Kraevsky-Phillips, K., Clermont, G., Akcakaya, M., Sereika, S. M., Van Dam, P., Smith, S. W., Birnbaum, Y., Saba, S., Sejdic, E., & Callaway, C. W. (2023). Machine learning for ECG diagnosis and risk stratification of occlusion myocardial infarction. <i>Nature Medicine, 29</i>(7), 1804–1813. <a href="https://doi.org/10.1038/s41591-023-02396-3">https://doi.org/10.1038/s41591-023-02396-3</a></li><li id="ref-8">Rautaharju, P. M., Surawicz, B., & Gettes, L. S. (2009). AHA/ACCF/HRS recommendations for the standardization and interpretation of the electrocardiogram: Part IV: The ST segment, T and U waves, and the QT interval: A scientific statement from the American Heart Association Electrocardiography and Arrhythmias Committee, Council on Clinical Cardiology; the American College of Cardiology Foundation; and the Heart Rhythm Society. Endorsed by the International Society for Computerized Electrocardiology. <i>Circulation, 119</i>(10), e241–e250. <a href="https://doi.org/10.1161/CIRCULATIONAHA.108.191096">https://doi.org/10.1161/CIRCULATIONAHA.108.191096</a></li><li id="ref-9">Drew, B. J., Ackerman, M. J., Funk, M., Gibler, W. B., Kligfield, P., Menon, V., Philippides, G. J., Roden, D. M., & Zareba, W. (2010). Prevention of torsade de pointes in hospital settings: A scientific statement from the American Heart Association and the American College of Cardiology Foundation. <i>Circulation, 121</i>(8), 1047–1060. <a href="https://doi.org/10.1161/CIRCULATIONAHA.109.192704">https://doi.org/10.1161/CIRCULATIONAHA.109.192704</a></li><li id="ref-10">Perez, M. V., Mahaffey, K. W., Hedlin, H., Rumsfeld, J. S., Garcia, A., Ferris, T., Balasubramanian, V., Russo, A. M., Rajmane, A., Cheung, L., Hung, G., Lee, J., Kowey, P., Talati, N., Nag, D., Gummidipundi, S. E., Beatty, A., Hills, M. T., Desai, S., Granger, C. B., Desai, M., Turakhia, M. P., & Apple Heart Study Investigators. (2019). Large-scale assessment of a smartwatch to identify atrial fibrillation. <i>New England Journal of Medicine, 381</i>(20), 1909–1917. <a href="https://doi.org/10.1056/NEJMoa1901183">https://doi.org/10.1056/NEJMoa1901183</a></li></ol>
+<footer><p><b>Prof. Dr. Utku Köse</b></p>
+<p>Profesör, Bilgisayar Mühendisliği Bölümü, Süleyman Demirel Üniversitesi, Isparta, Türkiye<br>
+Kurucu Müdür, Yapay Zekâ Uygulama ve Araştırma Merkezi (YAZEM), Süleyman Demirel Üniversitesi<br>
+Bilgisayar Bilimleri Anabilim Dalı Başkanı, Bilgisayar Mühendisliği Bölümü, Süleyman Demirel Üniversitesi<br>
+Diğer kurumlar: University of North Dakota (ABD), Universidad Panamericana (Meksiko, Meksika), Vel Tech University (Chennai, Hindistan)<br>
+IEEE Kıdemli Üyesi, ACM Profesyonel Üyesi</p>
+<p><a href="https://orcid.org/0000-0002-9652-6415">ORCID 0000-0002-9652-6415</a> | <a href="https://www.utkukose.com">utkukose.com</a> | <a href="https://github.com/utkukose">github.com/utkukose</a></p>
+<p><a href="mailto:utkukose@sdu.edu.tr">utkukose@sdu.edu.tr</a> | <a href="mailto:utku.kose@und.edu">utku.kose@und.edu</a> | <a href="mailto:ukose@up.edu.mx">ukose@up.edu.mx</a> | <a href="mailto:utkukose@gmail.com">utkukose@gmail.com</a></p><p>Python ile Yapay Zekâ Eğitimi: Kardiyologlar için Uygulamalı Eğitim Programı, Türk Kardiyoloji Derneği. İlk sürüm: Kasım 2026. İçerik CC BY 4.0, kod MIT.</p></footer>
+</div>
+<script>/* Formula guide: step-by-step calculators. The sliders set the numbers of an example; every intermediate value is
+   rounded and the next step continues with the rounded value, as in a calculation done on paper. */
+const LANG = document.documentElement.lang === 'tr' ? 'tr' : 'en';
+const L = (en, tr) => (LANG === 'tr' ? tr : en);
+var SC_ALL = window.SC_ALL = window.SC_ALL || [];
+function h(tag, attrs, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (k === 'class') e.className = v;
+    else if (k === 'html') e.innerHTML = v;
+    else e.setAttribute(k, v);
+  }
+  for (const k of kids.flat()) if (k != null) e.append(k.nodeType ? k : document.createTextNode(String(k)));
+  return e;
+}
+const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
+const reduced = () => !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+const TeX = (s, ...v) => String.raw({raw: s.raw}, ...v);
+const cssv = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const COL = () => ({ink: cssv('--ink'), steel: cssv('--steel'), line: cssv('--line'), grid: cssv('--grid'), panel: cssv('--panel'),
+  accent: cssv('--accent'), ok: cssv('--ok'), bad: cssv('--bad'), blue: cssv('--blue'), orange: cssv('--orange'), teal: cssv('--teal')});
+/* R rounds half away from zero; N writes a number for TeX and T for running text (decimal comma and dotted
+   thousands in Turkish); P puts a negative number in parentheses; S writes a signed term of a sum. */
+function R(x, d) { d = d == null ? 2 : d; const f = Math.pow(10, d), s = x < 0 ? -1 : 1; return s * Math.round(Math.abs(x) * f * (1 + 1e-12)) / f; }
+function fixed(x, d) { d = d == null ? 2 : d; const r = R(x, d); return (r < 0 ? '-' : '') + Math.abs(r).toFixed(d); }
+function grp(i, sep) { return i.replace(/\B(?=(\d{3})+(?!\d))/g, sep); }
+function N(x, d) {
+  const s = fixed(x, d), neg = s[0] === '-'; let [i, f] = (neg ? s.slice(1) : s).split('.');
+  if (i.length > 4) i = grp(i, '\\,');
+  return (neg ? '-' : '') + i + (f ? (LANG === 'tr' ? '{,}' : '.') + f : '');
+}
+function P(x, d) { const s = N(x, d); return s[0] === '-' ? '(' + s + ')' : s; }
+function S(x, d) { return (R(x, d) < 0 ? ' - ' : ' + ') + N(Math.abs(x), d); }
+function T(x, d) {
+  const s = fixed(x, d), neg = s[0] === '-'; let [i, f] = (neg ? s.slice(1) : s).split('.');
+  if (i.length > 3) i = grp(i, LANG === 'tr' ? '.' : ',');
+  return (neg ? '−' : '') + i + (f ? (LANG === 'tr' ? ',' : '.') + f : '');
+}
+/* NS and TS drop trailing zeros; PS puts a negative number in parentheses; VEC writes a vector; AS separates
+   the arguments of a function in TeX (a semicolon in Turkish, where the comma is the decimal sign) */
+function strip0(s) { return s.indexOf('.') >= 0 ? s.replace(/0+$/, '').replace(/\.$/, '') : s; }
+function fmt(s, tex) {
+  if (s === '-0') s = '0';
+  const neg = s[0] === '-'; let [i, f] = (neg ? s.slice(1) : s).split('.');
+  if (tex ? i.length > 4 : i.length > 3) i = grp(i, tex ? '\\,' : (LANG === 'tr' ? '.' : ','));
+  return (neg ? (tex ? '-' : '−') : '') + i + (f ? (LANG === 'tr' ? (tex ? '{,}' : ',') : '.') + f : '');
+}
+function NS(x, d) { return fmt(strip0(fixed(x, d)), true); }
+function TS(x, d) { return fmt(strip0(fixed(x, d)), false); }
+function PS(x, d) { const s = NS(x, d); return s[0] === '-' ? '(' + s + ')' : s; }
+function SS(x, d) { return (R(x, d) < 0 ? ' - ' : ' + ') + NS(Math.abs(x), d); }
+const AS = LANG === 'tr' ? ';\\ ' : ',\\ ';
+const QS = LANG === 'tr' ? ';\\qquad ' : ',\\qquad ';
+const QD = LANG === 'tr' ? ';\\quad ' : ',\\quad ';
+/* NB puts a negative number in braces: after a comma and a space, MathJax would otherwise space its minus as a subtraction */
+function NB(s) { return s[0] === '-' ? '{' + s + '}' : s; }
+function VEC(a, d) { return '(' + a.map(x => NB(NS(x, d))).join(AS) + ')'; }
+const UT = s => '\\ \\text{' + s + '}';
+/* list of numbers in running text: 820, 790 and 805 / 820, 790 ve 805 */
+function TL(a, d, f) { const t = a.map(x => (f || T)(x, d)); return t.length < 2 ? t.join('') : t.slice(0, -1).join(', ') + L(' and ', ' ve ') + t[t.length - 1]; }
+function scTeX(tex, display) {
+  const M = window.MathJax;
+  if (M && typeof M.tex2svg === 'function') { try { return M.tex2svg(tex, {display: !!display}); } catch (e) {} }
+  return h('code', {class: 'tex'}, tex);
+}
+function scInline(el) {
+  const M = window.MathJax; if (!(M && typeof M.tex2svg === 'function')) return;
+  const tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), nodes = [];
+  while (tw.nextNode()) if (tw.currentNode.nodeValue.indexOf('\\(') >= 0) nodes.push(tw.currentNode);
+  nodes.forEach(n => { const f = document.createDocumentFragment();
+    n.nodeValue.split(/\\\(([\s\S]+?)\\\)/).forEach((p, i) => f.append(i % 2 ? scTeX(p, false) : document.createTextNode(p)));
+    n.replaceWith(f); });
+}
+function scWhenMJ(f, t) { t = t || 0; const M = window.MathJax;
+  if (M && M.startup && M.startup.promise) { M.startup.promise.then(f); return; }
+  if (t < 300) setTimeout(() => scWhenMJ(f, t + 1), 100); }
+if (!window.__scInit) { window.__scInit = 1; scWhenMJ(() => SC_ALL.forEach(r => r())); }
+/* canvas that follows the width of its box and the pixel ratio of the screen; the aspect may depend on the width */
+function stage(cv, aspect, draw) {
+  const ctx = cv.getContext('2d');
+  const fit = () => {
+    const w = cv.clientWidth || 600, a = typeof aspect === 'function' ? aspect(w) : aspect, hh = Math.round(clamp(w * a, 170, 380)), d = window.devicePixelRatio || 1;
+    cv.style.height = hh + 'px'; cv.width = Math.round(w * d); cv.height = Math.round(hh * d);
+    ctx.setTransform(d, 0, 0, d, 0, 0); cv._w = w; cv._h = hh; draw(ctx, w, hh);
+  };
+  if (window.ResizeObserver) new ResizeObserver(() => fit()).observe(cv);
+  fit();
+  return {redraw: () => draw(ctx, cv._w, cv._h)};
+}
+/* axes: frame(ctx, w, h, {x0, x1, y0, y1, xt: [ticks], yt: [ticks], xl, yl, pad}) returns {X, Y, p} */
+function frame(ctx, w, hh, o) {
+  const C = COL(), p = Object.assign({l: 50, r: 14, t: 12, b: 36}, o.pad || {});
+  const X = x => p.l + (x - o.x0) / (o.x1 - o.x0) * (w - p.l - p.r);
+  const Y = y => hh - p.b - (y - o.y0) / (o.y1 - o.y0) * (hh - p.t - p.b);
+  ctx.save(); ctx.font = '12px ' + cssv('--sans'); ctx.lineWidth = 1;
+  ctx.strokeStyle = C.grid; ctx.fillStyle = C.steel;
+  (o.yt || []).forEach(y => { ctx.beginPath(); ctx.moveTo(p.l, Y(y)); ctx.lineTo(w - p.r, Y(y)); ctx.stroke();
+    ctx.textAlign = 'right'; ctx.textBaseline = 'middle'; ctx.fillText(o.fy ? o.fy(y) : T(y, o.dy || 0), p.l - 6, Y(y)); });
+  (o.xt || []).forEach(x => { ctx.beginPath(); ctx.moveTo(X(x), p.t); ctx.lineTo(X(x), hh - p.b); ctx.stroke();
+    ctx.textAlign = 'center'; ctx.textBaseline = 'top'; ctx.fillText(o.fx ? o.fx(x) : T(x, o.dx || 0), X(x), hh - p.b + 5); });
+  ctx.strokeStyle = C.steel; ctx.beginPath(); ctx.moveTo(p.l, p.t); ctx.lineTo(p.l, hh - p.b); ctx.lineTo(w - p.r, hh - p.b); ctx.stroke();
+  ctx.fillStyle = C.steel; ctx.textBaseline = 'alphabetic';
+  if (o.xl) { ctx.textAlign = 'right'; ctx.fillText(o.xl, w - p.r, hh - 4); }
+  if (o.yl) { ctx.textAlign = 'left'; ctx.fillText(o.yl, p.l + 6, p.t + 11); }
+  ctx.restore();
+  return {X, Y, p};
+}
+function legend(parent, items) {
+  parent.append(h('div', {class: 'sclegend'}, items.map(([t, c]) => h('span', {}, h('i', {style: 'background:' + c}), t))));
+}
+/* spec: {inputs: [{key, label, min, max, step, value, d, unit} | {key, label, options, value}], presets: [{label, values}],
+   calc(v) -> R, steps(v, R) -> [{t, x, m, r, q: {label, ans, tol}}], viz: {aspect, label, legend: () => [[text, colour]],
+   draw(ctx, w, h, v, R, k, all)}} */
+function partSteps(id, spec) {
+  const root = document.getElementById(id); if (!root) return;
+  const v = {}, set = {}, shown = {}, prevM = [];
+  spec.inputs.forEach(i => { v[i.key] = i.value; });
+  (window.SC_SPECS = window.SC_SPECS || {})[id] = {spec, v};
+  let k = 0, all = false, timer = null, pend = false, first = true, fresh = -1, right = 0, Rs = {}, St = [];
+  const compute = () => { Rs = spec.calc ? spec.calc(v) : {}; St = spec.steps(v, Rs); if (k > St.length - 1) k = St.length - 1; };
+  compute();
+  const row = h('div', {class: 'scrow'});
+  spec.inputs.forEach(i => {
+    if (i.options) {
+      const sel = h('select', {'aria-label': i.label}, i.options.map((o, j) => h('option', {value: String(j)}, o)));
+      sel.value = String(i.value);
+      sel.addEventListener('change', () => { v[i.key] = +sel.value; update(); });
+      set[i.key] = x => { sel.value = String(x); };
+      row.append(h('div', {class: 'scc'}, h('label', {}, i.label), sel));
+    } else {
+      const f = x => T(x, i.d == null ? 0 : i.d) + (i.unit ? ' ' + i.unit : ''), out = h('output', {}, f(i.value));
+      const inp = h('input', {type: 'range', min: i.min, max: i.max, step: i.step || 1, value: i.value, 'aria-label': i.label});
+      inp.addEventListener('input', () => { v[i.key] = parseFloat(inp.value); out.textContent = f(v[i.key]); update(); });
+      set[i.key] = x => { inp.value = x; out.textContent = f(x); };
+      row.append(h('div', {class: 'scc'}, h('label', {}, i.label + ': ', out), inp));
+    }
+  });
+  const bench = h('div', {class: 'scbench'}, row);
+  if (spec.presets) {
+    const pr = h('div', {class: 'sc-presets'}, h('span', {class: 'small'}, L('Start from:', 'Başlangıç değerleri:')));
+    spec.presets.forEach(p => { const b = h('button', {class: 'btn ghost', type: 'button'}, p.label);
+      b.addEventListener('click', () => { Object.keys(p.values).forEach(key => { v[key] = p.values[key]; if (set[key]) set[key](p.values[key]); }); update(); });
+      pr.append(b); });
+    bench.append(pr);
+  }
+  root.append(bench);
+  let stg = null, leg = null;
+  if (spec.viz) {
+    const cv = h('canvas', {class: 'scpaper', role: 'img', 'aria-label': spec.viz.label || ''});
+    root.append(cv);
+    if (spec.viz.legend) { leg = h('div', {}); root.append(leg); }
+    stg = stage(cv, spec.viz.aspect || 0.4, (ctx, w, hh) => { ctx.clearRect(0, 0, w, hh); spec.viz.draw(ctx, w, hh, v, Rs, all ? St.length - 1 : k, all); });
+  }
+  const ol = h('ol', {class: 'sc-steps', 'aria-live': 'polite'});
+  const prev = h('button', {class: 'btn ghost', type: 'button'}, L('◀ Previous', '◀ Önceki adım'));
+  const next = h('button', {class: 'btn', type: 'button'}, L('Next step ▶', 'Sonraki adım ▶'));
+  const play = h('button', {class: 'btn ghost', type: 'button'}, L('Play', 'Oynat'));
+  const allb = h('button', {class: 'btn ghost', type: 'button'});
+  const cnt = h('span', {class: 'sc-count'}), dots = h('div', {class: 'sc-dots', 'aria-hidden': 'true'});
+  const score = h('p', {class: 'small sc-score'});
+  root.append(ol, h('div', {class: 'sc-nav'}, dots, prev, next, play, allb, cnt), score);
+  function render() {
+    compute();
+    ol.textContent = '';
+    const last = all ? St.length - 1 : k;
+    St.forEach((s, i) => {
+      if (i > last) return;
+      const li = h('li', {class: (!all && i === k ? 'cur' : 'done') + (i === fresh ? ' new' : '')});
+      li.append(h('div', {class: 'sc-st'}, h('span', {class: 'sc-n'}, L('Step ', 'Adım ') + (i + 1)), ' ', s.t));
+      if (s.x) { const d = h('div', {class: 'sc-x', html: s.x}); li.append(d); scInline(d); }
+      if (s.q && !all && !shown[i]) {
+        const inp = h('input', {type: 'text', inputmode: 'decimal', 'aria-label': s.q.label});
+        const chk = h('button', {class: 'btn', type: 'button'}, L('Check', 'Kontrol ediniz'));
+        const rev = h('button', {class: 'btn ghost', type: 'button'}, L('Show the step', 'Adımı gösteriniz'));
+        const fb = h('span', {class: 'small', 'aria-live': 'polite'});
+        chk.addEventListener('click', () => {
+          let raw = String(inp.value).trim().replace(/\s/g, '').replace('−', '-');
+          raw = LANG === 'tr' ? raw.replace(/\.(?=\d{3}(\D|$))/g, '').replace(',', '.') : raw.replace(/,(?=\d{3}(\D|$))/g, '').replace(',', '.');
+          const x = parseFloat(raw);
+          if (isNaN(x)) { fb.textContent = L('Type a number first.', 'Önce bir sayı yazınız.'); return; }
+          if (Math.abs(x - s.q.ans) <= (s.q.tol == null ? 0.005 : s.q.tol)) { right++; shown[i] = 'ok'; stop(); render(); }
+          else fb.textContent = L('Not yet. Look at the steps above and try again, or show the step.', 'Henüz doğru değil. Yukarıdaki adımlara bakıp yeniden deneyiniz ya da adımı gösteriniz.');
+        });
+        inp.addEventListener('keydown', e => { if (e.key === 'Enter') chk.click(); });
+        rev.addEventListener('click', () => { shown[i] = true; render(); });
+        li.append(h('div', {class: 'sc-q'}, h('label', {}, s.q.label), inp, chk, rev, fb));
+      } else {
+        if (s.m) { const m = h('div', {class: 'sc-m'}, scTeX(s.m, true));
+          if (!first && prevM[i] !== undefined && prevM[i] !== s.m) li.classList.add('chg'); li.append(m); }
+        if (s.r) { const d = h('div', {class: 'sc-r', html: s.r}); li.append(d); scInline(d); }
+        if (shown[i] === 'ok') li.append(h('div', {class: 'sc-ok'}, L('Your value was right.', 'Değeriniz doğrudur.')));
+      }
+      prevM[i] = s.m;
+      ol.append(li);
+    });
+    dots.textContent = '';
+    St.forEach((_, i) => dots.append(h('i', {class: i <= last ? 'on' : ''})));
+    cnt.textContent = all ? L(`All ${St.length} steps on show`, `${St.length} adımın tamamı gösterilmektedir`) : L(`Step ${k + 1} of ${St.length}`, `Adım ${k + 1} / ${St.length}`);
+    prev.disabled = all || k === 0; next.disabled = all || k >= St.length - 1;
+    allb.textContent = all ? L('Step by step', 'Adım adım ilerleyiniz') : L('Show all steps', 'Bütün adımları gösteriniz');
+    const nq = St.filter(s => s.q).length;
+    score.textContent = nq ? L(`Values you computed right before the step was shown: ${right} of ${nq}.`, `Adım gösterilmeden önce doğru hesapladığınız değerler: ${right} / ${nq}.`) : '';
+    if (leg) { leg.textContent = ''; legend(leg, spec.viz.legend(v, Rs)); }
+    if (stg) stg.redraw();
+    first = false; fresh = -1;
+  }
+  function update() { if (pend) return; pend = true; requestAnimationFrame(() => { pend = false; render(); }); }
+  function stop() { if (timer) { clearInterval(timer); timer = null; play.textContent = L('Play', 'Oynat'); } }
+  function go(d) {
+    const nk = clamp(k + d, 0, St.length - 1); if (nk === k) return;
+    if (d > 0 && St[k].q && !shown[k]) shown[k] = true;
+    k = nk; fresh = d > 0 ? k : -1; render();
+    if (d > 0) { const li = ol.lastElementChild; if (li) li.scrollIntoView({block: 'nearest', behavior: reduced() ? 'auto' : 'smooth'}); }
+  }
+  prev.addEventListener('click', () => { stop(); go(-1); });
+  next.addEventListener('click', () => { stop(); go(1); });
+  allb.addEventListener('click', () => { stop(); all = !all; render(); });
+  play.addEventListener('click', () => {
+    if (timer) { stop(); return; }
+    if (all || k >= St.length - 1) { all = false; k = 0; render(); }
+    play.textContent = L('Pause', 'Durdur');
+    timer = setInterval(() => { if (k >= St.length - 1) { stop(); return; } go(1); if (k >= St.length - 1 || (St[k].q && !shown[k])) stop(); }, spec.ms || 1800);
+  });
+  root.addEventListener('keydown', e => { if (/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return;
+    if (e.key === 'ArrowRight') { e.preventDefault(); stop(); go(1); } else if (e.key === 'ArrowLeft') { e.preventDefault(); stop(); go(-1); } });
+  root.tabIndex = -1;
+  SC_ALL.push(render);
+  render();
+}
+/* shared helpers of the calculators and their figures */
+const sum = a => a.reduce((s, t) => s + t, 0);
+const deg = r => r * 180 / Math.PI;
+const band = c => 'color-mix(in srgb, ' + c + ' 22%, transparent)';
+const TT = s => '\\text{' + s + '}';
+const PCT = x => LANG === 'tr' ? '\\%\\,' + NS(x, 2) : NS(x, 2) + '\\,\\%';
+/* one synthetic beat with its R peak at 0.205 s; the T wave moves with the cycle length */
+function beat(t, rr) {
+  const g = (a, c, s) => a * Math.exp(-0.5 * ((t - c) / s) * ((t - c) / s));
+  return g(0.12, 0.09, 0.022) + g(-0.08, 0.188, 0.008) + g(1.0, 0.205, 0.010) + g(-0.22, 0.222, 0.009) + g(0.28, 0.205 + 0.24 * Math.sqrt(rr), 0.045);
+}
+function line(ctx, pts, col, w, dash) { ctx.save(); ctx.strokeStyle = col; ctx.lineWidth = w || 1.5; if (dash) ctx.setLineDash(dash);
+  ctx.beginPath(); pts.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.stroke(); ctx.restore(); }
+function dot(ctx, x, y, r, col) { ctx.save(); ctx.fillStyle = col; ctx.beginPath(); ctx.arc(x, y, r, 0, 2 * Math.PI); ctx.fill(); ctx.restore(); }
+function label(ctx, s, x, y, col, al, bl) { ctx.save(); ctx.font = '12px ' + cssv('--sans'); ctx.fillStyle = col; ctx.textAlign = al || 'left'; ctx.textBaseline = bl || 'middle'; ctx.fillText(s, x, y); ctx.restore(); }
+function arrow(ctx, x0, y0, x1, y1, col, w) {
+  const a = Math.atan2(y1 - y0, x1 - x0), l = Math.hypot(x1 - x0, y1 - y0); if (l < 2) return;
+  line(ctx, [[x0, y0], [x1, y1]], col, w || 2);
+  ctx.save(); ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(x1, y1);
+  ctx.lineTo(x1 - 9 * Math.cos(a - 0.4), y1 - 9 * Math.sin(a - 0.4)); ctx.lineTo(x1 - 9 * Math.cos(a + 0.4), y1 - 9 * Math.sin(a + 0.4)); ctx.closePath(); ctx.fill(); ctx.restore();
+}
+function ticks(a, b, s) { const r = []; for (let x = Math.ceil(a / s - 1e-9) * s; x <= b + 1e-9; x += s) r.push(R(x, 6)); return r; }
+
+/* normal distribution and the upper tail of the chi-squared distribution (regularised incomplete gamma) */
+function lgamma(x) { const c = [76.18009172947146, -86.50532032941677, 24.01409824083091, -1.231739572450155, 0.1208650973866179e-2, -0.5395239384953e-5];
+  let y = x, t = x + 5.5; t -= (x + 0.5) * Math.log(t); let s = 1.000000000190015; for (let j = 0; j < 6; j++) s += c[j] / ++y; return -t + Math.log(2.5066282746310005 * s / x); }
+function gammq(a, x) {
+  if (x <= 0) return 1;
+  if (x < a + 1) { let ap = a, s = 1 / a, d = s; for (let n = 0; n < 500; n++) { ap += 1; d *= x / ap; s += d; if (Math.abs(d) < Math.abs(s) * 1e-14) break; }
+    return 1 - s * Math.exp(-x + a * Math.log(x) - lgamma(a)); }
+  let b = x + 1 - a, c = 1e300, d = 1 / b, h = d;
+  for (let i = 1; i < 500; i++) { const an = -i * (i - a); b += 2; d = an * d + b; if (Math.abs(d) < 1e-300) d = 1e-300; c = b + an / c; if (Math.abs(c) < 1e-300) c = 1e-300; d = 1 / d; const del = d * c; h *= del; if (Math.abs(del - 1) < 1e-14) break; }
+  return Math.exp(-x + a * Math.log(x) - lgamma(a)) * h;
+}
+const chi2p = (x, df) => gammq(df / 2, x / 2);
+const Phi = z => z < 0 ? 0.5 * gammq(0.5, z * z / 2) : 1 - 0.5 * gammq(0.5, z * z / 2);
+</script>
+<script>/* Week 5: step-by-step calculators of the formula guide */
+(function () {
+const LEC = L('Lecture, worked example', 'Konu anlatımındaki örnek'), BPM = L('bpm', 'atım/dk');
+/* a sum of terms with fixed decimals: -0.12 + 0.00 + 1.20 */
+const plus = (a, d) => a.map((t, i) => i ? S(t, d) : N(t, d)).join('');
+const AND = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + L(' and ', ' ve ') + a[a.length - 1];
+const pctT = x => LANG === 'tr' ? '%' + T(x, 1) : T(x, 1) + '%';
+const pct1 = x => LANG === 'tr' ? '\\%\\,' + N(x, 1) : N(x, 1) + '\\,\\%';
+const CVN = L('\\mathrm{CV}', '\\mathrm{DK}');
+const LN = n => LANG === 'tr' ? ({I: 'D1', II: 'D2', III: 'D3'}[n] || n) : n;
+/* a number in TeX, in scientific form below 0.001 */
+function sci(x, d) {
+  if (x === 0) return '0'; if (Math.abs(x) >= 0.001) return NS(x, d || 4);
+  let e = Math.floor(Math.log10(Math.abs(x))), m = R(x / Math.pow(10, e), 1); if (Math.abs(m) >= 10) { m = R(m / 10, 1); e += 1; }
+  return NS(m, 1) + ' \\times 10^{' + e + '}';
+}
+/* small drawing helpers of this week */
+function tint(ctx, x, y, w, h, col, a) { ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = col; ctx.fillRect(x, y, w, h); ctx.restore(); }
+function box(ctx, x, y, w, h, col, lw) { ctx.save(); ctx.strokeStyle = col; ctx.lineWidth = lw || 1; ctx.strokeRect(x, y, w, h); ctx.restore(); }
+function text(ctx, s, x, y, col, al, size, bold) { ctx.save(); ctx.font = (bold ? '600 ' : '') + (size || 12) + 'px ' + cssv('--sans'); ctx.fillStyle = col; ctx.textAlign = al || 'center'; ctx.textBaseline = 'middle'; ctx.fillText(s, x, y); ctx.restore(); }
+function tw(ctx, s, size) { ctx.save(); ctx.font = (size || 11) + 'px ' + cssv('--sans'); const w = ctx.measureText(s).width; ctx.restore(); return w; }
+/* horizontal bars: rows of [name, value, colour, shown, label]; a label that does not fit after its bar goes inside it */
+function hbars(ctx, w, hh, rows, x0, x1, opt) {
+  const c = COL(), F = frame(ctx, w, hh, Object.assign({x0, x1, y0: 0, y1: rows.length, yt: [], pad: {l: opt.pl || 130, r: 16}}, opt.f || {})), bh = (F.Y(0) - F.Y(1)) * 0.6;
+  rows.forEach(([nm, val, col, show, lab], i) => {
+    const y = F.Y(rows.length - i - 0.5); text(ctx, nm, F.p.l - 8, y, c.ink, 'right');
+    if (!show) return; const xe = F.X(val); tint(ctx, F.X(x0), y - bh / 2, xe - F.X(x0), bh, col, 0.75);
+    const s = lab || T(val, 0); if (xe + 6 + tw(ctx, s) < w - 2) text(ctx, s, xe + 6, y, c.ink, 'left', 11); else text(ctx, s, xe - 6, y, '#fff', 'right', 11);
+  });
+  return F;
+}
+
+/* 1. Sampling of an ECG */
+const FS = [50, 100, 250, 500], NREC = 8737;
+partSteps('sc-1', {
+  inputs: [
+    {key: 'fs', label: L('Sampling frequency', 'Örnekleme frekansı'), options: FS.map(t => t + ' Hz'), value: 1},
+    {key: 'T', label: L('Length of the record', 'Kaydın uzunluğu'), min: 1, max: 60, step: 1, value: 10, unit: 's'},
+    {key: 'leads', label: L('Leads', 'Derivasyon sayısı'), min: 1, max: 12, step: 1, value: 12},
+    {key: 'd', label: L('Duration of the wave', 'Dalganın süresi'), min: 20, max: 400, step: 10, value: 90, unit: 'ms'}],
+  presets: [{label: L('100 Hz (lecture)', '100 Hz (konu anlatımı)'), values: {fs: 1, T: 10, leads: 12, d: 90}}, {label: '500 Hz', values: {fs: 3, T: 10, leads: 12, d: 90}},
+    {label: L('One lead for a minute', 'Bir dakika boyunca tek derivasyon'), values: {fs: 1, T: 60, leads: 1, d: 90}}],
+  calc: v => { const fs = FS[v.fs], dt = R(1 / fs, 4), N0 = fs * v.T, tot = v.leads * N0, ns = R(v.d / 1000 * fs, 1), by = tot * 2, all = by * NREC;
+    return {fs, dt, dtms: R(1000 / fs, 1), N0, tot, ns, by, all, mb: R(all / 1e6, 0)}; },
+  steps: (v, Q) => [
+    {t: L('The sampling interval', 'Örnekleme aralığı'), m: TeX`\Delta t = \frac{1}{f_s} = \frac{1}{${Q.fs}} = ${NS(Q.dt, 4)}\ \text{s} = ${NS(Q.dtms, 1)}\ \text{ms}`},
+    {t: L('The samples of one lead', 'Bir derivasyondaki örnekler'), m: TeX`N = f_s \times T = ${Q.fs} \times ${v.T} = ${N(Q.N0, 0)}`},
+    {t: L('The numbers of all leads', 'Bütün derivasyonlardaki sayılar'), m: TeX`${v.leads} \times ${N(Q.N0, 0)} = ${N(Q.tot, 0)}`},
+    {t: L('The samples across the wave', 'Dalgayı kaplayan örnekler'), x: L('The duration of the wave in seconds is divided by the sampling interval.', 'Dalganın saniye cinsinden süresi örnekleme aralığına bölünmektedir.'),
+     m: TeX`\frac{${NS(v.d / 1000, 3)}}{${NS(Q.dt, 4)}} = ${NS(Q.ns, 1)}`},
+    {t: L('The storage of the records of the course', 'Eğitimdeki kayıtların kapladığı yer'), x: L('PTB-XL stores each value in two bytes, and the course uses 8,737 records.', 'PTB-XL veri setinde her değer iki baytta saklanmaktadır ve eğitimde 8.737 kayıt kullanılmaktadır.'),
+     m: TeX`\begin{aligned} ${N(Q.tot, 0)} \times 2 &= ${N(Q.by, 0)}\ ${TT(L('bytes', 'bayt'))} \\ ${N(Q.by, 0)} \times ${N(NREC, 0)} &= ${N(Q.all, 0)} \approx ${N(Q.mb, 0)}\ \text{MB} \end{aligned}`,
+     q: {label: L('Storage of the records in MB, whole number:', 'MB cinsinden kayıtların kapladığı yer, tam sayı:'), ans: Q.mb, tol: 1.5},
+     r: L(`At ${Q.fs} Hz, a wave of ${v.d} ms is covered by ${Q.ns % 1 ? 'about ' : ''}${TS(Q.ns, 1)} samples.`, `${Q.fs} Hz ile ${v.d} ms'lik bir dalga ${Q.ns % 1 ? 'yaklaşık ' : ''}${TS(Q.ns, 1)} örnekle kaplanmaktadır.`)}
+  ],
+  viz: {aspect: 0.3, label: L('A synthetic beat and its samples', 'Sentetik bir atım ve örnekleri'),
+    legend: () => [[L('signal', 'sinyal'), 'var(--steel)'], [L('samples', 'örnekler'), 'var(--blue)'], [L('samples across the wave', 'dalgayı kaplayan örnekler'), 'var(--accent)']],
+    draw: (ctx, w, hh, v, Q, k) => {
+      const c = COL(), F = frame(ctx, w, hh, {x0: 0, x1: 0.6, y0: -0.4, y1: 1.1, xt: ticks(0, 0.6, 0.1), dx: 1, yt: [0, 0.5, 1], dy: 1, xl: 's', yl: 'mV'});
+      const a = 0.205 - v.d / 2000, b = 0.205 + v.d / 2000;
+      if (k >= 3) tint(ctx, F.X(Math.max(0, a)), F.Y(1.1), F.X(b) - F.X(Math.max(0, a)), F.Y(-0.4) - F.Y(1.1), c.accent, 0.08);
+      const pts = []; for (let i = 0; i <= 600; i++) { const t = i / 1000; pts.push([F.X(t), F.Y(beat(t, 0.8))]); } line(ctx, pts, c.steel, 1.4);
+      for (let n = 0; n * Q.dt <= 0.6 + 1e-9; n++) { const t = n * Q.dt, on = k >= 3 && t >= a - 1e-9 && t <= b + 1e-9; dot(ctx, F.X(t), F.Y(beat(t, 0.8)), Q.fs > 250 ? 1.6 : 2.6, on ? c.accent : c.blue); }
+    }}
+});
+
+/* 2. The coefficient of variation of the RR intervals */
+const SR5 = [0.82, 0.8, 0.84, 0.81, 0.83], AF5 = [0.62, 0.95, 0.48, 0.81, 0.54], PB5 = [0.82, 0.8, 0.55, 1.08, 0.82];
+const rrv = a => ({r1: a[0], r2: a[1], r3: a[2], r4: a[3], r5: a[4]});
+partSteps('sc-2', {
+  inputs: SR5.map((t, i) => ({key: 'r' + (i + 1), label: 'RR' + '₁₂₃₄₅'[i], min: 0.3, max: 1.6, step: 0.01, value: t, d: 2, unit: 's'})),
+  presets: [{label: L('Sinus rhythm (lecture)', 'Sinüs ritmi (konu anlatımı)'), values: rrv(SR5)}, {label: L('AF (lecture)', 'AF (konu anlatımı)'), values: rrv(AF5)},
+    {label: L('Sinus rhythm with one premature beat', 'Tek bir erken vurulu sinüs ritmi'), values: rrv(PB5)}],
+  calc: v => { const r = [v.r1, v.r2, v.r3, v.r4, v.r5], s = R(sum(r), 2), m = R(s / 5, 3), dev = r.map(t => R(t - m, 3)), sq = dev.map(t => R(t * t, 6)), ss = R(sum(sq), 6), vr = R(ss / 4, 6);
+    /* the standard deviation keeps three significant digits */
+    const sd0 = Math.sqrt(vr), dd = sd0 > 0 ? Math.max(3, 2 - Math.floor(Math.log10(sd0))) : 3, sd = R(sd0, dd);
+    return {r, s, m, dev, sq, ss, vr, sd, dd, cv: R(sd / m, 3)}; },
+  steps: (v, Q) => [
+    {t: L('The mean of the intervals', 'Aralıkların ortalaması'), m: TeX`\overline{RR} = \frac{${Q.r.map(t => N(t, 2)).join(' + ')}}{5} = \frac{${N(Q.s, 2)}}{5} = ${NS(Q.m, 3)}\ \text{s}`},
+    {t: L('The deviations from the mean', 'Ortalamadan sapmalar'), m: TeX`RR_i - \overline{RR}:\quad ${Q.dev.map(t => NB(NS(t, 3))).join(AS)}`},
+    {t: L('The squares and their sum', 'Kareler ve toplamları'), m: TeX`\begin{aligned} \sum_i \left(RR_i - \overline{RR}\right)^2 &= ${Q.sq.map(t => NS(t, 6)).join(' + ')} \\ &= ${NS(Q.ss, 6)}\ \text{s}^2 \end{aligned}`},
+    {t: L('The standard deviation', 'Standart sapma'), m: TeX`s_{RR} = \sqrt{\frac{${NS(Q.ss, 6)}}{5 - 1}} = \sqrt{${NS(Q.vr, 6)}} = ${NS(Q.sd, Q.dd)}\ \text{s}`},
+    {t: L('The coefficient of variation', 'Değişim katsayısı'), m: TeX`${CVN} = \frac{${NS(Q.sd, Q.dd)}}{${NS(Q.m, 3)}} = ${N(Q.cv, 3)}`,
+     q: {label: L('CV, three decimals:', 'DK, üç ondalık basamakla:'), ans: Q.cv, tol: 0.0006},
+     r: Q.cv > 0.1 ? L(`The CV of ${T(Q.cv, 3)} is above 0.10, so the rule calls the record AF.`, `${T(Q.cv, 3)} değerindeki DK 0,10'un üzerinde olduğu için kayıt bu kurala göre AF olarak değerlendirilmektedir.`)
+       : L(`The CV of ${T(Q.cv, 3)} is not above 0.10, so the rule does not call the record AF.`, `${T(Q.cv, 3)} değerindeki DK 0,10'un üzerinde olmadığı için kayıt bu kurala göre AF olarak değerlendirilmemektedir.`)}
+  ],
+  viz: {aspect: 0.3, label: L('The five RR intervals with their mean and standard deviation', 'Beş RR aralığı, ortalamaları ve standart sapmaları'),
+    legend: () => [[L('RR intervals', 'RR aralıkları'), 'var(--blue)'], [L('mean ± SD', 'ortalama ± SS'), 'var(--accent)']],
+    draw: (ctx, w, hh, v, Q, k) => {
+      const c = COL(), pr = w < 500 ? 84 : 120, F = frame(ctx, w, hh, {x0: 0.5, x1: 5.5, y0: 0.2, y1: 1.7, xt: [1, 2, 3, 4, 5], yt: ticks(0.2, 1.6, w < 500 ? 0.4 : 0.2), dy: 1, xl: L('interval', 'aralık'), yl: 'RR (s)', pad: {r: pr}});
+      if (k >= 3) tint(ctx, F.X(0.5), F.Y(Math.min(1.7, Q.m + Q.sd)), F.X(5.5) - F.X(0.5), F.Y(Math.max(0.2, Q.m - Q.sd)) - F.Y(Math.min(1.7, Q.m + Q.sd)), c.accent, 0.12);
+      line(ctx, [[F.X(0.5), F.Y(Q.m)], [F.X(5.5), F.Y(Q.m)]], c.accent, 1.6);
+      line(ctx, Q.r.map((t, i) => [F.X(i + 1), F.Y(t)]), c.line, 1, [3, 3]); Q.r.forEach((t, i) => dot(ctx, F.X(i + 1), F.Y(t), 5.5, c.blue));
+      if (k >= 4) { text(ctx, CVN === '\\mathrm{DK}' ? 'DK = ' + T(Q.cv, 3) : 'CV = ' + T(Q.cv, 3), w - pr / 2, 28, Q.cv > 0.1 ? c.bad : c.ok, 'center', 14, true);
+        text(ctx, (Q.cv > 0.1 ? '> ' : '≤ ') + T(0.1, 2), w - pr / 2, 50, c.steel, 'center', 12); }
+    }}
+});
+
+/* 3. One-dimensional convolution */
+const XS = [0.1, 0.12, 0.45, 1.2, 0.4], KER = [[-1, 0, 1], null, [-1, 2, -1]], KS = [3, 5, 7, 9];
+const conv = (ker, n) => { const x = [XS[n - 2], XS[n - 1], XS[n]]; if (ker === 1) { const s = R(sum(x), 2); return {x, y: R(s / 3, 3), s}; }
+  const pr = KER[ker].map((w, j) => R(w * x[j], 2)); return {x, pr, y: R(sum(pr), 2)}; };
+partSteps('sc-3', {
+  inputs: [
+    {key: 'ker', label: L('Kernel', 'Çekirdek'), options: [L('slope (−1, 0, 1)', 'eğim (−1, 0, 1)'), L('mean of three (⅓, ⅓, ⅓)', 'üç örneğin ortalaması (⅓, ⅓, ⅓)'), L('peak (−1, 2, −1)', 'tepe (−1, 2, −1)')], value: 0},
+    {key: 'n', label: L('Position n (sample)', 'Konum n (örnek)'), min: 2, max: 4, step: 1, value: 3},
+    {key: 'cin', label: L('Input channels of the layer', 'Katmandaki girdi kanalları'), min: 1, max: 12, step: 1, value: 12},
+    {key: 'cout', label: L('Kernels of the layer', 'Katmandaki çekirdekler'), min: 8, max: 64, step: 8, value: 32},
+    {key: 'k', label: L('Length of the kernels', 'Çekirdeklerin uzunluğu'), options: KS.map(String), value: 2}],
+  presets: [{label: LEC, values: {ker: 0, n: 3, cin: 12, cout: 32, k: 2}}, {label: L('Slope after the peak', 'Tepeden sonra eğim'), values: {ker: 0, n: 4, cin: 12, cout: 32, k: 2}},
+    {label: L('Peak kernel at the tip', 'Tepede tepe çekirdeği'), values: {ker: 2, n: 4, cin: 12, cout: 32, k: 2}}],
+  calc: v => { const o = conv(v.ker, v.n), fm = [2, 3, 4].map(n => conv(v.ker, n).y); return Object.assign(o, {fm, slope: R(o.y / 0.02, 1), P: v.cin * v.cout * KS[v.k] + v.cout}); },
+  steps: (v, Q) => {
+    const ym = v.ker === 1 ? TeX`y[${v.n}] = \tfrac{1}{3}\left(${Q.x.map(t => N(t, 2)).join(' + ')}\right) = \frac{${N(Q.s, 2)}}{3} = ${N(Q.y, 3)}`
+      : TeX`y[${v.n}] = ${KER[v.ker].map((w, j) => (j ? ' + ' : '') + PS(w, 0) + ' \\times ' + N(Q.x[j], 2)).join('')} = ${plus(Q.pr, 2)} = ${N(Q.y, 2)}`;
+    const third = v.ker === 0
+      ? {t: L('The slope of the signal', 'Sinyalin eğimi'), x: L('The kernel takes a difference over two sampling intervals, 20 ms.', 'Çekirdekle iki örnekleme aralığı, yani 20 ms boyunca oluşan fark alınmaktadır.'),
+         m: TeX`\frac{${N(Q.y, 2)}\ \text{mV}}{${N(0.02, 3)}\ \text{s}} = ${NS(Q.slope, 1)}\ \text{mV/s}`}
+      : {t: L('The feature map around the peak', 'Tepe çevresindeki öznitelik haritası'),
+         x: v.ker === 1 ? L('The mean of three samples smooths the signal and follows its shape.', 'Üç örneğin ortalaması sinyali yumuşatmakta ve biçimini izlemektedir.')
+           : L('The peak kernel gives a large value where the middle sample stands above both neighbours, at a sharp tip.', 'Tepe çekirdeğiyle, ortadaki örneğin iki komşusundan da yüksek olduğu sivri bir tepede büyük bir değer elde edilmektedir.'),
+         m: TeX`y[2],\ y[3],\ y[4]:\quad ${Q.fm.map(t => NB(NS(t, 3))).join(AS)}`};
+    return [
+      {t: L('The samples under the kernel', 'Çekirdeğin altındaki örnekler'), x: L(`The kernel of three samples is centred on sample ${v.n}.`, `Üç örneklik çekirdek ${v.n}. örneğin üzerine ortalanmaktadır.`),
+       m: TeX`x[${v.n - 1}],\ x[${v.n}],\ x[${v.n + 1}]:\quad ${Q.x.map(t => N(t, 2)).join(AS)}\ \text{mV}`},
+      {t: L('The output at this position', 'Bu konumdaki çıktı'), m: ym, q: {label: L('Output, two decimals:', 'Çıktı, iki ondalık basamakla:'), ans: Q.y, tol: 0.006}},
+      third,
+      {t: L('The parameters of a layer', 'Bir katmanın parametreleri'), m: TeX`P_{conv} = C_{in} \times C_{out} \times k + C_{out} = ${v.cin} \times ${v.cout} \times ${KS[v.k]} + ${v.cout} = ${N(Q.P, 0)}`,
+       r: L(`A layer of ${v.cout} kernels of ${KS[v.k]} samples over ${v.cin} channels learns ${TS(Q.P, 0)} parameters.`, `${v.cin} kanal üzerinde ${KS[v.k]} örneklik ${v.cout} çekirdekten oluşan bir katmanda ${TS(Q.P, 0)} parametre öğrenilmektedir.`)}]; },
+  viz: {aspect: 0.32, label: L('The five samples, the kernel and the feature map', 'Beş örnek, çekirdek ve öznitelik haritası'),
+    legend: () => [[L('samples of lead II', 'D2 örnekleri'), 'var(--blue)'], [L('kernel', 'çekirdek'), 'var(--accent)'], [L('feature map', 'öznitelik haritası'), 'var(--orange)']],
+    draw: (ctx, w, hh, v, Q, k) => {
+      const c = COL(), lo = Math.min(-0.2, ...Q.fm) - 0.1, hi = Math.max(1.3, ...Q.fm) + 0.1;
+      const F = frame(ctx, w, hh, {x0: 0.5, x1: 5.5, y0: lo, y1: hi, xt: [1, 2, 3, 4, 5], yt: ticks(Math.ceil(lo * 2) / 2, hi, 0.5), dy: 1, xl: L('sample', 'örnek'), yl: 'mV'});
+      line(ctx, [[F.X(0.5), F.Y(0)], [F.X(5.5), F.Y(0)]], c.line, 1);
+      tint(ctx, F.X(v.n - 1.5), F.Y(hi), F.X(v.n + 1.5) - F.X(v.n - 1.5), F.Y(lo) - F.Y(hi), c.accent, 0.1);
+      box(ctx, F.X(v.n - 1.5), F.Y(hi), F.X(v.n + 1.5) - F.X(v.n - 1.5), F.Y(lo) - F.Y(hi), c.accent, 1.6);
+      line(ctx, XS.map((t, i) => [F.X(i + 1), F.Y(t)]), c.blue, 1.4); XS.forEach((t, i) => dot(ctx, F.X(i + 1), F.Y(t), 5, c.blue));
+      if (k >= 1) Q.fm.forEach((t, i) => { const x = F.X(i + 2) + 10; tint(ctx, x - 5, F.Y(Math.max(0, t)), 10, Math.abs(F.Y(0) - F.Y(t)), c.orange, i + 2 === v.n ? 0.9 : 0.45); });
+    }}
+});
+
+/* 4. The receptive field */
+const KO = [3, 5, 7, 9], SO = [1, 2], FS4 = [100, 500];
+partSteps('sc-4', {
+  inputs: [
+    ...[2, 1, 1, 0].map((t, i) => ({key: 'k' + (i + 1), label: L(`Kernel of layer ${i + 1}`, `${i + 1}. katmandaki çekirdek`), options: KO.map(String), value: t})),
+    ...[1, 1, 1, 1].map((t, i) => ({key: 's' + (i + 1), label: L(`Stride of layer ${i + 1}`, `${i + 1}. katmandaki adım`), options: SO.map(String), value: t})),
+    {key: 'fs', label: L('Sampling frequency', 'Örnekleme frekansı'), options: FS4.map(t => t + ' Hz'), value: 0}],
+  presets: [
+    {label: L('Network of the course (lecture)', 'Derste kurulan ağ (konu anlatımı)'), values: {k1: 2, k2: 1, k3: 1, k4: 0, s1: 1, s2: 1, s3: 1, s4: 1, fs: 0}},
+    {label: L('Stride 1 in every layer', 'Her katmanda adım 1'), values: {k1: 2, k2: 1, k3: 1, k4: 0, s1: 0, s2: 0, s3: 0, s4: 0, fs: 0}},
+    {label: L('The same network at 500 Hz', 'Aynı ağ, 500 Hz'), values: {k1: 2, k2: 1, k3: 1, k4: 0, s1: 1, s2: 1, s3: 1, s4: 1, fs: 1}}],
+  calc: v => { const fs = FS4[v.fs], r = [1], j = [1], n = [fs * 10], ks = [], ss = [];
+    for (let l = 1; l <= 4; l++) { const k = KO[v['k' + l]], s = SO[v['s' + l]], p = Math.floor(k / 2); ks.push(k); ss.push(s);
+      r.push(r[l - 1] + (k - 1) * j[l - 1]); j.push(j[l - 1] * s); n.push(Math.floor((n[l - 1] + 2 * p - k) / s) + 1); }
+    return {fs, r, j, n, ks, ss, ms: R(r[4] * 1000 / fs, 1)}; },
+  steps: (v, Q) => {
+    const lay = l => ({t: L(`Layer ${l}`, `${l}. katman`),
+      m: TeX`\begin{aligned} r_{${l}} &= ${Q.r[l - 1]} + (${Q.ks[l - 1]} - 1) \times ${Q.j[l - 1]} = ${Q.r[l]} \\ j_{${l}} &= ${Q.j[l - 1]} \times ${Q.ss[l - 1]} = ${Q.j[l]} \\ n_{${l}} &= \left\lfloor \frac{${N(Q.n[l - 1], 0)} + ${2 * Math.floor(Q.ks[l - 1] / 2)} - ${Q.ks[l - 1]}}{${Q.ss[l - 1]}} \right\rfloor + 1 = ${N(Q.n[l], 0)} \end{aligned}`,
+      q: l === 4 ? {label: L('Receptive field of layer 4 in samples:', '4. katmanın örnek cinsinden alıcı alanı:'), ans: Q.r[4], tol: 0.5} : null});
+    return [lay(1), lay(2), lay(3), lay(4),
+      {t: L('The field in milliseconds', 'Milisaniye cinsinden alan'), m: TeX`${Q.r[4]} \times \frac{1000}{${Q.fs}} = ${NS(Q.ms, 1)}\ \text{ms}`,
+       r: Q.ms < 800 ? L(`The field of ${TS(Q.ms, 1)} ms ${Q.ms >= 90 ? 'covers a QRS complex of 90 ms but not' : 'covers neither a QRS complex of 90 ms nor'} an RR interval of 800 ms: No single output sees two R peaks.`,
+           Q.ms >= 90 ? `${TS(Q.ms, 1)} ms'lik alan 90 ms'lik bir QRS kompleksini kapsamakta, ancak 800 ms'lik bir RR aralığını kapsamamaktadır: Hiçbir çıktı iki R tepesini birlikte görmemektedir.`
+             : `${TS(Q.ms, 1)} ms'lik alan ne 90 ms'lik bir QRS kompleksini ne de 800 ms'lik bir RR aralığını kapsamaktadır: Hiçbir çıktı iki R tepesini birlikte görmemektedir.`)
+         : L(`The field of ${TS(Q.ms, 1)} ms covers an RR interval of 800 ms: An output can see two R peaks.`, `${TS(Q.ms, 1)} ms'lik alan 800 ms'lik bir RR aralığını kapsamaktadır: Bir çıktı iki R tepesini birlikte görebilmektedir.`)}]; },
+  viz: {aspect: w => w < 500 ? 0.75 : 0.3, label: L('The receptive field after each layer, compared with a QRS complex and an RR interval', 'Her katmandan sonraki alıcı alan, bir QRS kompleksi ve bir RR aralığıyla karşılaştırılmış olarak'),
+    draw: (ctx, w, hh, v, Q, k) => { const c = COL(), top = Math.max(900, Math.ceil(Q.ms / 100) * 100 + 100), ms = l => R(Q.r[l] * 1000 / Q.fs, 1);
+      hbars(ctx, w, hh, [[L('layer 1', '1. katman'), ms(1), c.blue, k >= 0, TS(ms(1), 1) + ' ms'], [L('layer 2', '2. katman'), ms(2), c.blue, k >= 1, TS(ms(2), 1) + ' ms'],
+        [L('layer 3', '3. katman'), ms(3), c.blue, k >= 2, TS(ms(3), 1) + ' ms'], [L('layer 4', '4. katman'), Q.ms, c.accent, k >= 3, TS(Q.ms, 1) + ' ms'],
+        [L('QRS complex', 'QRS kompleksi'), 90, c.steel, true, '90 ms'], [L('RR at 75 bpm', 'RR, 75 atım/dk'), 800, c.steel, true, '800 ms']], 0, top,
+        {pl: w < 500 ? 108 : 150, f: {xt: ticks(0, top, w < 500 ? (top > 1200 ? 600 : 300) : (top > 1000 ? 200 : 100)), xl: 'ms'}}); }}
+});
+
+/* 5. The state of a plain recurrent network */
+const hv = x => x === 0 ? '0' : P(x, 3);
+partSteps('sc-5', {
+  inputs: [
+    {key: 'W', label: 'W', min: 0, max: 2, step: 0.1, value: 0.8, d: 1}, {key: 'U', label: 'U', min: 0, max: 1.5, step: 0.1, value: 0.5, d: 1}, {key: 'b', label: 'b', min: -1, max: 1, step: 0.1, value: 0, d: 1},
+    {key: 'x1', label: 'x₁', min: -1, max: 1, step: 0.1, value: 1, d: 1}, {key: 'x2', label: 'x₂', min: -1, max: 1, step: 0.1, value: 0, d: 1}, {key: 'x3', label: 'x₃', min: -1, max: 1, step: 0.1, value: 0, d: 1}],
+  presets: [{label: LEC, values: {W: 0.8, U: 0.5, b: 0, x1: 1, x2: 0, x3: 0}}, {label: L('A stronger memory, U = 0.9', 'Daha güçlü bellek, U = 0,9'), values: {W: 0.8, U: 0.9, b: 0, x1: 1, x2: 0, x3: 0}},
+    {label: L('Three inputs of 1', 'Üç girdi de 1'), values: {W: 0.8, U: 0.5, b: 0, x1: 1, x2: 1, x3: 1}}],
+  calc: v => { const xs = [v.x1, v.x2, v.x3], a = [], h = [0];
+    for (let t = 0; t < 3; t++) { a.push(R(v.W * xs[t] + v.U * h[t] + v.b, 3)); h.push(R(Math.tanh(a[t]), 3)); }
+    const ex = [0]; for (let t = 1; t <= 10; t++) ex.push(Math.tanh(v.W * (t <= 3 ? xs[t - 1] : 0) + v.U * ex[t - 1] + v.b));
+    return {xs, a, h, ex, h10: R(ex[10], 4), ap: R(h[3] * Math.pow(v.U, 7), 4)}; },
+  steps: (v, Q) => {
+    const st = t => ({t: L(`The state after input ${t}`, `${t}. girdiden sonraki durum`), m: TeX`h_${t} = \tanh\left(${N(v.W, 1)} \times ${PS(Q.xs[t - 1], 1)} + ${N(v.U, 1)} \times ${hv(Q.h[t - 1])}${SS(v.b, 1)}\right) = \tanh(${N(Q.a[t - 1], 3)}) = ${N(Q.h[t], 3)}`,
+      q: t === 3 ? {label: L('h₃, three decimals:', 'h₃, üç ondalık basamakla:'), ans: Q.h[3], tol: 0.0006} : null});
+    const small = R(v.b, 1) === 0 && v.U < 1;
+    return [st(1), st(2), st(3),
+      {t: L('Seven more steps with the input 0', 'Girdisi 0 olan yedi adım daha'),
+       x: small ? L('For small values, \\(\\tanh(u) \\approx u\\), so every step multiplies the state by about \\(U\\).', 'Küçük değerlerde \\(\\tanh(u) \\approx u\\) olduğu için her adımda durum yaklaşık \\(U\\) ile çarpılmaktadır.')
+         : (R(v.b, 1) !== 0 ? L('With a bias, the state does not shrink to 0 but settles where \\(h = \\tanh(Uh + b)\\).', 'Sabit terim olduğunda durum 0\'a inmemekte, \\(h = \\tanh(Uh + b)\\) eşitliğinin sağlandığı değere yerleşmektedir.')
+           : L('With \\(U \\ge 1\\), the trace fades slowly or not at all; the hyperbolic tangent keeps the state between −1 and 1.', '\\(U \\ge 1\\) olduğunda iz yavaş söner ya da hiç sönmez; hiperbolik tanjant durumu −1 ile 1 arasında tutmaktadır.')),
+       m: small ? TeX`h_{10} \approx h_3 \times U^{7} = ${N(Q.h[3], 3)} \times ${N(v.U, 1)}^{7} = ${sci(Q.ap, 4)}` : TeX`h_{10} = ${sci(Q.h10, 4)}`,
+       r: L(`After ten steps, the state is ${TS(Q.h10, 4)}.`, `On adımdan sonra durum ${TS(Q.h10, 4)} olmaktadır.`)}]; },
+  viz: {aspect: 0.28, label: L('The state over ten steps', 'On adım boyunca durum'),
+    legend: () => [[L('state h', 'durum h'), 'var(--blue)'], [L('inputs', 'girdiler'), 'var(--orange)']],
+    draw: (ctx, w, hh, v, Q, k) => {
+      const c = COL(), F = frame(ctx, w, hh, {x0: 0, x1: 10, y0: -1, y1: 1, xt: ticks(0, 10, 1), yt: [-1, -0.5, 0, 0.5, 1], dy: 1, xl: 't', yl: 'h'});
+      line(ctx, [[F.X(0), F.Y(0)], [F.X(10), F.Y(0)]], c.line, 1);
+      Q.xs.forEach((x, i) => { if (x) tint(ctx, F.X(i + 1) - 4, F.Y(Math.max(0, x)), 8, Math.abs(F.Y(0) - F.Y(x)), c.orange, 0.5); });
+      const last = k >= 3 ? 10 : k + 1; line(ctx, Q.ex.slice(0, last + 1).map((t, i) => [F.X(i), F.Y(t)]), c.blue, 1.6);
+      Q.ex.slice(0, last + 1).forEach((t, i) => dot(ctx, F.X(i), F.Y(t), 4.5, c.blue));
+    }}
+});
+
+/* 6. The three gates of an LSTM */
+const GW = [['f', 1.0, 0.5, 2.0], ['i', 2.0, 0.5, -1.0], ['o', 1.0, 1.0, 0.0]];
+const GN = [L('forget gate', 'unutma kapısı'), L('input gate', 'girdi kapısı'), L('output gate', 'çıktı kapısı')], cap = s => s[0].toUpperCase() + s.slice(1);
+partSteps('sc-6', {
+  inputs: [{key: 'x', label: L('RR interval (input)', 'RR aralığı (girdi)'), min: 0.3, max: 1.6, step: 0.01, value: 0.8, d: 2, unit: 's'},
+    {key: 'h', label: L('Previous state', 'Önceki durum'), min: -1, max: 1, step: 0.01, value: 0.2, d: 2}],
+  presets: [{label: L('Interval of 0.80 s', '0,80 s\'lik aralık'), values: {x: 0.8, h: 0.2}}, {label: L('Long pause of 1.50 s', '1,50 s\'lik uzun duraklama'), values: {x: 1.5, h: 0.2}},
+    {label: L('Short interval of 0.40 s', '0,40 s\'lik kısa aralık'), values: {x: 0.4, h: 0.2}}],
+  calc: v => ({g: GW.map(([n, W, U, b]) => { const s = R(W * v.x + U * v.h + b, 3), e = R(Math.exp(-s), 3); return {n, W, U, b, s, e, y: R(1 / (1 + e), 3)}; })}),
+  steps: (v, Q) => Q.g.map((g, i) => ({t: L(`The ${GN[i]}`, cap(GN[i])),
+    m: TeX`${g.n}_t = \sigma\left(${N(g.W, 1)} \times ${N(v.x, 2)} + ${N(g.U, 1)} \times ${P(v.h, 2)}${S(g.b, 1)}\right) = \sigma(${NS(g.s, 3)}) = \frac{1}{1 + ${N(g.e, 3)}} = ${N(g.y, 3)}`,
+    q: i === 0 ? {label: L('Forget gate, three decimals:', 'Unutma kapısı, üç ondalık basamakla:'), ans: g.y, tol: 0.0006} : null,
+    r: i === 2 ? L(`The cell keeps ${T(Q.g[0].y, 3)} of its memory, writes ${T(Q.g[1].y, 3)} of the candidate and shows ${T(Q.g[2].y, 3)} of its state.`,
+      `Hücrede belleğin ${T(Q.g[0].y, 3)} kadarı korunmakta, adayın ${T(Q.g[1].y, 3)} kadarı yazılmakta ve durumun ${T(Q.g[2].y, 3)} kadarı dışarı verilmektedir.`) : null})),
+  viz: {aspect: 0.2, label: L('The three gates', 'Üç kapı'),
+    draw: (ctx, w, hh, v, Q, k) => { const c = COL();
+      hbars(ctx, w, hh, Q.g.map((g, i) => [GN[i], g.y, [c.blue, c.teal, c.orange][i], k >= i, T(g.y, 3)]), 0, 1, {pl: 120, f: {xt: ticks(0, 1, w < 500 ? 0.2 : 0.1), dx: 1}}); }}
+});
+
+/* 7. The cell state and the memory of an LSTM */
+partSteps('sc-7', {
+  inputs: [
+    {key: 'f', label: L('Forget gate', 'Unutma kapısı'), min: 0.5, max: 0.99, step: 0.01, value: 0.95, d: 2},
+    {key: 'w', label: L('New memory written at every step', 'Her adımda yazılan yeni bellek'), min: 0, max: 0.5, step: 0.05, value: 0, d: 2},
+    {key: 'o', label: L('Output gate', 'Çıktı kapısı'), min: 0, max: 1, step: 0.01, value: 0.73, d: 2},
+    {key: 'n', label: L('Steps', 'Adım sayısı'), min: 1, max: 50, step: 1, value: 20}],
+  presets: [{label: L('f = 0.95 (lecture)', 'f = 0,95 (konu anlatımı)'), values: {f: 0.95, w: 0, o: 0.73, n: 20}}, {label: L('f = 0.99 (lecture)', 'f = 0,99 (konu anlatımı)'), values: {f: 0.99, w: 0, o: 0.73, n: 20}},
+    {label: L('A constant write of 0.10', 'Her adımda 0,10 yazılması'), values: {f: 0.95, w: 0.1, o: 0.73, n: 20}}],
+  calc: v => { const c2 = R(v.f + v.w, 3), th = R(Math.tanh(c2), 3), h2 = R(v.o * th, 3), fn = R(Math.pow(v.f, v.n), 3), geo = R(v.w * (1 - Math.pow(v.f, v.n)) / (1 - v.f), 3), cn = R(fn + geo, 3);
+    return {c2, th, h2, fn, fx: Math.pow(v.f, v.n), geo, cn, f99: R(Math.pow(0.99, v.n), 3), pl: Math.pow(0.5, v.n), lim: R(v.w / (1 - v.f), 3)}; },
+  steps: (v, Q) => [
+    {t: L('One step from c₁ = 1', 'c₁ = 1 değerinden bir adım'), m: TeX`c_2 = f\,c_1 + i\,\tilde{c} = ${N(v.f, 2)} \times 1 + ${N(v.w, 2)} = ${N(Q.c2, 3)}`},
+    {t: L('The state shows a part of the memory', 'Durum belleğin bir kısmını göstermektedir'), m: TeX`h_2 = o \tanh(c_2) = ${N(v.o, 2)} \times \tanh(${N(Q.c2, 3)}) = ${N(v.o, 2)} \times ${N(Q.th, 3)} = ${N(Q.h2, 3)}`},
+    {t: L(`After ${v.n} steps`, `${v.n} adımdan sonra`), x: v.w > 0 ? L('The constant write adds a geometric series.', 'Sabit yazma işlemi geometrik bir dizi eklemektedir.') : L('Nothing new is written, so every step multiplies the memory by f.', 'Yeni bir şey yazılmadığı için her adımda bellek f ile çarpılmaktadır.'),
+     m: v.w > 0 ? TeX`c_{${v.n + 1}} = f^{${v.n}} c_1 + i\tilde{c}\,\frac{1 - f^{${v.n}}}{1 - f} = ${N(Q.fn, 3)} + ${N(Q.geo, 3)} = ${N(Q.cn, 3)}` : TeX`c_{${v.n + 1}} = f^{${v.n}} \times c_1 = ${N(v.f, 2)}^{${v.n}} = ${Q.fx < 0.0005 ? sci(Q.fx, 4) : N(Q.fn, 3)}`,
+     q: {label: L('Memory left, three decimals:', 'Kalan bellek, üç ondalık basamakla:'), ans: Q.cn, tol: 0.0006}},
+    {t: L('For comparison', 'Karşılaştırma'), x: L('The first number is the memory left with a forget gate of 0.99, the second the trace left in a plain recurrent network with \\(U = 0.5\\).', 'İlk sayı unutma kapısı 0,99 olduğunda kalan belleği, ikinci sayı ise \\(U = 0{,}5\\) olan basit bir tekrarlayan ağda kalan izi göstermektedir.'),
+     m: TeX`${N(0.99, 2)}^{${v.n}} = ${N(Q.f99, 3)}${QS}${N(0.5, 1)}^{${v.n}} = ${sci(Q.pl, 4)}`,
+     r: v.w > 0 ? L(`With a constant write, the memory settles at ${TS(Q.lim, 3)}.`, `Sabit bir yazma işleminde bellek ${TS(Q.lim, 3)} değerine yerleşmektedir.`)
+       : L(`After ${v.n} steps, ${Q.fx < 0.0005 ? 'almost nothing of the memory is left' : T(Q.fn, 3) + ' of the memory is left'}; ${Q.pl < 0.0005 ? 'a plain recurrent network keeps almost nothing' : 'a plain recurrent network keeps ' + T(Q.pl, 3) + ' of its first input'}.`,
+         `${v.n} adımdan sonra ${Q.fx < 0.0005 ? 'bellekten neredeyse hiçbir şey kalmamaktadır' : 'belleğin ' + T(Q.fn, 3) + ' kadarı kalmaktadır'}; basit bir tekrarlayan ağda ise ${Q.pl < 0.0005 ? 'neredeyse hiçbir şey kalmamaktadır' : 'ilk girdinin ' + T(Q.pl, 3) + ' kadarı kalmaktadır'}.`)}
+  ],
+  viz: {aspect: 0.3, label: L('The memory over the steps', 'Adımlar boyunca bellek'),
+    legend: v => [[L(`forget gate ${TS(v.f, 2)}`, `unutma kapısı ${TS(v.f, 2)}`), 'var(--accent)'], [L('forget gate 0.99', 'unutma kapısı 0,99'), 'var(--blue)'], [L('plain network, U = 0.5', 'basit ağ, U = 0,5'), 'var(--steel)']],
+    draw: (ctx, w, hh, v, Q, k) => {
+      const c = COL(), top = Math.max(1, Math.ceil(Math.max(1, Q.cn) * 2) / 2), ys = top <= 1 ? 0.25 : (top <= 4 ? 0.5 : Math.ceil(top / 5));
+      const F = frame(ctx, w, hh, {x0: 1, x1: v.n + 1, y0: 0, y1: top * 1.1, xt: ticks(1, v.n + 1, v.n > 25 ? 5 : (v.n > 10 ? 2 : 1)), yt: ticks(0, top, ys), dy: ys < 0.5 ? 2 : (ys < 1 ? 1 : 0), xl: 't', yl: 'c'});
+      const a = [], b = [], p = []; let cc = 1;
+      for (let t = 1; t <= v.n + 1; t++) { a.push([F.X(t), F.Y(cc)]); cc = v.f * cc + v.w; b.push([F.X(t), F.Y(Math.pow(0.99, t - 1))]); p.push([F.X(t), F.Y(Math.pow(0.5, t - 1))]); }
+      line(ctx, p, c.steel, 1.4, [2, 3]); line(ctx, b, c.blue, 1.6, [6, 4]); line(ctx, a, c.accent, 2.2);
+      if (k >= 2) dot(ctx, F.X(v.n + 1), F.Y(Q.cn), 6, c.accent);
+    }}
+});
+
+/* 8. The update gate of a GRU */
+partSteps('sc-8', {
+  inputs: [{key: 'x', label: L('RR interval (input)', 'RR aralığı (girdi)'), min: 0.3, max: 1.6, step: 0.01, value: 0.8, d: 2, unit: 's'},
+    {key: 'h', label: L('Previous state', 'Önceki durum'), min: -1, max: 1, step: 0.01, value: 0.2, d: 2},
+    {key: 'bz', label: L('Bias of the update gate', 'Güncelleme kapısının sabit terimi'), min: -5, max: 3, step: 0.1, value: -2, d: 1}],
+  presets: [{label: L('Example, bias −2.0', 'Örnek, sabit terim −2,0'), values: {x: 0.8, h: 0.2, bz: -2}}, {label: L('Bias −5.0: z close to 0', 'Sabit terim −5,0: z, 0\'a yakın'), values: {x: 0.8, h: 0.2, bz: -5}},
+    {label: L('Bias 3.0: z close to 1', 'Sabit terim 3,0: z, 1\'e yakın'), values: {x: 0.8, h: 0.2, bz: 3}}],
+  calc: v => { const sz = R(1.0 * v.x + 0.5 * v.h + v.bz, 3), ez = R(Math.exp(-sz), 3), z = R(1 / (1 + ez), 3), sr = R(v.x + v.h, 3), er = R(Math.exp(-sr), 3), r = R(1 / (1 + er), 3);
+    const rh = R(r * v.h, 3), sc = R(1.5 * v.x + rh - 1.0, 3), ht = R(Math.tanh(sc), 3), a = R((1 - z) * v.h, 3), b = R(z * ht, 3); return {sz, ez, z, sr, er, r, rh, sc, ht, a, b, hn: R(a + b, 3)}; },
+  steps: (v, Q) => [
+    {t: L('The update gate', 'Güncelleme kapısı'), m: TeX`z_t = \sigma\left(${N(1, 1)} \times ${N(v.x, 2)} + ${N(0.5, 1)} \times ${P(v.h, 2)}${S(v.bz, 1)}\right) = \sigma(${NS(Q.sz, 3)}) = \frac{1}{1 + ${N(Q.ez, 3)}} = ${N(Q.z, 3)}`,
+     q: {label: L('Update gate, three decimals:', 'Güncelleme kapısı, üç ondalık basamakla:'), ans: Q.z, tol: 0.0006}},
+    {t: L('The reset gate', 'Sıfırlama kapısı'), m: TeX`r_t = \sigma\left(${N(1, 1)} \times ${N(v.x, 2)} + ${N(1, 1)} \times ${P(v.h, 2)}\right) = \sigma(${NS(Q.sr, 3)}) = \frac{1}{1 + ${N(Q.er, 3)}} = ${N(Q.r, 3)}`},
+    {t: L('The candidate state', 'Aday durum'), m: TeX`\tilde{h}_t = \tanh\left(${N(1.5, 1)} \times ${N(v.x, 2)} + ${N(1, 1)} \times ${N(Q.r, 3)} \times ${P(v.h, 2)} - ${N(1, 1)}\right) = \tanh(${NS(Q.sc, 3)}) = ${N(Q.ht, 3)}`},
+    {t: L('The new state', 'Yeni durum'), m: TeX`h_t = (1 - ${N(Q.z, 3)}) \times ${P(v.h, 2)} + ${N(Q.z, 3)} \times ${P(Q.ht, 3)} = ${N(Q.a, 3)}${S(Q.b, 3)} = ${N(Q.hn, 3)}`,
+     q: {label: L('New state, three decimals:', 'Yeni durum, üç ondalık basamakla:'), ans: Q.hn, tol: 0.0006},
+     r: L(`The new state lies at the share ${T(Q.z, 3)} of the way from the old state to the candidate.`, `Yeni durum, eski durumdan adaya giden yolun ${T(Q.z, 3)} kadar ilerisindedir.`)}
+  ],
+  viz: {aspect: 0.24, label: L('The new state between the old state and the candidate', 'Eski durumla aday arasında yeni durum'),
+    draw: (ctx, w, hh, v, Q, k) => {
+      const c = COL(), rows = [[L('old state', 'eski durum'), v.h, c.steel, true], [L('candidate', 'aday'), Q.ht, c.blue, k >= 2], [L('new state', 'yeni durum'), Q.hn, c.accent, k >= 3]];
+      const F = frame(ctx, w, hh, {x0: -1, x1: 1, y0: 0, y1: 3, xt: ticks(-1, 1, w < 500 ? 0.5 : 0.25), dx: 2, yt: [], pad: {l: w < 500 ? 92 : 112, r: 18}});
+      const Yr = i => F.Y(3 - i - 0.5);
+      if (k >= 3) { [v.h, Q.ht].forEach(t => line(ctx, [[F.X(t), Yr(0)], [F.X(t), Yr(2)]], c.line, 1, [3, 3])); line(ctx, [[F.X(v.h), Yr(2)], [F.X(Q.ht), Yr(2)]], c.line, 4); }
+      rows.forEach(([nm, val, col, show], i) => { text(ctx, nm, F.p.l - 8, Yr(i), c.ink, 'right');
+        if (!show) return; dot(ctx, F.X(val), Yr(i), 6.5, col); text(ctx, T(val, 3), F.X(val), Yr(i) - 15, col, 'center', 11, i === 2); });
+    }}
+});
+
+/* 9. Sigmoid outputs and the loss of several labels */
+const LB = ['SR', 'AF', 'PVC'];
+partSteps('sc-9', {
+  inputs: [
+    ...[2.2, -1.5, 0.3].map((t, i) => ({key: 'z' + (i + 1), label: L(`Score of ${LB[i]}`, `${LB[i]} skoru`), min: -4, max: 4, step: 0.1, value: t, d: 1})),
+    ...[1, 0, 0].map((t, i) => ({key: 'y' + (i + 1), label: L(`True label ${LB[i]}`, `${LB[i]} için gerçek etiket`), options: [L('0: absent', '0: yok'), L('1: present', '1: var')], value: t})),
+    {key: 'th', label: L('Threshold', 'Eşik'), min: 0.05, max: 0.95, step: 0.05, value: 0.5, d: 2}],
+  presets: [{label: LEC, values: {z1: 2.2, z2: -1.5, z3: 0.3, y1: 1, y2: 0, y3: 0, th: 0.5}}, {label: L('A lower score for PVC', 'Daha düşük PVC skoru'), values: {z1: 2.2, z2: -1.5, z3: -2, y1: 1, y2: 0, y3: 0, th: 0.5}},
+    {label: L('SR with PVC present', 'PVC bulunan SR'), values: {z1: 2.2, z2: -1.5, z3: 0.3, y1: 1, y2: 0, y3: 1, th: 0.5}}],
+  calc: v => { const z = [v.z1, v.z2, v.z3], y = [v.y1, v.y2, v.y3], e = z.map(t => R(Math.exp(-t), 3)), p = e.map(t => R(1 / (1 + t), 3)), q = p.map((t, i) => y[i] ? t : R(1 - t, 3)), term = q.map(t => R(-Math.log(t), 3));
+    return {z, y, e, p, q, term, sp: R(sum(p), 3), st: R(sum(term), 3), Lm: R(sum(term) / 3, 3), call: p.map(t => t >= v.th)}; },
+  steps: (v, Q) => [
+    {t: L('The three probabilities', 'Üç olasılık'), m: TeX`\begin{aligned} ${Q.z.map((t, i) => `p_{\\text{${LB[i]}}} &= \\sigma(${NS(t, 1)}) = \\frac{1}{1 + ${N(Q.e[i], 3)}} = ${N(Q.p[i], 3)}`).join(' \\\\ ')} \end{aligned}`},
+    {t: L('Their sum', 'Toplamları'), x: L('Each probability answers its own question, so the sum need not be 1.', 'Her olasılık kendi sorusunu yanıtladığı için toplamın 1 olması gerekmemektedir.'), m: TeX`${Q.p.map(t => N(t, 3)).join(' + ')} = ${N(Q.sp, 3)}`},
+    {t: L('The terms of the loss', 'Kaybın terimleri'), x: L('A label that is present adds \\(-\\ln p\\), and a label that is absent adds \\(-\\ln(1 - p)\\).', 'Bulunan bir etiket \\(-\\ln p\\), bulunmayan bir etiket ise \\(-\\ln(1 - p)\\) eklemektedir.'),
+     m: TeX`\begin{aligned} ${Q.q.map((t, i) => `\\text{${LB[i]}}:\\ ` + (Q.y[i] ? `{-\\ln ${N(t, 3)}}` : `{-\\ln(1 - ${N(Q.p[i], 3)})}`) + ` &= ${N(Q.term[i], 3)}`).join(' \\\\ ')} \end{aligned}`},
+    {t: L('The mean', 'Ortalama'), m: TeX`\mathcal{L} = \frac{${Q.term.map(t => N(t, 3)).join(' + ')}}{3} = \frac{${N(Q.st, 3)}}{3} = ${N(Q.Lm, 3)}`,
+     q: {label: L('Loss, three decimals:', 'Kayıp, üç ondalık basamakla:'), ans: Q.Lm, tol: 0.0006}},
+    {t: L('The decisions at the threshold', 'Eşikteki kararlar'), m: TeX`\begin{aligned} ${Q.p.map((t, i) => `p_{\\text{${LB[i]}}} = ${N(t, 3)} &${t >= v.th ? '\\ge' : '<'} ${N(v.th, 2)}`).join(' \\\\ ')} \end{aligned}`,
+     r: (() => { const on = LB.filter((s, i) => Q.call[i]); return on.length ? L(`The record is called ${AND(on)}.`, `Kayıt ${AND(on)} olarak değerlendirilmektedir.`) : L('No label reaches the threshold.', 'Hiçbir etiket eşiğe ulaşmamaktadır.'); })()}
+  ],
+  viz: {aspect: 0.22, label: L('The three probabilities and the threshold', 'Üç olasılık ve eşik'),
+    legend: () => [[L('label present', 'etiket var'), 'var(--accent)'], [L('label absent', 'etiket yok'), 'var(--steel)'], [L('threshold', 'eşik'), 'var(--ink)']],
+    draw: (ctx, w, hh, v, Q, k) => { const c = COL();
+      const F = hbars(ctx, w, hh, Q.p.map((t, i) => [LB[i], t, Q.y[i] ? c.accent : c.steel, true, T(t, 3)]), 0, 1, {pl: 60, f: {xt: ticks(0, 1, w < 500 ? 0.2 : 0.1), dx: 1}});
+      if (k >= 4) line(ctx, [[F.X(v.th), F.Y(3)], [F.X(v.th), F.Y(0)]], c.ink, 1.6, [5, 4]); }}
+});
+
+/* 10. The ST deviation as the projection of the injury vector */
+const LEADS = [['I', [1, 0, 0]], ['II', [0.5, 0.866, 0]], ['III', [-0.5, 0.866, 0]], ['aVR', [-0.75, -0.433, 0]], ['aVL', [0.75, -0.433, 0]], ['aVF', [0, 0.866, 0]],
+  ['V1', [-0.507, 0, 1.088]], ['V2', [-0.157, 0, 1.793]], ['V3', [0.484, 0.33, 1.807]], ['V4', [1.024, 0.65, 1.463]], ['V5', [1.302, 0.547, 0.752]], ['V6', [1.155, 0.311, 0.101]]];
+const TERR = [[-40, 55], [100, -10], [-10, -40]], ART = [L('anterior (LAD)', 'anterior (LAD)'), L('inferior (RCA)', 'inferior (RCA)'), L('lateral (LCx)', 'lateral (Cx)')];
+const GROUPS = [['anterior', ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']], ['inferior', ['II', 'III', 'aVF']], ['lateral', ['I', 'aVL']]];
+const PAT = [L('Man, 40 years or older', 'Erkek, 40 yaş ve üstü'), L('Man under 40', '40 yaş altı erkek'), L('Woman', 'Kadın')], CUT23 = [2, 2.5, 1.5];
+const PATX = [L('For a man of 40 years or older', '40 yaş ve üstündeki bir erkekte'), L('For a man under 40', '40 yaşın altındaki bir erkekte'), L('For a woman', 'Bir kadında')];
+const cutOf = (name, pat) => name === 'V2' || name === 'V3' ? CUT23[pat] : 1, LAYOUT = [[0, 3, 6, 9], [1, 4, 7, 10], [2, 5, 8, 11]];
+partSteps('sc-10', {
+  inputs: [
+    {key: 'art', label: L('Occluded artery', 'Tıkanan arter'), options: ART, value: 0},
+    {key: 'size', label: L('Size of the injury vector', 'Hasar vektörünün büyüklüğü'), min: 0.02, max: 0.4, step: 0.01, value: 0.2, d: 2, unit: 'mV'},
+    {key: 'lead', label: L('Lead', 'Derivasyon'), options: LEADS.map(l => LN(l[0])), value: 7},
+    {key: 'pat', label: L('Patient', 'Hasta'), options: PAT, value: 0}],
+  presets: [{label: L('Anterior, 0.20 mV (lecture)', 'Anterior, 0,20 mV (konu anlatımı)'), values: {art: 0, size: 0.2, lead: 7, pat: 0}}, {label: L('Inferior, lead III', 'İnferior, D3 derivasyonu'), values: {art: 1, size: 0.2, lead: 2, pat: 0}},
+    {label: L('Anterior, 0.08 mV, woman', 'Anterior, 0,08 mV, kadın'), values: {art: 0, size: 0.08, lead: 7, pat: 2}}],
+  calc: v => { const [f, a] = TERR[v.art], fr = f * Math.PI / 180, an = a * Math.PI / 180, u = [Math.cos(an) * Math.cos(fr), Math.cos(an) * Math.sin(fr), Math.sin(an)].map(t => R(t, 3)), S3 = u.map(t => R(v.size * t, 3));
+    const st = LEADS.map(([nm, L3]) => { const pr = L3.map((t, i) => R(t * S3[i], 3)), mv = R(sum(pr), 3); return {nm, L3, pr, mv, mm: R(mv * 10, 2), cut: cutOf(nm, v.pat)}; });
+    st.forEach(s => { s.met = s.mm >= s.cut; s.dep = s.mm <= -0.5; });
+    const grp = GROUPS.map(([g, ls]) => ({g, met: ls.filter(n => st.find(s => s.nm === n).met)}));
+    return {f, a, u, S: S3, st, grp, al: grp.filter(x => x.met.length >= 2), dep: st.filter(s => s.dep).map(s => s.nm)}; },
+  steps: (v, Q) => {
+    const s = Q.st[v.lead];
+    const proj = s.L3.map((t, i) => (i ? (t < 0 ? ' - ' : ' + ') + NS(Math.abs(t), 3) : NS(t, 3)) + ' \\times ' + PS(Q.S[i], 3)).join('');
+    const tab = LAYOUT.map(r => r.map(i => `\\text{${LN(Q.st[i].nm)}}: ${N(Q.st[i].mm, 2)}`).join(' \\quad & ')).join(' \\\\ ');
+    const gtab = Q.grp.map(g => `\\text{${g.g}:} & \\text{${g.met.length ? g.met.map(LN).join(', ') : L('none', 'yok')}}`).join(' \\\\ ');
+    return [
+    {t: L('The injury vector', 'Hasar vektörü'),
+     x: L(`The vector points at ${T(Q.f, 0)}° in the frontal plane, and its tilt toward the front is ${T(Q.a, 0)}°; x points to the left, y down and z forward.`, `Vektör frontal düzlemde ${T(Q.f, 0)}°'yi göstermekte ve öne doğru eğimi ${T(Q.a, 0)}°'dir; x sola, y aşağıya ve z öne doğrudur.`),
+     m: TeX`\begin{aligned} \mathbf{S} &= ${N(v.size, 2)} \times ${VEC(Q.u, 3)} \\ &= ${VEC(Q.S, 3)}\ \text{mV} \end{aligned}`},
+    {t: L(`The projection on lead ${LN(s.nm)}`, `${LN(s.nm)} derivasyonundaki izdüşüm`),
+     m: TeX`\begin{aligned} \mathrm{ST}_{\text{${LN(s.nm)}}} &= ${proj} \\ &= ${plus(s.pr, 3)} \\ &= ${N(s.mv, 3)}\ \text{mV} = ${NS(s.mm, 2)}\ \text{mm} \end{aligned}`,
+     q: {label: L('ST deviation in mm, two decimals:', 'mm cinsinden ST sapması, iki ondalık basamakla:'), ans: s.mm, tol: 0.006}},
+    {t: L('All twelve leads, in mm', 'On iki derivasyon, mm cinsinden'), m: TeX`\begin{array}{llll} ${tab} \end{array}`},
+    {t: L('The criteria of the universal definition', 'Evrensel tanımın ölçütleri'),
+     x: L(`${PATX[v.pat]}, the cut-point is ${TS(CUT23[v.pat], 1)} mm in V2 and V3 and 1 mm in the other leads, and at least two leads of one group must reach it.`,
+       `${PATX[v.pat]} eşik V2 ve V3'te ${TS(CUT23[v.pat], 1)} mm, öteki derivasyonlarda 1 mm'dir; aynı gruptaki en az iki derivasyonun eşiğe ulaşması gerekmektedir.`),
+     m: TeX`\begin{array}{ll} ${gtab} \end{array}`,
+     r: (Q.al.length ? L(`The alarm fires and names the ${AND(Q.al.map(g => g.g))} leads.`, `Alarm çalmakta ve alarmda ${AND(Q.al.map(g => g.g))} derivasyonlar bildirilmektedir.`) : L('The alarm does not fire.', 'Alarm çalmamaktadır.'))
+       + (Q.dep.length ? L(` ST depression of 0.5 mm or more appears in ${AND(Q.dep.map(LN))}.`, ` ${AND(Q.dep.map(LN))} ${Q.dep.length > 1 ? 'derivasyonlarında' : 'derivasyonunda'} 0,5 mm ya da daha fazla ST çökmesi görülmektedir.`) : '')}
+  ]; },
+  viz: {aspect: 0.3, label: L('The ST deviation of the twelve leads with their cut-points', 'On iki derivasyonun ST sapmaları ve eşikleri'),
+    legend: () => [[L('reaches its cut-point', 'eşiğe ulaşıyor'), 'var(--bad)'], [L('depression of 0.5 mm or more', '0,5 mm ya da daha fazla çökme'), 'var(--blue)'], [L('cut-point', 'eşik'), 'var(--ink)']],
+    draw: (ctx, w, hh, v, Q, k) => {
+      const c = COL(), mx = Math.max(3, ...Q.st.map(s => Math.abs(s.mm))), top = Math.ceil(mx + 0.5);
+      const F = frame(ctx, w, hh, {x0: 0, x1: 12, y0: -top, y1: top, xt: [], yt: ticks(-top, top, top > 6 ? 2 : 1), yl: 'mm', pad: {b: 26}}), bw = (F.X(1) - F.X(0)) * 0.6;
+      line(ctx, [[F.X(0), F.Y(0)], [F.X(12), F.Y(0)]], c.steel, 1);
+      line(ctx, [[F.X(0), F.Y(-0.5)], [F.X(12), F.Y(-0.5)]], c.blue, 1, [4, 4]);
+      Q.st.forEach((s, i) => { const x = F.X(i + 0.5);
+        if (k >= 2 || (k >= 1 && i === v.lead)) tint(ctx, x - bw / 2, F.Y(Math.max(0, s.mm)), bw, Math.abs(F.Y(0) - F.Y(s.mm)), k < 2 ? c.accent : (s.met ? c.bad : (s.dep ? c.blue : c.steel)), k < 2 || s.met || s.dep ? 0.8 : 0.4);
+        line(ctx, [[x - bw / 2, F.Y(s.cut)], [x + bw / 2, F.Y(s.cut)]], c.ink, 1.4);
+        text(ctx, LN(s.nm), x, hh - 12, i === v.lead ? c.accent : c.steel, 'center', bw < 20 ? 10 : 11, i === v.lead); });
+    }}
+});
+
+/* 11. The median beat and the ST deviation at the J point */
+partSteps('sc-11', {
+  inputs: [
+    ...[0.2, 0.22, 0.21, 0.85, 0.19].map((t, i) => ({key: 'j' + (i + 1), label: L(`V2 at the J point, beat ${i + 1}`, `V2, J noktası, ${i + 1}. atım`), min: -0.5, max: 1.5, step: 0.01, value: t, d: 2, unit: 'mV'})),
+    {key: 'pr', label: L('V2, level of the PR segment', 'V2, PR segmentinin düzeyi'), min: -0.2, max: 0.2, step: 0.01, value: -0.02, d: 2, unit: 'mV'},
+    {key: 'v3', label: L('ST deviation of V3', 'V3\'teki ST sapması'), min: 0, max: 5, step: 0.1, value: 2.8, d: 1, unit: 'mm'},
+    {key: 'v4', label: L('ST deviation of V4', 'V4\'teki ST sapması'), min: 0, max: 5, step: 0.1, value: 1.2, d: 1, unit: 'mm'},
+    {key: 'pat', label: L('Patient', 'Hasta'), options: PAT, value: 0}],
+  presets: [
+    {label: L('Man of 58 (lecture)', '58 yaşında erkek (konu anlatımı)'), values: {j1: 0.2, j2: 0.22, j3: 0.21, j4: 0.85, j5: 0.19, pr: -0.02, v3: 2.8, v4: 1.2, pat: 0}},
+    {label: L('Man of 35 (lecture)', '35 yaşında erkek (konu anlatımı)'), values: {j1: 0.2, j2: 0.22, j3: 0.21, j4: 0.85, j5: 0.19, pr: -0.02, v3: 2.8, v4: 1.2, pat: 1}},
+    {label: L('Smaller elevations', 'Daha küçük yükselmeler'), values: {j1: 0.12, j2: 0.15, j3: 0.14, j4: 0.6, j5: 0.13, pr: 0, v3: 1.6, v4: 0.8, pat: 0}}],
+  calc: v => { const J = [v.j1, v.j2, v.j3, v.j4, v.j5], so = J.slice().sort((a, b) => a - b), med = so[2], mean = R(sum(J) / 5, 3), st = R(med - v.pr, 2), mm = R(st * 10, 1);
+    const L3 = [['V2', mm, CUT23[v.pat]], ['V3', v.v3, CUT23[v.pat]], ['V4', v.v4, 1]].map(([n, x, c]) => ({n, x, c, met: x >= c})), met = L3.filter(x => x.met);
+    return {J, so, med, mean, st, mm, L3, met, alarm: met.length >= 2}; },
+  steps: (v, Q) => [
+    {t: L('The median of the five beats at the J point', 'J noktasındaki beş atımın medyanı'), x: L('The middle value of the sorted beats is the median.', 'Sıralanmış atımların ortadaki değeri medyandır.'),
+     m: TeX`\begin{gathered} ${Q.so.map(t => NB(N(t, 2))).join(' \\le ')} \\ \tilde{x}_{V2}(\tau_J) = ${N(Q.med, 2)}\ \text{mV} \end{gathered}`},
+    {t: L('The mean for comparison', 'Karşılaştırma için ortalama'), m: TeX`\frac{${plus(Q.J, 2)}}{5} = \frac{${N(R(sum(Q.J), 2), 2)}}{5} = ${N(Q.mean, 3)}\ \text{mV}`},
+    {t: L('The ST deviation of V2', 'V2\'deki ST sapması'), m: TeX`\mathrm{ST}_{V2} = \tilde{x}(\tau_J) - \tilde{x}(\tau_{PR}) = ${N(Q.med, 2)} - ${P(v.pr, 2)} = ${N(Q.st, 2)}\ \text{mV} = ${N(Q.mm, 1)}\ \text{mm}`,
+     q: {label: L('ST deviation of V2 in mm, one decimal:', 'mm cinsinden V2\'deki ST sapması, bir ondalık basamakla:'), ans: Q.mm, tol: 0.06}},
+    {t: L('The criteria for the patient', 'Hasta için ölçütler'),
+     x: L(`${PATX[v.pat]}, the cut-point is ${TS(CUT23[v.pat], 1)} mm in V2 and V3 and 1 mm in V4, and at least two leads of the anterior group must reach it.`,
+       `${PATX[v.pat]} eşik V2 ve V3'te ${TS(CUT23[v.pat], 1)} mm, V4'te 1 mm'dir; anterior gruptaki en az iki derivasyonun eşiğe ulaşması gerekmektedir.`),
+     m: TeX`\begin{aligned} ${Q.L3.map(x => `\\text{${x.n}}:\\ ${NB(N(x.x, 1))} &${x.met ? '\\ge' : '<'} ${NS(x.c, 1)}`).join(' \\\\ ')} \end{aligned}`,
+     r: Q.alarm ? L(`${['Two', 'Three'][Q.met.length - 2]} anterior leads reach their cut-points, and the rule needs two: The alarm fires.`, `${['İki', 'Üç'][Q.met.length - 2]} anterior derivasyon eşiğe ulaşmaktadır ve kural için iki derivasyon yeterlidir: Alarm çalmaktadır.`)
+       : L('Fewer than two anterior leads reach their cut-points, so the alarm does not fire.', 'Eşiğe ulaşan anterior derivasyon sayısı ikiden az olduğu için alarm çalmamaktadır.')}
+  ],
+  viz: {aspect: 0.3, label: L('The five beats of V2 at the J point, their median and their mean', 'V2\'nin J noktasındaki beş atımı, medyanları ve ortalamaları'),
+    legend: () => [[L('beats', 'atımlar'), 'var(--blue)'], [L('median', 'medyan'), 'var(--accent)'], [L('mean', 'ortalama'), 'var(--orange)'], [L('PR level', 'PR düzeyi'), 'var(--steel)']],
+    draw: (ctx, w, hh, v, Q, k) => {
+      const c = COL(), lo = Math.min(-0.2, v.pr, ...Q.J) - 0.1, hi = Math.max(0.6, ...Q.J) + 0.1;
+      const F = frame(ctx, w, hh, {x0: 0.5, x1: 5.5, y0: lo, y1: hi, xt: [1, 2, 3, 4, 5], yt: ticks(Math.ceil(lo * 5) / 5, hi, hi - lo > 1.2 ? 0.4 : 0.2), dy: 1, xl: L('beat', 'atım'), yl: 'mV', pad: {r: 72}});
+      line(ctx, [[F.X(0.5), F.Y(v.pr)], [F.X(5.5), F.Y(v.pr)]], c.steel, 1.2, [3, 3]);
+      Q.J.forEach((t, i) => dot(ctx, F.X(i + 1), F.Y(t), 6, c.blue));
+      line(ctx, [[F.X(0.5), F.Y(Q.med)], [F.X(5.5), F.Y(Q.med)]], c.accent, 2);
+      if (k >= 1) line(ctx, [[F.X(0.5), F.Y(Q.mean)], [F.X(5.5), F.Y(Q.mean)]], c.orange, 1.6, [6, 4]);
+      if (k >= 2) { arrow(ctx, w - 60, F.Y(v.pr), w - 60, F.Y(Q.med), c.accent, 2); text(ctx, TS(Q.mm, 1) + ' mm', w - 52, F.Y((v.pr + Q.med) / 2), c.ink, 'left', 11); }
+    }}
+});
+
+/* 12. QT correction by Bazett and by Fridericia */
+partSteps('sc-12', {
+  inputs: [
+    {key: 'qt', label: 'QT', min: 300, max: 600, step: 5, value: 400, unit: 'ms'},
+    {key: 'hr', label: L('Heart rate', 'Kalp hızı'), min: 40, max: 150, step: 1, value: 100, unit: BPM},
+    {key: 'sex', label: L('Sex', 'Cinsiyet'), options: [L('woman', 'kadın'), L('man', 'erkek')], value: 0}],
+  presets: [{label: L('Woman, 100 bpm (lecture)', 'Kadın, 100 atım/dk (konu anlatımı)'), values: {qt: 400, hr: 100, sex: 0}}, {label: L('Man, 60 bpm', 'Erkek, 60 atım/dk'), values: {qt: 420, hr: 60, sex: 1}},
+    {label: L('Man, 50 bpm', 'Erkek, 50 atım/dk'), values: {qt: 460, hr: 50, sex: 1}}],
+  calc: v => { const rr = R(60 / v.hr, 3), sq = R(Math.sqrt(rr), 3), cb = R(Math.cbrt(rr), 3); return {rr, sq, cb, qb: R(v.qt / sq, 0), qf: R(v.qt / cb, 0), lim: v.sex ? 450 : 460}; },
+  steps: (v, Q) => {
+    const rrs = R(Q.rr, 2) === Q.rr ? N(Q.rr, 2) : N(Q.rr, 3), rel = q => q > 500 ? '> 500' : (q >= Q.lim ? '\\ge ' + Q.lim : '< ' + Q.lim);
+    const judge = q => q > 500 ? L('above 500 ms, a high risk', '500 ms\'nin üzerindedir ve yüksek riski göstermektedir') : (q >= Q.lim ? L('prolonged', 'uzamış sayılmaktadır') : L('not prolonged', 'uzamış sayılmamaktadır'));
+    return [
+    {t: L('The RR interval', 'RR aralığı'), m: TeX`RR = \frac{60}{${v.hr}} = ${rrs}\ \text{s}`},
+    {t: 'Bazett', m: TeX`\sqrt{${rrs}} = ${N(Q.sq, 3)}${QS}\mathrm{QTc}_B = \frac{${v.qt}}{${N(Q.sq, 3)}} = ${Q.qb}\ \text{ms}`, q: {label: L('QTc by Bazett in ms:', 'ms cinsinden Bazett QTc:'), ans: Q.qb, tol: 1.5}},
+    {t: 'Fridericia', m: TeX`\sqrt[3]{${rrs}} = ${N(Q.cb, 3)}${QS}\mathrm{QTc}_F = \frac{${v.qt}}{${N(Q.cb, 3)}} = ${Q.qf}\ \text{ms}`, q: {label: L('QTc by Fridericia in ms:', 'ms cinsinden Fridericia QTc:'), ans: Q.qf, tol: 1.5}},
+    {t: L('The judgement', 'Değerlendirme'),
+     x: L(`For a ${v.sex ? 'man' : 'woman'}, a QTc of ${Q.lim} ms or more counts as prolonged, and a QTc above 500 ms marks a high risk.`, `${v.sex ? 'Erkekte' : 'Kadında'} ${Q.lim} ms ve üzeri QTc uzamış sayılmakta, 500 ms'nin üzerindeki QTc ise yüksek riski göstermektedir.`),
+     m: TeX`\mathrm{QTc}_B = ${Q.qb} ${rel(Q.qb)}${QS}\mathrm{QTc}_F = ${Q.qf} ${rel(Q.qf)}`,
+     r: L(`By Bazett, the QTc is ${judge(Q.qb)}; by Fridericia, it is ${judge(Q.qf)}.`, `Bazett formülüyle QTc ${judge(Q.qb)}; Fridericia formülüyle QTc ${judge(Q.qf)}.`)}]; },
+  viz: {aspect: 0.32, label: L('The two corrections against the heart rate for the same QT', 'Aynı QT için iki düzeltmenin kalp hızına göre değişimi'),
+    legend: () => [['Bazett', 'var(--accent)'], ['Fridericia', 'var(--blue)'], [L('limits', 'sınırlar'), 'var(--steel)']],
+    draw: (ctx, w, hh, v, Q, k) => {
+      const c = COL(), ymin = v.qt / Math.sqrt(1.5), ymax = v.qt / Math.sqrt(0.4), y0 = Math.floor((ymin - 20) / 50) * 50, y1 = Math.ceil((ymax + 20) / 50) * 50;
+      const F = frame(ctx, w, hh, {x0: 40, x1: 150, y0, y1, xt: ticks(40, 150, w < 500 ? 20 : 10), yt: ticks(y0, y1, y1 - y0 > 400 || w < 500 ? 100 : 50), xl: L('heart rate (bpm)', 'kalp hızı (atım/dk)'), yl: 'QTc (ms)', pad: {r: 52}});
+      [[Q.lim, 9], [500, -8]].forEach(([t, dy]) => { if (t < y0 || t > y1) return; line(ctx, [[F.X(40), F.Y(t)], [F.X(150), F.Y(t)]], c.steel, 1, [5, 4]); label(ctx, t + ' ms', F.X(150) + 4, F.Y(t) + dy, c.steel, 'left'); });
+      const b = [], f = []; for (let hr = 40; hr <= 150; hr++) { const rr = 60 / hr; b.push([F.X(hr), F.Y(v.qt / Math.sqrt(rr))]); f.push([F.X(hr), F.Y(v.qt / Math.cbrt(rr))]); }
+      line(ctx, b, c.accent, 2); line(ctx, f, c.blue, 2);
+      line(ctx, [[F.X(v.hr), F.Y(y0)], [F.X(v.hr), F.Y(y1)]], c.line, 1, [3, 3]);
+      if (k >= 1) dot(ctx, F.X(v.hr), F.Y(Q.qb), 6, c.accent); if (k >= 2) dot(ctx, F.X(v.hr), F.Y(Q.qf), 6, c.blue);
+    }}
+});
+
+/* 13. AF burden and the positive predictive value of an alarm */
+const WL = [30, 60, 120];
+partSteps('sc-13', {
+  inputs: [
+    {key: 'L', label: L('Length of a window', 'Pencerenin uzunluğu'), options: WL.map(t => t + ' s'), value: 0},
+    {key: 'n', label: L('Windows with an alarm', 'Alarm verilen pencereler'), min: 0, max: 2880, step: 1, value: 519},
+    {key: 'se', label: L('Sensitivity', 'Duyarlılık'), min: 0.8, max: 1, step: 0.01, value: 0.98, d: 2},
+    {key: 'sp', label: L('Specificity', 'Özgüllük'), min: 0.9, max: 1, step: 0.001, value: 0.99, d: 3},
+    {key: 'p', label: L('Share of windows with AF', 'AF içeren pencerelerin oranı'), min: 0.001, max: 0.5, step: 0.001, value: 0.01, d: 3}],
+  presets: [
+    {label: L('Windows of 30 s, p = 0.01 (lecture)', '30 s\'lik pencereler, p = 0,01 (konu anlatımı)'), values: {L: 0, n: 519, se: 0.98, sp: 0.99, p: 0.01}},
+    {label: L('Windows of 60 s with the quality rule', 'Kalite kuralıyla 60 s\'lik pencereler'), values: {L: 1, n: 223, se: 0.98, sp: 0.99, p: 0.01}},
+    {label: L('More AF: p = 0.10', 'Daha fazla AF: p = 0,10'), values: {L: 0, n: 519, se: 0.98, sp: 0.99, p: 0.1}}],
+  calc: v => { const L0 = WL[v.L], nw = 86400 / L0, n = Math.min(v.n, nw), sec = n * L0, B = R(sec / 86400, 3), tp = R(v.se * v.p, 4), fp = R(R(1 - v.sp, 3) * R(1 - v.p, 3), 4);
+    return {L0, nw, n, cut: n < v.n, sec, B, tp, fp, ppv: R(tp / (tp + fp), 3)}; },
+  steps: (v, Q) => [
+    {t: L('The windows of 24 hours', '24 saatteki pencereler'), m: TeX`\frac{T}{L} = \frac{${N(86400, 0)}}{${Q.L0}} = ${N(Q.nw, 0)}`},
+    {t: L('The estimated AF burden', 'Tahmini AF yükü'),
+     x: Q.cut ? L(`There are only ${TS(Q.nw, 0)} windows, so \\(n_{AF}\\) is set to ${TS(Q.nw, 0)}.`, `Yalnızca ${TS(Q.nw, 0)} pencere bulunduğu için \\(n_{AF}\\) değeri ${TS(Q.nw, 0)} olarak alınmaktadır.`) : null,
+     m: TeX`\widehat{B} = \frac{${N(Q.n, 0)} \times ${Q.L0}}{${N(86400, 0)}} = \frac{${N(Q.sec, 0)}}{${N(86400, 0)}} = ${N(Q.B, 3)} = ${pct1(R(Q.B * 100, 1))}`,
+     q: {label: L('AF burden, three decimals:', 'AF yükü, üç ondalık basamakla:'), ans: Q.B, tol: 0.0006}},
+    {t: L('True alarms per window', 'Pencere başına doğru alarmlar'), m: TeX`Se \times p = ${N(v.se, 2)} \times ${NS(v.p, 3)} = ${NS(Q.tp, 4)}`},
+    {t: L('False alarms per window', 'Pencere başına yanlış alarmlar'), m: TeX`(1 - Sp)(1 - p) = ${NS(R(1 - v.sp, 3), 3)} \times ${NS(R(1 - v.p, 3), 3)} = ${NS(Q.fp, 4)}`},
+    {t: L('The positive predictive value', 'Pozitif öngörü değeri'), m: TeX`\mathrm{PPV} = \frac{${NS(Q.tp, 4)}}{${NS(Q.tp, 4)} + ${NS(Q.fp, 4)}} = ${N(Q.ppv, 3)}`,
+     q: {label: L('PPV, three decimals:', 'PPV, üç ondalık basamakla:'), ans: Q.ppv, tol: 0.0006},
+     r: L(`The alarm decides ${TS(R(v.sp * 100, 1), 1)} percent of the windows without AF correctly, and ${TS(R(Q.ppv * 100, 1), 1)} percent of its alarms are true.`,
+       `Alarm AF içermeyen pencerelerin yüzde ${TS(R(v.sp * 100, 1), 1)} kadarında doğru karar vermektedir; alarmlar içinde doğru olanların payı ise yüzde ${TS(R(Q.ppv * 100, 1), 1)} olmaktadır.`)}
+  ],
+  viz: {aspect: w => w < 500 ? 0.8 : 0.34, label: L('The AF burden of the day and the PPV of the alarm against the share of windows with AF', 'Günün AF yükü ve alarmın PPV değerinin AF içeren pencerelerin oranına göre değişimi'),
+    legend: () => [[L('AF burden', 'AF yükü'), 'var(--orange)'], ['PPV', 'var(--accent)'], [L('chosen p', 'seçilen p'), 'var(--ink)']],
+    draw: (ctx, w, hh, v, Q, k) => {
+      const c = COL(), pl = 50, sy = 8, sh = 16, sw = w - pl - 14;
+      text(ctx, L('24 h', '24 saat'), pl - 6, sy + sh / 2, c.steel, 'right', 11);
+      if (k >= 1) tint(ctx, pl, sy, sw * Q.B, sh, c.orange, 0.85);
+      box(ctx, pl, sy, sw, sh, c.steel, 1);
+      if (k >= 1) { const s = L('AF burden ', 'AF yükü ') + pctT(R(Q.B * 100, 1)), x = pl + sw * Q.B + 6;
+        if (x + tw(ctx, s) < w - 16) text(ctx, s, x, sy + sh / 2, c.ink, 'left', 11); else text(ctx, s, pl + sw * Q.B - 6, sy + sh / 2, '#fff', 'right', 11); }
+      const F = frame(ctx, w, hh, {x0: -3, x1: Math.log10(0.5), y0: 0, y1: 1, xt: [-3, -2, -1], fx: x => T(Math.pow(10, x), -x), yt: [0, 0.25, 0.5, 0.75, 1], dy: 2,
+        xl: L('share of windows with AF (log)', 'AF içeren pencerelerin oranı (log)'), yl: 'PPV', pad: {t: sy + sh + 18}});
+      const pts = []; for (let i = 0; i <= 200; i++) { const lp = -3 + i / 200 * (Math.log10(0.5) + 3), p = Math.pow(10, lp); pts.push([F.X(lp), F.Y(v.se * p / (v.se * p + (1 - v.sp) * (1 - p)))]); }
+      line(ctx, pts, c.accent, 2);
+      const lx = Math.log10(v.p); line(ctx, [[F.X(lx), F.Y(0)], [F.X(lx), F.Y(1)]], c.line, 1, [3, 3]);
+      if (k >= 4) dot(ctx, F.X(lx), F.Y(Q.ppv), 6, c.ink);
+    }}
+});
+})();
+</script>
+</body></html>
