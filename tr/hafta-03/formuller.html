@@ -200,6 +200,35 @@ code.tex{white-space:pre-wrap}
 <div class="stepcalc" id="sc-5"></div>
 <h3>Sonucun yorumu</h3>
 <p>$\eta = 0{,}5$ ile atılan tek bir adım doğru sınıfın olasılığını 0,622'den 0,837'ye çıkarmakta, kaybı ise 0,475'ten 0,178'e indirmektedir. Tek bir hastada daha büyük bir adım kaybı daha da azaltmaktadır, çünkü tek bir hastanın kaybı adımın yönünde azalmayı sürdürmektedir. Bütün eğitim hastalarının birlikte oluşturduğu kaybın ise en düşük bir noktası vardır ve çok büyük bir adım bu noktanın üzerinden atlamaktadır; konu anlatımındaki öğrenme hızı animasyonunda bu durum görülmektedir. Gerçek bir eğitimde adımlar eğitim hastaları için mini-batch'ler hâlinde, epoch üstüne epoch tekrarlanmaktadır. Bu eğitimde kullanılan derin öğrenme kütüphanesi PyTorch, gradyanları otomatik olarak hesaplamaktadır [<a href="#ref-8">8</a>].</p>
+<h3 id="f-5-network">Nörondan ağa: Geri yayılımla beş eğitim adımı</h3>
+<p>Yukarıdaki adımda tek bir nöron eğitilmektedir. Bir ağ da aynı biçimde öğrenir; ancak ağın kaybı bütün katmanlardaki ağırlıklara bağlıdır. Geri yayılım, zincir kuralını kayıptan geriye doğru katman katman uygulayarak bu ağırlıkların hepsinin gradyanlarını bulur [<a href="#ref-6">6</a>]. Aşağıdaki küçük ağa aynı hasta verilmektedir: Hastanın standartlaştırılmış ölçümleri $x = (2{,}0;\ 1{,}0)$, etiketi ise $y = 1$'dir. Ağın gizli katmanında ReLU kullanan iki nöron, çıktı katmanında ise sigmoid kullanan bir nöron bulunmaktadır. 1. gizli nöron LVEDVI için pozitif bir ağırlıkla başladığı için büyük bir ventriküle, 2. gizli nöron ise duvar için pozitif bir ağırlıkla başladığı için kalın bir duvara yanıt vermektedir.</p>
+<p>Bir eğitim adımı üç bölümden oluşmaktadır. İleri yayılımda çıktılar, girdiden çıktıya doğru katman katman hesaplanır:</p>
+<div class="eq">$$z^{(1)}_k = \sum_j W^{(1)}_{kj} x_j + b^{(1)}_k, \qquad a^{(1)}_k = f(z^{(1)}_k), \qquad z^{(2)} = \sum_k w^{(2)}_k a^{(1)}_k + b^{(2)}, \qquad p = \sigma(z^{(2)})$$</div>
+<p>Geri yayılım, 4. bölümde olduğu gibi çıktı nöronunun $\delta^{(2)} = p - y$ hatasıyla başlamaktadır. Bu hata, çıktı nöronunun ağırlıkları üzerinden geriye gönderilir ve her gizli nöronda aktivasyon fonksiyonunun türeviyle çarpılır. Bir ağırlığın gradyanı, ağırlığın bağlandığı nöronun hatası ile ağırlığın girdisinin çarpımıdır:</p>
+<div class="eq">$$\frac{\partial L}{\partial w^{(2)}_k} = \delta^{(2)} a^{(1)}_k, \qquad \delta^{(1)}_k = \delta^{(2)}\, w^{(2)}_k\, f'(z^{(1)}_k), \qquad \frac{\partial L}{\partial W^{(1)}_{kj}} = \delta^{(1)}_k\, x_j$$</div>
+<p>Bir biasın gradyanı, ait olduğu nöronun hatasına eşittir. Güncellemede her ağırlık ve her bias kendi gradyanının tersi yönünde değiştirilir: $\theta \leftarrow \theta - \eta\,\partial L/\partial \theta$. ReLU için $f'(z)$, $z > 0$ olduğunda 1, diğer durumlarda 0 değerini alır; sigmoid için ise $f'(z) = a(1 - a)$ eşitliği geçerlidir.</p>
+<div class="tablewrap"><table class="sym"><tr><th>Sembol</th><th>Anlamı</th></tr><tr><td>$x_j$</td><td>$j$. standartlaştırılmış ölçüm: $x_1$ LVEDVI, $x_2$ en kalın duvar</td></tr><tr><td>$W^{(1)}_{kj}$, $b^{(1)}_k$</td><td>$k$. gizli nöronun $j$. girdi için ağırlığı ve biası</td></tr><tr><td>$z^{(1)}_k$, $a^{(1)}_k$</td><td>$k$. gizli nöronun ağırlıklı toplamı ve çıktısı</td></tr><tr><td>$w^{(2)}_k$, $b^{(2)}$</td><td>çıktı nöronunun $k$. gizli nöron için ağırlığı ve biası</td></tr><tr><td>$\delta^{(2)}$, $\delta^{(1)}_k$</td><td>çıktı nöronunun ve $k$. gizli nöronun hatası</td></tr><tr><td>$f'$</td><td>gizli katmandaki aktivasyon fonksiyonunun türevi</td></tr><tr><td>$\theta$, $\eta$</td><td>herhangi bir ağırlık ya da bias ve öğrenme hızı</td></tr></table></div>
+<p>Ağ $W^{(1)} = \begin{pmatrix} 0{,}4 & -0{,}2 \\ -0{,}3 & 0{,}8 \end{pmatrix}$, $b^{(1)} = (0;\ 0)$, $w^{(2)} = (0{,}3;\ 0{,}2)$ ve $b^{(2)} = -0{,}6$ değerleriyle başlamaktadır; $W^{(1)}$ matrisinin $k$. satırında $k$. gizli nöronun ağırlıkları bulunmaktadır. Öğrenme hızı, yukarıdaki adımda olduğu gibi $\eta = 0{,}5$'tir. «Eğitim adımı» kaydırma çubuğuyla beş adımdan birini seçebilirsiniz: Çözümün adımlarında seçilen eğitim adımının ileri yayılımı, kaybı, geri yayılımı ve güncellemesi gösterilmekte, çözümün son adımında ise beş eğitim adımı bir arada verilmektedir. Şekilde ağ çizilmektedir: Kırmızı çizgiler pozitif, mavi çizgiler negatif ağırlıkları göstermektedir ve çizgi kalınlaştıkça ağırlık da büyümektedir. Geri yayılımdaki turuncu sayılar gradyanları ve $\delta$ hatalarını göstermektedir.</p>
+<div class="stepcalc" id="sc-5n"></div>
+<p>Beş adımda doğru sınıfın olasılığı 0,406'dan 0,965'e yükselmekte, kayıp ise 0,901'den 0,036'ya inmektedir. En büyük değişiklikler 1. gizli nöronun yolunda görülmektedir: Çıktı nöronunun bu nörona verdiği $w^{(2)}_1$ ağırlığı 0,3'ten 1,0255'e, bu nöronun LVEDVI için kullandığı $W^{(1)}_{11}$ ağırlığı ise 0,4'ten 1,034'e çıkmaktadır. Bu hastada LVEDVI büyük olduğu için ($x_1 = 2{,}0$) bu ağırlığın gradyanı, duvar ağırlığının gradyanının iki katıdır. $p - y$ hatası küçüldükçe adımlar da küçülür: İlk adım kaybı 0,382 azaltırken beşinci adım yalnızca 0,016 azaltmaktadır. Gizli katmanda sigmoid seçildiğinde $a(1 - a)$ türevi en fazla 0,25 olduğu için gizli nöronların hataları çok daha küçüktür: İlk adımda $\delta^{(1)}_1$ hatası $-0{,}178$ yerine $-0{,}039$ olmaktadır. Bu durumda gizli katmandaki ağırlıklar az değişir ve beş adımın sonunda kayıp 0,194 düzeyinde kalır. Gerçek bir eğitimde bu adımlar bütün eğitim hastaları için tekrarlanmaktadır; bu tekrarın türleri aşağıda ele alınmaktadır.</p>
+<h3 id="f-5-kinds">Yapay sinir ağlarında gradyan inişinin türleri</h3>
+<p>Yukarıdaki beş adımda tek bir hasta kullanılmaktadır. Gerçek bir eğitimde kayıp, bütün eğitim hastalarındaki kayıpların ortalamasıdır; bu kaybın gradyanı da hastaların gradyanlarının ortalamasına eşittir. Gradyan inişinin türleri, her adımda kullanılan hasta sayısıyla ve adımın gradyanlardan nasıl oluşturulduğuyla birbirinden ayrılır [<a href="#ref-5">5</a>]. Aşağıda $g$ bir adımda kullanılan gradyanı, $n$ eğitim hastalarının sayısını, $B$ ise bir mini-batch'teki hasta sayısını göstermektedir.</p>
+<p><b>Batch gradyan inişi.</b> Her adımda bütün eğitim hastaları kullanılır: $g = \frac{1}{n}\sum_{i=1}^{n} \nabla L_i$ ve $\theta \leftarrow \theta - \eta\, g$. Ortalama kaybın gradyanı tam olarak hesaplandığı için yol düzgündür; ancak her adım bütün hastaları gerektirdiğinden çok sayıda görüntüde eğitim yavaşlar.</p>
+<p><b>Stokastik gradyan inişi (SGD).</b> Her adımda tek bir hasta kullanılır: $\theta \leftarrow \theta - \eta\, \nabla L_i$. Hastalar her epoch'ta yeni bir rastgele sırayla ele alınır ve bir epoch'ta $n$ adet ucuz adım atılır. Tek bir hastanın gradyanı ortalama gradyanın yalnızca bir tahmini olduğu için yol gürültülüdür.</p>
+<p><b>Mini-batch gradyan inişi.</b> Her adımda $B$ hasta, örneğin 16 görüntü kullanılır: $g = \frac{1}{B}\sum_{i \in \mathcal{B}} \nabla L_i$. En sık kullanılan tür budur: Grafik kartı bir mini-batch'teki hastaları paralel olarak hesaplar ve gürültü tek hastalı adımlara göre azdır. Bir epoch yaklaşık $n/B$ adımdan oluşur.</p>
+<p><b>Momentum.</b> Bu kural yukarıdaki türlerin her biriyle kullanılabilir: $v \leftarrow \beta v + g$ ve $\theta \leftarrow \theta - \eta\, v$. Her adım, önceki adımların yönünün bir bölümünü korur ($\beta$, örneğin 0,9). Böylece uzun ve sığ bir vadi boyunca adımlar büyür, vadinin iki yanı arasındaki zikzak ise azalır [<a href="#ref-6">6</a>].</p>
+<p><b>Adam.</b> Bu kural da yukarıdaki türlerin her biriyle kullanılabilir:</p>
+<div class="eq">$$m \leftarrow \beta_1 m + (1 - \beta_1)\, g, \qquad v \leftarrow \beta_2 v + (1 - \beta_2)\, g^2, \qquad \theta \leftarrow \theta - \eta\,\frac{\hat{m}}{\sqrt{\hat{v}} + \epsilon}$$</div>
+<p>Her ağırlık, son gradyanlarının ortalamasına ve bu gradyanların karelerinin ortalamasına göre kendi büyüklüğünde bir adım atar. $\hat{m} = m/(1 - \beta_1^t)$ ve $\hat{v} = v/(1 - \beta_2^t)$ düzeltmeleri, sıfırdan başlayan ve ilk adımlarda çok küçük kalan iki ortalamayı büyütmektedir; $t$ adımın sırasını, $\epsilon$ ise sıfıra bölmeyi önleyen çok küçük bir sayıyı göstermektedir. Yöntemi geliştirenlerin önerdiği değerler $\eta = 0{,}001$, $\beta_1 = 0{,}9$ ve $\beta_2 = 0{,}999$'dur [<a href="#ref-7">7</a>].</p>
+<p>Python Notebook'taki 1.2 uygulamasında küçük ağ, Adam ve $\eta = 0{,}01$ öğrenme hızıyla eğitilmektedir: Her adımda 60 eğitim hastasının tamamı kullanılmakta ve adım 300 kez tekrarlanmaktadır. <a href="lab.html#a-net">Etkileşimli labın</a> A bölümünün ikinci kısmında aynı hastalarla bu türlerin her biri denenebilmektedir.</p>
+<h3 id="f-5-logistic">Lojistik regresyonda ve yapay sinir ağında gradyan inişi</h3>
+<p>4. bölümdeki tek nöron, yani lojistik regresyon, bir yapay sinir ağıyla aynı kaybı ve aynı güncelleme kuralını kullanmaktadır. Yukarıdaki ağın çıktı nöronu da girdileri gizli katmanın çıktıları olan bir lojistik regresyondur: Bu nöronun hatası $p - y$, gradyanları ise bu hatanın girdileriyle çarpımıdır. Farklar gizli katmanlardan kaynaklanmaktadır.</p>
+<p><b>Kaybın biçimi.</b> Lojistik regresyonda kayıp konvekstir (dışbükeydir): Her düşük nokta aynı zamanda en düşük noktadır. Bu nedenle gradyan inişi, hangi başlangıç ağırlıklarıyla başlarsa başlasın aynı en düşük kayba doğru ilerler. Bir ağda ise kayıp konveks değildir: Çok sayıda düşük nokta ve düz bölge bulunur. Farklı başlangıç ağırlıklarıyla, yani farklı seed değerleriyle başlayan iki eğitim farklı ağırlıklarda sona erebilir [<a href="#ref-5">5</a>].</p>
+<p><b>Gradyanlar.</b> Lojistik regresyonda her ağırlığın gradyanı tek bir formülle hesaplanır: $(p - y)\,x_j$. Bir ağda ise zincir kuralı katmandan katmana uygulanır: Hata, ağırlıklar üzerinden geriye taşınır ve her aktivasyon fonksiyonunun türeviyle çarpılır [<a href="#ref-6">6</a>].</p>
+<p><b>Başlangıç ağırlıkları.</b> Lojistik regresyonda sıfırlarla başlamak yeterlidir: Etkileşimli labın A bölümündeki nöron da $w = (0;\ 0)$ ağırlıklarıyla ve 0 biasıyla başlamaktadır. Bir ağda ise küçük rastgele sayılar gerekir: Bir katmanda eşit ağırlıklarla başlayan nöronlar eşit gradyanlar alır ve birbirinin kopyası olarak kalır [<a href="#ref-5">5</a>].</p>
+<p><b>Gradyanların büyüklüğü.</b> Lojistik regresyonda gradyanın büyüklüğünü hata ve girdiler belirler. Bir ağda ise gradyanlar katmandan katmana küçülebilir ya da büyüyebilir. Sigmoidin türevi en fazla 0,25 olduğu için sigmoid kullanan derin bir ağın ilk katmanları çok yavaş öğrenir; pozitif toplamlarda türevi 1 olan ReLU ise gradyanları daha büyük tutar [<a href="#ref-5">5</a>].</p>
+<p><b>Parametre sayısı.</b> Lojistik regresyonda her girdi için bir ağırlık ve bir bias bulunur; iki ölçüm için parametre sayısı 3'tür. Python Notebook'taki küçük ağda (2 girdi, 8 gizli nöron, 2 çıktı) 42, derste kurulan evrişimli ağda 12.219, ResNet-50'de ise yaklaşık 25,6 milyon parametre bulunur.</p>
+<p>Kısacası lojistik regresyonda her ölçüm için bir ağırlık ve tek bir en düşük noktası olan bir kayıp vardır. Bir ağ ise ölçümlerden kendi özniteliklerini oluşturan gizli katmanlar ekler. Bunun bedeli, çok sayıda düşük noktası olan bir kayıp, bütün katmanlardan geçmesi gereken gradyanlar ve başlangıç ağırlıklarına bağlı bir sonuçtur. Yukarıdaki adım adım çözümde gizli katman için sigmoid seçildiğinde gizli katmandaki gradyanların küçüldüğü görülebilir.</p>
 </section>
 <section class="fsec" id="f-6">
 <h2><span class="num">6.</span>Bir konvolüsyonun tek bir konumdaki çıktısı</h2>
@@ -1246,6 +1275,156 @@ partSteps('sc-14', {
       if (k >= 2) bar(1, [[Q.a, c.orange], [Q.bb, c.blue], [Q.cc, c.orange]], L('bottleneck block', 'darboğaz bloğu'));
     }}
 });
+/* 5, continued. A network with two hidden neurons learns from the same patient in five steps of backpropagation */
+const NET0 = {W: [[0.4, -0.2], [-0.3, 0.8]], b: [0, 0], w: [0.3, 0.2], c: -0.6};
+/* the five training steps; S[t - 1] holds training step t, S[5] the forward pass after the fifth update */
+const netTrain = (x, y, eta, act) => {
+  let W = NET0.W.map(r => r.slice()), b = NET0.b.slice(), w = NET0.w.slice(), c = NET0.c;
+  const S = [];
+  for (let t = 1; t <= 6; t++) {
+    const z1 = [0, 1].map(k => R(W[k][0] * x[0] + W[k][1] * x[1] + b[k], 3)), e1 = z1.map(z => R(Math.exp(-z), 3));
+    const a1 = act ? e1.map(e => R(1 / (1 + e), 3)) : z1.map(z => Math.max(0, z));
+    const z2 = R(w[0] * a1[0] + w[1] * a1[1] + c, 3), e2 = R(Math.exp(-z2), 3), p = R(1 / (1 + e2), 3), q = y ? p : R(1 - p, 3), Ls = R(-Math.log(q), 3);
+    const st = {t, W, b, w, c, z1, e1, a1, z2, e2, p, q, Ls};
+    if (t <= 5) {
+      const d2 = R(p - y, 3), gw = a1.map(a => R(d2 * a, 3)), fp = act ? a1.map(a => R(a * (1 - a), 3)) : z1.map(z => z > 0 ? 1 : 0);
+      const d1 = [0, 1].map(k => R(d2 * w[k] * fp[k], 3)), gW = d1.map(d => x.map(xj => R(d * xj, 3)));
+      const U = (th, g) => R(th - R(eta * g, 4), 4);
+      Object.assign(st, {d2, gw, fp, d1, gW, nW: W.map((r, k) => r.map((u, j) => U(u, gW[k][j]))), nb: b.map((u, k) => U(u, d1[k])),
+        nw: w.map((u, k) => U(u, gw[k])), nc: U(c, d2)});
+      W = st.nW; b = st.nb; w = st.nw; c = st.nc;
+    }
+    S.push(st);
+  }
+  return S;
+};
+const MAT = (A, d, fx) => '\\begin{pmatrix} ' + A.map(r => r.map(u => (fx || NS)(u, d)).join(' & ')).join(' \\\\ ') + ' \\end{pmatrix}';
+/* a term "w × a" of a sum, with the sign of the weight in front; fa writes the second factor */
+const wt = (u, a, first, fa) => (first ? NS(u, 4) : SS(u, 4)) + ' \\times ' + fa(a);
+const VN = a => '(' + a.map(u => NB(N(u, 3))).join(AS) + ')';
+partSteps('sc-5n', {
+  inputs: [
+    {key: 't', label: L('Training step', 'Eğitim adımı'), min: 1, max: 5, step: 1, value: 1, d: 0},
+    {key: 'eta', label: L('Learning rate η', 'Öğrenme hızı η'), min: 0.1, max: 2, step: 0.1, value: 0.5, d: 1},
+    {key: 'act', label: L('Activation function of the hidden layer', 'Gizli katmandaki aktivasyon fonksiyonu'), options: ['ReLU', 'sigmoid'], value: 0},
+    {key: 'y', label: L('Label y', 'Etiket y'), options: LAB, value: 1},
+    {key: 'x1', label: 'x₁', min: -2, max: 2, step: 0.1, value: 2, d: 1}, {key: 'x2', label: 'x₂', min: -2, max: 2, step: 0.1, value: 1, d: 1}],
+  presets: [
+    {label: L('The patient of the step above, ReLU', 'Yukarıdaki adımdaki hasta, ReLU'), values: {t: 1, eta: 0.5, act: 0, y: 1, x1: 2, x2: 1}},
+    {label: L('The same network with the sigmoid', 'Aynı ağ, sigmoid'), values: {t: 1, eta: 0.5, act: 1, y: 1, x1: 2, x2: 1}},
+    {label: L('Small steps, η = 0.1', 'Küçük adımlar, η = 0,1'), values: {t: 1, eta: 0.1, act: 0, y: 1, x1: 2, x2: 1}},
+    {label: L('The same patient with the label 0', 'Aynı hasta, etiket 0'), values: {t: 1, eta: 0.5, act: 0, y: 0, x1: 2, x2: 1}}],
+  calc: v => { const S = netTrain([v.x1, v.x2], v.y, v.eta, v.act); return Object.assign({S}, S[v.t - 1]); },
+  steps: (v, Q) => {
+    const x = [v.x1, v.x2], t = v.t, sg = v.act === 1, px = u => P(u, 1), fa = u => sg ? N(u, 3) : NS(u, 3), pa = u => sg ? P(u, 3) : PS(u, 3);
+    const hid = k => {
+      const z = TeX`z^{(1)}_${k + 1} &= ${wt(Q.W[k][0], x[0], true, px)}${wt(Q.W[k][1], x[1], false, px)}${SS(Q.b[k], 4)} = ${NS(Q.z1[k], 3)}`;
+      const a = sg ? TeX`a^{(1)}_${k + 1} &= \frac{1}{1 + e^{${NS(-Q.z1[k], 3)}}} = \frac{1}{1 + ${N(Q.e1[k], 3)}} = ${N(Q.a1[k], 3)}`
+                   : TeX`a^{(1)}_${k + 1} &= \mathrm{ReLU}(${NS(Q.z1[k], 3)}) = ${fa(Q.a1[k])}`;
+      return z + ' \\\\ ' + a;
+    };
+    const fpl = k => sg ? TeX`f'(z^{(1)}_${k + 1}) &= ${N(Q.a1[k], 3)} \times (1 - ${N(Q.a1[k], 3)}) = ${N(Q.fp[k], 3)}` : TeX`f'(z^{(1)}_${k + 1}) &= ${Q.fp[k]}`;
+    const dead = [0, 1].filter(k => !sg && Q.fp[k] === 0);
+    const row = (lab, s, bold) => { const cells = [N(s.p, 3), N(s.Ls, 3), NS(s.W[0][0], 4), NS(s.w[0], 4)].map(u => bold ? '\\mathbf{' + u + '}' : u);
+      return (bold ? '\\mathbf{' + lab + '}' : lab) + ' & ' + cells.join(' & '); };
+    const last = Q.S[5], first = Q.S[0];
+    return [
+    {t: L('The weights at the start of the training step', 'Eğitim adımının başındaki ağırlıklar'),
+     x: t === 1 ? L('This step uses the starting weights. Row \\(k\\) of \\(W^{(1)}\\) holds the weights of hidden neuron \\(k\\): the first column for the LVEDVI, the second for the thickest wall.',
+                    'Bu adımda başlangıç ağırlıkları kullanılmaktadır. \\(W^{(1)}\\) matrisinin \\(k\\). satırında \\(k\\). gizli nöronun ağırlıkları bulunmaktadır: İlk sütun LVEDVI, ikinci sütun en kalın duvar içindir.')
+                : L(`This step uses the weights after the update of training step ${t - 1}.`, `Bu adımda ${t - 1}. eğitim adımındaki güncellemeden sonra elde edilen ağırlıklar kullanılmaktadır.`),
+     m: TeX`\begin{aligned} W^{(1)} &= ${MAT(Q.W, 4)}${QD}b^{(1)} = ${VEC(Q.b, 4)} \\ w^{(2)} &= ${VEC(Q.w, 4)}${QD}b^{(2)} = ${NS(Q.c, 4)} \end{aligned}`},
+    {t: L('Forward pass: the hidden layer', 'İleri yayılım: Gizli katman'),
+     x: sg ? L('The sigmoid turns each sum into a value between 0 and 1.', 'Sigmoid her toplamı 0 ile 1 arasında bir değere dönüştürmektedir.')
+           : L('ReLU keeps a positive sum as it is and sets a negative sum to 0.', 'ReLU pozitif bir toplamı olduğu gibi bırakmakta, negatif bir toplamı ise 0 yapmaktadır.'),
+     m: TeX`\begin{aligned} ${hid(0)} \\ ${hid(1)} \end{aligned}`,
+     q: {label: L('z⁽¹⁾₁, three decimals:', 'z⁽¹⁾₁, üç ondalık basamakla:'), ans: Q.z1[0], tol: 0.0006}},
+    {t: L('Forward pass: the output neuron', 'İleri yayılım: Çıktı nöronu'),
+     m: TeX`\begin{aligned} z^{(2)} &= ${wt(Q.w[0], Q.a1[0], true, pa)}${wt(Q.w[1], Q.a1[1], false, pa)}${SS(Q.c, 4)} = ${NS(Q.z2, 3)} \\ p &= \frac{1}{1 + e^{${NS(-Q.z2, 3)}}} = \frac{1}{1 + ${N(Q.e2, 3)}} = ${N(Q.p, 3)} \end{aligned}`,
+     q: {label: L('p, three decimals:', 'p, üç ondalık basamakla:'), ans: Q.p, tol: 0.0006}},
+    {t: L('The loss', 'Kayıp'),
+     x: v.y ? L('The label is 1, so the loss is \\(-\\ln p\\).', 'Etiket 1 olduğu için kayıp \\(-\\ln p\\) ile hesaplanmaktadır.') : L('The label is 0, so the loss is \\(-\\ln(1 - p)\\).', 'Etiket 0 olduğu için kayıp \\(-\\ln(1 - p)\\) ile hesaplanmaktadır.'),
+     m: v.y ? TeX`L = -\ln ${N(Q.p, 3)} = ${N(Q.Ls, 3)}` : TeX`L = -\ln(1 - ${N(Q.p, 3)}) = -\ln ${N(Q.q, 3)} = ${N(Q.Ls, 3)}`,
+     q: {label: L('Loss, three decimals:', 'Kayıp, üç ondalık basamakla:'), ans: Q.Ls, tol: 0.0006}},
+    {t: L('Backward pass: the output neuron', 'Geri yayılım: Çıktı nöronu'),
+     x: L('The output neuron is a logistic regression whose inputs are the outputs of the hidden layer. Its error is \\(p - y\\), and the gradient of each of its weights is this error times the input of that weight, as in Section 4.',
+          'Çıktı nöronu, girdileri gizli katmanın çıktıları olan bir lojistik regresyondur. Bu nöronun hatası \\(p - y\\)\'dir; her ağırlığın gradyanı ise 4. bölümde olduğu gibi bu hatanın o ağırlığın girdisiyle çarpımıdır.'),
+     m: TeX`\begin{aligned} \delta^{(2)} &= p - y = ${N(Q.p, 3)} - ${v.y} = ${N(Q.d2, 3)} \\ \frac{\partial L}{\partial w^{(2)}_1} &= \delta^{(2)} a^{(1)}_1 = ${N(Q.d2, 3)} \times ${pa(Q.a1[0])} = ${N(Q.gw[0], 3)} \\ \frac{\partial L}{\partial w^{(2)}_2} &= \delta^{(2)} a^{(1)}_2 = ${N(Q.d2, 3)} \times ${pa(Q.a1[1])} = ${N(Q.gw[1], 3)} \\ \frac{\partial L}{\partial b^{(2)}} &= \delta^{(2)} = ${N(Q.d2, 3)} \end{aligned}`,
+     q: {label: L('∂L/∂w⁽²⁾₁, three decimals:', '∂L/∂w⁽²⁾₁, üç ondalık basamakla:'), ans: Q.gw[0], tol: 0.0006}},
+    {t: L('Backward pass: the hidden layer', 'Geri yayılım: Gizli katman'),
+     x: sg ? L('The error of a hidden neuron is the error of the output neuron, times the weight that carries it back, times the derivative of the activation function. For the sigmoid, \\(f\'(z) = a(1 - a)\\).',
+               'Bir gizli nöronun hatası, çıktı nöronunun hatası ile bu hatayı geri taşıyan ağırlığın ve aktivasyon fonksiyonunun türevinin çarpımıdır. Sigmoid için \\(f\'(z) = a(1 - a)\\) eşitliği geçerlidir.')
+           : L('The error of a hidden neuron is the error of the output neuron, times the weight that carries it back, times the derivative of the activation function. For ReLU, \\(f\'(z)\\) is 1 when \\(z > 0\\) and 0 otherwise.',
+               'Bir gizli nöronun hatası, çıktı nöronunun hatası ile bu hatayı geri taşıyan ağırlığın ve aktivasyon fonksiyonunun türevinin çarpımıdır. ReLU için \\(f\'(z)\\), \\(z > 0\\) olduğunda 1, diğer durumlarda 0 değerini almaktadır.'),
+     m: TeX`\begin{aligned} ${fpl(0)}${QD}${fpl(1).replace('&=', '=')} \\ \delta^{(1)}_1 &= \delta^{(2)} w^{(2)}_1 f'(z^{(1)}_1) = ${N(Q.d2, 3)} \times ${PS(Q.w[0], 4)} \times ${sg ? P(Q.fp[0], 3) : Q.fp[0]} = ${N(Q.d1[0], 3)} \\ \delta^{(1)}_2 &= \delta^{(2)} w^{(2)}_2 f'(z^{(1)}_2) = ${N(Q.d2, 3)} \times ${PS(Q.w[1], 4)} \times ${sg ? P(Q.fp[1], 3) : Q.fp[1]} = ${N(Q.d1[1], 3)} \\ \frac{\partial L}{\partial W^{(1)}} &= \begin{pmatrix} \delta^{(1)}_1 x_1 & \delta^{(1)}_1 x_2 \\ \delta^{(1)}_2 x_1 & \delta^{(1)}_2 x_2 \end{pmatrix} = ${MAT(Q.gW, 3, N)}${QD}\frac{\partial L}{\partial b^{(1)}} = ${VN(Q.d1)} \end{aligned}`,
+     q: {label: L('δ⁽¹⁾₁, three decimals:', 'δ⁽¹⁾₁, üç ondalık basamakla:'), ans: Q.d1[0], tol: 0.0006},
+     r: dead.length ? dead.map(k => L(`The sum of hidden neuron ${k + 1} is not positive: ReLU switches the neuron off, its derivative is 0, and its weights do not change in this step.`,
+                                      `${k + 1}. gizli nöronun toplamı pozitif değildir: ReLU bu nöronu kapatmaktadır. Türev 0 olduğu için bu nöronun ağırlıkları bu adımda değişmemektedir.`)).join(' ') : ''},
+    {t: L(`The update with η = ${T(v.eta, 1)}`, `η = ${T(v.eta, 1)} ile güncelleme`),
+     x: L('Every weight and every bias moves against its gradient: A negative gradient raises the weight, a positive one lowers it.', 'Her ağırlık ve her bias kendi gradyanının tersi yönünde değişmektedir: Negatif bir gradyan ağırlığı artırmakta, pozitif bir gradyan ise azaltmaktadır.'),
+     m: TeX`\begin{aligned} W^{(1)} &\leftarrow ${MAT(Q.W, 4)} - ${NS(v.eta, 1)} ${MAT(Q.gW, 3, N)} = ${MAT(Q.nW, 4)} \\ b^{(1)} &\leftarrow ${VEC(Q.b, 4)} - ${NS(v.eta, 1)}\,${VN(Q.d1)} = ${VEC(Q.nb, 4)} \\ w^{(2)} &\leftarrow ${VEC(Q.w, 4)} - ${NS(v.eta, 1)}\,${VN(Q.gw)} = ${VEC(Q.nw, 4)} \\ b^{(2)} &\leftarrow ${NS(Q.c, 4)} - ${NS(v.eta, 1)} \times ${P(Q.d2, 3)} = ${NS(Q.nc, 4)} \end{aligned}`,
+     q: {label: L('New w⁽²⁾₁:', 'Yeni w⁽²⁾₁:'), ans: Q.nw[0], tol: 0.0006}},
+    {t: L('The five training steps together', 'Beş eğitim adımı bir arada'),
+     x: L('Each row gives the weights \\(W^{(1)}_{11}\\) and \\(w^{(2)}_1\\) that a forward pass uses, and the probability and the loss that it gives. The row of the chosen training step is in bold.',
+          'Her satırda bir ileri yayılımda kullanılan \\(W^{(1)}_{11}\\) ve \\(w^{(2)}_1\\) ağırlıkları ile bu ileri yayılımın verdiği olasılık ve kayıp yer almaktadır. Seçilen eğitim adımının satırı koyu yazılmıştır.'),
+     m: TeX`\begin{array}{c|cc|cc} t & p & L & W^{(1)}_{11} & w^{(2)}_1 \\ \hline ${Q.S.slice(0, 5).map((s, i) => row(String(i + 1), s, i + 1 === t)).join(' \\\\ ')} \\ \hline ${row(TT(L('after step 5', '5. adımdan sonra')), last, false)} \end{array}`,
+     r: last.Ls < first.Ls ? L(`In five steps, the loss has fallen from ${T(first.Ls, 3)} to ${T(last.Ls, 3)}.`, `Beş adımda kayıp ${T(first.Ls, 3)} değerinden ${T(last.Ls, 3)} değerine inmiştir.`)
+                           : L(`In five steps, the loss has not fallen: It was ${T(first.Ls, 3)} at the start and is ${T(last.Ls, 3)} after the fifth step.`, `Beş adımda kayıp azalmamıştır: Başlangıçta ${T(first.Ls, 3)}, beşinci adımdan sonra ${T(last.Ls, 3)} değerindedir.`)}
+  ]; },
+  viz: {aspect: w => w < 560 ? 1.05 : 0.44, label: L('The network in the chosen training step and the loss of the five steps', 'Seçilen eğitim adımındaki ağ ve beş adımın kaybı'),
+    legend: () => [[L('positive weight', 'pozitif ağırlık'), 'var(--bad)'], [L('negative weight', 'negatif ağırlık'), 'var(--blue)'], [L('gradient and error δ', 'gradyan ve δ hatası'), 'var(--orange)'], [L('loss', 'kayıp'), 'var(--ink)']],
+    draw: (ctx, w, hh, v, Q, k) => {
+      const c = COL(), narrow = w < 560, DW = narrow ? w : w * 0.64, DH = narrow ? hh * 0.6 : hh, rr = narrow ? 15 : 17;
+      const X = [DW * 0.12, DW * 0.5, DW * 0.84], yy = [DH * 0.3, DH * 0.74], yo = DH * 0.52;
+      const after = k >= 6, Wd = after ? Q.nW : Q.W, wd = after ? Q.nw : Q.w, bd = after ? Q.nb : Q.b, cd = after ? Q.nc : Q.c;
+      const lab = (s, x, y, col) => { ctx.save(); ctx.font = '11px ' + cssv('--sans'); const tw = ctx.measureText(s).width;
+        ctx.fillStyle = c.panel; ctx.globalAlpha = 0.85; ctx.fillRect(x - tw / 2 - 3, y - 8, tw + 6, 16); ctx.restore(); text(ctx, s, x, y, col, 'center', 11); };
+      const edge = (x0, y0, x1, y1, u, a) => { ctx.save(); ctx.globalAlpha = a; ctx.strokeStyle = u >= 0 ? c.bad : c.blue; ctx.lineWidth = 0.8 + 2.2 * Math.min(1.5, Math.abs(u));
+        ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke(); ctx.restore(); };
+      const at = (x0, y0, x1, y1, f) => [x0 + f * (x1 - x0), y0 + f * (y1 - y0)];
+      // input to hidden: edge j -> k carries W[k][j]
+      for (let j = 0; j < 2; j++) for (let kk = 0; kk < 2; kk++) edge(X[0], yy[j], X[1], yy[kk], Wd[kk][j], k === 1 || k === 5 ? 0.95 : 0.6);
+      for (let kk = 0; kk < 2; kk++) edge(X[1], yy[kk], X[2], yo, wd[kk], k === 2 || k === 4 ? 0.95 : 0.6);
+      for (let j = 0; j < 2; j++) for (let kk = 0; kk < 2; kk++) {
+        const f = j === kk ? 0.56 : 0.36, [lx, ly] = at(X[0], yy[j], X[1], yy[kk], f);
+        if (k === 5) lab(T(Q.gW[kk][j], 3), lx, ly, c.orange); else lab(TS(Wd[kk][j], 4), lx, ly, after && k === 6 ? c.ok : c.ink);
+      }
+      for (let kk = 0; kk < 2; kk++) { const [lx, ly] = at(X[1], yy[kk], X[2], yo, 0.5);
+        if (k === 4 || k === 5) lab(T(Q.gw[kk], 3), lx, ly + (kk ? 12 : -12), c.orange); else lab(TS(wd[kk], 4), lx, ly + (kk ? 12 : -12), after && k === 6 ? c.ok : c.ink); }
+      const node = (x, y, s, fill) => { ctx.save(); ctx.fillStyle = c.panel; ctx.beginPath(); ctx.arc(x, y, rr, 0, 2 * Math.PI); ctx.fill();
+        if (fill) { ctx.globalAlpha = 0.16; ctx.fillStyle = fill; ctx.fill(); ctx.globalAlpha = 1; }
+        ctx.strokeStyle = c.ink; ctx.lineWidth = 1.2; ctx.stroke(); ctx.restore(); if (s) text(ctx, s, x, y, c.ink, 'center', 11, true); };
+      [v.x1, v.x2].forEach((u, j) => { node(X[0], yy[j], T(u, 1)); text(ctx, j ? L('wall', 'duvar') : 'LVEDVI', X[0], yy[j] - rr - 9, c.steel, 'center', 11); });
+      for (let kk = 0; kk < 2; kk++) {
+        node(X[1], yy[kk], k >= 1 && !after ? TS(Q.a1[kk], 3) : 'h' + (kk + 1), k >= 1 && !after ? (Q.a1[kk] > 0 ? c.bad : c.steel) : null);
+        if (k >= 1 && k <= 5) text(ctx, 'z = ' + TS(Q.z1[kk], 3), X[1], yy[kk] - rr - 9, c.steel, 'center', 11);
+        const by = yy[kk] + rr + 10;
+        if (k === 5) text(ctx, 'δ = ' + T(Q.d1[kk], 3), X[1], by, c.orange, 'center', 11, true);
+        else text(ctx, 'b = ' + TS(bd[kk], 4), X[1], by, after && k === 6 ? c.ok : c.steel, 'center', 11);
+      }
+      node(X[2], yo, k >= 2 && !after ? T(Q.p, 3) : 'p', k >= 2 && !after ? c.bad : null);
+      if (k >= 2 && k <= 5) text(ctx, 'z = ' + TS(Q.z2, 3), X[2], yo - rr - 9, c.steel, 'center', 11);
+      if (k === 4 || k === 5) text(ctx, 'δ = ' + T(Q.d2, 3), X[2], yo + rr + 10, c.orange, 'center', 11, true);
+      else text(ctx, 'b = ' + TS(cd, 4), X[2], yo + rr + 10, after && k === 6 ? c.ok : c.steel, 'center', 11);
+      if (k >= 3 && k <= 5) text(ctx, 'L = ' + T(Q.Ls, 3), X[2], yo + rr + 26, c.ink, 'center', 11, true);
+      text(ctx, L('input', 'girdi'), X[0], 10, c.steel, 'center', 11);
+      text(ctx, L('hidden layer, ', 'gizli katman, ') + (v.act ? 'sigmoid' : 'ReLU'), X[1], 10, c.steel, 'center', 11);
+      text(ctx, 'sigmoid', X[2], 10, c.steel, 'center', 11);
+      if (k === 4 || k === 5) arrow(ctx, X[2] - rr - 4, DH - 14, X[1] + rr + 4, DH - 14, c.orange, 1.5);
+      if (k === 5) arrow(ctx, X[1] - rr - 4, DH - 14, X[0] + rr + 4, DH - 14, c.orange, 1.5);
+      if (k === 1 || k === 2) arrow(ctx, X[k - 1] + rr + 4, DH - 14, X[k] - rr - 4, DH - 14, c.steel, 1.5);
+      // the loss of the five steps
+      const cx = narrow ? 0 : DW + 8, cy = narrow ? DH + 6 : 0, cw = narrow ? w : w - DW - 8, ch = narrow ? hh - DH - 6 : hh;
+      const top = Math.max(...Q.S.map(s => s.Ls)) * 1.15 || 1;
+      ctx.save(); ctx.translate(cx, cy);
+      const F = frame(ctx, cw, ch, {x0: 0.5, x1: 6.5, y0: 0, y1: top, xt: [1, 2, 3, 4, 5, 6], fx: x => x < 6 ? String(x) : L('end', 'son'),
+        yt: ticks(0, top, top > 0.6 ? 0.2 : 0.1), dy: 1, yl: 'L', xl: L('training step', 'eğitim adımı'), pad: {l: 38, r: 10, t: 14, b: 34}});
+      line(ctx, Q.S.map((s, i) => [F.X(i + 1), F.Y(s.Ls)]), c.ink, 1.6);
+      Q.S.forEach((s, i) => dot(ctx, F.X(i + 1), F.Y(s.Ls), i + 1 === v.t || (k >= 6 && i === v.t) ? 6 : 3, i + 1 === v.t ? c.accent : (k >= 6 && i === v.t ? c.ok : c.ink)));
+      ctx.restore();
+    }}
+});
+
 })();
 </script>
 </body></html>
