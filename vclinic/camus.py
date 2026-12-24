@@ -9,7 +9,7 @@ and the left atrium (3). The authors split the patients into 400 for training,
 50 for validation and 50 for the test.
 
 The files are not part of the course repository. download() fetches them from
-the public database of the Human Heart Project (CREATIS, Lyon), so every
+a public copy of the data set on Hugging Face (miyuki17/CAMUS_public), so every
 participant receives the same files in Google Colab and in Jupyter. The data
 are free of charge under CC BY-NC-SA 4.0 for non-commercial scientific
 research only, and every use cites the article above.
@@ -31,7 +31,7 @@ from scipy import ndimage
 
 from .nifti import read_nifti
 
-API = "https://humanheart-project.creatis.insa-lyon.fr/database/api/v1/item/{}/download"
+API = "https://huggingface.co/datasets/miyuki17/CAMUS_public/resolve/main/database_nifti/{}"
 CITATION = ("S. Leclerc, E. Smistad, J. Pedrosa, A. Ostvik, et al. Deep learning for segmentation using an open "
             "large-scale dataset in 2D echocardiography. IEEE Transactions on Medical Imaging 38(9):2198-2210, 2019. "
             "doi:10.1109/TMI.2019.2900516")
@@ -43,8 +43,8 @@ FILES = ["Info_2CH.cfg", "Info_4CH.cfg"] + [f"{v}_{p}{s}.nii.gz" for v in VIEWS 
 # the patients of the course: the first 200 patients of the training split, and the validation and test splits
 COURSE = {"training": 200, "validation": 50, "testing": 50}
 
-# patient number, split (tr training, va validation, te testing), the server ids of the ten files in the
-# order of FILES, and the sizes of these files in bytes
+# patient number, split (tr training, va validation, te testing), the ids of the ten files in the Human
+# Heart Project (CREATIS, Lyon) in the order of FILES, and the sizes of these files in bytes
 _MANIFEST = """
 0001 tr 63fde57573e9f004868fb875 63fde57373e9f004868fb833 63fde57373e9f004868fb83b 63fde57373e9f004868fb83f 63fde57473e9f004868fb843 63fde57473e9f004868fb847 63fde57573e9f004868fb859 63fde57573e9f004868fb85d 63fde57573e9f004868fb861 63fde57573e9f004868fb865 82 82 136769 3910 142536 3410 144990 3787 146266 3287
 0002 tr 63fde57673e9f004868fb8b2 63fde57573e9f004868fb87a 63fde57573e9f004868fb882 63fde57573e9f004868fb886 63fde57573e9f004868fb88a 63fde57573e9f004868fb88e 63fde57573e9f004868fb89a 63fde57673e9f004868fb89e 63fde57673e9f004868fb8a2 63fde57673e9f004868fb8a6 84 84 263386 4892 258619 4741 269336 5372 265132 4862
@@ -582,13 +582,13 @@ def _name(patient, f):
     return f if f.startswith("Info") else f"{patient}_{f}"
 
 
-def _fetch(item_id, target, size, tries=5):
+def _fetch(path, target, size, tries=5):
     if target.exists() and target.stat().st_size == size:
         return 0
     target.parent.mkdir(parents=True, exist_ok=True)
     for attempt in range(tries):
         try:
-            with urllib.request.urlopen(API.format(item_id), timeout=120) as r:
+            with urllib.request.urlopen(API.format(path), timeout=120) as r:
                 data = r.read()
             if len(data) != size:
                 raise IOError(f"{target.name}: {len(data)} of {size} bytes")
@@ -596,10 +596,11 @@ def _fetch(item_id, target, size, tries=5):
             tmp.write_bytes(data)
             tmp.replace(target)
             return size
-        except Exception:
+        except Exception as error:
             if attempt == tries - 1:
                 raise
-            time.sleep(2 + 3 * attempt)
+            # after the code 429 (too many requests) the server asks for a longer pause
+            time.sleep(75 if getattr(error, "code", None) == 429 else 2 + 3 * attempt)
     return 0
 
 
@@ -615,8 +616,9 @@ def download(names=None, folder=None, workers=8, verbose=True):
     rows = [r for r in manifest() if r["patient"] in names]
     jobs = []
     for r in rows:
-        for f, item_id, size in zip(FILES, r["ids"], r["sizes"]):
-            jobs.append((item_id, folder / r["patient"] / _name(r["patient"], f), size))
+        for f, size in zip(FILES, r["sizes"]):
+            name = _name(r["patient"], f)
+            jobs.append((f"{r['patient']}/{name}", folder / r["patient"] / name, size))
     total = sum(j[2] for j in jobs)
     todo = [j for j in jobs if not (j[1].exists() and j[1].stat().st_size == j[2])]
     if verbose:

@@ -54,7 +54,7 @@ Each topic is read on the lecture page, and the part of the interactive lab that
 
 ## Data sets of the week
 
-The week uses four data sets. The lecture page presents each of them in a data box; the names in the first column lead to these boxes. The images of CAMUS are not stored in the repository: The Python notebook downloads them from the database of the Human Heart Project with the file list of the course (about 227 MB). All other files are in the repository.
+The week uses four data sets. The lecture page presents each of them in a data box; the names in the first column lead to these boxes. The images of CAMUS are not stored in the repository: The Python notebook downloads them from their [public copy on Hugging Face](https://huggingface.co/datasets/miyuki17/CAMUS_public) with the file list of the course (about 227 MB). All other files are in the repository.
 
 | Data set | Type and size | Where it is used | Files | License |
 |---|---|---|---|---|

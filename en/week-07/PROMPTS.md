@@ -208,9 +208,9 @@ validation or testing), the name of the file (file) and its identifier (item_id)
 patients of the set training, with the names sorted, and all patients of the sets validation and
 testing. Download the end-diastolic (ED) and end-systolic (ES) frames of the views 2CH and 4CH of
 these patients (for example patient0001_2CH_ED.nii.gz) and their files Info_2CH.cfg. The download
-address of a file is built from its identifier (item_id); for example, the file with the identifier
-63fde57373e9f004868fb83b is at this address:
-https://humanheart-project.creatis.insa-lyon.fr/database/api/v1/item/63fde57373e9f004868fb83b/download
+address of a file is built from its patient and file values in the list; for example, the file
+patient0001_2CH_ED.nii.gz is at this address:
+https://huggingface.co/datasets/miyuki17/CAMUS_public/resolve/main/database_nifti/patient0001/patient0001_2CH_ED.nii.gz
 Save the files of each patient in a folder named after the patient inside the folder camus (for
 example camus/patient0001); do not download files again that are already there. Read the frames in
 the NIfTI format, transpose them (rows and columns swap places), shrink them to 32 × 32 pixels and

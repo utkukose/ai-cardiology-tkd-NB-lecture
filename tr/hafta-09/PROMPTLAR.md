@@ -161,9 +161,9 @@ training kümesindeki ilk 200 hastayı, validation ve testing kümelerindeki bü
 hastaların 2CH ve 4CH görüntülerindeki diyastol sonu (ED) ve sistol sonu (ES) karelerini (örneğin
 patient0001_2CH_ED.nii.gz), uzmanların bu karelerde çizdiği sınırları (adı _gt ile biten dosyalar,
 örneğin patient0001_2CH_ED_gt.nii.gz) ve Info_2CH.cfg ile Info_4CH.cfg dosyalarını indir. Bir
-dosyanın indirme adresi, listedeki kimliğiyle (item_id) oluşturulmaktadır; örneğin kimliği
-63fde57373e9f004868fb83b olan dosyanın adresi şudur:
-https://humanheart-project.creatis.insa-lyon.fr/database/api/v1/item/63fde57373e9f004868fb83b/download
+dosyanın indirme adresi, listedeki patient ve file değerleriyle oluşturulmaktadır; örneğin
+patient0001_2CH_ED.nii.gz dosyasının adresi şudur:
+https://huggingface.co/datasets/miyuki17/CAMUS_public/resolve/main/database_nifti/patient0001/patient0001_2CH_ED.nii.gz
 Her hastanın dosyalarını, camus klasörünün içinde hastanın adıyla açılan bir klasöre (örneğin
 camus/patient0001) kaydet; daha önce indirilmiş dosyaları yeniden indirme.
 2. Kareleri ve sınırları NIfTI biçiminde oku ve devrik hâline getir (satırlar ve sütunlar yer
@@ -351,9 +351,9 @@ training kümesindeki ilk 200 hastayı, validation ve testing kümelerindeki bü
 hastaların 2CH ve 4CH görüntülerindeki diyastol sonu (ED) ve sistol sonu (ES) karelerini (örneğin
 patient0001_2CH_ED.nii.gz), uzmanların bu karelerde çizdiği sınırları (adı _gt ile biten dosyalar,
 örneğin patient0001_2CH_ED_gt.nii.gz) ve Info_2CH.cfg ile Info_4CH.cfg dosyalarını indir. Bir
-dosyanın indirme adresi, listedeki kimliğiyle (item_id) oluşturulmaktadır; örneğin kimliği
-63fde57373e9f004868fb83b olan dosyanın adresi şudur:
-https://humanheart-project.creatis.insa-lyon.fr/database/api/v1/item/63fde57373e9f004868fb83b/download
+dosyanın indirme adresi, listedeki patient ve file değerleriyle oluşturulmaktadır; örneğin
+patient0001_2CH_ED.nii.gz dosyasının adresi şudur:
+https://huggingface.co/datasets/miyuki17/CAMUS_public/resolve/main/database_nifti/patient0001/patient0001_2CH_ED.nii.gz
 Her hastanın dosyalarını, camus klasörünün içinde hastanın adıyla açılan bir klasöre (örneğin
 camus/patient0001) kaydet; daha önce indirilmiş dosyaları yeniden indirme.
 2. Kareleri ve sınırları NIfTI biçiminde oku ve devrik hâline getir (satırlar ve sütunlar yer

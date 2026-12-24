@@ -51,11 +51,11 @@ adıyla sakla.
 değerleriyle birlikte densenet_params adıyla sakla.
 3. ACDC kalp MR veri setindeki dosyaların listesini şu adresten indir:
 https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/acdc/acdc_files.csv
-Listede her dosyanın ait olduğu hasta (patient), dosyanın adı (file) ve dosyanın kimliği (item_id)
-yer almaktadır. Adı patient134 olan hastanın dosyalarını indir. Bir dosyanın indirme adresi,
-listedeki kimliğiyle (item_id) oluşturulmaktadır; örneğin kimliği 63721d7473e9f0047faa0533 olan
-dosyanın adresi şudur:
-https://humanheart-project.creatis.insa-lyon.fr/database/api/v1/item/63721d7473e9f0047faa0533/download
+Listede her dosyanın ait olduğu hasta (patient), hastanın kümesi (split: training ya da testing) ve
+dosyanın adı (file) yer almaktadır. Adı patient134 olan hastanın dosyalarını indir. Bir dosyanın
+indirme adresi, listedeki split, patient ve file değerleriyle oluşturulmaktadır; örneğin
+patient001_frame01.nii.gz dosyasının adresi şudur:
+https://huggingface.co/datasets/MedOtter/ACDC/resolve/main/training/patient001/patient001_frame01.nii.gz
 Dosyaları acdc/patient134 klasörüne kaydet ve daha önce indirilmiş dosyaları yeniden indirme.
 4. Hastanın diyastol sonundaki kısa eksen kesitleri patient134_frame01.nii.gz dosyasındadır. Bu
 dosyada, kesitler 0'dan sayıldığında 6 numaralı olan kesiti EfficientNet-B0'a uygun biçime getir.
@@ -80,9 +80,9 @@ Listede her dosyanın ait olduğu hasta (patient), hastanın grubu (group), hast
 kümesinde olduğu (split: training ya da testing), diyastol sonu ve sistol sonu karelerinin
 numaraları (ed_frame ve es_frame), dosyanın adı (file) ve dosyanın kimliği (item_id) yer almaktadır.
 2. Grubu normal (NOR), dilate kardiyomiyopati (DCM) ya da hipertrofik kardiyomiyopati (HCM) olan 90
-hastanın bütün dosyalarını indir. Bir dosyanın indirme adresi, listedeki kimliğiyle (item_id)
-oluşturulmaktadır; örneğin kimliği 63721d7473e9f0047faa0533 olan dosyanın adresi şudur:
-https://humanheart-project.creatis.insa-lyon.fr/database/api/v1/item/63721d7473e9f0047faa0533/download
+hastanın bütün dosyalarını indir. Bir dosyanın indirme adresi, listedeki split, patient ve file
+değerleriyle oluşturulmaktadır; örneğin patient001_frame01.nii.gz dosyasının adresi şudur:
+https://huggingface.co/datasets/MedOtter/ACDC/resolve/main/training/patient001/patient001_frame01.nii.gz
 Her hastanın dosyalarını, acdc klasörünün içinde hastanın adıyla açılan bir klasöre (örneğin
 acdc/patient001) kaydet ve daha önce indirilmiş dosyaları yeniden indirme.
 3. Her karedeki kısa eksen kesitleri, hastanın adı ve iki basamaklı kare numarasıyla adlandırılmış
@@ -125,9 +125,9 @@ Listede her dosyanın ait olduğu hasta (patient), hastanın grubu (group), hast
 kümesinde olduğu (split: training ya da testing), diyastol sonu ve sistol sonu karelerinin
 numaraları (ed_frame ve es_frame), dosyanın adı (file) ve dosyanın kimliği (item_id) yer almaktadır.
 2. Grubu normal (NOR), dilate kardiyomiyopati (DCM) ya da hipertrofik kardiyomiyopati (HCM) olan 90
-hastanın bütün dosyalarını indir. Bir dosyanın indirme adresi, listedeki kimliğiyle (item_id)
-oluşturulmaktadır; örneğin kimliği 63721d7473e9f0047faa0533 olan dosyanın adresi şudur:
-https://humanheart-project.creatis.insa-lyon.fr/database/api/v1/item/63721d7473e9f0047faa0533/download
+hastanın bütün dosyalarını indir. Bir dosyanın indirme adresi, listedeki split, patient ve file
+değerleriyle oluşturulmaktadır; örneğin patient001_frame01.nii.gz dosyasının adresi şudur:
+https://huggingface.co/datasets/MedOtter/ACDC/resolve/main/training/patient001/patient001_frame01.nii.gz
 Her hastanın dosyalarını, acdc klasörünün içinde hastanın adıyla açılan bir klasöre (örneğin
 acdc/patient001) kaydet ve daha önce indirilmiş dosyaları yeniden indirme.
 3. Her karedeki kısa eksen kesitleri, hastanın adı ve iki basamaklı kare numarasıyla adlandırılmış
@@ -170,12 +170,12 @@ Listede her dosyanın ait olduğu hasta (patient), hastanın kümesi (split: tra
 testing), dosyanın adı (file) ve dosyanın kimliği (item_id) yer almaktadır. Bu uygulamada 300 hasta
 kullanılmaktadır: Adları sıralandığında training kümesindeki ilk 200 hasta eğitim, validation
 kümesindeki 50 hasta doğrulama, testing kümesindeki 50 hasta da test hastalarıdır.
-2. Bu 300 hastanın bütün dosyalarını indir. Bir dosyanın indirme adresi, listedeki kimliğiyle
-(item_id) oluşturulmaktadır; örneğin kimliği 63fde57373e9f004868fb83b olan dosyanın adresi şudur:
-https://humanheart-project.creatis.insa-lyon.fr/database/api/v1/item/63fde57373e9f004868fb83b/download
+2. Bu 300 hastanın bütün dosyalarını indir. Bir dosyanın indirme adresi, listedeki patient ve file
+değerleriyle oluşturulmaktadır; örneğin patient0001_2CH_ED.nii.gz dosyasının adresi şudur:
+https://huggingface.co/datasets/miyuki17/CAMUS_public/resolve/main/database_nifti/patient0001/patient0001_2CH_ED.nii.gz
 Her hastanın dosyalarını, camus klasörünün içinde hastanın adıyla açılan bir klasöre (örneğin
 camus/patient0001) kaydet. Daha önce indirilmiş dosyaları yeniden indirme; indirmeyi hızlandırmak
-için birkaç dosyayı aynı anda indir.
+için birkaç dosyayı aynı anda indir. Sunucu 429 yanıtı verirse 30 saniye bekleyip yeniden dene.
 3. Her hastanın iki apikal görüntüsü (2CH ve 4CH) bulunmaktadır. Bu görüntülerin diyastol sonu (ED)
 ve sistol sonu (ES) kareleri ayrı dosyalarda yer almaktadır; dosyanın adında hastanın adı, görüntü
 ve faz bulunmaktadır (örneğin patient0001_2CH_ED.nii.gz). Her hastanın klasöründeki Info_2CH.cfg
@@ -213,12 +213,12 @@ Listede her dosyanın ait olduğu hasta (patient), hastanın kümesi (split: tra
 testing), dosyanın adı (file) ve dosyanın kimliği (item_id) yer almaktadır. Bu uygulamada 300 hasta
 kullanılmaktadır: Adları sıralandığında training kümesindeki ilk 200 hasta eğitim, validation
 kümesindeki 50 hasta doğrulama, testing kümesindeki 50 hasta da test hastalarıdır.
-2. Bu 300 hastanın bütün dosyalarını indir. Bir dosyanın indirme adresi, listedeki kimliğiyle
-(item_id) oluşturulmaktadır; örneğin kimliği 63fde57373e9f004868fb83b olan dosyanın adresi şudur:
-https://humanheart-project.creatis.insa-lyon.fr/database/api/v1/item/63fde57373e9f004868fb83b/download
+2. Bu 300 hastanın bütün dosyalarını indir. Bir dosyanın indirme adresi, listedeki patient ve file
+değerleriyle oluşturulmaktadır; örneğin patient0001_2CH_ED.nii.gz dosyasının adresi şudur:
+https://huggingface.co/datasets/miyuki17/CAMUS_public/resolve/main/database_nifti/patient0001/patient0001_2CH_ED.nii.gz
 Her hastanın dosyalarını, camus klasörünün içinde hastanın adıyla açılan bir klasöre (örneğin
 camus/patient0001) kaydet. Daha önce indirilmiş dosyaları yeniden indirme; indirmeyi hızlandırmak
-için birkaç dosyayı aynı anda indir.
+için birkaç dosyayı aynı anda indir. Sunucu 429 yanıtı verirse 30 saniye bekleyip yeniden dene.
 3. Her hastanın iki apikal görüntüsünün (2CH ve 4CH) diyastol sonu (ED) ve sistol sonu (ES) kareleri
 ayrı dosyalarda yer almaktadır; dosyanın adında hastanın adı, görüntü ve faz bulunmaktadır (örneğin
 patient0001_2CH_ED.nii.gz). Uzmanın çizdiği sınırlar, adı aynı olup sonunda _gt bulunan
@@ -252,9 +252,9 @@ https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/dat
 Listede her dosyanın ait olduğu hasta (patient), hastanın kümesi (split: training, validation ya da
 testing), dosyanın adı (file) ve dosyanın kimliği (item_id) yer almaktadır.
 2. Listede split değeri testing olan 50 hastanın bütün dosyalarını indir. Bir dosyanın indirme
-adresi, listedeki kimliğiyle (item_id) oluşturulmaktadır; örneğin kimliği 63fde57373e9f004868fb83b
-olan dosyanın adresi şudur:
-https://humanheart-project.creatis.insa-lyon.fr/database/api/v1/item/63fde57373e9f004868fb83b/download
+adresi, listedeki patient ve file değerleriyle oluşturulmaktadır; örneğin patient0001_2CH_ED.nii.gz
+dosyasının adresi şudur:
+https://huggingface.co/datasets/miyuki17/CAMUS_public/resolve/main/database_nifti/patient0001/patient0001_2CH_ED.nii.gz
 Her hastanın dosyalarını, camus klasörünün içinde hastanın adıyla açılan bir klasöre (örneğin
 camus/patient0001) kaydet ve daha önce indirilmiş dosyaları yeniden indirme.
 3. Uzmanın çizdiği sınırlar, adında hastanın adı, görüntü (2CH ya da 4CH) ve faz (ED ya da ES)
@@ -295,12 +295,12 @@ Listede her dosyanın ait olduğu hasta (patient), hastanın kümesi (split: tra
 testing), dosyanın adı (file) ve dosyanın kimliği (item_id) yer almaktadır. Bu uygulamada 300 hasta
 kullanılmaktadır: Adları sıralandığında training kümesindeki ilk 200 hasta eğitim, validation
 kümesindeki 50 hasta doğrulama, testing kümesindeki 50 hasta da test hastalarıdır.
-2. Bu 300 hastanın bütün dosyalarını indir. Bir dosyanın indirme adresi, listedeki kimliğiyle
-(item_id) oluşturulmaktadır; örneğin kimliği 63fde57373e9f004868fb83b olan dosyanın adresi şudur:
-https://humanheart-project.creatis.insa-lyon.fr/database/api/v1/item/63fde57373e9f004868fb83b/download
+2. Bu 300 hastanın bütün dosyalarını indir. Bir dosyanın indirme adresi, listedeki patient ve file
+değerleriyle oluşturulmaktadır; örneğin patient0001_2CH_ED.nii.gz dosyasının adresi şudur:
+https://huggingface.co/datasets/miyuki17/CAMUS_public/resolve/main/database_nifti/patient0001/patient0001_2CH_ED.nii.gz
 Her hastanın dosyalarını, camus klasörünün içinde hastanın adıyla açılan bir klasöre (örneğin
 camus/patient0001) kaydet. Daha önce indirilmiş dosyaları yeniden indirme; indirmeyi hızlandırmak
-için birkaç dosyayı aynı anda indir.
+için birkaç dosyayı aynı anda indir. Sunucu 429 yanıtı verirse 30 saniye bekleyip yeniden dene.
 3. Her hastanın iki apikal görüntüsünün (2CH ve 4CH) diyastol sonu (ED) ve sistol sonu (ES) kareleri
 ayrı dosyalarda yer almaktadır; dosyanın adında hastanın adı, görüntü ve faz bulunmaktadır (örneğin
 patient0001_2CH_ED.nii.gz). Uzmanın çizdiği sınırlar, adı aynı olup sonunda _gt bulunan
@@ -353,12 +353,12 @@ Listede her dosyanın ait olduğu hasta (patient), hastanın kümesi (split: tra
 testing), dosyanın adı (file) ve dosyanın kimliği (item_id) yer almaktadır. Bu uygulamada 300 hasta
 kullanılmaktadır: Adları sıralandığında training kümesindeki ilk 200 hasta eğitim, validation
 kümesindeki 50 hasta doğrulama, testing kümesindeki 50 hasta da test hastalarıdır.
-2. Bu 300 hastanın bütün dosyalarını indir. Bir dosyanın indirme adresi, listedeki kimliğiyle
-(item_id) oluşturulmaktadır; örneğin kimliği 63fde57373e9f004868fb83b olan dosyanın adresi şudur:
-https://humanheart-project.creatis.insa-lyon.fr/database/api/v1/item/63fde57373e9f004868fb83b/download
+2. Bu 300 hastanın bütün dosyalarını indir. Bir dosyanın indirme adresi, listedeki patient ve file
+değerleriyle oluşturulmaktadır; örneğin patient0001_2CH_ED.nii.gz dosyasının adresi şudur:
+https://huggingface.co/datasets/miyuki17/CAMUS_public/resolve/main/database_nifti/patient0001/patient0001_2CH_ED.nii.gz
 Her hastanın dosyalarını, camus klasörünün içinde hastanın adıyla açılan bir klasöre (örneğin
 camus/patient0001) kaydet. Daha önce indirilmiş dosyaları yeniden indirme; indirmeyi hızlandırmak
-için birkaç dosyayı aynı anda indir.
+için birkaç dosyayı aynı anda indir. Sunucu 429 yanıtı verirse 30 saniye bekleyip yeniden dene.
 3. Her hastanın iki apikal görüntüsünün (2CH ve 4CH) diyastol sonu (ED) ve sistol sonu (ES) kareleri
 ayrı dosyalarda yer almaktadır; dosyanın adında hastanın adı, görüntü ve faz bulunmaktadır (örneğin
 patient0001_2CH_ED.nii.gz). Uzmanın çizdiği sınırlar, adı aynı olup sonunda _gt bulunan

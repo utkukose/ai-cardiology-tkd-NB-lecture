@@ -50,9 +50,9 @@ end-diastolic and end-systolic frames (ed_frame and es_frame), the name of the f
 identifier (item_id).
 2. Download the information files (Info.cfg) and the contour files, whose names end with _gt.nii.gz,
 of the 90 patients whose group is normal (NOR), dilated cardiomyopathy (DCM) or hypertrophic
-cardiomyopathy (HCM). The download address of a file is built from its identifier (item_id) in the
-list; for example, the file with the identifier 63721d7473e9f0047faa0533 has this address:
-https://humanheart-project.creatis.insa-lyon.fr/database/api/v1/item/63721d7473e9f0047faa0533/download
+cardiomyopathy (HCM). The download address of a file is built from its split, patient and file
+values in the list; for example, the file patient001_frame01.nii.gz has this address:
+https://huggingface.co/datasets/MedOtter/ACDC/resolve/main/training/patient001/patient001_frame01.nii.gz
 Save the files of every patient in a folder named after the patient inside the folder acdc (for
 example acdc/patient001), and do not download again files that are already there.
 3. Every line of the information file (Info.cfg) has the form "Key: value"; ED and ES give the
@@ -92,9 +92,9 @@ end-diastolic and end-systolic frames (ed_frame and es_frame), the name of the f
 identifier (item_id).
 2. Download the information files (Info.cfg) and the contour files, whose names end with _gt.nii.gz,
 of the 90 patients whose group is normal (NOR), dilated cardiomyopathy (DCM) or hypertrophic
-cardiomyopathy (HCM). The download address of a file is built from its identifier (item_id) in the
-list; for example, the file with the identifier 63721d7473e9f0047faa0533 has this address:
-https://humanheart-project.creatis.insa-lyon.fr/database/api/v1/item/63721d7473e9f0047faa0533/download
+cardiomyopathy (HCM). The download address of a file is built from its split, patient and file
+values in the list; for example, the file patient001_frame01.nii.gz has this address:
+https://huggingface.co/datasets/MedOtter/ACDC/resolve/main/training/patient001/patient001_frame01.nii.gz
 Save the files of every patient in a folder named after the patient inside the folder acdc (for
 example acdc/patient001), and do not download again files that are already there.
 3. Every line of the information file (Info.cfg) has the form "Key: value"; ED and ES give the
@@ -146,9 +146,9 @@ patient belongs to the training or the test set (split: training or testing), th
 end-diastolic and end-systolic frames (ed_frame and es_frame), the name of the file (file) and its
 identifier (item_id).
 2. Download all files of the patient patient101 in the list. The download address of a file is built
-from its identifier (item_id) in the list; for example, the file with the identifier
-63721d7473e9f0047faa0533 has this address:
-https://humanheart-project.creatis.insa-lyon.fr/database/api/v1/item/63721d7473e9f0047faa0533/download
+from its split, patient and file values in the list; for example, the file
+patient001_frame01.nii.gz has this address:
+https://huggingface.co/datasets/MedOtter/ACDC/resolve/main/training/patient001/patient001_frame01.nii.gz
 Save the files in the folder acdc/patient101, and do not download again files that are already
 there. Every line of the information file (Info.cfg) has the form "Key: value"; ED is the number of
 the end-diastolic frame.
@@ -193,9 +193,9 @@ end-diastolic and end-systolic frames (ed_frame and es_frame), the name of the f
 identifier (item_id).
 2. Download all files in the list of the 90 patients whose group is normal (NOR), dilated
 cardiomyopathy (DCM) or hypertrophic cardiomyopathy (HCM). The download address of a file is built
-from its identifier (item_id) in the list; for example, the file with the identifier
-63721d7473e9f0047faa0533 has this address:
-https://humanheart-project.creatis.insa-lyon.fr/database/api/v1/item/63721d7473e9f0047faa0533/download
+from its split, patient and file values in the list; for example, the file
+patient001_frame01.nii.gz has this address:
+https://huggingface.co/datasets/MedOtter/ACDC/resolve/main/training/patient001/patient001_frame01.nii.gz
 Save the files of every patient in a folder named after the patient inside the folder acdc (for
 example acdc/patient001), and do not download again files that are already there.
 3. Every line of the information file (Info.cfg) has the form "Key: value"; ED and ES give the
@@ -290,9 +290,9 @@ end-diastolic and end-systolic frames (ed_frame and es_frame), the name of the f
 identifier (item_id).
 2. Download all files in the list of the 90 patients whose group is normal (NOR), dilated
 cardiomyopathy (DCM) or hypertrophic cardiomyopathy (HCM). The download address of a file is built
-from its identifier (item_id) in the list; for example, the file with the identifier
-63721d7473e9f0047faa0533 has this address:
-https://humanheart-project.creatis.insa-lyon.fr/database/api/v1/item/63721d7473e9f0047faa0533/download
+from its split, patient and file values in the list; for example, the file
+patient001_frame01.nii.gz has this address:
+https://huggingface.co/datasets/MedOtter/ACDC/resolve/main/training/patient001/patient001_frame01.nii.gz
 Save the files of every patient in a folder named after the patient inside the folder acdc (for
 example acdc/patient001), and do not download again files that are already there.
 3. Every line of the information file (Info.cfg) has the form "Key: value"; ED and ES give the

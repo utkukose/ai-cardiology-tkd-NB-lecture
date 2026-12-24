@@ -50,11 +50,11 @@ computes the probabilities of the 1000 ImageNet classes, biases included, as cla
 biases included, as densenet_params.
 3. Download the list of the files of the ACDC cardiac MRI data set from this address:
 https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/data/acdc/acdc_files.csv
-For every file, the list gives the patient (patient), the name of the file (file) and its identifier
-(item_id). Download the files of patient134. The download address of a file is built from its
-identifier (item_id) in the list; for example, the file with the identifier 63721d7473e9f0047faa0533
-has this address:
-https://humanheart-project.creatis.insa-lyon.fr/database/api/v1/item/63721d7473e9f0047faa0533/download
+For every file, the list gives the patient (patient), the set of the patient (split: training or
+testing) and the name of the file (file). Download the files of patient134. The download address of
+a file is built from its split, patient and file values in the list; for example, the file
+patient001_frame01.nii.gz has this address:
+https://huggingface.co/datasets/MedOtter/ACDC/resolve/main/training/patient001/patient001_frame01.nii.gz
 Save the files in the folder acdc/patient134, and do not download again files that are already
 there.
 4. The file patient134_frame01.nii.gz holds the short-axis slices of the patient at end-diastole.
@@ -81,10 +81,10 @@ patient belongs to the training or the test set (split: training or testing), th
 end-diastolic and end-systolic frames (ed_frame and es_frame), the name of the file (file) and its
 identifier (item_id).
 2. Download all files of the 90 patients whose group is normal (NOR), dilated cardiomyopathy (DCM)
-or hypertrophic cardiomyopathy (HCM). The download address of a file is built from its identifier
-(item_id) in the list; for example, the file with the identifier 63721d7473e9f0047faa0533 has this
+or hypertrophic cardiomyopathy (HCM). The download address of a file is built from its split,
+patient and file values in the list; for example, the file patient001_frame01.nii.gz has this
 address:
-https://humanheart-project.creatis.insa-lyon.fr/database/api/v1/item/63721d7473e9f0047faa0533/download
+https://huggingface.co/datasets/MedOtter/ACDC/resolve/main/training/patient001/patient001_frame01.nii.gz
 Save the files of every patient in a folder named after the patient inside the folder acdc (for
 example acdc/patient001), and do not download again files that are already there.
 3. The short-axis slices of a frame are in a file named with the name of the patient and the frame
@@ -128,10 +128,10 @@ patient belongs to the training or the test set (split: training or testing), th
 end-diastolic and end-systolic frames (ed_frame and es_frame), the name of the file (file) and its
 identifier (item_id).
 2. Download all files of the 90 patients whose group is normal (NOR), dilated cardiomyopathy (DCM)
-or hypertrophic cardiomyopathy (HCM). The download address of a file is built from its identifier
-(item_id) in the list; for example, the file with the identifier 63721d7473e9f0047faa0533 has this
+or hypertrophic cardiomyopathy (HCM). The download address of a file is built from its split,
+patient and file values in the list; for example, the file patient001_frame01.nii.gz has this
 address:
-https://humanheart-project.creatis.insa-lyon.fr/database/api/v1/item/63721d7473e9f0047faa0533/download
+https://huggingface.co/datasets/MedOtter/ACDC/resolve/main/training/patient001/patient001_frame01.nii.gz
 Save the files of every patient in a folder named after the patient inside the folder acdc (for
 example acdc/patient001), and do not download again files that are already there.
 3. The short-axis slices of a frame are in a file named with the name of the patient and the frame
@@ -177,12 +177,12 @@ uses 300 patients: With the names sorted, the first 200 patients of the training
 training patients, the 50 patients of the validation set are the validation patients and the 50
 patients of the testing set are the test patients.
 2. Download all files of these 300 patients. The download address of a file is built from its
-identifier (item_id) in the list; for example, the file with the identifier 63fde57373e9f004868fb83b
-has this address:
-https://humanheart-project.creatis.insa-lyon.fr/database/api/v1/item/63fde57373e9f004868fb83b/download
+patient and file values in the list; for example, the file patient0001_2CH_ED.nii.gz has this
+address:
+https://huggingface.co/datasets/miyuki17/CAMUS_public/resolve/main/database_nifti/patient0001/patient0001_2CH_ED.nii.gz
 Save the files of every patient in a folder named after the patient inside the folder camus (for
 example camus/patient0001). Do not download again files that are already there, and download several
-files at the same time to make it faster.
+files at the same time to make it faster. After an HTTP 429 answer, wait 30 seconds and try again.
 3. Every patient has two apical views (2CH and 4CH). The end-diastolic (ED) and end-systolic (ES)
 frames of these views are in separate files; the name of a file holds the name of the patient, the
 view and the phase (for example patient0001_2CH_ED.nii.gz). In the file Info_2CH.cfg in the folder
@@ -222,12 +222,12 @@ uses 300 patients: With the names sorted, the first 200 patients of the training
 training patients, the 50 patients of the validation set are the validation patients and the 50
 patients of the testing set are the test patients.
 2. Download all files of these 300 patients. The download address of a file is built from its
-identifier (item_id) in the list; for example, the file with the identifier 63fde57373e9f004868fb83b
-has this address:
-https://humanheart-project.creatis.insa-lyon.fr/database/api/v1/item/63fde57373e9f004868fb83b/download
+patient and file values in the list; for example, the file patient0001_2CH_ED.nii.gz has this
+address:
+https://huggingface.co/datasets/miyuki17/CAMUS_public/resolve/main/database_nifti/patient0001/patient0001_2CH_ED.nii.gz
 Save the files of every patient in a folder named after the patient inside the folder camus (for
 example camus/patient0001). Do not download again files that are already there, and download several
-files at the same time to make it faster.
+files at the same time to make it faster. After an HTTP 429 answer, wait 30 seconds and try again.
 3. The end-diastolic (ED) and end-systolic (ES) frames of the two apical views (2CH and 4CH) of
 every patient are in separate files; the name of a file holds the name of the patient, the view and
 the phase (for example patient0001_2CH_ED.nii.gz). The outlines drawn by the expert are in the files
@@ -262,9 +262,9 @@ https://raw.githubusercontent.com/utkukose/ai-cardiology-tkd-NB-lecture/main/dat
 For every file, the list gives the patient (patient), the set of the patient (split: training,
 validation or testing), the name of the file (file) and its identifier (item_id).
 2. Download all files of the 50 patients whose split is testing in the list. The download address of
-a file is built from its identifier (item_id) in the list; for example, the file with the identifier
-63fde57373e9f004868fb83b has this address:
-https://humanheart-project.creatis.insa-lyon.fr/database/api/v1/item/63fde57373e9f004868fb83b/download
+a file is built from its patient and file values in the list; for example, the file
+patient0001_2CH_ED.nii.gz has this address:
+https://huggingface.co/datasets/miyuki17/CAMUS_public/resolve/main/database_nifti/patient0001/patient0001_2CH_ED.nii.gz
 Save the files of every patient in a folder named after the patient inside the folder camus (for
 example camus/patient0001), and do not download again files that are already there.
 3. The outlines drawn by the expert are in the files whose name holds the name of the patient, the
@@ -307,12 +307,12 @@ uses 300 patients: With the names sorted, the first 200 patients of the training
 training patients, the 50 patients of the validation set are the validation patients and the 50
 patients of the testing set are the test patients.
 2. Download all files of these 300 patients. The download address of a file is built from its
-identifier (item_id) in the list; for example, the file with the identifier 63fde57373e9f004868fb83b
-has this address:
-https://humanheart-project.creatis.insa-lyon.fr/database/api/v1/item/63fde57373e9f004868fb83b/download
+patient and file values in the list; for example, the file patient0001_2CH_ED.nii.gz has this
+address:
+https://huggingface.co/datasets/miyuki17/CAMUS_public/resolve/main/database_nifti/patient0001/patient0001_2CH_ED.nii.gz
 Save the files of every patient in a folder named after the patient inside the folder camus (for
 example camus/patient0001). Do not download again files that are already there, and download several
-files at the same time to make it faster.
+files at the same time to make it faster. After an HTTP 429 answer, wait 30 seconds and try again.
 3. The end-diastolic (ED) and end-systolic (ES) frames of the two apical views (2CH and 4CH) of
 every patient are in separate files; the name of a file holds the name of the patient, the view and
 the phase (for example patient0001_2CH_ED.nii.gz). The outlines drawn by the expert are in the files
@@ -370,12 +370,12 @@ uses 300 patients: With the names sorted, the first 200 patients of the training
 training patients, the 50 patients of the validation set are the validation patients and the 50
 patients of the testing set are the test patients.
 2. Download all files of these 300 patients. The download address of a file is built from its
-identifier (item_id) in the list; for example, the file with the identifier 63fde57373e9f004868fb83b
-has this address:
-https://humanheart-project.creatis.insa-lyon.fr/database/api/v1/item/63fde57373e9f004868fb83b/download
+patient and file values in the list; for example, the file patient0001_2CH_ED.nii.gz has this
+address:
+https://huggingface.co/datasets/miyuki17/CAMUS_public/resolve/main/database_nifti/patient0001/patient0001_2CH_ED.nii.gz
 Save the files of every patient in a folder named after the patient inside the folder camus (for
 example camus/patient0001). Do not download again files that are already there, and download several
-files at the same time to make it faster.
+files at the same time to make it faster. After an HTTP 429 answer, wait 30 seconds and try again.
 3. The end-diastolic (ED) and end-systolic (ES) frames of the two apical views (2CH and 4CH) of
 every patient are in separate files; the name of a file holds the name of the patient, the view and
 the phase (for example patient0001_2CH_ED.nii.gz). The outlines drawn by the expert are in the files

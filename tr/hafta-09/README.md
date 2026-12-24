@@ -52,7 +52,7 @@ Her konu ders sayfasında okunmakta ve varsa konuya ait etkileşimli lab bölüm
 
 ## Haftanın veri setleri
 
-Haftada dört veri seti kullanılmaktadır. Ders sayfasında her biri bir veri kutusunda tanıtılmaktadır; tablonun ilk sütunundaki adlar bu kutulara bağlantı vermektedir. CAMUS görüntüleri depoda saklanmamaktadır: Python Notebook'ta bu görüntüler, depodaki dosya listesi kullanılarak Human Heart Project veritabanından indirilmektedir (yaklaşık 227 MB). Öteki dosyaların hepsi depoda yer almaktadır.
+Haftada dört veri seti kullanılmaktadır. Ders sayfasında her biri bir veri kutusunda tanıtılmaktadır; tablonun ilk sütunundaki adlar bu kutulara bağlantı vermektedir. CAMUS görüntüleri depoda saklanmamaktadır: Python Notebook'ta bu görüntüler, depodaki dosya listesi kullanılarak [Hugging Face platformundaki herkese açık kopyadan](https://huggingface.co/datasets/miyuki17/CAMUS_public) indirilmektedir (yaklaşık 227 MB). Öteki dosyaların hepsi depoda yer almaktadır.
 
 | Veri seti | Türü ve boyutu | Kullanıldığı yer | Dosyalar | Lisans |
 |---|---|---|---|---|

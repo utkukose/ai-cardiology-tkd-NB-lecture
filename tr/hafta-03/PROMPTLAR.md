@@ -49,9 +49,9 @@ kümesinde olduğu (split: training ya da testing), diyastol sonu ve sistol sonu
 numaraları (ed_frame ve es_frame), dosyanın adı (file) ve dosyanın kimliği (item_id) yer almaktadır.
 2. Grubu normal (NOR), dilate kardiyomiyopati (DCM) ya da hipertrofik kardiyomiyopati (HCM) olan 90
 hastanın bilgi dosyalarını (Info.cfg) ve adı _gt.nii.gz ile biten kontur dosyalarını indir. Bir
-dosyanın indirme adresi, listedeki kimliğiyle (item_id) oluşturulmaktadır; örneğin kimliği
-63721d7473e9f0047faa0533 olan dosyanın adresi şudur:
-https://humanheart-project.creatis.insa-lyon.fr/database/api/v1/item/63721d7473e9f0047faa0533/download
+dosyanın indirme adresi, listedeki split, patient ve file değerleriyle oluşturulmaktadır; örneğin
+patient001_frame01.nii.gz dosyasının adresi şudur:
+https://huggingface.co/datasets/MedOtter/ACDC/resolve/main/training/patient001/patient001_frame01.nii.gz
 Her hastanın dosyalarını, acdc klasörünün içinde hastanın adıyla açılan bir klasöre (örneğin
 acdc/patient001) kaydet ve daha önce indirilmiş dosyaları yeniden indirme.
 3. Bilgi dosyasındaki (Info.cfg) her satır "Anahtar: değer" biçimindedir; ED ve ES değerleri
@@ -90,9 +90,9 @@ kümesinde olduğu (split: training ya da testing), diyastol sonu ve sistol sonu
 numaraları (ed_frame ve es_frame), dosyanın adı (file) ve dosyanın kimliği (item_id) yer almaktadır.
 2. Grubu normal (NOR), dilate kardiyomiyopati (DCM) ya da hipertrofik kardiyomiyopati (HCM) olan 90
 hastanın bilgi dosyalarını (Info.cfg) ve adı _gt.nii.gz ile biten kontur dosyalarını indir. Bir
-dosyanın indirme adresi, listedeki kimliğiyle (item_id) oluşturulmaktadır; örneğin kimliği
-63721d7473e9f0047faa0533 olan dosyanın adresi şudur:
-https://humanheart-project.creatis.insa-lyon.fr/database/api/v1/item/63721d7473e9f0047faa0533/download
+dosyanın indirme adresi, listedeki split, patient ve file değerleriyle oluşturulmaktadır; örneğin
+patient001_frame01.nii.gz dosyasının adresi şudur:
+https://huggingface.co/datasets/MedOtter/ACDC/resolve/main/training/patient001/patient001_frame01.nii.gz
 Her hastanın dosyalarını, acdc klasörünün içinde hastanın adıyla açılan bir klasöre (örneğin
 acdc/patient001) kaydet ve daha önce indirilmiş dosyaları yeniden indirme.
 3. Bilgi dosyasındaki (Info.cfg) her satır "Anahtar: değer" biçimindedir; ED ve ES değerleri
@@ -142,9 +142,9 @@ Listede her dosyanın ait olduğu hasta (patient), hastanın grubu (group), hast
 kümesinde olduğu (split: training ya da testing), diyastol sonu ve sistol sonu karelerinin
 numaraları (ed_frame ve es_frame), dosyanın adı (file) ve dosyanın kimliği (item_id) yer almaktadır.
 2. Adı patient101 olan hastanın listedeki bütün dosyalarını indir. Bir dosyanın indirme adresi,
-listedeki kimliğiyle (item_id) oluşturulmaktadır; örneğin kimliği 63721d7473e9f0047faa0533 olan
-dosyanın adresi şudur:
-https://humanheart-project.creatis.insa-lyon.fr/database/api/v1/item/63721d7473e9f0047faa0533/download
+listedeki split, patient ve file değerleriyle oluşturulmaktadır; örneğin patient001_frame01.nii.gz
+dosyasının adresi şudur:
+https://huggingface.co/datasets/MedOtter/ACDC/resolve/main/training/patient001/patient001_frame01.nii.gz
 Dosyaları acdc/patient101 klasörüne kaydet ve daha önce indirilmiş dosyaları yeniden indirme. Bilgi
 dosyasındaki (Info.cfg) her satır "Anahtar: değer" biçimindedir; ED, diyastol sonu karesinin
 numarasıdır.
@@ -184,9 +184,9 @@ Listede her dosyanın ait olduğu hasta (patient), hastanın grubu (group), hast
 kümesinde olduğu (split: training ya da testing), diyastol sonu ve sistol sonu karelerinin
 numaraları (ed_frame ve es_frame), dosyanın adı (file) ve dosyanın kimliği (item_id) yer almaktadır.
 2. Grubu normal (NOR), dilate kardiyomiyopati (DCM) ya da hipertrofik kardiyomiyopati (HCM) olan 90
-hastanın listedeki bütün dosyalarını indir. Bir dosyanın indirme adresi, listedeki kimliğiyle
-(item_id) oluşturulmaktadır; örneğin kimliği 63721d7473e9f0047faa0533 olan dosyanın adresi şudur:
-https://humanheart-project.creatis.insa-lyon.fr/database/api/v1/item/63721d7473e9f0047faa0533/download
+hastanın listedeki bütün dosyalarını indir. Bir dosyanın indirme adresi, listedeki split, patient ve
+file değerleriyle oluşturulmaktadır; örneğin patient001_frame01.nii.gz dosyasının adresi şudur:
+https://huggingface.co/datasets/MedOtter/ACDC/resolve/main/training/patient001/patient001_frame01.nii.gz
 Her hastanın dosyalarını, acdc klasörünün içinde hastanın adıyla açılan bir klasöre (örneğin
 acdc/patient001) kaydet ve daha önce indirilmiş dosyaları yeniden indirme.
 3. Bilgi dosyasındaki (Info.cfg) her satır "Anahtar: değer" biçimindedir; ED ve ES değerleri
@@ -276,9 +276,9 @@ Listede her dosyanın ait olduğu hasta (patient), hastanın grubu (group), hast
 kümesinde olduğu (split: training ya da testing), diyastol sonu ve sistol sonu karelerinin
 numaraları (ed_frame ve es_frame), dosyanın adı (file) ve dosyanın kimliği (item_id) yer almaktadır.
 2. Grubu normal (NOR), dilate kardiyomiyopati (DCM) ya da hipertrofik kardiyomiyopati (HCM) olan 90
-hastanın listedeki bütün dosyalarını indir. Bir dosyanın indirme adresi, listedeki kimliğiyle
-(item_id) oluşturulmaktadır; örneğin kimliği 63721d7473e9f0047faa0533 olan dosyanın adresi şudur:
-https://humanheart-project.creatis.insa-lyon.fr/database/api/v1/item/63721d7473e9f0047faa0533/download
+hastanın listedeki bütün dosyalarını indir. Bir dosyanın indirme adresi, listedeki split, patient ve
+file değerleriyle oluşturulmaktadır; örneğin patient001_frame01.nii.gz dosyasının adresi şudur:
+https://huggingface.co/datasets/MedOtter/ACDC/resolve/main/training/patient001/patient001_frame01.nii.gz
 Her hastanın dosyalarını, acdc klasörünün içinde hastanın adıyla açılan bir klasöre (örneğin
 acdc/patient001) kaydet ve daha önce indirilmiş dosyaları yeniden indirme.
 3. Bilgi dosyasındaki (Info.cfg) her satır "Anahtar: değer" biçimindedir; ED ve ES değerleri

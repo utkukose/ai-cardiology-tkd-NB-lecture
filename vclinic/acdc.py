@@ -10,7 +10,7 @@ contours of the left ventricular cavity, the myocardium and the right
 ventricular cavity.
 
 The files are not part of the course repository. download() fetches them from
-the public database of the Human Heart Project (CREATIS, Lyon), so every
+a public copy of the data set on Hugging Face (MedOtter/ACDC), so every
 participant receives the same files in Google Colab and in Jupyter. The data
 are free of charge under CC BY-NC-SA 4.0 for non-commercial scientific
 research only, and every use cites the article above.
@@ -27,7 +27,7 @@ from scipy import ndimage
 
 from .nifti import read_nifti
 
-API = "https://humanheart-project.creatis.insa-lyon.fr/database/api/v1/item/{}/download"
+API = "https://huggingface.co/datasets/MedOtter/ACDC/resolve/main/{}"
 CITATION = ("O. Bernard, A. Lalande, C. Zotti, F. Cervenansky, et al. Deep learning techniques for automatic MRI "
             "cardiac multi-structures segmentation and diagnosis: Is the problem solved? IEEE Transactions on "
             "Medical Imaging 37(11):2514-2525, 2018. doi:10.1109/TMI.2018.2837502")
@@ -40,8 +40,8 @@ GROUPS = {
 }
 LABELS = {0: "background", 1: "RV cavity", 2: "myocardium", 3: "LV cavity"}
 
-# patient, split (tr training, te testing), group, ED frame, ES frame, the server ids of
-# Info.cfg, ED image, ED contours, ES image, ES contours, and the sizes of these files
+# patient, split (tr training, te testing), group, ED frame, ES frame, the ids of Info.cfg, ED image,
+# ED contours, ES image, ES contours in the Human Heart Project (CREATIS, Lyon), and the sizes of these files
 _MANIFEST = """
 001 tr DCM 1 12 63721d7073e9f0047faa052b 63721d7473e9f0047faa0533 63721d7473e9f0047faa0537 63721d7473e9f0047faa053b 63721d7473e9f0047faa053f 63 551178 6596 552456 6017
 002 tr DCM 1 12 63721d7573e9f0047faa0548 63721d7573e9f0047faa0550 63721d7573e9f0047faa0554 63721d7573e9f0047faa0558 63721d7573e9f0047faa055c 63 612701 7259 614016 6485
@@ -218,13 +218,13 @@ def _files(row):
             f"{pid}_frame{es:02d}.nii.gz", f"{pid}_frame{es:02d}_gt.nii.gz"]
 
 
-def _fetch(item_id, target, size, tries=5):
+def _fetch(path, target, size, tries=5):
     if target.exists() and target.stat().st_size == size:
         return 0
     target.parent.mkdir(parents=True, exist_ok=True)
     for attempt in range(tries):
         try:
-            with urllib.request.urlopen(API.format(item_id), timeout=120) as r:
+            with urllib.request.urlopen(API.format(path), timeout=120) as r:
                 data = r.read()
             if len(data) != size:
                 raise IOError(f"{target.name}: {len(data)} of {size} bytes")
@@ -232,10 +232,11 @@ def _fetch(item_id, target, size, tries=5):
             tmp.write_bytes(data)
             tmp.replace(target)
             return size
-        except Exception:
+        except Exception as error:
             if attempt == tries - 1:
                 raise
-            time.sleep(2 + 3 * attempt)
+            # after the code 429 (too many requests) the server asks for a longer pause
+            time.sleep(75 if getattr(error, "code", None) == 429 else 2 + 3 * attempt)
     return 0
 
 
@@ -249,8 +250,8 @@ def download(groups=("NOR", "DCM", "HCM"), folder=None, workers=8, verbose=True)
     rows = [r for r in manifest() if r["group"] in groups]
     jobs = []
     for r in rows:
-        for name, item_id, size in zip(_files(r), r["ids"], r["sizes"]):
-            jobs.append((item_id, folder / r["patient"] / name, size))
+        for name, size in zip(_files(r), r["sizes"]):
+            jobs.append((f"{r['split']}/{r['patient']}/{name}", folder / r["patient"] / name, size))
     total = sum(j[2] for j in jobs)
     todo = [j for j in jobs if not (j[1].exists() and j[1].stat().st_size == j[2])]
     if verbose:

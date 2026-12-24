@@ -204,9 +204,9 @@ testing), dosyanın adı (file) ve dosyanın kimliği (item_id) yer almaktadır.
 training kümesindeki ilk 200 hastayı, validation ve testing kümelerindeki bütün hastaları al. Bu
 hastaların 2CH ve 4CH görüntülerindeki diyastol sonu (ED) ve sistol sonu (ES) karelerini (örneğin
 patient0001_2CH_ED.nii.gz) ve Info_2CH.cfg dosyalarını indir. Bir dosyanın indirme adresi, listedeki
-kimliğiyle (item_id) oluşturulmaktadır; örneğin kimliği 63fde57373e9f004868fb83b olan dosyanın
+patient ve file değerleriyle oluşturulmaktadır; örneğin patient0001_2CH_ED.nii.gz dosyasının
 adresi şudur:
-https://humanheart-project.creatis.insa-lyon.fr/database/api/v1/item/63fde57373e9f004868fb83b/download
+https://huggingface.co/datasets/miyuki17/CAMUS_public/resolve/main/database_nifti/patient0001/patient0001_2CH_ED.nii.gz
 Her hastanın dosyalarını, camus klasörünün içinde hastanın adıyla açılan bir klasöre (örneğin
 camus/patient0001) kaydet; daha önce indirilmiş dosyaları yeniden indirme. Kareleri NIfTI biçiminde
 oku, devrik hâline getir (satırlar ve sütunlar yer değiştirsin), 32 × 32 piksele küçült ve 255'e
