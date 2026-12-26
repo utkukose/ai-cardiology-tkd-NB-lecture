@@ -4566,6 +4566,7 @@ IEEE Senior Member, ACM Professional Member</p>
       ctx.clearRect(0, 0, W, H);
       const xmin = Math.min(...D.x), xmax = Math.max(...D.x);
       const Y1 = v => 10 + (1 - (v - xmin) / (xmax - xmin)) * 120;
+      ctx.fillStyle = 'rgba(31,95,139,0.13)'; det.forEach(d => ctx.fillRect(X(d), 10, X(Math.min(t1, d + refr / 1000)) - X(d), 121));
       ctx.strokeStyle = '#231A1A'; ctx.lineWidth = 1; ctx.beginPath();
       D.x.forEach((v, i) => { const x = X(i / D.fs), y = Y1(v); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }); ctx.stroke();
       const mmax = Math.max(...D.m), Y2 = v => 250 - v / mmax * 100;
@@ -4576,8 +4577,8 @@ IEEE Senior Member, ACM Professional Member</p>
       missed.forEach(b => { ctx.strokeStyle = '#8A8A8A'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(X(b), 140, 6, 0, 6.3); ctx.stroke(); });
       const se = tp / (tp + fn) * 100, ppv = det.length ? tp / (tp + fp) * 100 : 0;
       out.textContent = (L === 'tr'
-        ? `Eşik = ${dec(thr.toFixed(2))} × P99, refrakter süre = ${refr} ms\nTP = ${tp}, FP = ${fp}, FN = ${fn}\nSe = ${tp}/${tp + fn} = %${dec(se.toFixed(1))}, PPV = ${tp}/${tp + fp} = %${dec(ppv.toFixed(1))}`
-        : `Threshold = ${thr.toFixed(2)} × P99, refractory period = ${refr} ms\nTP = ${tp}, FP = ${fp}, FN = ${fn}\nSe = ${tp}/${tp + fn} = ${se.toFixed(1)} %, PPV = ${tp}/${tp + fp} = ${ppv.toFixed(1)} %`);
+        ? `Eşik = ${dec(thr.toFixed(2))} × P99, refrakter süre = ${refr} ms (açık mavi bantlar)\nTP = ${tp}, FP = ${fp}, FN = ${fn}\nSe = ${tp}/${tp + fn} = %${dec(se.toFixed(1))}, PPV = ${tp}/${tp + fp} = %${dec(ppv.toFixed(1))}`
+        : `Threshold = ${thr.toFixed(2)} × P99, refractory period = ${refr} ms (light blue bands)\nTP = ${tp}, FP = ${fp}, FN = ${fn}\nSe = ${tp}/${tp + fn} = ${se.toFixed(1)} %, PPV = ${tp}/${tp + fp} = ${ppv.toFixed(1)} %`);
     }
     sl.forEach(s => s.addEventListener('input', draw)); window.addEventListener('resize', draw); draw();
     a.dataset.ready = '1';

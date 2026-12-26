@@ -4239,7 +4239,8 @@ IEEE Senior Member, ACM Professional Member</p>
       const V = names.map(nm => { const l = D.leadvec[nm]; return l[0] * h[0] + l[1] * h[1] + l[2] * h[2]; });
       const c = ctx2d(bars, 200), W = bars.clientWidth, Hh = 200, bw = W / names.length;
       c.clearRect(0, 0, W, Hh); c.strokeStyle = '#999'; c.beginPath(); c.moveTo(0, Hh / 2); c.lineTo(W, Hh / 2); c.stroke();
-      V.forEach((v, i) => { c.fillStyle = v >= 0 ? '#9B1B1B' : '#1F5F8B'; const y = Hh / 2 - v / 3 * (Hh / 2 - 18); c.fillRect(i * bw + 5, Math.min(y, Hh / 2), bw - 10, Math.abs(y - Hh / 2));
+      V.forEach((v, i) => { if(names[i] === sel.value){ c.strokeStyle = '#B97813'; c.lineWidth = 2; c.strokeRect(i * bw + 1.5, 2, bw - 3, Hh - 4); c.lineWidth = 1; }
+        c.fillStyle = v >= 0 ? '#9B1B1B' : '#1F5F8B'; const y = Hh / 2 - v / 3 * (Hh / 2 - 18); c.fillRect(i * bw + 5, Math.min(y, Hh / 2), bw - 10, Math.abs(y - Hh / 2));
         const nar = bw < 40; c.fillStyle = '#231A1A'; c.font = (nar ? '9px' : '11px') + ' sans-serif'; c.textAlign = 'center'; c.fillText(disp(names[i]), i * bw + bw / 2, Hh - 3); c.fillText(f(v, nar ? 1 : 2), i * bw + bw / 2, v >= 0 ? Math.min(y, Hh / 2) - 3 : Math.max(y, Hh / 2) + 12); });
       const k = names.indexOf(sel.value), l = D.leadvec[sel.value], vI = V[0], vF = V[5], hy = vF / 0.866, ax = Math.atan2(hy, vI) * 180 / Math.PI;
       out.textContent = (L === 'tr'

@@ -465,7 +465,7 @@ function partSteps(id, spec) {
   const v = {}, set = {}, shown = {}, prevM = [];
   spec.inputs.forEach(i => { v[i.key] = i.value; });
   (window.SC_SPECS = window.SC_SPECS || {})[id] = {spec, v};
-  let k = 0, all = false, timer = null, pend = false, first = true, fresh = -1, right = 0, Rs = {}, St = [];
+  let k = 0, all = false, timer = null, pend = false, first = true, fresh = -1, right = 0, Rs = {}, St = [], moved = null, tip = -1, cvs = null;
   const compute = () => { Rs = spec.calc ? spec.calc(v) : {}; St = spec.steps(v, Rs); if (k > St.length - 1) k = St.length - 1; };
   compute();
   const row = h('div', {class: 'scrow'});
@@ -473,13 +473,13 @@ function partSteps(id, spec) {
     if (i.options) {
       const sel = h('select', {'aria-label': i.label}, i.options.map((o, j) => h('option', {value: String(j)}, o)));
       sel.value = String(i.value);
-      sel.addEventListener('change', () => { v[i.key] = +sel.value; update(); });
+      sel.addEventListener('change', () => { v[i.key] = +sel.value; moved = i; update(); });
       set[i.key] = x => { sel.value = String(x); };
       row.append(h('div', {class: 'scc'}, h('label', {}, i.label), sel));
     } else {
       const f = x => T(x, i.d == null ? 0 : i.d) + (i.unit ? ' ' + i.unit : ''), out = h('output', {}, f(i.value));
       const inp = h('input', {type: 'range', min: i.min, max: i.max, step: i.step || 1, value: i.value, 'aria-label': i.label});
-      inp.addEventListener('input', () => { v[i.key] = parseFloat(inp.value); out.textContent = f(v[i.key]); update(); });
+      inp.addEventListener('input', () => { v[i.key] = parseFloat(inp.value); out.textContent = f(v[i.key]); moved = i; update(); });
       set[i.key] = x => { inp.value = x; out.textContent = f(x); };
       row.append(h('div', {class: 'scc'}, h('label', {}, i.label + ': ', out), inp));
     }
@@ -488,14 +488,16 @@ function partSteps(id, spec) {
   if (spec.presets) {
     const pr = h('div', {class: 'sc-presets'}, h('span', {class: 'small'}, L('Start from:', 'Başlangıç değerleri:')));
     spec.presets.forEach(p => { const b = h('button', {class: 'btn ghost', type: 'button'}, p.label);
-      b.addEventListener('click', () => { Object.keys(p.values).forEach(key => { v[key] = p.values[key]; if (set[key]) set[key](p.values[key]); }); update(); });
+      b.addEventListener('click', () => { moved = Object.keys(p.values).some(key => v[key] !== p.values[key]) ? p : null; Object.keys(p.values).forEach(key => { v[key] = p.values[key]; if (set[key]) set[key](p.values[key]); }); update(); });
       pr.append(b); });
     bench.append(pr);
   }
+  /* the line that names the step in which a change appears when the steps on the screen do not show it */
+  const note = h('div', {class: 'sc-presets small', 'aria-live': 'polite', style: 'display:none'}); bench.append(note);
   root.append(bench);
   let stg = null, leg = null;
   if (spec.viz) {
-    const cv = h('canvas', {class: 'scpaper', role: 'img', 'aria-label': spec.viz.label || ''});
+    const cv = h('canvas', {class: 'scpaper', role: 'img', 'aria-label': spec.viz.label || ''}); cvs = cv;
     root.append(cv);
     if (spec.viz.legend) { leg = h('div', {}); root.append(leg); }
     stg = stage(cv, spec.viz.aspect || 0.4, (ctx, w, hh) => { ctx.clearRect(0, 0, w, hh); spec.viz.draw(ctx, w, hh, v, Rs, all ? St.length - 1 : k, all); });
@@ -509,6 +511,7 @@ function partSteps(id, spec) {
   const score = h('p', {class: 'small sc-score'});
   root.append(ol, h('div', {class: 'sc-nav'}, dots, prev, next, play, allb, cnt), score);
   function render() {
+    const old = St, by = moved; moved = null;
     compute();
     ol.textContent = '';
     const last = all ? St.length - 1 : k;
@@ -550,7 +553,17 @@ function partSteps(id, spec) {
     const nq = St.filter(s => s.q).length;
     score.textContent = nq ? L(`Values you computed right before the step was shown: ${right} of ${nq}.`, `Adım gösterilmeden önce doğru hesapladığınız değerler: ${right} / ${nq}.`) : '';
     if (leg) { leg.textContent = ''; legend(leg, spec.viz.legend(v, Rs)); }
+    /* the steps that follow the control moved last, and whether one of them is on the screen */
+    const full = s => s ? [s.t, s.x, s.m, s.r, s.q && s.q.ans].join('|') : '', seen = (s, i) => !s ? '' : s.q && !all && !shown[i] ? s.t + '|' + s.x : full(s);
+    const ch = by ? St.map((s, i) => i).filter(i => full(St[i]) !== full(old[i])) : [], pic = by && !ch.length && cvs ? cvs.toDataURL() : null;
     if (stg) stg.redraw();
+    if (by) { tip = -1; note.textContent = ''; note.style.display = 'none';
+      if (ch.length) { if (!ch.some(i => i <= last && seen(St[i], i) !== seen(old[i], i))) { tip = ch[0];
+          note.append(L(`The effect of this change first appears in step ${tip + 1}.`, `Bu değişikliğin etkisi ilk olarak ${tip + 1}. adımda görülmektedir.`));
+          if (tip > last) { const b = h('button', {class: 'btn ghost', type: 'button'}, L(`Show step ${tip + 1}`, `${tip + 1}. adımı gösteriniz`)), to = tip; b.addEventListener('click', () => { stop(); go(to - k); }); note.append(b); } } }
+      else if (!cvs || cvs.toDataURL() === pic) note.append(by.same || L('With the values chosen here, this change does not alter the result.', 'Bu değişiklik, buradaki değerlerle sonucu değiştirmemektedir.'));
+      if (note.textContent) note.style.display = ''; }
+    else if (tip >= 0 && tip <= last) { tip = -1; note.style.display = 'none'; }
     first = false; fresh = -1;
   }
   function update() { if (pend) return; pend = true; requestAnimationFrame(() => { pend = false; render(); }); }
@@ -941,7 +954,7 @@ partSteps('sc-10', {
       line(ctx, [[F.X(v.x1), F.Y(v.y1)], [F.X(v.x2), F.Y(v.y2)]], c.line, 1.5, [4, 4]);
       if (k >= 1) arrow(ctx, F.X(v.x1), F.Y(v.y1), F.X(v.x1 + Q.sx), F.Y(v.y1 + Q.sy), c.orange, 2);
       dot(ctx, F.X(v.x1), F.Y(v.y1), 6, c.blue); dot(ctx, F.X(v.x2), F.Y(v.y2), 6, c.blue);
-      label(ctx, 'xᵢ', F.X(v.x1) + 8, F.Y(v.y1) - 10, c.blue); label(ctx, 'xₙₙ', F.X(v.x2) + 8, F.Y(v.y2) - 10, c.blue);
+      const name = (s, x, y) => { const left = F.X(x) > w - 40; label(ctx, s, F.X(x) + (left ? -8 : 8), F.Y(y) - 10, c.blue, left ? 'right' : 'left'); }; name('xᵢ', v.x1, v.y1); name('xₙₙ', v.x2, v.y2);
       if (k >= 2) dot(ctx, F.X(Q.nx), F.Y(Q.ny), 6, c.accent);
     }}
 });
@@ -985,11 +998,13 @@ partSteps('sc-11', {
     return st;
   },
   viz: {aspect: 0.22, label: L('The patients, the centres and the clusters', 'Hastalar, merkezler ve kümeler'),
-    legend: () => [[L('cluster 1', '1. küme'), 'var(--blue)'], [L('cluster 2', '2. küme'), 'var(--orange)'], [L('centres', 'merkezler'), 'var(--accent)']],
+    legend: () => [[L('cluster 1', '1. küme'), 'var(--blue)'], [L('cluster 2', '2. küme'), 'var(--orange)'], [L('centres', 'merkezler'), 'var(--accent)'], [L('ring: patient of the silhouette', 'halka: Siluet değeri hesaplanan hasta'), 'var(--ink)']],
     draw: (ctx, w, hh, v, Q, k) => {
       const c = COL(), F = frame(ctx, w, hh, {x0: 10, x1: 80, y0: 0, y1: 1, xt: ticks(10, 80, 10), yt: [], xl: 'LVEF (%)', pad: {l: 14, r: 14, t: 10}});
       const rd = Q.rounds[Math.min(k, Q.rounds.length - 1)], cen = k < Q.rounds.length ? rd.c : Q.C, asg = k < Q.rounds.length ? rd.a : Q.A;
       Q.x.forEach((t, i) => dot(ctx, F.X(t), F.Y(0.45), 7, asg[i] ? c.orange : c.blue));
+      /* the ring marks the patient whose silhouette is computed */
+      ctx.save(); ctx.strokeStyle = c.ink; ctx.lineWidth = 1.8; ctx.beginPath(); ctx.arc(F.X(Q.x[Q.i]), F.Y(0.45), 11, 0, 2 * Math.PI); ctx.stroke(); ctx.restore();
       cen.forEach(m => { ctx.save(); ctx.fillStyle = c.accent; ctx.beginPath(); ctx.moveTo(F.X(m), F.Y(0.82)); ctx.lineTo(F.X(m) - 7, F.Y(0.82) - 12); ctx.lineTo(F.X(m) + 7, F.Y(0.82) - 12); ctx.closePath(); ctx.fill(); ctx.restore(); });
       if (k < Q.rounds.length && !rd.stop) rd.nc.forEach((m, j) => { if (Math.abs(m - rd.c[j]) > 0.01) arrow(ctx, F.X(rd.c[j]), F.Y(0.72), F.X(m), F.Y(0.72), c.accent, 1.5); });
     }}

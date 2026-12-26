@@ -804,16 +804,17 @@ window.LABX = (function(){
     const cv = root.querySelector('canvas'), tb = root.querySelector('table.prod tbody'), out = root.querySelector('.readout');
     const S = tr ? {pos:'Pencerenin merkezi: satır', col:'sütun', sum:'Toplam', outp:'Çıktı pikseli', feat:'öznitelik haritası', pooled:'max pooling sonrasında', pend:'(henüz hesaplanmamış konumlar gri renktedir)'}
                  : {pos:'Centre of the window: row', col:'column', sum:'Sum', outp:'Output pixel', feat:'feature map', pooled:'after max pooling', pend:'(grey: positions not yet computed)'};
-    let img = D.frames.DCM, K = KS[0], map = new Float32Array(4096).fill(NaN), pos = [32, 32], pooled = false, lastSum = 0;
+    let img = D.frames.DCM, K = KS[0], map = new Float32Array(4096).fill(NaN), pos = [32, 32], pooled = false, lastSum = 0, whole = false;
     const px = (r, c) => (r < 0 || c < 0 || r > 63 || c > 63) ? 0 : img[r][c];
     function at(r, c){ let s = 0; for(let u = 0; u < 3; u++) for(let v = 0; v < 3; v++) s += K[u][v] * px(r + u - 1, c + v - 1); return s; }
     function setKernelInputs(){ kw.forEach((x, i) => x.value = Math.round(K[Math.floor(i / 3)][i % 3] * 1000) / 1000); }
-    function fresh(){ map = new Float32Array(4096).fill(NaN); pooled = false;
+    function fill(){ for(let r = 0; r < 64; r++) for(let q = 0; q < 64; q++) map[r * 64 + q] = at(r, q); }
+    function fresh(){ map = new Float32Array(4096).fill(NaN); pooled = false; if(whole) fill();
       let best = [32, 32], bv = -1; for(let r = 8; r < 56; r++) for(let c = 8; c < 56; c++){ const v = Math.abs(at(r, c)); if(v > bv){ bv = v; best = [r, c]; } }
       pos = best; compute(); }
     function compute(){ lastSum = at(pos[0], pos[1]); map[pos[0] * 64 + pos[1]] = lastSum; draw(); }
     function draw(){
-      const W = cv.clientWidth, wide = W > 560, sz = wide ? Math.min((W - 30) / 2, 300) : Math.min(W - 10, 300), H = wide ? sz + 26 : 2 * sz + 52, c = ctx2d(cv, H);
+      const W = cv.clientWidth, wide = W > 560, sz = wide ? Math.min((W - 30) / 2, 300) : Math.min(W - 10, 300), H = wide ? sz + 26 : 2 * sz + 66, c = ctx2d(cv, H);
       c.clearRect(0, 0, W, H); c.font = '11px sans-serif'; c.imageSmoothingEnabled = false;
       const off = document.createElement('canvas'); off.width = off.height = 64; const oc = off.getContext('2d'), id = oc.createImageData(64, 64);
       for(let i = 0; i < 4096; i++){ const v = Math.round(255 * img[Math.floor(i / 64)][i % 64]); id.data.set([v, v, v, 255], 4 * i); }
@@ -836,7 +837,7 @@ window.LABX = (function(){
       }
       oc2.putImageData(id2, 0, 0); c.drawImage(off2, fx, fy, sz, sz);
       if(!pooled){ c.strokeStyle = '#FFD24D'; c.lineWidth = 2; c.strokeRect(fx + pos[1] * s, fy + pos[0] * s, s, s); c.lineWidth = 1; }
-      c.fillStyle = INK; c.textAlign = 'left'; c.fillText(`${pooled ? S.pooled : S.feat} ${N} × ${N} ${pooled ? '' : S.pend}`, fx, fy + sz + 16);
+      c.fillStyle = INK; c.textAlign = 'left'; const l1 = `${pooled ? S.pooled : S.feat} ${N} × ${N}`, l2 = pooled ? '' : S.pend; if(fx + c.measureText(l1 + ' ' + l2).width < W) c.fillText(`${l1} ${l2}`, fx, fy + sz + 16); else { c.fillText(l1, fx, fy + sz + 16); c.fillText(l2, fx, fy + sz + 30); }
       // table and readout
       let rows = '', terms = [];
       for(let u = 0; u < 3; u++){
@@ -854,10 +855,10 @@ window.LABX = (function(){
     selF.addEventListener('change', () => { img = D.frames[selF.value]; fresh(); done('B'); });
     selK.addEventListener('change', () => { const k = +selK.value; if(k < 4){ K = KS[k].map(r => r.slice()); setKernelInputs(); } fresh(); done('B'); });
     kw.forEach((x, i) => x.addEventListener('input', () => { const v = parseFloat(String(x.value).replace(',', '.')); if(!isFinite(v)) return;
-      K = K.map(r => r.slice()); K[Math.floor(i / 3)][i % 3] = v; selK.value = '4'; map = new Float32Array(4096).fill(NaN); pooled = false; compute(); done('B'); }));
+      K = K.map(r => r.slice()); K[Math.floor(i / 3)][i % 3] = v; selK.value = '4'; map = new Float32Array(4096).fill(NaN); pooled = false; if(whole) fill(); compute(); done('B'); }));
     root.querySelector('button.next').addEventListener('click', () => { pooled = false; pos = pos[1] < 63 ? [pos[0], pos[1] + 1] : [(pos[0] + 1) % 64, 0]; compute(); done('B'); });
-    root.querySelector('button.all').addEventListener('click', () => { for(let r = 0; r < 64; r++) for(let q = 0; q < 64; q++) map[r * 64 + q] = at(r, q); pooled = false; draw(); done('B'); });
-    root.querySelector('button.pool').addEventListener('click', () => { for(let r = 0; r < 64; r++) for(let q = 0; q < 64; q++) if(!isFinite(map[r * 64 + q])) map[r * 64 + q] = at(r, q); pooled = !pooled; draw(); done('B'); });
+    root.querySelector('button.all').addEventListener('click', () => { fill(); whole = true; pooled = false; draw(); done('B'); });
+    root.querySelector('button.pool').addEventListener('click', () => { fill(); whole = true; pooled = !pooled; draw(); done('B'); });
     cv.addEventListener('click', e => {
       const r = cv.getBoundingClientRect(), W = cv.clientWidth, wide = W > 560, sz = wide ? Math.min((W - 30) / 2, 300) : Math.min(W - 10, 300);
       const x = e.clientX - r.left, y = e.clientY - r.top; if(x > sz || y > sz) return;

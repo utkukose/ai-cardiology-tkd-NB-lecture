@@ -4421,10 +4421,10 @@ IEEE Kıdemli Üyesi, ACM Profesyonel Üyesi</p>
   function stepper(root, n, draw){
     let shown = 1, timer = null;
     const play = root.querySelector('[class$="-play"]'), next = root.querySelector('[class$="-next"]'), all = root.querySelector('[class$="-all"]');
-    const stop = () => { if(timer){ clearInterval(timer); timer = null; } };
+    const label = play.textContent, stop = () => { if(timer){ clearInterval(timer); timer = null; play.textContent = label; } };
     next.addEventListener('click', () => { stop(); shown = shown >= n ? 1 : shown + 1; draw(shown); });
     all.addEventListener('click', () => { stop(); shown = n; draw(shown); });
-    play.addEventListener('click', () => { stop(); shown = 1; draw(shown); timer = setInterval(() => { if(shown >= n){ stop(); return; } shown += 1; draw(shown); }, 1500); });
+    play.addEventListener('click', () => { if(timer){ stop(); return; } shown = 1; draw(shown); play.textContent = L === 'tr' ? 'Durdur' : 'Stop'; timer = setInterval(() => { shown += 1; draw(shown); if(shown >= n) stop(); }, 1500); });
     return {get: () => shown, set: k => { shown = k; draw(shown); }};
   }
 
@@ -4490,8 +4490,8 @@ IEEE Kıdemli Üyesi, ACM Profesyonel Üyesi</p>
     out.textContent = lines.join('\n');
   }
   const st = stepper(root, 4, draw);
-  sel.addEventListener('change', () => st.set(1));
-  rIn.addEventListener('input', () => draw(st.get()));
+  sel.addEventListener('change', () => st.set(st.get()));
+  rIn.addEventListener('input', () => st.set(Math.max(2, st.get())));
   window.addEventListener('resize', () => draw(st.get()));
   draw(1);
 })();

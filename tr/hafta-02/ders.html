@@ -4572,7 +4572,7 @@ IEEE Kıdemli Üyesi, ACM Profesyonel Üyesi</p>
       for(let v = 0; v <= 1.0001; v += 0.25){ ctx.fillText(dec(v, 2), X(v) - 10, 190); }
       ctx.fillText(T.score, (x0 + x1) / 2 - 50, 206);
       ctx.strokeStyle = INK; ctx.setLineDash([5, 4]); ctx.beginPath(); ctx.moveTo(X(th), 40); ctx.lineTo(X(th), 175); ctx.stroke(); ctx.setLineDash([]);
-      ctx.fillStyle = INK; ctx.fillText(`${T.thr} ${dec(th, 2)}`, X(th) + 4, 36);
+      ctx.fillStyle = INK; const tl = `${T.thr} ${dec(th, 2)}`, tw = ctx.measureText(tl).width; ctx.fillText(tl, X(th) + 6 + tw > W ? X(th) - 4 - tw : X(th) + 4, 36);
       // ROC
       const rx0 = wide ? lw + 40 : 80, rs = wide ? Math.min(W - lw - 60, H - 60) : rsN;
       const tp = pos.filter(v => v >= th).length, fn = pos.length - tp, fp = neg.filter(v => v >= th).length, tn = neg.length - fp;

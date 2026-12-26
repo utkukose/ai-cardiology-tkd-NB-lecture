@@ -4426,10 +4426,10 @@ IEEE Senior Member, ACM Professional Member</p>
   function stepper(root, n, draw){
     let shown = 1, timer = null;
     const play = root.querySelector('[class$="-play"]'), next = root.querySelector('[class$="-next"]'), all = root.querySelector('[class$="-all"]');
-    const stop = () => { if(timer){ clearInterval(timer); timer = null; } };
+    const label = play.textContent, stop = () => { if(timer){ clearInterval(timer); timer = null; play.textContent = label; } };
     next.addEventListener('click', () => { stop(); shown = shown >= n() ? 1 : shown + 1; draw(shown); });
     all.addEventListener('click', () => { stop(); shown = n(); draw(shown); });
-    play.addEventListener('click', () => { stop(); shown = 1; draw(shown); timer = setInterval(() => { if(shown >= n()){ stop(); return; } shown += 1; draw(shown); }, 1200); });
+    play.addEventListener('click', () => { if(timer){ stop(); return; } shown = 1; draw(shown); play.textContent = L === 'tr' ? 'Durdur' : 'Stop'; timer = setInterval(() => { shown += 1; draw(shown); if(shown >= n()) stop(); }, 1200); });
     return {get: () => shown, set: k => { shown = k; draw(shown); }};
   }
   function box(c, x, y, w, h, fill, stroke, text, color){
@@ -4530,7 +4530,7 @@ IEEE Senior Member, ACM Professional Member</p>
       out.textContent = `${F.id}\n` + lines.join('\n');
     }
     const st = stepper(fa, () => 4, draw);
-    kind.addEventListener('change', () => st.set(1));
+    kind.addEventListener('change', () => st.set(Math.max(2, st.get())));
     mods.forEach(m => m.addEventListener('change', () => { if(!mods.some(x => x.checked)){ m.checked = true; out.textContent = T.one; return; } draw(st.get()); }));
     window.addEventListener('resize', () => draw(st.get()));
     draw(1);

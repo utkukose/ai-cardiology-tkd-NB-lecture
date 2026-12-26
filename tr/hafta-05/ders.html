@@ -4149,6 +4149,7 @@ three/build/three.module.js:
 <p class="fref" id="fref-5"><a class="btn" href="formuller.html#f-5">Formül rehberi: Açıklama ve adım adım çözüm →</a></p>
 <div class="tablewrap"><table class="sym"><tr><th>Sembol</th><th>Anlamı</th><th>Birim</th></tr><tr><td>$x_t$</td><td>$t$. adımdaki girdi; örneğin $t$. RR aralığı</td><td>s</td></tr><tr><td>$h_t$</td><td>$t$. adımdan sonraki durum; $h_0 = 0$</td><td>yok</td></tr><tr><td>$W,\ U,\ b$</td><td>girdinin ağırlıkları, önceki durumun ağırlıkları ve sabit terim; her adımda aynıdır</td><td>yok</td></tr></table></div>
 <div class="box example" id="worked-example-how-fast-a-plain-recurrent-network-forgets"><p class="t">Çözümlü örnek: Basit bir tekrarlayan ağ ne kadar hızlı unutur?</p><ol><li>Tek sayıdan oluşan bir durum, $W = 0{,}8$, $U = 0{,}5$ ve $b = 0$ değerleri ile 1, 0 ve 0 girdileri ele alınmaktadır.</li><li>1. adım: $h_1$ $= \tanh(0{,}8 \times 1 + 0{,}5 \times 0)$ $= \tanh(0{,}8)$ $= 0{,}664$. 2. adım: $h_2$ $= \tanh(0{,}5 \times 0{,}664)$ $= \tanh(0{,}332)$ $= 0{,}320$. 3. adım: $h_3$ $= \tanh(0{,}5 \times 0{,}320)$ $= 0{,}159$.</li><li>İlk girdinin izi her adımda yarıya inmekte ve on adımdan sonra yaklaşık 0,001'i kalmaktadır. Eğitim sırasında gradyanlar da aynı biçimde sönümlenmektedir; bu yüzden uzun diziler basit bir tekrarlayan ağ için zordur.</li></ol></div>
+<div class="anim" id="anim-rnn"><p class="t">Basit bir tekrarlayan ağın (RNN) zamanda açılmış hâli ve hücresinin içi</p><div class="ctl"><button class="ex on" data-k="one" type="button">Çözümlü örnek: 1, 0, 0, …</button><button class="ex" data-k="rr" type="button">RR aralıkları: 3. aralık bir duraklama</button></div><canvas role="img" aria-label="Basit bir tekrarlayan ağın adımları ve seçilen adımda hücrenin içindeki hesap"></canvas><div class="sl"><label>Adım</label><input class="st" type="range" min="1" max="10" step="1" value="1" aria-label="Adım"><span class="v-st"></span></div><div class="sl"><label>U (önceki durumun ağırlığı)</label><input class="su" type="range" min="0" max="1.5" step="0.05" value="0.5" aria-label="Önceki durumun ağırlığı U"><span class="v-u"></span></div><div class="ctl"><button class="prev" type="button">Önceki adım</button><button class="next" type="button">Sonraki adım</button><button class="play" type="button">Oynat</button></div><div class="readout"></div><p class="small">Üstte aynı hücrenin dizideki her adımda yeniden kullanılması, altta ise seçilen adımda hücrenin içinde yapılan hesap gösterilmektedir. Her adımda girdi $W$ ile, önceki durum $U$ ile çarpılmakta, iki çarpım ve sabit terim toplanmakta ve toplam hiperbolik tanjanttan geçirilmektedir. Bulunan $h_t$ hem o adımın durumudur hem de bir sonraki adımda önceki durum olarak kullanılmaktadır. Adımları ilerletiniz, $U$ değerini değiştiriniz ve ilk girdinin izinin kaç adım boyunca kaldığını izleyiniz. İkinci örnekte girdiler saniye cinsinden RR aralıklarıdır: Üçüncü aralık 1,90 saniyelik bir duraklamadır ve $U = 0{,}5$ olduğunda izi birkaç atım içinde silinmektedir.</p></div>
 <p><b>LSTM'in kapıları.</b> Uzun kısa süreli bellek (LSTM) bu sorunu kapılarla çözmektedir [<a href="#ref-8">8</a>] [<a href="#ref-9">9</a>]. Kapılar, her adımda eski durumun ne kadarının saklanacağına, yeni bilginin ne kadarının yazılacağına ve durumun ne kadarının dışarı verileceğine karar veren, 0 ile 1 arasındaki sayılardır. LSTM'de ayrıca yalnızca unutma kapısıyla çarpılan ve toplama yoluyla güncellenen bir <i>hücre durumu</i> bulunmaktadır; bilgi bu yolla birçok adım boyunca korunabilmektedir:</p>
 <div class="eq">$$f_t = \sigma\left(W_f x_t + U_f h_{t-1} + b_f\right), \qquad i_t = \sigma\left(W_i x_t + U_i h_{t-1} + b_i\right), \qquad o_t = \sigma\left(W_o x_t + U_o h_{t-1} + b_o\right)$$</div>
 <p class="fref" id="fref-6"><a class="btn" href="formuller.html#f-6">Formül rehberi: Açıklama ve adım adım çözüm →</a></p>
@@ -4156,6 +4157,8 @@ three/build/three.module.js:
 <p class="fref" id="fref-7"><a class="btn" href="formuller.html#f-7">Formül rehberi: Açıklama ve adım adım çözüm →</a></p>
 <div class="tablewrap"><table class="sym"><tr><th>Sembol</th><th>Anlamı</th><th>Birim</th></tr><tr><td>$f_t,\ i_t,\ o_t$</td><td>unutma kapısı, girdi kapısı ve çıktı kapısı; her biri 0 ile 1 arasındadır</td><td>yok</td></tr><tr><td>$c_t$</td><td>hücre durumu, LSTM'in uzun belleği</td><td>yok</td></tr><tr><td>$\tilde{c}_t$</td><td>$t$. adımın aday belleği</td><td>yok</td></tr><tr><td>$W_\ast,\ U_\ast,\ b_\ast$</td><td>girdinin ağırlıkları, önceki durumun ağırlıkları ve sabit terim; her kapıda ayrı değerler kullanılmaktadır</td><td>yok</td></tr><tr><td>$\sigma$</td><td>sigmoid fonksiyonu, $1/(1 + e^{-x})$</td><td>yok</td></tr><tr><td>$\odot$</td><td>eleman eleman çarpım</td><td>yok</td></tr></table></div>
 <div class="box example" id="worked-example-how-long-an-lstm-keeps-a-memory"><p class="t">Çözümlü örnek: Bir LSTM belleğini ne kadar korur?</p><ol><li>İlk RR aralığından sonra $c_1 = 1$ değerine sahip, tek bir sayıdan oluşan bir hücre durumu ve hücre durumuna yeni hiçbir şey yazmayan girdiler ele alınmaktadır: $i_t \tilde{c}_t = 0$.</li><li>Unutma kapısı her adımda $f_t = 0{,}95$ olduğunda $c_t = 0{,}95 \times c_{t-1}$ olmakta ve 20 adımdan sonra geriye $c_{21} = 0{,}95^{20} = 0{,}358$ kalmaktadır.</li><li>$f_t = 0{,}99$ olduğunda geriye $0{,}99^{20} = 0{,}818$ kalmaktadır: Belleğin büyük bölümü, dakikada 120 atım hızındaki bir kaydın 20 aralığı boyunca korunmaktadır. Yukarıdaki örnekteki basit tekrarlayan ağda on adımdan sonra ilk girdinin yaklaşık 0,001'i kalmıştı.</li><li>LSTM unutma kapısını veriden öğrenmektedir; böylece önemli olanı, örneğin bir duraklamanın başındaki uzun bir aralığı saklayabilmekte ve gerisini unutabilmektedir.</li></ol></div>
+<div class="anim" id="anim-lstm"><p class="t">Bir LSTM hücresinin yapısı: Üç kapı, hücre durumu ve durum</p><div class="ctl"><button class="ex on" data-k="pause" type="button">Duraklama</button><button class="ex" data-k="regular" type="button">Düzenli ritim</button><button class="ex" data-k="af" type="button">AF</button></div><canvas role="img" aria-label="Bir LSTM hücresinin kapıları, hücre durumu ve durumu; altta bunların RR aralıkları boyunca değişimi"></canvas><div class="ctl"><button class="stage on" data-k="0" type="button">Bütün işlemler</button><button class="stage" data-k="1" type="button">1 · Unutma kapısı</button><button class="stage" data-k="2" type="button">2 · Girdi kapısı ve aday bellek</button><button class="stage" data-k="3" type="button">3 · Hücre durumu</button><button class="stage" data-k="4" type="button">4 · Çıktı kapısı ve durum</button></div><div class="sl"><label>Aralık</label><input class="st" type="range" min="1" max="12" step="1" value="3" aria-label="Aralık"><span class="v-st"></span></div><div class="sl"><label>b<sub>f</sub> (unutma kapısı)</label><input class="sb" type="range" min="-3" max="5" step="0.5" value="2" aria-label="Unutma kapısının sabit terimi"><span class="v-b"></span></div><div class="ctl"><button class="next" type="button">Sonraki işlem</button><button class="play" type="button">Oynat</button></div><div class="readout"></div><p class="small">Üstte sentetik bir ritim şeridinin RR aralıkları, ortada LSTM hücresinin yapısı, altta ise aralıklar boyunca hücre durumu ve durum gösterilmektedir. İşlemler dört adımda izlenebilmektedir: Unutma kapısı eski hücre durumunun ne kadarının saklanacağını, girdi kapısı aday belleğin ne kadarının yazılacağını belirlemektedir; hücre durumu bu iki sonucun toplanmasıyla güncellenmekte, çıktı kapısı ise durumun ne kadarının dışarı verileceğine karar vermektedir. Kapılarda formül rehberindeki örnek ağırlıklar kullanılmaktadır; aday belleğin ağırlıkları ise 0,80 saniyelik bir aralıkta hücre durumuna hiçbir şey yazılmayacak biçimde seçilmiştir. Eğitilen bir ağ bütün bu ağırlıkları veriden öğrenmektedir. Duraklama örneğinde uzun aralığın izi hücre durumunda şeridin sonuna kadar büyük ölçüde korunmakta, kesikli çizgiyle gösterilen basit tekrarlayan ağda ise birkaç atım içinde silinmektedir. $b_f$ değerini düşürdüğünüzde LSTM de unutmaya başlamaktadır.</p></div>
+<p>Aynı iki hücre, etkileşimli labda PTB-XL veri setindeki dört kaydın RR aralıklarıyla da denenebilmektedir. Bu uygulamada bir kayda duraklama eklenmekte ve duraklamanın izinin iki hücrede ne kadar korunduğu karşılaştırılmaktadır; uygulama <a href="lab.html#a-rnn-box">A bölümünün sonunda</a> yer almaktadır.</p>
 <p><b>GRU.</b> Kapılı tekrarlayan birim (GRU), iki kapısı olan ve hücre durumu bulunmayan daha sade bir yapıdır [<a href="#ref-10">10</a>]. Güncelleme kapısı eski durumla yeni adayı karıştırmaktadır; bu yüzden GRU, aynı büyüklükteki bir LSTM'den daha az ağırlıkla benzer bir belleğe sahip olabilmektedir:</p>
 <div class="eq">$$z_t = \sigma\left(W_z x_t + U_z h_{t-1} + b_z\right), \qquad \tilde{h}_t = \tanh\left(W x_t + U (r_t \odot h_{t-1}) + b\right), \qquad h_t = (1 - z_t) \odot h_{t-1} + z_t \odot \tilde{h}_t$$</div>
 <p class="fref" id="fref-8"><a class="btn" href="formuller.html#f-8">Formül rehberi: Açıklama ve adım adım çözüm →</a></p>
@@ -4561,9 +4564,9 @@ IEEE Kıdemli Üyesi, ACM Profesyonel Üyesi</p>
       ctx.fillStyle = GREY; ctx.textAlign = 'right';
       [0, 0.1, 0.2, 0.3, 0.4].forEach(v => ctx.fillText(dec(v, 1), x0 - 6, Y(v) + 4));
       ctx.textAlign = 'center';
-      for(let k = 0; k <= hours; k += 4){ const c0 = (D.start + k) % 24; ctx.fillText(String(c0).padStart(2, '0') + ':00', x0 + k / hours * (x1 - x0), y1 + 14); }
+      for(let k = 0; k <= hours; k += 4){ const c0 = (D.start + k) % 24; ctx.fillText(String(c0).padStart(2, '0') + ':00', Math.min(x0 + k / hours * (x1 - x0), W - 16), y1 + 14); }
       ctx.fillText(T.clock, (x0 + x1) / 2, y1 + 28);
-      ctx.textAlign = 'left'; ctx.fillStyle = INK; ctx.fillText(T.cv, x0, 11);
+      ctx.textAlign = 'left'; ctx.fillStyle = INK; ctx.fillText(T.cv, Math.max(4, Math.min(x0, W - 4 - ctx.measureText(T.cv).width)), 11);
       const sec = Number(len), est = 100 * found * sec / (hours * 3600);
       out.textContent = `${T.win(len)} · ${T.thr} ${dec(thr, 2)}\n` +
         `${T.found}: ${found} · ${T.fa}: ${fa} · ${T.miss}: ${miss} (${truthN})` + (useQ ? ` · ${T.skipped}: ${skipped}` : '') + '\n' +
@@ -4573,6 +4576,202 @@ IEEE Kıdemli Üyesi, ACM Profesyonel Üyesi</p>
       len = b.dataset.l; h.querySelectorAll('button.win').forEach(x => x.classList.toggle('on', x === b)); draw(); }));
     [th, q].forEach(e => e.addEventListener('input', draw)); window.addEventListener('resize', draw); draw();
   }
+})();
+</script><script>/* Canvas animations of Week 5, Topic 3: a plain recurrent network unrolled in time with the inside of its cell
+   (#anim-rnn), and an LSTM cell with its gates, step by step (#anim-lstm). Every value is computed here. */
+(function(){
+  const L = document.documentElement.lang === 'tr' ? 'tr' : 'en', tr = L === 'tr';
+  const dec = (x, d) => { let s = Number(x).toFixed(d); if(/^-0[.,]?0*$/.test(s)) s = s.slice(1); s = s.replace('-', '−'); return tr ? s.replace('.', ',') : s; };
+  const fac = (x, d) => x < 0 ? '(' + dec(x, d) + ')' : dec(x, d);                       /* a negative factor stands in parentheses */
+  const add = (x, d) => (x < 0 ? ' − ' : ' + ') + dec(Math.abs(x), d);
+  const RED = '#9B1B1B', BLUE = '#1F5F8B', GOLD = '#B97813', GREY = '#8A8A8A', INK = '#231A1A', TEAL = '#0E7A78', PURPLE = '#6E46A0', PALE = '#D5CBCB';
+  const sig = z => 1 / (1 + Math.exp(-z)), clamp = (x, a, b) => Math.min(b, Math.max(a, x));
+  function fit(cv, h){
+    const r = window.devicePixelRatio || 1;
+    cv.width = cv.clientWidth * r; cv.height = h * r; cv.style.height = h + 'px';
+    const ctx = cv.getContext('2d'); ctx.setTransform(r, 0, 0, r, 0, 0); return ctx;
+  }
+  /* ------------------------------------------------ drawing helpers */
+  function txt(c, s, x, y, col, size, al, bold){ c.font = (bold ? '600 ' : '') + (size || 12) + 'px sans-serif'; c.fillStyle = col || INK; c.textAlign = al || 'center'; c.textBaseline = 'middle'; c.fillText(s, x, y); }
+  /* a letter with an index: h, 3 or c, t − 1 */
+  function sym(c, a, i, x, y, col, size, al){
+    size = size || 13; c.textBaseline = 'middle'; c.textAlign = 'left'; const f1 = 'italic 600 ' + size + 'px serif', f2 = '600 ' + Math.round(size * 0.72) + 'px serif';
+    c.font = f1; const w1 = c.measureText(a).width; c.font = f2; const w2 = c.measureText(i).width, w = w1 + w2 + 1, x0 = al === 'left' ? x : al === 'right' ? x - w : x - w / 2;
+    c.fillStyle = col || INK; c.font = f1; c.fillText(a, x0, y); c.font = f2; c.fillText(i, x0 + w1 + 1, y + size * 0.3); return w;
+  }
+  function rbox(c, x, y, w, h, r, fill, stroke, lw, dash){
+    c.beginPath(); if(c.roundRect) c.roundRect(x, y, w, h, r); else c.rect(x, y, w, h);
+    if(fill){ c.fillStyle = fill; c.fill(); } if(stroke){ c.strokeStyle = stroke; c.lineWidth = lw || 1.2; c.setLineDash(dash || []); c.stroke(); c.setLineDash([]); }
+  }
+  function node(c, x, y, r, fill, stroke, lw, dash){ c.beginPath(); c.arc(x, y, r, 0, 2 * Math.PI); if(fill){ c.fillStyle = fill; c.fill(); } if(stroke){ c.strokeStyle = stroke; c.lineWidth = lw || 1.4; c.setLineDash(dash || []); c.stroke(); c.setLineDash([]); } }
+  /* a path of straight pieces with an arrowhead at its end */
+  function path(c, p, col, lw, head, dash){
+    c.strokeStyle = col; c.lineWidth = lw || 1.5; c.lineJoin = 'round'; c.setLineDash(dash || []); c.beginPath(); p.forEach((q, i) => i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1])); c.stroke(); c.setLineDash([]);
+    if(head === false) return; const n = p.length, [x1, y1] = p[n - 1], [x0, y0] = p[n - 2], a = Math.atan2(y1 - y0, x1 - x0), k = 6 + (lw || 1.5);
+    c.fillStyle = col; c.beginPath(); c.moveTo(x1, y1); c.lineTo(x1 - k * Math.cos(a - 0.42), y1 - k * Math.sin(a - 0.42)); c.lineTo(x1 - k * Math.cos(a + 0.42), y1 - k * Math.sin(a + 0.42)); c.closePath(); c.fill();
+  }
+  const tint = (hex, a) => { const n = parseInt(hex.slice(1), 16); return `rgba(${n >> 16},${n >> 8 & 255},${n & 255},${a})`; };
+  const subs = i => String(i).split('').map(q => '₀₁₂₃₄₅₆₇₈₉'[+q]).join('');
+  /* the RR intervals of three synthetic strips, in seconds */
+  const RR = {pause: [0.80, 0.82, 1.90, 0.80, 0.81, 0.79, 0.80, 0.82, 0.80, 0.81, 0.79, 0.80],
+              regular: [0.80, 0.81, 0.80, 0.79, 0.80, 0.80, 0.81, 0.80, 0.79, 0.80, 0.81, 0.80],
+              af: [0.62, 0.95, 0.48, 0.81, 0.54, 0.71, 1.02, 0.58, 0.66, 0.90, 0.51, 0.77]};
+
+  /* ================================================ a plain recurrent network */
+  const A = document.getElementById('anim-rnn');
+  if(A){
+    const cv = A.querySelector('canvas'), out = A.querySelector('.readout'), sl = A.querySelector('input.st'), su = A.querySelector('input.su'), play = A.querySelector('button.play');
+    const T = tr ? {top: 'Zamanda açılmış ağ: Aynı hücre her adımda yeniden kullanılmaktadır', topn: 'Zamanda açılmış ağ', cell: t => `${t}. adımda hücrenin içi`, next: i => `h${i} bir sonraki adımda önceki durum olarak kullanılmaktadır`, nextn: 'bir sonraki adıma', out: 'çıktı', layer: 'katmanı',
+                    step: (t, n) => `${t}. adım / ${n}`, left: (t, p) => t === 1 ? '' : `İlk girdinin 1. adımda bıraktığı izin yüzde ${p} kadarı kalmıştır.`, pause: (t, p) => t < 3 ? 'Duraklama henüz gelmemiştir.' : t === 3 ? '3. aralık bir duraklamadır; durum bu adımda yükselmektedir.' : `Duraklamanın 3. adımda bıraktığı izin yüzde ${p} kadarı kalmıştır.`, grow: 'Bu U değeriyle iz sönmemekte, durum yüksek bir düzeyde kalmaktadır.', play: 'Oynat', stop: 'Durdur'}
+                 : {top: 'The network unrolled in time: The same cell is used again at every step', topn: 'The network unrolled in time', cell: t => `The inside of the cell at step ${t}`, next: i => `h${i} is the previous state of the next step`, nextn: 'to the next step', out: 'output', layer: 'layer',
+                    step: (t, n) => `Step ${t} of ${n}`, left: (t, p) => t === 1 ? '' : `${p} percent of the trace that the first input left at step 1 is still there.`, pause: (t, p) => t < 3 ? 'The pause has not come yet.' : t === 3 ? 'Interval 3 is a pause, and the state rises at this step.' : `${p} percent of the trace that the pause left at step 3 is still there.`, grow: 'With this U the trace does not fade, and the state stays at a high level.', play: 'Play', stop: 'Stop'};
+    const EX = {one: {x: [1, 0, 0, 0, 0, 0, 0, 0, 0, 0], W: 0.8, b: 0, d: 0, bd: 0}, rr: {x: RR.pause.slice(0, 10), W: 0.8, b: -0.64, d: 2, bd: 2}};
+    let ex = 'one', timer = null;
+    const run = (x, W, U, b) => { const h = [0], a = [0]; x.forEach((v, i) => { a.push(W * v + U * h[i] + b); h.push(Math.tanh(a[i + 1])); }); return {h, a}; };
+    function draw(){
+      const E = EX[ex], x = E.x, n = x.length, U = +su.value, t = clamp(+sl.value, 1, n), {h, a} = run(x, E.W, U, E.b);
+      A.querySelector('.v-u').textContent = dec(U, 2); A.querySelector('.v-st').textContent = String(t);
+      const W = cv.clientWidth, nar = W < 640, H = nar ? 364 : 358, c = fit(cv, H); c.clearRect(0, 0, W, H);
+      /* the cells of all steps; on a narrow screen five of them around the current step */
+      const m = nar ? 5 : n, s = nar ? clamp(t - 2, 1, n - m + 1) : 1, x0 = nar ? 26 : 44, x1 = W - (nar ? 34 : 72), cw = (x1 - x0) / m, X = i => x0 + (i - s + 0.5) * cw, bw = Math.min(56, cw - 22), yb = 64, yc = 88, yi = 142, R = nar ? 15 : 16;
+      txt(c, nar ? T.topn : T.top, 8, 13, INK, 12, 'left', true);
+      rbox(c, X(t) - cw / 2 + 3, 24, cw - 6, 138, 8, tint(RED, 0.07));
+      for(let i = s; i < s + m; i++){
+        const cur = i === t, past = i <= t, col = cur ? RED : past ? BLUE : PALE, v = h[i], big = Math.abs(v);
+        if(past){ c.fillStyle = tint(v >= 0 ? BLUE : GOLD, 0.75); const q = big * 34; c.fillRect(X(i) - 7, yb - q, 14, q); }
+        path(c, [[X(i), yi - R], [X(i), yc + 18]], cur ? GOLD : past ? GREY : PALE, cur ? 2.4 : 1.4);
+        const xl = i === s ? x0 - (nar ? 18 : 30) : X(i - 1) + bw / 2 + 1;
+        path(c, [[xl, yc], [X(i) - bw / 2 - 2, yc]], cur ? BLUE : past ? GREY : PALE, cur ? 2.4 : 1.4);
+        rbox(c, X(i) - bw / 2, yc - 16, bw, 32, 7, past ? tint(v >= 0 ? BLUE : GOLD, 0.08 + 0.5 * big) : '#fff', col, cur ? 2.4 : 1.2, past ? null : [4, 3]);
+        if(past) txt(c, dec(v, 3), X(i), yc, INK, nar ? 11 : 12, 'center', cur); else sym(c, 'h', String(i), X(i), yc - 1, GREY, 13);
+        node(c, X(i), yi, R, cur ? '#FFF4E8' : '#fff', cur ? GOLD : past ? GREY : PALE, cur ? 2.4 : 1.2); txt(c, dec(x[i - 1], E.d), X(i), yi, past ? INK : GREY, E.d ? 10.5 : 12, 'center', cur);
+        /* the same two weights at every step */
+        txt(c, 'W', X(i) + (cur ? 9 : 7), (yi - R + yc + 18) / 2, cur ? GOLD : past ? GREY : PALE, cur ? 12.5 : 10.5, 'left', cur); txt(c, 'U', (xl + X(i) - bw / 2) / 2 - 2, yc - 11, cur ? BLUE : past ? GREY : PALE, cur ? 12.5 : 10.5, 'center', cur);
+      }
+      if(s === 1) sym(c, 'h', '0', x0 - (nar ? 15 : 33), yc + 13, GREY, 12); else txt(c, '…', x0 - 14, yc + 12, GREY, 13);
+      sym(c, 'x', 't', nar ? 9 : 16, yi, GREY, 13);
+      const last = s + m - 1; path(c, [[X(last) + bw / 2 + 1, yc], [W - (nar ? 10 : 52), yc]], last === n && t === n ? BLUE : PALE, 1.6);
+      if(last === n && !nar){ txt(c, T.out, W - 27, yc - 7, t === n ? INK : GREY, 11); txt(c, T.layer, W - 27, yc + 7, t === n ? INK : GREY, 11); }
+      /* the inside of the cell */
+      const y0 = 172, ph = H - y0 - 6, yh = y0 + 76, yx = y0 + 146, ym = (yh + yx) / 2;
+      rbox(c, 4, y0, W - 8, ph, 10, '#FCF8F7', '#E7D9D7', 1); txt(c, T.cell(t), 14, y0 + 16, RED, 12.5, 'left', true);
+      const xa = nar ? 30 : W * 0.09, xb = nar ? 100 : W * 0.27, xs = nar ? W * 0.555 : W * 0.5, xt = nar ? W * 0.725 : W * 0.68, xo = nar ? W - 32 : W * 0.88, rn = nar ? 19 : 25, mw = nar ? 66 : 110, tw = nar ? 46 : 84;
+      const ph0 = U * h[t - 1], px = E.W * x[t - 1];
+      path(c, [[xa + rn, yh], [xb - mw / 2 - 2, yh]], BLUE, 2); path(c, [[xa + rn, yx], [xb - mw / 2 - 2, yx]], GOLD, 2);
+      path(c, [[xb + mw / 2, yh], [xs - 40 * (nar ? 0.4 : 1), yh], [xs - rn * 0.72, ym - rn * 0.72]], BLUE, 2); path(c, [[xb + mw / 2, yx], [xs - 40 * (nar ? 0.4 : 1), yx], [xs - rn * 0.72, ym + rn * 0.72]], GOLD, 2);
+      path(c, [[xs + rn, ym], [xt - tw / 2 - 2, ym]], INK, 2); path(c, [[xt + tw / 2, ym], [xo - rn - 2, ym]], RED, 2.4);
+      /* back to the next step */
+      path(c, [[xo, ym - rn], [xo, y0 + 34], [xa, y0 + 34], [xa, yh - rn - 2]], GREY, 1.4, true, [5, 4]); txt(c, nar ? T.nextn : T.next(subs(t)), (xa + xo) / 2, y0 + (nar ? 45 : 25), GREY, 11);
+      node(c, xa, yh, rn, tint(BLUE, 0.14), BLUE, 1.8); txt(c, dec(h[t - 1], 3), xa, yh, INK, nar ? 10.5 : 13, 'center', true); node(c, xa, yx, rn, '#FFF4E8', GOLD, 1.8); txt(c, dec(x[t - 1], E.d), xa, yx, INK, nar ? 11 : 13, 'center', true);
+      sym(c, 'h', String(t - 1), nar ? xa - rn + 1 : xa - rn - 8, nar ? yh + rn + 9 : yh, BLUE, 14, nar ? 'left' : 'right'); sym(c, 'x', String(t), nar ? xa - rn + 1 : xa - rn - 8, nar ? yx + rn + 9 : yx, GOLD, 14, nar ? 'left' : 'right');
+      rbox(c, xb - mw / 2, yh - 16, mw, 32, 7, '#fff', BLUE, 1.6); txt(c, (nar ? '×' : '× U = ') + ' ' + dec(U, 2), xb, yh, INK, nar ? 11.5 : 13); rbox(c, xb - mw / 2, yx - 16, mw, 32, 7, '#fff', GOLD, 1.6); txt(c, (nar ? '×' : '× W = ') + ' ' + dec(E.W, 2), xb, yx, INK, nar ? 11.5 : 13);
+      if(nar){ txt(c, 'U', xb, yh - 23, BLUE, 11, 'center', true); txt(c, 'W', xb, yx + 24, GOLD, 11, 'center', true); }
+      else { txt(c, dec(ph0, 3), (xb + mw / 2 + xs - 40) / 2, yh - 10, BLUE, 12); txt(c, dec(px, 3), (xb + mw / 2 + xs - 40) / 2, yx + 12, GOLD, 12); }
+      node(c, xs, ym, rn, '#fff', INK, 1.8); txt(c, '+', xs, ym, INK, nar ? 18 : 22, 'center', true); if(E.b){ path(c, [[xs, ym + rn + 24], [xs, ym + rn + 2]], GREY, 1.4); txt(c, 'b = ' + dec(E.b, 2), xs, ym + rn + 32, GREY, 11); }
+      if(!nar) txt(c, dec(a[t], 3), (xs + rn + xt - tw / 2) / 2, ym - 12, INK, 12);
+      /* the hyperbolic tangent with the current sum on it */
+      const th2 = nar ? 40 : 58; rbox(c, xt - tw / 2, ym - th2 / 2, tw, th2, 7, '#fff', INK, 1.6); const q = z => [xt + clamp(z, -2.6, 2.6) / 2.6 * (tw / 2 - 5), ym - Math.tanh(z) * (th2 / 2 - 6)];
+      c.strokeStyle = PALE; c.lineWidth = 1; c.beginPath(); c.moveTo(xt - tw / 2 + 4, ym); c.lineTo(xt + tw / 2 - 4, ym); c.moveTo(xt, ym - th2 / 2 + 4); c.lineTo(xt, ym + th2 / 2 - 4); c.stroke();
+      c.strokeStyle = BLUE; c.lineWidth = 1.8; c.beginPath(); for(let z = -2.6; z <= 2.61; z += 0.1){ const p = q(z); z <= -2.6 ? c.moveTo(p[0], p[1]) : c.lineTo(p[0], p[1]); } c.stroke(); const pt = q(a[t]); node(c, pt[0], pt[1], 4, RED); txt(c, 'tanh', xt, ym + th2 / 2 + 11, INK, 11.5);
+      node(c, xo, ym, rn, tint(h[t] >= 0 ? BLUE : GOLD, 0.08 + 0.5 * Math.abs(h[t])), RED, 2.4); txt(c, dec(h[t], 3), xo, ym, INK, nar ? 10.5 : 13, 'center', true); sym(c, 'h', String(t), xo, ym + rn + 11, RED, 15);
+      /* the same calculation in numbers */
+      const k0 = ex === 'one' ? 1 : 3, ref = ex === 'one' ? h : h.map((v, i) => v - run(x.map((z, j) => j === 2 ? 0.8 : z), E.W, U, E.b).h[i]), share = t > k0 ? ref[t] / ref[k0] : 0, p = dec(100 * share, share < 0.0995 ? 1 : 0), say = share >= 0.995 ? T.grow : (ex === 'one' ? T.left : T.pause)(t, p);
+      out.textContent = `${T.step(t, n)}\n` + `h${subs(t)} = tanh(W × x${subs(t)} + U × h${subs(t - 1)} + b)\n` + `   = tanh(${dec(E.W, 2)} × ${dec(x[t - 1], E.d)} + ${dec(U, 2)} × ${fac(h[t - 1], 3)}${E.b ? add(E.b, 2) : ' + 0'}) = tanh(${dec(a[t], 3)}) = ${dec(h[t], 3)}` + (say ? '\n' + say : '');
+    }
+    const stop = () => { if(timer){ clearInterval(timer); timer = null; play.textContent = T.play; } };
+    A.querySelectorAll('button.ex').forEach(b => b.addEventListener('click', () => { stop(); ex = b.dataset.k; A.querySelectorAll('button.ex').forEach(q => q.classList.toggle('on', q === b)); sl.value = '1'; draw(); }));
+    A.querySelector('button.prev').addEventListener('click', () => { stop(); sl.value = String(Math.max(1, +sl.value - 1)); draw(); });
+    A.querySelector('button.next').addEventListener('click', () => { stop(); sl.value = String(Math.min(+sl.max, +sl.value + 1)); draw(); });
+    play.addEventListener('click', () => { if(timer){ stop(); return; } if(+sl.value >= +sl.max) sl.value = '1'; else sl.value = String(+sl.value + 1); draw(); play.textContent = T.stop;
+      timer = setInterval(() => { sl.value = String(+sl.value + 1); draw(); if(+sl.value >= +sl.max) stop(); }, 1100); });
+    sl.addEventListener('input', () => { stop(); draw(); }); su.addEventListener('input', draw); window.addEventListener('resize', draw); draw();
+  }
+
+  /* ================================================ an LSTM cell */
+  const B = document.getElementById('anim-lstm');
+  if(B){
+    const cv = B.querySelector('canvas'), out = B.querySelector('.readout'), sl = B.querySelector('input.st'), sb = B.querySelector('input.sb'), play = B.querySelector('button.play');
+    const T = tr ? {strip: 'Ritim şeridi ve RR aralıkları (s)', cell: t => `${t}. aralıkta hücrenin içi`, f: 'unutma kapısı', i: 'girdi kapısı', g: 'aday bellek', o: 'çıktı kapısı', fn: 'unutma', in: 'girdi', gn: 'aday', on: 'çıktı',
+                    c: 'hücre durumu c', h: 'durum h', r: 'basit ağın durumu', cn: 'c', hn: 'h', rn: 'basit ağ', step: (t, n, x) => `${t}. aralık / ${n}: x${subs(t)} = ${x} s`, play: 'Oynat', stop: 'Durdur'}
+                 : {strip: 'Rhythm strip and its RR intervals (s)', cell: t => `The inside of the cell at interval ${t}`, f: 'forget gate', i: 'input gate', g: 'candidate memory', o: 'output gate', fn: 'forget', in: 'input', gn: 'cand.', on: 'output',
+                    c: 'cell state c', h: 'state h', r: 'state of the plain network', cn: 'c', hn: 'h', rn: 'plain net', step: (t, n, x) => `Interval ${t} of ${n}: x${subs(t)} = ${x} s`, play: 'Play', stop: 'Stop'};
+    /* the weights of the gates are those of the formula guide; the candidate is 0 at an interval of 0.80 s */
+    const G = {f: [1.0, 0.5, 2.0], i: [2.0, 0.5, -1.0], o: [1.0, 1.0, 0.0], g: [2.0, 0.0, -1.6]};
+    const COL = {1: BLUE, 2: TEAL, 3: RED, 4: PURPLE};
+    let ex = 'pause', stage = 0, timer = null;
+    function run(x, bf){
+      const S = [{c: 0, h: 0, r: 0}];
+      x.forEach((v, k) => { const p = S[k], lin = (w, b) => w[0] * v + w[1] * p.h + b, zf = lin(G.f, bf), zi = lin(G.i, G.i[2]), zo = lin(G.o, G.o[2]), zg = lin(G.g, G.g[2]);
+        const f = sig(zf), i = sig(zi), o = sig(zo), g = Math.tanh(zg), cc = f * p.c + i * g; S.push({x: v, zf, zi, zo, zg, f, i, o, g, keep: f * p.c, write: i * g, c: cc, h: o * Math.tanh(cc), r: Math.tanh(0.8 * v + 0.5 * p.r - 0.64)}); });
+      return S;
+    }
+    const wave = (t, af) => { const g = (a, m, s) => a * Math.exp(-0.5 * ((t - m) / s) * ((t - m) / s)); return (af ? 0 : g(0.13, -0.16, 0.024)) + g(-0.1, -0.028, 0.009) + g(1, 0, 0.012) + g(-0.22, 0.03, 0.011) + g(0.27, 0.25, 0.045); };
+    function draw(){
+      const x = RR[ex], n = x.length, t = clamp(+sl.value, 1, n), bf = +sb.value, S = run(x, bf), q = S[t], p = S[t - 1], on = k => stage === 0 || stage >= k, act = k => stage === 0 || stage === k;
+      B.querySelector('.v-st').textContent = String(t); B.querySelector('.v-b').textContent = dec(bf, 1);
+      const W = cv.clientWidth, nar = W < 640, y1 = nar ? 78 : 92, ph = nar ? 284 : 292, H = y1 + ph + 118, c = fit(cv, H); c.clearRect(0, 0, W, H);
+      /* the strip */
+      const r = [0]; x.forEach(v => r.push(r[r.length - 1] + v)); const tot = r[n] + 0.7, XT = z => 8 + (z + 0.3) / tot * (W - 16), yb = nar ? 62 : 74, amp = nar ? 30 : 40;
+      txt(c, T.strip, 8, 11, INK, 12, 'left', true);
+      c.fillStyle = tint(GOLD, 0.16); c.fillRect(XT(r[t - 1]), 21, XT(r[t]) - XT(r[t - 1]), y1 - 26);
+      c.strokeStyle = INK; c.lineWidth = 1.3; c.beginPath(); for(let k = 0; k <= 1400; k++){ const z = -0.3 + k / 1400 * tot; let v = ex === 'af' ? 0.035 * Math.sin(2 * Math.PI * 6.1 * z) + 0.025 * Math.sin(2 * Math.PI * 7.9 * z + 1) : 0; for(let j = 0; j <= n; j++) if(Math.abs(z - r[j]) < 0.5) v += wave(z - r[j], ex === 'af'); const X = XT(z), Y = yb - v * amp; k ? c.lineTo(X, Y) : c.moveTo(X, Y); } c.stroke();
+      x.forEach((v, k) => { const w = XT(r[k + 1]) - XT(r[k]), cur = k + 1 === t; if(cur || w > 34) txt(c, dec(v, 2), clamp((XT(r[k]) + XT(r[k + 1])) / 2, 16, W - 16), cur ? 29 : 31, cur ? GOLD : GREY, cur ? 13 : 10.5, 'center', cur); });
+      /* the cell */
+      rbox(c, 4, y1, W - 8, ph, 10, '#FCF8F7', '#E7D9D7', 1); txt(c, T.cell(t), 14, y1 + 15, RED, 12.5, 'left', true);
+      const R = nar ? 17 : 25, xl = nar ? 26 : 48, xr = W - xl, bw = nar ? 43 : 92, bh = nar ? 36 : 42, fs = nar ? 10.5 : 13, yC = y1 + (nar ? 62 : 68), yM = y1 + 116, yG = y1 + 172, yH = y1 + 228, yX = y1 + ph - R - 3;
+      const Xx = nar ? 50 : W * 0.125, Xf = nar ? W * 0.245 : W * 0.225, Xi = nar ? W * 0.40 : W * 0.385, Xg = nar ? W * 0.555 : W * 0.53, Xo = nar ? W * 0.71 : W * 0.69, Xh = nar ? W * 0.845 : W * 0.835, nr = nar ? 9 : 12;
+      const col = k => on(k) ? (act(k) ? COL[k] : tint(COL[k], 0.5)) : PALE, lw = k => act(k) ? 2.4 : 1.5, val = (k, v) => on(k) ? dec(v, 3) : '';
+      const op = (X, Y, s, k) => { node(c, X, Y, nr, '#fff', col(k), lw(k)); txt(c, s, X, Y + (s === '×' ? 0.5 : 0), on(k) ? INK : GREY, nar ? 13 : 17, 'center', true); };
+      /* the cell state runs along the top: it is multiplied once and added to once */
+      path(c, [[xl + R, yC], [Xf - nr - 2, yC]], tint(RED, 0.55), nar ? 3.4 : 5, false); path(c, [[Xf + nr, yC], [Xg - nr - 3, yC]], col(1), nar ? 3.4 : 5); path(c, [[Xg + nr, yC], [xr - R - 3, yC]], col(3), nar ? 3.4 : 5);
+      /* the input and the previous state go to every gate */
+      path(c, [[xl + R, yH], [Xo, yH]], GREY, 1.8, false); path(c, [[Xx, yX - R], [Xx, yH]], GOLD, 1.8);
+      [[Xf, 1], [Xi, 2], [Xg, 2], [Xo, 4]].forEach(([X, k]) => { path(c, [[X, yH], [X, yG + bh / 2 + 2]], act(k) ? COL[k] : GREY, act(k) ? 2 : 1.3); });
+      path(c, [[Xf, yG - bh / 2], [Xf, yC + nr + 2]], col(1), lw(1));
+      path(c, [[Xi, yG - bh / 2], [Xi, yM], [Xg - nr - 2, yM]], col(2), lw(2)); path(c, [[Xg, yG - bh / 2], [Xg, yM + nr + 2]], col(2), lw(2)); path(c, [[Xg, yM - nr], [Xg, yC + nr + 2]], col(2), lw(2));
+      path(c, [[Xh, yC], [Xh, yM - 16]], col(4), lw(4)); path(c, [[Xh, yM + 14], [Xh, yG - nr - 2]], col(4), lw(4)); path(c, [[Xo + bw / 2, yG], [Xh - nr - 2, yG]], col(4), lw(4)); path(c, [[Xh, yG + nr], [Xh, yH], [xr - R - 2, yH]], col(4), lw(4));
+      /* the gates fill with their value */
+      const gate = (X, k, s, v, name, signed) => { rbox(c, X - bw / 2, yG - bh / 2, bw, bh, 7, '#fff'); if(on(k)){ c.save(); c.beginPath(); if(c.roundRect) c.roundRect(X - bw / 2, yG - bh / 2, bw, bh, 7); else c.rect(X - bw / 2, yG - bh / 2, bw, bh); c.clip();
+          if(signed){ c.fillStyle = tint(v >= 0 ? COL[k] : GOLD, 0.34); const q0 = Math.abs(v) * bh / 2; c.fillRect(X - bw / 2, v >= 0 ? yG - q0 : yG, bw, q0); } else { c.fillStyle = tint(COL[k], 0.3); c.fillRect(X - bw / 2, yG + bh / 2 - v * bh, bw, v * bh); } c.restore(); }
+        rbox(c, X - bw / 2, yG - bh / 2, bw, bh, 7, null, on(k) ? col(k) : PALE, lw(k)); if(nar){ txt(c, s, X, yG - 8, on(k) ? INK : GREY, 10.5); txt(c, val(k, v), X, yG + 7, INK, 10.5, 'center', true); } else { txt(c, s, X - bw / 2 + 9, yG, on(k) ? INK : GREY, 13, 'left'); txt(c, val(k, v), X + bw / 2 - 8, yG, INK, 13.5, 'right', true); }
+        txt(c, name, X, yH + (nar ? 12 : 15), act(k) ? COL[k] : GREY, nar ? 10 : 12, 'center', act(k)); };
+      gate(Xf, 1, 'σ', q.f, nar ? T.fn : T.f); gate(Xi, 2, 'σ', q.i, nar ? T.in : T.i); gate(Xg, 2, 'tanh', q.g, nar ? T.gn : T.g, true); gate(Xo, 4, 'σ', q.o, nar ? T.on : T.o);
+      op(Xf, yC, '×', 1); op(Xg, yM, '×', 2); op(Xg, yC, '+', 3); op(Xh, yG, '×', 4);
+      const tw = nar ? 40 : 58; rbox(c, Xh - tw / 2, yM - 14, tw, 28, 7, '#fff', col(4), lw(4)); txt(c, 'tanh', Xh, yM, on(4) ? INK : GREY, nar ? 10.5 : 12.5);
+      /* the numbers on the way */
+      if(!nar){ if(on(1)) txt(c, `${dec(q.f, 3)} × ${fac(p.c, 3)} = ${dec(q.keep, 3)}`, (Xf + Xg) / 2, yC - 13, act(1) ? BLUE : GREY, 12); if(on(2)) txt(c, dec(q.write, 3), Xg + 9, (yM + yC) / 2 + 2, act(2) ? TEAL : GREY, 12, 'left'); if(on(4)) txt(c, dec(Math.tanh(q.c), 3), Xh + 9, (yM + yG) / 2 + 2, act(4) ? PURPLE : GREY, 12, 'left'); }
+      /* the numbers of the four operations */
+      const badge = (X, Y, k) => { node(c, X, Y, nar ? 7.5 : 9, act(k) ? COL[k] : on(k) ? tint(COL[k], 0.5) : PALE); txt(c, String(k), X, Y + 0.5, '#fff', nar ? 10 : 11.5, 'center', true); };
+      badge(Xf - (nar ? 14 : 22), yC + (nar ? 20 : 24), 1); badge(Xi + (nar ? 11 : 16), yM + (nar ? 14 : 18), 2); badge(Xg + (nar ? 13 : 20), yC - (nar ? 13 : 17), 3); badge(Xh + (nar ? 15 : 22), yG + (nar ? 15 : 20), 4);
+      const ring = (X, Y, v, a, i, C0, show, up) => { node(c, X, Y, R, show ? tint(v >= 0 ? C0 : GOLD, 0.1 + 0.45 * Math.min(1, Math.abs(v))) : '#fff', show ? C0 : PALE, 2, show ? null : [4, 3]); if(show) txt(c, dec(v, 3), X, Y, INK, fs, 'center', true); sym(c, a, String(i), X, Y + (up ? -1 : 1) * (R + (nar ? 8 : 10)), show ? C0 : GREY, nar ? 13 : 15); };
+      ring(xl, yC, p.c, 'c', t - 1, RED, true, true); ring(xl, yH, p.h, 'h', t - 1, PURPLE, true, true); ring(xr, yC, q.c, 'c', t, RED, on(3), true); ring(xr, yH, q.h, 'h', t, PURPLE, on(4), true);
+      node(c, Xx, yX, R, '#FFF4E8', GOLD, 2); txt(c, dec(q.x, 2), Xx, yX, INK, fs, 'center', true); sym(c, 'x', String(t), Xx + R + 6, yX, GOLD, nar ? 13 : 15, 'left');
+      /* the two states of the LSTM and the state of the plain network over the intervals */
+      const g0 = y1 + ph + 24, gh = 78, gx = 34, gw = W - gx - 12, m = Math.max(1, ...S.map(z => Math.abs(z.c))), X = k => gx + k / n * gw, Y = v => g0 + gh / 2 - v / m * (gh / 2 - 2);
+      c.font = '10.5px sans-serif'; [m, 0, -m].forEach(v => { c.strokeStyle = '#E4DCDC'; c.lineWidth = 1; c.beginPath(); c.moveTo(gx, Y(v)); c.lineTo(W - 12, Y(v)); c.stroke(); txt(c, dec(v, m > 1 ? 1 : 0), gx - 6, Y(v), GREY, 10.5, 'right'); });
+      for(let k = 1; k <= n; k++) txt(c, String(k), X(k), g0 + gh + 8, k === t ? INK : GREY, 10.5, 'center', k === t);
+      c.fillStyle = tint(GOLD, 0.16); c.fillRect(X(t) - 5, g0, 10, gh);
+      /* the course over the whole strip stays in the background */
+      [['r', GREY, 1.3, [5, 4]], ['h', PURPLE, 1.6, null], ['c', RED, 2, null]].forEach(([key, C0, w, d]) => { c.strokeStyle = tint(C0, 0.28); c.lineWidth = w; c.setLineDash(d || []); c.beginPath(); for(let k = t - 1; k <= n; k++) k > t - 1 ? c.lineTo(X(k), Y(S[k][key])) : c.moveTo(X(k), Y(S[k][key])); c.stroke(); c.setLineDash([]); });
+      [['r', GREY, 1.6, [5, 4]], ['h', PURPLE, 2, null], ['c', RED, 2.6, null]].forEach(([key, C0, w, d]) => { const l = key === 'c' && !on(3) || key === 'h' && !on(4) ? t - 1 : t; c.strokeStyle = C0; c.lineWidth = w; c.setLineDash(d || []); c.beginPath(); for(let k = 0; k <= l; k++) k ? c.lineTo(X(k), Y(S[k][key])) : c.moveTo(X(0), Y(0)); c.stroke(); c.setLineDash([]); node(c, X(l), Y(S[l][key]), 3.4, C0); });
+      let lx = gx; [[nar ? T.cn : T.c, RED], [nar ? T.hn : T.h, PURPLE], [nar ? T.rn : T.r, GREY]].forEach(([s, C0], k) => { c.strokeStyle = C0; c.lineWidth = 2.4; c.setLineDash(k === 2 ? [5, 4] : []); c.beginPath(); c.moveTo(lx, g0 - 10); c.lineTo(lx + 18, g0 - 10); c.stroke(); c.setLineDash([]); txt(c, s, lx + 23, g0 - 10, INK, 11.5, 'left'); lx += 23 + c.measureText(s).width + 18; });
+      /* the four operations in numbers */
+      const lin = (w, b) => `${dec(w[0], 1)} × ${dec(q.x, 2)}${w[1] ? `${add(w[1], 1)} × ${fac(p.h, 3)}` : ''}${b ? add(b, 1) : ''}`, mk = k => stage === k ? '▶ ' : '   ';
+      const L4 = [`${mk(1)}1. f${subs(t)} = σ(${lin(G.f, bf)}) = σ(${dec(q.zf, 3)}) = ${dec(q.f, 3)}`,
+        `${mk(2)}2. i${subs(t)} = σ(${lin(G.i, G.i[2])}) = ${dec(q.i, 3)}\n      c̃${subs(t)} = tanh(${lin(G.g, G.g[2])}) = ${dec(q.g, 3)}`,
+        `${mk(3)}3. c${subs(t)} = f × c${subs(t - 1)} + i × c̃ = ${dec(q.f, 3)} × ${fac(p.c, 3)} + ${dec(q.i, 3)} × ${fac(q.g, 3)} = ${dec(q.c, 3)}`,
+        `${mk(4)}4. o${subs(t)} = σ(${lin(G.o, 0)}) = ${dec(q.o, 3)}\n      h${subs(t)} = o × tanh(c${subs(t)}) = ${dec(q.o, 3)} × ${fac(Math.tanh(q.c), 3)} = ${dec(q.h, 3)}`];
+      out.textContent = [T.step(t, n, dec(q.x, 2))].concat(stage ? L4.slice(0, stage) : L4).join('\n');
+      B.querySelectorAll('button.stage').forEach(b => b.classList.toggle('on', +b.dataset.k === stage));
+    }
+    const stop = () => { if(timer){ clearInterval(timer); timer = null; play.textContent = T.play; } }, go = v => { sl.value = String(clamp(v, 1, +sl.max)); draw(); };
+    B.querySelectorAll('button.ex').forEach(b => b.addEventListener('click', () => { stop(); ex = b.dataset.k; B.querySelectorAll('button.ex').forEach(q => q.classList.toggle('on', q === b)); draw(); }));
+    B.querySelectorAll('button.stage').forEach(b => b.addEventListener('click', () => { stop(); stage = +b.dataset.k; draw(); }));
+    B.querySelector('button.next').addEventListener('click', () => { stop(); if(stage === 0 || stage === 4){ if(stage === 4) sl.value = String(+sl.value >= +sl.max ? 1 : +sl.value + 1); stage = 1; } else stage += 1; draw(); });
+    play.addEventListener('click', () => { if(timer){ stop(); return; } stage = 0; go(+sl.value >= +sl.max ? 1 : +sl.value + 1); play.textContent = T.stop; timer = setInterval(() => { go(+sl.value + 1); if(+sl.value >= +sl.max) stop(); }, 1000); });
+    sl.addEventListener('input', () => { stop(); draw(); }); sb.addEventListener('input', draw); window.addEventListener('resize', draw); draw();
+  }
+
 })();
 </script><script>/* 3D story of the case of the week: stylised people in a small clinic, step by step.
    Every container <div class="scene story" data-story="w01"> holds a JSON script with the

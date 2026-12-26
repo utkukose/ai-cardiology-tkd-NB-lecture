@@ -4516,11 +4516,11 @@ IEEE Kıdemli Üyesi, ACM Profesyonel Üyesi</p>
     out.textContent = lines.join('\n');
   }
   let shown = 1, timer = null;
-  const stop = () => { if(timer){ clearInterval(timer); timer = null; } };
+  const playB = root.querySelector('.bs-play'), label = playB.textContent, stop = () => { if(timer){ clearInterval(timer); timer = null; playB.textContent = label; } };
   const show = k => { shown = k; if(k >= 2 && !draw) newDraw(); draw_(k); };
   root.querySelector('.bs-next').addEventListener('click', () => { stop(); show(shown >= 4 ? 1 : shown + 1); });
   root.querySelector('.bs-all').addEventListener('click', () => { stop(); show(4); });
-  root.querySelector('.bs-play').addEventListener('click', () => { stop(); show(1); timer = setInterval(() => { if(shown >= 4){ stop(); return; } show(shown + 1); }, 1600); });
+  playB.addEventListener('click', () => { if(timer){ stop(); return; } show(1); playB.textContent = L === 'tr' ? 'Durdur' : 'Stop'; timer = setInterval(() => { show(shown + 1); if(shown >= 4) stop(); }, 1600); });
   root.querySelector('.bs-new').addEventListener('click', () => { stop(); newDraw(); show(Math.max(2, Math.min(shown, 3))); });
   window.addEventListener('resize', () => draw_(shown));
   show(1);

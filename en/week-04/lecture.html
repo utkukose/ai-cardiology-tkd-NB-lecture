@@ -4094,7 +4094,7 @@ three/build/three.module.js:
 <h2 id="topic-1">Topic 1: Models pretrained on ImageNet (EfficientNet, DenseNet)</h2>
 <p><i>ImageNet</i> is a large collection of photographs labelled by the objects they show [<a href="#ref-1">1</a>]. Its best-known part, the data of the ImageNet Large Scale Visual Recognition Challenge, holds about 1.28 million training photographs of 1,000 classes, from breeds of dogs to musical instruments, and 50,000 photographs for validation [<a href="#ref-2">2</a>]. A network trained on these photographs has seen more images than any cardiac data set will ever hold. <i>Transfer learning</i> reuses its weights for a new task: A network that was <i>pretrained</i> on ImageNet starts the new task with weights that already describe images.</p>
 <p>Why should photographs of dogs help with the heart? The layers of a convolutional network learn in steps. The first layers respond to edges, lines and contrasts, the middle ones to textures and simple shapes, and only the last ones to the parts of the objects of ImageNet. Yosinski and colleagues measured how far each layer carries over to another task: The features of the first layers are general, and those of the last layers grow specific to the classes the network was trained on [<a href="#ref-3">3</a>]. A cine MR slice or an echocardiogram is also made of edges, textures and shapes. The general layers can therefore be kept, and only the specific end of the network has to be learned again.</p>
-<div class="box databox data" id="data-acdc"><p class="t"><span class="dtag">Data set</span> ACDC from Week 3</p><p>The examples of the first part of the week use the cine MR slices of ACDC, the data set that Week 3 presented. The figure below follows a middle slice of patient 134 through the network. The later experiments of this part use the 90 patients of the groups NOR, DCM and HCM with the split of Week 3.</p><dl class="facts"><div><dt>Patients</dt><dd>90 in the groups NOR, DCM and HCM, 30 in each</dd></div><div><dt>Split</dt><dd>45 training, 15 validation and 30 test patients, as in Week 3</dd></div><div><dt>Files</dt><dd>Downloaded from the database of ACDC with the list <code>data/acdc/acdc_files.csv</code></dd></div><div><dt>Licence</dt><dd>CC BY-NC-SA 4.0</dd></div></dl><p class="dlinks"><a href="https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-03/lecture.html#data-acdc">ACDC on the lecture page of Week 3 ↗</a> · <a href="https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/data.html?f=data/acdc/acdc_files.csv">The list of files in the repository of the course ↗</a></p></div>
+<div class="box databox data" id="data-acdc"><p class="t"><span class="dtag">Data set</span> ACDC from Week 3</p><p>The examples of the first part of the week use the cine MR slices of ACDC, the data set that Week 3 presented. The figure below follows a middle slice of patient 134 through the network. The later experiments of this part use the 90 patients of the groups NOR, DCM and HCM with the split of Week 3.</p><dl class="facts"><div><dt>Patients</dt><dd>90 in the groups NOR, DCM and HCM, 30 in each</dd></div><div><dt>Split</dt><dd>45 training, 15 validation and 30 test patients, as in Week 3</dd></div><div><dt>Files</dt><dd>Downloaded from the public copy on Hugging Face with the list <code>data/acdc/acdc_files.csv</code></dd></div><div><dt>Licence</dt><dd>CC BY-NC-SA 4.0</dd></div></dl><p class="dlinks"><a href="https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/week-03/lecture.html#data-acdc">ACDC on the lecture page of Week 3 ↗</a> · <a href="https://utkukose.github.io/ai-cardiology-tkd-NB-lecture/en/data.html?f=data/acdc/acdc_files.csv">The list of files in the repository of the course ↗</a></p></div>
 <figure><img src="figures/w04_features.png" alt="The figure shows what the body of EfficientNet-B0, learned on photographs, computes from the middle slice of patient 134 of ACDC: the six most active maps of stages 1, 2 and 4. The maps of stage 1, at 64 × 64 pixels, follow edges and the border of the blood pool. At stage 2, with 32 × 32 pixels, they respond to textures, and at stage 4 each of the 8 × 8 pixels covers a large part of the slice. Images: ACDC, CC BY-NC-SA 4.0." width="1491" height="825" loading="lazy"><figcaption>The figure shows what the body of EfficientNet-B0, learned on photographs, computes from the middle slice of patient 134 of ACDC: the six most active maps of stages 1, 2 and 4. The maps of stage 1, at 64 × 64 pixels, follow edges and the border of the blood pool. At stage 2, with 32 × 32 pixels, they respond to textures, and at stage 4 each of the 8 × 8 pixels covers a large part of the slice. Images: ACDC, CC BY-NC-SA 4.0.</figcaption></figure>
 <div class="box everyday"><p class="t">In everyday life: An experienced echocardiographer and a new machine</p><p>An echocardiographer who moves to a machine of another vendor does not learn anatomy, contrast and the shape of the ventricle again. A short adaptation to the new controls and to the look of the images is enough. Transfer learning keeps what was learned in general and adapts only what is specific to the new task.</p></div>
 <h3 id="efficientnet">EfficientNet: Depth, width and resolution together</h3>
@@ -4452,7 +4452,7 @@ IEEE Senior Member, ACM Professional Member</p>
     const KS = D.ks;
     function draw(){
       const sel = KS[+sl.value];
-      const W = cv.clientWidth, H = 314, ctx = fit(cv, H), x0 = 46, x1 = W - 16, y0 = 14, y1 = H - 78;
+      const W = cv.clientWidth, nar = W < 480, H = nar ? 340 : 314, ctx = fit(cv, H), x0 = 46, x1 = W - 16, y0 = 14, y1 = H - (nar ? 104 : 78);
       const X = i => x0 + (i + 0.5) / KS.length * (x1 - x0), Y = v => y1 - (v - 0.2) / 0.8 * (y1 - y0);
       ctx.clearRect(0, 0, W, H); ctx.font = '11px sans-serif';
       ctx.fillStyle = 'rgba(185,120,19,0.10)'; const bw = (x1 - x0) / KS.length; ctx.fillRect(X(+sl.value) - bw / 2, y0, bw, y1 - y0);
@@ -4467,8 +4467,9 @@ IEEE Senior Member, ACM Professional Member</p>
         ctx.fillStyle = color;
         D.results.forEach(r => { const i = KS.indexOf(r.k); ctx.globalAlpha = 0.55; ctx.beginPath(); ctx.arc(X(i) + (j - 1.5) * 5, Y(r[m]), 2.6, 0, 2 * Math.PI); ctx.fill(); });
         ctx.globalAlpha = 1;
-        ctx.fillRect(x0 + (j % 2) * (x1 - x0) / 2, H - 22 + Math.floor(j / 2) * 12 - 8, 10, 3);
-        ctx.fillStyle = INK; ctx.textAlign = 'left'; ctx.fillText(T[m], x0 + (j % 2) * (x1 - x0) / 2 + 14, H - 22 + Math.floor(j / 2) * 12 - 4);
+        const lx = nar ? x0 : x0 + (j % 2) * (x1 - x0) / 2, ly = nar ? H - 48 + j * 13 : H - 22 + Math.floor(j / 2) * 12;
+        ctx.fillRect(lx, ly - 8, 10, 3);
+        ctx.fillStyle = INK; ctx.textAlign = 'left'; ctx.fillText(T[m], lx + 14, ly - 4);
       });
       const rows = D.results.filter(x => x.k === sel);
       out.textContent = `${T.k}: ${sel} · ${rows.length > 1 ? rows.length + ' ' + T.draws : T.one}\n` + M.map(([m]) => {
@@ -4500,8 +4501,12 @@ IEEE Senior Member, ACM Professional Member</p>
         ctx.fillStyle = 'rgba(138,138,138,0.35)'; ctx.fillRect(x0, y, X(a0) - x0, 18);
         ctx.fillStyle = name === 'EDV' ? BLUE : RED; ctx.fillRect(x0, y + 22, X(a1) - x0, 18);
         ctx.fillStyle = INK; ctx.textAlign = 'right'; ctx.fillText(name, x0 - 8, y + 26);
-        ctx.textAlign = 'left'; ctx.fillStyle = GREY; ctx.fillText(`${dec(a0, 1)} mL · ${T.base}`, X(a0) + 6, y + 13);
-        ctx.fillStyle = INK; ctx.fillText(`${dec(a1, 1)} mL · ${T.now}`, X(a1) + 6, y + 35);
+        /* the value and the name stand after the bar, inside a long bar, or the name alone inside it when the screen is narrow */
+        const tag = (val, nm, yy, col, inn) => { const s = `${dec(val, 1)} mL · ${nm}`, w = ctx.measureText(s).width, xe = X(val); ctx.textAlign = 'left'; ctx.fillStyle = col;
+          if(xe + 8 + w < W) ctx.fillText(s, xe + 6, yy);
+          else if(xe - x0 > w + 12){ ctx.fillStyle = inn; ctx.fillText(s, xe - 6 - w, yy); }
+          else { ctx.fillText(`${dec(val, 1)} mL`, xe + 6, yy); if(xe - x0 > ctx.measureText(nm).width + 10){ ctx.fillStyle = inn; ctx.fillText(nm, x0 + 5, yy); } } };
+        tag(a0, T.base, y + 13, GREY, INK); tag(a1, T.now, y + 35, INK, '#fff');
       });
       ctx.fillStyle = GREY; ctx.textAlign = 'center'; ctx.fillText(T.vol, (x0 + x1) / 2, H - 6);
       out.textContent = `EDV = ${dec(v.edv, 1)} mL (Dice ED ${dec(v.de, 3)}) · ESV = ${dec(v.esv, 1)} mL (Dice ES ${dec(v.ds, 3)})\n`

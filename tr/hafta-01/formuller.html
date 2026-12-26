@@ -449,7 +449,7 @@ function partSteps(id, spec) {
   const v = {}, set = {}, shown = {}, prevM = [];
   spec.inputs.forEach(i => { v[i.key] = i.value; });
   (window.SC_SPECS = window.SC_SPECS || {})[id] = {spec, v};
-  let k = 0, all = false, timer = null, pend = false, first = true, fresh = -1, right = 0, Rs = {}, St = [];
+  let k = 0, all = false, timer = null, pend = false, first = true, fresh = -1, right = 0, Rs = {}, St = [], moved = null, tip = -1, cvs = null;
   const compute = () => { Rs = spec.calc ? spec.calc(v) : {}; St = spec.steps(v, Rs); if (k > St.length - 1) k = St.length - 1; };
   compute();
   const row = h('div', {class: 'scrow'});
@@ -457,13 +457,13 @@ function partSteps(id, spec) {
     if (i.options) {
       const sel = h('select', {'aria-label': i.label}, i.options.map((o, j) => h('option', {value: String(j)}, o)));
       sel.value = String(i.value);
-      sel.addEventListener('change', () => { v[i.key] = +sel.value; update(); });
+      sel.addEventListener('change', () => { v[i.key] = +sel.value; moved = i; update(); });
       set[i.key] = x => { sel.value = String(x); };
       row.append(h('div', {class: 'scc'}, h('label', {}, i.label), sel));
     } else {
       const f = x => T(x, i.d == null ? 0 : i.d) + (i.unit ? ' ' + i.unit : ''), out = h('output', {}, f(i.value));
       const inp = h('input', {type: 'range', min: i.min, max: i.max, step: i.step || 1, value: i.value, 'aria-label': i.label});
-      inp.addEventListener('input', () => { v[i.key] = parseFloat(inp.value); out.textContent = f(v[i.key]); update(); });
+      inp.addEventListener('input', () => { v[i.key] = parseFloat(inp.value); out.textContent = f(v[i.key]); moved = i; update(); });
       set[i.key] = x => { inp.value = x; out.textContent = f(x); };
       row.append(h('div', {class: 'scc'}, h('label', {}, i.label + ': ', out), inp));
     }
@@ -472,14 +472,16 @@ function partSteps(id, spec) {
   if (spec.presets) {
     const pr = h('div', {class: 'sc-presets'}, h('span', {class: 'small'}, L('Start from:', 'Başlangıç değerleri:')));
     spec.presets.forEach(p => { const b = h('button', {class: 'btn ghost', type: 'button'}, p.label);
-      b.addEventListener('click', () => { Object.keys(p.values).forEach(key => { v[key] = p.values[key]; if (set[key]) set[key](p.values[key]); }); update(); });
+      b.addEventListener('click', () => { moved = Object.keys(p.values).some(key => v[key] !== p.values[key]) ? p : null; Object.keys(p.values).forEach(key => { v[key] = p.values[key]; if (set[key]) set[key](p.values[key]); }); update(); });
       pr.append(b); });
     bench.append(pr);
   }
+  /* the line that names the step in which a change appears when the steps on the screen do not show it */
+  const note = h('div', {class: 'sc-presets small', 'aria-live': 'polite', style: 'display:none'}); bench.append(note);
   root.append(bench);
   let stg = null, leg = null;
   if (spec.viz) {
-    const cv = h('canvas', {class: 'scpaper', role: 'img', 'aria-label': spec.viz.label || ''});
+    const cv = h('canvas', {class: 'scpaper', role: 'img', 'aria-label': spec.viz.label || ''}); cvs = cv;
     root.append(cv);
     if (spec.viz.legend) { leg = h('div', {}); root.append(leg); }
     stg = stage(cv, spec.viz.aspect || 0.4, (ctx, w, hh) => { ctx.clearRect(0, 0, w, hh); spec.viz.draw(ctx, w, hh, v, Rs, all ? St.length - 1 : k, all); });
@@ -493,6 +495,7 @@ function partSteps(id, spec) {
   const score = h('p', {class: 'small sc-score'});
   root.append(ol, h('div', {class: 'sc-nav'}, dots, prev, next, play, allb, cnt), score);
   function render() {
+    const old = St, by = moved; moved = null;
     compute();
     ol.textContent = '';
     const last = all ? St.length - 1 : k;
@@ -534,7 +537,17 @@ function partSteps(id, spec) {
     const nq = St.filter(s => s.q).length;
     score.textContent = nq ? L(`Values you computed right before the step was shown: ${right} of ${nq}.`, `Adım gösterilmeden önce doğru hesapladığınız değerler: ${right} / ${nq}.`) : '';
     if (leg) { leg.textContent = ''; legend(leg, spec.viz.legend(v, Rs)); }
+    /* the steps that follow the control moved last, and whether one of them is on the screen */
+    const full = s => s ? [s.t, s.x, s.m, s.r, s.q && s.q.ans].join('|') : '', seen = (s, i) => !s ? '' : s.q && !all && !shown[i] ? s.t + '|' + s.x : full(s);
+    const ch = by ? St.map((s, i) => i).filter(i => full(St[i]) !== full(old[i])) : [], pic = by && !ch.length && cvs ? cvs.toDataURL() : null;
     if (stg) stg.redraw();
+    if (by) { tip = -1; note.textContent = ''; note.style.display = 'none';
+      if (ch.length) { if (!ch.some(i => i <= last && seen(St[i], i) !== seen(old[i], i))) { tip = ch[0];
+          note.append(L(`The effect of this change first appears in step ${tip + 1}.`, `Bu değişikliğin etkisi ilk olarak ${tip + 1}. adımda görülmektedir.`));
+          if (tip > last) { const b = h('button', {class: 'btn ghost', type: 'button'}, L(`Show step ${tip + 1}`, `${tip + 1}. adımı gösteriniz`)), to = tip; b.addEventListener('click', () => { stop(); go(to - k); }); note.append(b); } } }
+      else if (!cvs || cvs.toDataURL() === pic) note.append(by.same || L('With the values chosen here, this change does not alter the result.', 'Bu değişiklik, buradaki değerlerle sonucu değiştirmemektedir.'));
+      if (note.textContent) note.style.display = ''; }
+    else if (tip >= 0 && tip <= last) { tip = -1; note.style.display = 'none'; }
     first = false; fresh = -1;
   }
   function update() { if (pend) return; pend = true; requestAnimationFrame(() => { pend = false; render(); }); }
@@ -735,7 +748,7 @@ partSteps('sc-3', {
     legend: () => [[L('ECG', 'EKG'), 'var(--steel)'], [L('samples', 'örnekler'), 'var(--accent)']],
     draw: (ctx, w, hh, v, Q, k) => {
       const c = COL(), rr = Q.rr, t0 = 0.205, e = t => beat(t, rr) + beat(t - rr, rr) + beat(t + rr, rr);
-      const F = frame(ctx, w, hh, {x0: t0 - 0.02, x1: t0 + rr + 0.02, y0: -0.4, y1: 1.25, xt: ticks(t0 - 0.02, t0 + rr + 0.02, rr > 1 ? 0.2 : 0.1), dx: 1, yt: [-0.4, 0, 0.4, 0.8, 1.2], dy: 1, xl: L('time (s)', 'zaman (s)'), yl: 'mV', pad: {t: 22}});
+      const F = frame(ctx, w, hh, {x0: t0 - 0.02, x1: t0 + rr + 0.02, y0: -0.4, y1: 1.25, xt: ticks(t0 - 0.02, t0 + rr + 0.02, rr > 1 ? 0.2 : 0.1), dx: 1, yt: [-0.4, 0, 0.4, 0.8, 1.2], dy: 1, xl: L('time (s)', 'zaman (s)'), yl: 'mV', pad: {t: 30}});
       const pts = []; for (let i = 0; i <= 600; i++) { const t = t0 - 0.02 + (rr + 0.04) * i / 600; pts.push([F.X(t), F.Y(e(t))]); }
       line(ctx, pts, c.steel, 1.4);
       if (k >= 1) for (let n = Math.ceil(t0 * Q.fs); n / Q.fs <= t0 + rr; n++) { const t = n / Q.fs; dot(ctx, F.X(t), F.Y(e(t)), Q.fs >= 500 ? 1.6 : 2.6, c.accent); }
@@ -907,7 +920,7 @@ partSteps('sc-6', {
   viz: {aspect: 0.3, label: L('Two R peaks on ECG paper at 25 mm/s', '25 mm/s hızındaki EKG kâğıdı üzerinde iki R tepesi'),
     legend: () => [[L('ECG', 'EKG'), 'var(--ink)'], [L('RR interval', 'RR aralığı'), 'var(--blue)']],
     draw: (ctx, w, hh, v, Q, k) => {
-      const c = COL(), t1 = 0.25, t2 = t1 + Q.rr, x1 = Math.max(2.0, t2 + 0.45), pad = {l: 10, r: 10, t: 24, b: 10};
+      const c = COL(), t1 = 0.25, t2 = t1 + Q.rr, x1 = Math.max(2.0, t2 + 0.45), pad = {l: 10, r: 10, t: 28, b: 10};
       const X = t => pad.l + t / x1 * (w - pad.l - pad.r), Y = y => hh - pad.b - (y + 0.5) / 2.0 * (hh - pad.t - pad.b);
       ctx.save(); ctx.lineWidth = 1;
       for (let t = 0; t <= x1 + 1e-9; t += 0.04) { const big = Math.abs(t / 0.2 - Math.round(t / 0.2)) < 1e-6; ctx.strokeStyle = c.accent; ctx.globalAlpha = big ? 0.35 : 0.12;
@@ -920,7 +933,8 @@ partSteps('sc-6', {
       line(ctx, pts, c.ink, 1.6);
       if (k >= 2) { const y = Y(1.5) - 10; line(ctx, [[X(t1), y], [X(t2), y]], c.blue, 1.5);
         line(ctx, [[X(t1), y - 4], [X(t1), y + 4]], c.blue, 1.5); line(ctx, [[X(t2), y - 4], [X(t2), y + 4]], c.blue, 1.5);
-        label(ctx, 'RR = ' + T(Q.rr, 3) + ' s = ' + T(Q.n, 2) + L(' large boxes', ' büyük kare'), X((t1 + t2) / 2), y - 9, c.blue, 'center'); }
+        const s = 'RR = ' + T(Q.rr, 3) + ' s = ' + T(Q.n, 2) + L(' large boxes', ' büyük kare'); ctx.save(); ctx.font = '12px ' + cssv('--sans'); const half = ctx.measureText(s).width / 2 + 3; ctx.restore();
+        label(ctx, s, clamp(X((t1 + t2) / 2), half, w - half), y - 9, c.blue, 'center'); }
     }}
 });
 

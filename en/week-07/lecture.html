@@ -4430,10 +4430,10 @@ IEEE Senior Member, ACM Professional Member</p>
   function stepper(root, n, draw){
     let shown = 1, timer = null;
     const play = root.querySelector('[class$="-play"]'), next = root.querySelector('[class$="-next"]'), all = root.querySelector('[class$="-all"]');
-    const stop = () => { if(timer){ clearInterval(timer); timer = null; } };
+    const label = play.textContent, stop = () => { if(timer){ clearInterval(timer); timer = null; play.textContent = label; } };
     next.addEventListener('click', () => { stop(); shown = shown >= n() ? 1 : shown + 1; draw(shown); });
     all.addEventListener('click', () => { stop(); shown = n(); draw(shown); });
-    play.addEventListener('click', () => { stop(); shown = 1; draw(shown); timer = setInterval(() => { if(shown >= n()){ stop(); return; } shown += 1; draw(shown); }, 1100); });
+    play.addEventListener('click', () => { if(timer){ stop(); return; } shown = 1; draw(shown); play.textContent = L === 'tr' ? 'Durdur' : 'Stop'; timer = setInterval(() => { shown += 1; draw(shown); if(shown >= n()) stop(); }, 1100); });
     return {get: () => shown, set: k => { shown = k; draw(shown); }};
   }
 
@@ -4462,10 +4462,11 @@ IEEE Senior Member, ACM Professional Member</p>
     }
     function draw(k){
       aa.querySelector('.v-angle').textContent = ang.value;
-      const W = cv.clientWidth, H = 300, c = fit(cv, H), r = compute();
+      /* on a narrow screen the table stands below the vectors */
+      const W = cv.clientWidth, nar = W < 560, H = nar ? 460 : 300, ph = nar ? 250 : H, c = fit(cv, H), r = compute();
       c.clearRect(0, 0, W, H);
-      const half = Math.min(W * 0.45, 300), ox = half / 2, oy = H / 2, u = Math.min(half, H) / 5.2;
-      c.strokeStyle = '#ddd'; c.beginPath(); c.moveTo(8, oy); c.lineTo(half - 8, oy); c.moveTo(ox, 10); c.lineTo(ox, H - 10); c.stroke();
+      const half = nar ? Math.min(W, 300) : Math.min(W * 0.45, 300), ox = nar ? W / 2 : half / 2, oy = ph / 2, u = Math.min(half, ph) / 5.2;
+      c.strokeStyle = '#ddd'; c.beginPath(); c.moveTo(ox - half / 2 + 8, oy); c.lineTo(ox + half / 2 - 8, oy); c.moveTo(ox, 10); c.lineTo(ox, ph - 10); c.stroke();
       const arrow = (x, y, col, lw, lab, below) => { const X = ox + x * u, Y = oy - y * u; c.strokeStyle = col; c.fillStyle = col; c.lineWidth = lw;
         c.beginPath(); c.moveTo(ox, oy); c.lineTo(X, Y); c.stroke(); const a = Math.atan2(Y - oy, X - ox);
         c.beginPath(); c.moveTo(X, Y); c.lineTo(X - 9 * Math.cos(a - 0.4), Y - 9 * Math.sin(a - 0.4)); c.lineTo(X - 9 * Math.cos(a + 0.4), Y - 9 * Math.sin(a + 0.4)); c.fill();
@@ -4474,20 +4475,20 @@ IEEE Senior Member, ACM Professional Member</p>
       arrow(r.q[0] * 1.6, r.q[1] * 1.6, INK, 3, T.q, true);
       if(k >= 5){ arrow(r.o[0] * 1.6, r.o[1] * 1.6, GOLD, 3, T.out); }
       // the table of the steps
-      const x0 = half + 44, cw = (W - x0 - 8) / 4.2;
+      const x0 = nar ? 8 : half + 44, cw = (W - x0 - 8) / 4.2, ty = nar ? ph : 0, wb = nar ? 0.55 : 1.1;
       c.font = '12px sans-serif'; c.fillStyle = INK;
-      const heads = ['', T.dot, scale.checked ? T.sc : T.dot, T.w];
-      heads.forEach((h, j) => { if(j === 0 || k > j) c.fillText(h, x0 + j * cw, 26); });
+      const heads = ['', T.dot, scale.checked ? (nar ? '÷ √2' : T.sc) : T.dot, T.w];
+      heads.forEach((h, j) => { if(j === 0 || k > j) c.fillText(h, x0 + j * cw, ty + 26); });
       TOK.forEach((t, i) => {
-        const y = 58 + i * 46;
+        const y = ty + 58 + i * 46;
         c.fillStyle = t.c; c.fillText(t[L], x0, y);
         c.fillStyle = INK;
         if(k >= 2) c.fillText(dec(r.dots[i], 3), x0 + cw, y);
         if(k >= 3) c.fillText(dec(r.s[i], 3), x0 + 2 * cw, y);
-        if(k >= 4){ c.fillStyle = GOLD; c.fillRect(x0 + 3 * cw, y - 10, Math.max(1, r.w[i] * cw * 1.1), 12); c.fillStyle = INK; c.fillText(dec(r.w[i], 3), x0 + 3 * cw + r.w[i] * cw * 1.1 + 4, y); }
+        if(k >= 4){ c.fillStyle = GOLD; c.fillRect(x0 + 3 * cw, y - 10, Math.max(1, r.w[i] * cw * wb), 12); c.fillStyle = INK; c.fillText(dec(r.w[i], 3), x0 + 3 * cw + r.w[i] * cw * wb + 4, y); }
       });
       c.fillStyle = INK; c.font = '13px sans-serif';
-      c.fillText(T.steps[k - 1], x0, H - 18);
+      if(!nar && x0 + c.measureText(T.steps[k - 1]).width < W) c.fillText(T.steps[k - 1], x0, H - 18);
       const lines = [T.steps[k - 1]];
       if(k >= 4) lines.push(TOK.map((t, i) => `${t[L]} ${dec(r.w[i], 3)}`).join('  ·  '));
       if(k >= 5) lines.push(`${T.out}: (${dec(r.o[0], 3)}; ${dec(r.o[1], 3)})`);
@@ -4541,7 +4542,7 @@ IEEE Senior Member, ACM Professional Member</p>
       if(k >= 5){ const y = y0 + 210, n = Math.min(N + 1, 40), w = wr / n;
         for(let i = 0; i < n; i++){ c.fillStyle = i === 0 ? RED : BLUE; c.fillRect(xr + i * w, y, Math.max(2, w - 2), 20); }
         c.fillStyle = INK; c.fillText(`${T.cls}, 1 … ${num(N)}   ${T.pos}`, xr, y + 36); }
-      c.fillStyle = INK; c.font = '13px sans-serif'; c.fillText(T.steps[k - 1], x0, H - 8);
+      c.fillStyle = INK; c.font = '13px sans-serif'; if(x0 + c.measureText(T.steps[k - 1]).width < W) c.fillText(T.steps[k - 1], x0, H - 8);
       out.textContent = [T.steps[k - 1], T.n(p, N), T.nums(p), T.emb(p), T.att(N)].join('\n');
     }
     const st = stepper(pa, () => 5, draw);

@@ -166,7 +166,7 @@ code.tex{white-space:pre-wrap}
 <h3>Formülün elde edilişi</h3>
 <p>$n + j - 1 - \lfloor k/2 \rfloor$ indisiyle çekirdek $n$. örneğin üzerine ortalanmaktadır: $k = 3$ için $w_1$, $w_2$ ve $w_3$ ağırlıkları $n - 1$, $n$ ve $n + 1$ numaralı örneklerle çarpılmaktadır. $(-1, 0, 1)$ çekirdeğiyle bir sonraki örnekten bir önceki örnek çıkarılmaktadır. Bu fark iki örnekleme aralığı boyunca oluştuğu için çıktı $2\,\Delta t$'ye bölündüğünde sinyalin eğimi elde edilmektedir. Bir çekirdek 12 derivasyonu birlikte kapsamakta ve her konumda aynı ağırlıklar kullanılmaktadır; bu nedenle QRS kompleksinin dik yükselişi gibi bir örüntü 10 saniyenin neresinde olursa olsun bulunabilmektedir.</p>
 <h3>Adım adım çözüm</h3>
-<p>Konu anlatımındaki çözümlü örnekte D2 derivasyonundan 10 ms arayla alınmış ardışık beş örnek (0,10; 0,12; 0,45; 1,20 ve 0,40 mV), yani bir R dalgasının yükselişi ve tepesi, $(-1, 0, 1)$ eğim çekirdeğiyle birlikte kullanılmaktadır. Son adımda derste kurulan ağdaki ilk katmanın parametreleri sayılmaktadır. Çekirdeği ve konumu seçebilir, katmanı değiştirebilirsiniz; şekilde örnekler, çekirdek ve öznitelik haritası görülmektedir.</p>
+<p>Konu anlatımındaki çözümlü örnekte D2 derivasyonundan 10 ms arayla alınmış ardışık beş örnek (0,10; 0,12; 0,45; 1,20 ve 0,40 mV), yani bir R dalgasının yükselişi ve tepesi, $(-1, 0, 1)$ eğim çekirdeğiyle birlikte kullanılmaktadır. Son adımda derste kurulan ağdaki ilk katmanın parametreleri sayılmaktadır. Çekirdeği ve konumu seçebilir, katmanı değiştirebilirsiniz. Şeklin üst kısmında örnekler, çekirdek ve öznitelik haritası, alt kısmında ise katmandaki çekirdekler görülmektedir: Kırmızı dörtgenin genişliği çekirdeğin uzunluğuna, yüksekliği girdi kanallarının sayısına göre değişmektedir. Çekirdek sayısı arttıkça dörtgenin arkasındaki çerçeveler de artmaktadır; her çerçeve sekiz çekirdeği göstermektedir.</p>
 <div class="stepcalc" id="sc-3"></div>
 <h3>Sonucun yorumu</h3>
 <p>Eğim çekirdeğiyle ikinci örnekte 0,35, üçüncü örnekte en dik yükselişi gösteren 1,08, dördüncü örnekte ise tepe geçildiği için −0,05 elde edilmektedir; 20 ms'de 1,08 mV'luk artış 54 mV/s'lik bir eğime karşılık gelmektedir. Derste kurulan ağdaki ilk katmanda 12 derivasyon üzerinde 7 örneklik 32 çekirdek, yani 2.720 parametre bulunmaktadır; ağ bu parametreleri etiketlerden öğrenmektedir.</p>
@@ -450,7 +450,7 @@ function partSteps(id, spec) {
   const v = {}, set = {}, shown = {}, prevM = [];
   spec.inputs.forEach(i => { v[i.key] = i.value; });
   (window.SC_SPECS = window.SC_SPECS || {})[id] = {spec, v};
-  let k = 0, all = false, timer = null, pend = false, first = true, fresh = -1, right = 0, Rs = {}, St = [];
+  let k = 0, all = false, timer = null, pend = false, first = true, fresh = -1, right = 0, Rs = {}, St = [], moved = null, tip = -1, cvs = null;
   const compute = () => { Rs = spec.calc ? spec.calc(v) : {}; St = spec.steps(v, Rs); if (k > St.length - 1) k = St.length - 1; };
   compute();
   const row = h('div', {class: 'scrow'});
@@ -458,13 +458,13 @@ function partSteps(id, spec) {
     if (i.options) {
       const sel = h('select', {'aria-label': i.label}, i.options.map((o, j) => h('option', {value: String(j)}, o)));
       sel.value = String(i.value);
-      sel.addEventListener('change', () => { v[i.key] = +sel.value; update(); });
+      sel.addEventListener('change', () => { v[i.key] = +sel.value; moved = i; update(); });
       set[i.key] = x => { sel.value = String(x); };
       row.append(h('div', {class: 'scc'}, h('label', {}, i.label), sel));
     } else {
       const f = x => T(x, i.d == null ? 0 : i.d) + (i.unit ? ' ' + i.unit : ''), out = h('output', {}, f(i.value));
       const inp = h('input', {type: 'range', min: i.min, max: i.max, step: i.step || 1, value: i.value, 'aria-label': i.label});
-      inp.addEventListener('input', () => { v[i.key] = parseFloat(inp.value); out.textContent = f(v[i.key]); update(); });
+      inp.addEventListener('input', () => { v[i.key] = parseFloat(inp.value); out.textContent = f(v[i.key]); moved = i; update(); });
       set[i.key] = x => { inp.value = x; out.textContent = f(x); };
       row.append(h('div', {class: 'scc'}, h('label', {}, i.label + ': ', out), inp));
     }
@@ -473,14 +473,16 @@ function partSteps(id, spec) {
   if (spec.presets) {
     const pr = h('div', {class: 'sc-presets'}, h('span', {class: 'small'}, L('Start from:', 'Başlangıç değerleri:')));
     spec.presets.forEach(p => { const b = h('button', {class: 'btn ghost', type: 'button'}, p.label);
-      b.addEventListener('click', () => { Object.keys(p.values).forEach(key => { v[key] = p.values[key]; if (set[key]) set[key](p.values[key]); }); update(); });
+      b.addEventListener('click', () => { moved = Object.keys(p.values).some(key => v[key] !== p.values[key]) ? p : null; Object.keys(p.values).forEach(key => { v[key] = p.values[key]; if (set[key]) set[key](p.values[key]); }); update(); });
       pr.append(b); });
     bench.append(pr);
   }
+  /* the line that names the step in which a change appears when the steps on the screen do not show it */
+  const note = h('div', {class: 'sc-presets small', 'aria-live': 'polite', style: 'display:none'}); bench.append(note);
   root.append(bench);
   let stg = null, leg = null;
   if (spec.viz) {
-    const cv = h('canvas', {class: 'scpaper', role: 'img', 'aria-label': spec.viz.label || ''});
+    const cv = h('canvas', {class: 'scpaper', role: 'img', 'aria-label': spec.viz.label || ''}); cvs = cv;
     root.append(cv);
     if (spec.viz.legend) { leg = h('div', {}); root.append(leg); }
     stg = stage(cv, spec.viz.aspect || 0.4, (ctx, w, hh) => { ctx.clearRect(0, 0, w, hh); spec.viz.draw(ctx, w, hh, v, Rs, all ? St.length - 1 : k, all); });
@@ -494,6 +496,7 @@ function partSteps(id, spec) {
   const score = h('p', {class: 'small sc-score'});
   root.append(ol, h('div', {class: 'sc-nav'}, dots, prev, next, play, allb, cnt), score);
   function render() {
+    const old = St, by = moved; moved = null;
     compute();
     ol.textContent = '';
     const last = all ? St.length - 1 : k;
@@ -535,7 +538,17 @@ function partSteps(id, spec) {
     const nq = St.filter(s => s.q).length;
     score.textContent = nq ? L(`Values you computed right before the step was shown: ${right} of ${nq}.`, `Adım gösterilmeden önce doğru hesapladığınız değerler: ${right} / ${nq}.`) : '';
     if (leg) { leg.textContent = ''; legend(leg, spec.viz.legend(v, Rs)); }
+    /* the steps that follow the control moved last, and whether one of them is on the screen */
+    const full = s => s ? [s.t, s.x, s.m, s.r, s.q && s.q.ans].join('|') : '', seen = (s, i) => !s ? '' : s.q && !all && !shown[i] ? s.t + '|' + s.x : full(s);
+    const ch = by ? St.map((s, i) => i).filter(i => full(St[i]) !== full(old[i])) : [], pic = by && !ch.length && cvs ? cvs.toDataURL() : null;
     if (stg) stg.redraw();
+    if (by) { tip = -1; note.textContent = ''; note.style.display = 'none';
+      if (ch.length) { if (!ch.some(i => i <= last && seen(St[i], i) !== seen(old[i], i))) { tip = ch[0];
+          note.append(L(`The effect of this change first appears in step ${tip + 1}.`, `Bu değişikliğin etkisi ilk olarak ${tip + 1}. adımda görülmektedir.`));
+          if (tip > last) { const b = h('button', {class: 'btn ghost', type: 'button'}, L(`Show step ${tip + 1}`, `${tip + 1}. adımı gösteriniz`)), to = tip; b.addEventListener('click', () => { stop(); go(to - k); }); note.append(b); } } }
+      else if (!cvs || cvs.toDataURL() === pic) note.append(by.same || L('With the values chosen here, this change does not alter the result.', 'Bu değişiklik, buradaki değerlerle sonucu değiştirmemektedir.'));
+      if (note.textContent) note.style.display = ''; }
+    else if (tip >= 0 && tip <= last) { tip = -1; note.style.display = 'none'; }
     first = false; fresh = -1;
   }
   function update() { if (pend) return; pend = true; requestAnimationFrame(() => { pend = false; render(); }); }
@@ -728,16 +741,34 @@ partSteps('sc-3', {
       third,
       {t: L('The parameters of a layer', 'Bir katmanın parametreleri'), m: TeX`P_{conv} = C_{in} \times C_{out} \times k + C_{out} = ${v.cin} \times ${v.cout} \times ${KS[v.k]} + ${v.cout} = ${N(Q.P, 0)}`,
        r: L(`A layer of ${v.cout} kernels of ${KS[v.k]} samples over ${v.cin} channels learns ${TS(Q.P, 0)} parameters.`, `${v.cin} kanal üzerinde ${KS[v.k]} örneklik ${v.cout} çekirdekten oluşan bir katmanda ${TS(Q.P, 0)} parametre öğrenilmektedir.`)}]; },
-  viz: {aspect: 0.32, label: L('The five samples, the kernel and the feature map', 'Beş örnek, çekirdek ve öznitelik haritası'),
+  viz: {aspect: w => w < 560 ? 1.16 : 0.44, label: L('The five samples with the kernel and the feature map; below, the kernels of the layer', 'Beş örnek, çekirdek ve öznitelik haritası; altta katmandaki çekirdekler'),
     legend: () => [[L('samples of lead II', 'D2 örnekleri'), 'var(--blue)'], [L('kernel', 'çekirdek'), 'var(--accent)'], [L('feature map', 'öznitelik haritası'), 'var(--orange)']],
     draw: (ctx, w, hh, v, Q, k) => {
-      const c = COL(), lo = Math.min(-0.2, ...Q.fm) - 0.1, hi = Math.max(1.3, ...Q.fm) + 0.1;
-      const F = frame(ctx, w, hh, {x0: 0.5, x1: 5.5, y0: lo, y1: hi, xt: [1, 2, 3, 4, 5], yt: ticks(Math.ceil(lo * 2) / 2, hi, 0.5), dy: 1, xl: L('sample', 'örnek'), yl: 'mV'});
+      const c = COL(), lo = Math.min(-0.2, ...Q.fm) - 0.1, hi = Math.max(1.3, ...Q.fm) + 0.1, h1 = Math.round(hh * (w < 560 ? 0.47 : 0.58));
+      const F = frame(ctx, w, h1, {x0: 0.5, x1: 5.5, y0: lo, y1: hi, xt: [1, 2, 3, 4, 5], yt: ticks(Math.ceil(lo * 2) / 2, hi, 0.5), dy: 1, xl: L('sample', 'örnek'), yl: 'mV'});
       line(ctx, [[F.X(0.5), F.Y(0)], [F.X(5.5), F.Y(0)]], c.line, 1);
       tint(ctx, F.X(v.n - 1.5), F.Y(hi), F.X(v.n + 1.5) - F.X(v.n - 1.5), F.Y(lo) - F.Y(hi), c.accent, 0.1);
       box(ctx, F.X(v.n - 1.5), F.Y(hi), F.X(v.n + 1.5) - F.X(v.n - 1.5), F.Y(lo) - F.Y(hi), c.accent, 1.6);
       line(ctx, XS.map((t, i) => [F.X(i + 1), F.Y(t)]), c.blue, 1.4); XS.forEach((t, i) => dot(ctx, F.X(i + 1), F.Y(t), 5, c.blue));
       if (k >= 1) Q.fm.forEach((t, i) => { const x = F.X(i + 2) + 10; tint(ctx, x - 5, F.Y(Math.max(0, t)), 10, Math.abs(F.Y(0) - F.Y(t)), c.orange, i + 2 === v.n ? 0.9 : 0.45); });
+      /* the three weights of the kernel, under the samples that they multiply */
+      (v.ker === 1 ? ['⅓', '⅓', '⅓'] : KER[v.ker].map(t => T(t, 0))).forEach((s, j) => text(ctx, '× ' + s, F.X(v.n - 1 + j) + 3, F.Y(lo) - 9, c.accent, 'right', 12, true));
+      /* the layer: the channels are the rows and the samples the columns; a kernel covers all channels and k samples, and every frame stands for eight kernels */
+      const K = KS[v.k], nb = v.cout / 8, off = w < 560 ? 3 : 4, cols = 15, gx = w < 560 ? L(78, 62) : 104, ow = w < 560 ? 34 : 64, yt = h1 + 24 + 7 * off, rh = (hh - yt - 20) / 12, gh = rh * v.cin, ym = yt + 6 * rh, y0 = ym - gh / 2;
+      const cs = Math.min(28, (w - gx - 7 * off - ow - (w < 560 ? 34 : 190)) / cols), xr = gx + (7 - (K - 1) / 2) * cs, AMP = [0.6, 1, 0.5, -0.8, 0.3, 0.8, -0.5, -0.8, 0.5, 1, 0.9, 0.7];
+      line(ctx, [[0, h1 + 4], [w, h1 + 4]], c.line, 1);
+      text(ctx, L(`A layer: ${v.cout} kernels, each over ${v.cin} channel${v.cin > 1 ? 's' : ''} × ${K} samples`, `Katman: ${v.cout} çekirdek, her biri ${v.cin} kanal × ${K} örnek`), 8, h1 + 15, c.ink, 'left', w < 560 ? 11 : 12, true);
+      for (let r = 0; r <= v.cin; r++) line(ctx, [[gx, y0 + r * rh], [gx + cols * cs, y0 + r * rh]], c.line, 1);
+      for (let i = 0; i <= cols; i++) line(ctx, [[gx + i * cs, y0], [gx + i * cs, y0 + gh]], c.line, 1);
+      for (let r = 0; r < v.cin; r++) { const p = []; for (let i = 0; i <= 90; i++) p.push([gx + i / 90 * cols * cs, y0 + (r + 0.62) * rh - AMP[r] * beat(0.06 + i / 90 * 0.45, 0.8) * rh]); line(ctx, p, c.blue, 1); }
+      for (let j = nb - 1; j >= 0; j--) { ctx.save(); ctx.globalAlpha = j ? 0.55 : 1; if (!j) tint(ctx, xr, y0, K * cs, gh, c.accent, 0.16); box(ctx, xr + j * off, y0 - j * off, K * cs, gh, c.accent, j ? 1 : 1.8); ctx.restore(); }
+      text(ctx, v.cin + L(v.cin > 1 ? ' channels' : ' channel', ' kanal'), gx - 7, y0 + gh / 2, c.steel, 'right', 12);
+      text(ctx, 'k = ' + K, xr + K * cs / 2, y0 + gh + 10, c.accent, 'center', 12, true);
+      const ax = gx + cols * cs + 7 * off + 6, bx = ax + (w < 560 ? 22 : 46), sh = 12 * rh / 64;
+      arrow(ctx, ax, ym, bx - 5, ym, c.steel, 1.5);
+      for (let q = 0; q < v.cout; q++) tint(ctx, bx, ym + (q - v.cout / 2) * sh, ow, Math.max(0.6, sh * 0.72), c.orange, q ? 0.5 : 0.95);
+      if (w >= 560) text(ctx, v.cout + L(' feature maps', ' öznitelik haritası'), bx + ow + 7, ym, c.steel, 'left', 12);
+      else text(ctx, v.cout + L(' maps', ' harita'), bx + ow, yt + 12 * rh + 10, c.steel, 'right', 12);
     }}
 });
 

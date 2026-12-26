@@ -698,8 +698,8 @@ window.TEXTKIT = (function(){
     const root = document.getElementById('part-c'); if(!root || !D.tfidf || !D.tfidf.texts) return;
     const inputs = [...root.querySelectorAll('input.sum')], sub = root.querySelector('input.sub'), table = root.querySelector('.tfidf');
     const out = root.querySelector('.readout'), lab = root.querySelector('select.lab'), terms = root.querySelector('.terms');
-    const T = tr ? {term: 'Terim', df: 'df', idf: 'idf', s: 'Epikriz', cos: 'Epikriz çiftlerinin kosinüsü', acc: 'bir kardiyolog kabul eder', heavy: 'Modelin en ağır terimleri', light: 'Modelin en hafif terimleri (negatif ağırlık)', accepted: (k, n) => `Kabul edilen terim: ${k}/${n}`}
-                 : {term: 'Term', df: 'df', idf: 'idf', s: 'Summary', cos: 'Cosine of the pairs of summaries', acc: 'a cardiologist would accept it', heavy: 'Heaviest terms of the model', light: 'Lightest terms of the model (negative weight)', accepted: (k, n) => `Terms accepted: ${k} of ${n}`};
+    const T = tr ? {term: 'Terim', df: 'df', idf: 'idf', s: 'Epikriz', cos: 'Epikriz çiftlerinin kosinüsü', acc: 'bir kardiyolog kabul eder', heavy: 'Modelin en ağır terimleri', light: 'Modelin en hafif terimleri (negatif ağırlık)', accepted: (k, n) => `Kabul edilen terim: ${k}/${n}`, once: 'Bu epikrizlerde hiçbir kelime yinelenmemektedir; 1 + ln(1) = 1 olduğu için ağırlıklar aynı kalmaktadır. Farkı görmek için bir kelimeyi yineleyiniz.'}
+                 : {term: 'Term', df: 'df', idf: 'idf', s: 'Summary', cos: 'Cosine of the pairs of summaries', acc: 'a cardiologist would accept it', heavy: 'Heaviest terms of the model', light: 'Lightest terms of the model (negative weight)', accepted: (k, n) => `Terms accepted: ${k} of ${n}`, once: 'No word is repeated in these summaries; 1 + ln(1) = 1, so the weights stay the same. Repeat a word to see the difference.'};
     D.tfidf.texts.forEach((t, i) => { inputs[i].value = t; });
     let shown = false;
     const accept = {};
@@ -715,16 +715,17 @@ window.TEXTKIT = (function(){
         const norm = Math.sqrt(v.reduce((a, x) => a + x * x, 0)) || 1;
         return v.map(x => x / norm);
       });
-      return {docs, vocab, df, idf, W};
+      return {docs, vocab, df, idf, W, rep: toks.some(ts => new Set(ts).size < ts.length)};
     }
     function draw(){
-      const {docs, vocab, df, idf, W} = compute();
+      const {docs, vocab, df, idf, W, rep} = compute();
       table.innerHTML = '<table class="data"><thead><tr>' + [T.term, T.df, T.idf, ...docs.map(d => `${T.s} ${d.i + 1}`)].map(x => `<th>${x}</th>`).join('') + '</tr></thead><tbody>'
         + vocab.map((w, j) => `<tr><td>${esc(w)}</td><td>${df[j]}</td><td>${f(idf[j], 3)}</td>` + W.map(v => `<td${v[j] ? '' : ' class="zero"'}>${f(v[j], 3)}</td>`).join('') + '</tr>').join('')
         + '</tbody></table>';
       const lines = [T.cos + ':'];
       for(let a = 0; a < docs.length; a++) for(let b = a + 1; b < docs.length; b++)
         lines.push(`  ${T.s} ${docs[a].i + 1} · ${T.s} ${docs[b].i + 1}: ${f(W[a].reduce((s, x, j) => s + x * W[b][j], 0), 3)}`);
+      if(sub.checked && !rep) lines.push(T.once);
       out.textContent = lines.join('\n');
     }
     function drawTerms(){
